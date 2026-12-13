@@ -1,0 +1,19 @@
+# Stoodfast connector: stateless, read-only MCP + HTTP front for stoodfast.com.
+# No secrets, no bindings, no storage. Deploy steps: see HOSTING.md and PUBLISHING.md.
+name = "stoodfast-connector"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+STOODFAST_BASE_URL = "https://stoodfast.com"
+CACHE_TTL_SECONDS = "600"
+EVAL_TIME_LIMIT_MS = "2000"
+
+# After the first deploy, attach the custom domain (the owner's decision):
+# [[routes]]
+# pattern = "mcp.stoodfast.com"
+# custom_domain = true
+
+[observability]
+enabled = true

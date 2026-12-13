@@ -9,3 +9,5 @@ build/
 .wrangler/
 dataset/out/
 .DS_Store
+js/dist/
+*.tgz

@@ -22,7 +22,10 @@ const WEIGHTS: Record<string, number> = {
   id: 3.0, title: 5.0, alias: 4.0, quantity: 3.5, symbol: 2.0, computes: 2.0, field: 1.5, plain: 1.0, extra: 1.0,
 };
 
+const ASCII = /^[\x00-\x7f]*$/;
+
 export function fold(text: string): string {
+  if (ASCII.test(text)) return String(text).toLowerCase();        // the common case, and much the fastest
   let out = "";
   for (const ch of String(text)) {
     const low = ch.toLowerCase();

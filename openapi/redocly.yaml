@@ -1,0 +1,8 @@
+# Lint rules for the two OpenAPI documents:  npx @redocly/cli lint openapi.json openapi-connector.json
+extends:
+  - recommended
+rules:
+  # A public, read-only, key-less API: there is no security scheme to declare.
+  security-defined: off
+  # 4xx answers are declared where they exist; static files have only 200 and 404.
+  operation-4xx-response: off

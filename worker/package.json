@@ -1,0 +1,20 @@
+{
+  "name": "stoodfast-connector-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stoodfast hosted connector: stateless Streamable-HTTP MCP server and JSON API on Cloudflare Workers.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.ts",
+    "server-card": "node scripts/write-server-card.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0",
+    "@types/node": "^22.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

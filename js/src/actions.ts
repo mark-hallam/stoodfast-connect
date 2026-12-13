@@ -4,7 +4,7 @@
  * are thin adapters over `Library.run`. Same actions, inputs, statuses and envelope as
  * the Python package (python/src/stoodfast/actions.py); both read spec/actions.json.
  */
-import { accuracyBrief, accuracyOf } from "./accuracy.ts";
+import { accuracyBrief, accuracyOf, normaliseStatus } from "./accuracy.ts";
 import { makeCitation } from "./cite.ts";
 import { build, constantValue, Deadline, NUMBER_RE, parse, readNumber } from "./evaluate.ts";
 import type { Parsed } from "./evaluate.ts";
@@ -104,12 +104,12 @@ export class Library {
         const docs = new Map<string, SearchDoc>();
         for (const [id, e] of Object.entries<Dict>(entries)) {
           if (!ID_RE.test(id)) continue;
-          const acc = e.error ? accuracyOf({ id }, e) : null;
+          const status = normaliseStatus(e.error?.kind) ?? "unknown";       // the catalogue's headline, as accuracyOf reads it
           docs.set(id, {
             title: String(e.title ?? ""), computes: String(e.computes ?? ""), fields: Array.isArray(e.fields) ? e.fields : [],
             fieldNames: Object.fromEntries((Array.isArray(e.fields) ? e.fields : []).map((f: string) => [f, fields[f] ?? f])),
             plain: "", aliases: [], symbols: [], quantity: "", extra: "", target: "",
-            status: (acc?.status ?? "unknown") as Status, statusBasis: "catalogue summary", errorText: e.error?.text ?? null,
+            status: status as Status, statusBasis: "catalogue summary", errorText: e.error?.text ?? null,
           });
         }
         const known = new Set(docs.keys());
