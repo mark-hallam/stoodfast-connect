@@ -1,0 +1,323 @@
+{
+ "id": "a-weighting-frequency-response",
+ "title": "A-weighting frequency response",
+ "computes": "the A-weighting gain in decibels at a given frequency, built from the pole frequencies that IEC 61672-1 derives exactly and normalised to 0 dB at the 1 kHz reference frequency",
+ "plain": "",
+ "fields": [
+  "acoustics"
+ ],
+ "exact_definition": {
+  "text": "A_w = 20/log(10)*log((f/f_r)**4*(1 + ((-((1 + 10**(-1.2) - sqrt(1/2)*(10**(-3) + 10**1.8))/(1 - sqrt(1/2))) - sqrt(((1 + 10**(-1.2) - sqrt(1/2)*(10**(-3) + 10**1.8))/(1 - sqrt(1/2)))**2 - 4*10**(-1.2)))/2))*sqrt(1 + ((3 - sqrt(5))/2)**2*10**(-1.1))*sqrt(1 + ((3 + sqrt(5))/2)**2*10**(-1.1))*(1 + ((-((1 + 10**(-1.2) - sqrt(1/2)*(10**(-3) + 10**1.8))/(1 - sqrt(1/2))) + sqrt(((1 + 10**(-1.2) - sqrt(1/2)*(10**(-3) + 10**1.8))/(1 - sqrt(1/2)))**2 - 4*10**(-1.2)))/2))/(((f/f_r)**2 + ((-((1 + 10**(-1.2) - sqrt(1/2)*(10**(-3) + 10**1.8))/(1 - sqrt(1/2))) - sqrt(((1 + 10**(-1.2) - sqrt(1/2)*(10**(-3) + 10**1.8))/(1 - sqrt(1/2)))**2 - 4*10**(-1.2)))/2))*sqrt((f/f_r)**2 + ((3 - sqrt(5))/2)**2*10**(-1.1))*sqrt((f/f_r)**2 + ((3 + sqrt(5))/2)**2*10**(-1.1))*((f/f_r)**2 + ((-((1 + 10**(-1.2) - sqrt(1/2)*(10**(-3) + 10**1.8))/(1 - sqrt(1/2))) + sqrt(((1 + 10**(-1.2) - sqrt(1/2)*(10**(-3) + 10**1.8))/(1 - sqrt(1/2)))**2 - 4*10**(-1.2)))/2))))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/acoustics/a-weighting-frequency-response.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "rounded-pole A-weighting (poles 20.6, 107.7, 737.9, 12194 Hz; A1000 = -2.0 dB)",
+  "expression": "20*log(12.194**2*(f/f_r)**4/(((f/f_r)**2 + 0.0206**2)*sqrt(((f/f_r)**2 + 0.1077**2)*((f/f_r)**2 + 0.7379**2))*((f/f_r)**2 + 12.194**2)))/log(10) + 2.0",
+  "source": "IEC 61672-1:2013, Annex E, equations E.6 with the rounded pole frequencies of E.4.2",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "physiological basis",
+   "what": "the 40-phon equal-loudness contour that A-weighting roughly inverts",
+   "source": "H. Fletcher and W. A. Munson, J. Acoust. Soc. Am. 5, 82 (1933)"
+  },
+  {
+   "stage": "first standard weighting curves",
+   "what": "A, B and C weightings for sound level meters",
+   "source": "American Standards Association Z24.3-1936"
+  },
+  {
+   "stage": "international standard",
+   "what": "sound level meter weightings carried through IEC 651 (1979) into IEC 61672-1, which defines the poles analytically from f_r = 1000 Hz, f_L = 10^1.5 Hz, f_H = 10^3.9 Hz, f_A = 10^2.45 Hz and D^2 = 1/2",
+   "source": "IEC 61672-1:2002 and 2013, Annex E"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-medium)",
+  "review": "correct",
+  "reference": "IEC 61672-1:2013, Electroacoustics — Sound level meters — Part 1: Specifications, Annex E and Table 3"
+ },
+ "published_values": [
+  {
+   "at": {
+    "f": 100,
+    "f_r": 1000
+   },
+   "value": -19.1,
+   "tolerance": 0.005,
+   "source": "IEC 61672-1:2013, Table 3, A-weighting at 100 Hz: -19.1 dB (rounded to 0.1 dB)"
+  },
+  {
+   "at": {
+    "f": 10,
+    "f_r": 1000
+   },
+   "value": -70.4,
+   "tolerance": 0.002,
+   "source": "IEC 61672-1:2013, Table 3, A-weighting at 10 Hz: -70.4 dB (rounded to 0.1 dB)"
+  },
+  {
+   "at": {
+    "f": 10000,
+    "f_r": 1000
+   },
+   "value": -2.5,
+   "tolerance": 0.025,
+   "source": "IEC 61672-1:2013, Table 3, A-weighting at 10 kHz: -2.5 dB (rounded to 0.1 dB)"
+  }
+ ],
+ "defined_for": "the A-weighting gain in decibels at a given frequency, built from the pole frequencies that IEC 61672-1 derives exactly and normalised to 0 dB at the 1 kHz reference frequency",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "used with",
+   "direction": "out",
+   "to": "iso-9613-atmospheric-absorption",
+   "to_title": "Sound absorption in air (ISO 9613-1)",
+   "kind": "formula",
+   "note": "A-weighted levels outdoors are found by applying air absorption per band, then the A-weighting"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "closed-box-loudspeaker-response",
+   "to_title": "Low-frequency cutoff of a sealed-box loudspeaker",
+   "kind": "formula",
+   "note": "both are rational filter magnitude responses written in decibels"
+  },
+  {
+   "type": "approximated by",
+   "direction": "in",
+   "to": "iso-226-equal-loudness-level",
+   "to_title": "ISO 226 equal-loudness level",
+   "kind": "formula",
+   "note": "IEC 61672 A-weighting is a fixed filter approximating the inverse of a 40-phon equal-loudness contour"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/a-weighting-frequency-response.html",
+ "json": "https://stoodfast.com/formulas/a-weighting-frequency-response.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:514784ae96cfa82c0620cdc63f600e8b034455146bfe1d79bf02090fc335595f",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "20*log(sqrt(1 + (1/4)*(3 - sqrt(5))^2*10^(-1.1))*sqrt(1 + (1/4)*(3 + sqrt(5))^2*10^(-1.1))*(1 + (1/2)*(sqrt((1 + 10^(-1.2) - (1/2)*(1/1000 + 10^1.8)*sqrt(2))^2/(1 - (1/2)*sqrt(2))^2 - 4*10^(-1.2)) - (1 + 10^(-1.2) - (1/2)*(1/1000 + 10^1.8)*sqrt(2))/((1 - (1/2)*sqrt(2)))))*(1 + (1/2)*(-sqrt((1 + 10^(-1.2) - (1/2)*(1/1000 + 10^1.8)*sqrt(2))^2/(1 - (1/2)*sqrt(2))^2 - 4*10^(-1.2)) - (1 + 10^(-1.2) - (1/2)*(1/1000 + 10^1.8)*sqrt(2))/((1 - (1/2)*sqrt(2)))))*f^4/((f^2/f_r^2 + (1/2)*(sqrt((1 + 10^(-1.2) - (1/2)*(1/1000 + 10^1.8)*sqrt(2))^2/(1 - (1/2)*sqrt(2))^2 - 4*10^(-1.2)) - (1 + 10^(-1.2) - (1/2)*(1/1000 + 10^1.8)*sqrt(2))/((1 - (1/2)*sqrt(2)))))*(f^2/f_r^2 + (1/2)*(-sqrt((1 + 10^(-1.2) - (1/2)*(1/1000 + 10^1.8)*sqrt(2))^2/(1 - (1/2)*sqrt(2))^2 - 4*10^(-1.2)) - (1 + 10^(-1.2) - (1/2)*(1/1000 + 10^1.8)*sqrt(2))/((1 - (1/2)*sqrt(2)))))*sqrt(f^2/f_r^2 + (1/4)*(3 - sqrt(5))^2*10^(-1.1))*sqrt(f^2/f_r^2 + (1/4)*(3 + sqrt(5))^2*10^(-1.1))*f_r^4))/log(10)"
+   },
+   "latex": {
+    "target": "\\frac{20 \\ln\\left(\\frac{\\sqrt{1 + \\frac{{\\left(3 - \\sqrt{5}\\right)}^{2} {10}^{-1.1}}{4}} \\sqrt{1 + \\frac{{\\left(3 + \\sqrt{5}\\right)}^{2} {10}^{-1.1}}{4}} \\left(1 + \\frac{\\left(\\sqrt{\\frac{{\\left(1 + {10}^{-1.2} - \\frac{\\left(\\frac{1}{1000} + {10}^{1.8}\\right) \\sqrt{2}}{2}\\right)}^{2}}{{\\left(1 - \\frac{\\sqrt{2}}{2}\\right)}^{2}} - 4 {10}^{-1.2}} - \\frac{\\left(1 + {10}^{-1.2} - \\frac{\\left(\\frac{1}{1000} + {10}^{1.8}\\right) \\sqrt{2}}{2}\\right)}{\\left(1 - \\frac{\\sqrt{2}}{2}\\right)}\\right)}{2}\\right) \\left(1 + \\frac{\\left(-\\sqrt{\\frac{{\\left(1 + {10}^{-1.2} - \\frac{\\left(\\frac{1}{1000} + {10}^{1.8}\\right) \\sqrt{2}}{2}\\right)}^{2}}{{\\left(1 - \\frac{\\sqrt{2}}{2}\\right)}^{2}} - 4 {10}^{-1.2}} - \\frac{\\left(1 + {10}^{-1.2} - \\frac{\\left(\\frac{1}{1000} + {10}^{1.8}\\right) \\sqrt{2}}{2}\\right)}{\\left(1 - \\frac{\\sqrt{2}}{2}\\right)}\\right)}{2}\\right) {f}^{4}}{\\left(\\frac{{f}^{2}}{{f_{r}}^{2}} + \\frac{\\left(\\sqrt{\\frac{{\\left(1 + {10}^{-1.2} - \\frac{\\left(\\frac{1}{1000} + {10}^{1.8}\\right) \\sqrt{2}}{2}\\right)}^{2}}{{\\left(1 - \\frac{\\sqrt{2}}{2}\\right)}^{2}} - 4 {10}^{-1.2}} - \\frac{\\left(1 + {10}^{-1.2} - \\frac{\\left(\\frac{1}{1000} + {10}^{1.8}\\right) \\sqrt{2}}{2}\\right)}{\\left(1 - \\frac{\\sqrt{2}}{2}\\right)}\\right)}{2}\\right) \\left(\\frac{{f}^{2}}{{f_{r}}^{2}} + \\frac{\\left(-\\sqrt{\\frac{{\\left(1 + {10}^{-1.2} - \\frac{\\left(\\frac{1}{1000} + {10}^{1.8}\\right) \\sqrt{2}}{2}\\right)}^{2}}{{\\left(1 - \\frac{\\sqrt{2}}{2}\\right)}^{2}} - 4 {10}^{-1.2}} - \\frac{\\left(1 + {10}^{-1.2} - \\frac{\\left(\\frac{1}{1000} + {10}^{1.8}\\right) \\sqrt{2}}{2}\\right)}{\\left(1 - \\frac{\\sqrt{2}}{2}\\right)}\\right)}{2}\\right) \\sqrt{\\frac{{f}^{2}}{{f_{r}}^{2}} + \\frac{{\\left(3 - \\sqrt{5}\\right)}^{2} {10}^{-1.1}}{4}} \\sqrt{\\frac{{f}^{2}}{{f_{r}}^{2}} + \\frac{{\\left(3 + \\sqrt{5}\\right)}^{2} {10}^{-1.1}}{4}} {f_{r}}^{4}}\\right)}{\\ln\\left(10\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>A</mi><mi>w</mi></msub><mo>=</mo><mfrac><mrow><mn>20</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><msqrt><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>3</mn><mo>&#x2212;</mo><msqrt><mn>5</mn></msqrt></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mn>10</mn><mn>-1.1</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msqrt><mo>&#x2062;</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>3</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mn>10</mn><mn>-1.1</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msqrt><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mrow><mo>(</mo><mrow><msqrt><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>-1.2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mn>1</mn><mn>1000</mn></mfrac><mo>+</mo><msup><mn>10</mn><mn>1.8</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mn>10</mn><mn>-1.2</mn></msup></mrow></mrow></msqrt><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>-1.2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mn>1</mn><mn>1000</mn></mfrac><mo>+</mo><msup><mn>10</mn><mn>1.8</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><msqrt><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>-1.2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mn>1</mn><mn>1000</mn></mfrac><mo>+</mo><msup><mn>10</mn><mn>1.8</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mn>10</mn><mn>-1.2</mn></msup></mrow></mrow></msqrt></mrow><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>-1.2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mn>1</mn><mn>1000</mn></mfrac><mo>+</mo><msup><mn>10</mn><mn>1.8</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>f</mi><mn>4</mn></msup></mrow><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mi>f</mi><mn>2</mn></msup></mrow><mrow><msup><msub><mi>f</mi><mi>r</mi></msub><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mrow><mo>(</mo><mrow><msqrt><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>-1.2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mn>1</mn><mn>1000</mn></mfrac><mo>+</mo><msup><mn>10</mn><mn>1.8</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mn>10</mn><mn>-1.2</mn></msup></mrow></mrow></msqrt><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>-1.2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mn>1</mn><mn>1000</mn></mfrac><mo>+</mo><msup><mn>10</mn><mn>1.8</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mi>f</mi><mn>2</mn></msup></mrow><mrow><msup><msub><mi>f</mi><mi>r</mi></msub><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><msqrt><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>-1.2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mn>1</mn><mn>1000</mn></mfrac><mo>+</mo><msup><mn>10</mn><mn>1.8</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mn>10</mn><mn>-1.2</mn></msup></mrow></mrow></msqrt></mrow><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>-1.2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mn>1</mn><mn>1000</mn></mfrac><mo>+</mo><msup><mn>10</mn><mn>1.8</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mrow><mfrac><mrow><msup><mi>f</mi><mn>2</mn></msup></mrow><mrow><msup><msub><mi>f</mi><mi>r</mi></msub><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>3</mn><mo>&#x2212;</mo><msqrt><mn>5</mn></msqrt></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mn>10</mn><mn>-1.1</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msqrt><mo>&#x2062;</mo><msqrt><mrow><mfrac><mrow><msup><mi>f</mi><mn>2</mn></msup></mrow><mrow><msup><msub><mi>f</mi><mi>r</mi></msub><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>3</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mn>10</mn><mn>-1.1</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></msqrt><mo>&#x2062;</mo><msup><msub><mi>f</mi><mi>r</mi></msub><mn>4</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mn>10</mn></mrow><mo>)</mo></mrow></mrow></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(f, f_r):\n    return (mp.mpf(20) * mp.power(mp.log(mp.mpf(10)), mp.mpf(-1)) * mp.log((mp.power(((mp.power(f, mp.mpf(2)) * mp.power(f_r, mp.mpf(-2))) + (mp.mpf(1)/2 * (mp.power(((mp.power((mp.mpf(1) + (mp.mpf(-1)/2 * (mp.mpf(1)/1000 + mp.power(mp.mpf(10), mp.mpf(9)/5)) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + mp.power(mp.mpf(10), mp.mpf(-6)/5)), mp.mpf(2)) * mp.power((mp.mpf(1) + (mp.mpf(-1)/2 * mp.power(mp.mpf(2), mp.mpf(1)/2))), mp.mpf(-2))) + (mp.mpf(-4) * mp.power(mp.mpf(10), mp.mpf(-6)/5))), mp.mpf(1)/2) + (mp.mpf(-1) * mp.power((mp.mpf(1) + (mp.mpf(-1)/2 * mp.power(mp.mpf(2), mp.mpf(1)/2))), mp.mpf(-1)) * (mp.mpf(1) + (mp.mpf(-1)/2 * (mp.mpf(1)/1000 + mp.power(mp.mpf(10), mp.mpf(9)/5)) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + mp.power(mp.mpf(10), mp.mpf(-6)/5)))))), mp.mpf(-1)) * mp.power(((mp.power(f, mp.mpf(2)) * mp.power(f_r, mp.mpf(-2))) + (mp.mpf(1)/2 * ((mp.mpf(-1) * mp.power(((mp.power((mp.mpf(1) + (mp.mpf(-1)/2 * (mp.mpf(1)/1000 + mp.power(mp.mpf(10), mp.mpf(9)/5)) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + mp.power(mp.mpf(10), mp.mpf(-6)/5)), mp.mpf(2)) * mp.power((mp.mpf(1) + (mp.mpf(-1)/2 * mp.power(mp.mpf(2), mp.mpf(1)/2))), mp.mpf(-2))) + (mp.mpf(-4) * mp.power(mp.mpf(10), mp.mpf(-6)/5))), mp.mpf(1)/2)) + (mp.mpf(-1) * mp.power((mp.mpf(1) + (mp.mpf(-1)/2 * mp.power(mp.mpf(2), mp.mpf(1)/2))), mp.mpf(-1)) * (mp.mpf(1) + (mp.mpf(-1)/2 * (mp.mpf(1)/1000 + mp.power(mp.mpf(10), mp.mpf(9)/5)) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + mp.power(mp.mpf(10), mp.mpf(-6)/5)))))), mp.mpf(-1)) * mp.power(((mp.power(f, mp.mpf(2)) * mp.power(f_r, mp.mpf(-2))) + (mp.mpf(1)/4 * mp.power((mp.mpf(3) + (mp.mpf(-1) * mp.power(mp.mpf(5), mp.mpf(1)/2))), mp.mpf(2)) * mp.power(mp.mpf(10), mp.mpf(-11)/10))), mp.mpf(-1)/2) * mp.power(((mp.power(f, mp.mpf(2)) * mp.power(f_r, mp.mpf(-2))) + (mp.mpf(1)/4 * mp.power((mp.mpf(3) + mp.power(mp.mpf(5), mp.mpf(1)/2)), mp.mpf(2)) * mp.power(mp.mpf(10), mp.mpf(-11)/10))), mp.mpf(-1)/2) * mp.power((mp.mpf(1) + (mp.mpf(1)/4 * mp.power((mp.mpf(3) + (mp.mpf(-1) * mp.power(mp.mpf(5), mp.mpf(1)/2))), mp.mpf(2)) * mp.power(mp.mpf(10), mp.mpf(-11)/10))), mp.mpf(1)/2) * mp.power((mp.mpf(1) + (mp.mpf(1)/4 * mp.power((mp.mpf(3) + mp.power(mp.mpf(5), mp.mpf(1)/2)), mp.mpf(2)) * mp.power(mp.mpf(10), mp.mpf(-11)/10))), mp.mpf(1)/2) * (mp.mpf(1) + (mp.mpf(1)/2 * (mp.power(((mp.power((mp.mpf(1) + (mp.mpf(-1)/2 * (mp.mpf(1)/1000 + mp.power(mp.mpf(10), mp.mpf(9)/5)) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + mp.power(mp.mpf(10), mp.mpf(-6)/5)), mp.mpf(2)) * mp.power((mp.mpf(1) + (mp.mpf(-1)/2 * mp.power(mp.mpf(2), mp.mpf(1)/2))), mp.mpf(-2))) + (mp.mpf(-4) * mp.power(mp.mpf(10), mp.mpf(-6)/5))), mp.mpf(1)/2) + (mp.mpf(-1) * mp.power((mp.mpf(1) + (mp.mpf(-1)/2 * mp.power(mp.mpf(2), mp.mpf(1)/2))), mp.mpf(-1)) * (mp.mpf(1) + (mp.mpf(-1)/2 * (mp.mpf(1)/1000 + mp.power(mp.mpf(10), mp.mpf(9)/5)) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + mp.power(mp.mpf(10), mp.mpf(-6)/5)))))) * (mp.mpf(1) + (mp.mpf(1)/2 * ((mp.mpf(-1) * mp.power(((mp.power((mp.mpf(1) + (mp.mpf(-1)/2 * (mp.mpf(1)/1000 + mp.power(mp.mpf(10), mp.mpf(9)/5)) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + mp.power(mp.mpf(10), mp.mpf(-6)/5)), mp.mpf(2)) * mp.power((mp.mpf(1) + (mp.mpf(-1)/2 * mp.power(mp.mpf(2), mp.mpf(1)/2))), mp.mpf(-2))) + (mp.mpf(-4) * mp.power(mp.mpf(10), mp.mpf(-6)/5))), mp.mpf(1)/2)) + (mp.mpf(-1) * mp.power((mp.mpf(1) + (mp.mpf(-1)/2 * mp.power(mp.mpf(2), mp.mpf(1)/2))), mp.mpf(-1)) * (mp.mpf(1) + (mp.mpf(-1)/2 * (mp.mpf(1)/1000 + mp.power(mp.mpf(10), mp.mpf(9)/5)) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + mp.power(mp.mpf(10), mp.mpf(-6)/5)))))) * mp.power(f, mp.mpf(4)) * mp.power(f_r, mp.mpf(-4)))))\n"
+   },
+   "symbols": {
+    "f": {
+     "unit": "1/s",
+     "meaning": "frequency",
+     "range": [
+      10,
+      20000
+     ]
+    },
+    "f_r": {
+     "unit": "1/s",
+     "meaning": "reference frequency, 1000 Hz by definition in IEC 61672-1 (scaling it moves the whole curve with it)",
+     "range": [
+      999,
+      1001
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "log": "log(x): the natural logarithm"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.3367939494742135e-47
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "f": "10.0",
+      "f_r": "999.0"
+     },
+     "value": "-70.3990008305878526881261272748"
+    },
+    {
+     "at": {
+      "f": "14.918955578206111",
+      "f_r": "999.6666666666666"
+     },
+     "value": "-58.3928039256185823445938311109"
+    },
+    {
+     "at": {
+      "f": "22.257523554448714",
+      "f_r": "1000.3333333333334"
+     },
+     "value": "-47.6693800029008081901039794688"
+    },
+    {
+     "at": {
+      "f": "33.205900518969656",
+      "f_r": "1001.0"
+     },
+     "value": "-38.4046061249778351221707559368"
+    },
+    {
+     "at": {
+      "f": "49.53973547768393",
+      "f_r": "999.0"
+     },
+     "value": "-30.4228724260430410857590772114"
+    },
+    {
+     "at": {
+      "f": "73.90811129476478",
+      "f_r": "999.6666666666666"
+     },
+     "value": "-23.6180098041146013911779725202"
+    },
+    {
+     "at": {
+      "f": "110.26318292757091",
+      "f_r": "1000.3333333333334"
+     },
+     "value": "-17.817764922070426348787611216"
+    },
+    {
+     "at": {
+      "f": "164.50115280080442",
+      "f_r": "1001.0"
+     },
+     "value": "-12.9430847098530457895001901649"
+    },
+    {
+     "at": {
+      "f": "245.41853911988957",
+      "f_r": "999.0"
+     },
+     "value": "-8.83681070214588526283992852045"
+    },
+    {
+     "at": {
+      "f": "366.1388283197873",
+      "f_r": "999.6666666666666"
+     },
+     "value": "-5.43571758090926565849150670218"
+    },
+    {
+     "at": {
+      "f": "546.2408915159338",
+      "f_r": "1000.3333333333334"
+     },
+     "value": "-2.70722479817303157398343702142"
+    },
+    {
+     "at": {
+      "f": "814.9343595525924",
+      "f_r": "1001.0"
+     },
+     "value": "-0.723951968372975551031175433328"
+    },
+    {
+     "at": {
+      "f": "1215.7969509318966",
+      "f_r": "999.0"
+     },
+     "value": "0.517682334091304442880583365846"
+    },
+    {
+     "at": {
+      "f": "1813.8420703071392",
+      "f_r": "999.6666666666666"
+     },
+     "value": "1.12842027304898272435293904711"
+    },
+    {
+     "at": {
+      "f": "2706.06292727936",
+      "f_r": "1000.3333333333334"
+     },
+     "value": "1.2633536374755247527440594102"
+    },
+    {
+     "at": {
+      "f": "4037.163260391119",
+      "f_r": "1001.0"
+     },
+     "value": "0.951670787720681356103292476105"
+    },
+    {
+     "at": {
+      "f": "6023.025934374083",
+      "f_r": "999.0"
+     },
+     "value": "0.0340523035294491104066511092393"
+    },
+    {
+     "at": {
+      "f": "8985.725636131025",
+      "f_r": "999.6666666666666"
+     },
+     "value": "-1.79952659376645646438391306333"
+    },
+    {
+     "at": {
+      "f": "13405.764160338667",
+      "f_r": "1000.3333333333334"
+     },
+     "value": "-4.89288478170606270057489973364"
+    },
+    {
+     "at": {
+      "f": "20000.0",
+      "f_r": "1001.0"
+     },
+     "value": "-9.33426985233893820113226445343"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/a-weighting-frequency-response.json"
+ },
+ "target": {
+  "name": "A_w",
+  "unit": "1",
+  "meaning": "A-weighting gain in decibels (0 at the reference frequency)"
+ }
+}

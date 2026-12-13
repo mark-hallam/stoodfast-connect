@@ -1,0 +1,846 @@
+{
+ "id": "seebeck-mass",
+ "title": "Seebeck effective mass",
+ "computes": "the Seebeck effective mass from the Seebeck coefficient and the Hall carrier density",
+ "plain": "How heavy the charge carriers in a material behave.",
+ "fields": [
+  "thermoelectrics",
+  "materials"
+ ],
+ "exact_definition": {
+  "text": "m*_S = (h^2/(2*k_B*T)) * (n_H/(4*pi))^(2/3) * q, q = [(3/4)*F_{-1/2}(eta)/F_0(eta)^2]^(2/3), with eta from S*e/k_B = 2*F_1(eta)/F_0(eta) - eta (Hall factor included). F_j(eta) = integral from 0 to infinity of x^j / (1 + exp(x - eta)) dx (complete Fermi-Dirac integral); eta is the reduced chemical potential, fixed by the measured Seebeck coefficient S.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/seebeck_mass.py",
+  "python": "nullius.packs.seebeck_mass.q_exact(eta)",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": {
+  "id": "E7",
+  "fingerprint": "a8311c975b8c2d69122c51e6717c63e330cf290422c641a4f41d5be1e3dc6675",
+  "name": "Blend of the two series for q^(3/2), with the leading exponentially small metallic term (automated campaign, Claude)",
+  "expression": "h**2/(2*k_B*T)*(n_H/(4*pi))**(2/3)*((1 - tanh(4*(S*e/k_B - k_B/(2*S*e))))/2*(3/2)*(3*S*e/(pi**2*k_B))**(3/2)*(1 - 3*(S*e/k_B)**2/(8*pi**2) - 567*(S*e/k_B)**4/(384*pi**4))*(1 + (9/pi**2 + 3*k_B/(2*S*e) - 3*S*e/(2*pi**2*k_B))*exp(-pi**2*k_B/(3*S*e))) + (1 + tanh(4*(S*e/k_B - k_B/(2*S*e))))/2*(3*sqrt(pi)/4)*(exp(S*e/k_B - 2) - (sqrt(2) - 1)/2 + (11/72 - 1/sqrt(2) + 1/sqrt(3))*exp(2 - S*e/k_B)/(1 + 0.20794*exp(2 - S*e/k_B) + 0.005*exp(4 - 2*S*e/k_B))))**(2/3)",
+  "largest_error": 0.0003910452599302783,
+  "data_hash": "d64e85a71ba562dfb9c13f05b8aa0b087a8141a9dd161035040d9ff92f19223a",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "0.039%",
+  "tuned_numbers": [
+   "0.20794",
+   "0.005",
+   "4"
+  ],
+  "label": "Better fit: 1 more tuned number than the formula in use. More accurate, but tuning is not a discovery.",
+  "record": "https://stoodfast.com/records/seebeck-mass/E7-a8311c97.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/seebeck-mass/a8.jsonl",
+  "judged": "2026-12-08",
+  "referee": "0.4.0 (commit 6903dd0)"
+ },
+ "formula_in_use": {
+  "name": "Snyder, Pereyra, Gurunathan 2022, as published",
+  "id": "E1",
+  "fingerprint": "8d0c303dbd19bf020b280f8bf0a275bff56ec0c75bb734df04f697c09e2ce557",
+  "expression": "h**2/(2*k_B*T)*(n_H/(4*pi))**(2/3)*(3/2)**(2/3)*3/pi**2*(3*(exp((S*e/k_B) - 2) - 0.17)**(2/3)/(1 + exp(-5*((S*e/k_B) - 1/(S*e/k_B)))) + (S*e/k_B)/(1 + exp(5*((S*e/k_B) - 1/(S*e/k_B)))))",
+  "largest_error": Infinity,
+  "data_hash": "d64e85a71ba562dfb9c13f05b8aa0b087a8141a9dd161035040d9ff92f19223a",
+  "survived": false,
+  "reason": "predictions are not finite on the data",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "no value in part of the range",
+  "tuned_numbers": [
+   "0.17",
+   "5"
+  ],
+  "label": "",
+  "record": "https://stoodfast.com/records/seebeck-mass/E1-8d0c303d.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/seebeck-mass/8d.jsonl",
+  "judged": "2026-12-08",
+  "referee": "0.4.0 (commit 6903dd0)"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "E7",
+   "fingerprint": "a8311c975b8c2d69122c51e6717c63e330cf290422c641a4f41d5be1e3dc6675",
+   "name": "Blend of the two series for q^(3/2), with the leading exponentially small metallic term (automated campaign, Claude)",
+   "expression": "h**2/(2*k_B*T)*(n_H/(4*pi))**(2/3)*((1 - tanh(4*(S*e/k_B - k_B/(2*S*e))))/2*(3/2)*(3*S*e/(pi**2*k_B))**(3/2)*(1 - 3*(S*e/k_B)**2/(8*pi**2) - 567*(S*e/k_B)**4/(384*pi**4))*(1 + (9/pi**2 + 3*k_B/(2*S*e) - 3*S*e/(2*pi**2*k_B))*exp(-pi**2*k_B/(3*S*e))) + (1 + tanh(4*(S*e/k_B - k_B/(2*S*e))))/2*(3*sqrt(pi)/4)*(exp(S*e/k_B - 2) - (sqrt(2) - 1)/2 + (11/72 - 1/sqrt(2) + 1/sqrt(3))*exp(2 - S*e/k_B)/(1 + 0.20794*exp(2 - S*e/k_B) + 0.005*exp(4 - 2*S*e/k_B))))**(2/3)",
+   "largest_error": 0.0003910452599302783,
+   "data_hash": "d64e85a71ba562dfb9c13f05b8aa0b087a8141a9dd161035040d9ff92f19223a",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.039%",
+   "tuned_numbers": [
+    "0.20794",
+    "0.005",
+    "4"
+   ],
+   "label": "Better fit: 1 more tuned number than the formula in use. More accurate, but tuning is not a discovery.",
+   "record": "https://stoodfast.com/records/seebeck-mass/E7-a8311c97.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/seebeck-mass/a8.jsonl",
+   "judged": "2026-12-08",
+   "referee": "0.4.0 (commit 6903dd0)"
+  },
+  {
+   "id": "E6",
+   "fingerprint": "a721466b5749b6b7ba983a126684ccaaace68b2922208536eb04070f31e1de90",
+   "name": "Two branches joined by one switch, short form (Nullius, 2026): within 0.09%",
+   "expression": "h**2/(2*k_B*T)*(n_H/(4*pi))**(2/3)*(((3*sqrt(pi)/4)**(2/3)*exp(2*((S*e/k_B) - 2)/3)*(1 - ((23/18 + 10*sqrt(2)/9 - 2*sqrt(3)/3 - 2*sqrt(6)/3))*exp(2 - (S*e/k_B)))/(1 + ((-29/18 - 7*sqrt(2)/9 + 2*sqrt(3)/3 + 2*sqrt(6)/3))*exp(2 - (S*e/k_B)))) + (((3/2)**(2/3)*3/pi**2*(S*e/k_B)*(1 + 3*(S*e/k_B)**2/(8*pi**2))**(-2/3)) - ((3*sqrt(pi)/4)**(2/3)*exp(2*((S*e/k_B) - 2)/3)*(1 - ((23/18 + 10*sqrt(2)/9 - 2*sqrt(3)/3 - 2*sqrt(6)/3))*exp(2 - (S*e/k_B)))/(1 + ((-29/18 - 7*sqrt(2)/9 + 2*sqrt(3)/3 + 2*sqrt(6)/3))*exp(2 - (S*e/k_B)))))/(1 + ((S*e/k_B)/0.926)**(333/50)))",
+   "largest_error": 0.0008906035262787881,
+   "data_hash": "d64e85a71ba562dfb9c13f05b8aa0b087a8141a9dd161035040d9ff92f19223a",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.089%",
+   "tuned_numbers": [
+    "0.926",
+    "333/50"
+   ],
+   "label": "New formula: at least twice as accurate as the formula in use, with no more tuned numbers than it.",
+   "record": "https://stoodfast.com/records/seebeck-mass/E6-a721466b.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/seebeck-mass/a7.jsonl",
+   "judged": "2026-12-09",
+   "referee": "0.4.2 (commit 38488d9)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "derived",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Transport/Thermoelectrics.lean",
+    "theorems": [
+     "Stoodfast.Transport.Thermoelectrics.spec_seebeck_mass_target",
+     "Stoodfast.Transport.Thermoelectrics.density_mass_eq"
+    ],
+    "kind": "derived",
+    "proved": "With n_H = n/r_H (parabolic band of mass m, acoustic Hall factor), m equals the spec's expression exactly.",
+    "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4). Definition of the Seebeck mass via n_H = n/r_H (Snyder et al. 2022, to check).",
+    "not_proved": "The spec's stated non-degenerate limit (it contains exp(20), a scaling convention of the spec, not checked); monotonicity of S."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "short form in use",
+   "what": "a fit, within about 3%",
+   "source": "Snyder, Pereyra and Gurunathan, Advanced Functional Materials 32, 2112772, 2022"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "wrong",
+  "status": "accepted over the reviewer's objections, each refuted by computation or without a test",
+  "cross_check": "agrees with nullius/packs/seebeck_mass.py to 1e-31, except at eta >= 60 (3e-20): the hand-coded code's truncated Sommerfeld series, as for hall-factor (9 December 2026)",
+  "settled": null,
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/seebeck-mass.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "eta": -40,
+    "n_H": 1e+25,
+    "T": 300
+   },
+   "value": 2.0977220037697383e-19,
+   "tolerance": 1e-09,
+   "source": "non-degenerate limit q*u^(2/3) = (3*sqrt(pi)/4)^(2/3) (Snyder, Pereyra and Gurunathan, Adv. Funct. Mater. 32, 2112772, 2022)"
+  }
+ ],
+ "defined_for": "the density-of-states effective mass of a single parabolic band (acoustic-phonon scattering, Hall factor included)",
+ "newness": "Earlier piecewise and fitted formulas are in print; these closed forms were not found in the sources checked on 8 December 2026.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "hall-factor",
+   "to_title": "Hall factor",
+   "kind": "formula",
+   "note": "the Seebeck mass includes the Hall factor (n = r_H n_H)"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "pisarenko",
+   "to_title": "Seebeck coefficient from carrier density (Pisarenko relation)",
+   "kind": "formula",
+   "note": "both relate the Seebeck coefficient to the carrier density"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "fermi-dirac-integrals",
+   "to_title": "Fermi-Dirac integrals F_j(eta)",
+   "kind": "piece",
+   "note": ""
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "free-electron-heat-capacity",
+   "to_title": "Electronic heat capacity of a free-electron metal",
+   "kind": "formula",
+   "note": "the same complete Fermi-Dirac integrals fermi(j, eta) of a parabolic band"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "semiconductor-fermi-dirac-carrier-density",
+   "to_title": "Electron density in a semiconductor from the Fermi-Dirac integral",
+   "kind": "formula",
+   "note": "the same reduced Fermi level eta and density-of-states mass, linking n to the Seebeck coefficient"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "thomas-fermi-screening-length",
+   "to_title": "Screening length of a free-carrier gas at any degeneracy",
+   "kind": "formula",
+   "note": "Same density-of-states effective mass m_star and the same Fermi-Dirac integral machinery."
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "kane-band-seebeck",
+   "to_title": "Seebeck coefficient of a nonparabolic Kane band",
+   "kind": "formula",
+   "note": "as b_K -> 0 this reduces to the parabolic-band, acoustic-scattering Seebeck coefficient (k_B/e)(2F_1/F_0 - eta)"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "kelvin-relations-peltier-thomson",
+   "to_title": "Kelvin relations: Peltier and Thomson coefficients from the Seebeck coefficient",
+   "kind": "formula",
+   "note": "the same single-parabolic-band Fermi-integral model"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "mott-formula-seebeck",
+   "to_title": "Mott formula for the diffusion Seebeck coefficient",
+   "kind": "formula",
+   "note": "Seebeck coefficient from Fermi integrals of a power-law transport function"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "nondegenerate-seebeck-reduced-fermi-level",
+   "to_title": "Seebeck coefficient from the reduced Fermi level",
+   "kind": "formula",
+   "note": "S fixes eta, and eta together with the carrier density gives the density-of-states effective mass"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "thermoelectric-compatibility-factor",
+   "to_title": "Thermoelectric compatibility factor",
+   "kind": "formula",
+   "note": "S as a function of doping and effective mass enters the denominator S*T"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "thermoelectric-generator-max-efficiency",
+   "to_title": "Maximum efficiency of a thermoelectric generator",
+   "kind": "formula",
+   "note": "effective mass from the Seebeck coefficient, which feeds S in Z"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "two-band-bipolar-seebeck",
+   "to_title": "Bipolar (two-band) Seebeck coefficient",
+   "kind": "formula",
+   "note": "Same Fermi-integral Seebeck coefficient, (k_B/e)(2F_1/F_0 - eta), for each band"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "two-dimensional-electron-gas-seebeck",
+   "to_title": "Seebeck coefficient of a 2D electron gas",
+   "kind": "formula",
+   "note": "the 3D Fermi-Dirac thermopower that is inverted for the Seebeck effective mass"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "acoustic-phonon-mobility-fermi-dirac",
+   "to_title": "Acoustic-phonon deformation-potential mobility at any degeneracy",
+   "kind": "formula",
+   "note": "shares eta and the single-parabolic-band Fermi integrals with r = -1/2"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/seebeck-mass.html",
+ "json": "https://stoodfast.com/formulas/seebeck-mass.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:8ccc63b232b553cd40f8e2151df1616bfa2c102bdecd95c07c4adf69063fee85",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/16)*(fermi(-1/2, eta)/fermi(0, eta)^2)^(2/3)*18^(1/3)*h^2*n_H^(2/3)/(pi^(2/3)*T*k_B)",
+    "input:S": "k_B*(2*fermi(1, eta)/fermi(0, eta) - eta)/e"
+   },
+   "latex": {
+    "target": "\\frac{{\\left(\\frac{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}{{\\mathcal{F}_{0}\\left(\\eta\\right)}^{2}}\\right)}^{\\frac{2}{3}} {18}^{\\frac{1}{3}} {h}^{2} {n_{H}}^{\\frac{2}{3}}}{16 {\\pi}^{\\frac{2}{3}} T k_{B}}",
+    "input:S": "\\frac{k_{B} \\left(\\frac{2 \\mathcal{F}_{1}\\left(\\eta\\right)}{\\mathcal{F}_{0}\\left(\\eta\\right)} - \\eta\\right)}{e}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>m</mi><mi>S</mi></msub><mo>=</mo><mfrac><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>18</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mi>h</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><msub><mi>n</mi><mi>H</mi></msub><mfrac><mn>2</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>16</mn><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mfrac><mn>2</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></math>",
+    "input:S": "<math display=\"block\"><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow></mrow><mrow><mi>e</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, eta, h, k_B, n_H):\n    return (mp.mpf(1)/16 * mp.power((mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta)))), mp.mpf(2)/3) * mp.power(mp.pi, mp.mpf(-2)/3) * mp.power(mp.mpf(18), mp.mpf(1)/3) * mp.power(T, mp.mpf(-1)) * mp.power(h, mp.mpf(2)) * mp.power(k_B, mp.mpf(-1)) * mp.power(n_H, mp.mpf(2)/3))\n",
+    "input:S": "def f(e, eta, k_B):\n    return (k_B * ((mp.mpf(-1) * eta) + (mp.mpf(2) * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))))) * mp.power(e, mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "S": {
+     "unit": "kg*m**2/(s**3*A*K)",
+     "meaning": "Seebeck coefficient (magnitude)"
+    },
+    "n_H": {
+     "unit": "1/m**3",
+     "meaning": "Hall carrier density",
+     "range": [
+      1e+24,
+      1e+27
+     ]
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      300,
+      900
+     ]
+    },
+    "eta": {
+     "unit": "1",
+     "meaning": "parameter",
+     "range": [
+      -12,
+      150
+     ]
+    }
+   },
+   "constants": [
+    "h",
+    "k_B",
+    "e"
+   ],
+   "functions": {
+    "fermi": "fermi(j, eta) = integral from 0 to oo of x^j / (1 + exp(x - eta)) dx (the complete Fermi-Dirac integral, without the 1/Gamma(j+1) normalisation)"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 6.881454042959036e-48
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "eta": "-12.0",
+      "n_H": "1e+24",
+      "T": "300.0"
+     },
+     "inputs": {
+      "S": "0.00120642692143331969428358211541"
+     },
+     "value": "3.53387724260263604334767455907e-28"
+    },
+    {
+     "at": {
+      "eta": "-3.473684210526315",
+      "n_H": "1e+25",
+      "T": "500.0"
+     },
+     "inputs": {
+      "S": "0.000473005583175004443867761380116"
+     },
+     "value": "3.36551970109578492533365067413e-30"
+    },
+    {
+     "at": {
+      "eta": "5.05263157894737",
+      "n_H": "1e+26",
+      "T": "700.0"
+     },
+     "inputs": {
+      "S": "0.0000552726392608251819779352967922"
+     },
+     "value": "2.31362520252360639859639063232e-31"
+    },
+    {
+     "at": {
+      "eta": "13.578947368421055",
+      "n_H": "1e+27",
+      "T": "900.0"
+     },
+     "inputs": {
+      "S": "0.0000208776988408287479277542965396"
+     },
+     "value": "3.14930213484257564623912196634e-31"
+    },
+    {
+     "at": {
+      "eta": "22.10526315789474",
+      "n_H": "1e+24",
+      "T": "300.0"
+     },
+     "inputs": {
+      "S": "0.0000128249502580441127717447745696"
+     },
+     "value": "5.80929503715167208752901786231e-33"
+    },
+    {
+     "at": {
+      "eta": "30.631578947368425",
+      "n_H": "1e+25",
+      "T": "500.0"
+     },
+     "inputs": {
+      "S": "0.00000925511876004532141310111848684"
+     },
+     "value": "1.16784750888413795405551457138e-32"
+    },
+    {
+     "at": {
+      "eta": "39.15789473684211",
+      "n_H": "1e+26",
+      "T": "700.0"
+     },
+     "inputs": {
+      "S": "0.00000723989128810355336070826247123"
+     },
+     "value": "3.02917562944546686282937424467e-32"
+    },
+    {
+     "at": {
+      "eta": "47.684210526315795",
+      "n_H": "1e+27",
+      "T": "900.0"
+     },
+     "inputs": {
+      "S": "0.00000594534119023073332450028341807"
+     },
+     "value": "8.9808367530659416380257908016e-32"
+    },
+    {
+     "at": {
+      "eta": "56.21052631578948",
+      "n_H": "1e+24",
+      "T": "300.0"
+     },
+     "inputs": {
+      "S": "0.00000504351977373506030916972889134"
+     },
+     "value": "2.28565002905015870299925464528e-33"
+    },
+    {
+     "at": {
+      "eta": "64.73684210526316",
+      "n_H": "1e+25",
+      "T": "500.0"
+     },
+     "inputs": {
+      "S": "0.00000437925131573093042559266957682"
+     },
+     "value": "5.52717337700066260940049731901e-33"
+    },
+    {
+     "at": {
+      "eta": "73.26315789473685",
+      "n_H": "1e+26",
+      "T": "700.0"
+     },
+     "inputs": {
+      "S": "0.00000386959706777948594373010352364"
+     },
+     "value": "1.6192497361840959848499961429e-32"
+    },
+    {
+     "at": {
+      "eta": "81.78947368421053",
+      "n_H": "1e+27",
+      "T": "900.0"
+     },
+     "inputs": {
+      "S": "0.00000346620277886038895864889081648"
+     },
+     "value": "5.23634971389789969043764047778e-32"
+    },
+    {
+     "at": {
+      "eta": "90.31578947368422",
+      "n_H": "1e+24",
+      "T": "300.0"
+     },
+     "inputs": {
+      "S": "0.00000313897384519175084398898965309"
+     },
+     "value": "1.42261320350398305615343186654e-33"
+    },
+    {
+     "at": {
+      "eta": "98.8421052631579",
+      "n_H": "1e+25",
+      "T": "500.0"
+     },
+     "inputs": {
+      "S": "0.0000028681997435298426271036812713"
+     },
+     "value": "3.62016912301721877030984441264e-33"
+    },
+    {
+     "at": {
+      "eta": "107.36842105263159",
+      "n_H": "1e+26",
+      "T": "700.0"
+     },
+     "inputs": {
+      "S": "0.00000264043094036717865600793860962"
+     },
+     "value": "1.10493001635265613566361058124e-32"
+    },
+    {
+     "at": {
+      "eta": "115.89473684210527",
+      "n_H": "1e+27",
+      "T": "900.0"
+     },
+     "inputs": {
+      "S": "0.00000244617580306496115446929486503"
+     },
+     "value": "3.69548366226806412709239029093e-32"
+    },
+    {
+     "at": {
+      "eta": "124.42105263157896",
+      "n_H": "1e+24",
+      "T": "300.0"
+     },
+     "inputs": {
+      "S": "0.00000227854446630670239657110469787"
+     },
+     "value": "1.03267474905889882744356908978e-33"
+    },
+    {
+     "at": {
+      "eta": "132.94736842105266",
+      "n_H": "1e+25",
+      "T": "500.0"
+     },
+     "inputs": {
+      "S": "0.00000213241453616351698046378760673"
+     },
+     "value": "2.69151346135360440926412910028e-33"
+    },
+    {
+     "at": {
+      "eta": "141.47368421052633",
+      "n_H": "1e+26",
+      "T": "700.0"
+     },
+     "inputs": {
+      "S": "0.00000200389848152866237759938174868"
+     },
+     "value": "8.38571420290494010092061060731e-33"
+    },
+    {
+     "at": {
+      "eta": "150.0",
+      "n_H": "1e+27",
+      "T": "900.0"
+     },
+     "inputs": {
+      "S": "0.00000188999267310492806441232332308"
+     },
+     "value": "2.8552708785740664878626809717e-32"
+    }
+   ]
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:87daa6aceb60785a00c8aa592a05252ea92ab6a4c33416e9908a17516804c8b7",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/8)*((3/8)*((11/72 + (1/3)*sqrt(3) - (1/2)*sqrt(2))*exp(2 - S*e/k_B)/((1 + 0.005*exp(4 - 2*S*e/k_B) + 0.20794*exp(2 - S*e/k_B))) + exp(S*e/k_B - 2) - (1/2)*(sqrt(2) - 1))*sqrt(pi)*(1 + tanh(4*(S*e/k_B - (1/2)*k_B/(S*e)))) + (9/4)*(S*e/k_B)^(3/2)*(1 + ((3/2)*k_B/(S*e) + 9/pi^2 - (3/2)*S*e/(pi^2*k_B))*exp((-1/3)*k_B*pi^2/(S*e)))*(1 - tanh(4*(S*e/k_B - (1/2)*k_B/(S*e))))*(1 - (189/128)*S^4*e^4/(pi^4*k_B^4) - (3/8)*S^2*e^2/(pi^2*k_B^2))*sqrt(3)/pi^3)^(2/3)*2^(2/3)*h^2*n_H^(2/3)/(pi^(2/3)*T*k_B)"
+   },
+   "latex": {
+    "target": "\\frac{{\\left(\\frac{3 \\left(\\frac{\\left(\\frac{11}{72} + \\frac{\\sqrt{3}}{3} - \\frac{\\sqrt{2}}{2}\\right) \\mathrm{e}^{2 - \\frac{S e}{k_{B}}}}{\\left(1 + 0.005 \\mathrm{e}^{4 - \\frac{2 S e}{k_{B}}} + 0.20794 \\mathrm{e}^{2 - \\frac{S e}{k_{B}}}\\right)} + \\mathrm{e}^{\\frac{S e}{k_{B}} - 2} - \\frac{\\left(\\sqrt{2} - 1\\right)}{2}\\right) \\sqrt{\\pi} \\left(1 + \\tanh\\left(4 \\left(\\frac{S e}{k_{B}} - \\frac{k_{B}}{2 S e}\\right)\\right)\\right)}{8} + \\frac{9 {\\left(\\frac{S e}{k_{B}}\\right)}^{\\frac{3}{2}} \\left(1 + \\left(\\frac{3 k_{B}}{2 S e} + \\frac{9}{{\\pi}^{2}} - \\frac{3 S e}{2 {\\pi}^{2} k_{B}}\\right) \\mathrm{e}^{-\\frac{k_{B} {\\pi}^{2}}{3 S e}}\\right) \\left(1 - \\tanh\\left(4 \\left(\\frac{S e}{k_{B}} - \\frac{k_{B}}{2 S e}\\right)\\right)\\right) \\left(1 - \\frac{189 {S}^{4} {e}^{4}}{128 {\\pi}^{4} {k_{B}}^{4}} - \\frac{3 {S}^{2} {e}^{2}}{8 {\\pi}^{2} {k_{B}}^{2}}\\right) \\sqrt{3}}{4 {\\pi}^{3}}\\right)}^{\\frac{2}{3}} {2}^{\\frac{2}{3}} {h}^{2} {n_{H}}^{\\frac{2}{3}}}{8 {\\pi}^{\\frac{2}{3}} T k_{B}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>m</mi><mi>S</mi></msub><mo>=</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mn>11</mn><mn>72</mn></mfrac><mo>+</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mn>0.005</mn><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>4</mn><mo>&#x2212;</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow><mo>+</mo><mrow><mn>0.20794</mn><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow></mrow><mo>)</mo></mrow></mrow></mfrac><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac><mo>&#x2212;</mo><mn>2</mn></mrow></msup><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><msqrt><mn>2</mn></msqrt><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant=\"normal\">tanh</mi><mrow><mo>(</mo><mrow><mrow><mn>4</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>8</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>9</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>9</mn></mrow><mrow><msup><mi>&#x3C0;</mi><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mn>2</mn></msup><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mfrac><mrow><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mn>2</mn></msup></mrow><mrow><mn>3</mn><mo>&#x2062;</mo><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow></mfrac></mrow></msup></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mrow><mi mathvariant=\"normal\">tanh</mi><mrow><mo>(</mo><mrow><mrow><mn>4</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><mn>189</mn><mo>&#x2062;</mo><msup><mi>S</mi><mn>4</mn></msup><mo>&#x2062;</mo><msup><mi>e</mi><mn>4</mn></msup></mrow><mrow><mn>128</mn><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mn>4</mn></msup><mo>&#x2062;</mo><msup><msub><mi>k</mi><mi>B</mi></msub><mn>4</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><msup><mi>S</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>e</mi><mn>2</mn></msup></mrow><mrow><mn>8</mn><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><msub><mi>k</mi><mi>B</mi></msub><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mn>3</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>2</mn><mfrac><mn>2</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mi>h</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><msub><mi>n</mi><mi>H</mi></msub><mfrac><mn>2</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>8</mn><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mfrac><mn>2</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(S, T, e, h, k_B, n_H):\n    return (mp.mpf(1)/8 * mp.power(((mp.mpf(3)/8 * ((mp.power((mp.mpf(1) + (mp.mpf(1)/200 * mp.exp((mp.mpf(4) + (mp.mpf(-2) * S * e * mp.power(k_B, mp.mpf(-1)))))) + (mp.mpf(10397)/50000 * mp.exp((mp.mpf(2) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1))))))), mp.mpf(-1)) * (mp.mpf(11)/72 + (mp.mpf(-1)/2 * mp.power(mp.mpf(2), mp.mpf(1)/2)) + (mp.mpf(1)/3 * mp.power(mp.mpf(3), mp.mpf(1)/2))) * mp.exp((mp.mpf(2) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1)))))) + (mp.mpf(-1)/2 * (mp.mpf(-1) + mp.power(mp.mpf(2), mp.mpf(1)/2))) + mp.exp((mp.mpf(-2) + (S * e * mp.power(k_B, mp.mpf(-1)))))) * mp.power(mp.pi, mp.mpf(1)/2) * (mp.mpf(1) + mp.tanh((mp.mpf(4) * ((mp.mpf(-1)/2 * k_B * mp.power(S, mp.mpf(-1)) * mp.power(e, mp.mpf(-1))) + (S * e * mp.power(k_B, mp.mpf(-1)))))))) + (mp.mpf(9)/4 * mp.power((S * e * mp.power(k_B, mp.mpf(-1))), mp.mpf(3)/2) * mp.power(mp.pi, mp.mpf(-3)) * (mp.mpf(1) + (((mp.mpf(-3)/2 * S * e * mp.power(mp.pi, mp.mpf(-2)) * mp.power(k_B, mp.mpf(-1))) + (mp.mpf(3)/2 * k_B * mp.power(S, mp.mpf(-1)) * mp.power(e, mp.mpf(-1))) + (mp.mpf(9) * mp.power(mp.pi, mp.mpf(-2)))) * mp.exp((mp.mpf(-1)/3 * k_B * mp.power(mp.pi, mp.mpf(2)) * mp.power(S, mp.mpf(-1)) * mp.power(e, mp.mpf(-1)))))) * (mp.mpf(1) + (mp.mpf(-1) * mp.tanh((mp.mpf(4) * ((mp.mpf(-1)/2 * k_B * mp.power(S, mp.mpf(-1)) * mp.power(e, mp.mpf(-1))) + (S * e * mp.power(k_B, mp.mpf(-1)))))))) * (mp.mpf(1) + (mp.mpf(-189)/128 * mp.power(mp.pi, mp.mpf(-4)) * mp.power(S, mp.mpf(4)) * mp.power(e, mp.mpf(4)) * mp.power(k_B, mp.mpf(-4))) + (mp.mpf(-3)/8 * mp.power(mp.pi, mp.mpf(-2)) * mp.power(S, mp.mpf(2)) * mp.power(e, mp.mpf(2)) * mp.power(k_B, mp.mpf(-2)))) * mp.power(mp.mpf(3), mp.mpf(1)/2))), mp.mpf(2)/3) * mp.power(mp.pi, mp.mpf(-2)/3) * mp.power(mp.mpf(2), mp.mpf(2)/3) * mp.power(T, mp.mpf(-1)) * mp.power(h, mp.mpf(2)) * mp.power(k_B, mp.mpf(-1)) * mp.power(n_H, mp.mpf(2)/3))\n"
+   },
+   "symbols": {
+    "S": {
+     "unit": "kg*m**2/(s**3*A*K)",
+     "meaning": "Seebeck coefficient (magnitude)"
+    },
+    "n_H": {
+     "unit": "1/m**3",
+     "meaning": "Hall carrier density"
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "temperature"
+    }
+   },
+   "constants": [
+    "e",
+    "h",
+    "k_B"
+   ],
+   "functions": {
+    "exp": "exp",
+    "tanh": "tanh"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 3.9712114877235675e-50
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "S": "0.00120642692143331969428358211541",
+      "n_H": "1e+24",
+      "T": "300.0"
+     },
+     "value": "3.53387724260263604334758886213e-28",
+     "exact": "3.53387724260263604334767455907e-28"
+    },
+    {
+     "at": {
+      "S": "0.000473005583175004443867761380116",
+      "n_H": "1e+25",
+      "T": "500.0"
+     },
+     "value": "3.36551970106787822870262394682e-30",
+     "exact": "3.36551970109578492533365067413e-30"
+    },
+    {
+     "at": {
+      "S": "0.0000552726392608251819779352967922",
+      "n_H": "1e+26",
+      "T": "700.0"
+     },
+     "value": "2.31437229577665259323675644119e-31",
+     "exact": "2.31362520252360639859639063232e-31"
+    },
+    {
+     "at": {
+      "S": "0.0000208776988408287479277542965396",
+      "n_H": "1e+27",
+      "T": "900.0"
+     },
+     "value": "3.14931503621999329161462894733e-31",
+     "exact": "3.14930213484257564623912196634e-31"
+    },
+    {
+     "at": {
+      "S": "0.0000128249502580441127717447745696",
+      "n_H": "1e+24",
+      "T": "300.0"
+     },
+     "value": "5.80929608788608956944679780617e-33",
+     "exact": "5.80929503715167208752901786231e-33"
+    },
+    {
+     "at": {
+      "S": "0.00000925511876004532141310111848684",
+      "n_H": "1e+25",
+      "T": "500.0"
+     },
+     "value": "1.16784753746523459122091748646e-32",
+     "exact": "1.16784750888413795405551457138e-32"
+    },
+    {
+     "at": {
+      "S": "0.00000723989128810355336070826247123",
+      "n_H": "1e+26",
+      "T": "700.0"
+     },
+     "value": "3.0291756461547712389814276496e-32",
+     "exact": "3.02917562944546686282937424467e-32"
+    },
+    {
+     "at": {
+      "S": "0.00000594534119023073332450028341807",
+      "n_H": "1e+27",
+      "T": "900.0"
+     },
+     "value": "8.98083676813428821979263541696e-32",
+     "exact": "8.9808367530659416380257908016e-32"
+    },
+    {
+     "at": {
+      "S": "0.00000504351977373506030916972889134",
+      "n_H": "1e+24",
+      "T": "300.0"
+     },
+     "value": "2.28565003047272246846457605794e-33",
+     "exact": "2.28565002905015870299925464528e-33"
+    },
+    {
+     "at": {
+      "S": "0.00000437925131573093042559266957682",
+      "n_H": "1e+25",
+      "T": "500.0"
+     },
+     "value": "5.52717337847058115623564238695e-33",
+     "exact": "5.52717337700066260940049731901e-33"
+    },
+    {
+     "at": {
+      "S": "0.00000386959706777948594373010352364",
+      "n_H": "1e+26",
+      "T": "700.0"
+     },
+     "value": "1.61924973638867093552337161459e-32",
+     "exact": "1.6192497361840959848499961429e-32"
+    },
+    {
+     "at": {
+      "S": "0.00000346620277886038895864889081648",
+      "n_H": "1e+27",
+      "T": "900.0"
+     },
+     "value": "5.23634971423917354913462908083e-32",
+     "exact": "5.23634971389789969043764047778e-32"
+    },
+    {
+     "at": {
+      "S": "0.00000313897384519175084398898965309",
+      "n_H": "1e+24",
+      "T": "300.0"
+     },
+     "value": "1.42261320355507252112945656017e-33",
+     "exact": "1.42261320350398305615343186655e-33"
+    },
+    {
+     "at": {
+      "S": "0.0000028681997435298426271036812713",
+      "n_H": "1e+25",
+      "T": "500.0"
+     },
+     "value": "3.62016912309282872463381015844e-33",
+     "exact": "3.62016912301721877030984441264e-33"
+    },
+    {
+     "at": {
+      "S": "0.00000264043094036717865600793860962",
+      "n_H": "1e+26",
+      "T": "700.0"
+     },
+     "value": "1.10493001636669485393427491487e-32",
+     "exact": "1.10493001635265613566361058124e-32"
+    },
+    {
+     "at": {
+      "S": "0.00000244617580306496115446929486503",
+      "n_H": "1e+27",
+      "T": "900.0"
+     },
+     "value": "3.69548366229773596866431685572e-32",
+     "exact": "3.69548366226806412709239029093e-32"
+    },
+    {
+     "at": {
+      "S": "0.00000227854446630670239657110469787",
+      "n_H": "1e+24",
+      "T": "300.0"
+     },
+     "value": "1.0326747490643125801303172684e-33",
+     "exact": "1.03267474905889882744356908978e-33"
+    },
+    {
+     "at": {
+      "S": "0.00000213241453616351698046378760673",
+      "n_H": "1e+25",
+      "T": "500.0"
+     },
+     "value": "2.69151346136308178635353676773e-33",
+     "exact": "2.69151346135360440926412910028e-33"
+    },
+    {
+     "at": {
+      "S": "0.00000200389848152866237759938174868",
+      "n_H": "1e+26",
+      "T": "700.0"
+     },
+     "value": "8.38571420292527072248630854043e-33",
+     "exact": "8.38571420290494010092061060731e-33"
+    },
+    {
+     "at": {
+      "S": "0.00000188999267310492806441232332308",
+      "n_H": "1e+27",
+      "T": "900.0"
+     },
+     "value": "2.85527087857893814110046824842e-32",
+     "exact": "2.8552708785740664878626809717e-32"
+    }
+   ]
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/seebeck-mass.json"
+ },
+ "target": {
+  "name": "m_S",
+  "unit": "kg",
+  "meaning": "Seebeck effective mass"
+ }
+}

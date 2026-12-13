@@ -1,0 +1,12 @@
+{
+ "id": "hall-factor",
+ "about": "Test fixture: only the constant values of the real pure-form file.",
+ "exact_definition": {
+  "constant_values": {
+   "k_B": "1.380649e-23",
+   "e": "1.602176634e-19"
+  }
+ },
+ "formulas_on_record": [],
+ "all_checks_passed": true
+}

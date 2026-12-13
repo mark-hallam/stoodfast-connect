@@ -1,0 +1,55 @@
+{
+ "id": "metals-lattice",
+ "title": "Heat conduction in metals, with the lattice",
+ "computes": "the heat conduction of a metal, electrons plus lattice",
+ "plain": "The same, with the heat carried by the crystal included. An open problem.",
+ "fields": [
+  "materials",
+  "thermodynamics"
+ ],
+ "exact_definition": {
+  "text": "No exact closed relation: an open question. The electrons give the Sommerfeld term; the lattice term is what is sought.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/metals_lattice.py",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "electron part",
+   "what": "Sommerfeld's law (see wiedemann-franz)",
+   "source": "Sommerfeld, 1928"
+  }
+ ],
+ "checked": null,
+ "published_values": [],
+ "defined_for": "",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "wiedemann-franz",
+   "to_title": "Heat and electricity in metals",
+   "kind": "formula",
+   "note": "the electron part of the heat conduction"
+  },
+  {
+   "type": "extends",
+   "direction": "in",
+   "to": "metals-magnetic",
+   "to_title": "Heat conduction in magnetic metals",
+   "kind": "formula",
+   "note": ""
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/metals-lattice.html",
+ "json": "https://stoodfast.com/formulas/metals-lattice.json",
+ "pure": null
+}

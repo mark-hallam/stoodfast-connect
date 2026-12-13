@@ -1,0 +1,11 @@
+{
+ "id": "kepler",
+ "about": "Test fixture: only the constant values of the real pure-form file.",
+ "exact_definition": {
+  "constant_values": {
+   "G": "6.67430e-11"
+  }
+ },
+ "formulas_on_record": [],
+ "all_checks_passed": true
+}

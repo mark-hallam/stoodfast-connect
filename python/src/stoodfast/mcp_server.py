@@ -1,0 +1,172 @@
+"""MCP server over stdio: the Stoodfast action layer as tools, for any MCP client.
+
+    uvx stoodfast-mcp                       (or: stoodfast mcp, python -m stoodfast.mcp_server)
+    Claude Code:    claude mcp add stoodfast -- uvx stoodfast-mcp
+    Claude Desktop, Cursor and others: {"mcpServers": {"stoodfast": {"command": "uvx", "args": ["stoodfast-mcp"]}}}
+
+Read-only. Standard library only: newline-delimited JSON-RPC 2.0 as the MCP stdio
+transport defines it. Tools, descriptions and input schemas come from the shared
+spec (data/actions.json), the same file the hosted HTTP server uses.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from typing import Optional
+
+from . import __version__, spec
+from .actions import Library
+
+PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
+MAX_LINE_BYTES = 1_000_000
+STATUS_URI = "stoodfast://status"
+
+
+def tool_definitions() -> list:
+    out = []
+    for a in spec.load()["actions"]:
+        out.append({
+            "name": a["name"], "title": a["title"], "description": a["description"],
+            "inputSchema": a["inputSchema"],
+            "annotations": {"title": a["title"], "readOnlyHint": True, "destructiveHint": False,
+                            "idempotentHint": True, "openWorldHint": True},
+        })
+    return out
+
+
+def resource_definitions() -> list:
+    out = [{"uri": r["uri"], "name": r["name"], "title": r["title"], "description": r["description"],
+            "mimeType": r["mimeType"]} for r in spec.load()["resources"]]
+    out.append({"uri": STATUS_URI, "name": "status", "title": "Connector state",
+                "description": "Where this server's data comes from: mode, snapshot and cache dates, counts, licence.",
+                "mimeType": "application/json"})
+    return out
+
+
+class Server:
+    def __init__(self, library: Optional[Library] = None):
+        self.library = library or Library()
+
+    # -- JSON-RPC -----------------------------------------------------------
+    @staticmethod
+    def _error(msg_id, code: int, message: str) -> dict:
+        return {"jsonrpc": "2.0", "id": msg_id, "error": {"code": code, "message": message}}
+
+    def handle(self, message) -> Optional[dict]:
+        """One JSON-RPC message in, one response out (None for a notification)."""
+        if not isinstance(message, dict) or message.get("jsonrpc") != "2.0":
+            return self._error(None, -32600, "not a JSON-RPC 2.0 message")
+        method, msg_id, params = message.get("method"), message.get("id"), message.get("params") or {}
+        if not isinstance(method, str):
+            return None if "id" not in message or "result" in message or "error" in message \
+                else self._error(msg_id, -32600, "missing method")
+        if "id" not in message:
+            return None                                          # notifications need no answer
+        if not isinstance(params, dict):
+            return self._error(msg_id, -32602, "params must be an object")
+        try:
+            result = self._dispatch(method, params)
+        except _RpcError as e:
+            return self._error(msg_id, e.code, e.message)
+        except Exception as e:                                   # never let a bug kill the session
+            return self._error(msg_id, -32603, f"internal error ({type(e).__name__})")
+        return {"jsonrpc": "2.0", "id": msg_id, "result": result}
+
+    def _dispatch(self, method: str, params: dict) -> dict:
+        if method == "initialize":
+            asked = params.get("protocolVersion")
+            version = asked if asked in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0]
+            server = spec.load()["server"]
+            return {"protocolVersion": version,
+                    "capabilities": {"tools": {"listChanged": False},
+                                     "resources": {"listChanged": False, "subscribe": False}},
+                    "serverInfo": {"name": server["name"], "title": server["title"], "version": __version__,
+                                   "websiteUrl": server["website"]},
+                    "instructions": server["instructions"]}
+        if method == "ping":
+            return {}
+        if method == "tools/list":
+            return {"tools": tool_definitions()}
+        if method == "tools/call":
+            name, args = params.get("name"), params.get("arguments") or {}
+            if not isinstance(name, str) or name not in {a["name"] for a in spec.load()["actions"]}:
+                raise _RpcError(-32602, f"unknown tool: {str(name)[:80]}")
+            if not isinstance(args, dict):
+                raise _RpcError(-32602, "arguments must be an object")
+            envelope = self.library.run(name, args)
+            return {"content": [{"type": "text", "text": json.dumps(envelope, ensure_ascii=False, separators=(",", ":"))}],
+                    "structuredContent": envelope, "isError": not envelope["ok"]}
+        if method == "resources/list":
+            return {"resources": resource_definitions()}
+        if method == "resources/templates/list":
+            return {"resourceTemplates": []}
+        if method == "resources/read":
+            uri = params.get("uri")
+            if uri == STATUS_URI:
+                return {"contents": [{"uri": uri, "mimeType": "application/json",
+                                      "text": json.dumps(self.library.info(), indent=1)}]}
+            for r in spec.load()["resources"]:
+                if r["uri"] == uri:
+                    try:
+                        doc = self.library.store.read(r["path"])
+                    except Exception as e:
+                        raise _RpcError(-32002, f"resource unavailable: {getattr(e, 'message', type(e).__name__)}")
+                    return {"contents": [{"uri": uri, "mimeType": r["mimeType"], "text": doc.text()}]}
+            raise _RpcError(-32002, f"resource not found: {str(uri)[:120]}")
+        raise _RpcError(-32601, f"method not found: {method[:80]}")
+
+    # -- stdio --------------------------------------------------------------
+    def serve(self, stdin=None, stdout=None) -> int:
+        stdin = stdin or sys.stdin.buffer
+        stdout = stdout or sys.stdout.buffer
+
+        def send(obj):
+            stdout.write(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8") + b"\n")
+            stdout.flush()
+        while True:
+            line = stdin.readline(MAX_LINE_BYTES + 1)
+            if not line:
+                return 0
+            if len(line) > MAX_LINE_BYTES:
+                while line and not line.endswith(b"\n"):          # discard the rest of the oversized line
+                    line = stdin.readline(MAX_LINE_BYTES)
+                send(self._error(None, -32600, f"message larger than {MAX_LINE_BYTES} bytes"))
+                continue
+            if not line.strip():
+                continue
+            try:
+                message = json.loads(line.decode("utf-8"))
+            except (ValueError, UnicodeDecodeError, RecursionError):
+                send(self._error(None, -32700, "parse error"))
+                continue
+            if isinstance(message, list):                         # JSON-RPC batch (older protocol versions)
+                replies = [r for r in (self.handle(m) for m in message[:50]) if r is not None]
+                if replies:
+                    send(replies)
+                continue
+            reply = self.handle(message)
+            if reply is not None:
+                send(reply)
+
+
+class _RpcError(Exception):
+    def __init__(self, code: int, message: str):
+        super().__init__(message)
+        self.code, self.message = code, message
+
+
+def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    if len(sys.argv) > 1 and sys.argv[1] == "--version":
+        print(f"stoodfast-mcp {__version__}")
+        return 0
+    try:
+        return Server().serve()
+    except KeyboardInterrupt:
+        return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

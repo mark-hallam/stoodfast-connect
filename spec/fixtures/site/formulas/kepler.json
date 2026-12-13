@@ -1,0 +1,795 @@
+{
+ "id": "kepler",
+ "title": "Planetary orbits",
+ "computes": "the period of an orbit",
+ "plain": "How long a planet takes to go round its star (a test problem with a known answer).",
+ "fields": [
+  "mechanics"
+ ],
+ "exact_definition": {
+  "text": "Newton's two-body problem: T = 2*pi*sqrt(a^3 / (G*(M + m))), exact for two point masses under Newtonian gravity, at any eccentricity.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/kepler.py",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": {
+  "id": "K1",
+  "fingerprint": "1712d4fc1a07ba34f06617a261f8e313aaac52952afacae9bd51ba4e0db5c64f",
+  "name": "Newton two-body law",
+  "expression": "2*pi*sqrt(a**3/(G*(M+m)))",
+  "largest_error": null,
+  "data_hash": "6179c5de7e8d344a89c51a7c15c003feb8a94fd520ebf3b14f1c81a6b68a9c73",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "agrees with measurements",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "agrees with measurements within their uncertainty",
+  "largest_error_text": "within the measurements' uncertainty",
+  "tuned_numbers": [],
+  "label": "",
+  "record": "https://stoodfast.com/records/kepler/K1-1712d4fc.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/kepler/17.jsonl",
+  "judged": "2026-12-07",
+  "referee": "0.2.0 (commit 8f7d95c)"
+ },
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "K1",
+   "fingerprint": "1712d4fc1a07ba34f06617a261f8e313aaac52952afacae9bd51ba4e0db5c64f",
+   "name": "Newton two-body law",
+   "expression": "2*pi*sqrt(a**3/(G*(M+m)))",
+   "largest_error": null,
+   "data_hash": "6179c5de7e8d344a89c51a7c15c003feb8a94fd520ebf3b14f1c81a6b68a9c73",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "agrees with measurements",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "agrees with measurements within their uncertainty",
+   "largest_error_text": "within the measurements' uncertainty",
+   "tuned_numbers": [],
+   "label": "",
+   "record": "https://stoodfast.com/records/kepler/K1-1712d4fc.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/kepler/17.jsonl",
+   "judged": "2026-12-07",
+   "referee": "0.2.0 (commit 8f7d95c)"
+  },
+  {
+   "id": "K8",
+   "fingerprint": "64fade8acf9d6fb4b5e06a75edc40b9f35556718855ed88d44121321bbc1baba",
+   "name": "Fitted prefactor",
+   "expression": "C*sqrt(a**3/(G*(M+m)))",
+   "largest_error": null,
+   "data_hash": "6179c5de7e8d344a89c51a7c15c003feb8a94fd520ebf3b14f1c81a6b68a9c73",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "agrees with measurements",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "agrees with measurements within their uncertainty",
+   "largest_error_text": "within the measurements' uncertainty",
+   "tuned_numbers": [
+    "C"
+   ],
+   "label": "",
+   "record": "https://stoodfast.com/records/kepler/K8-64fade8a.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/kepler/64.jsonl",
+   "judged": "2026-12-07",
+   "referee": "0.2.0 (commit 8f7d95c)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "derived",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Mechanics/Orbits.lean",
+    "theorems": [
+     "Stoodfast.Fields.Mechanics.kepler_spec",
+     "Stoodfast.Fields.Mechanics.kepler_orbit_exists",
+     "Stoodfast.Fields.Mechanics.kepler_spec_light_body",
+     "Stoodfast.Physics.Mechanics.circular_twoBody_iff_kepler",
+     "Stoodfast.Physics.Mechanics.kepler_third_law_circular"
+    ],
+    "kind": "derived",
+    "proved": "For two bodies under Newtonian gravity moving on circles about their centre of mass (Newton's second law for every coordinate of both bodies), the period 2*pi/|omega| equals 2*pi*sqrt(a^3/(G*(M + m))) with a the separation; conversely such an orbit exists. Light-body limit m -> 0 proved.",
+    "assumed": "Newton's laws and inverse-square gravity between point masses; circular orbits.",
+    "not_proved": "Elliptic orbits (there a is the semi-major axis); that circular orbits are the only ones."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "first law",
+   "what": "Kepler's third law, T^2 proportional to a^3, from observation",
+   "source": "Kepler, Harmonices Mundi, 1619"
+  },
+  {
+   "stage": "exact derivation",
+   "what": "the exact two-body form with the sum of the masses",
+   "source": "Newton, Principia, 1687"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "minor issues",
+  "status": null,
+  "cross_check": null,
+  "settled": null,
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/kepler.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "a": 149597870700.0,
+    "M": 1.98847e+30,
+    "m": 6.0457e+24
+   },
+   "value": 31558149.8,
+   "tolerance": 0.0003,
+   "source": "the sidereal year, 365.256363 days (IAU / JPL); Sun mass 1.98847e30 kg, Earth-Moon mass 6.0457e24 kg"
+  }
+ ],
+ "defined_for": "the period of an orbit",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "inverse-square-law",
+   "to_title": "Inverse-square force",
+   "kind": "piece",
+   "note": ""
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "bi-elliptic-transfer-delta-v",
+   "to_title": "Bi-elliptic transfer delta-v",
+   "kind": "formula",
+   "note": "Every burn is a difference of vis-viva speeds, v^2 = mu*(2/r - 1/a), on Keplerian ellipses"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "binary-mass-function-companion",
+   "to_title": "Companion mass from the spectroscopic binary mass function",
+   "kind": "formula",
+   "note": "the mass function is Kepler's third law written with the observed velocity semi-amplitude of one star"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "equation-of-time",
+   "to_title": "Equation of time",
+   "kind": "formula",
+   "note": "Keplerian elliptical orbit of the Earth"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "exponential-disk-rotation-curve",
+   "to_title": "Rotation curve of a thin exponential disk (Freeman disk)",
+   "kind": "formula",
+   "note": "For R >> R_d, v**2 -> G*M/R with M = 2*pi*Sigma0*R_d**2. The leading correction is a factor (1 + 9/(8*y**2)) with y = R/(2*R_d)."
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "gravitational-wave-chirp-coalescence-time",
+   "to_title": "Time to merger of a circular binary from its gravitational-wave frequency",
+   "kind": "formula",
+   "note": "Kepler's third law links the orbital separation to the gravitational-wave frequency"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "hohmann-transfer-delta-v",
+   "to_title": "Hohmann transfer delta-v",
+   "kind": "formula",
+   "note": "the transfer ellipse has semi-major axis (r1 + r2)/2 and its time follows Kepler's third law"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "kerr-isco-radius",
+   "to_title": "Innermost stable circular orbit of a spinning black hole",
+   "kind": "formula",
+   "note": "circular geodesics go to Keplerian orbits far outside the ISCO"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "lagrange-l1-distance",
+   "to_title": "Distance to the L1 Lagrange point",
+   "kind": "formula",
+   "note": "Both describe orbital mechanics in a two-body setting; this entry uses the circular angular speed in the rotating-frame force balance."
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "lambert-time-of-flight",
+   "to_title": "Lambert's time of flight between two orbit points",
+   "kind": "formula",
+   "note": "the transfer time scales as a**(3/2)/sqrt(mu), as in Kepler's third law"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "lane-emden-polytrope",
+   "to_title": "Mass inside a polytropic star (Lane-Emden, n = 1)",
+   "kind": "formula",
+   "note": "both rest on Newtonian gravity with the same constant G"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "nfw-circular-velocity",
+   "to_title": "Rotation curve of a Navarro-Frenk-White dark matter halo",
+   "kind": "formula",
+   "note": "outside the halo all the mass acts as a point, so v_c^2 = G M/r"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "peters-eccentric-inspiral-time",
+   "to_title": "Gravitational-wave merger time of an eccentric binary",
+   "kind": "formula",
+   "note": "the orbit is Keplerian; a0 follows from the period through Kepler's third law"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "schwarzschild-perihelion-precession",
+   "to_title": "Exact perihelion advance of a Schwarzschild orbit",
+   "kind": "formula",
+   "note": "as GM/(c^2 p) -> 0 the orbit closes (dphi -> 0) and the Newtonian Kepler ellipse is recovered"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "shakura-sunyaev-disk-temperature",
+   "to_title": "Effective temperature of a thin accretion disk",
+   "kind": "formula",
+   "note": "the disk gas moves on Keplerian orbits with Omega = sqrt(G*M/r**3)"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "shapiro-time-delay",
+   "to_title": "Shapiro radar echo delay",
+   "kind": "formula",
+   "note": "the delay scales with the mass parameter GM, which planetary orbits fix"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "top-hat-spherical-collapse",
+   "to_title": "Spherical top-hat collapse through the cycloid parameter",
+   "kind": "formula",
+   "note": "each shell moves on a degenerate Kepler ellipse; collapse time is half the radial orbital period"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "spherical-earth-ballistic-range",
+   "to_title": "Ballistic range on a spherical Earth",
+   "kind": "formula",
+   "note": "the trajectory is an arc of a Keplerian ellipse with a focus at the planet's centre"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "spherical-pendulum-apsidal-angle",
+   "to_title": "Apsidal angle of a spherical pendulum",
+   "kind": "formula",
+   "note": "The two closed-orbit cases (Bertrand's theorem) give apsidal angles of pi (Kepler) and pi/2 (isotropic oscillator, the small-amplitude limit here)."
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "rutherford-closest-approach",
+   "to_title": "Rutherford distance of closest approach at finite impact parameter",
+   "kind": "formula",
+   "note": "both are conic orbits in an inverse-square force; this one is the repulsive hyperbolic branch"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/kepler.html",
+ "json": "https://stoodfast.com/formulas/kepler.json",
+ "proven_error_bound": {
+  "proven": true,
+  "bound": 0.0,
+  "range": null,
+  "covers": null,
+  "fixed": null,
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "certified": "2026-12-11",
+  "reason": null,
+  "pieces": null
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:e250d72a4620c0ed317941b4d4c83a363ba05d419bf9b9efae02f1222a5aefd2",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "2*pi*sqrt(a^3/((M + m)*G))"
+   },
+   "latex": {
+    "target": "2 \\pi \\sqrt{\\frac{{a}^{3}}{\\left(M + m\\right) G}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><msqrt><mfrac><mrow><msup><mi>a</mi><mn>3</mn></msup></mrow><mrow><mrow><mo>(</mo><mrow><mi>M</mi><mo>+</mo><mi>m</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mi>G</mi></mrow></mfrac></msqrt></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(G, M, a, m):\n    return (mp.mpf(2) * mp.pi * mp.power((mp.power((M + m), mp.mpf(-1)) * mp.power(G, mp.mpf(-1)) * mp.power(a, mp.mpf(3))), mp.mpf(1)/2))\n"
+   },
+   "symbols": {
+    "a": {
+     "unit": "m",
+     "meaning": "semi-major axis",
+     "range": [
+      100000000.0,
+      10000000000000.0
+     ]
+    },
+    "M": {
+     "unit": "kg",
+     "meaning": "central mass",
+     "range": [
+      1e+24,
+      2e+30
+     ]
+    },
+    "m": {
+     "unit": "kg",
+     "meaning": "orbiting mass",
+     "range": [
+      1e+18,
+      1e+24
+     ]
+    }
+   },
+   "constants": [
+    "G"
+   ],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.6343789388084038e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "a": "100000000.0",
+      "M": "1e+24",
+      "m": "1e+18"
+     },
+     "value": "769089.335652610613028854935477"
+    },
+    {
+     "at": {
+      "a": "183298071.08324376",
+      "M": "1.2599210498948766e+26",
+      "m": "1e+20"
+     },
+     "value": "170036.442599230653168963912083"
+    },
+    {
+     "at": {
+      "a": "335981828.6283788",
+      "M": "1.5874010519681954e+28",
+      "m": "1e+22"
+     },
+     "value": "37593.0205455532557139471617734"
+    },
+    {
+     "at": {
+      "a": "615848211.0660255",
+      "M": "2e+30",
+      "m": "1e+24"
+     },
+     "value": "8311.36636515134742960747401866"
+    },
+    {
+     "at": {
+      "a": "1128837891.6846883",
+      "M": "1e+24",
+      "m": "1e+18"
+     },
+     "value": "29169175.7912643610572040034624"
+    },
+    {
+     "at": {
+      "a": "2069138081.1147902",
+      "M": "1.2599210498948766e+26",
+      "m": "1e+20"
+     },
+     "value": "6448955.47913108710233475223737"
+    },
+    {
+     "at": {
+      "a": "3792690190.7322536",
+      "M": "1.5874010519681954e+28",
+      "m": "1e+22"
+     },
+     "value": "1425786.80263115597901063346765"
+    },
+    {
+     "at": {
+      "a": "6951927961.775591",
+      "M": "2e+30",
+      "m": "1e+24"
+     },
+     "value": "315224.376846914328635718820244"
+    },
+    {
+     "at": {
+      "a": "12742749857.03132",
+      "M": "1e+24",
+      "m": "1e+18"
+     },
+     "value": "1106296468.9527283102960506523"
+    },
+    {
+     "at": {
+      "a": "23357214690.901215",
+      "M": "1.2599210498948766e+26",
+      "m": "1e+20"
+     },
+     "value": "244588901.861694465984893633323"
+    },
+    {
+     "at": {
+      "a": "42813323987.193954",
+      "M": "1.5874010519681954e+28",
+      "m": "1e+22"
+     },
+     "value": "54075676.204146779379965705329"
+    },
+    {
+     "at": {
+      "a": "78475997035.14622",
+      "M": "2e+30",
+      "m": "1e+24"
+     },
+     "value": "11955484.0194698418552883267575"
+    },
+    {
+     "at": {
+      "a": "143844988828.7666",
+      "M": "1e+24",
+      "m": "1e+18"
+     },
+     "value": "41958397658.3875991203859680249"
+    },
+    {
+     "at": {
+      "a": "263665089873.03555",
+      "M": "1.2599210498948766e+26",
+      "m": "1e+20"
+     },
+     "value": "9276499288.52820529302521034233"
+    },
+    {
+     "at": {
+      "a": "483293023857.17523",
+      "M": "1.5874010519681954e+28",
+      "m": "1e+22"
+     },
+     "value": "2050922866.96680658755860143954"
+    },
+    {
+     "at": {
+      "a": "885866790410.0833",
+      "M": "2e+30",
+      "m": "1e+24"
+     },
+     "value": "453434469.660993999350372565192"
+    },
+    {
+     "at": {
+      "a": "1623776739188.7175",
+      "M": "1e+24",
+      "m": "1e+18"
+     },
+     "value": "1591352032178.08483226383807231"
+    },
+    {
+     "at": {
+      "a": "2976351441631.313",
+      "M": "1.2599210498948766e+26",
+      "m": "1e+20"
+     },
+     "value": "351828878559.355792062618939014"
+    },
+    {
+     "at": {
+      "a": "5455594781168.515",
+      "M": "1.5874010519681954e+28",
+      "m": "1e+22"
+     },
+     "value": "77785150394.9346240319977115509"
+    },
+    {
+     "at": {
+      "a": "10000000000000.0",
+      "M": "2e+30",
+      "m": "1e+24"
+     },
+     "value": "17197364652.2312999606381578616"
+    }
+   ]
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:e250d72a4620c0ed317941b4d4c83a363ba05d419bf9b9efae02f1222a5aefd2",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "2*pi*sqrt(a^3/((M + m)*G))"
+   },
+   "latex": {
+    "target": "2 \\pi \\sqrt{\\frac{{a}^{3}}{\\left(M + m\\right) G}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><msqrt><mfrac><mrow><msup><mi>a</mi><mn>3</mn></msup></mrow><mrow><mrow><mo>(</mo><mrow><mi>M</mi><mo>+</mo><mi>m</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mi>G</mi></mrow></mfrac></msqrt></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(G, M, a, m):\n    return (mp.mpf(2) * mp.pi * mp.power((mp.power((M + m), mp.mpf(-1)) * mp.power(G, mp.mpf(-1)) * mp.power(a, mp.mpf(3))), mp.mpf(1)/2))\n"
+   },
+   "symbols": {
+    "a": {
+     "unit": "m",
+     "meaning": "semi-major axis"
+    },
+    "M": {
+     "unit": "kg",
+     "meaning": "central mass"
+    },
+    "m": {
+     "unit": "kg",
+     "meaning": "orbiting mass"
+    }
+   },
+   "constants": [
+    "G"
+   ],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.6343789388084038e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "a": "100000000.0",
+      "M": "1e+24",
+      "m": "1e+18"
+     },
+     "value": "769089.335652610613028854935477",
+     "exact": "769089.335652610613028854935477"
+    },
+    {
+     "at": {
+      "a": "183298071.08324376",
+      "M": "1.2599210498948766e+26",
+      "m": "1e+20"
+     },
+     "value": "170036.442599230653168963912083",
+     "exact": "170036.442599230653168963912083"
+    },
+    {
+     "at": {
+      "a": "335981828.6283788",
+      "M": "1.5874010519681954e+28",
+      "m": "1e+22"
+     },
+     "value": "37593.0205455532557139471617734",
+     "exact": "37593.0205455532557139471617734"
+    },
+    {
+     "at": {
+      "a": "615848211.0660255",
+      "M": "2e+30",
+      "m": "1e+24"
+     },
+     "value": "8311.36636515134742960747401866",
+     "exact": "8311.36636515134742960747401866"
+    },
+    {
+     "at": {
+      "a": "1128837891.6846883",
+      "M": "1e+24",
+      "m": "1e+18"
+     },
+     "value": "29169175.7912643610572040034624",
+     "exact": "29169175.7912643610572040034624"
+    },
+    {
+     "at": {
+      "a": "2069138081.1147902",
+      "M": "1.2599210498948766e+26",
+      "m": "1e+20"
+     },
+     "value": "6448955.47913108710233475223737",
+     "exact": "6448955.47913108710233475223737"
+    },
+    {
+     "at": {
+      "a": "3792690190.7322536",
+      "M": "1.5874010519681954e+28",
+      "m": "1e+22"
+     },
+     "value": "1425786.80263115597901063346765",
+     "exact": "1425786.80263115597901063346765"
+    },
+    {
+     "at": {
+      "a": "6951927961.775591",
+      "M": "2e+30",
+      "m": "1e+24"
+     },
+     "value": "315224.376846914328635718820244",
+     "exact": "315224.376846914328635718820244"
+    },
+    {
+     "at": {
+      "a": "12742749857.03132",
+      "M": "1e+24",
+      "m": "1e+18"
+     },
+     "value": "1106296468.9527283102960506523",
+     "exact": "1106296468.9527283102960506523"
+    },
+    {
+     "at": {
+      "a": "23357214690.901215",
+      "M": "1.2599210498948766e+26",
+      "m": "1e+20"
+     },
+     "value": "244588901.861694465984893633323",
+     "exact": "244588901.861694465984893633323"
+    },
+    {
+     "at": {
+      "a": "42813323987.193954",
+      "M": "1.5874010519681954e+28",
+      "m": "1e+22"
+     },
+     "value": "54075676.204146779379965705329",
+     "exact": "54075676.204146779379965705329"
+    },
+    {
+     "at": {
+      "a": "78475997035.14622",
+      "M": "2e+30",
+      "m": "1e+24"
+     },
+     "value": "11955484.0194698418552883267575",
+     "exact": "11955484.0194698418552883267575"
+    },
+    {
+     "at": {
+      "a": "143844988828.7666",
+      "M": "1e+24",
+      "m": "1e+18"
+     },
+     "value": "41958397658.3875991203859680249",
+     "exact": "41958397658.3875991203859680249"
+    },
+    {
+     "at": {
+      "a": "263665089873.03555",
+      "M": "1.2599210498948766e+26",
+      "m": "1e+20"
+     },
+     "value": "9276499288.52820529302521034233",
+     "exact": "9276499288.52820529302521034233"
+    },
+    {
+     "at": {
+      "a": "483293023857.17523",
+      "M": "1.5874010519681954e+28",
+      "m": "1e+22"
+     },
+     "value": "2050922866.96680658755860143954",
+     "exact": "2050922866.96680658755860143954"
+    },
+    {
+     "at": {
+      "a": "885866790410.0833",
+      "M": "2e+30",
+      "m": "1e+24"
+     },
+     "value": "453434469.660993999350372565192",
+     "exact": "453434469.660993999350372565192"
+    },
+    {
+     "at": {
+      "a": "1623776739188.7175",
+      "M": "1e+24",
+      "m": "1e+18"
+     },
+     "value": "1591352032178.08483226383807231",
+     "exact": "1591352032178.08483226383807231"
+    },
+    {
+     "at": {
+      "a": "2976351441631.313",
+      "M": "1.2599210498948766e+26",
+      "m": "1e+20"
+     },
+     "value": "351828878559.355792062618939014",
+     "exact": "351828878559.355792062618939014"
+    },
+    {
+     "at": {
+      "a": "5455594781168.515",
+      "M": "1.5874010519681954e+28",
+      "m": "1e+22"
+     },
+     "value": "77785150394.9346240319977115509",
+     "exact": "77785150394.9346240319977115509"
+    },
+    {
+     "at": {
+      "a": "10000000000000.0",
+      "M": "2e+30",
+      "m": "1e+24"
+     },
+     "value": "17197364652.2312999606381578616",
+     "exact": "17197364652.2312999606381578616"
+    }
+   ]
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/kepler.json"
+ },
+ "target": {
+  "name": "T",
+  "unit": "s",
+  "meaning": "orbital period"
+ }
+}

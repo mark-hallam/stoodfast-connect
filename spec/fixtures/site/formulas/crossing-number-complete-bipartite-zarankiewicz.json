@@ -1,0 +1,323 @@
+{
+ "id": "crossing-number-complete-bipartite-zarankiewicz",
+ "title": "Zarankiewicz's formula for the crossing number of the complete bipartite graph (equality reported by OpenAI)",
+ "computes": "Zarankiewicz's formula Z(m, n) = floor(m/2) floor((m-1)/2) floor(n/2) floor((n-1)/2): a proven upper bound on the fewest crossings in any drawing of the complete bipartite graph K_{m,n}, equal to that number in every case proven (the smaller side at most 6, and K_{7,7} to K_{7,10}, K_{8,8} to K_{8,10}); equality for all m, n is reported by OpenAI and not independently confirmed",
+ "plain": "",
+ "fields": [
+  "mathematics"
+ ],
+ "exact_definition": {
+  "text": "Zc = (((m) - 1)^2 - (1 + cos(pi*m))/2)/4*(((n) - 1)^2 - (1 + cos(pi*n))/2)/4",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mathematics/crossing-number-complete-bipartite-zarankiewicz.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "conjecture",
+   "what": "the drawing and the formula",
+   "source": "K. Zarankiewicz, On a problem of P. Turan concerning graphs, Fund. Math. 41 (1954) 137-145"
+  },
+  {
+   "stage": "proven cases",
+   "what": "min(m, n) <= 6; K_{7,7..10}, K_{8,8..10}",
+   "source": "Kleitman 1970; Woodall 1993"
+  },
+  {
+   "stage": "reported",
+   "what": "equality for all positive m, n, with Lean code",
+   "source": "OpenAI, The crossing number of complete bipartite graphs, preprint 23 September 2026 (github.com/openai/math)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-fable-5-2)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "Zarankiewicz's drawing gives cr(K_{m,n}) ≤ Z(m,n) = ⌊m/2⌋⌊(m-1)/2⌋⌊n/2⌋⌊(n-1)/2⌋ (equivalently m(m-2)n(n-2)/16, (m-1)^2 m(m-2)/16, or (m-1)^2(n-1)^2/16 according as both sides are even, one is odd, or both are odd), so Z(m,n) ∼ (mn)^2/16. Equality is Kleitman's theorem for min(m,n) ≤ 6 (J. Combin. Theory 9 (1970) 315–323) and Woodall's for K_{7,7}–K_{7,10} and K_{8,8}–K_{8,10} (J. Graph Theory 17 (1993) 657–671). Settled values: cr(K_{3,3})=1, cr(K_{5,5})=16, cr(K_{6,8})=72, cr(K_{7,7})=81. K. Zarankiewicz, Fund. Math. 41 (1954) 137–145; the 1954 equality proof is incomplete (gap found by Ringel and Kainen). The general equality remains the Zarankiewicz crossing-number conjecture."
+ },
+ "published_values": [
+  {
+   "at": {
+    "m": 3,
+    "n": 3
+   },
+   "value": 1,
+   "tolerance": 1e-09,
+   "source": "cr(K_{3,3}) = 1 (classical); D. J. Kleitman, The crossing number of K_{5,n}, J. Combin. Theory 9 (1970) 315-323, proves the formula for min(m, n) <= 6"
+  },
+  {
+   "at": {
+    "m": 5,
+    "n": 5
+   },
+   "value": 16,
+   "tolerance": 1e-09,
+   "source": "cr(K_{5,5}) = 16 (Kleitman 1970)"
+  },
+  {
+   "at": {
+    "m": 6,
+    "n": 8
+   },
+   "value": 72,
+   "tolerance": 1e-09,
+   "source": "cr(K_{6,8}) = 72 (Kleitman 1970)"
+  },
+  {
+   "at": {
+    "m": 7,
+    "n": 7
+   },
+   "value": 81,
+   "tolerance": 1e-09,
+   "source": "cr(K_{7,7}) = 81 (D. R. Woodall, Cyclic-order graphs and Zarankiewicz's crossing-number conjecture, J. Graph Theory 17 (1993) 657-671)"
+  }
+ ],
+ "defined_for": "Zarankiewicz's formula Z(m, n) = floor(m/2) floor((m-1)/2) floor(n/2) floor((n-1)/2): a proven upper bound on the fewest crossings in any drawing of the complete bipartite graph K_{m,n}, equal to that number in every case proven (the smaller side at most 6, and K_{7,7} to K_{7,10}, K_{8,8} to K_{8,10}); equality for all m, n is reported by OpenAI and not independently confirmed",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "crossing-number-complete-graph-hill",
+   "to_title": "Hill's formula for the crossing number of the complete graph (equality reported by OpenAI)",
+   "kind": "formula",
+   "note": "both are products of floor(k/2) floor((k-1)/2)"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.html",
+ "json": "https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.json",
+ "provenance": {
+  "claim_status": "machine-checked by Stoodfast, awaiting outside review",
+  "lab": "OpenAI",
+  "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/165.md",
+  "note": "Zarankiewicz's formula is a proven upper bound and exact in the small cases settled; that it is exact for all m and n is OpenAI's report.",
+  "lean": {
+   "present": true,
+   "covers": "the Lean statement says a drawing with Z(m, n) crossings exists and no drawing has fewer, for all positive m, n",
+   "statement_file": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/BipartiteCrossing.lean",
+   "compiled_by_stoodfast": "Stoodfast compiled this Lean proof on 14 December 2026 (Lean 4.34.1, Mathlib d13f23b7): it builds, the theorem it proves is identical to the one in the lab's statement file (every definition included), and it rests only on Lean's three standard axioms. A second proof checker was not run."
+  }
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:d9df949c6f9f12b4354bfb33512bd14b7e1d44e5efdd76606f88890738e34a26",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/16)*((m - 1)^2 - (1/2)*(1 + cos(pi*m)))*((n - 1)^2 - (1/2)*(1 + cos(pi*n)))"
+   },
+   "latex": {
+    "target": "\\frac{\\left({\\left(m - 1\\right)}^{2} - \\frac{\\left(1 + \\cos\\left(\\pi m\\right)\\right)}{2}\\right) \\left({\\left(n - 1\\right)}^{2} - \\frac{\\left(1 + \\cos\\left(\\pi n\\right)\\right)}{2}\\right)}{16}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>Zc</mi><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><msup><mrow><mo>(</mo><mrow><mi>m</mi><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant=\"normal\">cos</mi><mrow><mo>(</mo><mrow><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><mi>m</mi></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><msup><mrow><mo>(</mo><mrow><mi>n</mi><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant=\"normal\">cos</mi><mrow><mo>(</mo><mrow><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><mi>n</mi></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mn>16</mn></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(m, n):\n    return (mp.mpf(1)/16 * (mp.power((mp.mpf(-1) + m), mp.mpf(2)) + (mp.mpf(-1)/2 * (mp.mpf(1) + mp.cos((mp.pi * m))))) * (mp.power((mp.mpf(-1) + n), mp.mpf(2)) + (mp.mpf(-1)/2 * (mp.mpf(1) + mp.cos((mp.pi * n))))))\n"
+   },
+   "symbols": {
+    "m": {
+     "unit": "1",
+     "meaning": "vertices on one side, a positive integer",
+     "range": [
+      3,
+      11
+     ]
+    },
+    "n": {
+     "unit": "1",
+     "meaning": "vertices on the other side, a positive integer",
+     "range": [
+      3,
+      12
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "cos": "cos"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.6472041195124966e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "m": "3.0",
+      "n": "3.0"
+     },
+     "value": "1.0"
+    },
+    {
+     "at": {
+      "m": "3.4210526315789473",
+      "n": "6.0"
+     },
+     "value": "8.22635788266861863589723271194"
+    },
+    {
+     "at": {
+      "m": "3.8421052631578947",
+      "n": "9.0"
+     },
+     "value": "28.5513018050662453108808861235"
+    },
+    {
+     "at": {
+      "m": "4.2631578947368425",
+      "n": "12.0"
+     },
+     "value": "73.5716899512788387762702029145"
+    },
+    {
+     "at": {
+      "m": "4.684210526315789",
+      "n": "3.0"
+     },
+     "value": "3.33672032031931977687855369495"
+    },
+    {
+     "at": {
+      "m": "5.105263157894736",
+      "n": "6.0"
+     },
+     "value": "25.2391413246272700838415789712"
+    },
+    {
+     "at": {
+      "m": "5.526315789473684",
+      "n": "9.0"
+     },
+     "value": "79.784979813210455804558031849"
+    },
+    {
+     "at": {
+      "m": "5.947368421052632",
+      "n": "12.0"
+     },
+     "value": "176.124552314455877851490880603"
+    },
+    {
+     "at": {
+      "m": "6.368421052631579",
+      "n": "3.0"
+     },
+     "value": "7.02977422150286578328536891237"
+    },
+    {
+     "at": {
+      "m": "6.789473684210526",
+      "n": "6.0"
+     },
+     "value": "50.1188636922965903648040164366"
+    },
+    {
+     "at": {
+      "m": "7.2105263157894735",
+      "n": "9.0"
+     },
+     "value": "153.860829495247070116516691132"
+    },
+    {
+     "at": {
+      "m": "7.631578947368421",
+      "n": "12.0"
+     },
+     "value": "324.577437171401796629532761271"
+    },
+    {
+     "at": {
+      "m": "8.052631578947368",
+      "n": "3.0"
+     },
+     "value": "12.1866078841660714385011113251"
+    },
+    {
+     "at": {
+      "m": "8.473684210526315",
+      "n": "6.0"
+     },
+     "value": "82.9719990089012723968865264421"
+    },
+    {
+     "at": {
+      "m": "8.894736842105264",
+      "n": "9.0"
+     },
+     "value": "249.199113707778037233132254162"
+    },
+    {
+     "at": {
+      "m": "9.31578947368421",
+      "n": "12.0"
+     },
+     "value": "516.943714872737504871842457798"
+    },
+    {
+     "at": {
+      "m": "9.736842105263158",
+      "n": "3.0"
+     },
+     "value": "18.8734422966215730838108938372"
+    },
+    {
+     "at": {
+      "m": "10.157894736842104",
+      "n": "6.0"
+     },
+     "value": "124.390948703215607750570340216"
+    },
+    {
+     "at": {
+      "m": "10.578947368421051",
+      "n": "9.0"
+     },
+     "value": "365.515901722203927695947808386"
+    },
+    {
+     "at": {
+      "m": "11.0",
+      "n": "12.0"
+     },
+     "value": "750.0"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/crossing-number-complete-bipartite-zarankiewicz.json"
+ },
+ "target": {
+  "name": "Zc",
+  "unit": "1",
+  "meaning": "Zarankiewicz's number of crossings"
+ }
+}

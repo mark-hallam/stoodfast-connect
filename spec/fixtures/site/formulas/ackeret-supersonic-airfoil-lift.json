@@ -1,0 +1,328 @@
+{
+ "id": "ackeret-supersonic-airfoil-lift",
+ "title": "Ackeret supersonic airfoil lift",
+ "computes": "the section lift coefficient of a thin airfoil in linearized supersonic flow",
+ "plain": "",
+ "fields": [
+  "fluids"
+ ],
+ "exact_definition": {
+  "text": "c_l = 4*alpha/sqrt(Ma**2-1)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/ackeret-supersonic-airfoil-lift.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Ackeret flat-plate lift",
+  "expression": "4*alpha/sqrt(Ma**2-1)",
+  "source": "J. Ackeret, Z. Flugtech. Motorluftschiffahrt 16, 72 (1925)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "exact derivation",
+   "what": "first-order lift of a thin airfoil from the Mach-wave pressure coefficient 2*theta/sqrt(Ma**2-1); camber and thickness integrate to zero lift and only the angle of attack remains",
+   "source": "J. Ackeret, Z. Flugtech. Motorluftschiffahrt 16, 72 (1925)"
+  },
+  {
+   "stage": "equivalent linearization",
+   "what": "the weak oblique shock and the Prandtl-Meyer expansion have the same first-order pressure slope, so both faces of a flat plate give c_l = 4*alpha/sqrt(Ma**2-1)",
+   "source": "H. W. Liepmann and A. Roshko, Elements of Gasdynamics, Wiley (1957)"
+  },
+  {
+   "stage": "second-order extension",
+   "what": "Busemann's quadratic pressure term is the same on the upper and lower faces of a flat plate, so it cancels in the lift and the Ackeret lift is unchanged",
+   "source": "A. Busemann, Luftfahrtforschung 12, 210 (1935)"
+  }
+ ],
+ "checked": {
+  "author": "cursor-cli (grok-4.7-medium)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "minor issues",
+  "reference": "J. Ackeret, Z. Flugtech. Motorluftschiffahrt 16, 72 (1925); H. W. Liepmann and A. Roshko, Elements of Gasdynamics, Wiley (1957), Ch. 4"
+ },
+ "published_values": [
+  {
+   "at": {
+    "alpha": 0.15,
+    "Ma": 1.25
+   },
+   "value": 0.8,
+   "tolerance": 1e-12,
+   "source": "to trace"
+  },
+  {
+   "at": {
+    "alpha": 0.1,
+    "Ma": 2
+   },
+   "value": 0.23094010767585033,
+   "tolerance": 1e-09,
+   "source": "to trace"
+  }
+ ],
+ "defined_for": "the section lift coefficient of a thin airfoil in linearized supersonic flow",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "prandtl-meyer-expansion-angle",
+   "to_title": "Prandtl–Meyer expansion function",
+   "kind": "formula",
+   "note": "the expansion face uses the small-angle slope of the Prandtl-Meyer turning relation"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "oblique-shock-wave-angle",
+   "to_title": "Oblique shock wave angle (θ–β–M relation)",
+   "kind": "formula",
+   "note": "the compression face uses the same first-order slope of the weak oblique shock"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "joukowski-airfoil-lift",
+   "to_title": "Lift coefficient of a Joukowski airfoil",
+   "kind": "formula",
+   "note": "incompressible thin-airfoil lift is 2*pi*alpha; this is the supersonic linear replacement"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "prandtl-glauert-compressibility-correction",
+   "to_title": "Prandtl-Glauert compressibility rule",
+   "kind": "formula",
+   "note": "subsonic lift scales as 1/sqrt(1-Ma**2); supersonic linear lift scales as 1/sqrt(Ma**2-1)"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "prandtl-lifting-line-lift-slope",
+   "to_title": "Prandtl lifting-line lift-curve slope",
+   "kind": "formula",
+   "note": "supersonic counterpart to subsonic airfoil lift-curve slope"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/ackeret-supersonic-airfoil-lift.html",
+ "json": "https://stoodfast.com/formulas/ackeret-supersonic-airfoil-lift.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:ac308c53d9a1d75745c9d0036ad8282df79970427e57b7bcf49af9e912db6a92",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "4*alpha/sqrt(Ma^2 - 1)"
+   },
+   "latex": {
+    "target": "\\frac{4 \\alpha}{\\sqrt{{\\mathrm{Ma}}^{2} - 1}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>c</mi><mi>l</mi></msub><mo>=</mo><mfrac><mrow><mn>4</mn><mo>&#x2062;</mo><mi>&alpha;</mi></mrow><mrow><msqrt><mrow><msup><mi>Ma</mi><mn>2</mn></msup><mo>&#x2212;</mo><mn>1</mn></mrow></msqrt></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(Ma, alpha):\n    return (mp.mpf(4) * alpha * mp.power((mp.mpf(-1) + mp.power(Ma, mp.mpf(2))), mp.mpf(-1)/2))\n"
+   },
+   "symbols": {
+    "alpha": {
+     "unit": "1",
+     "meaning": "angle of attack in radians",
+     "range": [
+      0.02,
+      0.2
+     ]
+    },
+    "Ma": {
+     "unit": "1",
+     "meaning": "freestream Mach number",
+     "range": [
+      1.2,
+      4
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.6043417770106117e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "alpha": "0.02",
+      "Ma": "1.2"
+     },
+     "value": "0.120604537831105466176358533739"
+    },
+    {
+     "at": {
+      "alpha": "0.02947368421052632",
+      "Ma": "2.1333333333333333"
+     },
+     "value": "0.0625622395419862196448920717992"
+    },
+    {
+     "at": {
+      "alpha": "0.03894736842105263",
+      "Ma": "3.0666666666666664"
+     },
+     "value": "0.0537382605577141172878235554997"
+    },
+    {
+     "at": {
+      "alpha": "0.04842105263157895",
+      "Ma": "4.0"
+     },
+     "value": "0.0500090481194501555321200323122"
+    },
+    {
+     "at": {
+      "alpha": "0.05789473684210526",
+      "Ma": "1.2"
+     },
+     "value": "0.349118398984778971126618346272"
+    },
+    {
+     "at": {
+      "alpha": "0.06736842105263158",
+      "Ma": "2.1333333333333333"
+     },
+     "value": "0.142999404667397056641095941907"
+    },
+    {
+     "at": {
+      "alpha": "0.0768421052631579",
+      "Ma": "3.0666666666666664"
+     },
+     "value": "0.106024135694949485516790765643"
+    },
+    {
+     "at": {
+      "alpha": "0.08631578947368422",
+      "Ma": "4.0"
+     },
+     "value": "0.0891465640390198518178558944462"
+    },
+    {
+     "at": {
+      "alpha": "0.09578947368421054",
+      "Ma": "1.2"
+     },
+     "value": "0.577632260138452538841535084291"
+    },
+    {
+     "at": {
+      "alpha": "0.10526315789473685",
+      "Ma": "2.1333333333333333"
+     },
+     "value": "0.223436569792807923094950200874"
+    },
+    {
+     "at": {
+      "alpha": "0.11473684210526316",
+      "Ma": "3.0666666666666664"
+     },
+     "value": "0.158310010832184834597656129248"
+    },
+    {
+     "at": {
+      "alpha": "0.12421052631578948",
+      "Ma": "4.0"
+     },
+     "value": "0.128284079958589533770674140083"
+    },
+    {
+     "at": {
+      "alpha": "0.1336842105263158",
+      "Ma": "1.2"
+     },
+     "value": "0.806146121292126022870242588329"
+    },
+    {
+     "at": {
+      "alpha": "0.14315789473684212",
+      "Ma": "2.1333333333333333"
+     },
+     "value": "0.303873734918218789548804459842"
+    },
+    {
+     "at": {
+      "alpha": "0.15263157894736842",
+      "Ma": "3.0666666666666664"
+     },
+     "value": "0.210595885969420183678521492852"
+    },
+    {
+     "at": {
+      "alpha": "0.16210526315789472",
+      "Ma": "4.0"
+     },
+     "value": "0.167421595878159201390574769222"
+    },
+    {
+     "at": {
+      "alpha": "0.17157894736842105",
+      "Ma": "1.2"
+     },
+     "value": "1.03465998244579950689895009237"
+    },
+    {
+     "at": {
+      "alpha": "0.18105263157894738",
+      "Ma": "2.1333333333333333"
+     },
+     "value": "0.384310900043629626545008329949"
+    },
+    {
+     "at": {
+      "alpha": "0.19052631578947368",
+      "Ma": "3.0666666666666664"
+     },
+     "value": "0.262881761106655532759386856456"
+    },
+    {
+     "at": {
+      "alpha": "0.2",
+      "Ma": "4.0"
+     },
+     "value": "0.206559111797728912009228247853"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/ackeret-supersonic-airfoil-lift.json"
+ },
+ "target": {
+  "name": "c_l",
+  "unit": "1",
+  "meaning": "lift coefficient"
+ }
+}

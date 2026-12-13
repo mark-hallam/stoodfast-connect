@@ -1,0 +1,80 @@
+{
+ "id": "rectangular-matrix-multiplication-exponent-reported",
+ "title": "Rectangular matrix multiplication exponent: the closed form reported by OpenAI (not confirmed)",
+ "computes": "the closed form OpenAI reports for the exponent omega(x, y, z) of multiplying matrices whose three side lengths are N^x, N^y, N^z, sorted x >= y >= z > 0: x + y + max(0, (x+y) z - x y)^2/(4 x y z). What is proven independently is only that the exponent is at least x + y, that omega(1, 1, z) = 2 for z up to 0.3213, and that the square exponent omega(1, 1, 1) lies between 2 and 2.3714; the reported value 9/4 for the square case and the formula as a whole are OpenAI's claims, not independently confirmed",
+ "plain": "",
+ "fields": [
+  "mathematics"
+ ],
+ "exact_definition": {
+  "text": "omega = x + y + (((x + y)*z - x*y) + abs(((x + y)*z - x*y)))^2/(16*x*y*z)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mathematics/rectangular-matrix-multiplication-exponent-reported.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "best independently proven bound for the square case (Alman, Duan, Vassilevska Williams, Xu, Xu, Zhou 2025)",
+  "expression": "2.371339",
+  "source": "J. Alman, R. Duan, V. Vassilevska Williams, Y. Xu, Z. Xu, R. Zhou, More asymmetry yields faster matrix multiplication, SODA 2025: omega < 2.371339 (an upper bound, not a value)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "proven bounds",
+   "what": "2 <= omega < 2.371339; omega(1,1,k) = 2 for k <= 0.321334",
+   "source": "Strassen 1969; Coppersmith and Winograd 1990; Vassilevska Williams, Xu, Xu, Zhou 2024; Alman et al. 2025"
+  },
+  {
+   "stage": "reported",
+   "what": "omega = 9/4 over every field, dual exponent 1/2, and the rectangular formula, with Lean code",
+   "source": "OpenAI, The matrix multiplication exponent is nine fourths, preprint 24 November 2026 (github.com/openai/math)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-fable-5-2)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "For x≥y≥z>0 the exponent of multiplying N^x×N^y by N^y×N^z is at least x+y (larger input). It equals x+y for all sufficiently unbalanced shapes, including ω(1,1,k)=2 for every k<0.321334 (Vassilevska Williams, Xu, Xu, Zhou, New Bounds for Matrix Multiplication: From Alpha to Omega, SODA 2024; earlier Le Gall–Urrutia, SODA 2018, k<0.31389). Independently, 2≤ω(1,1,1)<2.371339 (Alman, Duan, Vassilevska Williams, Xu, Xu, Zhou, More Asymmetry Yields Faster Matrix Multiplication, SODA 2025; prior upper bound ω<2.371552 in the 2024 paper). Thus the spec's anchors are right: value 2 at (1,1,0.3), and the I/O law x+y at (2,1,0.01). Algebra: max(0,t)^2/(4xyz)=(t+|t|)^2/(16xyz) with t=(x+y)z-xy, so the expression matches the stated closed form and gives 9/4 at (1,1,1) and 2 for ω(1,1,z) through z=1/2. No published theorem identifies the exponent with that closed form; 9/4 lies strictly inside the proven interval (2, 2.371339) and is correctly marked as an unconfirmed report rather than a known value."
+ },
+ "published_values": [
+  {
+   "at": {
+    "x": 1,
+    "y": 1,
+    "z": 0.3
+   },
+   "value": 2,
+   "tolerance": 1e-09,
+   "source": "omega(1, 1, k) = 2 for every k below the dual exponent alpha, and alpha > 0.321334 (V. Vassilevska Williams, Y. Xu, Z. Xu, R. Zhou, New bounds for matrix multiplication: from alpha to omega, SODA 2024); earlier alpha > 0.31389 (F. Le Gall and F. Urrutia, SODA 2018)"
+  }
+ ],
+ "defined_for": "the closed form OpenAI reports for the exponent omega(x, y, z) of multiplying matrices whose three side lengths are N^x, N^y, N^z, sorted x >= y >= z > 0: x + y + max(0, (x+y) z - x y)^2/(4 x y z). What is proven independently is only that the exponent is at least x + y, that omega(1, 1, z) = 2 for z up to 0.3213, and that the square exponent omega(1, 1, 1) lies between 2 and 2.3714; the reported value 9/4 for the square case and the formula as a whole are OpenAI's claims, not independently confirmed",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [],
+ "page": "https://stoodfast.com/formulas/rectangular-matrix-multiplication-exponent-reported.html",
+ "json": "https://stoodfast.com/formulas/rectangular-matrix-multiplication-exponent-reported.json",
+ "provenance": {
+  "claim_status": "reported by the authors, not independently confirmed",
+  "lab": "OpenAI",
+  "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/379.md",
+  "note": "Only the lower bound x + y, the value 2 at (1, 1, z) for z up to 0.3213 and the range 2 to 2.3714 for the square case are established independently; the value 9/4 and this formula are OpenAI's report and would overturn the long-held expectation that the exponent is 2.",
+  "lean": {
+   "present": true,
+   "covers": "the Lean statements say the square exponent is 9/4, the dual exponent is 1/2, and the rectangular exponent is this formula, over every field, for straight-line arithmetic programs",
+   "statement_file": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/MatrixExponent.lean",
+   "compiled_by_stoodfast": ""
+  }
+ },
+ "pure": null,
+ "target": {
+  "name": "omega",
+  "unit": "1",
+  "meaning": "reported exponent of the number of arithmetic operations, in powers of N"
+ }
+}

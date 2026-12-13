@@ -1,0 +1,867 @@
+{
+ "id": "wiedemann-franz",
+ "title": "Heat and electricity in metals",
+ "computes": "the heat carried by electrons in a metal, from its electrical conductivity",
+ "plain": "How well metals conduct heat compared with electricity, against measured data.",
+ "fields": [
+  "materials",
+  "transport",
+  "thermodynamics"
+ ],
+ "exact_definition": {
+  "text": "Sommerfeld's degenerate-electron limit: kappa = (pi^2/3)*(k_B/e)^2*sigma*T. Exact for a fully degenerate electron gas; real metals also carry heat in the lattice.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/wiedemann_franz.py",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": {
+  "id": "W6",
+  "fingerprint": "c3c8c353d8b4397dcccb622c579ecfa7d4fea9cc1b03f9293d9cc215c2aed93f",
+  "name": "Fitted Lorenz number",
+  "expression": "L*sigma*T",
+  "largest_error": null,
+  "data_hash": "b8a0226e3d65a2d4ae496ea533ffdbe987176cb9ac984337d65c86913a0974a0",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "agrees with measurements",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "agrees with measurements within their uncertainty",
+  "largest_error_text": "within the measurements' uncertainty",
+  "tuned_numbers": [
+   "L"
+  ],
+  "label": "",
+  "record": "https://stoodfast.com/records/wiedemann-franz/W6-c3c8c353.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/wiedemann-franz/c3.jsonl",
+  "judged": "2026-12-07",
+  "referee": "0.2.0 (commit 8f7d95c)"
+ },
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "W6",
+   "fingerprint": "c3c8c353d8b4397dcccb622c579ecfa7d4fea9cc1b03f9293d9cc215c2aed93f",
+   "name": "Fitted Lorenz number",
+   "expression": "L*sigma*T",
+   "largest_error": null,
+   "data_hash": "b8a0226e3d65a2d4ae496ea533ffdbe987176cb9ac984337d65c86913a0974a0",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "agrees with measurements",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "agrees with measurements within their uncertainty",
+   "largest_error_text": "within the measurements' uncertainty",
+   "tuned_numbers": [
+    "L"
+   ],
+   "label": "",
+   "record": "https://stoodfast.com/records/wiedemann-franz/W6-c3c8c353.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/wiedemann-franz/c3.jsonl",
+   "judged": "2026-12-07",
+   "referee": "0.2.0 (commit 8f7d95c)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Transport/MetalLimits.lean",
+    "theorems": [
+     "Stoodfast.Transport.MetalLimits.thermalConductivity_eq_lorenz_mul",
+     "Stoodfast.Transport.MetalLimits.spec_wiedemann_franz_metal_limit",
+     "Stoodfast.Transport.MetalLimits.spec_wiedemann_franz_ratio_tendsto",
+     "Stoodfast.Transport.MetalLimits.dim_wiedemann_franz"
+    ],
+    "kind": "limits",
+    "proved": "In the Boltzmann relaxation-time model kappa_e = L sigma T exactly; the spec's law kappa = pi^2/3 (k_B/e)^2 sigma T is the degenerate limit: kappa_e/(sigma T) -> pi^2/3 (k_B/e)^2 and kappa_e/(pi^2/3 (k_B/e)^2 sigma T) -> 1 as eta -> +infinity, for tau ~ E^r with r = -1/2, 1/2, 3/2; (k_B/e)^2 sigma T has the units of a thermal conductivity.",
+    "assumed": "Boltzmann transport equation in the relaxation-time approximation with elastic scattering; single parabolic band; power-law scattering time; sigma = e^2 K_0 and kappa_e = (1/T)(K_2 - K_1^2/K_0) as definitions.",
+    "not_proved": "The law as an exact identity at finite temperature (it is not one in this model); inelastic scattering; that any real metal obeys the model."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "first law",
+   "what": "heat and electrical conductivity are proportional",
+   "source": "Wiedemann and Franz, 1853"
+  },
+  {
+   "stage": "temperature factor",
+   "what": "the ratio grows with T",
+   "source": "Lorenz, 1872"
+  },
+  {
+   "stage": "exact derivation",
+   "what": "the Lorenz number pi^2/3 (k_B/e)^2",
+   "source": "Sommerfeld, 1928"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "correct",
+  "status": null,
+  "cross_check": null,
+  "settled": null,
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/materials/wiedemann-franz.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "sigma": 59600000.0,
+    "T": 300
+   },
+   "value": 436.8084,
+   "tolerance": 0.0002,
+   "source": "the Sommerfeld Lorenz number 2.443e-8 W Ohm/K^2 (Sommerfeld, Z. Phys. 47, 1, 1928) times sigma*T for copper's sigma = 5.96e7 S/m at 300 K: the electronic thermal conductivity, 436.8 W/(m K)"
+  }
+ ],
+ "defined_for": "the heat conductivity of the electrons of a metal from its electrical conductivity",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "sommerfeld-expansion",
+   "to_title": "Sommerfeld expansion",
+   "kind": "piece",
+   "note": ""
+  },
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "lorenz-seebeck",
+   "to_title": "Heat carried by electrons (Lorenz number)",
+   "kind": "formula",
+   "note": "Sommerfeld's Lorenz number is the metal limit (S -> 0) of the Lorenz-Seebeck relation"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "metals-lattice",
+   "to_title": "Heat conduction in metals, with the lattice",
+   "kind": "formula",
+   "note": "the electron part of the heat conduction"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "onderdonk-fusing-current",
+   "to_title": "Fusing current of a copper conductor (Onderdonk adiabatic heating integral)",
+   "kind": "formula",
+   "note": "neglecting conduction is valid while the thermal diffusion length sqrt(kappa*t/C_v), with kappa set by Wiedemann-Franz, is small next to the length over which the conductor's temperature varies"
+  },
+  {
+   "type": "complements",
+   "direction": "in",
+   "to": "callaway-lattice-thermal-conductivity",
+   "to_title": "Lattice thermal conductivity in the Callaway (Debye relaxation-time) model",
+   "kind": "formula",
+   "note": "the electronic part of the thermal conductivity; total = electronic + lattice"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "free-electron-heat-capacity",
+   "to_title": "Electronic heat capacity of a free-electron metal",
+   "kind": "formula",
+   "note": "both rest on the Sommerfeld expansion of Fermi-Dirac integrals; the Lorenz number pi^2/3 (k_B/e)^2 comes from the same pi^2/6 moment"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "fuchs-sondheimer-thin-film-resistivity",
+   "to_title": "Resistivity of a thin metal film",
+   "kind": "formula",
+   "note": "the same surface-scattering suppression applies to the electronic thermal conductivity of a thin film"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "mayadas-shatzkes-grain-boundary-resistivity",
+   "to_title": "Resistivity of a polycrystalline metal film from grain-boundary scattering",
+   "kind": "formula",
+   "note": "the same grain-boundary factor reduces the electronic thermal conductivity when the Lorenz number holds"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "fuel-pin-centerline-temperature",
+   "to_title": "Fuel pin centreline temperature via the conductivity integral",
+   "kind": "formula",
+   "note": "the high-temperature conductivity term is a carrier (electronic or ambipolar) contribution"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "drude-reflectivity",
+   "to_title": "Reflectivity of a Drude metal at normal incidence",
+   "kind": "formula",
+   "note": "both come from the Drude free-electron model; here sigma0 = eps0*omega_p**2/gam"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "hagen-rubens-metal-emissivity",
+   "to_title": "Infrared emissivity of a metal",
+   "kind": "formula",
+   "note": "both tie a metal's optical or thermal property to its DC conductivity through the free-electron model"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "bardeen-rickayzen-tewordt-thermal-conductivity",
+   "to_title": "Electronic thermal conductivity of a superconductor (Bardeen–Rickayzen–Tewordt)",
+   "kind": "formula",
+   "note": "the normal-state reference kappa_en = L0*sigma*T in the impurity limit"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "bergman-levy-composite-seebeck",
+   "to_title": "Bergman–Levy effective Seebeck coefficient of a two-phase composite",
+   "kind": "formula",
+   "note": "if both phases have the same gam/sigma ratio the relation becomes 0/0 and does not determine S_e"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "bipolar-thermal-conductivity",
+   "to_title": "Bipolar contribution to thermal conductivity",
+   "kind": "formula",
+   "note": "the electronic term L*sigma*T for each band sits next to the bipolar term in the total thermal conductivity kappa = kappa_lattice + kappa_e + kappa_bp"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "contact-resistance-teg-power",
+   "to_title": "Generator power with electrical and thermal contact resistances",
+   "kind": "formula",
+   "note": "the electronic part of the leg's kappa is tied to rho"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "cutler-mott-seebeck",
+   "to_title": "Cutler-Mott Seebeck coefficient",
+   "kind": "formula",
+   "note": "the Lorenz number is the variance of (E-mu) over the same Fermi window"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "engineering-figure-of-merit",
+   "to_title": "Engineering figure of merit (ZT)eng",
+   "kind": "formula",
+   "note": "links kappa to rho for the electronic part"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "fermi-dirac-lorenz-number",
+   "to_title": "Lorenz number of a single parabolic band from Fermi-Dirac integrals",
+   "kind": "formula",
+   "note": "this L is the coefficient in kappa_e = L*sigma*T; the Sommerfeld constant is its degenerate limit"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "kane-band-lorenz-number",
+   "to_title": "Kane-band Lorenz number",
+   "kind": "formula",
+   "note": "strong degeneracy restores (pi**2/3)*(k_B/e)**2 for any fixed gap parameter"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "mahan-sofo-narrow-band-zt",
+   "to_title": "Figure of merit of a narrow transport band (Mahan–Sofo)",
+   "kind": "formula",
+   "note": "for a wide, flat distribution the Lorenz number (I2 - I1^2/I0)/I0 goes to pi^2/3; for a narrow band it goes to 0, which is why the band raises ZT"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "mott-formula-seebeck",
+   "to_title": "Mott formula for the diffusion Seebeck coefficient",
+   "kind": "formula",
+   "note": "the same Sommerfeld expansion gives L = pi^2 k_B^2/(3e^2)"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "np-leg-area-ratio-optimum",
+   "to_title": "Optimal n/p leg cross-section ratio",
+   "kind": "formula",
+   "note": "with purely electronic conduction and equal Lorenz numbers the ratio reduces to rho_n/rho_p"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "onsager-electronic-thermal-conductivity",
+   "to_title": "Onsager electronic thermal conductivity (open circuit) from the three transport integrals",
+   "kind": "formula",
+   "note": "the degenerate limit (large eta) of this relation is the Wiedemann-Franz law"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "peltier-max-temperature-difference",
+   "to_title": "Maximum temperature difference of a single-stage Peltier cooler",
+   "kind": "formula",
+   "note": "the electronic part of kappa is L*T/rho, which limits Z"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "segmented-leg-reduced-efficiency",
+   "to_title": "Exact maximum efficiency of a thermoelectric leg with a temperature-dependent rho*kappa, from Snyder's relative current density",
+   "kind": "formula",
+   "note": "p = 1 is rho*kappa = L*T"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "teg-heat-exchanger-thermal-matching",
+   "to_title": "Optimal leg thermal resistance of a heat-exchanger-limited generator",
+   "kind": "formula",
+   "note": "the electronic part of the leg thermal conductance, which sets Z"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "thermoelectric-cooler-max-cop",
+   "to_title": "Maximum coefficient of performance of a Peltier cooler",
+   "kind": "formula",
+   "note": "the electronic part of the thermal conductivity inside Z is set by the Lorenz number"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "thermoelectric-generator-max-efficiency",
+   "to_title": "Maximum efficiency of a thermoelectric generator",
+   "kind": "formula",
+   "note": "the electronic part of kappa in Z = S^2/(rho*kappa) follows L*T/rho"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "thermoelectric-quality-factor-optimal-zt",
+   "to_title": "Peak zT and its optimal Fermi level from the quality factor B",
+   "kind": "formula",
+   "note": "the electronic thermal conductivity is L*sigma*T"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "chapman-enskog-gas-viscosity",
+   "to_title": "Viscosity of a dilute gas from kinetic theory",
+   "kind": "formula",
+   "note": "for a monatomic gas, Chapman-Enskog gives thermal conductivity = (15/4)*(k_B/m)*eta (Eucken ratio 5/2), the analogue of a fixed transport ratio"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "landauer-finite-temperature-conductance",
+   "to_title": "Landauer conductance at finite temperature",
+   "kind": "formula",
+   "note": "the electronic thermal conductance of the same contact is the second moment of the Fermi window"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "spitzer-harm-electron-thermal-conductivity",
+   "to_title": "Electron thermal conductivity of a fully ionized plasma (Spitzer-Harm, Lorentz limit)",
+   "kind": "formula",
+   "note": "the zero-current thermoelectric field reduces the Wiedemann-Franz style estimate by the factor 0.4 in this limit"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "spitzer-plasma-resistivity",
+   "to_title": "Spitzer resistivity of a fully ionized plasma",
+   "kind": "formula",
+   "note": "Spitzer–Härm also give the matching plasma thermal conductivity. The ratio of the two is a plasma analogue of the Lorenz number."
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/wiedemann-franz.html",
+ "json": "https://stoodfast.com/formulas/wiedemann-franz.json",
+ "proven_error_bound": {
+  "proven": true,
+  "bound": 0.11,
+  "range": {
+   "sigma": [
+    1000000.0,
+    100000000.0
+   ]
+  },
+  "covers": null,
+  "fixed": {
+   "T": 4
+  },
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "certified": "2026-12-11",
+  "reason": null,
+  "pieces": 14,
+  "bound_text": "<= 11%",
+  "error_status": "proven",
+  "error_unit": "relative fraction (multiply by 100 for percent)"
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:1c68c6f2524bc0ece390b2cf35a63441dfaab2af499e31a5a33d6a2f13411209",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/3)*T*sigma*pi^2*k_B^2/e^2"
+   },
+   "latex": {
+    "target": "\\frac{T \\sigma {\\pi}^{2} {k_{B}}^{2}}{3 {e}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>&kappa;</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mo>&#x2062;</mo><mi>&sigma;</mi><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><msub><mi>k</mi><mi>B</mi></msub><mn>2</mn></msup></mrow><mrow><mn>3</mn><mo>&#x2062;</mo><msup><mi>e</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, e, k_B, sigma):\n    return (mp.mpf(1)/3 * T * sigma * mp.power(mp.pi, mp.mpf(2)) * mp.power(e, mp.mpf(-2)) * mp.power(k_B, mp.mpf(2)))\n"
+   },
+   "symbols": {
+    "sigma": {
+     "unit": "s**3*A**2/(kg*m**3)",
+     "meaning": "electrical conductivity",
+     "range": [
+      1000000.0,
+      100000000.0
+     ]
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      4,
+      1000
+     ]
+    }
+   },
+   "constants": [
+    "k_B",
+    "e"
+   ],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.5756736286095144e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "sigma": "1000000.0",
+      "T": "4.0"
+     },
+     "value": "0.0977201803629466422690125107772"
+    },
+    {
+     "at": {
+      "sigma": "1274274.9857031347",
+      "T": "25.198420997897458"
+     },
+     "value": "0.784441847764355095369595153734"
+    },
+    {
+     "at": {
+      "sigma": "1623776.739188721",
+      "T": "158.74010519681985"
+     },
+     "value": "6.29705154286924836624837321008"
+    },
+    {
+     "at": {
+      "sigma": "2069138.0811147902",
+      "T": "1000.0"
+     },
+     "value": "50.5491366205946537398743347642"
+    },
+    {
+     "at": {
+      "sigma": "2636650.8987303553",
+      "T": "4.0"
+     },
+     "value": "0.257654001378055683366758731687"
+    },
+    {
+     "at": {
+      "sigma": "3359818.286283781",
+      "T": "25.198420997897458"
+     },
+     "value": "2.06829930290958749269421852997"
+    },
+    {
+     "at": {
+      "sigma": "4281332.3987193955",
+      "T": "158.74010519681985"
+     },
+     "value": "16.6031266098576079524351008749"
+    },
+    {
+     "at": {
+      "sigma": "5455594.781168515",
+      "T": "1000.0"
+     },
+     "value": "133.28042650073442252923453327"
+    },
+    {
+     "at": {
+      "sigma": "6951927.961775606",
+      "T": "4.0"
+     },
+     "value": "0.679343654294924206619178902519"
+    },
+    {
+     "at": {
+      "sigma": "8858667.904100832",
+      "T": "25.198420997897458"
+     },
+     "value": "5.45338321585994275850613212841"
+    },
+    {
+     "at": {
+      "sigma": "11288378.916846883",
+      "T": "158.74010519681985"
+     },
+     "value": "43.7766486976149411915515447954"
+    },
+    {
+     "at": {
+      "sigma": "14384498.882876629",
+      "T": "1000.0"
+     },
+     "value": "351.413956316327168724375311066"
+    },
+    {
+     "at": {
+      "sigma": "18329807.108324375",
+      "T": "4.0"
+     },
+     "value": "1.79119205664347936714198418355"
+    },
+    {
+     "at": {
+      "sigma": "23357214.690901212",
+      "T": "25.198420997897458"
+     },
+     "value": "14.3786677572181543739358095935"
+    },
+    {
+     "at": {
+      "sigma": "29763514.416313194",
+      "T": "158.74010519681985"
+     },
+     "value": "115.423740131969729110467356495"
+    },
+    {
+     "at": {
+      "sigma": "37926901.90732254",
+      "T": "1000.0"
+     },
+     "value": "926.555923747835927926637261389"
+    },
+    {
+     "at": {
+      "sigma": "48329302.38571752",
+      "T": "4.0"
+     },
+     "value": "4.72274814594770337354663324745"
+    },
+    {
+     "at": {
+      "sigma": "61584821.10660254",
+      "T": "25.198420997897458"
+     },
+     "value": "37.9115272646144304365351504019"
+    },
+    {
+     "at": {
+      "sigma": "78475997.03514607",
+      "T": "158.74010519681985"
+     },
+     "value": "304.33210815377698019134060589"
+    },
+    {
+     "at": {
+      "sigma": "100000000.0",
+      "T": "1000.0"
+     },
+     "value": "2443.00450907366605672531276943"
+    }
+   ]
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:7d5e2f335c9995533310081b25867523d0b711b9c5707e9e630a69339c8b5190",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "L*T*sigma"
+   },
+   "latex": {
+    "target": "L T \\sigma"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>&kappa;</mi><mo>=</mo><mrow><mi>L</mi><mo>&#x2062;</mo><mi>T</mi><mo>&#x2062;</mo><mi>&sigma;</mi></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(L, T, sigma):\n    return (L * T * sigma)\n"
+   },
+   "symbols": {
+    "sigma": {
+     "unit": "s**3*A**2/(kg*m**3)",
+     "meaning": "electrical conductivity"
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "temperature"
+    },
+    "L": {
+     "unit": "kg**2*m**4/(s**6*A**2*K**2)",
+     "meaning": "fitted constant"
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "sigma": "1000000.0",
+      "T": "4.0",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "0.108100781269667665211087128219",
+     "exact": "0.0977201803629466422690125107772"
+    },
+    {
+     "at": {
+      "sigma": "1274274.9857031347",
+      "T": "25.198420997897458",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "0.867771388560620535247393207315",
+     "exact": "0.784441847764355095369595153734"
+    },
+    {
+     "at": {
+      "sigma": "1623776.739188721",
+      "T": "158.74010519681985",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "6.96597354764650666117056566915",
+     "exact": "6.29705154286924836624837321008"
+    },
+    {
+     "at": {
+      "sigma": "2069138.0811147902",
+      "T": "1000.0",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "55.9188607808324508275107615199",
+     "exact": "50.5491366205946537398743347642"
+    },
+    {
+     "at": {
+      "sigma": "2636650.8987303553",
+      "T": "4.0",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "0.285024022088122809786645913087",
+     "exact": "0.257654001378055683366758731687"
+    },
+    {
+     "at": {
+      "sigma": "3359818.286283781",
+      "T": "25.198420997897458",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "2.28801021154084857974535385785",
+     "exact": "2.06829930290958749269421852997"
+    },
+    {
+     "at": {
+      "sigma": "4281332.3987193955",
+      "T": "158.74010519681985",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "18.3668404149340806458123349151",
+     "exact": "16.6031266098576079524351008749"
+    },
+    {
+     "at": {
+      "sigma": "5455594.781168515",
+      "T": "1000.0",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "147.438514533759514059697670651",
+     "exact": "133.28042650073442252923453327"
+    },
+    {
+     "at": {
+      "sigma": "6951927.961775606",
+      "T": "4.0",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "0.75150884399839129068668814158",
+     "exact": "0.679343654294924206619178902518"
+    },
+    {
+     "at": {
+      "sigma": "8858667.904100832",
+      "T": "25.198420997897458",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "6.03268418056342150543731077488",
+     "exact": "5.45338321585994275850613212841"
+    },
+    {
+     "at": {
+      "sigma": "11288378.916846883",
+      "T": "158.74010519681985",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "48.4269462868729578165454543881",
+     "exact": "43.7766486976149411915515447954"
+    },
+    {
+     "at": {
+      "sigma": "14384498.882876629",
+      "T": "1000.0",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "388.74389185290633789702570142",
+     "exact": "351.413956316327168724375311066"
+    },
+    {
+     "at": {
+      "sigma": "18329807.108324375",
+      "T": "4.0",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "1.9814664689321728258948961322",
+     "exact": "1.79119205664347936714198418355"
+    },
+    {
+     "at": {
+      "sigma": "23357214.690901212",
+      "T": "25.198420997897458",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "15.9060821664389435649008277094",
+     "exact": "14.3786677572181543739358095935"
+    },
+    {
+     "at": {
+      "sigma": "29763514.416313194",
+      "T": "158.74010519681985",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "127.684951450050510543899715847",
+     "exact": "115.423740131969729110467356495"
+    },
+    {
+     "at": {
+      "sigma": "37926901.90732254",
+      "T": "1000.0",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "1024.98193182990384349722557882",
+     "exact": "926.555923747835927926637261389"
+    },
+    {
+     "at": {
+      "sigma": "48329302.38571752",
+      "T": "4.0",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "5.22443534611407714466738599766",
+     "exact": "4.72274814594770337354663324745"
+    },
+    {
+     "at": {
+      "sigma": "61584821.10660254",
+      "T": "25.198420997897458",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "41.9387858394201191078232270467",
+     "exact": "37.9115272646144304365351504019"
+    },
+    {
+     "at": {
+      "sigma": "78475997.03514607",
+      "T": "158.74010519681985",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "336.660641995117478466009222046",
+     "exact": "304.33210815377698019134060589"
+    },
+    {
+     "at": {
+      "sigma": "100000000.0",
+      "T": "1000.0",
+      "L": "2.7025195317416916e-08"
+     },
+     "value": "2702.51953174169163027717820548",
+     "exact": "2443.00450907366605672531276943"
+    }
+   ]
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/wiedemann-franz.json"
+ },
+ "target": {
+  "name": "kappa",
+  "unit": "kg*m/(s**3*K)",
+  "meaning": "electronic thermal conductivity"
+ }
+}

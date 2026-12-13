@@ -1,0 +1,367 @@
+{
+ "about": "Nodes are formulas and the shared mathematical pieces they are built on; links say how they relate.",
+ "fields": {
+  "mechanics": "Classical mechanics",
+  "thermodynamics": "Thermodynamics and statistical physics",
+  "quantum": "Quantum and atomic physics",
+  "chemistry": "Chemistry",
+  "materials": "Materials science",
+  "thermoelectrics": "Thermoelectrics",
+  "superconductivity": "Superconductivity",
+  "transport": "Transport phenomena",
+  "fluids": "Fluids",
+  "acoustics": "Acoustics",
+  "optics": "Optics",
+  "electromagnetism": "Electromagnetism",
+  "geophysics": "Geophysics",
+  "mathematics": "Mathematics",
+  "biophysics": "Biophysics",
+  "astrophysics": "Astrophysics",
+  "nuclear": "Nuclear",
+  "electrochemistry": "Electrochemistry",
+  "engineering": "Engineering",
+  "condensed matter": "Condensed matter",
+  "atmospheric physics": "Atmospheric physics"
+ },
+ "nodes": [
+  {
+   "id": "kepler",
+   "title": "Planetary orbits",
+   "kind": "formula",
+   "field": "mechanics",
+   "error": "within the measurements' uncertainty"
+  },
+  {
+   "id": "blackbody",
+   "title": "Glow of a hot object",
+   "kind": "formula",
+   "field": "thermodynamics",
+   "error": "within the measurements' uncertainty"
+  },
+  {
+   "id": "wiedemann-franz",
+   "title": "Heat and electricity in metals",
+   "kind": "formula",
+   "field": "materials",
+   "error": "within the measurements' uncertainty"
+  },
+  {
+   "id": "metals-lattice",
+   "title": "Heat conduction in metals, with the lattice",
+   "kind": "formula",
+   "field": "materials",
+   "error": null
+  },
+  {
+   "id": "seebeck-mass",
+   "title": "Seebeck effective mass",
+   "kind": "formula",
+   "field": "thermoelectrics",
+   "error": "0.039%"
+  },
+  {
+   "id": "hall-factor",
+   "title": "Hall factor",
+   "kind": "formula",
+   "field": "thermoelectrics",
+   "error": "0.0054%"
+  },
+  {
+   "id": "zt-seebeck",
+   "title": "Thermoelectric figure of merit",
+   "kind": "formula",
+   "field": "thermoelectrics",
+   "error": "0.052%"
+  },
+  {
+   "id": "a-weighting-frequency-response",
+   "title": "A-weighting frequency response",
+   "kind": "formula",
+   "field": "acoustics",
+   "error": null
+  },
+  {
+   "id": "adair-hemoglobin-oxygen-saturation",
+   "title": "Oxygen saturation of hemoglobin from four stepwise binding constants (Adair equation)",
+   "kind": "formula",
+   "field": "biophysics",
+   "error": null
+  },
+  {
+   "id": "alveolar-gas-equation",
+   "title": "Alveolar gas equation",
+   "kind": "formula",
+   "field": "biophysics",
+   "error": null
+  },
+  {
+   "id": "adiabatic-cstr-steady-states",
+   "title": "Steady states of an adiabatic stirred tank reactor",
+   "kind": "formula",
+   "field": "chemistry",
+   "error": null
+  },
+  {
+   "id": "adiabatic-flame-temperature",
+   "title": "Adiabatic flame temperature",
+   "kind": "formula",
+   "field": "chemistry",
+   "error": null
+  },
+  {
+   "id": "amino-acid-isoelectric-point",
+   "title": "Isoelectric point of an ampholyte with three ionisable groups",
+   "kind": "formula",
+   "field": "chemistry",
+   "error": null
+  },
+  {
+   "id": "ambipolar-binary-electrolyte-diffusivity",
+   "title": "Salt diffusion coefficient of a binary electrolyte",
+   "kind": "formula",
+   "field": "electrochemistry",
+   "error": null
+  },
+  {
+   "id": "ackeret-supersonic-airfoil-lift",
+   "title": "Ackeret supersonic airfoil lift",
+   "kind": "formula",
+   "field": "fluids",
+   "error": null
+  },
+  {
+   "id": "colebrook-friction-factor",
+   "title": "Colebrook–White friction factor for turbulent pipe flow",
+   "kind": "formula",
+   "field": "fluids",
+   "error": null
+  },
+  {
+   "id": "haaland-friction-factor",
+   "title": "Haaland equation for the Darcy friction factor",
+   "kind": "formula",
+   "field": "fluids",
+   "error": null
+  },
+  {
+   "id": "adams-williamson-density-gradient",
+   "title": "Adams-Williamson density gradient",
+   "kind": "formula",
+   "field": "geophysics",
+   "error": null
+  },
+  {
+   "id": "airy-heiskanen-root",
+   "title": "Airy-Heiskanen crustal root",
+   "kind": "formula",
+   "field": "geophysics",
+   "error": null
+  },
+  {
+   "id": "aki-richards-reflection-coefficient",
+   "title": "Aki-Richards reflection coefficient",
+   "kind": "formula",
+   "field": "geophysics",
+   "error": null
+  },
+  {
+   "id": "agne-diffuson-thermal-conductivity",
+   "title": "Cahill-Watson-Pohl minimum lattice thermal conductivity (closed form)",
+   "kind": "formula",
+   "field": "materials",
+   "error": null
+  },
+  {
+   "id": "debye-heat-capacity",
+   "title": "Debye heat capacity of a solid",
+   "kind": "formula",
+   "field": "materials",
+   "error": null
+  },
+  {
+   "id": "agm-complete-elliptic-integral",
+   "title": "Complete elliptic integral of the first kind",
+   "kind": "formula",
+   "field": "mathematics",
+   "error": null
+  },
+  {
+   "id": "crossing-number-complete-bipartite-zarankiewicz",
+   "title": "Zarankiewicz's formula for the crossing number of the complete bipartite graph (equality reported by OpenAI)",
+   "kind": "formula",
+   "field": "mathematics",
+   "error": null
+  },
+  {
+   "id": "rectangular-matrix-multiplication-exponent-reported",
+   "title": "Rectangular matrix multiplication exponent: the closed form reported by OpenAI (not confirmed)",
+   "kind": "formula",
+   "field": "mathematics",
+   "error": null
+  },
+  {
+   "id": "alpha-decay-half-life-gamow",
+   "title": "Alpha-decay half-life from Gamow tunnelling",
+   "kind": "formula",
+   "field": "nuclear",
+   "error": null
+  },
+  {
+   "id": "alpha-decay-kinetic-energy-sharing",
+   "title": "Alpha particle energy from the decay Q-value",
+   "kind": "formula",
+   "field": "nuclear",
+   "error": null
+  },
+  {
+   "id": "abbe-sine-condition",
+   "title": "Abbe sine condition",
+   "kind": "formula",
+   "field": "optics",
+   "error": null
+  },
+  {
+   "id": "achromatic-doublet-powers",
+   "title": "Element powers of a thin achromatic doublet",
+   "kind": "formula",
+   "field": "optics",
+   "error": null
+  },
+  {
+   "id": "acousto-optic-bragg-efficiency",
+   "title": "Acousto-optic Bragg diffraction efficiency with momentum mismatch",
+   "kind": "formula",
+   "field": "optics",
+   "error": null
+  },
+  {
+   "id": "airy-disk-encircled-energy",
+   "title": "Encircled energy of the Airy pattern",
+   "kind": "formula",
+   "field": "optics",
+   "error": null
+  },
+  {
+   "id": "abrikosov-gorkov-pair-breaking",
+   "title": "Critical temperature of a superconductor with a pair breaker",
+   "kind": "formula",
+   "field": "superconductivity",
+   "error": null
+  },
+  {
+   "id": "abrikosov-lattice-magnetization",
+   "title": "Magnetization of the Abrikosov vortex lattice just below Hc2",
+   "kind": "formula",
+   "field": "superconductivity",
+   "error": null
+  },
+  {
+   "id": "ambegaokar-baratoff-critical-current",
+   "title": "Josephson critical current of a tunnel junction against temperature",
+   "kind": "formula",
+   "field": "superconductivity",
+   "error": null
+  },
+  {
+   "id": "ambegaokar-halperin-junction-resistance",
+   "title": "Ambegaokar-Halperin zero-bias resistance of a Josephson junction",
+   "kind": "formula",
+   "field": "superconductivity",
+   "error": null
+  },
+  {
+   "id": "acoustic-mismatch-kapitza-conductance",
+   "title": "Kapitza conductance of an interface in the acoustic mismatch model",
+   "kind": "formula",
+   "field": "transport",
+   "error": null
+  },
+  {
+   "id": "acoustic-phonon-mobility-fermi-dirac",
+   "title": "Acoustic-phonon deformation-potential mobility at any degeneracy",
+   "kind": "formula",
+   "field": "transport",
+   "error": null
+  }
+ ],
+ "links": [
+  {
+   "from": "metals-lattice",
+   "to": "wiedemann-franz",
+   "type": "uses",
+   "note": "the electron part of the heat conduction"
+  },
+  {
+   "from": "seebeck-mass",
+   "to": "hall-factor",
+   "type": "uses",
+   "note": "the Seebeck mass includes the Hall factor (n = r_H n_H)"
+  },
+  {
+   "from": "alveolar-gas-equation",
+   "to": "adair-hemoglobin-oxygen-saturation",
+   "type": "sets",
+   "note": "Alveolar oxygen partial pressure is the gas tension available to hemoglobin; arterial tension lies below it by the alveolar-arterial difference"
+  },
+  {
+   "from": "adiabatic-cstr-steady-states",
+   "to": "adiabatic-flame-temperature",
+   "type": "limit of",
+   "note": "as tau goes to infinity, X goes to 1 and T goes to the adiabatic temperature T0 + dTad"
+  },
+  {
+   "from": "adiabatic-flame-temperature",
+   "to": "debye-heat-capacity",
+   "type": "related",
+   "note": "a model of heat capacity against temperature; here cp is taken as linear in T"
+  },
+  {
+   "from": "haaland-friction-factor",
+   "to": "colebrook-friction-factor",
+   "type": "approximation of",
+   "note": "The same Darcy friction factor. Haaland replaces the Colebrook root by one logarithm; 1.8*1.11 = 1.998, so the fully rough end sits close to the von Karman rough-pipe law."
+  },
+  {
+   "from": "agne-diffuson-thermal-conductivity",
+   "to": "debye-heat-capacity",
+   "type": "same structure",
+   "note": "Debye boson weight x**2*exp(x)/(exp(x)-1)**2, here multiplied by a half-wavelength diffusivity and integrated for transport"
+  },
+  {
+   "from": "alpha-decay-kinetic-energy-sharing",
+   "to": "alpha-decay-half-life-gamow",
+   "type": "same process",
+   "note": "the alpha energy found here is the energy that sets the Gamow tunnelling factor and the half-life"
+  },
+  {
+   "from": "ambegaokar-halperin-junction-resistance",
+   "to": "ambegaokar-baratoff-critical-current",
+   "type": "uses",
+   "note": "gives the noise-free critical current I_c of a tunnel junction in terms of R_n and the superconducting gap"
+  },
+  {
+   "from": "acoustic-mismatch-kapitza-conductance",
+   "to": "debye-heat-capacity",
+   "type": "uses",
+   "note": "the per-branch Debye integral x^4 e^x/(e^x-1)^2 up to Theta/T supplies the phonon heat capacity on side 1"
+  },
+  {
+   "from": "acoustic-mismatch-kapitza-conductance",
+   "to": "blackbody",
+   "type": "same structure",
+   "note": "phonon-radiation analogue of the Stefan-Boltzmann law: flux = (1/4) * speed * energy density * transmission, giving a T^3 conductance (T^4 flux)"
+  },
+  {
+   "from": "acoustic-phonon-mobility-fermi-dirac",
+   "to": "seebeck-mass",
+   "type": "same structure",
+   "note": "shares eta and the single-parabolic-band Fermi integrals with r = -1/2"
+  },
+  {
+   "from": "acoustic-phonon-mobility-fermi-dirac",
+   "to": "hall-factor",
+   "type": "built on",
+   "note": "the Hall mobility is this drift mobility times the acoustic-phonon Hall factor"
+  }
+ ]
+}
