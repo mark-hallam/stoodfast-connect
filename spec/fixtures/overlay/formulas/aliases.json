@@ -1,0 +1,5 @@
+[
+  {"alias": "Moody friction factor", "ids": ["colebrook-friction-factor"]},
+  {"alias": "Planck's law", "formulas": [{"id": "blackbody"}]},
+  {"alias": "Third law of planetary motion", "id": "kepler"}
+]

@@ -1,0 +1,9 @@
+{
+  "about": "Test overlay: a symbol index in the shape {symbol: [ids]}.",
+  "symbols": {
+    "r_H": ["hall-factor"],
+    "Re": ["colebrook-friction-factor", "haaland-friction-factor"],
+    "ZT": ["zt-seebeck"],
+    "not-a-symbol-of-anything": ["no-such-formula"]
+  }
+}

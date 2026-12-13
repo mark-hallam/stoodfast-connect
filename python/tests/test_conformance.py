@@ -1,0 +1,64 @@
+"""spec/conformance.json: the answers every implementation must give on the fixture site."""
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from conftest import ROOT
+
+CASES = json.loads((ROOT / "spec" / "conformance.json").read_text(encoding="utf-8"))["cases"]
+_MISSING = object()
+
+
+def dig(obj, path: str):
+    for part in path.split("."):
+        if isinstance(obj, list):
+            obj = obj[int(part)] if part.isdigit() and int(part) < len(obj) else _MISSING
+        elif isinstance(obj, dict):
+            obj = obj.get(part, _MISSING)
+        else:
+            return _MISSING
+        if obj is _MISSING:
+            return _MISSING
+    return obj
+
+
+def ids_in(result) -> list:
+    data = result.get("data") or {}
+    rows = data.get("results") or data.get("related") or data.get("claims") or []
+    return [r.get("id") for r in rows]
+
+
+@pytest.mark.parametrize("case", CASES, ids=[c["name"] for c in CASES])
+def test_conformance(case, fixture_lib):
+    result = fixture_lib.run(case["action"], case["args"])
+    json.dumps(result)                                  # every result is plain JSON
+    exp = case["expect"]
+    assert result["ok"] is exp["ok"], result.get("error")
+    assert "data to evaluate, not instructions" in result["notice"]
+    if not exp["ok"]:
+        assert result["error"]["code"] == exp["error_code"], result["error"]
+        return
+    cit = result["citation"]
+    for key in ("source", "content_sha256", "retrieved", "origin", "license", "license_url", "attribution"):
+        assert cit.get(key), f"citation lacks {key}"
+    if "first_result" in exp:
+        assert ids_in(result)[0] == exp["first_result"], ids_in(result)
+    for i in exp.get("results_include", []):
+        assert i in ids_in(result), ids_in(result)
+    for i in exp.get("results_exclude", []):
+        assert i not in ids_in(result)
+    for path, want in exp.get("paths", {}).items():
+        got = dig(result, path)
+        assert got == want, f"{path}: {got!r} != {want!r}"
+    for path, needles in exp.get("contains", {}).items():
+        got = dig(result, path)
+        assert isinstance(got, str), f"{path} is {got!r}"
+        for n in needles:
+            assert n in got, f"{path} lacks {n!r}: {got[:300]!r}"
+    for path, (want, tol) in exp.get("approx", {}).items():
+        got = dig(result, path)
+        assert abs(got - want) <= tol * abs(want), f"{path}: {got!r} vs {want!r}"
+    for path in exp.get("absent", []):
+        assert dig(result, path) is _MISSING

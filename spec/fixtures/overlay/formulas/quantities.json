@@ -1,0 +1,5 @@
+{
+  "hall-factor": {"quantities": ["Hall scattering factor"]},
+  "kepler": {"quantities": ["orbital period"]},
+  "blackbody": {"quantities": ["spectral radiance"]}
+}

@@ -448,7 +448,7 @@ def build(parsed: Parsed, backend) -> Callable:
     return run
 
 
-_NUMBER = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,5})?$")
+_NUMBER = re.compile(r"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]{1,5})?$")     # ASCII digits only
 
 
 def read_number(name: str, value, backend, max_chars: int = 400):

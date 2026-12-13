@@ -166,7 +166,9 @@ def _human(action: str, data: dict) -> str:
         if data.get("evidence_url"):
             out.append(f"Evidence: {data['evidence_url']}")
         for c in data.get("audited_claims") or []:
-            out.append(f"Audited claim ({c['match']}): {c['id']}: {c.get('formula')}")
+            out.append(f"Audited claim: {c['id']}: {c.get('formula')}")
+        for c in data.get("possibly_related_claims") or []:
+            out.append(f"Possibly related audited claim (shared word {', '.join(c['matched_on'])}): {c['id']}")
     elif action == "cite_formula":
         for k in ("plain", "bibtex"):
             if k in data:

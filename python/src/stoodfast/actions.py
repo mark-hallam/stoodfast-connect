@@ -237,9 +237,15 @@ class Library:
         entries, _f, _d = self._catalog_or_empty()
         acc = accuracy_of(record, entries.get(id))
         linked = self._claims_for_formula(record)
-        if linked:
-            acc["audited_claims"] = [{"id": c["id"], "match": c["match"], "formula": c["formula"],
-                                      "proven_upper_bound_pct": c.get("proven_upper_bound_pct")} for c in linked]
+        def short(c):
+            return {"id": c["id"], "formula": c.get("formula"), "proven_upper_bound": c.get("proven_upper_bound"),
+                    "proven_upper_bound_pct": c.get("proven_upper_bound_pct"), "verdict": c.get("verdict")}
+        if any(c["match"] == "linked" for c in linked):
+            acc["audited_claims"] = [short(c) for c in linked if c["match"] == "linked"]
+        if any(c["match"] == "lexical" for c in linked):
+            # found by a shared rare word only: offered for the reader to check, never asserted as a link
+            acc["possibly_related_claims"] = [{**short(c), "matched_on": c["matched_on"]}
+                                              for c in linked if c["match"] == "lexical"]
         return acc, self._citation(doc, record, (acc.get("applies_to") or {}).get("fingerprint") or self._fingerprint(record))
 
     def cite_formula(self, id: str, style: str = "all"):
@@ -316,6 +322,9 @@ class Library:
         return out
 
     def _lexical_claim_score(self, claim: dict, formula_id: str) -> tuple:
+        """A claim and a formula are 'possibly related' when the claim's id shares a rare,
+        name-like word (five letters or more, used by at most 1% of the library) with the
+        formula's id, title or aliases. Returns (score, shared words); 0 means no match."""
         index = self._index()
         d = index.docs.get(formula_id)
         if d is None:
@@ -323,9 +332,10 @@ class Library:
         have = set(tokens(formula_id.replace("-", " "))) | set(tokens(d.get("title", "")))
         for a in d.get("aliases") or []:
             have |= set(tokens(a))
+        rare = max(3, index.n // 100)
         shared = [t for t in dict.fromkeys(tokens(claim["id"].replace("-", " ")))
-                  if t in have and not t.isdigit() and 0 < len(index.postings.get(t, ())) <= 12]
-        return sum(index.idf(t) for t in shared), shared
+                  if t in have and len(t) >= 5 and not t.isdigit() and 0 < len(index.postings.get(t, ())) <= rare]
+        return (5.0 + len(shared) if shared else 0.0), shared
 
     def _claims_for_formula(self, record: dict) -> list:
         try:
@@ -443,8 +453,10 @@ class Library:
         def how(key):
             """('direct', None, None), ('solve', unknown parameter, the input it is solved from) or None."""
             plan = plans[key]
-            free = given - set(plan["consts"])
             params = set(plan["params"])
+            # a symbol the record declares but this expression does not use may be given; it is ignored
+            unused = set(plan["symbols"]) - params - set(plan["input_fns"]) - set(plan["consts"])
+            free = given - set(plan["consts"]) - unused
             if free == params:
                 return ("direct", None, None)
             unknown, extra = params - free, free - params
@@ -505,6 +517,10 @@ class Library:
             shown = dict(const_shown)
             user = {n: read_number(n, v, be, limits["input_value_chars"]) for n, v in inputs.items()
                     if n not in plan["consts"]}
+            ignored = sorted(n for n in user if n not in plan["params"] and n not in plan["input_fns"])
+            if ignored:
+                warnings.append(f"{', '.join(ignored)} given but not used: this form does not depend on "
+                                + ("it" if len(ignored) == 1 else "them"))
             run_target = build(plan["target"], be)
             input_runs = {n: build(fn, be) for n, fn in plan["input_fns"].items()}
             env = dict(const_values)
