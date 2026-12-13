@@ -1,0 +1,48 @@
+/** Test helpers: a fetch that serves spec/fixtures/site as if it were stoodfast.com. No test touches the network. */
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { Library } from "../src/actions.ts";
+
+export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+export const SITE = ROOT + "spec/fixtures/site/";
+export const OVERLAY = ROOT + "spec/fixtures/overlay/";
+
+export interface FakeSite {
+  fetch: typeof fetch;
+  requests: string[];
+  /** path -> body (string), or null for a 404, or a Response factory */
+  overrides: Map<string, string | null | (() => Response)>;
+}
+
+export function fakeSite(options: { overlay?: boolean } = {}): FakeSite {
+  const site: FakeSite = { requests: [], overrides: new Map(), fetch: undefined as unknown as typeof fetch };
+  site.fetch = (async (input: RequestInfo | URL): Promise<Response> => {
+    const url = new URL(String(input));
+    if (url.origin !== "https://stoodfast.com") throw new TypeError("test fetch: unexpected host " + url.origin);
+    const path = url.pathname.replace(/^\//, "");
+    site.requests.push(path);
+    if (site.overrides.has(path)) {
+      const o = site.overrides.get(path)!;
+      if (o === null) return new Response("not found", { status: 404 });
+      if (typeof o === "function") return o();
+      return new Response(o, { status: 200, headers: { "content-type": "application/json" } });
+    }
+    for (const base of options.overlay ? [OVERLAY, SITE] : [SITE]) {
+      try {
+        const bytes = await readFile(base + path);
+        return new Response(bytes, { status: 200, headers: { "content-type": path.endsWith(".json") ? "application/json" : "text/plain" } });
+      } catch { /* try the next base */ }
+    }
+    return new Response("not found", { status: 404 });
+  }) as typeof fetch;
+  return site;
+}
+
+export function fixtureLibrary(options: { overlay?: boolean } = {}): { lib: Library; site: FakeSite } {
+  const site = fakeSite(options);
+  return { lib: new Library({ fetch: site.fetch }), site };
+}
+
+export async function fixtureRecord(id: string): Promise<any> {
+  return JSON.parse(await readFile(`${SITE}formulas/${id}.json`, "utf8"));
+}

@@ -1,0 +1,722 @@
+/**
+ * The action layer: the one place where Stoodfast questions are answered in this package.
+ * The MCP handler (mcp.ts), the hosted Worker and the convenience functions in index.ts
+ * are thin adapters over `Library.run`. Same actions, inputs, statuses and envelope as
+ * the Python package (python/src/stoodfast/actions.py); both read spec/actions.json.
+ */
+import { accuracyBrief, accuracyOf } from "./accuracy.ts";
+import { makeCitation } from "./cite.ts";
+import { build, constantValue, Deadline, NUMBER_RE, parse, readNumber } from "./evaluate.ts";
+import type { Parsed } from "./evaluate.ts";
+import { normalizeSiteIndex, SearchIndex, symbolKey, tokens } from "./search.ts";
+import type { SearchDoc } from "./search.ts";
+import { checkId, CONSTANTS, findAction, ID_RE, invalid, NOTICE, notFound, refused, SPEC, StoodfastError, validateArgs } from "./spec.ts";
+import { Store } from "./store.ts";
+import type { Doc, StoreOptions } from "./store.ts";
+import type { Accuracy, Citation, Dict, Envelope, Status } from "./types.ts";
+
+const NAME_RE = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
+const SUMMARY_FORMS = ["text", "latex", "python"];
+type Out = [Dict, Citation];
+
+export interface LibraryOptions extends StoreOptions {
+  store?: Store;
+  /** Time allowed for one evaluation, in milliseconds. Default 5000. */
+  evalTimeLimitMs?: number;
+}
+
+export class Library {
+  readonly store: Store;
+  evalTimeLimitMs: number;
+  private index?: { at: string; value: SearchIndex };
+  private indexJob?: Promise<SearchIndex>;
+
+  constructor(options: LibraryOptions = {}) {
+    this.store = options.store ?? new Store(options);
+    this.evalTimeLimitMs = options.evalTimeLimitMs ?? 5000;
+  }
+
+  // ------------------------------------------------------------ plumbing
+  private citation(doc: Doc, record?: Dict | null, fingerprint?: string | null): Citation {
+    const lic = { ...SPEC.license.data };
+    const own = record?.license;
+    if (typeof own === "string" && own) {
+      lic.spdx = own;
+      lic.url = record?.license_url || lic.url;
+    } else if (own && typeof own === "object") {
+      lic.spdx = own.spdx || own.id || lic.spdx;
+      lic.url = own.url || lic.url;
+      lic.attribution = own.attribution || lic.attribution;
+    }
+    const out: Dict = { source: "Stoodfast", url: doc.url };
+    if (record?.page) out.page = record.page;
+    out.fingerprint = fingerprint ?? null;
+    out.content_sha256 = doc.sha256;
+    out.retrieved = doc.retrieved;
+    out.origin = doc.origin;
+    out.license = lic.spdx;
+    out.license_url = lic.url;
+    out.attribution = lic.attribution;
+    return out as Citation;
+  }
+
+  private fingerprint(record: Dict): string | null {
+    return record.pure?.exact_definition?.fingerprint ?? record.most_exact_formula?.fingerprint ?? null;
+  }
+
+  private async catalog(): Promise<{ entries: Dict; fields: Dict; doc: Doc }> {
+    const [cat, doc] = await this.store.readJson<Dict>("formulas/catalog.json");
+    return { entries: cat.formulas ?? {}, fields: cat.fields ?? {}, doc };
+  }
+
+  private async catalogEntry(id: string): Promise<Dict | null> {
+    try {
+      const { entries } = await this.catalog();
+      return Object.prototype.hasOwnProperty.call(entries, id) ? entries[id] : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private async record(id: string): Promise<[Dict, Doc]> {
+    checkId(id);
+    const path = `formulas/${id}.json`;
+    const doc = await this.store.tryRead(path);
+    if (!doc) {
+      let near: string[] = [];
+      try {
+        const found = (await this.searchIndex()).search({ query: id.replace(/-/g, " "), limit: 3 });
+        near = found.ids.filter((i) => (found.coverage[i] ?? 0) >= 1);
+      } catch { /* the hint is optional */ }
+      throw notFound(`no formula with id '${id}' in Stoodfast`, near.length ? "closest ids: " + near.join(", ") : "use search_formulas to find the id");
+    }
+    const [record] = await this.store.readJson<Dict>(path);
+    if (!record || typeof record !== "object" || record.id !== id) throw notFound(`the document at ${path} is not the record of '${id}'`);
+    return [record, doc];
+  }
+
+  /** The search index: the catalogue, plus the site's alias, symbol and quantity indexes when it serves them. */
+  async searchIndex(): Promise<SearchIndex> {
+    const { entries, fields, doc } = await this.catalog();
+    if (this.index && this.index.at === doc.sha256) return this.index.value;
+    if (!this.indexJob) {
+      this.indexJob = (async () => {
+        const docs = new Map<string, SearchDoc>();
+        for (const [id, e] of Object.entries<Dict>(entries)) {
+          if (!ID_RE.test(id)) continue;
+          const acc = e.error ? accuracyOf({ id }, e) : null;
+          docs.set(id, {
+            title: String(e.title ?? ""), computes: String(e.computes ?? ""), fields: Array.isArray(e.fields) ? e.fields : [],
+            fieldNames: Object.fromEntries((Array.isArray(e.fields) ? e.fields : []).map((f: string) => [f, fields[f] ?? f])),
+            plain: "", aliases: [], symbols: [], quantity: "", extra: "", target: "",
+            status: (acc?.status ?? "unknown") as Status, statusBasis: "catalogue summary", errorText: e.error?.text ?? null,
+          });
+        }
+        const known = new Set(docs.keys());
+        const names: [string, string][] = [["aliases", "formulas/aliases.json"], ["symbols", "formulas/symbols.json"], ["quantities", "formulas/quantities.json"]];
+        const loaded = await Promise.all(names.map(([, path]) => this.store.tryJson(path)));
+        names.forEach(([name], k) => {
+          const value = loaded[k][0];
+          if (value === null) return;
+          for (const [key, ids] of Object.entries(normalizeSiteIndex(value, known))) {
+            for (const id of ids) {
+              const d = docs.get(id)!;
+              if (name === "aliases" && !d.aliases.includes(key)) d.aliases.push(key);
+              else if (name === "symbols" && !d.symbols.includes(key)) d.symbols.push(key);
+              else if (name === "quantities") d.quantity += " " + key;
+            }
+          }
+        });
+        const value = new SearchIndex(docs);
+        this.index = { at: doc.sha256, value };
+        return value;
+      })().finally(() => { this.indexJob = undefined; });
+    }
+    return this.indexJob;
+  }
+
+  private async claims(): Promise<{ claims: Dict[]; whole: Dict; doc: Doc }> {
+    const [whole, doc] = await this.store.readJson<Dict>("published-claims.json");
+    const list: unknown[] = whole.formulas ?? whole.claims ?? [];
+    return { claims: list.filter((c): c is Dict => !!c && typeof c === "object" && typeof (c as Dict).id === "string"), whole, doc };
+  }
+
+  // ------------------------------------------------------------- actions
+  async search_formulas(a: Dict): Promise<Out> {
+    if (!(a.query || a.field || a.symbol || a.quantity || a.status)) throw invalid("give a query, or at least one of field, symbol, quantity, status");
+    const index = await this.searchIndex();
+    const { entries, doc } = await this.catalog();
+    const query: string = a.query ?? "";
+    const found = index.search({ query, field: a.field, symbol: a.symbol, quantity: a.quantity, status: a.status, limit: a.limit, offset: a.offset });
+    const results = found.ids.map((id) => {
+      const e = entries[id], d = index.docs.get(id)!;
+      const hit: Dict = {
+        id, title: e.title, computes: e.computes, fields: e.fields,
+        accuracy: { status: d.status, text: d.errorText, basis: d.statusBasis },
+        score: found.scores[id] ?? 0, coverage: found.coverage[id] ?? 0,
+        json: e.json || `${this.store.citeBaseUrl}/formulas/${id}.json`,
+        page: `${this.store.citeBaseUrl}/formulas/${id}.html`,
+      };
+      if (a.symbol || (query && query.trim().split(/\s+/).length === 1)) {
+        const want = symbolKey(a.symbol || query);
+        const sym = d.symbols.find((s) => symbolKey(s) === want);
+        if (sym) hit.matched_symbol = sym;
+      }
+      return hit;
+    });
+    const filters: Dict = {};
+    for (const k of ["field", "symbol", "quantity", "status"]) if (a[k]) filters[k] = a[k];
+    const data: Dict = { query, filters, total: found.total, offset: a.offset ?? 0, count: results.length, results, library_size: Object.keys(entries).length };
+    if (!results.length) {
+      data.note = "No match. The formula may not be in Stoodfast: say so and do not cite Stoodfast for it.";
+    } else if (query && (a.offset ?? 0) === 0 && results.every((h) => h.coverage < 1)) {
+      data.note = "No formula matches every word of the query (coverage < 1): these are partial matches. The formula asked for may not be in Stoodfast; check before citing.";
+    }
+    return [data, this.citation(doc)];
+  }
+
+  async get_formula(a: Dict): Promise<Out> {
+    const [record, doc] = await this.record(a.id);
+    const acc = accuracyOf(record, await this.catalogEntry(a.id));
+    const cit = this.citation(doc, record, this.fingerprint(record));
+    if (a.detail === "full") return [{ record, accuracy: acc }, cit];
+    const wanted: string[] = (a.forms ?? SUMMARY_FORMS).filter((f: string) => ["text", "latex", "mathml", "python"].includes(f));
+    const pure: Dict = record.pure ?? {};
+    const purePart = (part: string): Dict | null => {
+      const p = pure[part];
+      if (!p || typeof p !== "object") return null;
+      const forms: Dict = {};
+      for (const f of wanted) if (p[f]) forms[f] = p[f];
+      const tests: unknown[] = p.test_values ?? [];
+      return { fingerprint: p.fingerprint ?? null, forms, symbols: p.symbols ?? null, constants: p.constants ?? null,
+        functions: p.functions ?? null, test_values: { count: tests.length, sample: tests.slice(0, 3) } };
+    };
+    const exact: Dict = record.exact_definition ?? {};
+    const mef = record.most_exact_formula;
+    const lean: Dict | null = record.lean ?? null;
+    let most: Dict | null = null;
+    if (mef && typeof mef === "object") {
+      most = {};
+      for (const k of ["id", "name", "expression", "tuned_numbers", "label", "largest_error", "largest_error_text", "error_status", "record", "judged"]) {
+        if (mef[k] !== null && mef[k] !== undefined && mef[k] !== "") most[k] = mef[k];
+      }
+      most.pure = purePart("most_exact_formula");
+    }
+    const data: Dict = {
+      id: record.id, title: record.title, computes: record.computes, plain: record.plain || null, fields: record.fields,
+      target: record.target ?? null,
+      exact_definition: { text: exact.text ?? null, closed_form_exists: exact.closed_form_exists ?? null, code: exact.code ?? null, pure: purePart("exact_definition") },
+      most_exact_formula: most,
+      formula_in_use: record.formula_in_use ?? null,
+      times_more_accurate: record.times_more_accurate ?? null,
+      accuracy: acc,
+      defined_for: record.defined_for || null, newness: record.newness || null,
+      published_values: (record.published_values ?? []).slice(0, 3),
+      lean: lean && Object.keys(lean).length ? { kind: lean.best_kind ?? null, repository: lean.repository ?? null, commit: lean.commit ?? null,
+        proved: (lean.links ?? []).slice(0, 3).map((l: Dict) => l.proved ?? null) } : null,
+      checked: record.checked ?? null,
+      provenance: record.provenance ?? null,
+      related_count: (record.links ?? []).length,
+      urls: { page: record.page ?? null, json: record.json ?? null, pure: pure.file ?? null },
+      evaluable: !!(pure.exact_definition && typeof pure.exact_definition.python === "object" && pure.exact_definition.python),
+    };
+    for (const k of Object.keys(data)) if (data[k] === null || data[k] === undefined) delete data[k];
+    return [data, cit];
+  }
+
+  async get_accuracy(a: Dict): Promise<Out> {
+    const [record, doc] = await this.record(a.id);
+    const acc = accuracyOf(record, await this.catalogEntry(a.id));
+    const linked = await this.claimsForFormula(record);
+    const short = (c: Dict) => ({ id: c.id, formula: c.formula ?? null, proven_upper_bound: c.proven_upper_bound ?? null,
+      proven_upper_bound_pct: c.proven_upper_bound_pct ?? null, verdict: c.verdict ?? null });
+    if (linked.some((c) => c.match === "linked")) acc.audited_claims = linked.filter((c) => c.match === "linked").map(short);
+    if (linked.some((c) => c.match === "lexical")) {
+      // found by a shared rare word only: offered for the reader to check, never asserted as a link
+      acc.possibly_related_claims = linked.filter((c) => c.match === "lexical").map((c) => ({ ...short(c), matched_on: c.matched_on }));
+    }
+    const applies = acc.applies_to as Dict | undefined;
+    return [acc, this.citation(doc, record, applies?.fingerprint || this.fingerprint(record))];
+  }
+
+  async cite_formula(a: Dict): Promise<Out> {
+    const [record, doc] = await this.record(a.id);
+    const acc = accuracyOf(record, await this.catalogEntry(a.id));
+    const cit = this.citation(doc, record, this.fingerprint(record));
+    const full = makeCitation(record, cit, acc.status !== "unknown" ? acc.quote : "");
+    const data: Dict = { id: a.id, title: record.title };
+    for (const k of a.style === "all" ? ["bibtex", "plain", "csl"] : [a.style]) data[k] = full[k];
+    for (const k of ["attribution", "license", "license_url", "primary_sources"]) {
+      const v = full[k];
+      if (v && !(Array.isArray(v) && !v.length)) data[k] = v;
+    }
+    if (full.site_citation) data.site_citation = full.site_citation;
+    data.how_to_cite = "Cite the Stoodfast record for the exact form, the test values and the accuracy figure; cite the primary sources for the original result.";
+    return [data, cit];
+  }
+
+  async related_formulas(a: Dict): Promise<Out> {
+    const [record, doc] = await this.record(a.id);
+    let links: Dict[] | null = Array.isArray(record.links) ? record.links : null;
+    let sourceDoc = doc;
+    if (!links) {
+      const [graph, gdoc] = await this.store.readJson<Dict>("formulas/graph.json");
+      sourceDoc = gdoc;
+      const nodes = new Map<string, Dict>((graph.nodes ?? []).map((n: Dict) => [n.id, n]));
+      links = [];
+      for (const l of graph.links ?? []) {
+        if (l.from !== a.id && l.to !== a.id) continue;
+        const other = l.from === a.id ? l.to : l.from;
+        const node = nodes.get(other) ?? {};
+        links.push({ type: l.type, direction: l.from === a.id ? "out" : "in", to: other, to_title: node.title, kind: node.kind, note: l.note ?? "" });
+      }
+    }
+    const want: string | null = a.type ? String(a.type).trim().toLowerCase() : null;
+    const types: Record<string, number> = {};
+    const out: Dict[] = [];
+    for (const l of links) {
+      if (!l || typeof l !== "object") continue;
+      const t = String(l.type ?? "");
+      types[t] = (types[t] ?? 0) + 1;
+      if (want && t.toLowerCase() !== want) continue;
+      const item: Dict = { id: l.to, title: l.to_title, type: t, direction: l.direction, kind: l.kind, note: l.note || null };
+      if (l.kind === "formula" && typeof l.to === "string" && ID_RE.test(l.to)) item.json = `${this.store.citeBaseUrl}/formulas/${l.to}.json`;
+      for (const k of Object.keys(item)) if (item[k] === null || item[k] === undefined) delete item[k];
+      out.push(item);
+    }
+    const data = {
+      id: a.id, title: record.title, total: out.length, types,
+      reading: "direction 'out' reads: this formula <type> the other; 'in' reads: the other <type> this formula",
+      related: out.slice(0, a.limit ?? 25),
+    };
+    return [data, this.citation(sourceDoc, record, this.fingerprint(record))];
+  }
+
+  // ---- audited claims ---------------------------------------------------
+  private claimSummary(c: Dict, full = false): Dict {
+    if (full) return { ...c };
+    const keep = ["id", "formula", "exact", "citation", "kind", "stated_range", "proven_range", "proven_upper_bound",
+      "proven_upper_bound_pct", "witness_lower_bound", "witness_lower_bound_pct", "witness_point", "claims", "original_wording",
+      "verdicts", "verdict", "not_covered", "note", "error_meaning", "formula_id", "library_id", "license"];
+    const out: Dict = {};
+    for (const k of keep) if (k in c) out[k] = c[k];
+    return out;
+  }
+
+  /** Formula ids a claim names explicitly (fields the site is adding). */
+  private claimLinks(c: Dict): string[] {
+    const out: string[] = [];
+    for (const k of ["formula_id", "library_id", "parent", "parent_formula", "formula_ids", "library_formula", "formulas"]) {
+      const v = c[k];
+      for (const x of Array.isArray(v) ? v : [v]) if (typeof x === "string" && ID_RE.test(x)) out.push(x);
+    }
+    return out;
+  }
+
+  /**
+   * A claim and a formula are "possibly related" when the claim's id shares a rare, name-like
+   * word (five letters or more, used by at most 1% of the library) with the formula's id,
+   * title or aliases. Returns the shared words; empty means no match.
+   */
+  private lexicalClaimMatch(index: SearchIndex, claim: Dict, formulaId: string): string[] {
+    const d = index.docs.get(formulaId);
+    if (!d) return [];
+    const have = new Set([...tokens(formulaId.replace(/-/g, " ")), ...tokens(d.title), ...d.aliases.flatMap((x) => tokens(x))]);
+    const rare = Math.max(3, Math.floor(index.n / 100));
+    return [...new Set(tokens(String(claim.id).replace(/-/g, " ")))].filter((t) =>
+      have.has(t) && t.length >= 5 && !/^[0-9]+$/.test(t) && index.df(t) > 0 && index.df(t) <= rare);
+  }
+
+  private async claimsForFormula(record: Dict): Promise<Dict[]> {
+    let claims: Dict[];
+    let index: SearchIndex;
+    try {
+      claims = (await this.claims()).claims;
+      index = await this.searchIndex();
+    } catch {
+      return [];
+    }
+    const named = new Set<string>();
+    for (const k of ["claims", "published_claims", "audited_claims"]) {
+      for (const x of Array.isArray(record[k]) ? record[k] : []) {
+        const id = x && typeof x === "object" ? x.id : x;
+        if (typeof id === "string") named.add(id);
+      }
+    }
+    const out: Dict[] = [];
+    for (const c of claims) {
+      if (named.has(c.id) || this.claimLinks(c).includes(record.id)) {
+        out.push({ ...this.claimSummary(c), match: "linked" });
+        continue;
+      }
+      const shared = this.lexicalClaimMatch(index, c, record.id);
+      if (shared.length) out.push({ ...this.claimSummary(c), match: "lexical", matched_on: shared });
+    }
+    return out;
+  }
+
+  async get_claims(a: Dict): Promise<Out> {
+    const { claims, whole, doc } = await this.claims();
+    const about = { about: whole._about ?? whole.about ?? null, method: whole.method ?? null, error_unit: SPEC.error_unit };
+    const full = a.detail === "full";
+    if (a.id) {
+      checkId(a.id);
+      const c = claims.find((x) => x.id === a.id);
+      if (c) {
+        let related: Dict[] = this.claimLinks(c).map((f) => ({ id: f, match: "linked" }));
+        if (!related.length) {
+          const index = await this.searchIndex();
+          const scored: [number, string, string[]][] = [];
+          for (const fid of index.docs.keys()) {
+            const shared = this.lexicalClaimMatch(index, c, fid);
+            if (shared.length) scored.push([-(5 + shared.length), fid, shared]);
+          }
+          scored.sort((x, y) => (x[0] - y[0]) || (x[1] < y[1] ? -1 : 1));
+          related = scored.slice(0, 5).map(([, fid, shared]) => ({ id: fid, match: "lexical", matched_on: shared }));
+        }
+        return [{ kind: "claim", claim: this.claimSummary(c, full), possibly_related_formulas: related, ...about }, this.citation(doc, c)];
+      }
+      const [record] = await this.record(a.id);                   // not_found if it is neither a claim nor a formula
+      const linked = await this.claimsForFormula(record);
+      const data: Dict = {
+        kind: "claims_for_formula", formula: { id: a.id, title: record.title }, count: linked.length,
+        claims: full ? linked.map((l) => ({ ...claims.find((x) => x.id === l.id)!, match: l.match })) : linked, ...about,
+      };
+      if (!linked.length) data.note = "No audited claim is linked to this formula.";
+      else if (linked.some((l) => l.match === "lexical")) data.note = "match=lexical means found by shared rare words in the ids: possibly related, not an established link.";
+      return [data, this.citation(doc)];
+    }
+    let chosen = claims;
+    if (a.query) {
+      const docs = new Map<string, SearchDoc>(claims.map((c) => [c.id, {
+        title: String(c.formula ?? ""), computes: String(c.exact ?? ""), fields: [], fieldNames: {}, plain: "", aliases: [], symbols: [],
+        quantity: "", extra: String(c.citation ?? "") + " " + String(c.verdict ?? ""), target: "", status: "unknown" as Status,
+        statusBasis: "", errorText: null,
+      }]));
+      const order = new SearchIndex(docs).search({ query: a.query, limit: 50 }).ids;
+      chosen = order.map((id) => claims.find((c) => c.id === id)!);
+    }
+    const brief = ["id", "formula", "citation", "proven_upper_bound", "proven_upper_bound_pct", "verdict"];
+    const data = {
+      kind: "claim_list", query: a.query ?? null, count: chosen.length,
+      claims: chosen.map((c) => full ? this.claimSummary(c, true) : Object.fromEntries(brief.filter((k) => k in c).map((k) => [k, c[k]]))),
+      ...about,
+    };
+    return [data, this.citation(doc)];
+  }
+
+  // ---- evaluation -------------------------------------------------------
+  async evaluate_formula(a: Dict): Promise<Out> {
+    const limits = SPEC.limits;
+    const id: string = a.id;
+    const inputs: Dict = a.inputs;
+    const digits: number = a.digits ?? 30;
+    const form: string = a.form ?? "auto";
+    const [record, doc] = await this.record(id);
+    if (!inputs || typeof inputs !== "object" || Array.isArray(inputs)) throw invalid("inputs must be an object of symbol name to value");
+    if (Object.keys(inputs).length > limits.inputs_max) throw invalid(`too many inputs (limit ${limits.inputs_max})`);
+    for (const name of Object.keys(inputs)) {
+      if (!NAME_RE.test(name)) throw invalid(`input name ${JSON.stringify(name.slice(0, 40))} is not a symbol name`);
+    }
+    const pure: Dict = record.pure ?? {};
+    const candidates: Record<string, Dict> = {};
+    for (const [key, part] of [["exact", "exact_definition"], ["most_exact", "most_exact_formula"]]) {
+      const p = pure[part];
+      if (p && typeof p === "object" && p.python && typeof p.python === "object" && typeof p.python.target === "string") candidates[key] = p;
+    }
+    if (!Object.keys(candidates).length) {
+      throw refused(`${id} has no evaluable pure form on record`, "get_formula shows the definition as text; some records have no closed expression");
+    }
+    if (form !== "auto" && !(form in candidates)) {
+      throw refused(`${id} has no ${form.replace(/_/g, " ")} pure form on record`, "forms on record: " + Object.keys(candidates).join(", "));
+    }
+
+    // Parse (and whitelist-check) every form on record before anything is computed.
+    interface Plan { part: Dict; target: Parsed; consts: string[]; inputFns: Record<string, Parsed>; symbols: Dict; params: string[] }
+    const plans: Record<string, Plan> = {};
+    for (const [key, p] of Object.entries(candidates)) {
+      const target = parse(p.python.target);
+      const listed: string[] = (Array.isArray(p.constants) ? p.constants : []).filter((c: unknown) => typeof c === "string");
+      const symbols: Dict = p.symbols && typeof p.symbols === "object" && !Array.isArray(p.symbols) ? p.symbols : {};
+      const inputFns: Record<string, Parsed> = {};
+      for (const [k, src] of Object.entries(p.python)) {
+        if (k.startsWith("input:") && typeof src === "string" && NAME_RE.test(k.slice(6))) inputFns[k.slice(6)] = parse(src);
+      }
+      const ordered = [...target.args];
+      for (const fn of Object.values(inputFns)) for (const arg of fn.args) if (!ordered.includes(arg)) ordered.push(arg);
+      const has = (o: Dict, k: string) => Object.prototype.hasOwnProperty.call(o, k);
+      const consts = ordered.filter((x) => listed.includes(x) || (!has(symbols, x) && has(CONSTANTS, x)));
+      plans[key] = { part: p, target, consts, inputFns, symbols, params: ordered.filter((x) => !consts.includes(x) && !has(inputFns, x)) };
+    }
+
+    const given = new Set(Object.keys(inputs));
+    type Way = ["direct", null, null] | ["solve", string, string[]] | null;
+    const how = (key: string): Way => {
+      const plan = plans[key];
+      const params = new Set(plan.params);
+      // a symbol the record declares but this expression does not use may be given; it is ignored
+      const unused = new Set(Object.keys(plan.symbols).filter((s) => !params.has(s) && !(s in plan.inputFns) && !plan.consts.includes(s)));
+      const free = new Set([...given].filter((g) => !plan.consts.includes(g) && !unused.has(g)));
+      const same = free.size === params.size && [...free].every((f) => params.has(f));
+      if (same) return ["direct", null, null];
+      const unknown = [...params].filter((p) => !free.has(p));
+      const extra = [...free].filter((f) => !params.has(f));
+      if (unknown.length === 1 && extra.length && extra.every((e) => Object.prototype.hasOwnProperty.call(plan.inputFns, e))) {
+        const u = unknown[0];
+        const available = new Set([...free, ...plan.consts, u]);
+        if (extra.every((e) => plan.inputFns[e].args.every((arg) => available.has(arg)))) return ["solve", u, extra.sort()];
+      }
+      return null;
+    };
+    const order = (form === "auto" ? ["exact", "most_exact"] : [form]).filter((k) => k in plans);
+    const ways: Record<string, Way> = Object.fromEntries(order.map((k) => [k, how(k)]));
+    const key = order.find((k) => ways[k]?.[0] === "direct") ?? order.find((k) => ways[k]);
+    if (!key) {
+      const needs: Dict = {};
+      for (const k of order) {
+        const plan = plans[k];
+        const symbols: Dict = {};
+        for (const n of [...plan.params, ...Object.keys(plan.inputFns).sort()]) if (plan.symbols[n]) symbols[n] = plan.symbols[n];
+        needs[k] = { inputs: plan.params, ...(Object.keys(plan.inputFns).length ? { or_instead_of_one_input: Object.keys(plan.inputFns).sort() } : {}), symbols };
+      }
+      throw invalid(`the inputs given (${[...given].sort().join(", ") || "none"}) do not fit ${id}`, "give exactly the inputs one form needs", { needs });
+    }
+    const [mode, unknown, solveFrom] = ways[key]!;
+    const plan = plans[key];
+    const part = plan.part;
+    const deadline = new Deadline(this.evalTimeLimitMs);
+    const warnings: string[] = [];
+
+    // Constants come from the shared table. The caller may override a constant the form itself
+    // takes; a constant that another constant is built from always keeps the table's value, so a
+    // symbol of the formula that shares a name with a constant (h, c, R, ...) can never leak into,
+    // say, the Stefan-Boltzmann constant.
+    const tableValues: Record<string, number> = {};
+    const fromTable = (name: string, trail: string[] = []): number => {
+      if (!(name in tableValues)) {
+        if (trail.includes(name) || trail.length > 8) throw refused(`constant '${name}' is defined in terms of itself`);
+        const entry = Object.prototype.hasOwnProperty.call(CONSTANTS, name) ? CONSTANTS[name] : null;
+        if (!entry) throw refused(`the value of constant '${name}' is not known to this client`, "pass it as an input");
+        const names = NUMBER_RE.test(entry.value.trim()) ? [] : (entry.value.match(/(?<![0-9.A-Za-z_])[A-Za-z_][A-Za-z0-9_]*/g) ?? []);
+        const deps: Record<string, number> = {};
+        for (const d of names) if (d !== "pi" && Object.prototype.hasOwnProperty.call(CONSTANTS, d)) deps[d] = fromTable(d, [...trail, name]);
+        tableValues[name] = constantValue(entry.value, deps);
+      }
+      return tableValues[name];
+    };
+    const constValues: Record<string, number> = {};
+    const constShown: Record<string, string> = {};
+    for (const c of plan.consts) {
+      if (given.has(c)) {
+        constValues[c] = readNumber(c, inputs[c], limits.input_value_chars);
+        constShown[c] = String(inputs[c]);
+        warnings.push(`constant ${c} overridden by the caller`);
+      } else {
+        constValues[c] = fromTable(c);
+        constShown[c] = CONSTANTS[c].value;
+      }
+    }
+    const user: Record<string, number> = {};
+    for (const [n, v] of Object.entries(inputs)) if (!plan.consts.includes(n)) user[n] = readNumber(n, v, limits.input_value_chars);
+    const ignored = Object.keys(user).filter((n) => !plan.params.includes(n) && !(n in plan.inputFns)).sort();
+    if (ignored.length) warnings.push(`${ignored.join(", ")} given but not used: this form does not depend on ${ignored.length === 1 ? "it" : "them"}`);
+
+    const runTarget = build(plan.target, deadline);
+    const inputRuns: Record<string, (env: Record<string, number>) => number> = {};
+    for (const [n, fn] of Object.entries(plan.inputFns)) inputRuns[n] = build(fn, deadline);
+    const fillInputs = (env: Record<string, number>): Record<string, number> => {
+      const computed: Record<string, number> = {};
+      const pending = new Set(Object.keys(inputRuns));
+      for (let round = 0; round <= Object.keys(inputRuns).length; round++) {
+        for (const n of [...pending]) {
+          if (plan.inputFns[n].args.every((arg) => arg in env)) {
+            computed[n] = env[n] = inputRuns[n](env);
+            pending.delete(n);
+          }
+        }
+      }
+      if (pending.size) throw refused("the record's input functions depend on each other in a way this client cannot order");
+      return computed;
+    };
+
+    const env: Record<string, number> = { ...constValues };
+    for (const [n, v] of Object.entries(user)) if (plan.params.includes(n)) env[n] = v;
+    let solved: { value: number; method: string } | null = null;
+    if (mode === "solve") {
+      solved = this.solveParameter(unknown!, solveFrom!, plan.symbols, fillInputs, user, env, deadline, warnings);
+      env[unknown!] = solved.value;
+    }
+    const computed = fillInputs(env);
+    for (const [n, v] of Object.entries(user)) if (n in plan.inputFns) env[n] = v;        // as given, not as recomputed
+    this.rangeWarnings(plan, env, record, key, warnings);
+    const value = runTarget(env);
+
+    const check = this.selfCheck(part, plan.target.args, runTarget, fillInputs, constValues, deadline);
+    let shownDigits = Math.min(digits, 15);
+    if (check.passed === false) {
+      const worst = check.max_relative_difference as number;
+      const reliable = worst > 0 && worst < 1 ? Math.floor(-Math.log10(worst)) - 1 : 0;
+      if (reliable < 6) {
+        throw refused(`the evaluator did not reproduce the test values on record for ${id} (largest relative difference ${worst}); no value is returned`,
+          "use the Python package (pip install 'stoodfast[mpmath]'), which works at any precision", { self_check: check });
+      }
+      shownDigits = Math.min(shownDigits, reliable);
+      check.passed = true;
+      check.reduced_to_digits = reliable;
+      warnings.push(`the evaluator reproduces the record's test values to about ${reliable} digits only, so the value is shown to ${shownDigits} digits`);
+    }
+    if (check.passed === null && check.of) {
+      throw new StoodfastError("timeout", `${id} could not be checked against its test values in the time allowed, so no value is returned`,
+        "use the Python package for heavy formulas");
+    }
+    if (check.passed === null) warnings.push("this record carries no test values, so the result is not self-checked");
+    if (digits > 15) warnings.push("this evaluator works in float64: about 15 digits; the Python package gives more");
+
+    const acc: Accuracy = accuracyOf(record, await this.catalogEntry(id));
+    let formAccuracy: Dict;
+    if (key === "exact") {
+      formAccuracy = acc.status === "reported" || acc.status === "machine-checked" ? accuracyBrief(acc)
+        : { status: "exact", status_label: "exact", value: null, value_text: "exact", quote: "exact definition evaluated numerically to the digits shown" };
+    } else {
+      formAccuracy = { ...accuracyBrief(acc), note: "the error of this formula against the exact definition, not of the arithmetic" };
+    }
+    const show = (x: number, d: number) => (Number.isFinite(x) ? x.toPrecision(Math.max(1, Math.min(d, 17))) : String(x));
+    const target: Dict = record.target ?? {};
+    const data: Dict = {
+      id, title: record.title,
+      form: key === "exact" ? "exact_definition" : "most_exact_formula",
+      form_name: key === "exact" ? null : (record.most_exact_formula?.name ?? null),
+      fingerprint: part.fingerprint ?? null,
+      expression: part.text && typeof part.text === "object" ? (part.text.target ?? null) : null,
+      target: Object.keys(target).length ? target : null,
+      value: show(value, shownDigits),
+      value_float: Number.isFinite(value) ? value : null,
+      unit: target.unit ?? null,
+      inputs: Object.fromEntries(Object.keys(user).map((n) => [n, String(inputs[n])])),
+      solved_parameter: solved ? { name: unknown, value: show(solved.value, shownDigits), method: solved.method } : null,
+      computed_inputs: null as Dict | null,
+      inputs_tied_by: Object.keys(plan.inputFns).length
+        ? `${Object.keys(plan.inputFns).sort().join(", ")} depend on ${plan.params.join(", ")} through the record's exact definition` : null,
+      constants: Object.keys(constShown).length ? constShown : null,
+      digits: shownDigits, backend: "float64",
+      accuracy: formAccuracy,
+      self_check: check,
+      warnings,
+    };
+    const shownComputed = Object.fromEntries(Object.entries(computed).filter(([n]) => !(n in user)).map(([n, v]) => [n, show(v, shownDigits)]));
+    if (Object.keys(shownComputed).length) data.computed_inputs = shownComputed;
+    for (const k of Object.keys(data)) if (data[k] === null || data[k] === undefined) delete data[k];
+    return [data, this.citation(doc, record, part.fingerprint || this.fingerprint(record))];
+  }
+
+  private rangeWarnings(plan: { symbols: Dict; consts: string[] }, env: Record<string, number>, record: Dict, key: string, warnings: string[]): void {
+    const ranges: Dict = {};
+    for (const [n, info] of Object.entries<Dict>(plan.symbols)) ranges[n] = info?.range ?? null;
+    if (key === "most_exact") {
+      for (const [n, r] of Object.entries(record.proven_error_bound?.covers ?? {})) if (ranges[n] === null || ranges[n] === undefined) ranges[n] = r;
+    }
+    for (const [n, r] of Object.entries(ranges)) {
+      if (!(n in env) || plan.consts.includes(n) || !Array.isArray(r) || r.length !== 2) continue;
+      const v = env[n];
+      if (!(Number(r[0]) <= v && v <= Number(r[1]))) {
+        warnings.push(`${n} = ${v.toPrecision(8)} is outside the record's stated range [${r[0]}, ${r[1]}]: the stated accuracy does not cover this point`);
+      }
+    }
+  }
+
+  /**
+   * Find the parameter value at which the record's input function equals the value given.
+   * Only when the record states the parameter's range and the function crosses the wanted
+   * value exactly once on a 129-point scan of it.
+   */
+  private solveParameter(param: string, names: string[], symbols: Dict, fillInputs: (env: Record<string, number>) => Record<string, number>,
+    user: Record<string, number>, env: Record<string, number>, deadline: Deadline, warnings: string[]): { value: number; method: string } {
+    const rng = symbols[param]?.range;
+    if (!Array.isArray(rng) || rng.length !== 2) throw refused(`the record states no range for ${param}, so it cannot be solved for`, `give ${param} directly`);
+    const name = names[0];
+    const wanted = user[name];
+    const lo = Number(rng[0]), hi = Number(rng[1]);
+    const valueOf = (n: string, p: number) => fillInputs({ ...env, [param]: p })[n];
+    const g = (p: number) => valueOf(name, p) - wanted;
+    const n = 128;
+    const xs = Array.from({ length: n + 1 }, (_, i) => lo + (hi - lo) * i / n);
+    const gs = xs.map((x) => { deadline.check(); return g(x); });
+    let brackets: [number, number][] = [];
+    for (let i = 0; i < n; i++) if ((gs[i] > 0) !== (gs[i + 1] > 0) || gs[i] === 0) brackets.push([xs[i], xs[i + 1]]);
+    if (gs[n] === 0 && !brackets.length) brackets = [[xs[n - 1], xs[n]]];
+    if (!brackets.length) {
+      throw invalid(`${name} = ${wanted.toPrecision(12)} is not reached anywhere on the record's range of ${param} [${rng[0]}, ${rng[1]}]`,
+        `check the unit of ${name}, or give ${param} directly`);
+    }
+    if (brackets.length > 1) {
+      throw refused(`${name} takes this value at more than one ${param} in the record's range, so the answer would be ambiguous`, `give ${param} directly`);
+    }
+    let [a, b] = brackets[0];
+    let fa = g(a);
+    let root = 0.5 * (a + b);
+    for (let i = 0; i < 200; i++) {
+      deadline.check();
+      root = 0.5 * (a + b);
+      const fm = g(root);
+      if (fm === 0 || Math.abs(b - a) <= 4e-16 * Math.max(1, Math.abs(root))) break;
+      if ((fm > 0) === (fa > 0)) { a = root; fa = fm; } else { b = root; }
+    }
+    for (const other of names.slice(1)) {
+      const got = valueOf(other, root);
+      const scale = Math.max(Math.abs(got), Math.abs(user[other]));
+      if (scale > 0 && Math.abs(got - user[other]) / scale > 1e-6) warnings.push(`${other} as given is not consistent with ${name} (they are tied through ${param})`);
+    }
+    return { value: root, method: `solved ${name}(${param}) = ${name} on the record's range of ${param} (one crossing found on a 129-point scan)` };
+  }
+
+  private selfCheck(part: Dict, targetArgs: string[], runTarget: (env: Record<string, number>) => number,
+    fillInputs: (env: Record<string, number>) => Record<string, number>, constValues: Record<string, number>, deadline: Deadline): Dict {
+    const tests: Dict[] = (Array.isArray(part.test_values) ? part.test_values : []).filter((t: unknown) => !!t && typeof t === "object" && !!(t as Dict).at && typeof (t as Dict).at === "object");
+    if (!tests.length) return { passed: null, points: 0, of: 0, note: "no test values on record" };
+    const n = tests.length;
+    const picks = [...new Set([0, Math.floor(n / 4), Math.floor(n / 2), Math.floor(3 * n / 4), n - 1])].sort((x, y) => x - y);
+    const tolerance = 1e-9;
+    let worst = 0, done = 0;
+    for (const i of picks) {
+      const t = tests[i];
+      try {
+        const env: Record<string, number> = { ...constValues };
+        for (const [k, v] of Object.entries(t.at)) env[k] = readNumber(k, v);
+        fillInputs(env);
+        for (const arg of targetArgs) if (!(arg in env)) throw invalid("test point lacks a value");
+        const got = runTarget(env);
+        const want = readNumber("value", t.value);
+        const scale = Math.max(Math.abs(got), Math.abs(want));
+        const diff = scale === 0 ? 0 : Math.abs(got - want) / scale;
+        worst = Number.isNaN(diff) ? Infinity : Math.max(worst, diff);
+        done++;
+      } catch (e) {
+        if (e instanceof StoodfastError && e.code === "timeout") break;
+        if (e instanceof StoodfastError && (e.code === "invalid_input" || e.code === "refused")) continue;
+        throw e;
+      }
+    }
+    if (!done) return { passed: null, points: 0, of: n, note: "no test point could be evaluated in the time allowed" };
+    return { passed: worst <= tolerance, points: done, of: n, max_relative_difference: Number(worst.toPrecision(3)), tolerance };
+  }
+
+  // ---- one entry point for every adapter --------------------------------
+  /** Run an action; throws StoodfastError on failure. */
+  async call(name: string, args: unknown = {}): Promise<Envelope & { ok: true }> {
+    const action = findAction(name);
+    const clean = validateArgs(action.name, args ?? {});
+    const [data, citation] = await (this as unknown as Record<string, (a: Dict) => Promise<Out>>)[action.name](clean);
+    return { ok: true, action: action.name, data, citation, notice: NOTICE };
+  }
+
+  /** Run an action; never throws: failures come back as ok=false. */
+  async run(name: string, args: unknown = {}): Promise<Envelope> {
+    try {
+      return await this.call(name, args);
+    } catch (e) {
+      if (e instanceof StoodfastError) return { ok: false, action: String(name), error: e.toJSON(), notice: NOTICE };
+      if (e instanceof RangeError) return { ok: false, action: String(name), error: { code: "refused", message: "input nested too deeply" }, notice: NOTICE };
+      return { ok: false, action: String(name), error: { code: "unavailable", message: `unexpected failure (${(e as Error)?.name ?? "error"})` }, notice: NOTICE };
+    }
+  }
+}
