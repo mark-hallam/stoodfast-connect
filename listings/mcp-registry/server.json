@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.stoodfast/formulas",
+  "title": "Stoodfast formula library",
+  "description": "Verified science formulas in exact form with proven, measured or reported accuracy. Read-only.",
+  "version": "0.1.0",
+  "websiteUrl": "https://stoodfast.com",
+  "repository": {
+    "url": "https://github.com/mark-hallam/stoodfast-connect",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://stoodfast.com/icons/stoodfast.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "stoodfast-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.stoodfast.com/mcp"
+    }
+  ]
+}

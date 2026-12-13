@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { build, constantValue, Deadline, erf, erfc, findroot, gamma, lambertw, loggamma, nsum, parse, quad, readNumber } from "../src/evaluate.ts";
 import { StoodfastError } from "../src/spec.ts";
-import { fixtureLibrary, fixtureRecord, ROOT } from "./helpers.ts";
+import { Library } from "../src/actions.ts";
+import { fakeSite, fixtureLibrary, fixtureRecord, ROOT } from "./helpers.ts";
 
 const GOOD = "def f(x, y):\n    return (mp.mpf(3)/4 * mp.power(x, mp.mpf(2)) + mp.exp(-y) * mp.pi)\n";
 const close = (a: number, b: number, rel = 1e-12) => assert.ok(Math.abs(a - b) <= rel * Math.max(Math.abs(a), Math.abs(b), 1e-300), `${a} vs ${b}`);
@@ -241,4 +242,15 @@ test("limits on inputs", async () => {
   }
   const r: any = await lib.run("search_formulas", { query: "x".repeat(301) });
   assert.equal(r.error.code, "invalid_input");
+});
+
+test("a value is returned only when every chosen test point was checked", async () => {
+  // Whatever the time limit, the outcome is a fully checked value or a refusal: never a number
+  // 'verified' by the one or two test points that were reached before time ran out.
+  for (const ms of [0, 1, 2, 3, 5, 10, 50, 2000]) {
+    const lib = new Library({ fetch: fakeSite().fetch, evalTimeLimitMs: ms });
+    const r: any = await lib.run("evaluate_formula", { id: "debye-heat-capacity", inputs: { T: 2, Theta: 100 }, digits: 12 });
+    if (r.ok) assert.equal(r.data.self_check.points, 5, `limit ${ms} ms`);
+    else assert.equal(r.error.code, "timeout", `limit ${ms} ms: ${JSON.stringify(r.error)}`);
+  }
 });

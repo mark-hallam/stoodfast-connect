@@ -536,19 +536,22 @@ class Library:
             value = run_target({n: env[n] for n in plan["target"].args})
             check = self._self_check(plan, run_target, input_runs, const_values, be, deadline, digits)
             return {"be": be, "value": value, "computed": computed, "solved": solved, "check": check,
-                    "warnings": warnings, "constants": shown, "user": user}
+                    "warnings": warnings, "constants": shown, "user": user, "const_values": const_values}
 
         # Precision ladder: when the record's test values are not reproduced, the usual cause is
         # cancellation, so retry with more working digits before giving up.
         ladder = (12, digits + 40, 3 * digits + 120)
         got = None
-        for step, extra in enumerate(ladder):
+        for extra in ladder:
             try:
-                got = attempt(extra)
+                current = attempt(extra)
             except EvaluationTimeout:
                 if got is None:
                     raise
                 break
+            if got is not None and current["check"]["passed"] is None:
+                break                    # out of time at the higher precision: keep the earlier, fully checked attempt
+            got = current
             if got["check"]["passed"] is not False or got["be"].name == "float64":
                 break
         be, check, warnings = got["be"], got["check"], got["warnings"]
@@ -556,6 +559,8 @@ class Library:
         if check["passed"] is False:
             worst = check["max_relative_difference"]
             reliable = int(-math.log10(worst)) - 1 if 0 < worst < 1 else 0
+            if reliable >= 6 and not self._check_all_points(plan, got, deadline, 10.0 ** -(reliable + 1)):
+                reliable = 0             # fewer digits are trusted only when every chosen test point supports them
             if reliable < 6:
                 raise Refused(f"the evaluator did not reproduce the test values on record for {id} "
                               f"(largest relative difference {worst}); no value is returned",
@@ -566,9 +571,13 @@ class Library:
             check["reduced_to_digits"] = reliable
             warnings.append(f"the evaluator reproduces the record's test values to about {reliable} digits only, "
                             f"so the value is shown to {shown_digits} digits")
+        if check["passed"] is None and check.get("reason") == "timeout":
+            raise EvaluationTimeout(f"{id} could not be checked against its test values in the time allowed "
+                                    f"({check['note']}), so no value is returned",
+                                    hint="allow more time (--time-limit on the command line)", self_check=check)
         if check["passed"] is None and check["of"]:
-            raise EvaluationTimeout(f"{id} could not be checked against its test values in the time allowed, "
-                                    "so no value is returned", hint="allow more time (--time-limit on the command line)")
+            raise Refused(f"{id} could not be checked against its test values ({check['note']}), so no value is returned",
+                          self_check=check)
         if check["passed"] is None:
             warnings.append("this record carries no test values, so the result is not self-checked")
 
@@ -685,6 +694,28 @@ class Library:
                 "method": f"solved {name}({param}) = {name} on the record's range of {param} "
                           "(one crossing found on a 129-point scan)"}
 
+    def _check_all_points(self, plan, got, deadline, tolerance: float) -> bool:
+        """True when every chosen test point is reproduced to within ``tolerance`` (and none ran out of time)."""
+        be = got["be"]
+        tests = [t for t in (plan["part"].get("test_values") or []) if isinstance(t, dict) and isinstance(t.get("at"), dict)]
+        n = len(tests)
+        run_target = build(plan["target"], be)
+        input_runs = {name: build(fn, be) for name, fn in plan["input_fns"].items()}
+        for i in sorted({0, n // 4, n // 2, (3 * n) // 4, n - 1}):
+            try:
+                env = dict(got["const_values"])
+                for k, v in tests[i]["at"].items():
+                    env[k] = read_test_point(k, v, be)
+                self._fill_inputs(plan, input_runs, env)
+                value = run_target({a: env[a] for a in plan["target"].args})
+                want = read_number("value", tests[i].get("value"), be)
+            except StoodfastError:
+                return False
+            diff = be.rel_diff(value, want)
+            if math.isnan(diff) or diff > tolerance:
+                return False
+        return True
+
     def _self_check(self, plan, run_target, input_runs, const_values, be, deadline, digits) -> dict:
         tests = [t for t in (plan["part"].get("test_values") or []) if isinstance(t, dict) and isinstance(t.get("at"), dict)]
         if not tests:
@@ -692,7 +723,7 @@ class Library:
         n = len(tests)
         picks = sorted({0, n // 4, n // 2, (3 * n) // 4, n - 1})
         tolerance = 1e-9 if be.name == "float64" else 10.0 ** -min(digits + 4, 24)
-        worst, done = 0.0, 0
+        worst, done, out_of_time = 0.0, 0, False
         for i in picks:
             t = tests[i]
             try:
@@ -703,17 +734,26 @@ class Library:
                 got = run_target({a: env[a] for a in plan["target"].args})
                 want = read_number("value", t.get("value"), be)
             except EvaluationTimeout:
+                out_of_time = True
                 break
             except (InvalidInput, KeyError, Refused):
                 continue
             diff = be.rel_diff(got, want)
             worst = max(worst, diff) if not math.isnan(diff) else float("inf")
             done += 1
-        if done == 0:
-            return {"passed": None, "points": 0, "of": n, "note": "no test point could be evaluated in the time allowed"}
+            if worst > tolerance:
+                break                                            # one miss settles it: no need to spend the rest of the time
         shown = float(f"{worst:.3g}")
-        return {"passed": bool(worst <= tolerance), "points": done, "of": n,
-                "max_relative_difference": shown, "tolerance": tolerance}
+        if done and worst > tolerance:
+            return {"passed": False, "points": done, "of": n, "max_relative_difference": shown, "tolerance": tolerance}
+        if out_of_time:
+            # A check cut short proves nothing, however well the points reached agreed.
+            return {"passed": None, "points": done, "of": n, "reason": "timeout",
+                    "note": f"only {done} of {len(picks)} chosen test points could be checked in the time allowed"}
+        if done == 0:
+            return {"passed": None, "points": 0, "of": n, "reason": "unusable",
+                    "note": "the record's test values could not be read"}
+        return {"passed": True, "points": done, "of": n, "max_relative_difference": shown, "tolerance": tolerance}
 
     # ---- state ------------------------------------------------------------
     def info(self) -> dict:

@@ -94,5 +94,5 @@
     "data_attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
     "code": "Apache-2.0"
   },
-  "privacy": "Read-only. No account, no cookies, no stored queries. A request is answered from the public JSON of stoodfast.com."
+  "privacy": "Read-only. No account and no cookies. The connector does not log or store queries; it answers from the public JSON of stoodfast.com."
 }

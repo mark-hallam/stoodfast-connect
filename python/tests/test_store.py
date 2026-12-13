@@ -125,3 +125,16 @@ def test_a_read_only_home_is_not_fatal(site, tmp_path):
     blocked.write_text("x")
     store = Store(mode="auto", base_url=site.url, cache_dir=blocked / "cache", snapshot=None)
     assert store.read_json("formulas/kepler.json")[0]["id"] == "kepler"
+
+
+def test_live_mode_still_uses_the_locally_derived_indexes(site, tmp_path):
+    """Symbols, aliases and constants are derived locally; reading the site first must not lose them."""
+    store = Store(mode="live", base_url=site.url, cache_dir=tmp_path / "cache", snapshot=None)
+    store.update()
+    live = Library(Store(mode="live", base_url=site.url, cache_dir=tmp_path / "cache", snapshot=None))
+    assert live.run("search_formulas", {"symbol": "r_H"})["data"]["results"][0]["id"] == "hall-factor"
+    assert live.run("search_formulas", {"query": "Moody"})["data"]["results"][0]["id"] == "colebrook-friction-factor"
+    value = live.run("evaluate_formula", {"id": "kepler", "inputs": {"a": 1e8, "M": 1e24, "m": 1e18}, "digits": 10})
+    assert value["ok"] and value["citation"]["origin"] == "live" and value["data"]["constants"] == {"G": "6.67430e-11"}
+    with_snapshot = Library(Store(mode="live", base_url="http://127.0.0.1:9", cache_dir=tmp_path / "other", timeout=2))
+    assert with_snapshot.run("search_formulas", {"query": "Moody"})["data"]["results"][0]["id"] == "colebrook-friction-factor"

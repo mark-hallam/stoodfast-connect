@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Stoodfast">
+  <title>Stoodfast</title>
+  <rect width="512" height="512" rx="112" fill="#0A84FF"/>
+  <!-- an equals sign held between two bounds: the value, and how far it can be off -->
+  <path d="M132 148v216M380 148v216" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="20" stroke-linecap="round"/>
+  <path d="M188 216h136M188 296h136" fill="none" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round"/>
+</svg>

@@ -15,5 +15,7 @@ EVAL_TIME_LIMIT_MS = "2000"
 # pattern = "mcp.stoodfast.com"
 # custom_domain = true
 
+# Request logging is off: the privacy statement (listings/privacy.md) says the connector keeps no
+# record of queries. Turn it on only together with a change to that statement.
 [observability]
-enabled = true
+enabled = false

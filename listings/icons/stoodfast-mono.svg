@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Stoodfast">
+  <title>Stoodfast</title>
+  <!-- single colour, follows the text colour of the page it sits on -->
+  <path d="M132 148v216M380 148v216" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="20" stroke-linecap="round"/>
+  <path d="M188 216h136M188 296h136" fill="none" stroke="currentColor" stroke-width="36" stroke-linecap="round"/>
+</svg>

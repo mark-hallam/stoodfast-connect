@@ -53,6 +53,7 @@ def check_path(path: str) -> str:
 
 
 def today() -> str:
+    """Today's date in UTC: the 'retrieved' date of everything fetched now."""
     return datetime.now(timezone.utc).date().isoformat()
 
 
@@ -247,7 +248,9 @@ class Store:
             if path in self._mem:
                 return self._mem[path]
         doc: Optional[Doc] = None
-        if self.mode == "live":
+        if path.startswith("derived/"):
+            doc = self._local(path)                              # built locally: never on the site, whatever the mode
+        elif self.mode == "live":
             local = self._local(path)
             try:
                 etag = ""

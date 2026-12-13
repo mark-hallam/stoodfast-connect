@@ -565,9 +565,12 @@ export class Library {
       check.reduced_to_digits = reliable;
       warnings.push(`the evaluator reproduces the record's test values to about ${reliable} digits only, so the value is shown to ${shownDigits} digits`);
     }
+    if (check.passed === null && check.reason === "timeout") {
+      throw new StoodfastError("timeout", `${id} could not be checked against its test values in the time allowed (${check.note}), so no value is returned`,
+        "use the Python package for heavy formulas", { self_check: check });
+    }
     if (check.passed === null && check.of) {
-      throw new StoodfastError("timeout", `${id} could not be checked against its test values in the time allowed, so no value is returned`,
-        "use the Python package for heavy formulas");
+      throw refused(`${id} could not be checked against its test values (${check.note}), so no value is returned`, "", { self_check: check });
     }
     if (check.passed === null) warnings.push("this record carries no test values, so the result is not self-checked");
     if (digits > 15) warnings.push("this evaluator works in float64: about 15 digits; the Python package gives more");
@@ -676,7 +679,9 @@ export class Library {
     const n = tests.length;
     const picks = [...new Set([0, Math.floor(n / 4), Math.floor(n / 2), Math.floor(3 * n / 4), n - 1])].sort((x, y) => x - y);
     const tolerance = 1e-9;
-    let worst = 0, done = 0;
+    // Every chosen point must be reached: the worst difference over all of them decides, and a
+    // check cut short by the time limit proves nothing, however well the points reached agreed.
+    let worst = 0, done = 0, outOfTime = false;
     for (const i of picks) {
       const t = tests[i];
       try {
@@ -691,13 +696,17 @@ export class Library {
         worst = Number.isNaN(diff) ? Infinity : Math.max(worst, diff);
         done++;
       } catch (e) {
-        if (e instanceof StoodfastError && e.code === "timeout") break;
+        if (e instanceof StoodfastError && e.code === "timeout") { outOfTime = true; break; }
         if (e instanceof StoodfastError && (e.code === "invalid_input" || e.code === "refused")) continue;
         throw e;
       }
     }
-    if (!done) return { passed: null, points: 0, of: n, note: "no test point could be evaluated in the time allowed" };
-    return { passed: worst <= tolerance, points: done, of: n, max_relative_difference: Number(worst.toPrecision(3)), tolerance };
+    const shown = Number.isFinite(worst) ? Number(worst.toPrecision(3)) : 1;
+    if (outOfTime) {
+      return { passed: null, points: done, of: n, reason: "timeout", note: `only ${done} of ${picks.length} chosen test points could be checked in the time allowed` };
+    }
+    if (!done) return { passed: null, points: 0, of: n, reason: "unusable", note: "the record's test values could not be read" };
+    return { passed: worst <= tolerance, points: done, of: n, max_relative_difference: shown, tolerance };
   }
 
   // ---- one entry point for every adapter --------------------------------

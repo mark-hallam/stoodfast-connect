@@ -1,0 +1,32 @@
+{
+  "title": "Stoodfast formulas",
+  "upload_type": "dataset",
+  "version": "2026.12.13",
+  "description": "<p>The formulas of science and engineering in exact form, each with a stated accuracy status, from <a href=\"https://stoodfast.com\">Stoodfast</a>. One row per formula: exact definition, the most exact everyday formula, the expression as text, LaTeX, MathML and Python, symbols with units and ranges, test values, accuracy with status (proven, measured, exact, machine-checked, reported) and evidence, Lean proof links and provenance.</p><p>This version holds 1363 formulas, 33 audited published claims and 4551 relationships.</p><p>Attribution: Stoodfast (stoodfast.com), by Mark Hallam.</p>",
+  "creators": [
+    {
+      "name": "Hallam, Mark"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "formulas",
+    "physics",
+    "engineering",
+    "mathematics",
+    "verification",
+    "error bounds",
+    "Lean",
+    "reference data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://stoodfast.com",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset",
+      "scheme": "url"
+    }
+  ],
+  "language": "eng"
+}

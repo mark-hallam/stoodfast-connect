@@ -1,0 +1,155 @@
+{
+  "built": "2026-12-13T23:24:50+00:00",
+  "built_with": "stoodfast-connect 0.1.0",
+  "columns": {
+    "claims": [
+      "id",
+      "formula",
+      "exact",
+      "citation",
+      "stated_range",
+      "proven_range",
+      "proven_upper_bound",
+      "proven_upper_bound_pct",
+      "witness_lower_bound",
+      "witness_point_json",
+      "quoted_claims_json",
+      "verdicts_json",
+      "verdict",
+      "original_wording",
+      "license",
+      "attribution",
+      "source_url",
+      "content_sha256",
+      "retrieved",
+      "dataset_version"
+    ],
+    "formulas": [
+      "id",
+      "title",
+      "computes",
+      "plain",
+      "fields",
+      "target_name",
+      "target_unit",
+      "target_meaning",
+      "exact_definition",
+      "closed_form_exists",
+      "exact_text",
+      "exact_latex",
+      "exact_mathml",
+      "exact_python",
+      "exact_fingerprint",
+      "symbols_json",
+      "constants",
+      "test_values_json",
+      "most_exact_name",
+      "most_exact_expression",
+      "most_exact_text",
+      "most_exact_latex",
+      "most_exact_python",
+      "most_exact_fingerprint",
+      "tuned_numbers",
+      "formula_in_use_name",
+      "formula_in_use_expression",
+      "accuracy_status",
+      "accuracy_status_label",
+      "accuracy_kind",
+      "accuracy_value",
+      "accuracy_text",
+      "accuracy_quote",
+      "accuracy_range_json",
+      "accuracy_method",
+      "accuracy_evidence_url",
+      "lean_kind",
+      "lean_repository",
+      "lean_commit",
+      "lean_proved",
+      "review_author",
+      "review_reviewer",
+      "review_verdict",
+      "provenance_claim_status",
+      "provenance_lab",
+      "provenance_source",
+      "primary_reference",
+      "related_count",
+      "license",
+      "attribution",
+      "source_url",
+      "page_url",
+      "content_sha256",
+      "retrieved",
+      "dataset_version"
+    ],
+    "graph_edges": [
+      "source",
+      "target",
+      "type",
+      "note",
+      "license",
+      "dataset_version"
+    ]
+  },
+  "counts": {
+    "by_status": {
+      "exact": 1334,
+      "machine-checked": 6,
+      "measured": 9,
+      "proven": 7,
+      "reported": 7
+    },
+    "claims": 33,
+    "edges": 4551,
+    "formulas": 1363
+  },
+  "files": {
+    ".zenodo.json": {
+      "bytes": 1182,
+      "sha256": "75f014ff50334f958f26a03553d34741421c8656bcb1732d3cc8e1c024dcfa2c"
+    },
+    "LICENSE-DATA.txt": {
+      "bytes": 284,
+      "sha256": "d98b61338a628c9c527ae4539cd2e10b5d7ae497ba749466f5eb46aefaf28e60"
+    },
+    "README.md": {
+      "bytes": 5244,
+      "sha256": "a92db3de0a80e82bf49d070e51e62ef92647a7b2f980b8ef71819aecf90b8ea3"
+    },
+    "claims.jsonl": {
+      "bytes": 73735,
+      "sha256": "5f82570361f15d42dd1895213580d23e5e4baee71ddaa16acbecb25048fe38de"
+    },
+    "claims.parquet": {
+      "bytes": 39692,
+      "sha256": "dad2bd1aca767322733e01a4e4026713760192c1728852bd2c6b244ecf436183"
+    },
+    "formulas.jsonl": {
+      "bytes": 11552250,
+      "sha256": "0de081eca892e6fa1773b12bc671845a433a9a1a588e682201dfbeee28e3accd"
+    },
+    "formulas.parquet": {
+      "bytes": 2278780,
+      "sha256": "ef16fdd0079e0955afc21565963516571e562c9f520a2028a90fd48e08416acf"
+    },
+    "graph_edges.jsonl": {
+      "bytes": 1166798,
+      "sha256": "6b137bf49c7d1b3f1f5499ff9cf6d1d44e034ef91b8a2f85b2c13ebe345d24b3"
+    },
+    "graph_edges.parquet": {
+      "bytes": 227469,
+      "sha256": "31fb03214d66302bae7b33b6a22e4ed967aa535c232b668cfa8a52b35edacefa"
+    }
+  },
+  "license": {
+    "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "name": "stoodfast-formulas",
+  "parquet": true,
+  "retrieved": "2026-12-13",
+  "source": "https://stoodfast.com",
+  "source_site_build": "2026-12-13T22:00:37+00:00",
+  "version": "2026.12.13"
+}

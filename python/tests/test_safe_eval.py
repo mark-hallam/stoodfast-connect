@@ -218,3 +218,47 @@ def test_limits_on_inputs(lib):
     assert lib.run("evaluate_formula", {"id": "kepler", "inputs": "a=1"})["error"]["code"] == "invalid_input"
     assert lib.run("search_formulas", {"query": "x" * 301})["error"]["code"] == "invalid_input"
     assert not os.path.exists("/tmp/stoodfast-pwned")
+
+
+def test_a_self_check_cut_short_never_counts_as_passed(lib, monkeypatch):
+    """Running out of time part-way through the check must give a refusal, not a number
+    'verified' by the one or two test points that happened to be reached."""
+    from stoodfast import safe_eval
+    args = {"id": "kepler", "inputs": {"a": 1e8, "M": 1e24, "m": 1e18}, "digits": 12}
+    calls = {"n": 0, "limit": None}
+
+    def check(self):
+        calls["n"] += 1
+        if calls["limit"] is not None and calls["n"] > calls["limit"]:
+            raise EvaluationTimeout("out of time")
+    monkeypatch.setattr(safe_eval.Deadline, "check", check)
+    full = lib.run("evaluate_formula", args)
+    assert full["ok"] and full["data"]["self_check"]["points"] == 5
+    total = calls["n"]
+    per_evaluation = total // 6                                   # the value itself, then five test points
+    for reached in (1, 2, 3, 4):                                  # time runs out after this many test points
+        calls.update(n=0, limit=per_evaluation * (1 + reached) + per_evaluation // 2)
+        cut = lib.run("evaluate_formula", args)
+        assert cut["ok"] is False and cut["error"]["code"] == "timeout", (reached, cut)
+        assert cut["error"]["details"]["self_check"]["points"] == reached
+        assert f"only {reached} of 5" in cut["error"]["message"]
+    calls.update(n=0, limit=per_evaluation // 2)                  # not even the value: also a timeout
+    assert lib.run("evaluate_formula", args)["error"]["code"] == "timeout"
+
+
+def test_fewer_digits_are_shown_only_when_every_test_point_supports_them(lib, tmp_path):
+    record, _ = lib._record("kepler")
+    off = json.loads(json.dumps(record))
+    off["id"] = "slightly-off"
+    # test values that the form reproduces to about 9 digits only
+    for t in off["pure"]["exact_definition"]["test_values"]:
+        t["value"] = t["value"][:10] + "5" + t["value"][11:]
+    local = stoodfast.Library(stoodfast.Store(mode="offline", cache_dir=tmp_path / "c"))
+    put_record(local, off)
+    r = local.run("evaluate_formula", {"id": "slightly-off", "inputs": {"a": 1e8, "M": 1e24, "m": 1e18}, "digits": 20})
+    assert r["ok"] and r["data"]["digits"] < 12 and r["data"]["self_check"]["reduced_to_digits"] == r["data"]["digits"]
+    assert any("digits only" in w for w in r["data"]["warnings"])
+    # one test value far off: no digits can be trusted, so no value
+    off["pure"]["exact_definition"]["test_values"][-1]["value"] = "1.0"
+    put_record(local, off)
+    assert local.run("evaluate_formula", {"id": "slightly-off", "inputs": {"a": 1e8, "M": 1e24, "m": 1e18}})["error"]["code"] == "refused"
