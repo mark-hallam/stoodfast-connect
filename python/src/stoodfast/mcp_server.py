@@ -17,7 +17,20 @@ from typing import Optional
 from . import __version__, spec
 from .actions import Library
 
+# Two protocol eras are served, as MCP clients expect in 2026:
+#   handshake era: initialize / notifications/initialized, versions below;
+#   modern era (2026-07-28): no handshake; server/discover, and every request carries its
+#   protocol version in params._meta. Results then carry resultType, and cacheable results
+#   carry cacheScope and ttlMs. All data here is public and read-only, so cacheScope is public.
 PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
+MODERN_VERSIONS = ("2026-07-28",)
+META_VERSION = "io.modelcontextprotocol/protocolVersion"
+META_SERVER_INFO = "io.modelcontextprotocol/serverInfo"
+UNSUPPORTED_PROTOCOL_VERSION = -32022
+LIST_TTL_MS = 3_600_000
+READ_TTL_MS = 600_000
+CACHEABLE = {"server/discover": LIST_TTL_MS, "tools/list": LIST_TTL_MS, "resources/list": LIST_TTL_MS,
+             "resources/templates/list": LIST_TTL_MS, "resources/read": READ_TTL_MS}
 MAX_LINE_BYTES = 1_000_000
 STATUS_URI = "stoodfast://status"
 
@@ -49,8 +62,21 @@ class Server:
 
     # -- JSON-RPC -----------------------------------------------------------
     @staticmethod
-    def _error(msg_id, code: int, message: str) -> dict:
-        return {"jsonrpc": "2.0", "id": msg_id, "error": {"code": code, "message": message}}
+    def _error(msg_id, code: int, message: str, data=None) -> dict:
+        err = {"code": code, "message": message}
+        if data is not None:
+            err["data"] = data
+        return {"jsonrpc": "2.0", "id": msg_id, "error": err}
+
+    @staticmethod
+    def server_info() -> dict:
+        server = spec.load()["server"]
+        return {"name": server["name"], "title": server["title"], "version": __version__,
+                "websiteUrl": server["website"]}
+
+    @staticmethod
+    def capabilities() -> dict:
+        return {"tools": {"listChanged": False}, "resources": {"listChanged": False, "subscribe": False}}
 
     def handle(self, message) -> Optional[dict]:
         """One JSON-RPC message in, one response out (None for a notification)."""
@@ -64,25 +90,34 @@ class Server:
             return None                                          # notifications need no answer
         if not isinstance(params, dict):
             return self._error(msg_id, -32602, "params must be an object")
+        meta = params.get("_meta") if isinstance(params.get("_meta"), dict) else {}
+        modern = method == "server/discover" or META_VERSION in meta
+        if modern and META_VERSION in meta and meta[META_VERSION] not in MODERN_VERSIONS:
+            return self._error(msg_id, UNSUPPORTED_PROTOCOL_VERSION, "Unsupported protocol version",
+                               {"supported": list(MODERN_VERSIONS), "requested": meta[META_VERSION]})
         try:
             result = self._dispatch(method, params)
         except _RpcError as e:
             return self._error(msg_id, e.code, e.message)
         except Exception as e:                                   # never let a bug kill the session
             return self._error(msg_id, -32603, f"internal error ({type(e).__name__})")
+        if modern:
+            result["resultType"] = "complete"
+            if method in CACHEABLE:
+                result["cacheScope"] = "public"
+                result["ttlMs"] = CACHEABLE[method]
         return {"jsonrpc": "2.0", "id": msg_id, "result": result}
 
     def _dispatch(self, method: str, params: dict) -> dict:
         if method == "initialize":
             asked = params.get("protocolVersion")
             version = asked if asked in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0]
-            server = spec.load()["server"]
-            return {"protocolVersion": version,
-                    "capabilities": {"tools": {"listChanged": False},
-                                     "resources": {"listChanged": False, "subscribe": False}},
-                    "serverInfo": {"name": server["name"], "title": server["title"], "version": __version__,
-                                   "websiteUrl": server["website"]},
-                    "instructions": server["instructions"]}
+            return {"protocolVersion": version, "capabilities": self.capabilities(),
+                    "serverInfo": self.server_info(), "instructions": spec.load()["server"]["instructions"]}
+        if method == "server/discover":
+            return {"supportedVersions": list(MODERN_VERSIONS), "capabilities": self.capabilities(),
+                    "instructions": spec.load()["server"]["instructions"],
+                    "_meta": {META_SERVER_INFO: self.server_info()}}
         if method == "ping":
             return {}
         if method == "tools/list":

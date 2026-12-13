@@ -736,6 +736,8 @@ class Library:
     def call(self, name: str, args: Optional[dict] = None) -> Result:
         """Run an action; raises StoodfastError on failure."""
         action = spec.action(name)
+        if args is not None and not isinstance(args, dict):
+            raise InvalidInput("arguments must be an object")
         clean = spec.validate_args(action["name"], dict(args or {}))
         data, cit = getattr(self, action["name"])(**clean)
         return Result(ok=True, action=action["name"], data=data, citation=cit, notice=spec.notice())

@@ -5,7 +5,9 @@ spec/conformance.json holds queries both must answer the same way.
 
 score(doc) = coverage * sum over query tokens t of idf(t) * sum over fields f of
              weight(f) * tf/(tf + 1)          (a prefix match counts as half a hit)
-           + bonuses for an exact id, title, alias or symbol match.
+           + bonuses: exact id 100, exact title 50, exact alias 40, query is a phrase of
+             the title 10; for a one-word query that is exactly a symbol of the formula 20
+             (40 when it is the symbol the formula computes), 5 for a case-insensitive match.
 """
 from __future__ import annotations
 
@@ -184,9 +186,9 @@ class SearchIndex:
                 if single:
                     syms = self.docs[doc_id].get("symbols") or []
                     if any(symbol_key(s) == q_sym for s in syms):
-                        bonus += 12.0 if self.docs[doc_id].get("target") == q_sym else 6.0
+                        bonus += 40.0 if self.docs[doc_id].get("target") == q_sym else 20.0
                     elif any(loose_symbol_key(s) == q_loose for s in syms):
-                        bonus += 3.0
+                        bonus += 5.0
                 if bonus:
                     scores[doc_id] = scores.get(doc_id, 0.0) + bonus
             ranked = sorted(scores, key=lambda i: (-scores[i], i))
