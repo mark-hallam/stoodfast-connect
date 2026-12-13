@@ -1,7 +1,7 @@
 # Connector listing materials
 
-Everything a directory or registry asks for when the Stoodfast connector is listed. Files only: nothing here has
-been submitted anywhere.
+Everything a directory or registry asks for when the Stoodfast connector is listed. These are the files to submit;
+submitting them is the owner's step (see `../PUBLISHING.md`).
 
 | File | Use |
 | --- | --- |

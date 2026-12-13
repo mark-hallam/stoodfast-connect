@@ -155,8 +155,10 @@ Measured on the whole library (snapshot of 13 December 2026, 1,363 formulas, 1,3
 
 | Evaluator | Forms reproduced to their test values | The rest |
 | --- | --- | --- |
-| Python with mpmath, 15 digits asked, 20 s limit | CORPUS_PY_OK of 1,333 | refused or timed out, each with its reason |
-| TypeScript, float64, 2 s limit | 1,203 of 1,331 | 90 need arbitrary precision (`needs_mpmath`); the others are refused or timed out |
+| Python with mpmath, 15 digits asked, 20 s limit | 1,317 of 1,333 | 14 heavy integrals need more than 20 s (`--time-limit` gives it to them); 2 are refused because the form does not reproduce the test values |
+| TypeScript, float64, 2 s limit | 1,196 of 1,331 | 90 need arbitrary precision (`needs_mpmath`); the others are refused or timed out |
+
+In every case that is not reproduced, the answer is a refusal with its reason. No unchecked number is returned.
 
 Run `python scripts/check_corpus.py` and `node js/scripts/check-corpus.ts <unzipped snapshot>` to repeat this.
 

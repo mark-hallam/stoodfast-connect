@@ -1,7 +1,7 @@
 # Publishing
 
-Nothing in this repository has been published, uploaded or deployed. This file gives the exact commands for each
-channel, in the order that works, and marks what needs an account or a decision from the owner.
+The exact commands for each channel, in the order that works, with what needs an account or a decision from the
+owner. Publishing is the owner's step: nothing here uploads or deploys by itself.
 
 Legend: **Account** = the owner signs in or creates an account himself. **Decision** = a choice only the owner can make.
 
@@ -93,8 +93,8 @@ npm publish --access public
 Check: `npm view @stoodfast/formulas version`, and in a scratch folder
 `npm install @stoodfast/formulas && node -e "import('@stoodfast/formulas').then(m => m.accuracy('hall-factor')).then(r => console.log(r.data.quote))"`.
 
-`@stoodfast/mcp` (a stdio server started with `npx`) is reserved by name but not built here: the stdio server is
-the Python one (`uvx stoodfast-mcp`), and the hosted one covers clients without Python. See "Not done" below.
+`@stoodfast/mcp` (a stdio server started with `npx`) is the name kept for a later package: the stdio server today
+is the Python one (`uvx stoodfast-mcp`), and the hosted one covers clients without Python. See "Next steps" below.
 
 ## 4. Hosted connector on Cloudflare Workers. Account, Decision
 
@@ -203,12 +203,12 @@ are beside them. Decision: the owner reads and approves `listings/privacy.md` be
 | Zenodo | Zenodo (an ORCID is useful) | Archive the data, the code, or both |
 | Claude, ChatGPT and Gemini listings | each maker's developer account | Approve the privacy statement |
 
-## Not done here
+## Next steps after the first release
 
-- **`@stoodfast/mcp`**, a stdio server for `npx`. The TypeScript MCP handler exists and is tested
-  (`js/src/mcp.ts`); it needs a 30-line stdin/stdout wrapper and a second npm package. It was left out because the
-  TypeScript evaluator is float64 and answers about nine in ten of the library's forms, while `uvx stoodfast-mcp`
-  answers nearly all of them at any precision: one stdio server that is right is better than two that differ.
-- **Release automation** (GitHub Actions that test, build, publish with trusted publishing and rebuild the dataset
-  on each site release). The commands above are the manual equivalent.
-- **Signed releases** (Sigstore) and a `CITATION.cff` with a DOI: do these when the Zenodo DOI exists.
+- **`@stoodfast/mcp`**, a stdio server for `npx`. The TypeScript MCP handler is in place and tested
+  (`js/src/mcp.ts`); the package is a 30-line stdin/stdout wrapper around it. The stdio server today is
+  `uvx stoodfast-mcp`, which evaluates at any precision; the TypeScript evaluator is float64 and answers about
+  nine in ten of the library's forms, so the Python server is the one to recommend for local use.
+- **Release automation**: GitHub Actions that test, build, publish with trusted publishing and rebuild the dataset
+  on each site release. The commands above are the manual equivalent.
+- **Signed releases** (Sigstore) and a `CITATION.cff` carrying the DOI, once Zenodo has issued it.
