@@ -73,7 +73,19 @@ export async function sha256Hex(bytes: Uint8Array): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-interface Entry { doc: Doc | null; at: number; json?: unknown }
+interface Entry {
+  at: number;
+  /** null: the site has no such file */
+  text: string | null;
+  bytes?: Uint8Array;
+  sha256?: string;
+  retrieved: string;
+  json?: unknown;
+  parsed?: boolean;
+  served?: boolean;
+}
+
+const checkedPaths = new Set<string>();
 
 export class Store {
   readonly baseUrl: string;
@@ -84,7 +96,7 @@ export class Store {
   private maxEntries: number;
   private timeoutMs: number;
   private cache = new Map<string, Entry>();
-  private pending = new Map<string, Promise<Doc | null>>();
+  private pending = new Map<string, Promise<Entry>>();
   /** Number of requests sent to the site (for tests and diagnostics). */
   requests = 0;
 
@@ -107,32 +119,30 @@ export class Store {
   }
 
   url(path: string): string {
-    return `${this.citeBaseUrl}/${checkPath(path)}`;
+    return `${this.citeBaseUrl}/${this.check(path)}`;
   }
 
-  /** The document at `path`; throws not_found when the site has no such file. */
-  async read(path: string): Promise<Doc> {
-    const doc = await this.tryRead(path);
-    if (!doc) throw notFound(`${path} is not in Stoodfast`, "use search_formulas to find a formula id");
-    return doc;
-  }
-
-  /** The document, or null when the site has no such file (a 404 is remembered for the cache time). */
-  async tryRead(path: string): Promise<Doc | null> {
+  private check(path: string): string {
+    if (checkedPaths.has(path)) return path;
     checkPath(path);
+    if (checkedPaths.size < 5000) checkedPaths.add(path);
+    return path;
+  }
+
+  /** The file as fetched (or remembered): no hashing and no parsing yet, so a caller pays only for what it uses. */
+  private load(path: string): Promise<Entry> {
+    this.check(path);
     const hit = this.cache.get(path);
-    if (hit && Date.now() - hit.at < this.ttl) {
-      return hit.doc ? { ...hit.doc, origin: "cache" } : null;
-    }
+    if (hit && Date.now() - hit.at < this.ttl) return Promise.resolve(hit);
     let job = this.pending.get(path);
     if (!job) {
-      job = this.fetchDoc(path).finally(() => this.pending.delete(path));
+      job = this.fetchEntry(path).finally(() => this.pending.delete(path));
       this.pending.set(path, job);
     }
     return job;
   }
 
-  private async fetchDoc(path: string): Promise<Doc | null> {
+  private async fetchEntry(path: string): Promise<Entry> {
     const target = `${this.baseUrl}/${path}`;
     const controller = typeof AbortController === "function" ? new AbortController() : undefined;
     const timer = controller ? setTimeout(() => controller.abort(), this.timeoutMs) : undefined;
@@ -149,58 +159,99 @@ export class Store {
     } finally {
       if (timer) clearTimeout(timer);
     }
+    const retrieved = new Date().toISOString().slice(0, 10);
     if (response.status === 404 || response.status === 410) {
-      this.remember(path, null);
-      return null;
+      return this.remember(path, { at: Date.now(), text: null, retrieved });       // remembered, so it is not asked for again
     }
     if (!response.ok) throw unavailable(`stoodfast.com answered HTTP ${response.status} for ${path}`);
     const declared = Number(response.headers.get("content-length") ?? "0");
     if (declared > this.maxBytes) throw unavailable(`${path} is larger than ${this.maxBytes} bytes; refused`);
     const bytes = new Uint8Array(await response.arrayBuffer());
     if (bytes.byteLength > this.maxBytes) throw unavailable(`${path} is larger than ${this.maxBytes} bytes; refused`);
-    const text = new TextDecoder("utf-8").decode(bytes);
-    if (path.endsWith(".json")) {
-      try { parseSiteJson(text); } catch { throw unavailable(`${path} from the site is not valid JSON`); }
-    }
-    const doc: Doc = {
-      path, url: this.url(path), text, sha256: await sha256Hex(bytes),
-      retrieved: new Date().toISOString().slice(0, 10), origin: "live",
-    };
-    this.remember(path, doc);
-    return doc;
+    return this.remember(path, { at: Date.now(), text: new TextDecoder("utf-8").decode(bytes), bytes, retrieved });
   }
 
-  private remember(path: string, doc: Doc | null): void {
+  private remember(path: string, entry: Entry): Entry {
     if (this.cache.size >= this.maxEntries) {
       const oldest = this.cache.keys().next().value;
       if (oldest !== undefined) this.cache.delete(oldest);
     }
     this.cache.delete(path);
-    this.cache.set(path, { doc, at: Date.now() });
+    this.cache.set(path, entry);
+    return entry;
+  }
+
+  /** Parsed once, then kept. A file that is not JSON is dropped from the cache and reported as unavailable. */
+  private parse(path: string, entry: Entry): unknown {
+    if (!entry.parsed) {
+      try {
+        entry.json = parseSiteJson(entry.text!);
+      } catch {
+        if (this.cache.get(path) === entry) this.cache.delete(path);
+        throw unavailable(`${path} from the site is not valid JSON`);
+      }
+      entry.parsed = true;
+    }
+    return entry.json;
+  }
+
+  private async doc(path: string, entry: Entry): Promise<Doc> {
+    if (path.endsWith(".json")) this.parse(path, entry);            // never hand on, or cite, a JSON file that is not JSON
+    entry.sha256 ??= await sha256Hex(entry.bytes!);
+    const origin = entry.served ? "cache" : "live";
+    entry.served = true;
+    return { path, url: this.url(path), text: entry.text!, sha256: entry.sha256, retrieved: entry.retrieved, origin };
+  }
+
+  /** The document at `path`, with the SHA-256 of its exact bytes; throws not_found when the site has no such file. */
+  async read(path: string): Promise<Doc> {
+    const doc = await this.tryRead(path);
+    if (!doc) throw notFound(`${path} is not in Stoodfast`, "use search_formulas to find a formula id");
+    return doc;
+  }
+
+  /** The document, or null when the site has no such file (a 404 is remembered for the cache time). */
+  async tryRead(path: string): Promise<Doc | null> {
+    const entry = await this.load(path);
+    return entry.text === null ? null : this.doc(path, entry);
   }
 
   async readJson<T = any>(path: string): Promise<[T, Doc]> {
-    const doc = await this.read(path);
-    return [this.parsed(path, doc) as T, doc];
+    const entry = await this.load(path);
+    if (entry.text === null) throw notFound(`${path} is not in Stoodfast`, "use search_formulas to find a formula id");
+    const doc = await this.doc(path, entry);
+    return [this.parse(path, entry) as T, doc];
   }
 
   /** [object, Doc] or [null, null]: for files the site may or may not serve. */
   async tryJson<T = any>(path: string): Promise<[T, Doc] | [null, null]> {
     try {
-      const doc = await this.tryRead(path);
-      return doc ? [this.parsed(path, doc) as T, doc] : [null, null];
+      const entry = await this.load(path);
+      if (entry.text === null) return [null, null];
+      const doc = await this.doc(path, entry);
+      return [this.parse(path, entry) as T, doc];
     } catch {
       return [null, null];
     }
   }
 
-  private parsed(path: string, doc: Doc): unknown {
-    const entry = this.cache.get(path);
-    if (entry && entry.doc && entry.doc.sha256 === doc.sha256) {
-      if (entry.json === undefined) entry.json = parseSiteJson(doc.text);
-      return entry.json;
+  /** The parsed file, or null when it is absent or unreadable. No hash is computed: for index files that are read, not cited. */
+  async json<T = any>(path: string): Promise<T | null> {
+    try {
+      const entry = await this.load(path);
+      return entry.text === null ? null : (this.parse(path, entry) as T);
+    } catch {
+      return null;
     }
-    return parseSiteJson(doc.text);
+  }
+
+  /** The file's text, or null. Neither hashed nor parsed. */
+  async text(path: string): Promise<string | null> {
+    try {
+      return (await this.load(path)).text;
+    } catch {
+      return null;
+    }
   }
 
   /** Forget everything held in memory. */

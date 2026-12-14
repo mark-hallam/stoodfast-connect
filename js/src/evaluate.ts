@@ -294,17 +294,32 @@ const KEYWORDS = new Set(["def", "return", "lambda", "import", "from", "as", "if
 
 // ---------------------------------------------------------------- numerics
 
+/**
+ * Stops a runaway evaluation two ways: by the clock, and by a count of steps (one step is one call
+ * of a function in the formula). The count matters on hosts where the clock does not advance while
+ * code runs (Cloudflare Workers): there it is the only brake, and it keeps a request inside a fixed
+ * processor-time budget instead of letting the host cut it off.
+ */
 export class Deadline {
   private at: number;
-  private calls = 0;
-  constructor(ms: number) { this.at = Date.now() + ms; }
+  private maxSteps: number;
+  steps = 0;
+  constructor(ms: number, maxSteps = Infinity) {
+    this.at = Date.now() + ms;
+    this.maxSteps = maxSteps;
+  }
   check(): void {
-    if ((++this.calls & 255) === 0 && Date.now() > this.at) {
+    const n = ++this.steps;
+    if (n > this.maxSteps) {
+      throw new StoodfastError("timeout", "this formula needs more computing than this server allows for one request, so it was stopped",
+        "use the Python package (pip install 'stoodfast[mpmath]'; stoodfast eval <id> name=value), which has no such limit");
+    }
+    if ((n & 255) === 0 && Date.now() > this.at) {
       throw new StoodfastError("timeout", "the evaluation ran out of time and was stopped",
         "use the Python package (pip install 'stoodfast[mpmath]') for heavy formulas");
     }
   }
-  expired(): boolean { return Date.now() > this.at; }
+  expired(): boolean { return Date.now() > this.at || this.steps > this.maxSteps; }
 }
 
 const failed = (why: string) => new StoodfastError("evaluation_failed", `the formula cannot be evaluated at these inputs (${why})`,

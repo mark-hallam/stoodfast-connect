@@ -141,8 +141,12 @@ test("discovery documents and the front page", async () => {
     assert.deepEqual(card.tools.map((t: any) => t.name), TOOLS);
     assert.equal(card.license.data, "CC-BY-4.0");
   }
-  assert.deepEqual(JSON.parse(readFileSync(ROOT + "listings/well-known/mcp.json", "utf8")), serverCard("https://mcp.stoodfast.com"),
-    "listings/well-known/mcp.json is out of date: run `npm run server-card` in worker/");
+  const address = readFileSync(ROOT + "listings/connector-url.txt", "utf8").trim();
+  for (const file of ["listings/well-known/mcp.json", "site-files/.well-known/mcp.json", "site-files/.well-known/mcp/server-card.json"]) {
+    assert.deepEqual(JSON.parse(readFileSync(ROOT + file, "utf8")), serverCard(address), `${file} is out of date: run scripts/set_connector_url.py`);
+  }
+  assert.equal(JSON.parse(readFileSync(ROOT + "listings/mcp-registry/server.json", "utf8")).remotes[0].url, address + "/mcp");
+  assert.equal(JSON.parse(readFileSync(ROOT + "openapi/openapi-connector.json", "utf8")).servers[0].url, address);
   assert.equal((await get("/openapi.json")).body.openapi, "3.1.0");
   assert.deepEqual((await get("/health")).body.ok, true);
   const front = await get("/");

@@ -31,10 +31,10 @@ The formulas of science and engineering in exact form, each with a stated accura
 the same expression as text, LaTeX, MathML and Python, symbols with units and ranges, test values to 30 digits,
 the accuracy with its status and evidence, Lean proof links, provenance and licence.
 
-- **Version:** 2026.12.13 (site build 2026-12-13T22:00:37+00:00; retrieved 2026-12-13)
-- **Formulas:** 1363
+- **Version:** 2026.12.13 (site build 2026-12-13T23:40:12+00:00; retrieved 2026-12-13)
+- **Formulas:** 1413
 - **Audited published claims:** 33
-- **Relationships:** 4551
+- **Relationships:** 4676
 - **Formats:** Parquet and JSON Lines
 - **Licence:** [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`)
 - **Attribution:** Stoodfast (stoodfast.com), by Mark Hallam
@@ -59,8 +59,8 @@ Rows by status in this version:
 
 | Status | Rows |
 | --- | --- |
-| exact | 1334 |
-| measured | 9 |
+| exact | 1383 |
+| measured | 10 |
 | proven | 7 |
 | reported | 7 |
 | machine-checked | 6 |
@@ -69,9 +69,9 @@ Rows by status in this version:
 
 | File | Rows | What |
 | --- | --- | --- |
-| `formulas` | 1363 | one formula per row |
-| `claims` | 33 | audits of the accuracy quoted for published everyday formulas, beside the proven worst error |
-| `graph_edges` | 4551 | how formulas relate (built on, limit of, uses, same structure, ...) |
+| `formulas` | 1413 | one formula per row |
+| `claims` | 33 | audits of the accuracy quoted for published everyday formulas, beside the proven worst error; `library_formula` is the formula each was audited against |
+| `graph_edges` | 4676 | how formulas relate (built on, limit of, uses, same structure, ...) |
 
 `manifest.json` and `SHA256SUMS` list every file with its SHA-256. Each formula row also carries `source_url`,
 `content_sha256` (of the exact bytes served at that URL) and `retrieved`, so a row can be checked against the site.
@@ -87,6 +87,7 @@ Rows by status in this version:
 `accuracy_range_json`, `accuracy_method`, `accuracy_evidence_url`;
 `lean_kind`, `lean_repository`, `lean_commit`, `lean_proved`; `review_author`, `review_reviewer`, `review_verdict`;
 `provenance_claim_status`, `provenance_lab`, `provenance_source`, `primary_reference`; `related_count`;
+`audited_claims` (ids of the audits the site links to this formula), `record_version`, `date_modified`;
 `license`, `attribution`, `source_url`, `page_url`, `content_sha256`, `retrieved`, `dataset_version`.
 
 ## Use

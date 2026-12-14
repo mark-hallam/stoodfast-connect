@@ -33,6 +33,12 @@ Every call resolves to the same envelope: `data` is the answer, `citation` says 
 reject with a `StoodfastError` that has a `code`; `createClient().run(action, args)` never rejects and returns
 `{ ok: false, error }` instead.
 
+## Small fetches only
+
+Search reads the site's own small index files (each under 15 kB) and then the records of the results it shows; it
+never downloads the catalogue. Every file is kept in memory for ten minutes. A typical search costs 5 to 25 small
+requests the first time and none when repeated.
+
 ## Evaluation
 
 `evaluate` works in float64 (about 15 digits) through a strict whitelist parser and interpreter: nothing from a

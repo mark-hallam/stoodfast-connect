@@ -90,7 +90,7 @@
     "proven_upper_bound": 0.0283,
     "proven_upper_bound_pct": "2.83%",
     "witness_lower_bound": 0.028279295919229504,
-    "witness_lower_bound_pct": "2.828%",
+    "witness_lower_bound_pct": "2.827%",
     "witness_point": {
      "Re": 5000.0,
      "r": 0.01
@@ -120,7 +120,7 @@
     "proven_upper_bound": 0.0296,
     "proven_upper_bound_pct": "2.96%",
     "witness_lower_bound": 0.029575979504157267,
-    "witness_lower_bound_pct": "2.958%",
+    "witness_lower_bound_pct": "2.957%",
     "witness_point": {
      "Re": 5000.0,
      "r": 0.019575596763104483

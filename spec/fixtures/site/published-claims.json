@@ -19,7 +19,7 @@
     },
     {
      "wording": "its estimation error is less than 0.01%",
-     "source": "Wang, Zhou, Zhao and Wang, 'Super-Accuracy Calculation for the Half Width of a Voigt Profile', Mathematics 10(2), 210 (2022), doi:10.3390/math10020210 (their own Table measures 2.37e-4)",
+     "source": "Wang, Zhou, Zhao, Wang, Liu and Dai, 'Super-Accuracy Calculation for the Half Width of a Voigt Profile', Mathematics 10(2), 210 (2022), doi:10.3390/math10020210 (their own Table measures 2.37e-4)",
      "claimed_error": 0.0001
     },
     {
@@ -34,7 +34,7 @@
    "proven_upper_bound": 0.0002368,
    "proven_upper_bound_pct": "0.02368%",
    "witness_lower_bound": 0.00023666352845044935,
-   "witness_lower_bound_pct": "0.02367%",
+   "witness_lower_bound_pct": "0.02366%",
    "witness_point": {
     "f_L/f_G": 0.29012346910650266
    },
@@ -163,7 +163,7 @@
      "proven_upper_bound": 0.05354,
      "proven_upper_bound_pct": "5.354%",
      "witness_lower_bound": 0.05350682071780897,
-     "witness_lower_bound_pct": "5.351%",
+     "witness_lower_bound_pct": "5.35%",
      "witness_point": {
       "u": 0.1
      },
@@ -231,7 +231,7 @@
      "proven_upper_bound": 0.0283,
      "proven_upper_bound_pct": "2.83%",
      "witness_lower_bound": 0.028279295919229504,
-     "witness_lower_bound_pct": "2.828%",
+     "witness_lower_bound_pct": "2.827%",
      "witness_point": {
       "Re": 5000.0,
       "r": 0.01
@@ -261,7 +261,7 @@
      "proven_upper_bound": 0.0296,
      "proven_upper_bound_pct": "2.96%",
      "witness_lower_bound": 0.029575979504157267,
-     "witness_lower_bound_pct": "2.958%",
+     "witness_lower_bound_pct": "2.957%",
      "witness_point": {
       "Re": 5000.0,
       "r": 0.019575596763104483
@@ -313,7 +313,7 @@
    "proven_upper_bound": 0.01425,
    "proven_upper_bound_pct": "1.425%",
    "witness_lower_bound": 0.014236685619184971,
-   "witness_lower_bound_pct": "1.424%",
+   "witness_lower_bound_pct": "1.423%",
    "witness_point": {
     "Re": 87424.01503375999,
     "r": 0.0002464818758652844

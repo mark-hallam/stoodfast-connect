@@ -125,3 +125,23 @@ def test_action_results_match_the_envelope_schema(lib):
                        ("cite_formula", {"id": "hall-factor"}), ("get_claims", {}), ("related_formulas", {"id": "hall-factor"}),
                        ("evaluate_formula", {"id": "hall-factor", "inputs": {"S": 1e-4}}), ("get_formula", {"id": "nope"})):
         check.validate(json.loads(json.dumps(lib.run(name, args))))
+
+
+def test_the_site_files_folder_is_in_step_with_its_sources():
+    """site-files/ is what gets copied onto the site: it must be the generated files, not stale copies."""
+    assert (ROOT / "site-files/openapi.json").read_bytes() == (ROOT / "openapi/openapi.json").read_bytes()
+    for icon in ("stoodfast.svg", "stoodfast-dark.svg", "stoodfast-mono.svg"):
+        assert (ROOT / "site-files/icons" / icon).read_bytes() == (ROOT / "listings/icons" / icon).read_bytes()
+    address = (ROOT / "listings/connector-url.txt").read_text().strip()
+    card = json.loads((ROOT / "site-files/.well-known/mcp.json").read_text())
+    assert card == json.loads((ROOT / "site-files/.well-known/mcp/server-card.json").read_text())
+    assert card["transport"]["url"] == address + "/mcp" and card["authentication"] == {"required": False}
+    assert card["license"]["data"] == "CC-BY-4.0"
+    page = (ROOT / "site-files/privacy/index.html").read_text()
+    assert "does not log or store" in page and "prefers-color-scheme: dark" in page and "http://" not in page.replace("http://www.w3.org", "")
+    registry = json.loads((ROOT / "listings/mcp-registry/server.json").read_text())
+    assert registry["remotes"][0]["url"] == address + "/mcp"
+    assert {p["identifier"] for p in registry["packages"]} == {"stoodfast-mcp", "@stoodfast/mcp"}
+    # each package carries the ownership marker the registry looks for
+    assert "mcp-name: com.stoodfast/formulas" in (ROOT / "python/stoodfast-mcp/README.md").read_text()
+    assert json.loads((ROOT / "mcp-npx/package.json").read_text())["mcpName"] == registry["name"] == "com.stoodfast/formulas"

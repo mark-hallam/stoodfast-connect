@@ -18,6 +18,14 @@ submitting them is the owner's step (see `../PUBLISHING.md`).
 Submission forms change. Each `listing.md` gives the text for the fields these directories have asked for; check
 the directory's current form before submitting, and keep the wording of `descriptions.md` as the one source.
 
-The connector's address appears as `https://mcp.stoodfast.com/mcp` throughout. If it is deployed somewhere else,
-replace it in `mcp-registry/server.json`, regenerate the server card (`npm run server-card -- <origin>` in `worker/`)
-and rebuild the OpenAPI file's `servers` entry.
+The connector's address appears as the placeholder `https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev` (in
+capitals, so it cannot be mistaken for a working address) in `mcp-registry/server.json`, the three `listing.md` files,
+`well-known/` and the OpenAPI document of the hosted API. After the Worker is deployed, one command sets the real
+address in all of them:
+
+```text
+python scripts/set_connector_url.py https://stoodfast-connector.<account-subdomain>.workers.dev
+```
+
+The files that go onto stoodfast.com itself (OpenAPI file, server card, icon, privacy page) are in `../site-files/`,
+ready to copy, with a note of where each goes.

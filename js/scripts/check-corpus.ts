@@ -16,6 +16,7 @@ const fetchFromDisk = (async (input: RequestInfo | URL) => {
 const lib = new Library({ fetch: fetchFromDisk, maxEntries: 5000, evalTimeLimitMs: Number(process.argv[3] ?? 2000) });
 const catalog = JSON.parse(await readFile(`${dir}/formulas/catalog.json`, "utf8"));
 const outcomes: Record<string, number> = {};
+const stepCounts: number[] = [];
 const needs: Record<string, number> = {};
 let forms = 0;
 const started = Date.now();
@@ -28,6 +29,7 @@ for (const id of Object.keys(catalog.formulas).sort()) {
     forms++;
     const r: any = await lib.run("evaluate_formula", { id, form, inputs: p.test_values[0].at, digits: 12 });
     const key = r.ok ? (r.data.self_check.reduced_to_digits ? "ok_reduced_digits" : "ok") : r.error.code;
+    if (r.ok) stepCounts.push(r.data.steps);
     outcomes[key] = (outcomes[key] ?? 0) + 1;
     if (!r.ok && r.error.code === "needs_mpmath") {
       const fn = /mp\.(\w+)/.exec(r.error.message)?.[1] ?? "?";
@@ -36,4 +38,8 @@ for (const id of Object.keys(catalog.formulas).sort()) {
   }
 }
 const ok = (outcomes.ok ?? 0) + (outcomes.ok_reduced_digits ?? 0);
-console.log(JSON.stringify({ forms, outcomes, answered_share: Number((ok / forms).toFixed(4)), needs_mpmath_first_function: needs, seconds: (Date.now() - started) / 1000 }, null, 1));
+stepCounts.sort((a, b) => a - b);
+const within = (budget: number) => stepCounts.filter((n) => n <= budget).length;
+const steps = { median: stepCounts[Math.floor(stepCounts.length / 2)], p90: stepCounts[Math.floor(stepCounts.length * 0.9)], p99: stepCounts[Math.floor(stepCounts.length * 0.99)], max: stepCounts[stepCounts.length - 1],
+  answered_within: { "5000": within(5000), "20000": within(20000), "50000": within(50000), "200000": within(200000) } };
+console.log(JSON.stringify({ forms, outcomes, steps, answered_share: Number((ok / forms).toFixed(4)), needs_mpmath_first_function: needs, seconds: (Date.now() - started) / 1000 }, null, 1));

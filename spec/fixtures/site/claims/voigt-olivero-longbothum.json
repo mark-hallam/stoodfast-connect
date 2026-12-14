@@ -48,7 +48,7 @@
   },
   {
    "wording": "its estimation error is less than 0.01%",
-   "source": "Wang, Zhou, Zhao and Wang, 'Super-Accuracy Calculation for the Half Width of a Voigt Profile', Mathematics 10(2), 210 (2022), doi:10.3390/math10020210 (their own Table measures 2.37e-4)",
+   "source": "Wang, Zhou, Zhao, Wang, Liu and Dai, 'Super-Accuracy Calculation for the Half Width of a Voigt Profile', Mathematics 10(2), 210 (2022), doi:10.3390/math10020210 (their own Table measures 2.37e-4)",
    "claimed_error": 0.0001
   },
   {
@@ -94,7 +94,7 @@
   "proven_upper_bound": 0.0002368,
   "proven_upper_bound_pct": "0.02368%",
   "witness_lower_bound": 0.00023666352845044935,
-  "witness_lower_bound_pct": "0.02367%",
+  "witness_lower_bound_pct": "0.02366%",
   "witness_point": {
    "f_L/f_G": 0.29012346910650266
   },

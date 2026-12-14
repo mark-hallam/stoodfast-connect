@@ -9,8 +9,13 @@ workers_dev = true
 STOODFAST_BASE_URL = "https://stoodfast.com"
 CACHE_TTL_SECONDS = "600"
 EVAL_TIME_LIMIT_MS = "2000"
+# Free plan: 10 ms of processor time per request. 5000 steps is about 1 ms (measured: HOSTING.md), which leaves
+# room for the rest of the request. A formula that needs more is answered with a clear message, not cut off.
+# On the paid plan this can be raised (for example to 2000000).
+EVAL_MAX_STEPS = "5000"
 
-# After the first deploy, attach the custom domain (the owner's decision):
+# Served at https://stoodfast-connector.<account-subdomain>.workers.dev (workers_dev above): no DNS change needed.
+# A custom domain can be attached later without changing the code:
 # [[routes]]
 # pattern = "mcp.stoodfast.com"
 # custom_domain = true

@@ -147,6 +147,12 @@ test("search through the site's index files: small fetches only, the record's ow
   const byStatus = await run({ status: "reported", limit: 10 });
   assert.ok(byStatus.r.data.results.length >= 1 && byStatus.r.data.results.every((h: any) => h.accuracy.status === "reported"));
   assert.ok(byStatus.fetched.length < 50, `status search used ${byStatus.fetched.length} fetches`);
+  const wordsAndStatus = await run({ query: "hall factor", status: "proven" });
+  assert.deepEqual(wordsAndStatus.r.data.results.map((h: any) => h.id), ["hall-factor"]);
+  assert.match(wordsAndStatus.r.data.status_note, /applied to the \d+ best matches/);
+  const cold = fixtureLibrary();
+  await cold.lib.run("search_formulas", { query: "thermal conductivity friction factor pipe flow", status: "exact", symbol: "Re" });
+  assert.ok(cold.site.requests.length <= 40, `words + symbol + status, cold: ${cold.site.requests.length} fetches`);
   const fieldAndStatus = await run({ field: "fluids", status: "exact", limit: 3 });
   assert.ok(fieldAndStatus.r.data.results.every((h: any) => h.accuracy.status === "exact" && h.fields.includes("fluids")));
   const big = await run({ query: "friction", limit: 50 });

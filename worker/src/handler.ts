@@ -32,6 +32,8 @@ export interface HandlerOptions {
   fetch?: typeof fetch;
   cacheTtlMs?: number;
   evalTimeLimitMs?: number;
+  /** Most evaluation steps per request (see Deadline in the package). Keeps a calculation inside a processor-time budget. */
+  evalMaxSteps?: number;
   /** OpenAPI document served at /openapi.json. */
   openapi?: unknown;
 }
@@ -115,7 +117,7 @@ export function argsFromQuery(action: Dict, query: URLSearchParams): Dict {
 export function createHandler(options: HandlerOptions = {}) {
   const lib = new Library({
     baseUrl: options.baseUrl, fetch: options.fetch, cacheTtlMs: options.cacheTtlMs ?? 600_000,
-    evalTimeLimitMs: options.evalTimeLimitMs ?? 2000, maxEntries: 400,
+    evalTimeLimitMs: options.evalTimeLimitMs ?? 2000, evalMaxSteps: options.evalMaxSteps, maxEntries: 400,
   });
 
   async function readBody(request: Request): Promise<{ ok: true; value: unknown } | { ok: false; response: Response }> {

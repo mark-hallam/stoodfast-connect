@@ -1,0 +1,46 @@
+{
+  "name": "@stoodfast/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the Stoodfast formula library over stdio. Run it with: npx -y @stoodfast/mcp",
+  "license": "Apache-2.0",
+  "author": "Mark Hallam",
+  "homepage": "https://stoodfast.com",
+  "keywords": [
+    "mcp",
+    "modelcontextprotocol",
+    "formulas",
+    "physics",
+    "engineering",
+    "science",
+    "agents"
+  ],
+  "type": "module",
+  "bin": {
+    "stoodfast-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "link-local": "cd ../js && npm run build && cd ../mcp-npx && npm install --no-save --no-audit --no-fund ../js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run link-local",
+    "test": "node --test test/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@stoodfast/formulas": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  },
+  "mcpName": "com.stoodfast/formulas"
+}

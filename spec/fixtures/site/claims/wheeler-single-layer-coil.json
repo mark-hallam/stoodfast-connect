@@ -166,7 +166,7 @@
    "proven_upper_bound": 0.04002,
    "proven_upper_bound_pct": "4.002%",
    "witness_lower_bound": 0.03999549518463325,
-   "witness_lower_bound_pct": "4%",
+   "witness_lower_bound_pct": "3.999%",
    "witness_point": {
     "q": 2.5
    }

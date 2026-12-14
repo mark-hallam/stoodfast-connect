@@ -34,6 +34,15 @@ async def session_checks(client: ClientSession, era: str) -> None:
     assert cite.structured_content["citation"]["attribution"] == "Stoodfast (stoodfast.com), by Mark Hallam"
     claims = await client.call_tool("get_claims", {"id": "colebrook-swamee-jain"})
     assert claims.structured_content["data"]["claim"]["id"] == "colebrook-swamee-jain"
+    assert claims.structured_content["data"]["library_formula"]["id"] == "colebrook-friction-factor"
+    peters = await client.call_tool("get_claims", {"id": "bradt-peters-reaction-cross-section"})
+    assert peters.structured_content["data"]["claims"] == []                      # no audit is guessed onto a namesake
+    reported = await client.call_tool("search_formulas", {"query": "rectangular matrix multiplication exponent", "limit": 2})
+    assert reported.structured_content["data"]["results"][0]["accuracy"]["status"] == "reported"
+    proven = await client.call_tool("search_formulas", {"status": "proven"})
+    assert proven.structured_content["data"]["total"] == 7
+    heavy = await client.call_tool("evaluate_formula", {"id": "kane-band-seebeck", "inputs": {"eta": "-10.0", "b_K": "0.0005"}})
+    assert heavy.is_error and heavy.structured_content["error"]["code"] in ("timeout", "needs_mpmath"), heavy.structured_content
     related = await client.call_tool("related_formulas", {"id": "hall-factor", "limit": 3})
     assert len(related.structured_content["data"]["related"]) == 3
     record = await client.call_tool("get_formula", {"id": "kepler"})
@@ -44,7 +53,7 @@ async def session_checks(client: ClientSession, era: str) -> None:
     assert str(resources.resources[0].uri) == "https://stoodfast.com/llms.txt"
     text = await client.read_resource("https://stoodfast.com/llms.txt")
     assert text.contents[0].text.startswith("# Stoodfast")
-    print(f"  {era}: protocol {client.protocol_version}, {len(tools.tools)} tools, 8 tool calls, 1 resource read: all correct")
+    print(f"  {era}: protocol {client.protocol_version}, {len(tools.tools)} tools, 12 tool calls, 1 resource read: all correct")
 
 
 async def main(url: str) -> int:

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Stoodfast">
+  <title>Stoodfast</title>
+  <rect width="512" height="512" rx="112" fill="#1C1C1E"/>
+  <path d="M132 148v216M380 148v216" fill="none" stroke="#0A84FF" stroke-opacity=".7" stroke-width="20" stroke-linecap="round"/>
+  <path d="M188 216h136M188 296h136" fill="none" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round"/>
+</svg>

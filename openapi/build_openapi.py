@@ -406,7 +406,7 @@ def connector_api() -> dict:
             "contact": {"name": "Stoodfast", "url": "https://stoodfast.com"},
             "license": {"name": LICENSE["name"], "identifier": LICENSE["spdx"]},
         },
-        "servers": [{"url": "https://mcp.stoodfast.com", "description": "Hosted connector (set to the deployed address)"}],
+        "servers": [{"url": "https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev", "description": "Hosted connector (set to the deployed address)"}],
         "tags": [{"name": "Actions", "description": "One endpoint per action"}],
         "paths": paths,
         "components": {"schemas": {"Envelope": envelope}},
@@ -415,7 +415,10 @@ def connector_api() -> dict:
 
 def main() -> int:
     for name, doc in (("openapi.json", static_api()), ("openapi-connector.json", connector_api())):
-        (ROOT / "openapi" / name).write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        text = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+        (ROOT / "openapi" / name).write_text(text, encoding="utf-8")
+        if name == "openapi.json" and (ROOT / "site-files").is_dir():
+            (ROOT / "site-files" / name).write_text(text, encoding="utf-8")      # the copy that goes onto the site
         print(name, len(doc["paths"]), "paths,", len(doc["components"]["schemas"]), "schemas")
     return 0
 

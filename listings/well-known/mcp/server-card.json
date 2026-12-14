@@ -19,13 +19,13 @@
   ],
   "transport": {
     "type": "streamable-http",
-    "url": "https://mcp.stoodfast.com/mcp",
+    "url": "https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/mcp",
     "stateless": true
   },
   "endpoints": {
-    "mcp": "https://mcp.stoodfast.com/mcp",
-    "rest": "https://mcp.stoodfast.com/v1",
-    "openapi": "https://mcp.stoodfast.com/openapi.json"
+    "mcp": "https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/mcp",
+    "rest": "https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/v1",
+    "openapi": "https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/openapi.json"
   },
   "capabilities": {
     "tools": {

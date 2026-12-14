@@ -9,12 +9,13 @@ stated accuracy: proven, measured, exact, machine-checked or reported. This repo
 | For | Use | Where |
 | --- | --- | --- |
 | Python programs and the terminal | `pip install stoodfast`, `stoodfast search ...` | [`python/`](python/) |
-| AI agents on your own machine | `uvx stoodfast-mcp` (MCP over stdio) | [`python/`](python/) |
-| AI agents anywhere | a hosted MCP server (Streamable HTTP) and a JSON API | [`worker/`](worker/) |
+| AI agents on your own machine | `uvx stoodfast-mcp` (MCP over stdio; offline, any precision) or `npx -y @stoodfast/mcp` | [`python/`](python/), [`mcp-npx/`](mcp-npx/) |
+| AI agents anywhere | a hosted MCP server (Streamable HTTP) and a JSON API, on Cloudflare's free plan | [`worker/`](worker/) |
 | JavaScript and TypeScript | `npm install @stoodfast/formulas` | [`js/`](js/) |
 | OpenAPI clients | `openapi.json` for the site's static JSON, and for the hosted API | [`openapi/`](openapi/) |
 | Data science and training | a versioned dataset (Parquet and JSON Lines) with a card | [`dataset/`](dataset/) |
 | Directories and registries | descriptions, prompts, privacy statement, icons, manifests | [`listings/`](listings/) |
+| The site itself | the OpenAPI file, server card, icon and privacy page, ready to copy | [`site-files/`](site-files/) |
 
 MCP (Model Context Protocol) is the standard way AI assistants call outside tools.
 
@@ -109,9 +110,12 @@ python/                   package `stoodfast` (standard library only; mpmath opt
   stoodfast-mcp/          the thin package behind `uvx stoodfast-mcp`
   tests/                  pytest
 js/                       package `@stoodfast/formulas` (TypeScript, no dependencies)
-  src/                    actions, store (fetch), search, evaluate (float64), accuracy, cite, mcp
+  src/                    actions, store (fetch), shards (the site's small index files), search, evaluate (float64),
+                          accuracy, cite, mcp
   test/                   Node test runner
+mcp-npx/                  package `@stoodfast/mcp`: the stdio server behind `npx -y @stoodfast/mcp`
 worker/                   Cloudflare Worker: stateless Streamable-HTTP MCP + JSON API + server card
+  scripts/measure-cpu.ts  processor time per request, cold and warm
 openapi/
   openapi.json            OpenAPI 3.1 of the static JSON served at stoodfast.com
   openapi-connector.json  OpenAPI 3.1 of the hosted API (generated from spec/actions.json)
@@ -120,11 +124,13 @@ dataset/
   build_dataset.py        versioned export: JSONL + Parquet, card, Zenodo metadata, SHA-256 manifest
   example/                the card, metadata and manifest of one build
 listings/                 descriptions, example prompts, privacy statement, icons, registry manifest, server card
+site-files/               what goes onto stoodfast.com, ready to copy, with where each file goes
 scripts/
   build_snapshot.py       fetch the site into the package's offline snapshot
   build_fixtures.py       cut the test fixtures out of the snapshot
   sync_spec.py            copy the spec into the packages
   check_corpus.py         evaluate every pure form against its own test values
+  set_connector_url.py    write the deployed connector's address into every file that names it
   leak_scan.py            scan files and history for anything that must not be published
 PUBLISHING.md             exact commands per channel, and what needs the owner
 HOSTING.md                where to host the HTTP connector, with steps
@@ -133,14 +139,25 @@ SECURITY.md               the risks and the guard and test for each
 
 ## Offline first, citable always
 
-The Python package carries a snapshot of the whole library (about 7 MB), so `uvx stoodfast-mcp` answers with no
-network. `stoodfast update` refreshes a local cache with conditional requests. Each answer says where its bytes
-came from (`origin`: snapshot, cache or live) and when (`retrieved`). `--live` reads the site first and falls back
-to local data if it cannot be reached.
+The Python package carries a snapshot of the whole library (about 8 MB), so `uvx stoodfast-mcp` answers with no
+network. `stoodfast update` refreshes a local cache: it reads the site's `manifest.json` (the SHA-256 of every data
+file), fetches only the files whose hash changed, and never keeps a file that does not match its hash there. Each
+answer says where its bytes came from (`origin`: snapshot, cache or live) and when (`retrieved`). `--live` reads the
+site first and falls back to local data if it cannot be reached.
 
-The site is adding index files (aliases, symbols, quantities), per-claim files, a unified `accuracy` object and a
-`license` field per record. The clients use each of these when present, reading the index files whatever their
-exact shape, and fall back to the catalogue and to indexes derived locally from the records when they are not.
+## Following the site, not guessing
+
+- **Accuracy status** comes from each record's own `accuracy` object. A result reported by a lab is shown as
+  reported in every adapter, search results included; it is never listed as exact.
+- **Audited claims** are linked to formulas only where the site says so: the record's `audited_everyday_formulas`,
+  and `library_formula` in `claims/index.json` and `claims/<id>.json`. Nothing is inferred from names; where the
+  site states no link, none is returned.
+- **Search without a large download** (TypeScript, and so the hosted connector and `@stoodfast/mcp`): the site's own
+  small index files are read on demand (names, words, symbols, fields, title lists; each under 15 kB or split into
+  parts), then the few lines a result shows are cut out of each record. The Python package searches its own index
+  over the snapshot and uses the site's name index, folded in at update time.
+- **Older layouts still work**: where a site copy has no index files, claim files or `accuracy` objects, the clients
+  fall back to the catalogue, `published-claims.json` and the record's older fields.
 
 ## Evaluation without executing anything
 
@@ -151,12 +168,13 @@ lambdas only as integrands and summands) and interpret the tree; there is no `ev
 test values; if it does not, the answer is a refusal with the reason. Inputs outside a record's stated range
 produce a warning that the stated accuracy does not cover them.
 
-Measured on the whole library (snapshot of 13 December 2026, 1,363 formulas, 1,333 pure forms with test values):
+Measured on the whole library (site release 2026-12-14: 1,413 formulas, 1,379 pure forms with test values):
 
 | Evaluator | Forms reproduced to their test values | The rest |
 | --- | --- | --- |
-| Python with mpmath, 15 digits asked, 20 s limit | 1,317 of 1,333 | 14 heavy integrals need more than 20 s (`--time-limit` gives it to them); 2 are refused because the form does not reproduce the test values |
-| TypeScript, float64, 2 s limit | 1,196 of 1,331 | 90 need arbitrary precision (`needs_mpmath`); the others are refused or timed out |
+| Python with mpmath, 15 digits asked, 20 s limit | 1,375 of 1,379 | 3 are refused because the form does not reproduce the test values within the limit; 1 needs more than 20 s (`--time-limit` gives it) |
+| TypeScript, float64, 2 s limit | 1,249 of 1,377 | 90 need arbitrary precision (`needs_mpmath`); the others are refused or timed out |
+| TypeScript on the hosted connector's free-plan budget (5,000 steps) | 1,034 of 1,377 | the rest are refused with a message pointing to the Python package |
 
 In every case that is not reproduced, the answer is a refusal with its reason. No unchecked number is returned.
 
@@ -168,8 +186,12 @@ Run `python scripts/check_corpus.py` and `node js/scripts/check-corpus.ts <unzip
 cd python && python -m pytest -q        # library, store, evaluator safety, CLI, stdio MCP with the official SDK client, OpenAPI, dataset
 cd js && npm install && npm test        # conformance, evaluator safety and numerics, store, search, MCP handler, API
 cd worker && npm install && npm test    # the HTTP connector through its fetch handler
+cd mcp-npx && npm test                  # the npx stdio server: a real child process and a scripted MCP session
 npx @redocly/cli lint openapi/openapi.json openapi/openapi-connector.json --config openapi/redocly.yaml
 ```
+
+The hosted connector's processor time per request is measured with `worker/scripts/measure-cpu.ts`; the figures and
+what they mean for Cloudflare's free plan are in [HOSTING.md](HOSTING.md).
 
 To drive the Worker for real, with the official MCP client over HTTP:
 

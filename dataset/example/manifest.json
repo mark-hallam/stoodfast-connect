@@ -1,18 +1,20 @@
 {
-  "built": "2026-12-13T23:24:50+00:00",
+  "built": "2026-12-14T00:52:51+00:00",
   "built_with": "stoodfast-connect 0.1.0",
   "columns": {
     "claims": [
       "id",
+      "name",
+      "kind",
       "formula",
-      "exact",
+      "exact_reference",
       "citation",
-      "stated_range",
-      "proven_range",
-      "proven_upper_bound",
-      "proven_upper_bound_pct",
-      "witness_lower_bound",
-      "witness_point_json",
+      "library_formula",
+      "accuracy_status",
+      "proven_worst_error",
+      "proven_worst_error_text",
+      "range",
+      "results_json",
       "quoted_claims_json",
       "verdicts_json",
       "verdict",
@@ -20,6 +22,7 @@
       "license",
       "attribution",
       "source_url",
+      "page_url",
       "content_sha256",
       "retrieved",
       "dataset_version"
@@ -73,6 +76,9 @@
       "provenance_source",
       "primary_reference",
       "related_count",
+      "audited_claims",
+      "record_version",
+      "date_modified",
       "license",
       "attribution",
       "source_url",
@@ -92,52 +98,52 @@
   },
   "counts": {
     "by_status": {
-      "exact": 1334,
+      "exact": 1383,
       "machine-checked": 6,
-      "measured": 9,
+      "measured": 10,
       "proven": 7,
       "reported": 7
     },
     "claims": 33,
-    "edges": 4551,
-    "formulas": 1363
+    "edges": 4676,
+    "formulas": 1413
   },
   "files": {
     ".zenodo.json": {
       "bytes": 1182,
-      "sha256": "75f014ff50334f958f26a03553d34741421c8656bcb1732d3cc8e1c024dcfa2c"
+      "sha256": "f5cd62923753393c854f0f7467f32a21bdab90604592c85fb05d88def60828ae"
     },
     "LICENSE-DATA.txt": {
       "bytes": 284,
       "sha256": "d98b61338a628c9c527ae4539cd2e10b5d7ae497ba749466f5eb46aefaf28e60"
     },
     "README.md": {
-      "bytes": 5244,
-      "sha256": "a92db3de0a80e82bf49d070e51e62ef92647a7b2f980b8ef71819aecf90b8ea3"
+      "bytes": 5408,
+      "sha256": "4429dc23b3db3e86d42af947a27d7a305ca904d56280dd54006863c8d801378d"
     },
     "claims.jsonl": {
-      "bytes": 73735,
-      "sha256": "5f82570361f15d42dd1895213580d23e5e4baee71ddaa16acbecb25048fe38de"
+      "bytes": 108739,
+      "sha256": "15533347d33e0cd4a18fc8bb4f0dd6c31a5edd4cbd70a4b3c3189ee731730142"
     },
     "claims.parquet": {
-      "bytes": 39692,
-      "sha256": "dad2bd1aca767322733e01a4e4026713760192c1728852bd2c6b244ecf436183"
+      "bytes": 55180,
+      "sha256": "6d56e17f3567b8a43997ec6f9652da26bc659c9ed130c1afcece2f77aea5f48c"
     },
     "formulas.jsonl": {
-      "bytes": 11552250,
-      "sha256": "0de081eca892e6fa1773b12bc671845a433a9a1a588e682201dfbeee28e3accd"
+      "bytes": 12180843,
+      "sha256": "ee1a93b40dbf6935a1a603ab2678ddf5761b4b778985dc89a515b6a670a641f5"
     },
     "formulas.parquet": {
-      "bytes": 2278780,
-      "sha256": "ef16fdd0079e0955afc21565963516571e562c9f520a2028a90fd48e08416acf"
+      "bytes": 2372436,
+      "sha256": "3c32f28d206619a492a9d850ec55d05aeb6d3fef679b1e14cddd385c8e264020"
     },
     "graph_edges.jsonl": {
-      "bytes": 1166798,
-      "sha256": "6b137bf49c7d1b3f1f5499ff9cf6d1d44e034ef91b8a2f85b2c13ebe345d24b3"
+      "bytes": 1199438,
+      "sha256": "08e51ebaaa674b985e6cb8607e8d88499b4a82cc9d77b00a1eafdc45e96fecf5"
     },
     "graph_edges.parquet": {
-      "bytes": 227469,
-      "sha256": "31fb03214d66302bae7b33b6a22e4ed967aa535c232b668cfa8a52b35edacefa"
+      "bytes": 234437,
+      "sha256": "fcceda6e558b67f414b2c9fae903b42cb28699ef7fcb68292fa6015eccbfd49a"
     }
   },
   "license": {
@@ -150,6 +156,6 @@
   "parquet": true,
   "retrieved": "2026-12-13",
   "source": "https://stoodfast.com",
-  "source_site_build": "2026-12-13T22:00:37+00:00",
+  "source_site_build": "2026-12-13T23:40:12+00:00",
   "version": "2026.12.13"
 }

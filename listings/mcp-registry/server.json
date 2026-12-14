@@ -13,7 +13,9 @@
     {
       "src": "https://stoodfast.com/icons/stoodfast.svg",
       "mimeType": "image/svg+xml",
-      "sizes": ["any"]
+      "sizes": [
+        "any"
+      ]
     }
   ],
   "packages": [
@@ -25,12 +27,21 @@
       "transport": {
         "type": "stdio"
       }
+    },
+    {
+      "registryType": "npm",
+      "identifier": "@stoodfast/mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
     }
   ],
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.stoodfast.com/mcp"
+      "url": "https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/mcp"
     }
   ]
 }

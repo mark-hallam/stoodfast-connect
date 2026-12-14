@@ -8,7 +8,7 @@ Two routes; the materials serve both. Check the current submission forms before 
 | --- | --- |
 | Name | Stoodfast |
 | Description | The short description in `../descriptions.md` |
-| MCP server URL | `https://mcp.stoodfast.com/mcp` |
+| MCP server URL | `https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/mcp` |
 | Authentication | No authentication |
 | Tools | 7 read-only tools; every tool sets `readOnlyHint: true` |
 | Icon | `../icons/stoodfast.svg` (export a PNG at the size asked for) |
@@ -22,7 +22,7 @@ To try it first: in ChatGPT, enable developer mode for connectors, add a custom 
 
 The hosted connector also answers plain HTTP, described by OpenAPI 3.1:
 
-- Schema URL to import in the GPT builder: `https://mcp.stoodfast.com/openapi.json`
+- Schema URL to import in the GPT builder: `https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/openapi.json`
   (the same file as `openapi/openapi-connector.json` in this repository)
 - Authentication: None
 - Privacy policy: the address where `../privacy.md` is published

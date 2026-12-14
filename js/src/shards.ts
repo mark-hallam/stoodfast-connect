@@ -42,15 +42,15 @@ export class SiteShards {
 
   /** True when the site serves the index files (decided once, then remembered with the store's cache). */
   available(): Promise<boolean> {
-    return (this.ready ??= this.store.tryJson<Dict>("formulas/keywords/index.json")
-      .then(([index]) => !!index && Array.isArray(index.shards))
+    return (this.ready ??= this.store.json<Dict>("formulas/keywords/index.json")
+      .then((index) => !!index && Array.isArray(index.shards))
       .catch(() => false));
   }
 
   /** The containers under `field` in a shard file and in those of its parts whose from-to range can hold `key` (all parts when key is null). */
   private async containers(dir: string, shard: string, key: string | null, field: string): Promise<any[]> {
     if (!/^[a-z0-9][a-z0-9-]{0,127}$/.test(shard)) return [];
-    const [main] = await this.store.tryJson<Dict>(`formulas/${dir}/${shard}.json`);
+    const main = await this.store.json<Dict>(`formulas/${dir}/${shard}.json`);
     if (!main || typeof main !== "object") return [];
     const out: any[] = [];
     if (main[field] && typeof main[field] === "object") out.push(main[field]);
@@ -58,9 +58,9 @@ export class SiteShards {
       const wanted = main.parts.filter((p: Dict) => p && (key === null || (String(p.from) <= key && key <= String(p.to))));
       const loaded = await Promise.all(wanted.slice(0, 12).map((p: Dict) => {
         const name = String(p.url ?? "").split("/").pop() ?? "";
-        return PART_NAME.test(name) ? this.store.tryJson<Dict>(`formulas/${dir}/${name}`) : Promise.resolve([null, null] as [null, null]);
+        return PART_NAME.test(name) ? this.store.json<Dict>(`formulas/${dir}/${name}`) : Promise.resolve(null);
       }));
-      for (const [doc] of loaded) if (doc && doc[field] && typeof doc[field] === "object") out.push(doc[field]);
+      for (const doc of loaded) if (doc && doc[field] && typeof doc[field] === "object") out.push(doc[field]);
     }
     return out;
   }
@@ -108,7 +108,7 @@ export class SiteShards {
   /** The formulas of one field, or null when the site has no such field. Rows carry title, status and what the formula computes. */
   async fieldRows(field: string): Promise<TitleRow[] | null> {
     const want = (fold(field).match(/[a-z0-9]+/g) ?? []).join("-");
-    const [index] = await this.store.tryJson<Dict>("formulas/fields/index.json");
+    const index = await this.store.json<Dict>("formulas/fields/index.json");
     const fields: Dict = index?.fields ?? {};
     const norm = (x: unknown) => (fold(String(x ?? "")).match(/[a-z0-9]+/g) ?? []).join("-");
     const slug = Object.keys(fields).find((k) => k === want || norm(fields[k]?.field) === want || norm(fields[k]?.name) === want);
@@ -125,7 +125,7 @@ export class SiteShards {
 
   /** Every formula with its title and accuracy status, from the title lists (about 30 small files). */
   async allTitles(): Promise<TitleRow[]> {
-    const [index] = await this.store.tryJson<Dict>("formulas/alpha/index.json");
+    const index = await this.store.json<Dict>("formulas/alpha/index.json");
     const letters = Object.keys(index?.shards ?? {}).filter((k) => /^[a-z0-9]$/.test(k));
     const groups = await Promise.all(letters.map((letter) => this.containers("alpha", letter, null, "by_title")));
     const out: TitleRow[] = [];
@@ -136,5 +136,34 @@ export class SiteShards {
       }
     }
     return out;
+  }
+}
+
+/**
+ * What a search result shows of a record (title, what it computes, fields, page, accuracy), read without parsing the
+ * whole record: the site writes one top-level key per line, so each wanted value is cut out and parsed on its own
+ * (about a kilobyte instead of the 15 to 60 kB of the record). Returns null if the text is not laid out that way;
+ * the caller then parses the whole record. The id is checked, so a wrong file is never shown under another name.
+ */
+export function recordCard(text: string, id: string): Dict | null {
+  const cut = (key: string): unknown => {
+    const mark = `\n "${key}": `;
+    const at = text.indexOf(mark);
+    if (at < 0) return undefined;
+    const from = at + mark.length;
+    let to = text.indexOf('\n "', from);                           // the next top-level key
+    if (to < 0) to = text.lastIndexOf("\n}");
+    if (to < 0) return undefined;
+    let raw = text.slice(from, to).trimEnd();
+    if (raw.endsWith(",")) raw = raw.slice(0, -1);
+    return JSON.parse(raw);
+  };
+  try {
+    if (!text.startsWith("{\n ")) return null;
+    const card: Dict = { id: cut("id"), title: cut("title"), computes: cut("computes"), fields: cut("fields"), page: cut("page"), accuracy: cut("accuracy") };
+    if (card.id !== id || typeof card.title !== "string" || !card.accuracy || typeof card.accuracy !== "object") return null;
+    return card;
+  } catch {
+    return null;
   }
 }

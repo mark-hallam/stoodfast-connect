@@ -11,3 +11,5 @@ dataset/out/
 .DS_Store
 js/dist/
 *.tgz
+mcp-npx/package-lock.json
+mcp-npx/dist/

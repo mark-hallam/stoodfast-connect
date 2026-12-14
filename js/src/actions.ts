@@ -9,7 +9,7 @@ import { makeCitation } from "./cite.ts";
 import { build, constantValue, Deadline, NUMBER_RE, parse, readNumber } from "./evaluate.ts";
 import type { Parsed } from "./evaluate.ts";
 import { normalizeSiteIndex, SearchIndex, stem, symbolKey } from "./search.ts";
-import { SiteShards, siteName } from "./shards.ts";
+import { recordCard, SiteShards, siteName } from "./shards.ts";
 import type { SearchDoc } from "./search.ts";
 import { checkId, CONSTANTS, findAction, ID_RE, invalid, NOTICE, notFound, refused, SPEC, StoodfastError, validateArgs } from "./spec.ts";
 import { Store } from "./store.ts";
@@ -20,6 +20,8 @@ const NAME_RE = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
 /** Most results returned per request when searching through the site's index files (each result costs one record fetch). */
 const SHARD_PAGE_MAX = 15;
 const SHARD_PAGE_MAX_WITH_STATUS = 8;
+/** With a status filter beside words, a symbol or a quantity: how many of the best matches have their own record read for its status. */
+const SHARD_EXAMINED_FOR_STATUS = 12;
 const SHARD_STOP = new Set("and are for from its that the this with".split(" "));
 const SUMMARY_FORMS = ["text", "latex", "python"];
 type Out = [Dict, Citation];
@@ -28,12 +30,15 @@ export interface LibraryOptions extends StoreOptions {
   store?: Store;
   /** Time allowed for one evaluation, in milliseconds. Default 5000. */
   evalTimeLimitMs?: number;
+  /** Most steps (calls of a function in the formula) allowed for one evaluation, its self-check included. Default: no limit. */
+  evalMaxSteps?: number;
 }
 
 export class Library {
   readonly store: Store;
   readonly shards: SiteShards;
   evalTimeLimitMs: number;
+  evalMaxSteps: number;
   private index?: { at: string; value: SearchIndex };
   private indexJob?: Promise<SearchIndex>;
 
@@ -41,6 +46,7 @@ export class Library {
     this.store = options.store ?? new Store(options);
     this.shards = new SiteShards(this.store);
     this.evalTimeLimitMs = options.evalTimeLimitMs ?? 5000;
+    this.evalMaxSteps = options.evalMaxSteps ?? Infinity;
   }
 
   // ------------------------------------------------------------ plumbing
@@ -183,14 +189,17 @@ export class Library {
   private async searchWithShards(a: Dict): Promise<Out> {
     const sh = this.shards;
     const query: string = a.query ?? "";
-    // A status filter without a field reads the site's title lists (about 30 small files) to learn every
-    // formula's status, so the rest of the request is kept smaller: the whole request stays under 50 fetches.
-    const statusFromTitles = !!a.status && !a.field;
-    const pageMax = statusFromTitles ? SHARD_PAGE_MAX_WITH_STATUS : SHARD_PAGE_MAX;
+    // Where a status filter gets each formula's status from, so that one request stays well under 50 fetches:
+    //   with a field: the field's own list carries it (complete);
+    //   status alone: the site's title lists, about 37 small files (complete);
+    //   with words, a symbol or a quantity: the records of the best matches themselves (the 12 best are examined).
+    const statusFromTitles = !!a.status && !a.field && !query && !a.symbol && !a.quantity;
+    const statusFromRecords = !!a.status && !a.field && !statusFromTitles;
+    const pageMax = a.status && !a.field ? SHARD_PAGE_MAX_WITH_STATUS : SHARD_PAGE_MAX;
     const limit = Math.min(a.limit ?? 10, pageMax);
     const offset: number = a.offset ?? 0;
     const phrase = siteName(query);
-    const words = [...new Set(phrase.split(" ").filter((t) => t.length >= 3 && !SHARD_STOP.has(t)))].slice(0, statusFromTitles ? 3 : 6);
+    const words = [...new Set(phrase.split(" ").filter((t) => t.length >= 3 && !SHARD_STOP.has(t)))].slice(0, 6);
     const scores = new Map<string, number>();
     const matched = new Map<string, Set<string>>();
     const coverage = new Map<string, number>();
@@ -202,7 +211,7 @@ export class Library {
     const symbolLike = single && (raw.length <= 3 || /[_\\{]/.test(raw));
     const quantityWords = a.quantity ? [...new Set(siteName(a.quantity).split(" ").filter((t: string) => t.length >= 3 && !SHARD_STOP.has(t)))].slice(0, 6) : [];
     // "black body" also finds "blackbody"
-    const pairs = statusFromTitles ? [] : words.slice(0, -1).map((w, k) => [w, words[k + 1]] as const);
+    const pairs = words.slice(0, -1).map((w, k) => [w, words[k + 1]] as const);
     const [lists, joined, named, byId, uses, fieldRows, quantityLists, titles, docForCitation] = await Promise.all([
       Promise.all(words.map((w) => sh.words(w).then((ids) => (ids.length ? ids : sh.words(stem(w)))))),
       Promise.all(pairs.map(([x, y]) => sh.words(x + y))),
@@ -261,19 +270,43 @@ export class Library {
       for (const ids of quantityLists) all = all === null ? new Set(ids) : new Set(ids.filter((id) => all!.has(id)));
       restrict(all ?? []);
     }
-    const statusRows = titles ?? (a.status ? fieldRows : null);           // a field's own list carries each formula's status
-    if (a.status) restrict((statusRows ?? []).filter((r) => normaliseStatus(r.status) === a.status).map((r) => r.id));
+    const statusRows = titles ?? (a.status && a.field ? fieldRows : null);   // a field's own list carries each formula's status
+    if (statusRows) restrict(statusRows.filter((r) => normaliseStatus(r.status) === a.status).map((r) => r.id));
     const ranked = [...(candidates ?? [])].sort((x, y) => ((scores.get(y) ?? 0) - (scores.get(x) ?? 0)) || (x < y ? -1 : x > y ? 1 : 0));
 
     // Details of the results shown come from the records themselves, so the status is the record's own.
-    const page = ranked.slice(offset, offset + limit);
-    const loaded = await Promise.all(page.map((id) => this.store.tryJson<Dict>(`formulas/${id}.json`)));
+    // Only the few lines a result shows are parsed (recordCard); the whole record is parsed only if that fails.
+    const cards = (ids: string[]) => Promise.all(ids.map(async (id) => {
+      const text = await this.store.text(`formulas/${id}.json`);
+      if (text === null) return null;
+      const record = recordCard(text, id) ?? (await this.store.json<Dict>(`formulas/${id}.json`));
+      if (!record || record.id !== id) return null;                 // listed in an index but not served: not shown
+      const own = record.accuracy && typeof record.accuracy === "object" ? normaliseStatus(record.accuracy.status ?? record.accuracy.kind) : null;
+      const acc = own ? { status: own, value_text: typeof record.accuracy.percent_text === "string" ? record.accuracy.percent_text : (own === "exact" ? "exact" : null) }
+        : accuracyOf(record, null);
+      return { record, acc };
+    }));
+    let page: string[];
+    let loaded: Awaited<ReturnType<typeof cards>>;
+    let total: number;
+    if (statusFromRecords) {
+      const examined = ranked.slice(0, SHARD_EXAMINED_FOR_STATUS);
+      const all = await cards(examined);
+      const keep = examined.map((id, k) => [id, all[k]] as const).filter(([, c]) => c && c.acc.status === a.status);
+      total = keep.length;
+      page = keep.slice(offset, offset + limit).map(([id]) => id);
+      loaded = keep.slice(offset, offset + limit).map(([, c]) => c);
+    } else {
+      page = ranked.slice(offset, offset + limit);
+      loaded = await cards(page);
+      total = ranked.length - loaded.filter((c) => c === null).length;
+    }
     const round = (x: number, places: number) => Math.round(x * 10 ** places) / 10 ** places;
     const results: Dict[] = [];
     page.forEach((id, k) => {
-      const record = loaded[k][0];
-      if (!record || record.id !== id) return;                      // listed in an index but not served: not shown
-      const acc = accuracyOf(record, null);
+      const card = loaded[k];
+      if (!card) return;
+      const { record, acc } = card;
       const hit: Dict = {
         id, title: record.title, computes: record.computes, fields: record.fields ?? [],
         accuracy: { status: acc.status, text: acc.value_text, basis: "record" },
@@ -285,7 +318,11 @@ export class Library {
     });
     const filters: Dict = {};
     for (const k of ["field", "symbol", "quantity", "status"]) if (a[k]) filters[k] = a[k];
-    const data: Dict = { query, filters, total: ranked.length - (page.length - results.length), offset, count: results.length, results, index: "site index files" };
+    const data: Dict = { query, filters, total, offset, count: results.length, results, index: "site index files" };
+    if (statusFromRecords) {
+      data.status_note = `the status filter was applied to the ${Math.min(ranked.length, SHARD_EXAMINED_FOR_STATUS)} best matches of ${ranked.length}; ` +
+        "for every formula with a status, search by status alone, or by status and field";
+    }
     if (a.field && fieldRows === null) data.note = `Stoodfast has no field '${String(a.field).slice(0, 60)}'.`;
     else if (!results.length) data.note = "No match. The formula may not be in Stoodfast: say so and do not cite Stoodfast for it.";
     else if (words.length && offset === 0 && results.every((h) => h.coverage < 1)) {
@@ -636,7 +673,7 @@ export class Library {
     const [mode, unknown, solveFrom] = ways[key]!;
     const plan = plans[key];
     const part = plan.part;
-    const deadline = new Deadline(this.evalTimeLimitMs);
+    const deadline = new Deadline(this.evalTimeLimitMs, this.evalMaxSteps);
     const warnings: string[] = [];
 
     // Constants come from the shared table. The caller may override a constant the form itself
@@ -718,8 +755,12 @@ export class Library {
       warnings.push(`the evaluator reproduces the record's test values to about ${reliable} digits only, so the value is shown to ${shownDigits} digits`);
     }
     if (check.passed === null && check.reason === "timeout") {
-      throw new StoodfastError("timeout", `${id} could not be checked against its test values in the time allowed (${check.note}), so no value is returned`,
-        "use the Python package for heavy formulas", { self_check: check });
+      const overBudget = deadline.steps > this.evalMaxSteps;
+      throw new StoodfastError("timeout",
+        overBudget
+          ? `${id} needs more computing than this server allows for one request (the value and its check against the record's test values), so no value is returned`
+          : `${id} could not be checked against its test values in the time allowed (${check.note}), so no value is returned`,
+        "use the Python package (pip install 'stoodfast[mpmath]'; stoodfast eval <id> name=value), which has no such limit", { self_check: check });
     }
     if (check.passed === null && check.of) {
       throw refused(`${id} could not be checked against its test values (${check.note}), so no value is returned`, "", { self_check: check });
@@ -753,7 +794,7 @@ export class Library {
       inputs_tied_by: Object.keys(plan.inputFns).length
         ? `${Object.keys(plan.inputFns).sort().join(", ")} depend on ${plan.params.join(", ")} through the record's exact definition` : null,
       constants: Object.keys(constShown).length ? constShown : null,
-      digits: shownDigits, backend: "float64",
+      digits: shownDigits, backend: "float64", steps: deadline.steps,
       accuracy: formAccuracy,
       self_check: check,
       warnings,

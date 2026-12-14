@@ -254,3 +254,17 @@ test("a value is returned only when every chosen test point was checked", async 
     else assert.equal(r.error.code, "timeout", `limit ${ms} ms: ${JSON.stringify(r.error)}`);
   }
 });
+
+test("a step budget stops a long calculation with a clear message (the brake on hosts where the clock stands still)", async () => {
+  const lib = new Library({ fetch: fakeSite().fetch, evalMaxSteps: 5000 });
+  const heavy: any = await lib.run("evaluate_formula", { id: "debye-heat-capacity", inputs: { T: 2, Theta: 100 } });
+  assert.equal(heavy.error.code, "timeout");
+  assert.match(heavy.error.message, /needs more computing than this server allows/);
+  assert.match(heavy.error.hint, /pip install/);
+  const light: any = await lib.run("evaluate_formula", { id: "hall-factor", inputs: { S: 1e-4 } });
+  assert.equal(light.ok, true);
+  assert.ok(light.data.steps > 0 && light.data.steps <= 5000);
+  const d = new Deadline(60_000, 10);
+  assert.throws(() => { for (let i = 0; i < 11; i++) d.check(); }, /more computing/);
+  assert.equal(d.expired(), true);
+});
