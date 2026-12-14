@@ -406,7 +406,7 @@ def connector_api() -> dict:
             "contact": {"name": "Stoodfast", "url": "https://stoodfast.com"},
             "license": {"name": LICENSE["name"], "identifier": LICENSE["spdx"]},
         },
-        "servers": [{"url": "https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev", "description": "Hosted connector (set to the deployed address)"}],
+        "servers": [{"url": "https://mcp.stoodfast.com", "description": "Hosted connector (set to the deployed address)"}],
         "tags": [{"name": "Actions", "description": "One endpoint per action"}],
         "paths": paths,
         "components": {"schemas": {"Envelope": envelope}},

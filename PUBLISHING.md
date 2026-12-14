@@ -116,7 +116,7 @@ npm view @stoodfast/formulas version
 npx -y @stoodfast/mcp --version
 ```
 
-## 4. Hosted connector on Cloudflare Workers (free plan, `workers.dev` address)
+## 4. Hosted connector on Cloudflare Workers (free plan, `https://mcp.stoodfast.com`)
 
 Steps, limits and measured processor time are in [HOSTING.md](HOSTING.md).
 
@@ -124,9 +124,9 @@ Steps, limits and measured processor time are in [HOSTING.md](HOSTING.md).
 cd worker
 npm install
 npx wrangler whoami
-npx wrangler deploy                          # prints https://stoodfast-connector.<account-subdomain>.workers.dev
+npx wrangler deploy                          # serves https://mcp.stoodfast.com (custom domain in wrangler.toml)
 
-ADDRESS=https://stoodfast-connector.<account-subdomain>.workers.dev
+ADDRESS=https://mcp.stoodfast.com
 curl "$ADDRESS/health"
 python test/live_mcp_client.py "$ADDRESS/mcp"
 cd .. && python scripts/set_connector_url.py "$ADDRESS" && git commit -am "Connector address"

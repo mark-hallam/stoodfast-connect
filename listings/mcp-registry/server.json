@@ -41,7 +41,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/mcp"
+      "url": "https://mcp.stoodfast.com/mcp"
     }
   ]
 }

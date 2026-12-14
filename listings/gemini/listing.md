@@ -10,7 +10,7 @@ Hosted server:
 ```json
 {
   "mcpServers": {
-    "stoodfast": { "httpUrl": "https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/mcp" }
+    "stoodfast": { "httpUrl": "https://mcp.stoodfast.com/mcp" }
   }
 }
 ```
@@ -33,7 +33,7 @@ Local server:
   "version": "0.1.0",
   "description": "Verified science formulas in exact form with proven, measured or reported accuracy. Read-only.",
   "mcpServers": {
-    "stoodfast": { "httpUrl": "https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/mcp" }
+    "stoodfast": { "httpUrl": "https://mcp.stoodfast.com/mcp" }
   }
 }
 ```
@@ -45,14 +45,14 @@ Local server:
 from google.adk.agents import Agent
 from google.adk.tools.mcp_tool import MCPToolset, StreamableHTTPConnectionParams
 
-stoodfast = MCPToolset(connection_params=StreamableHTTPConnectionParams(url="https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/mcp"))
+stoodfast = MCPToolset(connection_params=StreamableHTTPConnectionParams(url="https://mcp.stoodfast.com/mcp"))
 agent = Agent(name="formulas", model="<a Gemini model>", tools=[stoodfast],
               instruction="Use the Stoodfast tools for formulas. Say whether an error is proven, measured or reported.")
 ```
 
 ## Function calling without MCP
 
-Import `https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/openapi.json` (the file `openapi/openapi-connector.json`). Each of the seven
+Import `https://mcp.stoodfast.com/openapi.json` (the file `openapi/openapi-connector.json`). Each of the seven
 actions is one `GET /v1/<action>` operation with the same parameters as the MCP tool.
 
 ## Listing text

@@ -3,10 +3,12 @@
 The connector in `worker/` is one stateless function: it answers MCP (Streamable HTTP) and plain JSON requests by
 reading small public files of stoodfast.com, which it caches. It needs no database, no secret and no storage.
 
-## Decision taken: Cloudflare Workers, free plan, at the `workers.dev` address
+## Decision taken: Cloudflare Workers, free plan, at `https://mcp.stoodfast.com`
 
-No paid service and no DNS change. The address is `https://stoodfast-connector.<account-subdomain>.workers.dev`
-(Cloudflare assigns the subdomain to the account; `wrangler deploy` prints it).
+No paid service. The connector is served at `https://mcp.stoodfast.com`, an address the project owns, so the
+host can change later without the address changing. For that, the DNS of stoodfast.com is hosted at Cloudflare
+(free plan); the website's own records are DNS only and still point straight at its static host. The account's
+`workers.dev` address is switched off (`workers_dev = false`), so there is one public address.
 
 First principles: the connector is a cache in front of static files, so what matters is that it is close to every
 caller, wakes instantly and costs nothing when idle. An edge function fits that exactly; a container or a virtual
@@ -105,13 +107,13 @@ confirms the channel.
 cd worker
 npm install
 npx wrangler whoami                 # confirms the account that will own the Worker
-npx wrangler deploy                 # prints https://stoodfast-connector.<account-subdomain>.workers.dev
+npx wrangler deploy                 # serves https://mcp.stoodfast.com (custom domain in wrangler.toml)
 ```
 
-Then, with the address `wrangler deploy` printed:
+Then:
 
 ```text
-ADDRESS=https://stoodfast-connector.<account-subdomain>.workers.dev
+ADDRESS=https://mcp.stoodfast.com
 curl "$ADDRESS/health"
 curl "$ADDRESS/v1/get_accuracy?id=hall-factor"
 python worker/test/live_mcp_client.py "$ADDRESS/mcp"      # all seven tools, official MCP client, both protocol versions

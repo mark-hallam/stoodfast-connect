@@ -10,7 +10,7 @@ Text for the fields of the directory's submission form. Check the current form b
 | Full description | The long description in `../descriptions.md` |
 | Category | Science and research (or the nearest offered: Reference, Education) |
 | Server type | Remote MCP server, Streamable HTTP |
-| Server URL | `https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/mcp` |
+| Server URL | `https://mcp.stoodfast.com/mcp` |
 | Authentication | None (public, read-only data) |
 | Tools | 7, all read-only: see the table in `../descriptions.md`. Each tool declares `readOnlyHint: true`, `destructiveHint: false`, a title and an input schema that rejects unknown arguments |
 | Example prompts | Prompts 1, 5, 6, 9 and 12 from `../example-prompts.md` |
@@ -36,5 +36,5 @@ Text for the fields of the directory's submission form. Check the current form b
 Settings, Connectors, Add custom connector, then paste the server URL. In Claude Code:
 
 ```text
-claude mcp add --transport http stoodfast https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev/mcp
+claude mcp add --transport http stoodfast https://mcp.stoodfast.com/mcp
 ```

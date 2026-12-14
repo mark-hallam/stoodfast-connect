@@ -1,1 +1,1 @@
-https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev
+https://mcp.stoodfast.com

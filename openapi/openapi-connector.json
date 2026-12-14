@@ -17,7 +17,7 @@
   },
   "servers": [
     {
-      "url": "https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev",
+      "url": "https://mcp.stoodfast.com",
       "description": "Hosted connector (set to the deployed address)"
     }
   ],
