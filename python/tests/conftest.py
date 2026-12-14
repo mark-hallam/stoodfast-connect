@@ -96,6 +96,10 @@ def fixture_lib(site, tmp_path):
 
 @pytest.fixture(scope="session")
 def _snapshot_lib(tmp_path_factory):
+    from importlib import resources
+    if not resources.files("stoodfast").joinpath("data/snapshot.zip").is_file():
+        pytest.fail("The offline snapshot is a generated file and is not kept in the repository. Build it once with: "
+                    "python scripts/build_snapshot.py (about 3 minutes, reads stoodfast.com).", pytrace=False)
     return Library(Store(mode="offline", cache_dir=tmp_path_factory.mktemp("empty-cache")))
 
 

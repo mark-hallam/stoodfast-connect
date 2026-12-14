@@ -145,6 +145,10 @@ file), fetches only the files whose hash changed, and never keeps a file that do
 answer says where its bytes came from (`origin`: snapshot, cache or live) and when (`retrieved`). `--live` reads the
 site first and falls back to local data if it cannot be reached.
 
+The snapshot is a generated file: it ships inside the published package and is not kept in this repository. After
+cloning, build it once with `python scripts/build_snapshot.py` (about 3 minutes; every file is checked against the
+site's `manifest.json`).
+
 ## Following the site, not guessing
 
 - **Accuracy status** comes from each record's own `accuracy` object. A result reported by a lab is shown as

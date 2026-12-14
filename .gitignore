@@ -13,3 +13,6 @@ js/dist/
 *.tgz
 mcp-npx/package-lock.json
 mcp-npx/dist/
+# generated at release time by scripts/build_snapshot.py; ships inside the wheel, not in git
+python/src/stoodfast/data/snapshot.zip
+dist-py/

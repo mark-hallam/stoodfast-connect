@@ -62,6 +62,7 @@ and commit, before building the packages.
 rm -rf dist-py && uv build python --out-dir dist-py
 uv build python/stoodfast-mcp --out-dir dist-py
 uvx twine check dist-py/*
+python scripts/check_wheel.py dist-py        # refuses a wheel or source archive without the snapshot
 
 uv publish --token "$PYPI_TOKEN" dist-py/stoodfast-0.1.0*
 uv publish --token "$PYPI_TOKEN" dist-py/stoodfast_mcp-0.1.0*
