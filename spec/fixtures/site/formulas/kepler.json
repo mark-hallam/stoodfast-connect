@@ -787,6 +787,74 @@
   "all_checks_passed": true,
   "file": "https://stoodfast.com/formulas/pure/kepler.json"
  },
+ "accuracy": {
+  "status": "measured",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": "within the measurements' uncertainty",
+  "range": "a from 1e+08 to 1e+13; M from 1e+24 to 2e+30; m from 1e+18 to 1e+24",
+  "method": "Measured, not proven: judged against measurements, and agrees with them within their uncertainty.",
+  "evidence_url": "https://stoodfast.com/records/kepler/K1-1712d4fc.html",
+  "applies_to": "most_exact_formula",
+  "independent_review": "minor issues"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "kepler",
+  "permanent_url": "https://stoodfast.com/formulas/kepler.html",
+  "json": "https://stoodfast.com/formulas/kepler.json",
+  "fingerprint": "nff1:e250d72a4620c0ed317941b4d4c83a363ba05d419bf9b9efae02f1222a5aefd2",
+  "most_exact_formula_fingerprint": "1712d4fc1a07ba34f06617a261f8e313aaac52952afacae9bd51ba4e0db5c64f",
+  "record_version": "a267e0360a2de220",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "T": {
+    "role": "output",
+    "unit": "s",
+    "ucum": "s",
+    "qudt_unit": "http://qudt.org/vocab/unit/SEC"
+   },
+   "a": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "M": {
+    "role": "input",
+    "unit": "kg",
+    "ucum": "kg",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM"
+   },
+   "m": {
+    "role": "input",
+    "unit": "kg",
+    "ucum": "kg",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM"
+   }
+  },
+  "constants": {
+   "G": {
+    "name": "Newtonian constant of gravitation",
+    "codata_name": "Newtonian constant of gravitation",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?bg",
+    "wikidata": "http://www.wikidata.org/entity/Q18373",
+    "wikipedia": "https://en.wikipedia.org/wiki/Gravitational_constant"
+   }
+  },
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Planetary orbits.\" Stoodfast formula library, formula kepler, record version a267e0360a2de220, 2026-12-11. https://stoodfast.com/formulas/kepler.html",
+  "bibtex": "https://stoodfast.com/formulas/kepler.bib",
+  "csl_json": "https://stoodfast.com/formulas/kepler.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
  "target": {
   "name": "T",
   "unit": "s",

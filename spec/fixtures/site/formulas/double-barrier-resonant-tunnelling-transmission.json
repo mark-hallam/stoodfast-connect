@@ -1,0 +1,553 @@
+{
+ "id": "double-barrier-resonant-tunnelling-transmission",
+ "title": "Transmission through a symmetric double rectangular barrier",
+ "computes": "the exact quantum transmission probability of a particle of energy En below the barrier top through two identical rectangular barriers (height V0, width b) separated by a well of width w, from the closed-form transfer-matrix product",
+ "plain": "",
+ "fields": [
+  "quantum",
+  "materials",
+  "transport"
+ ],
+ "exact_definition": {
+  "text": "T = 1/(1 + 4*(V0^2/(4*En*(V0-En)))*sinh(sqrt(2*ms*m_e*(V0-En))*b/hbar)^2*(1 + (V0^2/(4*En*(V0-En)))*sinh(sqrt(2*ms*m_e*(V0-En))*b/hbar)^2)*cos(sqrt(2*ms*m_e*En)*w/hbar - atan((V0-2*En)/(2*sqrt(En*(V0-En)))*tanh(sqrt(2*ms*m_e*(V0-En))*b/hbar)))^2)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/quantum/double-barrier-resonant-tunnelling-transmission.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Breit-Wigner (Lorentzian) resonance peak, with E_r the resonance energy and Gam the full width at half maximum (both are read off the exact curve; they are not inputs of this spec)",
+  "expression": "(Gam**2/4)/((En - E_r)**2 + Gam**2/4)",
+  "source": "G. Breit and E. Wigner, Phys. Rev. 49, 519 (1936); applied to double barriers by Ricco and Azbel, Phys. Rev. B 29, 1970 (1984)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "first calculation",
+   "what": "transfer-matrix transmission through a finite superlattice and a double barrier, predicting resonant tunnelling",
+   "source": "R. Tsu and L. Esaki, Appl. Phys. Lett. 22, 562 (1973)"
+  },
+  {
+   "stage": "experiment",
+   "what": "resonant tunnelling observed in GaAs/AlGaAs double barriers",
+   "source": "L. L. Chang, L. Esaki and R. Tsu, Appl. Phys. Lett. 24, 593 (1974)"
+  },
+  {
+   "stage": "closed form and physics of the peak",
+   "what": "unit transmission at resonance for identical barriers, Lorentzian peak shape, and the Fabry-Perot form T = T1^2/((1-R1)^2 + 4*R1*sin(theta)^2)",
+   "source": "B. Ricco and M. Ya. Azbel, Phys. Rev. B 29, 1970 (1984)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "correct",
+  "reference": "B. Ricco and M. Ya. Azbel, 'Physics of resonant tunneling. The one-dimensional double-barrier case', Phys. Rev. B 29, 1970 (1984); R. Tsu and L. Esaki, Appl. Phys. Lett. 22, 562 (1973)"
+ },
+ "published_values": [
+  {
+   "at": {
+    "En": 2e-20,
+    "V0": 4e-20,
+    "b": 5e-10,
+    "w": 8.67804e-10,
+    "ms": 1
+   },
+   "value": 1.0,
+   "tolerance": 1e-06,
+   "source": "Unit transmission at resonance for two identical barriers (Ricco and Azbel, Phys. Rev. B 29, 1970 (1984)); with En = V0/2 the barrier reflection phase term vanishes and the first resonance is at k*w = pi/2, so w = pi/(2k) = 8.67804e-10 m for a free electron at 2e-20 J"
+  },
+  {
+   "at": {
+    "En": 2e-20,
+    "V0": 4e-20,
+    "b": 5e-10,
+    "w": 1.735608e-09,
+    "ms": 1
+   },
+   "value": 0.101599,
+   "tolerance": 0.001,
+   "source": "Antiresonance minimum T_min = (T1/(1+R1))^2 for two identical barriers, where T1 and R1 belong to one barrier (Fabry-Perot form of the double-barrier result, Ricco and Azbel, Phys. Rev. B 29, 1970 (1984)); here k*w = pi and T1 = 1/(1+sinh(qb)^2) with qb = 0.905041"
+  }
+ ],
+ "defined_for": "the exact quantum transmission probability of a particle of energy En below the barrier top through two identical rectangular barriers (height V0, width b) separated by a well of width w, from the closed-form transfer-matrix product",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "rectangular-barrier-tunnelling-transmission",
+   "to_title": "Transmission through a rectangular potential barrier",
+   "kind": "formula",
+   "note": "each barrier's T1 = 1/(1 + V0^2*sinh(q*b)^2/(4*En*(V0-En))) and its reflection phase enter the product"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "fabry-perot-airy-transmission",
+   "to_title": "Fabry–Pérot etalon transmission (Airy function)",
+   "kind": "formula",
+   "note": "T = T1^2/((1-R1)^2 + 4*R1*sin(theta)^2), the Airy function of a two-mirror cavity"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "breit-wigner-doppler-broadening",
+   "to_title": "Doppler-broadened resonance line shape psi(xi, x)",
+   "kind": "formula",
+   "note": "near each resonance the peak is a Breit-Wigner Lorentzian"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "kronig-penney-band-edges",
+   "to_title": "Kronig-Penney first band gap",
+   "kind": "formula",
+   "note": "same rectangular-barrier transfer matrix, repeated periodically"
+  },
+  {
+   "type": "used by",
+   "direction": "out",
+   "to": "landauer-finite-temperature-conductance",
+   "to_title": "Landauer conductance at finite temperature",
+   "kind": "formula",
+   "note": "T(En) is the transmission fed into the Landauer conductance and current"
+  },
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "finite-square-well-bound-states",
+   "to_title": "Bound-state energies of a particle in a finite square well",
+   "kind": "formula",
+   "note": "as the barriers become opaque, the resonances approach the bound levels of the well"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "heremans-resonant-level-density-of-states",
+   "to_title": "Resonant-level impurity density of states (Lorentzian addition)",
+   "kind": "formula",
+   "note": "Breit-Wigner (Lorentzian) energy dependence of a quasi-bound level coupled to a continuum"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/double-barrier-resonant-tunnelling-transmission.html",
+ "json": "https://stoodfast.com/formulas/double-barrier-resonant-tunnelling-transmission.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:347dd2dd9d2e2e7a1d6fe5b685ab534ad3420e80146d69af60d8f6f83df16ed9",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "1/(1 + cos(w*sqrt(En*m_e*ms)*sqrt(2)/hbar - atan((1/2)*(V0 - 2*En)*tanh(b*sqrt(m_e*ms*(V0 - En))*sqrt(2)/hbar)/sqrt(En*(V0 - En))))^2*sinh(b*sqrt(m_e*ms*(V0 - En))*sqrt(2)/hbar)^2*(1 + (1/4)*sinh(b*sqrt(m_e*ms*(V0 - En))*sqrt(2)/hbar)^2*V0^2/((V0 - En)*En))*V0^2/((V0 - En)*En))"
+   },
+   "latex": {
+    "target": "\\frac{1}{\\left(1 + \\frac{{\\cos\\left(\\frac{w \\sqrt{\\mathrm{En} m_{e} \\mathrm{ms}} \\sqrt{2}}{\\mathrm{hbar}} - \\operatorname{atan}\\left(\\frac{\\left(\\mathrm{V0} - 2 \\mathrm{En}\\right) \\tanh\\left(\\frac{b \\sqrt{m_{e} \\mathrm{ms} \\left(\\mathrm{V0} - \\mathrm{En}\\right)} \\sqrt{2}}{\\mathrm{hbar}}\\right)}{2 \\sqrt{\\mathrm{En} \\left(\\mathrm{V0} - \\mathrm{En}\\right)}}\\right)\\right)}^{2} {\\sinh\\left(\\frac{b \\sqrt{m_{e} \\mathrm{ms} \\left(\\mathrm{V0} - \\mathrm{En}\\right)} \\sqrt{2}}{\\mathrm{hbar}}\\right)}^{2} \\left(1 + \\frac{{\\sinh\\left(\\frac{b \\sqrt{m_{e} \\mathrm{ms} \\left(\\mathrm{V0} - \\mathrm{En}\\right)} \\sqrt{2}}{\\mathrm{hbar}}\\right)}^{2} {\\mathrm{V0}}^{2}}{4 \\left(\\mathrm{V0} - \\mathrm{En}\\right) \\mathrm{En}}\\right) {\\mathrm{V0}}^{2}}{\\left(\\mathrm{V0} - \\mathrm{En}\\right) \\mathrm{En}}\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mrow><mi mathvariant=\"normal\">cos</mi><mrow><mo>(</mo><mrow><mrow><mfrac><mrow><mi>w</mi><mo>&#x2062;</mo><msqrt><mrow><mi>En</mi><mo>&#x2062;</mo><msub><mi>m</mi><mi>e</mi></msub><mo>&#x2062;</mo><mi>ms</mi></mrow></msqrt><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mi>hbar</mi></mrow></mfrac><mo>&#x2212;</mo><mrow><mi mathvariant=\"normal\">atan</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mi>V0</mi><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>En</mi></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">tanh</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>b</mi><mo>&#x2062;</mo><msqrt><mrow><msub><mi>m</mi><mi>e</mi></msub><mo>&#x2062;</mo><mi>ms</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>V0</mi><mo>&#x2212;</mo><mi>En</mi></mrow><mo>)</mo></mrow></mrow></msqrt><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mi>hbar</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><msqrt><mrow><mi>En</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>V0</mi><mo>&#x2212;</mo><mi>En</mi></mrow><mo>)</mo></mrow></mrow></msqrt></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">sinh</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>b</mi><mo>&#x2062;</mo><msqrt><mrow><msub><mi>m</mi><mi>e</mi></msub><mo>&#x2062;</mo><mi>ms</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>V0</mi><mo>&#x2212;</mo><mi>En</mi></mrow><mo>)</mo></mrow></mrow></msqrt><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mi>hbar</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mrow><mi mathvariant=\"normal\">sinh</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>b</mi><mo>&#x2062;</mo><msqrt><mrow><msub><mi>m</mi><mi>e</mi></msub><mo>&#x2062;</mo><mi>ms</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>V0</mi><mo>&#x2212;</mo><mi>En</mi></mrow><mo>)</mo></mrow></mrow></msqrt><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mi>hbar</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>V0</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>V0</mi><mo>&#x2212;</mo><mi>En</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mi>En</mi></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>V0</mi><mn>2</mn></msup></mrow><mrow><mrow><mo>(</mo><mrow><mi>V0</mi><mo>&#x2212;</mo><mi>En</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mi>En</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(En, V0, b, hbar, m_e, ms, w):\n    return mp.power((mp.mpf(1) + (mp.power(mp.cos(((mp.mpf(-1) * mp.atan((mp.mpf(1)/2 * mp.power((En * (V0 + (mp.mpf(-1) * En))), mp.mpf(-1)/2) * (V0 + (mp.mpf(-2) * En)) * mp.tanh((b * mp.power((m_e * ms * (V0 + (mp.mpf(-1) * En))), mp.mpf(1)/2) * mp.power(mp.mpf(2), mp.mpf(1)/2) * mp.power(hbar, mp.mpf(-1))))))) + (w * mp.power((En * m_e * ms), mp.mpf(1)/2) * mp.power(mp.mpf(2), mp.mpf(1)/2) * mp.power(hbar, mp.mpf(-1))))), mp.mpf(2)) * mp.power(mp.sinh((b * mp.power((m_e * ms * (V0 + (mp.mpf(-1) * En))), mp.mpf(1)/2) * mp.power(mp.mpf(2), mp.mpf(1)/2) * mp.power(hbar, mp.mpf(-1)))), mp.mpf(2)) * mp.power((V0 + (mp.mpf(-1) * En)), mp.mpf(-1)) * (mp.mpf(1) + (mp.mpf(1)/4 * mp.power(mp.sinh((b * mp.power((m_e * ms * (V0 + (mp.mpf(-1) * En))), mp.mpf(1)/2) * mp.power(mp.mpf(2), mp.mpf(1)/2) * mp.power(hbar, mp.mpf(-1)))), mp.mpf(2)) * mp.power((V0 + (mp.mpf(-1) * En)), mp.mpf(-1)) * mp.power(En, mp.mpf(-1)) * mp.power(V0, mp.mpf(2)))) * mp.power(En, mp.mpf(-1)) * mp.power(V0, mp.mpf(2)))), mp.mpf(-1))\n"
+   },
+   "symbols": {
+    "En": {
+     "unit": "kg*m**2/s**2",
+     "meaning": "kinetic energy of the incident particle outside the barriers (below the barrier top)",
+     "range": [
+      1e-21,
+      3e-20
+     ]
+    },
+    "V0": {
+     "unit": "kg*m**2/s**2",
+     "meaning": "height of each rectangular barrier",
+     "range": [
+      4e-20,
+      2e-19
+     ]
+    },
+    "b": {
+     "unit": "m",
+     "meaning": "width of each barrier",
+     "range": [
+      2e-10,
+      3e-09
+     ]
+    },
+    "w": {
+     "unit": "m",
+     "meaning": "width of the well between the two barriers",
+     "range": [
+      1e-09,
+      2e-08
+     ]
+    },
+    "ms": {
+     "unit": "1",
+     "meaning": "effective mass in units of the free-electron mass (taken equal in wells and barriers)",
+     "range": [
+      0.02,
+      1
+     ]
+    }
+   },
+   "constants": [
+    "m_e",
+    "hbar"
+   ],
+   "functions": {
+    "atan": "atan",
+    "cos": "cos",
+    "sinh": "sinh",
+    "tanh": "tanh"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.8903549325013377e-48
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "En": "1e-21",
+      "V0": "4e-20",
+      "b": "2e-10",
+      "w": "1e-09",
+      "ms": "0.02"
+     },
+     "value": "0.822570889164601434970577678756"
+    },
+    {
+     "at": {
+      "En": "1.196033169104132e-21",
+      "V0": "6.839903786706808e-20",
+      "b": "4.932424148660941e-10",
+      "w": "2.714417616594907e-09",
+      "ms": "0.07368062997280773"
+     },
+     "value": "0.0314919297573799977466457977422"
+    },
+    {
+     "at": {
+      "En": "1.4304953415972733e-21",
+      "V0": "1.1696070952851434e-19",
+      "b": "1.2164403991146805e-09",
+      "w": "7.368062997280774e-09",
+      "ms": "0.2714417616594907"
+     },
+     "value": "0.000000202326731482457603432611034038"
+    },
+    {
+     "at": {
+      "En": "1.710919876799271e-21",
+      "V0": "2e-19",
+      "b": "3e-09",
+      "w": "2e-08",
+      "ms": "1.0"
+     },
+     "value": "9.59032735981661683074352498464e-33"
+    },
+    {
+     "at": {
+      "En": "2.046316922331483e-21",
+      "V0": "4e-20",
+      "b": "2e-10",
+      "w": "1e-09",
+      "ms": "0.02"
+     },
+     "value": "0.905067882564329950630195136794"
+    },
+    {
+     "at": {
+      "En": "2.4474629136075373e-21",
+      "V0": "6.839903786706808e-20",
+      "b": "4.932424148660941e-10",
+      "w": "2.714417616594907e-09",
+      "ms": "0.07368062997280773"
+     },
+     "value": "0.0698271316730020961793124412047"
+    },
+    {
+     "at": {
+      "En": "2.9272468248268556e-21",
+      "V0": "1.1696070952851434e-19",
+      "b": "1.2164403991146805e-09",
+      "w": "7.368062997280774e-09",
+      "ms": "0.2714417616594907"
+     },
+     "value": "0.0000255947493783705689483385439057"
+    },
+    {
+     "at": {
+      "En": "3.501084296647672e-21",
+      "V0": "2e-19",
+      "b": "3e-09",
+      "w": "2e-08",
+      "ms": "1.0"
+     },
+     "value": "6.01006856252360273383036280684e-31"
+    },
+    {
+     "at": {
+      "En": "4.187412946620192e-21",
+      "V0": "4e-20",
+      "b": "2e-10",
+      "w": "1e-09",
+      "ms": "0.02"
+     },
+     "value": "0.951709678655989101365387551171"
+    },
+    {
+     "at": {
+      "En": "5.00828477689382e-21",
+      "V0": "6.839903786706808e-20",
+      "b": "4.932424148660941e-10",
+      "w": "2.714417616594907e-09",
+      "ms": "0.07368062997280773"
+     },
+     "value": "0.166285417086647778343543998633"
+    },
+    {
+     "at": {
+      "En": "5.990074713484296e-21",
+      "V0": "1.1696070952851434e-19",
+      "b": "1.2164403991146805e-09",
+      "w": "7.368062997280774e-09",
+      "ms": "0.2714417616594907"
+     },
+     "value": "0.00000382214059972034064017191659246"
+    },
+    {
+     "at": {
+      "En": "7.164328042739149e-21",
+      "V0": "2e-19",
+      "b": "3e-09",
+      "w": "2e-08",
+      "ms": "1.0"
+     },
+     "value": "1.2108112090507414131290588156e-28"
+    },
+    {
+     "at": {
+      "En": "8.568773973458837e-21",
+      "V0": "4e-20",
+      "b": "2e-10",
+      "w": "1e-09",
+      "ms": "0.02"
+     },
+     "value": "0.976291424373360055781834952524"
+    },
+    {
+     "at": {
+      "En": "1.0248537890812978e-20",
+      "V0": "6.839903786706808e-20",
+      "b": "4.932424148660941e-10",
+      "w": "2.714417616594907e-09",
+      "ms": "0.07368062997280773"
+     },
+     "value": "0.42917855710726674858717321497"
+    },
+    {
+     "at": {
+      "En": "1.2257591252232824e-20",
+      "V0": "1.1696070952851434e-19",
+      "b": "1.2164403991146805e-09",
+      "w": "7.368062997280774e-09",
+      "ms": "0.2714417616594907"
+     },
+     "value": "0.000495849615760225915212200926551"
+    },
+    {
+     "at": {
+      "En": "1.466048571099111e-20",
+      "V0": "2e-19",
+      "b": "3e-09",
+      "w": "2e-08",
+      "ms": "1.0"
+     },
+     "value": "3.5291997783626473924120330847e-28"
+    },
+    {
+     "at": {
+      "En": "1.7534427185522542e-20",
+      "V0": "4e-20",
+      "b": "2e-10",
+      "w": "1e-09",
+      "ms": "0.02"
+     },
+     "value": "0.988761295378696710112077016103"
+    },
+    {
+     "at": {
+      "En": "2.0971756515126002e-20",
+      "V0": "6.839903786706808e-20",
+      "b": "4.932424148660941e-10",
+      "w": "2.714417616594907e-09",
+      "ms": "0.07368062997280773"
+     },
+     "value": "0.912077028307732906468278371792"
+    },
+    {
+     "at": {
+      "En": "2.508291640646638e-20",
+      "V0": "1.1696070952851434e-19",
+      "b": "1.2164403991146805e-09",
+      "w": "7.368062997280774e-09",
+      "ms": "0.2714417616594907"
+     },
+     "value": "0.00025233584935023700626899309125"
+    },
+    {
+     "at": {
+      "En": "3e-20",
+      "V0": "2e-19",
+      "b": "3e-09",
+      "w": "2e-08",
+      "ms": "1.0"
+     },
+     "value": "3.92252601646941182492411534538e-28"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/double-barrier-resonant-tunnelling-transmission.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "En from 1e-21 to 3e-20; V0 from 4e-20 to 2e-19; b from 2e-10 to 3e-09; w from 1e-09 to 2e-08; ms from 0.02 to 1",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/quantum/double-barrier-resonant-tunnelling-transmission.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "R. Tsu and L. Esaki, Appl. Phys. Lett. 22, 562 (1973)",
+  "L. L. Chang, L. Esaki and R. Tsu, Appl. Phys. Lett. 24, 593 (1974)",
+  "B. Ricco and M. Ya. Azbel, Phys. Rev. B 29, 1970 (1984)",
+  "G. Breit and E. Wigner, Phys. Rev. 49, 519 (1936)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "double-barrier-resonant-tunnelling-transmission",
+  "permanent_url": "https://stoodfast.com/formulas/double-barrier-resonant-tunnelling-transmission.html",
+  "json": "https://stoodfast.com/formulas/double-barrier-resonant-tunnelling-transmission.json",
+  "fingerprint": "nff1:347dd2dd9d2e2e7a1d6fe5b685ab534ad3420e80146d69af60d8f6f83df16ed9",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "f4d38ebf670a3979",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "T": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "En": {
+    "role": "input",
+    "unit": "kg*m**2/s**2",
+    "ucum": "kg.m2.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/J"
+   },
+   "V0": {
+    "role": "input",
+    "unit": "kg*m**2/s**2",
+    "ucum": "kg.m2.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/J"
+   },
+   "b": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "w": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "ms": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {
+   "m_e": {
+    "name": "electron mass",
+    "codata_name": "electron mass",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?me",
+    "wikidata": "http://www.wikidata.org/entity/Q3814108",
+    "wikipedia": "https://en.wikipedia.org/wiki/Electron_mass"
+   },
+   "hbar": {
+    "name": "reduced Planck constant",
+    "codata_name": "reduced Planck constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?hbar",
+    "wikidata": "http://www.wikidata.org/entity/Q2115969"
+   }
+  },
+  "functions": {
+   "atan": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   },
+   "cos": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   },
+   "sinh": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   },
+   "tanh": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Transmission through a symmetric double rectangular barrier.\" Stoodfast formula library, formula double-barrier-resonant-tunnelling-transmission, record version f4d38ebf670a3979, 2026-12-10. https://stoodfast.com/formulas/double-barrier-resonant-tunnelling-transmission.html",
+  "bibtex": "https://stoodfast.com/formulas/double-barrier-resonant-tunnelling-transmission.bib",
+  "csl_json": "https://stoodfast.com/formulas/double-barrier-resonant-tunnelling-transmission.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "T",
+  "unit": "1",
+  "meaning": "transmission probability (dimensionless, between 0 and 1)"
+ }
+}

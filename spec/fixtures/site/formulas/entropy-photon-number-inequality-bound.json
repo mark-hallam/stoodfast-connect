@@ -1,0 +1,397 @@
+{
+ "id": "entropy-photon-number-inequality-bound",
+ "title": "Entropy photon-number inequality: least output entropy of a beam splitter (general case reported by OpenAI)",
+ "computes": "the lower bound g(eta N_A + (1 - eta) N_B) on the entropy per mode at the output of a beam splitter of transmissivity eta, where N_A and N_B are the entropy photon numbers of the two independent inputs (the photon number of the thermal state with the same entropy per mode) and g(x) = (x+1) ln(x+1) - x ln x: an equality for thermal inputs and a proven bound for Gaussian inputs and for one mode mixed with vacuum; that it holds for all finite-energy inputs is the entropy photon-number conjecture, reported proven by OpenAI and not independently confirmed",
+ "plain": "",
+ "fields": [
+  "quantum",
+  "optics"
+ ],
+ "exact_definition": {
+  "text": "S = (eta*N_A + (1 - eta)*N_B + 1)*log(eta*N_A + (1 - eta)*N_B + 1) - (eta*N_A + (1 - eta)*N_B)*log(eta*N_A + (1 - eta)*N_B)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/quantum/entropy-photon-number-inequality-bound.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "conjecture",
+   "what": "the entropy photon-number inequality",
+   "source": "S. Guha, B. I. Erkmen, J. H. Shapiro, The entropy photon-number inequality and its consequences, Information Theory and Applications Workshop 2008"
+  },
+  {
+   "stage": "proven cases",
+   "what": "Gaussian inputs; one mode with vacuum",
+   "source": "Guha, Erkmen and Shapiro 2008; De Palma, Trevisan and Giovannetti 2017"
+  },
+  {
+   "stage": "reported",
+   "what": "all finite-energy inputs, any number of modes, with Lean code",
+   "source": "OpenAI, The entropy photon-number inequality, preprint 24 September 2026 (github.com/openai/math)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-fable-5-2)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "Guha, Erkmen, Shapiro, ITA 2008: entropy photon number N=g^{-1}(S/n) with g(x)=(x+1)ln(x+1)-x ln x (nats), and the EPnI lower bound S/n >= g(eta N_A+(1-eta) N_B), with equality for thermal inputs (output mean photon number eta N_A+(1-eta) N_B). Same g in Weedbrook et al., Rev. Mod. Phys. 84, 621 (2012). One-mode attenuator (vacuum environment): De Palma, Trevisan, Giovannetti, IEEE Trans. Inf. Theory 63, 728 (2017), min output entropy g(eta g^{-1}(S_in)). Bright-state expansion g(x)=ln x+1+1/(2x)+O(1/x^2). g(1)=2 ln 2."
+ },
+ "published_values": [
+  {
+   "at": {
+    "N_A": 1,
+    "N_B": 1,
+    "eta": 0.5
+   },
+   "value": 1.3862943611,
+   "tolerance": 1e-09,
+   "source": "two thermal states of mean photon number 1 give a thermal output of mean photon number 1, entropy g(1) = 2 ln 2 (thermal-state entropy: C. Weedbrook et al., Gaussian quantum information, Rev. Mod. Phys. 84 (2012) 621, eq. for g(N))"
+  },
+  {
+   "at": {
+    "N_A": 2,
+    "N_B": 1e-12,
+    "eta": 0.5
+   },
+   "value": 1.3862943611,
+   "tolerance": 1e-06,
+   "source": "one mode mixed with vacuum: the least output entropy is g(eta g^(-1)(S_in)), here g(1) = 2 ln 2 (G. De Palma, D. Trevisan, V. Giovannetti, Gaussian states minimize the output entropy of the one-mode quantum attenuator, IEEE Trans. Inf. Theory 63 (2017) 728-737)"
+  }
+ ],
+ "defined_for": "the lower bound g(eta N_A + (1 - eta) N_B) on the entropy per mode at the output of a beam splitter of transmissivity eta, where N_A and N_B are the entropy photon numbers of the two independent inputs (the photon number of the thermal state with the same entropy per mode) and g(x) = (x+1) ln(x+1) - x ln x: an equality for thermal inputs and a proven bound for Gaussian inputs and for one mode mixed with vacuum; that it holds for all finite-energy inputs is the entropy photon-number conjecture, reported proven by OpenAI and not independently confirmed",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [],
+ "page": "https://stoodfast.com/formulas/entropy-photon-number-inequality-bound.html",
+ "json": "https://stoodfast.com/formulas/entropy-photon-number-inequality-bound.json",
+ "provenance": {
+  "claim_status": "reported by the authors, not independently confirmed",
+  "lab": "OpenAI",
+  "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/273.md",
+  "note": "The bound is an equality for thermal light and proven in special cases; that it holds for all finite-energy inputs is OpenAI's report.",
+  "lean": {
+   "present": true,
+   "covers": "the Lean statement says N(rho_C) >= eta N(rho_A) + (1 - eta) N(rho_B) for independent finite-energy inputs on any positive number of modes",
+   "statement_file": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/EntropyPhotonNumber.lean",
+   "compiled_by_stoodfast": ""
+  }
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:e3dd8e15df02527ec072b20f1137c01a81ac23086f503ec3053f30e0619479aa",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1 + N_A*eta + N_B*(1 - eta))*log(1 + N_A*eta + N_B*(1 - eta)) - (N_A*eta + N_B*(1 - eta))*log(N_A*eta + N_B*(1 - eta))"
+   },
+   "latex": {
+    "target": "\\left(1 + N_{A} \\eta + N_{B} \\left(1 - \\eta\\right)\\right) \\ln\\left(1 + N_{A} \\eta + N_{B} \\left(1 - \\eta\\right)\\right) - \\left(N_{A} \\eta + N_{B} \\left(1 - \\eta\\right)\\right) \\ln\\left(N_{A} \\eta + N_{B} \\left(1 - \\eta\\right)\\right)"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>S</mi><mo>=</mo><mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><msub><mi>N</mi><mi>A</mi></msub><mo>&#x2062;</mo><mi>&eta;</mi></mrow><mo>+</mo><mrow><msub><mi>N</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mrow><mn>1</mn><mo>+</mo><mrow><msub><mi>N</mi><mi>A</mi></msub><mo>&#x2062;</mo><mi>&eta;</mi></mrow><mo>+</mo><mrow><msub><mi>N</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mrow><mo>(</mo><mrow><mrow><msub><mi>N</mi><mi>A</mi></msub><mo>&#x2062;</mo><mi>&eta;</mi></mrow><mo>+</mo><mrow><msub><mi>N</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mrow><mrow><msub><mi>N</mi><mi>A</mi></msub><mo>&#x2062;</mo><mi>&eta;</mi></mrow><mo>+</mo><mrow><msub><mi>N</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(N_A, N_B, eta):\n    return (((mp.mpf(1) + (N_A * eta) + (N_B * (mp.mpf(1) + (mp.mpf(-1) * eta)))) * mp.log((mp.mpf(1) + (N_A * eta) + (N_B * (mp.mpf(1) + (mp.mpf(-1) * eta)))))) + (mp.mpf(-1) * ((N_A * eta) + (N_B * (mp.mpf(1) + (mp.mpf(-1) * eta)))) * mp.log(((N_A * eta) + (N_B * (mp.mpf(1) + (mp.mpf(-1) * eta)))))))\n"
+   },
+   "symbols": {
+    "N_A": {
+     "unit": "1",
+     "meaning": "entropy photon number of the first input",
+     "range": [
+      0.1,
+      10
+     ]
+    },
+    "N_B": {
+     "unit": "1",
+     "meaning": "entropy photon number of the second input",
+     "range": [
+      0.2,
+      20
+     ]
+    },
+    "eta": {
+     "unit": "1",
+     "meaning": "transmissivity of the beam splitter, 0 to 1",
+     "range": [
+      0.1,
+      0.9
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "log": "log(x): the natural logarithm"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 9.318094200088158e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "N_A": "0.1",
+      "N_B": "0.2",
+      "eta": "0.1"
+     },
+     "value": "0.522543364773004931466798751284"
+    },
+    {
+     "at": {
+      "N_A": "0.12742749857031338",
+      "N_B": "0.9283177667225558",
+      "eta": "0.3666666666666667"
+     },
+     "value": "1.09188520386998890189134376413"
+    },
+    {
+     "at": {
+      "N_A": "0.16237767391887217",
+      "N_B": "4.308869380063768",
+      "eta": "0.6333333333333333"
+     },
+     "value": "1.77170262607082108550164001492"
+    },
+    {
+     "at": {
+      "N_A": "0.20691380811147897",
+      "N_B": "20.0",
+      "eta": "0.9"
+     },
+     "value": "1.98230050301309044267710397084"
+    },
+    {
+     "at": {
+      "N_A": "0.26366508987303583",
+      "N_B": "0.2",
+      "eta": "0.1"
+     },
+     "value": "0.551997289454729509348765736944"
+    },
+    {
+     "at": {
+      "N_A": "0.33598182862837817",
+      "N_B": "0.9283177667225558",
+      "eta": "0.3666666666666667"
+     },
+     "value": "1.16156268508627823669795737554"
+    },
+    {
+     "at": {
+      "N_A": "0.42813323987193935",
+      "N_B": "4.308869380063768",
+      "eta": "0.6333333333333333"
+     },
+     "value": "1.84722789977768713056643463547"
+    },
+    {
+     "at": {
+      "N_A": "0.5455594781168519",
+      "N_B": "20.0",
+      "eta": "0.9"
+     },
+     "value": "2.09091186329482176535316073133"
+    },
+    {
+     "at": {
+      "N_A": "0.6951927961775606",
+      "N_B": "0.2",
+      "eta": "0.1"
+     },
+     "value": "0.624728969782259210272775314741"
+    },
+    {
+     "at": {
+      "N_A": "0.8858667904100825",
+      "N_B": "0.9283177667225558",
+      "eta": "0.3666666666666667"
+     },
+     "value": "1.32382840872709965042517182735"
+    },
+    {
+     "at": {
+      "N_A": "1.1288378916846888",
+      "N_B": "4.308869380063768",
+      "eta": "0.6333333333333333"
+     },
+     "value": "2.0223919915823283802591729115"
+    },
+    {
+     "at": {
+      "N_A": "1.438449888287663",
+      "N_B": "20.0",
+      "eta": "0.9"
+     },
+     "value": "2.33067138209690961970351472573"
+    },
+    {
+     "at": {
+      "N_A": "1.8329807108324356",
+      "N_B": "0.2",
+      "eta": "0.1"
+     },
+     "value": "0.790346159971545853382612616788"
+    },
+    {
+     "at": {
+      "N_A": "2.3357214690901213",
+      "N_B": "0.9283177667225558",
+      "eta": "0.3666666666666667"
+     },
+     "value": "1.65368874570063372099208998834"
+    },
+    {
+     "at": {
+      "N_A": "2.9763514416313175",
+      "N_B": "4.308869380063768",
+      "eta": "0.6333333333333333"
+     },
+     "value": "2.3748278992738109568721396303"
+    },
+    {
+     "at": {
+      "N_A": "3.79269019073225",
+      "N_B": "20.0",
+      "eta": "0.9"
+     },
+     "value": "2.77603043115578807338488892561"
+    },
+    {
+     "at": {
+      "N_A": "4.832930238571752",
+      "N_B": "0.2",
+      "eta": "0.1"
+     },
+     "value": "1.11858974025422638599682547071"
+    },
+    {
+     "at": {
+      "N_A": "6.158482110660261",
+      "N_B": "0.9283177667225558",
+      "eta": "0.3666666666666667"
+     },
+     "value": "2.20403219872507932573234703017"
+    },
+    {
+     "at": {
+      "N_A": "7.847599703514611",
+      "N_B": "4.308869380063768",
+      "eta": "0.6333333333333333"
+     },
+     "value": "2.9521972984969743007990202718"
+    },
+    {
+     "at": {
+      "N_A": "10.0",
+      "N_B": "20.0",
+      "eta": "0.9"
+     },
+     "value": "3.4420317966739277187547275728"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/entropy-photon-number-inequality-bound.json"
+ },
+ "accuracy": {
+  "status": "reported by a lab, not independently confirmed",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": null,
+  "range": "N_A from 0.1 to 10; N_B from 0.2 to 20; eta from 0.1 to 0.9",
+  "method": "Reported by OpenAI. The formula is evaluated exactly as written; that it equals the quantity named is the lab's own report, which nobody outside the lab has confirmed.",
+  "evidence_url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/273.md",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "S. Guha, B. I. Erkmen, J. H. Shapiro (2008)",
+  "G. De Palma, D. Trevisan, V. Giovannetti, IEEE Trans. Inf. Theory 63 (2017)",
+  "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/273.md"
+ ],
+ "date_modified": "2026-12-14",
+ "identifier": {
+  "id": "entropy-photon-number-inequality-bound",
+  "permanent_url": "https://stoodfast.com/formulas/entropy-photon-number-inequality-bound.html",
+  "json": "https://stoodfast.com/formulas/entropy-photon-number-inequality-bound.json",
+  "fingerprint": "nff1:e3dd8e15df02527ec072b20f1137c01a81ac23086f503ec3053f30e0619479aa",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "1497a43d3903a480",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "S": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "N_A": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "N_B": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "eta": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "log": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Entropy photon-number inequality: least output entropy of a beam splitter (general case reported by OpenAI).\" Stoodfast formula library, formula entropy-photon-number-inequality-bound, record version 1497a43d3903a480, 2026-12-14. https://stoodfast.com/formulas/entropy-photon-number-inequality-bound.html",
+  "bibtex": "https://stoodfast.com/formulas/entropy-photon-number-inequality-bound.bib",
+  "csl_json": "https://stoodfast.com/formulas/entropy-photon-number-inequality-bound.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "S",
+  "unit": "1",
+  "meaning": "lower bound on the output entropy per mode, in nats"
+ }
+}

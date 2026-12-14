@@ -315,6 +315,70 @@
   "all_checks_passed": true,
   "file": "https://stoodfast.com/formulas/pure/a-weighting-frequency-response.json"
  },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "f from 10 to 20000; f_r from 999 to 1001",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/acoustics/a-weighting-frequency-response.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "IEC 61672-1:2013, Electroacoustics - Sound level meters - Part 1: Specifications, Annex E and Table 3",
+  "ANSI S1.42-2001, Design response of weighting networks for acoustical measurements",
+  "H. Fletcher and W. A. Munson, J. Acoust. Soc. Am. 5, 82 (1933)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "a-weighting-frequency-response",
+  "permanent_url": "https://stoodfast.com/formulas/a-weighting-frequency-response.html",
+  "json": "https://stoodfast.com/formulas/a-weighting-frequency-response.json",
+  "fingerprint": "nff1:514784ae96cfa82c0620cdc63f600e8b034455146bfe1d79bf02090fc335595f",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "206b20f938a0251a",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "A_w": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "f": {
+    "role": "input",
+    "unit": "1/s",
+    "ucum": "s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-SEC"
+   },
+   "f_r": {
+    "role": "input",
+    "unit": "1/s",
+    "ucum": "s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-SEC"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "log": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"A-weighting frequency response.\" Stoodfast formula library, formula a-weighting-frequency-response, record version 206b20f938a0251a, 2026-12-10. https://stoodfast.com/formulas/a-weighting-frequency-response.html",
+  "bibtex": "https://stoodfast.com/formulas/a-weighting-frequency-response.bib",
+  "csl_json": "https://stoodfast.com/formulas/a-weighting-frequency-response.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
  "target": {
   "name": "A_w",
   "unit": "1",

@@ -1,0 +1,145 @@
+{
+ "id": "peters-mandel",
+ "kind": "proven error bound",
+ "name": "Mandel merger time of an eccentric binary",
+ "url": "https://stoodfast.com/claims/peters-mandel.json",
+ "page": "https://stoodfast.com/claims/peters-mandel.html",
+ "formula": "T/T_circ = (1 + 0.27 e0^10 + 0.33 e0^20 + 0.2 e0^1000)(1 - e0^2)^(7/2) (Mandel 2021, Eq. 5)",
+ "exact_reference": "T(e0)/T_circ = (48/19) g(e0)^-4 integral_0^e0 e^(29/19) (1 + 121 e^2/304)^(1181/2299) (1 - e^2)^(-3/2) de, g(e) = e^(12/19) (1 + 121 e^2/304)^(870/2299)/(1 - e^2) (Peters 1964), rewritten without cancellation as 48 J(e0)/H(e0), J = integral_0^1 u^47 h(e0 u^19) du, and enclosed by Arb's rigorous quadrature",
+ "citation": "I. Mandel, 'Fitting formula for the merger timescale of eccentric binaries', Research Notes of the AAS 5, 223 (2021), arXiv:2110.09254",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.02805,
+  "unit": "relative fraction",
+  "percent_text": "<= 2.805%",
+  "range": "eccentricity 0–0.99999",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+ },
+ "results": [
+  {
+   "name": "Mandel merger time of an eccentric binary",
+   "field": "gravitational waves",
+   "range": "eccentricity 0–0.99999",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.02805,
+    "unit": "relative fraction",
+    "percent_text": "<= 2.805%",
+    "range": "eccentricity 0–0.99999",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+   },
+   "error_at_least": 0.028032654983366632,
+   "worst_point": {
+    "e0": 0.9978530079937661,
+    "1-e0": 0.00214699200623394
+   },
+   "claim_quoted": "within 3%",
+   "verdict": "Holds."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "The fit is accurate to within 3% over the entire range of initial eccentricities from 0 to 0.99999.",
+   "source": "Mandel 2021, abstract (original, arXiv v3)",
+   "claimed_error": 0.03
+  },
+  {
+   "wording": "gives the eccentric merger time with 3% errors",
+   "source": "LEGWORK documentation, legwork.evol.t_merge_mandel_fit (original)",
+   "claimed_error": 0.03
+  },
+  {
+   "wording": "MEASURED by our own pilot: 2.69% at e0 = 0.97 on a grid of step 0.01 (a sampled figure, below the true worst case proven here)",
+   "source": "pilot3b.py"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "accurate to within 3% for e0 from 0 to 0.99999",
+   "verdict": "claim holds",
+   "why": "proven at most 2.805%; at least 2.803% at e0 = 0.997853"
+  }
+ ],
+ "verdict": "holds (original wording found)",
+ "original_wording": "FOUND (abstract, body and Fig. 1 caption): relative error in T, e0 from 0 to 0.99999.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "peters-eccentric-inspiral-time",
+  "title": "Gravitational-wave merger time of an eccentric binary",
+  "page": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.html",
+  "json": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "0 <= e0 <= 0.99999",
+  "proven_range": "e0 in [0, 0.01] by a lemma; [0.01, 0.99999] by the box prover (input 1 - e0 on a log scale)",
+  "proven_upper_bound": 0.02805,
+  "proven_upper_bound_pct": "2.805%",
+  "witness_lower_bound": 0.028032654983366632,
+  "witness_lower_bound_pct": "2.803%",
+  "witness_point": {
+   "e0": 0.9978530079937661,
+   "1-e0": 0.00214699200623394
+  },
+  "box_bound": 0.02805,
+  "lemma_bounds": [
+   0.0005971670309402452
+  ],
+  "lemmas": [
+   "0 <= e0 <= 0.01: with e = e0 s, R(e0) = (48/19) integral_0^1 s^(29/19) h(e0 s) ds/H(e0); h increases from h(0) = 1 and h/H = (1 + 121 e0^2/304)^(-1)(1 - e0^2)^(5/2) <= 1, so 1/H(0.01) <= R <= 1; the approximation is enclosed on [0, 0.01] in 256 pieces (nullius.published3.peters_small_e_lemma)."
+  ],
+  "lemma_details": {
+   "small_e": {
+    "range": "0 <= e0 <= 0.01",
+    "bound": 0.0005971670309402452,
+    "exact_enclosure": [
+     0.9995398377973133,
+     1.0
+    ]
+   }
+  },
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.02805,
+    "largest_enclosed_error": 0.028048974238603655,
+    "boxes": 1069,
+    "error_at_least": 0.028032654983366632,
+    "witness": {
+     "y": 0.00214699200623394
+    },
+    "box": {
+     "y": [
+      1e-05,
+      0.99
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 17.2,
+    "attempts": [
+     {
+      "bound": 0.02805,
+      "proven": true
+     }
+    ],
+    "label": "Mandel 2021, e0 0.01-0.99999",
+    "wall_seconds": 20.2
+   }
+  ],
+  "batch": "3"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

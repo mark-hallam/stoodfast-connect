@@ -173,17 +173,56 @@ def test_site_accuracy_object_and_license_field_win_when_present(lib, tmp_path):
     assert lib.run("get_accuracy", {"id": "zt-seebeck"})["citation"]["license"] == "CC-BY-4.0"
 
 
-def test_explicit_claim_links_win_over_word_matching(lib, tmp_path):
-    record, _ = lib._record("colebrook-friction-factor")
-    linked = json.loads(json.dumps(record))
-    linked["claims"] = ["colebrook-swamee-jain"]
+def test_claims_are_linked_to_formulas_only_where_the_site_says_so(lib, tmp_path):
+    acc = lib.run("get_accuracy", {"id": "colebrook-friction-factor"})["data"]
+    assert [c["id"] for c in acc["audited_claims"]] == ["colebrook-swamee-jain", "colebrook-haaland"]
+    assert "possibly_related_claims" not in acc
+    # Two formulas carry the name Peters; the audits belong to one of them, and the site says which.
+    wrong = lib.run("get_claims", {"id": "bradt-peters-reaction-cross-section"})["data"]
+    assert wrong["claims"] == [] and "links no audited claim" in wrong["note"]
+    assert "audited_claims" not in lib.run("get_accuracy", {"id": "bradt-peters-reaction-cross-section"})["data"]
+    right = lib.run("get_claims", {"id": "peters-eccentric-inspiral-time"})["data"]
+    assert right["count"] == 7 and all(c["match"] == "linked" and c["id"].startswith("peters-") for c in right["claims"])
+    for cid in ("peters-mandel", "peters-zwick", "peters-high-e", "peters-bare-rule"):
+        assert lib.run("get_claims", {"id": cid})["data"]["library_formula"]["id"] == "peters-eccentric-inspiral-time"
+    # Every link in the whole library is one the site states: each audit's formula lists that audit, and nothing else does.
+    index, _about, _doc = lib._claims_index()
+    by_formula = {}
+    for cid, entry in index.items():
+        if entry.get("library_formula"):
+            by_formula.setdefault(entry["library_formula"], set()).add(cid)
+    entries, _f, _d = lib._catalog()
+    for fid in entries:
+        record, _ = lib.store.read_json(f"formulas/{fid}.json")
+        got = {c["id"] for c in lib._claims_for_formula(record)}
+        assert got == by_formula.get(fid, set()), fid
+    # A record that states no audits and is named by no audit gets none, whatever words its title shares with one.
+    record, _ = lib._record("kepler")
+    renamed = json.loads(json.dumps(record))
+    renamed["title"] = "Peters Mandel Colebrook Swamee Jain Voigt"
     local = Library(Store(mode="offline", cache_dir=tmp_path / "c"))
-    put_record(local, linked)
-    acc = local.run("get_accuracy", {"id": "colebrook-friction-factor"})["data"]
-    assert [c["id"] for c in acc["audited_claims"]] == ["colebrook-swamee-jain"]
-    assert [c["id"] for c in acc["possibly_related_claims"]] == ["colebrook-haaland"]
-    plain = lib.run("get_accuracy", {"id": "colebrook-friction-factor"})["data"]
-    assert "audited_claims" not in plain and len(plain["possibly_related_claims"]) == 2
+    put_record(local, renamed)
+    assert local.run("get_claims", {"id": "kepler"})["data"]["claims"] == []
+
+
+def test_an_older_site_without_claim_files_gives_explicit_links_only(fixture_lib, site, tmp_path):
+    """published-claims.json alone names no formula, so nothing is linked: there are no guesses."""
+    import shutil
+    shutil.rmtree(site.root / "claims")
+    for name in ("colebrook-friction-factor",):
+        path = site.root / "formulas" / f"{name}.json"
+        record = json.loads(path.read_text())
+        record.pop("audited_everyday_formulas", None)
+        path.write_text(json.dumps(record))
+    store = Store(mode="live", base_url=site.url, cache_dir=tmp_path / "old", snapshot=None)
+    store.update()
+    store.mode = "offline"
+    old = Library(store)
+    assert old.run("get_claims", {"id": "colebrook-friction-factor"})["data"]["claims"] == []
+    assert old.run("get_claims", {})["data"]["count"] == 4
+    one = old.run("get_claims", {"id": "cooper-jacob"})
+    assert one["data"]["claim"]["id"] == "cooper-jacob" and "library_formula" not in one["data"]
+    assert one["citation"]["url"].endswith("/published-claims.json")
 
 
 def test_cite_escapes_and_lists_sources(lib):
@@ -198,12 +237,19 @@ def test_cite_escapes_and_lists_sources(lib):
 def test_claims_and_related(lib):
     everything = lib.run("get_claims", {})
     assert everything["data"]["count"] == 33 and "proven" in everything["data"]["about"]
+    assert everything["citation"]["url"] == "https://stoodfast.com/claims/index.json"
     one = lib.run("get_claims", {"id": "voigt-olivero-longbothum"})
-    assert one["data"]["claim"]["proven_upper_bound"] == 0.0002368 and "runs" not in one["data"]["claim"]
-    assert any(f["id"] == "voigt-line-profile" and f["match"] == "lexical" for f in one["data"]["possibly_related_formulas"])
-    assert "runs" in lib.run("get_claims", {"id": "voigt-olivero-longbothum", "detail": "full"})["data"]["claim"]
+    assert one["data"]["claim"]["accuracy"]["status"] == "proven" and "entry" not in one["data"]["claim"]
+    assert one["data"]["library_formula"] == {"id": "voigt-line-profile", "match": "linked",
+                                              "json": "https://stoodfast.com/formulas/voigt-line-profile.json"}
+    assert one["citation"]["url"] == "https://stoodfast.com/claims/voigt-olivero-longbothum.json"
+    assert "entry" in lib.run("get_claims", {"id": "voigt-olivero-longbothum", "detail": "full"})["data"]["claim"]
+    unlinked = lib.run("get_claims", {"id": "sersic-capaccioli"})          # an audit the site ties to no library formula
+    assert unlinked["ok"] and "library_formula" not in unlinked["data"]
     none = lib.run("get_claims", {"id": "kepler"})
-    assert none["data"]["count"] == 0 and "No audited claim" in none["data"]["note"]
+    assert none["data"]["count"] == 0 and "links no audited claim" in none["data"]["note"]
+    found = lib.run("get_claims", {"query": "Voigt"})
+    assert found["data"]["claims"][0]["id"] == "voigt-olivero-longbothum"
     rel = lib.run("related_formulas", {"id": "hall-factor", "limit": 200})
     assert rel["data"]["types"]["built on"] >= 1 and all("type" in r for r in rel["data"]["related"])
     assert lib.run("related_formulas", {"id": "hall-factor", "limit": 2})["data"]["total"] == rel["data"]["total"]
@@ -265,4 +311,4 @@ def test_site_indexes_are_used_when_the_site_serves_them(site, tmp_path):
     local = Library(store)
     assert ids(local.run("search_formulas", {"query": "Planck's law"}))[0] == "blackbody"
     assert ids(local.run("search_formulas", {"query": "spectral radiance"}))[0] == "blackbody"
-    assert ids(local.run("search_formulas", {"symbol": "ZT"})) == ["zt-seebeck"]
+    assert "zt-seebeck" in ids(local.run("search_formulas", {"symbol": "ZT"}))

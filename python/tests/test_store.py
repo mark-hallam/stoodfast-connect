@@ -62,14 +62,17 @@ def test_live_mode_falls_back_to_local_data_when_the_site_is_down(tmp_path):
 def test_update_fetches_once_then_uses_conditional_requests(site, tmp_path):
     store = Store(mode="live", base_url=site.url, cache_dir=tmp_path / "cache", snapshot=None)
     first = store.update()
-    assert first["formulas"] == 37 and first["failed_count"] == 0 and first["changed"] > 14
-    assert first["derived"]["constants"] >= 3 and first["derived"]["search_documents"] == 14
-    assert {"formulas/aliases.json", "formulas/quantities.json", "formulas/symbols.json"} <= set(first["absent"])
+    records = len(list((site.root / "formulas").glob("*.json"))) - 4       # less catalog, graph, aliases and lookup
+    assert first["formulas"] == records and first["failed_count"] == 0 and first["changed"] > records
+    assert first["derived"]["constants"] >= 3 and first["derived"]["search_documents"] == records
+    assert first["derived"]["names"] > 50 and first["claims"] == 33       # the site's name index and audits were read
+    assert "formulas/symbols.json" in first["absent"]
+    assert first["integrity"] == {"manifest": False, "site_release": None, "files_verified": 0, "mismatched": []}
     manifest = json.loads((tmp_path / "cache" / "manifest.json").read_text())
     assert manifest["files"]["formulas/hall-factor.json"]["sha256"] == sha256((site.root / "formulas/hall-factor.json").read_bytes())
     before = site.not_modified
     second = Store(mode="live", base_url=site.url, cache_dir=tmp_path / "cache", snapshot=None).update()
-    assert second["changed"] == 0 and site.not_modified - before >= 14          # 304 answers, no bodies
+    assert second["changed"] == 0 and site.not_modified - before >= records     # 304 answers, no bodies
     # a changed record is picked up, and its hash changes with it
     target = site.root / "formulas/kepler.json"
     record = json.loads(target.read_text())
@@ -138,3 +141,52 @@ def test_live_mode_still_uses_the_locally_derived_indexes(site, tmp_path):
     assert value["ok"] and value["citation"]["origin"] == "live" and value["data"]["constants"] == {"G": "6.67430e-11"}
     with_snapshot = Library(Store(mode="live", base_url="http://127.0.0.1:9", cache_dir=tmp_path / "other", timeout=2))
     assert with_snapshot.run("search_formulas", {"query": "Moody"})["data"]["results"][0]["id"] == "colebrook-friction-factor"
+
+
+def _manifest_for(root) -> dict:
+    files = {}
+    for path in root.rglob("*"):
+        if path.is_file() and path.name != "manifest.json":
+            data = path.read_bytes()
+            files[path.relative_to(root).as_posix()] = {"bytes": len(data), "sha256": sha256(data)}
+    return {"release": "2026-12-14", "algorithm": "sha256", "files": files}
+
+
+def test_update_checks_every_file_against_the_sites_manifest(site, tmp_path):
+    (site.root / "manifest.json").write_text(json.dumps(_manifest_for(site.root)))
+    store = Store(mode="live", base_url=site.url, cache_dir=tmp_path / "cache", snapshot=None)
+    first = store.update()
+    assert first["integrity"]["manifest"] is True and first["integrity"]["site_release"] == "2026-12-14"
+    assert first["integrity"]["files_verified"] > 50 and first["integrity"]["mismatched"] == [] and first["failed_count"] == 0
+    # a second run asks only for the manifest and the files that carry the build time: everything else matches by hash
+    asked_before = len(site.requests)
+    second = Store(mode="live", base_url=site.url, cache_dir=tmp_path / "cache", snapshot=None).update()
+    asked = site.requests[asked_before:]
+    assert second["changed"] == 0 and not [p for p in asked if p.startswith("/formulas/hall-factor") or p.startswith("/claims/")]
+    assert len(asked) < 20
+
+
+def test_a_file_that_does_not_match_the_manifest_is_never_used(site, tmp_path):
+    manifest = _manifest_for(site.root)
+    (site.root / "manifest.json").write_text(json.dumps(manifest))
+    target = site.root / "formulas" / "kepler.json"
+    record = json.loads(target.read_text())
+    record["title"] = "Tampered in transit"
+    target.write_text(json.dumps(record))                         # the file changes; the manifest still has the old hash
+    store = Store(mode="live", base_url=site.url, cache_dir=tmp_path / "cache", snapshot=None)
+    summary = store.update()
+    assert summary["integrity"]["mismatched"] == ["formulas/kepler.json"] and summary["failed_count"] == 1
+    assert not (tmp_path / "cache" / "site" / "formulas" / "kepler.json").exists()
+    store.mode = "offline"
+    assert Library(store).run("get_formula", {"id": "kepler"})["error"]["code"] == "not_found"
+    assert Library(store).run("get_formula", {"id": "hall-factor"})["ok"]
+
+
+def test_a_record_with_a_bare_infinity_is_read_and_results_stay_strict_json(lib):
+    """The site has served a record with "largest_error": Infinity, which JSON forbids."""
+    from stoodfast.store import parse_json
+    assert parse_json(b'{"a": Infinity, "b": [-Infinity, NaN, 1]}') == {"a": None, "b": [None, None, 1]}
+    for action, args in (("get_formula", {"id": "seebeck-mass", "detail": "full"}), ("get_accuracy", {"id": "seebeck-mass"})):
+        result = lib.run(action, args)
+        assert result["ok"]
+        json.loads(json.dumps(result, allow_nan=False))

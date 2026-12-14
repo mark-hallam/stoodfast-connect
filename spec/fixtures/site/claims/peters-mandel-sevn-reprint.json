@@ -1,0 +1,136 @@
+{
+ "id": "peters-mandel-sevn-reprint",
+ "kind": "proven error bound",
+ "name": "Mandel merger time, as reprinted with e^100",
+ "url": "https://stoodfast.com/claims/peters-mandel-sevn-reprint.json",
+ "page": "https://stoodfast.com/claims/peters-mandel-sevn-reprint.html",
+ "formula": "T/T_circ = (1 + 0.27 e^10 + 0.33 e^20 + 0.2 e^100)(1 - e^2)^(7/2) (the exponent 1000 printed as 100)",
+ "exact_reference": "T(e0)/T_circ = (48/19) g(e0)^-4 integral_0^e0 e^(29/19) (1 + 121 e^2/304)^(1181/2299) (1 - e^2)^(-3/2) de, g(e) = e^(12/19) (1 + 121 e^2/304)^(870/2299)/(1 - e^2) (Peters 1964), rewritten without cancellation as 48 J(e0)/H(e0), J = integral_0^1 u^47 h(e0 u^19) du, and enclosed by Arb's rigorous quadrature",
+ "citation": "M. Iorio et al., 'Compact object mergers: exploring uncertainties in compact-object merger rates with the SEVN code', arXiv:2211.11774, Appendix D, Eq. D4",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.06225,
+  "unit": "relative fraction",
+  "percent_text": "<= 6.225%",
+  "range": "eccentricity 0–0.99999",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+ },
+ "results": [
+  {
+   "name": "Mandel merger time, as reprinted with e^100",
+   "field": "gravitational waves",
+   "range": "eccentricity 0–0.99999",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.06225,
+    "unit": "relative fraction",
+    "percent_text": "<= 6.225%",
+    "range": "eccentricity 0–0.99999",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+   },
+   "error_at_least": 0.06221553687760096,
+   "worst_point": {
+    "e0": 0.9947948221824002,
+    "1-e0": 0.005205177817599747
+   },
+   "claim_quoted": "within 3%",
+   "verdict": "The reprint’s exponent breaks the claim."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "that is accurate to within 3% over the entire range of initial eccentricities (Fig. D1)",
+   "source": "Iorio et al. 2022, Appendix D (original arXiv text), about the formula as they print it",
+   "claimed_error": 0.03
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "within 3% over the entire range, for the formula as reprinted with e^100",
+   "verdict": "claim too optimistic for the reprinted formula",
+   "why": "proven at least 6.222% at e0 = 0.99479 (at most 6.225%); a misprint of the exponent, not a flaw of Mandel's fit. Whether their code uses 100 or 1000 was not checked."
+  }
+ ],
+ "verdict": "the reprint's exponent changes the error; the 3% does not hold for the formula as printed there",
+ "original_wording": "FOUND in the reprint (text extracted from the arXiv PDF). Mandel's own exponent is 1000.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "peters-eccentric-inspiral-time",
+  "title": "Gravitational-wave merger time of an eccentric binary",
+  "page": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.html",
+  "json": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "0 <= e0 <= 0.99999 (Mandel's range)",
+  "proven_range": "as for Mandel",
+  "proven_upper_bound": 0.06225,
+  "proven_upper_bound_pct": "6.225%",
+  "witness_lower_bound": 0.06221553687760096,
+  "witness_lower_bound_pct": "6.222%",
+  "witness_point": {
+   "e0": 0.9947948221824002,
+   "1-e0": 0.005205177817599747
+  },
+  "box_bound": 0.06225,
+  "lemma_bounds": [
+   0.0005971670309402452
+  ],
+  "lemmas": [
+   "0 <= e0 <= 0.01: with e = e0 s, R(e0) = (48/19) integral_0^1 s^(29/19) h(e0 s) ds/H(e0); h increases from h(0) = 1 and h/H = (1 + 121 e0^2/304)^(-1)(1 - e0^2)^(5/2) <= 1, so 1/H(0.01) <= R <= 1; the approximation is enclosed on [0, 0.01] in 256 pieces (nullius.published3.peters_small_e_lemma)."
+  ],
+  "lemma_details": {
+   "small_e": {
+    "range": "0 <= e0 <= 0.01",
+    "bound": 0.0005971670309402452,
+    "exact_enclosure": [
+     0.9995398377973133,
+     1.0
+    ]
+   }
+  },
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.06225,
+    "largest_enclosed_error": 0.06224985481064999,
+    "boxes": 1014,
+    "error_at_least": 0.06221553687760096,
+    "witness": {
+     "y": 0.005205177817599747
+    },
+    "box": {
+     "y": [
+      1e-05,
+      0.99
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 16.4,
+    "attempts": [
+     {
+      "bound": 0.06225,
+      "proven": true
+     }
+    ],
+    "label": "Mandel as reprinted with e^100, e0 0.01-0.99999",
+    "wall_seconds": 19.1
+   }
+  ],
+  "batch": "3"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

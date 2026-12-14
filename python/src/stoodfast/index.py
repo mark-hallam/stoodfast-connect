@@ -65,8 +65,9 @@ def slug(text: str) -> str:
 class SearchIndex:
     """docs: id -> {"title", "computes", "fields", "plain", "aliases", "symbols", "quantity", "extra", ...}."""
 
-    def __init__(self, docs: dict):
+    def __init__(self, docs: dict, names: Optional[dict] = None):
         self.docs = docs
+        self.names = names or {}             # the site's name index: normalised name -> ids, best first
         self.n = max(1, len(docs))
         self.postings: dict = {}             # token -> {doc id -> {field: tf}}
         self.title_norm: dict = {}
@@ -172,6 +173,10 @@ class SearchIndex:
             q_norm = " ".join(tokens(query, keep_stop=True))
             q_slug = slug(query)
             q_sym, q_loose = symbol_key(query), loose_symbol_key(query)
+            q_name = " ".join(_TOKEN.findall(fold(query)))                 # as the site's name index writes names
+            # the whole query as a name; failing that, its words run together ("black body" is listed as "blackbody")
+            named = [i for i in (self.names.get(q_name) or self.names.get(query.strip().lower())
+                                 or self.names.get(q_name.replace(" ", "")) or []) if i in allowed]
             single = len(query.split()) == 1
             for doc_id in candidates:
                 bonus = 0.0
@@ -183,6 +188,10 @@ class SearchIndex:
                     bonus += 10.0
                 if q_norm and q_norm in self.alias_norm[doc_id]:
                     bonus += 40.0
+                if doc_id in named:
+                    bonus += 40.0 + (10.0 if named[0] == doc_id else 0.0)
+                    matched.setdefault(doc_id, set()).update(q_tokens)
+                    coverage[doc_id] = 1.0
                 if single:
                     syms = self.docs[doc_id].get("symbols") or []
                     if any(symbol_key(s) == q_sym for s in syms):

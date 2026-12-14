@@ -1,0 +1,317 @@
+{
+ "id": "free-ising-tree-factor-threshold",
+ "title": "Kesten-Stigum coupling of the Ising model on a regular tree, reported by OpenAI as the exact factor-of-IID threshold",
+ "computes": "the inverse temperature beta_c = atanh(1/sqrt(d - 1)) at which (d - 1) tanh^2(beta) = 1 on the d-regular tree: the classical reconstruction (Kesten-Stigum) threshold of the free Ising model; that the free Ising state can be built from independent local randomness (is a 'factor of IID') exactly when beta <= beta_c is reported by OpenAI and not independently confirmed",
+ "plain": "",
+ "fields": [
+  "mathematics",
+  "thermodynamics"
+ ],
+ "exact_definition": {
+  "text": "beta_c = atanh(1/sqrt(d - 1))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mathematics/free-ising-tree-factor-threshold.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "classical threshold",
+   "what": "(d - 1) tanh^2(beta) = 1",
+   "source": "H. Kesten and B. P. Stigum 1966; Bleher, Ruiz and Zagrebnov 1995; Evans et al. 2000"
+  },
+  {
+   "stage": "partial results",
+   "what": "not a factor above; a factor up to a constant times the threshold",
+   "source": "R. Lyons, Combin. Probab. Comput. 26 (2017) 285-300; D. Nam, A. Sly, L. Zhang, Comm. Math. Phys. 389 (2022) 1009-1046"
+  },
+  {
+   "stage": "reported",
+   "what": "a factor of IID exactly up to the threshold, with Lean code",
+   "source": "OpenAI, The sharp factor-of-IID threshold for the free Ising model on regular trees, preprint 26 September 2026 (github.com/openai/math)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-fable-5-2)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "Bleher, Ruiz, Zagrebnov, J. Stat. Phys. 79 (1995) 473–482; Ioffe, Lett. Math. Phys. 37 (1996) 137–143; Evans, Kenyon, Peres, Schulman, Ann. Appl. Probab. 10 (2000) 410–433: on the d-regular tree (branching number d−1), with edge weight tanh(β), the free Ising measure is extremal (no reconstruction) exactly for (d−1) tanh²(β) ≤ 1, so β_c = artanh(1/sqrt(d−1)). This is the Kesten–Stigum point, not the uniqueness point artanh(1/(d−1)). For d=3, artanh(1/sqrt(2)) = ln(1+√2) ≈ 0.8813735870195. As d→∞, artanh(u)∼u with u=1/sqrt(d−1). Non-extremality rules out a factor of IID above β_c (Lyons, Combin. Probab. Comput. 26 (2017) 285–300); a factor only up to a constant fraction of β_c is Nam, Sly, Zhang, Comm. Math. Phys. 389 (2022) 1009–1046. Sharpness up to β_c is only the cited OpenAI report."
+ },
+ "published_values": [
+  {
+   "at": {
+    "d": 3
+   },
+   "value": 0.881373587,
+   "tolerance": 1e-08,
+   "source": "binary branching: the threshold is 2 tanh^2(beta) = 1, tanh(beta_c) = 0.7071 (P. M. Bleher, J. Ruiz, V. A. Zagrebnov, J. Stat. Phys. 79 (1995) 473-482; W. Evans, C. Kenyon, Y. Peres, L. J. Schulman, Ann. Appl. Probab. 10 (2000) 410-433), that is beta_c = ln(1 + sqrt 2)"
+  }
+ ],
+ "defined_for": "the inverse temperature beta_c = atanh(1/sqrt(d - 1)) at which (d - 1) tanh^2(beta) = 1 on the d-regular tree: the classical reconstruction (Kesten-Stigum) threshold of the free Ising model; that the free Ising state can be built from independent local randomness (is a 'factor of IID') exactly when beta <= beta_c is reported by OpenAI and not independently confirmed",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [],
+ "page": "https://stoodfast.com/formulas/free-ising-tree-factor-threshold.html",
+ "json": "https://stoodfast.com/formulas/free-ising-tree-factor-threshold.json",
+ "provenance": {
+  "claim_status": "reported by the authors, not independently confirmed",
+  "lab": "OpenAI",
+  "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/236.md",
+  "note": "The threshold itself is the classical reconstruction threshold; that it is also the exact threshold for being a factor of independent randomness is OpenAI's report.",
+  "lean": {
+   "present": true,
+   "covers": "the Lean statement says, for every d >= 3 and beta >= 0, the free Ising law is a factor of IID if and only if tanh(beta) <= 1/sqrt(d - 1)",
+   "statement_file": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/FreeIsing.lean",
+   "compiled_by_stoodfast": ""
+  }
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:8380c9ed9492ded44045d2311796638bbe67221ffcab3cf7f08a64ada1268df6",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "atanh(1/sqrt(d - 1))"
+   },
+   "latex": {
+    "target": "\\operatorname{atanh}\\left(\\frac{1}{\\sqrt{d - 1}}\\right)"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>&beta;</mi><mi>c</mi></msub><mo>=</mo><mrow><mi mathvariant=\"normal\">atanh</mi><mrow><mo>(</mo><mrow><mfrac><mn>1</mn><msqrt><mrow><mi>d</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msqrt></mfrac></mrow><mo>)</mo></mrow></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(d):\n    return mp.atanh(mp.power((mp.mpf(-1) + d), mp.mpf(-1)/2))\n"
+   },
+   "symbols": {
+    "d": {
+     "unit": "1",
+     "meaning": "degree of the tree, an integer of at least 3",
+     "range": [
+      3,
+      11
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "atanh": "atanh"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.8972471949472264e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "d": "3.0"
+     },
+     "value": "0.88137358701954302523260932498"
+    },
+    {
+     "at": {
+      "d": "3.4210526315789473"
+     },
+     "value": "0.762734111989382321715675195233"
+    },
+    {
+     "at": {
+      "d": "3.8421052631578947"
+     },
+     "value": "0.682544371125685365781431763352"
+    },
+    {
+     "at": {
+      "d": "4.2631578947368425"
+     },
+     "value": "0.623529542887628027629036253006"
+    },
+    {
+     "at": {
+      "d": "4.684210526315789"
+     },
+     "value": "0.577694975865351895694157020529"
+    },
+    {
+     "at": {
+      "d": "5.105263157894736"
+     },
+     "value": "0.540740267017915762006188816896"
+    },
+    {
+     "at": {
+      "d": "5.526315789473684"
+     },
+     "value": "0.510111617346893138743653549332"
+    },
+    {
+     "at": {
+      "d": "5.947368421052632"
+     },
+     "value": "0.484181400441377396239469014912"
+    },
+    {
+     "at": {
+      "d": "6.368421052631579"
+     },
+     "value": "0.461855525128669950082542013344"
+    },
+    {
+     "at": {
+      "d": "6.789473684210526"
+     },
+     "value": "0.442367224422935013900818248511"
+    },
+    {
+     "at": {
+      "d": "7.2105263157894735"
+     },
+     "value": "0.425160765217097855216925141243"
+    },
+    {
+     "at": {
+      "d": "7.631578947368421"
+     },
+     "value": "0.409822058578969594912847339613"
+    },
+    {
+     "at": {
+      "d": "8.052631578947368"
+     },
+     "value": "0.396035306602104831712438840592"
+    },
+    {
+     "at": {
+      "d": "8.473684210526315"
+     },
+     "value": "0.383554860119226393932435505851"
+    },
+    {
+     "at": {
+      "d": "8.894736842105264"
+     },
+     "value": "0.37218634967328673988089976425"
+    },
+    {
+     "at": {
+      "d": "9.31578947368421"
+     },
+     "value": "0.361773678127395479260044350264"
+    },
+    {
+     "at": {
+      "d": "9.736842105263158"
+     },
+     "value": "0.35218983551673414876584595305"
+    },
+    {
+     "at": {
+      "d": "10.157894736842104"
+     },
+     "value": "0.343330274684682299547314506446"
+    },
+    {
+     "at": {
+      "d": "10.578947368421051"
+     },
+     "value": "0.335108043848688185640986849027"
+    },
+    {
+     "at": {
+      "d": "11.0"
+     },
+     "value": "0.327450150237258443322535259988"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/free-ising-tree-factor-threshold.json"
+ },
+ "accuracy": {
+  "status": "reported by a lab, not independently confirmed",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": null,
+  "range": "d from 3 to 11",
+  "method": "Reported by OpenAI. The formula is evaluated exactly as written; that it equals the quantity named is the lab's own report, which nobody outside the lab has confirmed.",
+  "evidence_url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/236.md",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "W. Evans, C. Kenyon, Y. Peres, L. J. Schulman, Ann. Appl. Probab. 10 (2000)",
+  "D. Nam, A. Sly, L. Zhang, Comm. Math. Phys. 389 (2022)",
+  "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/236.md"
+ ],
+ "date_modified": "2026-12-14",
+ "identifier": {
+  "id": "free-ising-tree-factor-threshold",
+  "permanent_url": "https://stoodfast.com/formulas/free-ising-tree-factor-threshold.html",
+  "json": "https://stoodfast.com/formulas/free-ising-tree-factor-threshold.json",
+  "fingerprint": "nff1:8380c9ed9492ded44045d2311796638bbe67221ffcab3cf7f08a64ada1268df6",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "ed1f5cacd73d3e40",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "beta_c": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "d": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "atanh": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Kesten-Stigum coupling of the Ising model on a regular tree, reported by OpenAI as the exact factor-of-IID threshold.\" Stoodfast formula library, formula free-ising-tree-factor-threshold, record version ed1f5cacd73d3e40, 2026-12-14. https://stoodfast.com/formulas/free-ising-tree-factor-threshold.html",
+  "bibtex": "https://stoodfast.com/formulas/free-ising-tree-factor-threshold.bib",
+  "csl_json": "https://stoodfast.com/formulas/free-ising-tree-factor-threshold.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "beta_c",
+  "unit": "1",
+  "meaning": "threshold inverse temperature (coupling times inverse temperature)"
+ }
+}

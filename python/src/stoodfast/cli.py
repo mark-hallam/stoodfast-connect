@@ -101,13 +101,6 @@ def _arguments(ns) -> tuple:
     raise SystemExit(2)
 
 
-def _worst(c: dict) -> str:
-    if c.get("proven_upper_bound_pct"):
-        return str(c["proven_upper_bound_pct"])
-    b = c.get("proven_upper_bound")
-    return f"{b * 100:.4g}%" if isinstance(b, (int, float)) and not isinstance(b, bool) else "not stated as one figure"
-
-
 def _cite_line(cit: dict) -> str:
     bits = [cit.get("url") or "", f"retrieved {cit.get('retrieved')} ({cit.get('origin')})"]
     if cit.get("fingerprint"):
@@ -166,9 +159,7 @@ def _human(action: str, data: dict) -> str:
         if data.get("evidence_url"):
             out.append(f"Evidence: {data['evidence_url']}")
         for c in data.get("audited_claims") or []:
-            out.append(f"Audited claim: {c['id']}: {c.get('formula')}")
-        for c in data.get("possibly_related_claims") or []:
-            out.append(f"Possibly related audited claim (shared word {', '.join(c['matched_on'])}): {c['id']}")
+            out.append(f"Audited everyday formula: {c['id']}: {c.get('name') or c.get('formula')}")
     elif action == "cite_formula":
         for k in ("plain", "bibtex"):
             if k in data:
@@ -179,19 +170,31 @@ def _human(action: str, data: dict) -> str:
         for s in data.get("primary_sources") or []:
             out.append(f"Primary source ({s['role']}): {s['text']}")
     elif action == "get_claims":
+        def worst(x):
+            w = x.get("proven_worst_error")
+            if isinstance(w, dict):
+                return w.get("percent_text") or "not stated as one figure"
+            return w or x.get("proven_upper_bound_pct") or "not stated as one figure"
         if data["kind"] == "claim":
             c = data["claim"]
-            out.append(f"{c['id']}: {c.get('formula')}")
-            out.append(f"Proven worst error: {_worst(c)} on {c.get('proven_range')}")
+            out.append(f"{c['id']}: {c.get('name') or c.get('formula')}")
+            if c.get("formula") and c.get("name"):
+                out.append(f"Formula: {c['formula']}")
+            acc = c.get("accuracy") if isinstance(c.get("accuracy"), dict) else {}
+            out.append(f"Proven worst error: {acc.get('percent_text') or worst(c)}" + (f" on {acc['range']}" if acc.get("range") else ""))
             for v in c.get("verdicts") or []:
                 out.append(f"    {v.get('claim')}: {v.get('verdict')}")
             out.append(f"Verdict: {c.get('verdict')}")
             out.append(f"Citation: {c.get('citation')}")
+            if data.get("library_formula"):
+                out.append(f"Audited against: {data['library_formula']['id']}")
         else:
             for c in data["claims"]:
-                tag = f" [{c['match']}]" if c.get("match") else ""
-                out.append(f"{c['id']}{tag}: {c.get('formula')}\n    proven worst error {_worst(c)}; {c.get('verdict')}")
-            out.append(f"{data['count']} claims" + (f". {data['note']}" if data.get("note") else ""))
+                results = c.get("results") if isinstance(c.get("results"), list) and c.get("results") else [c]
+                first = results[0] if isinstance(results[0], dict) else c
+                out.append(f"{c['id']}: {c.get('name') or c.get('formula')}\n    proven worst error {worst(first)}; "
+                           f"{first.get('verdict') or c.get('verdict')}")
+            out.append(f"{data['count']} audited claims" + (f". {data['note']}" if data.get("note") else ""))
     elif action == "related_formulas":
         for r in data["related"]:
             arrow = "->" if r.get("direction") == "out" else "<-"
@@ -237,7 +240,7 @@ def main(argv: Optional[list] = None) -> int:
     except StoodfastError as e:
         result = {"ok": False, "action": ns.command, "error": e.to_dict(), "notice": spec.notice()}
     if ns.json:
-        print(json.dumps(result, indent=1, ensure_ascii=False))
+        print(json.dumps(result, indent=1, ensure_ascii=False, allow_nan=False))
         return 0 if result["ok"] else 1
     if not result["ok"]:
         err = result["error"]

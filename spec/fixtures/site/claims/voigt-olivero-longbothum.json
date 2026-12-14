@@ -1,0 +1,169 @@
+{
+ "id": "voigt-olivero-longbothum",
+ "kind": "proven error bound",
+ "name": "Voigt line width (Olivero and Longbothum)",
+ "url": "https://stoodfast.com/claims/voigt-olivero-longbothum.json",
+ "page": "https://stoodfast.com/claims/voigt-olivero-longbothum.html",
+ "formula": "f_V ~ 0.5346 f_L + sqrt(0.2166 f_L^2 + f_G^2)",
+ "exact_reference": "Full width at half maximum of the Voigt profile: 2 u*, u* the root of Re w(u + i a) = Re w(i a)/2, w the Faddeeva function, a = sqrt(ln 2) f_L/f_G (in units where the Gaussian width is 2 sqrt(ln 2))",
+ "citation": "J. J. Olivero and R. L. Longbothum, 'Empirical fits to the Voigt line width: A brief review', JQSRT 17(2), 233-236 (1977), doi:10.1016/0022-4073(77)90161-3",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0002368,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.02368%",
+  "range": "every width ratio",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+ },
+ "results": [
+  {
+   "name": "Voigt line width (Olivero and Longbothum)",
+   "field": "spectroscopy",
+   "range": "every width ratio",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0002368,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.02368%",
+    "range": "every width ratio",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.00023666352845044935,
+   "worst_point": {
+    "f_L/f_G": 0.29012346910650266
+   },
+   "claim_quoted": "0.02%; also quoted as under 0.01%",
+   "verdict": "Holds only to rounding; the 0.01% figures are too optimistic."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "A better approximation with an accuracy of 0.02% is given by Olivero and Longbothum (originally found by Kielkopf)",
+   "source": "Wikipedia, 'Voigt profile' (secondary, attributing the claim to the 1977 paper)",
+   "claimed_error": 0.0002
+  },
+  {
+   "wording": "its estimation error is less than 0.01%",
+   "source": "Wang, Zhou, Zhao and Wang, 'Super-Accuracy Calculation for the Half Width of a Voigt Profile', Mathematics 10(2), 210 (2022), doi:10.3390/math10020210 (their own Table measures 2.37e-4)",
+   "claimed_error": 0.0001
+  },
+  {
+   "wording": "It has an accuracy of about 0.01 per cent.",
+   "source": "Pereira, Loureiro and Lino da Silva, shock-tube paper, arXiv:2308.05164 (2023)",
+   "claimed_error": 0.0001
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "0.02% (Wikipedia, attributed to the paper)",
+   "verdict": "claim holds only to rounding",
+   "why": "the largest error is proven to lie between 0.02367% and 0.02368%: above 0.02%, but it rounds to 0.02% at one significant figure"
+  },
+  {
+   "claim": "less than 0.01% (Wang et al. 2022)",
+   "verdict": "claim too optimistic",
+   "why": "proven at least 0.02367% at f_L/f_G = 0.2901, 2.4 times the claim"
+  },
+  {
+   "claim": "about 0.01 per cent (Pereira et al. 2023)",
+   "verdict": "claim too optimistic",
+   "why": "proven at least 0.02367%"
+  }
+ ],
+ "verdict": "original wording not found",
+ "original_wording": "NOT FOUND: the 1977 paper is paywalled and no abstract is indexed. An unverified lead (a code comment, not a publication) says the paper calls this formula 'accurate to about 0.02 %'.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "voigt-line-profile",
+  "title": "Voigt spectral line profile",
+  "page": "https://stoodfast.com/formulas/voigt-line-profile.html",
+  "json": "https://stoodfast.com/formulas/voigt-line-profile.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "all ratios f_L/f_G from 0 (pure Gaussian) to infinity (pure Lorentzian); no narrower range is stated",
+  "proven_range": "f_L/f_G in [0, infinity): [0, 0.05] and [0.05, 1e4] by the box prover, [1e4, infinity) by a lemma",
+  "proven_upper_bound": 0.0002368,
+  "proven_upper_bound_pct": "0.02368%",
+  "witness_lower_bound": 0.00023666352845044935,
+  "witness_lower_bound_pct": "0.02367%",
+  "witness_point": {
+   "f_L/f_G": 0.29012346910650266
+  },
+  "lemmas": [
+   {
+    "range": "f_L/f_G >= 1e4",
+    "bound": 3.0907261697767816e-06,
+    "statement": "From |w(z) - i/(sqrt(pi) z)| <= 1/(2 sqrt(pi) |z|^2 Im z), the half width lies within a factor 1 +- 2/a^2 of the Lorentz half width; the formula's bracket lies between 0.5346 + sqrt(0.2166) and its value at 1e4 (nullius.published.voigt_lorentz_tail)."
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 8.847e-05,
+    "largest_enclosed_error": 8.84449754848466e-05,
+    "boxes": 55,
+    "error_at_least": 8.841864796076648e-05,
+    "witness": {
+     "q": 0.05
+    },
+    "box": {
+     "q": [
+      0,
+      0.05
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 8.847e-05,
+      "proven": true
+     }
+    ],
+    "label": "q in [0, 0.05]",
+    "wall_seconds": 0.1
+   },
+   {
+    "proven": true,
+    "bound": 0.0002368,
+    "largest_enclosed_error": 0.00023679988673547283,
+    "boxes": 4999,
+    "error_at_least": 0.00023666352845044935,
+    "witness": {
+     "q": 0.29012346910650266
+    },
+    "box": {
+     "q": [
+      0.05,
+      10000.0
+     ]
+    },
+    "log_scale": [
+     "q"
+    ],
+    "seconds": 5.0,
+    "attempts": [
+     {
+      "bound": 0.0002368,
+      "proven": true
+     }
+    ],
+    "label": "q in [0.05, 1e4]",
+    "wall_seconds": 5.1
+   }
+  ]
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

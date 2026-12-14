@@ -1,0 +1,524 @@
+{
+ "id": "heisler-one-term-plane-wall",
+ "kind": "proven error bound",
+ "name": "One-term heat rule, plane wall, centre",
+ "url": "https://stoodfast.com/claims/heisler-one-term-plane-wall.json",
+ "page": "https://stoodfast.com/claims/heisler-one-term-plane-wall.html",
+ "formula": "theta ~ C1 exp(-zeta1^2 Fo) cos(zeta1 x/L), the first term of the series (Heisler charts)",
+ "exact_reference": "theta = sum_n C_n exp(-zeta_n^2 Fo) cos(zeta_n x/L), zeta_n tan zeta_n = Bi, C_n = 4 sin zeta_n/(2 zeta_n + sin 2 zeta_n): plane wall of half-thickness L, convection at both faces",
+ "citation": "Y. A. Cengel (and A. J. Ghajar), Heat and Mass Transfer, chapter 4 'Transient heat conduction'; F. P. Incropera et al., Fundamentals of Heat and Mass Transfer, 6th ed. (2006), section 5.5.2; J. H. Lienhard IV and V, A Heat Transfer Textbook, v6.00, section 5.5",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.01817,
+  "unit": "relative fraction",
+  "percent_text": "<= 1.817%",
+  "range": "Bi 0.01–100, Fo ≥ 0.2",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+ },
+ "results": [
+  {
+   "name": "One-term heat rule, plane wall, centre",
+   "field": "heat transfer",
+   "range": "Bi 0.01–100, Fo ≥ 0.2",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.01817,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.817%",
+    "range": "Bi 0.01–100, Fo ≥ 0.2",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.018156494849278344,
+   "worst_point": {
+    "Bi": 2.1970011155745826,
+    "Fo": 0.2
+   },
+   "claim_quoted": "under 2%",
+   "verdict": "Holds."
+  },
+  {
+   "name": "One-term heat rule, plane wall, surface",
+   "field": "heat transfer",
+   "range": "Bi 0.01–100, Fo ≥ 0.2",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.03655,
+    "unit": "relative fraction",
+    "percent_text": "<= 3.655%",
+    "range": "Bi 0.01–100, Fo ≥ 0.2",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.03652211770050861,
+   "worst_point": {
+    "Bi": 4.01183054635997,
+    "Fo": 0.2
+   },
+   "claim_quoted": "under 2%",
+   "verdict": "Too optimistic as a share of the temperature; holds as a share of the starting difference."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "for tau > 0.2, keeping the first term and neglecting all the remaining terms in the series results in an error under 2 percent.",
+   "source": "Cengel, Heat and Mass Transfer, ch. 4: seen only in course slides and scans based on the book, not in the book itself",
+   "claimed_error": 0.02
+  },
+  {
+   "wording": "It can be shown (Problem 5.34) that for values of Fo > 0.2, the infinite series solution, Equation 5.39a, can be approximated by the first term of the series.",
+   "source": "Incropera et al., 6th ed., section 5.5.2 (seen); no percentage is stated, and the text applies it at any location"
+  },
+  {
+   "wording": "The one-term solution's error in Theta is less than 0.1% for a sphere with Fo >= 0.28 and for a slab with Fo >= 0.43.",
+   "source": "Lienhard, A Heat Transfer Textbook v6.00, section 5.5, p. 216 (seen)",
+   "claimed_error": 0.001
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "under 2 percent for Fo > 0.2 (Cengel), at the centre",
+   "verdict": "claim holds",
+   "why": "proven at most 1.817% over Bi 0.01-100 and all Fo >= 0.2 (largest 1.816% at Bi = 2.197, Fo = 0.2)"
+  },
+  {
+   "claim": "under 2 percent for Fo > 0.2 (Cengel), at the surface, as a relative error",
+   "verdict": "claim too optimistic",
+   "why": "proven at least 3.652% at Bi = 4.012, Fo = 0.2; within 2% only from Fo = 0.246"
+  },
+  {
+   "claim": "under 2 percent for Fo > 0.2 (Cengel), read as an absolute error of the dimensionless temperature",
+   "verdict": "claim holds",
+   "why": "centre at most 1.664%, surface at most 1.5%"
+  },
+  {
+   "claim": "less than 0.1% for a slab with Fo >= 0.43 (Lienhard), as a relative error",
+   "verdict": "claim too optimistic",
+   "why": "centre between 0.122% and 0.1221%, surface between 0.2032% and 0.2034% (Bi 0.01-100)"
+  },
+  {
+   "claim": "less than 0.1% for a slab with Fo >= 0.43 (Lienhard), as an absolute error of Theta",
+   "verdict": "claim holds",
+   "why": "centre at most 0.09767% (worst near Bi = 1, as Lienhard notes), surface at most 0.09406%"
+  }
+ ],
+ "verdict": "original wording not found (Cengel seen second-hand). Read as a relative error (the usual reading): holds at the centre, too optimistic at the surface. Read as an absolute error of the dimensionless temperature: holds everywhere.",
+ "original_wording": "Cengel's '2 percent' wording seen only second-hand; Heisler 1947 (Trans. ASME 69, 227-236) not found to state a 0.2 cut-off or a 2% figure.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "plane-wall-transient-conduction",
+  "title": "Centre temperature of a plane wall cooled by convection",
+  "page": "https://stoodfast.com/formulas/plane-wall-transient-conduction.html",
+  "json": "https://stoodfast.com/formulas/plane-wall-transient-conduction.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "Fo > 0.2; Bi 0.01 to 100 (the range of Incropera's Table 5.1 and Lienhard's Table 5.2; both also list Bi = infinity, which is not covered here)",
+  "proven_range": "Bi in [0.01, 100], Fo in [0.2, 10] by the box prover; Fo >= 10 by a lemma (error below 1e-29)",
+  "positions": {
+   "centre (x = 0)": {
+    "proven_upper_bound": 0.01817,
+    "proven_upper_bound_pct": "1.817%",
+    "witness_lower_bound": 0.018156494849278344,
+    "witness_lower_bound_pct": "1.816%",
+    "witness_point": {
+     "Bi": 2.1970011155745826,
+     "Fo": 0.2
+    }
+   },
+   "surface (x = L)": {
+    "proven_upper_bound": 0.03655,
+    "proven_upper_bound_pct": "3.655%",
+    "witness_lower_bound": 0.03652211770050861,
+    "witness_lower_bound_pct": "3.652%",
+    "witness_point": {
+     "Bi": 4.01183054635997,
+     "Fo": 0.2
+    }
+   }
+  },
+  "lemmas": [
+   {
+    "range": "Fo >= 10",
+    "bound": {
+     "centre": 7.122615907119147e-33,
+     "surface": 4.580292280438395e-31
+    },
+    "statement": "|R/theta_1| <= s/(1 - s)/(C_1 cos zeta_1 x), s = exp(-3 pi^2 Fo/4), C_1 >= 1 (nullius.published.wall_tail_bound)"
+   },
+   {
+    "range": "all boxes",
+    "statement": "eight eigenvalues each enclosed by interval Newton in its branch; the rest of the series and its derivatives bounded by K 2 N^2 q^N/(1 - q)^3 (nullius.published._rest)"
+   }
+  ],
+  "surface_threshold": {
+   "statement": "at the surface the one-term error is proven within 2% for every Fo >= 0.246 (Bi 0.01 to 100), and proven above 2% at Fo = 0.245",
+   "Fo_from": 0.246,
+   "proven": true,
+   "below": {
+    "Fo": 0.245,
+    "error_at_least": 0.020148624444357444,
+    "witness": {
+     "Bi": 3.2288957032116157,
+     "Fo": 0.245
+    }
+   }
+  },
+  "error_meaning": "relative error theta_1/theta - 1 (the usual meaning of 'percent error'); also proven for the other possible reading, the difference theta_1 - theta as a fraction of the initial temperature difference ('absolute reading')",
+  "absolute_reading": {
+   "centre": {
+    "proven_upper_bound": 0.01664,
+    "witness_lower_bound": 0.01662413049734066,
+    "witness_point": {
+     "Bi": 1.9824169640490972,
+     "Fo": 0.2
+    }
+   },
+   "surface": {
+    "proven_upper_bound": 0.015,
+    "witness_lower_bound": 0.014990454518646591,
+    "witness_point": {
+     "Bi": 1.5543281798180149,
+     "Fo": 0.2
+    }
+   }
+  },
+  "lienhard_check": {
+   "centre": {
+    "proven_upper_bound": 0.001221,
+    "witness_lower_bound": 0.001219613883052418,
+    "witness_point": {
+     "Bi": 1.221436726383467,
+     "Fo": 0.43
+    },
+    "absolute_reading": {
+     "proven_upper_bound": 0.0009767,
+     "witness_lower_bound": 0.0009761660896722904,
+     "witness_point": {
+      "Bi": 0.9941262241127702,
+      "Fo": 0.43
+     }
+    }
+   },
+   "surface": {
+    "proven_upper_bound": 0.002034,
+    "witness_lower_bound": 0.002032069744306612,
+    "witness_point": {
+     "Bi": 1.825399550470966,
+     "Fo": 0.43
+    },
+    "absolute_reading": {
+     "proven_upper_bound": 0.0009406,
+     "witness_lower_bound": 0.0009401189224150995,
+     "witness_point": {
+      "Bi": 0.91831351377126,
+      "Fo": 0.43
+     }
+    }
+   }
+  },
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.01817,
+    "largest_enclosed_error": 0.018167984517515272,
+    "boxes": 10160,
+    "error_at_least": 0.018156494849278344,
+    "witness": {
+     "Bi": 2.1970011155745826,
+     "Fo": 0.2
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100
+     ],
+     "Fo": [
+      0.2,
+      10
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 17.4,
+    "attempts": [
+     {
+      "bound": 0.01817,
+      "proven": true
+     }
+    ],
+    "label": "centre, Bi 0.01-100, Fo 0.2-10",
+    "wall_seconds": 18.3
+   },
+   {
+    "proven": true,
+    "bound": 0.03655,
+    "largest_enclosed_error": 0.03654855902091385,
+    "boxes": 10225,
+    "error_at_least": 0.03652211770050861,
+    "witness": {
+     "Bi": 4.01183054635997,
+     "Fo": 0.2
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100
+     ],
+     "Fo": [
+      0.2,
+      10
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 18.7,
+    "attempts": [
+     {
+      "bound": 0.03655,
+      "proven": true
+     }
+    ],
+    "label": "surface, Bi 0.01-100, Fo 0.2-10",
+    "wall_seconds": 19.6
+   },
+   {
+    "proven": true,
+    "bound": 0.02,
+    "largest_enclosed_error": 0.019992779720931796,
+    "boxes": 10165,
+    "error_at_least": 0.019811079737412002,
+    "witness": {
+     "Bi": 3.219678444251379,
+     "Fo": 0.24629766845703124
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100
+     ],
+     "Fo": [
+      0.246,
+      10
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 17.8
+   },
+   {
+    "proven": true,
+    "bound": 0.001221,
+    "largest_enclosed_error": 0.0012206215935526062,
+    "boxes": 10135,
+    "error_at_least": 0.001219613883052418,
+    "witness": {
+     "Bi": 1.221436726383467,
+     "Fo": 0.43
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100
+     ],
+     "Fo": [
+      0.43,
+      10
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 17.7,
+    "attempts": [
+     {
+      "bound": 0.001221,
+      "proven": true
+     }
+    ],
+    "label": "Lienhard check, centre, Fo 0.43-10",
+    "wall_seconds": 18.6
+   },
+   {
+    "proven": true,
+    "bound": 0.002034,
+    "largest_enclosed_error": 0.0020337881067773764,
+    "boxes": 10174,
+    "error_at_least": 0.002032069744306612,
+    "witness": {
+     "Bi": 1.825399550470966,
+     "Fo": 0.43
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100
+     ],
+     "Fo": [
+      0.43,
+      10
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 18.7,
+    "attempts": [
+     {
+      "bound": 0.002034,
+      "proven": true
+     }
+    ],
+    "label": "Lienhard check, surface, Fo 0.43-10",
+    "wall_seconds": 19.6
+   },
+   {
+    "proven": true,
+    "bound": 0.01664,
+    "largest_enclosed_error": 0.016630626458161706,
+    "boxes": 6744,
+    "error_at_least": 0.01662413049734066,
+    "witness": {
+     "Bi": 1.9824169640490972,
+     "Fo": 0.2
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100
+     ],
+     "Fo": [
+      0.2,
+      10
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 11.1,
+    "attempts": [
+     {
+      "bound": 0.01664,
+      "proven": true
+     }
+    ],
+    "label": "absolute reading, centre, Fo 0.2-10",
+    "wall_seconds": 11.9
+   },
+   {
+    "proven": true,
+    "bound": 0.015,
+    "largest_enclosed_error": 0.014999320059118018,
+    "boxes": 6731,
+    "error_at_least": 0.014990454518646591,
+    "witness": {
+     "Bi": 1.5543281798180149,
+     "Fo": 0.2
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100
+     ],
+     "Fo": [
+      0.2,
+      10
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 10.7,
+    "attempts": [
+     {
+      "bound": 0.015,
+      "proven": true
+     }
+    ],
+    "label": "absolute reading, surface, Fo 0.2-10",
+    "wall_seconds": 11.5
+   },
+   {
+    "proven": true,
+    "bound": 0.0009767,
+    "largest_enclosed_error": 0.000976608096613395,
+    "boxes": 6736,
+    "error_at_least": 0.0009761660896722904,
+    "witness": {
+     "Bi": 0.9941262241127702,
+     "Fo": 0.43
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100
+     ],
+     "Fo": [
+      0.43,
+      10
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 11.3,
+    "attempts": [
+     {
+      "bound": 0.0009767,
+      "proven": true
+     }
+    ],
+    "label": "Lienhard check, absolute reading, centre, Fo 0.43-10",
+    "wall_seconds": 12.1
+   },
+   {
+    "proven": true,
+    "bound": 0.0009406,
+    "largest_enclosed_error": 0.0009405430018073195,
+    "boxes": 6733,
+    "error_at_least": 0.0009401189224150995,
+    "witness": {
+     "Bi": 0.91831351377126,
+     "Fo": 0.43
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100
+     ],
+     "Fo": [
+      0.43,
+      10
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 10.7,
+    "attempts": [
+     {
+      "bound": 0.0009406,
+      "proven": true
+     }
+    ],
+    "label": "Lienhard check, absolute reading, surface, Fo 0.43-10",
+    "wall_seconds": 11.5
+   }
+  ]
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

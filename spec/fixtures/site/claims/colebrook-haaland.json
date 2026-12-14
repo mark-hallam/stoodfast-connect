@@ -1,0 +1,131 @@
+{
+ "id": "colebrook-haaland",
+ "kind": "proven error bound",
+ "name": "Haaland pipe friction",
+ "url": "https://stoodfast.com/claims/colebrook-haaland.json",
+ "page": "https://stoodfast.com/claims/colebrook-haaland.html",
+ "formula": "1/sqrt(f) = -1.8 log10[(r/3.7)^1.11 + 6.9/Re]",
+ "exact_reference": "Colebrook-White, as above (Wright omega closed form)",
+ "citation": "S. E. Haaland, 'Simple and explicit formulas for the friction factor in turbulent pipe flow', J. Fluids Eng. 105(1), 89-90 (1983), doi:10.1115/1.3240948",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.01425,
+  "unit": "relative fraction",
+  "percent_text": "<= 1.425%",
+  "range": "Re 4,000–10^8, ε/D ≤ 0.05",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+ },
+ "results": [
+  {
+   "name": "Haaland pipe friction",
+   "field": "fluids",
+   "range": "Re 4,000–10^8, ε/D ≤ 0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.01425,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.425%",
+    "range": "Re 4,000–10^8, ε/D ≤ 0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.014236685619184971,
+   "worst_point": {
+    "Re": 87424.01503375999,
+    "r": 0.0002464818758652844
+   },
+   "claim_quoted": "up to 1.5%",
+   "verdict": "Holds."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Explicit, but accurate formulas for the friction factor are given as a substitute for the more inconvenient implicit formulas...",
+   "source": "Haaland 1983, abstract (seen; no number in it)"
+  },
+  {
+   "wording": "introduces relative error up to 1.5% (Haaland 1983, Wood and Haaland 1983)",
+   "source": "Praks and Brkic, arXiv:1807.04655 (secondary)",
+   "claimed_error": 0.015
+  },
+  {
+   "wording": "range Re 4000 to 10^8, e/D 0.000001 to 0.05",
+   "source": "Genic et al. 2011, Table 1 (secondary)"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "up to 1.5% (Praks and Brkic, citing Haaland and Wood-Haaland 1983)",
+   "verdict": "claim holds",
+   "why": "proven at most 1.425%, and at least 1.424% at Re = 87424, e/D = 0.000246"
+  }
+ ],
+ "verdict": "original wording not found; the attributed 1.5% holds",
+ "original_wording": "NOT FOUND in the body of the paper (the abstract, seen, gives no figure).",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "colebrook-friction-factor",
+  "title": "Colebrook–White friction factor for turbulent pipe flow",
+  "page": "https://stoodfast.com/formulas/colebrook-friction-factor.html",
+  "json": "https://stoodfast.com/formulas/colebrook-friction-factor.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "Re 4e3 to 1e8, e/D 1e-6 to 0.05 (as attributed by Genic et al. 2011)",
+  "proven_upper_bound": 0.01425,
+  "proven_upper_bound_pct": "1.425%",
+  "witness_lower_bound": 0.014236685619184971,
+  "witness_lower_bound_pct": "1.424%",
+  "witness_point": {
+   "Re": 87424.01503375999,
+   "r": 0.0002464818758652844
+  },
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.01425,
+    "largest_enclosed_error": 0.014249996684895362,
+    "boxes": 37424,
+    "error_at_least": 0.014236685619184971,
+    "witness": {
+     "Re": 87424.01503375999,
+     "r": 0.0002464818758652844
+    },
+    "box": {
+     "Re": [
+      4000.0,
+      100000000.0
+     ],
+     "r": [
+      1e-06,
+      0.05
+     ]
+    },
+    "log_scale": [
+     "Re",
+     "r"
+    ],
+    "seconds": 25.2,
+    "attempts": [
+     {
+      "bound": 0.01425,
+      "proven": true
+     }
+    ],
+    "label": "Haaland, Re 4e3-1e8, r 1e-6-0.05",
+    "wall_seconds": 25.3
+   }
+  ]
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

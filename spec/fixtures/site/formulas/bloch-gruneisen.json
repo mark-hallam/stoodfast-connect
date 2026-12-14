@@ -1,0 +1,807 @@
+{
+ "id": "bloch-gruneisen",
+ "title": "Resistivity of a metal against temperature",
+ "computes": "the electron-phonon resistivity of a metal against temperature",
+ "plain": "How much a metal wire resists electricity as temperature changes (the Bloch-Grüneisen formula).",
+ "fields": [
+  "materials",
+  "transport"
+ ],
+ "exact_definition": {
+  "text": "rho = A*(T/Theta)^5 * J_5(Theta/T), J_5(x) = integral from 0 to x of t^5 / ((exp(t) - 1)*(1 - exp(-t))) dt.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/bloch_gruneisen.py",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": {
+  "id": "B6",
+  "fingerprint": "80dbfa5b4921e5e3a98a1967bd5ad9c4d85c14e9d43d930214a18deab1715c67",
+  "name": "Two exact branches joined by one switch (Nullius, 2026)",
+  "expression": "A*(T/Theta)**5*((1/(1 + sinh((Theta/T)/4.405)**(191/20)))*((Theta/T)**4/4*(1 - 13*(Theta/T)**2/720)/(1 + 3*(Theta/T)**2/80)) + (1 - (1/(1 + sinh((Theta/T)/4.405)**(191/20))))*((120*zeta5) - exp(-(Theta/T))*((Theta/T)**5 + 5*(Theta/T)**4 + 20*(Theta/T)**3 + 60*(Theta/T)**2 + 120*(Theta/T) + 120)))",
+  "largest_error": 6.456614044059172e-05,
+  "data_hash": "c1c5bfc829e4e8e39cd3d299e5be08ed9530e64650d44cff8647b3cb079a2631",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "0.0065%",
+  "tuned_numbers": [
+   "4.405",
+   "191/20"
+  ],
+  "label": "",
+  "record": "https://stoodfast.com/records/bloch-gruneisen/B6-80dbfa5b.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/bloch-gruneisen/80.jsonl",
+  "judged": "2026-12-09",
+  "referee": "0.4.2 (commit 38488d9)"
+ },
+ "formula_in_use": {
+  "name": "a fitted form with 12 numbers (Goetsch and co-authors, 2012), about 3%; not in the ledger",
+  "note": "not in the ledger"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "B6",
+   "fingerprint": "80dbfa5b4921e5e3a98a1967bd5ad9c4d85c14e9d43d930214a18deab1715c67",
+   "name": "Two exact branches joined by one switch (Nullius, 2026)",
+   "expression": "A*(T/Theta)**5*((1/(1 + sinh((Theta/T)/4.405)**(191/20)))*((Theta/T)**4/4*(1 - 13*(Theta/T)**2/720)/(1 + 3*(Theta/T)**2/80)) + (1 - (1/(1 + sinh((Theta/T)/4.405)**(191/20))))*((120*zeta5) - exp(-(Theta/T))*((Theta/T)**5 + 5*(Theta/T)**4 + 20*(Theta/T)**3 + 60*(Theta/T)**2 + 120*(Theta/T) + 120)))",
+   "largest_error": 6.456614044059172e-05,
+   "data_hash": "c1c5bfc829e4e8e39cd3d299e5be08ed9530e64650d44cff8647b3cb079a2631",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.0065%",
+   "tuned_numbers": [
+    "4.405",
+    "191/20"
+   ],
+   "label": "",
+   "record": "https://stoodfast.com/records/bloch-gruneisen/B6-80dbfa5b.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/bloch-gruneisen/80.jsonl",
+   "judged": "2026-12-09",
+   "referee": "0.4.2 (commit 38488d9)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Materials/BlochGruneisen.lean",
+    "theorems": [
+     "Stoodfast.Materials.BlochGruneisen.high_temperature",
+     "Stoodfast.Materials.BlochGruneisen.low_temperature",
+     "Stoodfast.Physics.StatMech.PhononIntegrals.integral_kernel_five",
+     "Stoodfast.Physics.StatMech.PhononIntegrals.tendsto_integral_kernel_zero"
+    ],
+    "kind": "limits",
+    "proved": "From the spec's exact expression: rho / (A T/(4 Theta)) -> 1 as T -> infinity, and rho / (120 zeta(5) A (T/Theta)^5) -> 1 as T -> 0+, with integral_0^inf t^5 e^t/(e^t-1)^2 dt = 5! zeta(5) proved by termwise integration (zeta is Mathlib's riemannZeta).",
+    "assumed": "The Bloch-Gruneisen formula as the spec states it (A != 0, Theta > 0).",
+    "not_proved": "Its derivation from the Boltzmann equation with electron-phonon scattering."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "exact derivation",
+   "what": "the Bloch-Gruneisen integral",
+   "source": "Bloch, 1930; Gruneisen, 1933"
+  },
+  {
+   "stage": "short form",
+   "what": "a fitted form with 12 numbers, about 3%",
+   "source": "Goetsch and co-authors, 2012"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "minor issues",
+  "status": "reviewed: correct",
+  "cross_check": "agrees with nullius/packs/bloch_gruneisen.py (j5) to 8e-32 at 5 points (9 December 2026)",
+  "settled": null,
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/materials/bloch-gruneisen.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "T": 1,
+    "Theta": 1000000.0,
+    "A": 1
+   },
+   "value": 1.244313306e-28,
+   "tolerance": 1e-07,
+   "source": "J_5(infinity) = 5! zeta(5) = 124.4313306 (Bloch, Z. Phys. 59, 208, 1930)"
+  }
+ ],
+ "defined_for": "the electron-phonon resistivity of a metal against temperature",
+ "newness": "Applies a published method (Pässler 2021) to this function; the joined formula was not found in the sources checked on 8 December 2026.",
+ "links": [
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "bose-einstein-integrals",
+   "to_title": "Bose-Einstein integrals",
+   "kind": "piece",
+   "note": "J_5(infinity) = 5*Gamma(5)*zeta(5) = 120*zeta(5): the low-temperature coefficient is a Bose-Einstein integral, the same family as the black-body spectrum"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "zeta-values",
+   "to_title": "The Riemann zeta values zeta(3), zeta(5), ...",
+   "kind": "piece",
+   "note": ""
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "onderdonk-fusing-current",
+   "to_title": "Fusing current of a copper conductor (Onderdonk adiabatic heating integral)",
+   "kind": "formula",
+   "note": "above the Debye temperature the Bloch-Gruneisen resistivity is linear in T, which justifies the linear rho(T) of the heating integral"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "anderson-debye-temperature-elastic",
+   "to_title": "Debye temperature of a cubic crystal from its elastic constants (Anderson's method)",
+   "kind": "formula",
+   "note": "the Bloch-Gruneisen temperature is close to the Debye temperature"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "callaway-lattice-thermal-conductivity",
+   "to_title": "Lattice thermal conductivity in the Callaway (Debye relaxation-time) model",
+   "kind": "formula",
+   "note": "a transport integral J_n over the Debye cut-off Theta/T"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "debye-heat-capacity",
+   "to_title": "Debye heat capacity of a solid",
+   "kind": "formula",
+   "note": "the same Debye-type integral of t^n e^t/(e^t-1)^2, with n = 4 here and n = 5 for resistivity"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "debye-waller-factor",
+   "to_title": "Debye-Waller factor: diffraction intensity lost to thermal vibration",
+   "kind": "formula",
+   "note": "Both are integrals over the Debye phonon spectrum with a Bose-Einstein kernel, cut off at Theta/T and linear in T at high temperature"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "einstein-solid-heat-capacity",
+   "to_title": "Heat capacity of an Einstein solid",
+   "kind": "formula",
+   "note": "the Bloch-Gruneisen integrand t^5 e^t/(e^t-1)^2 uses the same Bose-Einstein derivative kernel"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "fuchs-sondheimer-thin-film-resistivity",
+   "to_title": "Resistivity of a thin metal film",
+   "kind": "formula",
+   "note": "the bulk resistivity rho0 (and so lam) at a given temperature comes from the bulk model"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "gruneisen-debye-thermal-expansion",
+   "to_title": "Thermal expansion of a solid from the Grüneisen relation with Debye heat capacity",
+   "kind": "formula",
+   "note": "a Debye-spectrum phonon integral against Theta/T, with a power law at low T and a linear or constant law at high T"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "mayadas-shatzkes-grain-boundary-resistivity",
+   "to_title": "Resistivity of a polycrystalline metal film from grain-boundary scattering",
+   "kind": "formula",
+   "note": "rho0, the bulk resistivity, comes from phonon scattering"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "drude-reflectivity",
+   "to_title": "Reflectivity of a Drude metal at normal incidence",
+   "kind": "formula",
+   "note": "the scattering rate gam of a pure metal follows from the electron-phonon resistivity, gam = eps0*omega_p**2*rho"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "mcmillan-allen-dynes-tc",
+   "to_title": "McMillan / Allen–Dynes superconducting critical temperature",
+   "kind": "formula",
+   "note": "The same electron–phonon coupling (transport lambda) sets the phonon-limited resistivity"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/bloch-gruneisen.html",
+ "json": "https://stoodfast.com/formulas/bloch-gruneisen.json",
+ "proven_error_bound": {
+  "proven": true,
+  "bound": 6.7e-05,
+  "range": {
+   "T": [
+    2,
+    1000
+   ]
+  },
+  "covers": null,
+  "fixed": {
+   "Theta": 100,
+   "A": 1e-08
+  },
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "certified": "2026-12-11",
+  "reason": null,
+  "pieces": 238,
+  "bound_text": "<= 0.0067%",
+  "error_status": "proven",
+  "error_unit": "relative fraction (multiply by 100 for percent)"
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:83ce37dbcbf627dd4e4a662aab05ec6e62e21e31b1663d2b1e0a2dac126f4a8d",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "A*T^5*integral(_b1^5*exp(_b1)/(exp(_b1) - 1)^2, _b1, 0, Theta/T)/Theta^5"
+   },
+   "latex": {
+    "target": "\\frac{A {T}^{5} \\int_{0}^{\\frac{\\Theta}{T}} \\frac{{u_{1}}^{5} \\mathrm{e}^{u_{1}}}{{\\left(\\mathrm{e}^{u_{1}} - 1\\right)}^{2}} \\, du_{1}}{{\\Theta}^{5}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>&rho;</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mo>&#x2062;</mo><msup><mi>T</mi><mn>5</mn></msup><mo>&#x2062;</mo><mrow><msubsup><mo>&#x222B;</mo><mn>0</mn><mfrac><mrow><mi>&Theta;</mi></mrow><mrow><mi>T</mi></mrow></mfrac></msubsup><mfrac><mrow><msup><msub><mi>u</mi><mn>1</mn></msub><mn>5</mn></msup><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>1</mn></msub></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>1</mn></msub></msup><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>d</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mrow><msup><mi>&Theta;</mi><mn>5</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(A, T, Theta):\n    return (A * mp.power(T, mp.mpf(5)) * mp.power(Theta, mp.mpf(-5)) * mp.quad(lambda _b1: (mp.power((mp.mpf(-1) + mp.exp(_b1)), mp.mpf(-2)) * mp.power(_b1, mp.mpf(5)) * mp.exp(_b1)), [mp.mpf(0), (Theta * mp.power(T, mp.mpf(-1)))]))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      2,
+      1000
+     ]
+    },
+    "Theta": {
+     "unit": "K",
+     "meaning": "Bloch-Gruneisen temperature",
+     "range": [
+      100,
+      400
+     ]
+    },
+    "A": {
+     "unit": "kg*m**3/(s**3*A**2)",
+     "meaning": "material coefficient",
+     "range": [
+      1e-08,
+      4e-08
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "exp": "exp",
+    "integral": "integral(f, t, a, b): the integral of f over t from a to b"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 5.53504398734188e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "T": "2.0",
+      "Theta": "100.0",
+      "A": "1e-08"
+     },
+     "value": "3.98180257975053846240354604832e-15"
+    },
+    {
+     "at": {
+      "T": "2.7738377130600558",
+      "Theta": "200.0",
+      "A": "1.5874010519681984e-08"
+     },
+     "value": "1.01361183647732930001119840394e-15"
+    },
+    {
+     "at": {
+      "T": "3.847087829197121",
+      "Theta": "300.0",
+      "A": "2.5198420997897486e-08"
+     },
+     "value": "1.08731982407784177386577723372e-15"
+    },
+    {
+     "at": {
+      "T": "5.335598653040658",
+      "Theta": "400.0",
+      "A": "4e-08"
+     },
+     "value": "2.10186854650296381488776418423e-15"
+    },
+    {
+     "at": {
+      "T": "7.400042382778307",
+      "Theta": "100.0",
+      "A": "1e-08"
+     },
+     "value": "2.74082440751663822678971334375e-12"
+    },
+    {
+     "at": {
+      "T": "10.263258319796632",
+      "Theta": "200.0",
+      "A": "1.5874010519681984e-08"
+     },
+     "value": "7.02826642454007768494418083143e-13"
+    },
+    {
+     "at": {
+      "T": "14.23430649316464",
+      "Theta": "300.0",
+      "A": "2.5198420997897486e-08"
+     },
+     "value": "7.53989348141385993875266590381e-13"
+    },
+    {
+     "at": {
+      "T": "19.741828084997856",
+      "Theta": "400.0",
+      "A": "4e-08"
+     },
+     "value": "1.45747782805987777672630137474e-12"
+    },
+    {
+     "at": {
+      "T": "27.380313633457614",
+      "Theta": "100.0",
+      "A": "1e-08"
+     },
+     "value": "3.53955996099268959903738235441e-10"
+    },
+    {
+     "at": {
+      "T": "37.97427327594857",
+      "Theta": "200.0",
+      "A": "1.5874010519681984e-08"
+     },
+     "value": "2.19105648194760376637116114256e-10"
+    },
+    {
+     "at": {
+      "T": "52.66723566943738",
+      "Theta": "300.0",
+      "A": "2.5198420997897486e-08"
+     },
+     "value": "2.72483372115449922965738489152e-10"
+    },
+    {
+     "at": {
+      "T": "73.0451822712536",
+      "Theta": "400.0",
+      "A": "4e-08"
+     },
+     "value": "4.90004851745086599452502224763e-10"
+    },
+    {
+     "at": {
+      "T": "101.3077406706745",
+      "Theta": "100.0",
+      "A": "1e-08"
+     },
+     "value": "0.00000000240045606019000487422319335033"
+    },
+    {
+     "at": {
+      "T": "140.50561584861242",
+      "Theta": "200.0",
+      "A": "1.5874010519681984e-08"
+     },
+     "value": "0.00000000249655427921103917637828893672"
+    },
+    {
+     "at": {
+      "T": "194.86988806880498",
+      "Theta": "300.0",
+      "A": "2.5198420997897486e-08"
+     },
+     "value": "0.0000000035977399519671888814906437021"
+    },
+    {
+     "at": {
+      "T": "270.2687223325214",
+      "Theta": "400.0",
+      "A": "4e-08"
+     },
+     "value": "0.00000000599761595415664660838293675497"
+    },
+    {
+     "at": {
+      "T": "374.8407873332524",
+      "Theta": "100.0",
+      "A": "1e-08"
+     },
+     "value": "0.00000000933406558327053029550719158434"
+    },
+    {
+     "at": {
+      "T": "519.8737561490501",
+      "Theta": "200.0",
+      "A": "1.5874010519681984e-08"
+     },
+     "value": "0.0000000102312527244846862814656628342"
+    },
+    {
+     "at": {
+      "T": "721.0227154182107",
+      "Theta": "300.0",
+      "A": "2.5198420997897486e-08"
+     },
+     "value": "0.0000000149958510944501354735888796653"
+    },
+    {
+     "at": {
+      "T": "1000.0",
+      "Theta": "400.0",
+      "A": "4e-08"
+     },
+     "value": "0.0000000247791043700891573291619738705"
+    }
+   ]
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:6b3605c75bb774654ff3ae6d095955e7dc61a0d011cfac8799f507ecbba02d9e",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "A*((120*zeta(5) - (120 + Theta^5/T^5 + 120*Theta/T + 20*Theta^3/T^3 + 5*Theta^4/T^4 + 60*Theta^2/T^2)*exp(-Theta/T))*(1 - (1/(1 + sinh(Theta/(4.405*T))^(191/20)))) + (1/4)*(1 - (13/720)*Theta^2/T^2)*Theta^4/((1 + sinh(Theta/(4.405*T))^(191/20))*(1 + (3/80)*Theta^2/T^2)*T^4))*T^5/Theta^5"
+   },
+   "latex": {
+    "target": "\\frac{A \\left(\\left(120 \\zeta\\left(5\\right) - \\left(120 + \\frac{{\\Theta}^{5}}{{T}^{5}} + \\frac{120 \\Theta}{T} + \\frac{20 {\\Theta}^{3}}{{T}^{3}} + \\frac{5 {\\Theta}^{4}}{{T}^{4}} + \\frac{60 {\\Theta}^{2}}{{T}^{2}}\\right) \\mathrm{e}^{-\\frac{\\Theta}{T}}\\right) \\left(1 - \\frac{1}{\\left(1 + {\\sinh\\left(\\frac{\\Theta}{4.405 T}\\right)}^{\\frac{191}{20}}\\right)}\\right) + \\frac{\\left(1 - \\frac{13 {\\Theta}^{2}}{720 {T}^{2}}\\right) {\\Theta}^{4}}{4 \\left(1 + {\\sinh\\left(\\frac{\\Theta}{4.405 T}\\right)}^{\\frac{191}{20}}\\right) \\left(1 + \\frac{3 {\\Theta}^{2}}{80 {T}^{2}}\\right) {T}^{4}}\\right) {T}^{5}}{{\\Theta}^{5}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>&rho;</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mrow><mo>(</mo><mrow><mrow><mn>120</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>5</mn></mrow><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mrow><mo>(</mo><mrow><mn>120</mn><mo>+</mo><mfrac><mrow><msup><mi>&Theta;</mi><mn>5</mn></msup></mrow><mrow><msup><mi>T</mi><mn>5</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>120</mn><mo>&#x2062;</mo><mi>&Theta;</mi></mrow><mrow><mi>T</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>20</mn><mo>&#x2062;</mo><msup><mi>&Theta;</mi><mn>3</mn></msup></mrow><mrow><msup><mi>T</mi><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>5</mn><mo>&#x2062;</mo><msup><mi>&Theta;</mi><mn>4</mn></msup></mrow><mrow><msup><mi>T</mi><mn>4</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>60</mn><mo>&#x2062;</mo><msup><mi>&Theta;</mi><mn>2</mn></msup></mrow><mrow><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mfrac><mrow><mi>&Theta;</mi></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></msup></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mn>1</mn><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi mathvariant=\"normal\">sinh</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>&Theta;</mi></mrow><mrow><mn>4.405</mn><mo>&#x2062;</mo><mi>T</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mfrac><mn>191</mn><mn>20</mn></mfrac></msup></mrow><mo>)</mo></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mo>+</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><mn>13</mn><mo>&#x2062;</mo><msup><mi>&Theta;</mi><mn>2</mn></msup></mrow><mrow><mn>720</mn><mo>&#x2062;</mo><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>&Theta;</mi><mn>4</mn></msup></mrow><mrow><mn>4</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi mathvariant=\"normal\">sinh</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>&Theta;</mi></mrow><mrow><mn>4.405</mn><mo>&#x2062;</mo><mi>T</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mfrac><mn>191</mn><mn>20</mn></mfrac></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><msup><mi>&Theta;</mi><mn>2</mn></msup></mrow><mrow><mn>80</mn><mo>&#x2062;</mo><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>T</mi><mn>4</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>T</mi><mn>5</mn></msup></mrow><mrow><msup><mi>&Theta;</mi><mn>5</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(A, T, Theta):\n    return (A * ((((mp.mpf(-1) * (mp.mpf(120) + (mp.power(T, mp.mpf(-5)) * mp.power(Theta, mp.mpf(5))) + (mp.mpf(120) * Theta * mp.power(T, mp.mpf(-1))) + (mp.mpf(20) * mp.power(T, mp.mpf(-3)) * mp.power(Theta, mp.mpf(3))) + (mp.mpf(5) * mp.power(T, mp.mpf(-4)) * mp.power(Theta, mp.mpf(4))) + (mp.mpf(60) * mp.power(T, mp.mpf(-2)) * mp.power(Theta, mp.mpf(2)))) * mp.exp((mp.mpf(-1) * Theta * mp.power(T, mp.mpf(-1))))) + (mp.mpf(120) * mp.zeta(mp.mpf(5)))) * (mp.mpf(1) + (mp.mpf(-1) * mp.power((mp.mpf(1) + mp.power(mp.sinh((Theta * mp.power(mp.mpf(881)/200, mp.mpf(-1)) * mp.power(T, mp.mpf(-1)))), mp.mpf(191)/20)), mp.mpf(-1))))) + (mp.mpf(1)/4 * mp.power((mp.mpf(1) + mp.power(mp.sinh((Theta * mp.power(mp.mpf(881)/200, mp.mpf(-1)) * mp.power(T, mp.mpf(-1)))), mp.mpf(191)/20)), mp.mpf(-1)) * mp.power((mp.mpf(1) + (mp.mpf(3)/80 * mp.power(T, mp.mpf(-2)) * mp.power(Theta, mp.mpf(2)))), mp.mpf(-1)) * (mp.mpf(1) + (mp.mpf(-13)/720 * mp.power(T, mp.mpf(-2)) * mp.power(Theta, mp.mpf(2)))) * mp.power(T, mp.mpf(-4)) * mp.power(Theta, mp.mpf(4)))) * mp.power(T, mp.mpf(5)) * mp.power(Theta, mp.mpf(-5)))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature"
+    },
+    "Theta": {
+     "unit": "K",
+     "meaning": "Bloch-Gruneisen temperature"
+    },
+    "A": {
+     "unit": "kg*m**3/(s**3*A**2)",
+     "meaning": "material coefficient"
+    }
+   },
+   "constants": [],
+   "functions": {
+    "exp": "exp",
+    "sinh": "sinh",
+    "zeta": "zeta(s): the Riemann zeta function"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.4299857111946162e-48
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "T": "2.0",
+      "Theta": "100.0",
+      "A": "1e-08"
+     },
+     "value": "3.98180257975053846240354604832e-15",
+     "exact": "3.98180257975053846240354604832e-15"
+    },
+    {
+     "at": {
+      "T": "2.7738377130600558",
+      "Theta": "200.0",
+      "A": "1.5874010519681984e-08"
+     },
+     "value": "1.01361183647732930001119840394e-15",
+     "exact": "1.01361183647732930001119840394e-15"
+    },
+    {
+     "at": {
+      "T": "3.847087829197121",
+      "Theta": "300.0",
+      "A": "2.5198420997897486e-08"
+     },
+     "value": "1.08731982407784177386577723372e-15",
+     "exact": "1.08731982407784177386577723372e-15"
+    },
+    {
+     "at": {
+      "T": "5.335598653040658",
+      "Theta": "400.0",
+      "A": "4e-08"
+     },
+     "value": "2.10186854650296381488776418423e-15",
+     "exact": "2.10186854650296381488776418423e-15"
+    },
+    {
+     "at": {
+      "T": "7.400042382778307",
+      "Theta": "100.0",
+      "A": "1e-08"
+     },
+     "value": "2.74082442153036675519780599794e-12",
+     "exact": "2.74082440751663822678971334375e-12"
+    },
+    {
+     "at": {
+      "T": "10.263258319796632",
+      "Theta": "200.0",
+      "A": "1.5874010519681984e-08"
+     },
+     "value": "7.02826642454196130883052659224e-13",
+     "exact": "7.02826642454007768494418083143e-13"
+    },
+    {
+     "at": {
+      "T": "14.23430649316464",
+      "Theta": "300.0",
+      "A": "2.5198420997897486e-08"
+     },
+     "value": "7.53989348141398784878416518656e-13",
+     "exact": "7.53989348141385993875266590381e-13"
+    },
+    {
+     "at": {
+      "T": "19.741828084997856",
+      "Theta": "400.0",
+      "A": "4e-08"
+     },
+     "value": "1.45747782805998002580678536098e-12",
+     "exact": "1.45747782805987777672630137474e-12"
+    },
+    {
+     "at": {
+      "T": "27.380313633457614",
+      "Theta": "100.0",
+      "A": "1e-08"
+     },
+     "value": "3.53941886341654061543738852619e-10",
+     "exact": "3.53955996099268959903738235441e-10"
+    },
+    {
+     "at": {
+      "T": "37.97427327594857",
+      "Theta": "200.0",
+      "A": "1.5874010519681984e-08"
+     },
+     "value": "2.19118223030301132263630130983e-10",
+     "exact": "2.19105648194760376637116114256e-10"
+    },
+    {
+     "at": {
+      "T": "52.66723566943738",
+      "Theta": "300.0",
+      "A": "2.5198420997897486e-08"
+     },
+     "value": "2.7249941590882896972464461135e-10",
+     "exact": "2.72483372115449922965738489151e-10"
+    },
+    {
+     "at": {
+      "T": "73.0451822712536",
+      "Theta": "400.0",
+      "A": "4e-08"
+     },
+     "value": "4.90034333886617920332533991436e-10",
+     "exact": "4.90004851745086599452502224763e-10"
+    },
+    {
+     "at": {
+      "T": "101.3077406706745",
+      "Theta": "100.0",
+      "A": "1e-08"
+     },
+     "value": "0.00000000240046104672334843891413260212",
+     "exact": "0.00000000240045606019000487422319335033"
+    },
+    {
+     "at": {
+      "T": "140.50561584861242",
+      "Theta": "200.0",
+      "A": "1.5874010519681984e-08"
+     },
+     "value": "0.00000000249657834551783803402517258743",
+     "exact": "0.00000000249655427921103917637828893672"
+    },
+    {
+     "at": {
+      "T": "194.86988806880498",
+      "Theta": "300.0",
+      "A": "2.5198420997897486e-08"
+     },
+     "value": "0.00000000359778722519873223132134713633",
+     "exact": "0.0000000035977399519671888814906437021"
+    },
+    {
+     "at": {
+      "T": "270.2687223325214",
+      "Theta": "400.0",
+      "A": "4e-08"
+     },
+     "value": "0.00000000599768346934139916627627154454",
+     "exact": "0.00000000599761595415664660838293675497"
+    },
+    {
+     "at": {
+      "T": "374.8407873332524",
+      "Theta": "100.0",
+      "A": "1e-08"
+     },
+     "value": "0.00000000933406562032731597312860996293",
+     "exact": "0.00000000933406558327053029550719158434"
+    },
+    {
+     "at": {
+      "T": "519.8737561490501",
+      "Theta": "200.0",
+      "A": "1.5874010519681984e-08"
+     },
+     "value": "0.000000010231252981144438936389517564",
+     "exact": "0.0000000102312527244846862814656628342"
+    },
+    {
+     "at": {
+      "T": "721.0227154182107",
+      "Theta": "300.0",
+      "A": "2.5198420997897486e-08"
+     },
+     "value": "0.0000000149958516486168678637736579171",
+     "exact": "0.0000000149958510944501354735888796653"
+    },
+    {
+     "at": {
+      "T": "1000.0",
+      "Theta": "400.0",
+      "A": "4e-08"
+     },
+     "value": "0.0000000247791051240277918496031298368",
+     "exact": "0.0000000247791043700891573291619738705"
+    }
+   ]
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/bloch-gruneisen.json"
+ },
+ "accuracy": {
+  "status": "proven",
+  "value": 6.7e-05,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.0067%",
+  "range": "T from 2 to 1000",
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/certified/bloch-gruneisen.json",
+  "applies_to": "most_exact_formula",
+  "measured_value": 6.456614044059172e-05,
+  "measured_percent_text": "0.0065%",
+  "independent_review": "minor issues"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "bloch-gruneisen",
+  "permanent_url": "https://stoodfast.com/formulas/bloch-gruneisen.html",
+  "json": "https://stoodfast.com/formulas/bloch-gruneisen.json",
+  "fingerprint": "nff1:83ce37dbcbf627dd4e4a662aab05ec6e62e21e31b1663d2b1e0a2dac126f4a8d",
+  "most_exact_formula_fingerprint": "80dbfa5b4921e5e3a98a1967bd5ad9c4d85c14e9d43d930214a18deab1715c67",
+  "record_version": "98d4f26fc1bfd79e",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "rho": {
+    "role": "output",
+    "unit": "kg*m**3/(s**3*A**2)",
+    "ucum": "kg.m3.s-3.A-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/OHM-M"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "Theta": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "A": {
+    "role": "input",
+    "unit": "kg*m**3/(s**3*A**2)",
+    "ucum": "kg.m3.s-3.A-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/OHM-M"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Resistivity of a metal against temperature.\" Stoodfast formula library, formula bloch-gruneisen, record version 98d4f26fc1bfd79e, 2026-12-11. https://stoodfast.com/formulas/bloch-gruneisen.html",
+  "bibtex": "https://stoodfast.com/formulas/bloch-gruneisen.bib",
+  "csl_json": "https://stoodfast.com/formulas/bloch-gruneisen.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "rho",
+  "unit": "kg*m**3/(s**3*A**2)",
+  "meaning": "resistivity"
+ }
+}

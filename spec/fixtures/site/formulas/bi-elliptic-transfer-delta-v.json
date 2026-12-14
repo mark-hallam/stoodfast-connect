@@ -1,0 +1,465 @@
+{
+ "id": "bi-elliptic-transfer-delta-v",
+ "title": "Bi-elliptic transfer delta-v",
+ "computes": "the total velocity change (delta-v) of a three-burn bi-elliptic transfer between two coplanar circular orbits around one central body: a first burn from the inner circle onto an ellipse reaching out to an intermediate radius rb, a second burn at rb that raises periapsis to the final radius, and a third, retrograde burn at the final radius to circularise",
+ "plain": "",
+ "fields": [
+  "astrophysics",
+  "mechanics"
+ ],
+ "exact_definition": {
+  "text": "dv = sqrt(mu/r1)*(sqrt(2*rb/(r1+rb)) - 1) + sqrt(2*mu/rb)*(sqrt(r2/(r2+rb)) - sqrt(r1/(r1+rb))) + sqrt(mu/r2)*(sqrt(2*rb/(r2+rb)) - 1)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/astrophysics/bi-elliptic-transfer-delta-v.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "three-burn sum from the vis-viva equation",
+  "expression": "(sqrt(2*mu/r1 - 2*mu/(r1+rb)) - sqrt(mu/r1)) + (sqrt(2*mu/rb - 2*mu/(r2+rb)) - sqrt(2*mu/rb - 2*mu/(r1+rb))) + (sqrt(2*mu/r2 - 2*mu/(r2+rb)) - sqrt(mu/r2))",
+  "source": "Standard textbook form, for example H. D. Curtis, Orbital Mechanics for Engineering Students, chapter 6; D. A. Vallado, Fundamentals of Astrodynamics and Applications, chapter 6 (to trace: section numbers)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Astrophysics/Flybys.lean",
+    "theorems": [
+     "Stoodfast.Fields.Astrophysics.Flybys.biElliptic_eq_hohmann"
+    ],
+    "kind": "limits",
+    "proved": "The stated exact reduction: with rb = r2 the bi-elliptic total equals the Hohmann total (the expression derived from Newton's laws in Stoodfast/Fields/Astrophysics/Orbits.lean), for positive G M, r1, r2.",
+    "assumed": "The three-burn bi-elliptic expression as the definition.",
+    "not_proved": "The vis-viva derivation of the three burns; the bi-parabolic limit rb -> infinity."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "proposal",
+   "what": "Transfers that go out beyond the target orbit and use three impulses were shown to need less delta-v than the two-impulse Hohmann transfer for large radius ratios",
+   "source": "A. Sternfeld, Comptes rendus de l'Academie des sciences (Paris), 1934 (to trace: volume and pages)"
+  },
+  {
+   "stage": "systematic comparison",
+   "what": "Closed-form bi-elliptic delta-v and the radius ratios 11.94 (bi-parabolic limit) and 15.58 (every rb) where it overtakes Hohmann",
+   "source": "R. F. Hoelker and R. Silber, 'The bi-elliptical transfer between circular coplanar orbits', Army Ballistic Missile Agency report DA-TM-2-59, 1959"
+  },
+  {
+   "stage": "textbook standard",
+   "what": "The three-burn formula from vis-viva, with worked comparisons against Hohmann",
+   "source": "H. D. Curtis, Orbital Mechanics for Engineering Students, chapter 6; D. A. Vallado, Fundamentals of Astrodynamics and Applications (to trace: section numbers)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-medium)",
+  "review": "minor issues",
+  "reference": "R. F. Hoelker and R. Silber, 'The Bi-Elliptical Transfer Between Circular Coplanar Orbits', Army Ballistic Missile Agency Report DA-TM-2-59 (1959); H. D. Curtis, Orbital Mechanics for Engineering Students (Elsevier), Ch. 6, Sec. 6.3, Example 6.3; D. A. Vallado, Fundamentals of Astrodynamics and Applications (Microcosm Press / Springer), Ch. 6, Sec. 6.3.2; A. Sternfeld, Comptes rendus de l'Academie des sciences (Paris), vol. 198, pp. 711-713 (1934)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "mu": 398600000000000.0,
+    "r1": 7000000.0,
+    "r2": 105000000.0,
+    "rb": 210000000.0
+   },
+   "value": 4028.5,
+   "tolerance": 0.0002,
+   "source": "H. D. Curtis, Orbital Mechanics for Engineering Students (Elsevier), the worked bi-elliptic example (7000 km to 105 000 km geocentric, first-ellipse apogee 210 000 km, mu = 398 600 km^3/s^2): total delta-v about 4.0285 km/s, against 4.0463 km/s for Hohmann. To trace: the edition, example number (Example 6.3 in the editions I recall) and the exact printed digits."
+  }
+ ],
+ "defined_for": "the total velocity change (delta-v) of a three-burn bi-elliptic transfer between two coplanar circular orbits around one central body: a first burn from the inner circle onto an ellipse reaching out to an intermediate radius rb, a second burn at rb that raises periapsis to the final radius, and a third, retrograde burn at the final radius to circularise",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "hohmann-transfer-delta-v",
+   "to_title": "Hohmann transfer delta-v",
+   "kind": "formula",
+   "note": "At rb = r2 the second burn becomes the Hohmann circularisation and the third burn vanishes, so the bi-elliptic delta-v equals the Hohmann delta-v exactly"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "kepler",
+   "to_title": "Planetary orbits",
+   "kind": "formula",
+   "note": "Every burn is a difference of vis-viva speeds, v^2 = mu*(2/r - 1/a), on Keplerian ellipses"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "tsiolkovsky-gravity-loss",
+   "to_title": "Rocket velocity change with gravity loss",
+   "kind": "formula",
+   "note": "The total impulsive delta-v sets the propellant mass fraction through the rocket equation"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "lambert-time-of-flight",
+   "to_title": "Lambert's time of flight between two orbit points",
+   "kind": "formula",
+   "note": "Both are two-body transfer problems between given radii; the bi-elliptic legs are half-ellipses with time of flight pi*sqrt(a^3/mu)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "gravity-assist-turning-angle",
+   "to_title": "Gravity-assist turning angle and velocity gain",
+   "kind": "formula",
+   "note": "Another two-body way of changing orbital energy"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/bi-elliptic-transfer-delta-v.html",
+ "json": "https://stoodfast.com/formulas/bi-elliptic-transfer-delta-v.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:14f72f18dd2d2e60995d9dd341e321b3b594f5c7d3a49fa2f656a52a5e688609",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(sqrt(r2/((r2 + rb))) - sqrt(r1/((r1 + rb))))*sqrt(mu/rb)*sqrt(2) + sqrt(mu/r1)*(sqrt(rb/((r1 + rb)))*sqrt(2) - 1) + sqrt(mu/r2)*(sqrt(rb/((r2 + rb)))*sqrt(2) - 1)"
+   },
+   "latex": {
+    "target": "\\left(\\sqrt{\\frac{\\mathrm{r2}}{\\left(\\mathrm{r2} + \\mathrm{rb}\\right)}} - \\sqrt{\\frac{\\mathrm{r1}}{\\left(\\mathrm{r1} + \\mathrm{rb}\\right)}}\\right) \\sqrt{\\frac{\\mu}{\\mathrm{rb}}} \\sqrt{2} + \\sqrt{\\frac{\\mu}{\\mathrm{r1}}} \\left(\\sqrt{\\frac{\\mathrm{rb}}{\\left(\\mathrm{r1} + \\mathrm{rb}\\right)}} \\sqrt{2} - 1\\right) + \\sqrt{\\frac{\\mu}{\\mathrm{r2}}} \\left(\\sqrt{\\frac{\\mathrm{rb}}{\\left(\\mathrm{r2} + \\mathrm{rb}\\right)}} \\sqrt{2} - 1\\right)"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>dv</mi><mo>=</mo><mrow><mrow><mrow><mo>(</mo><mrow><msqrt><mfrac><mrow><mi>r2</mi></mrow><mrow><mrow><mo>(</mo><mrow><mi>r2</mi><mo>+</mo><mi>rb</mi></mrow><mo>)</mo></mrow></mrow></mfrac></msqrt><mo>&#x2212;</mo><msqrt><mfrac><mrow><mi>r1</mi></mrow><mrow><mrow><mo>(</mo><mrow><mi>r1</mi><mo>+</mo><mi>rb</mi></mrow><mo>)</mo></mrow></mrow></mfrac></msqrt></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mfrac><mrow><mi>&mu;</mi></mrow><mrow><mi>rb</mi></mrow></mfrac></msqrt><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mo>+</mo><mrow><msqrt><mfrac><mrow><mi>&mu;</mi></mrow><mrow><mi>r1</mi></mrow></mfrac></msqrt><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><msqrt><mfrac><mrow><mi>rb</mi></mrow><mrow><mrow><mo>(</mo><mrow><mi>r1</mi><mo>+</mo><mi>rb</mi></mrow><mo>)</mo></mrow></mrow></mfrac></msqrt><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow><mo>+</mo><mrow><msqrt><mfrac><mrow><mi>&mu;</mi></mrow><mrow><mi>r2</mi></mrow></mfrac></msqrt><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><msqrt><mfrac><mrow><mi>rb</mi></mrow><mrow><mrow><mo>(</mo><mrow><mi>r2</mi><mo>+</mo><mi>rb</mi></mrow><mo>)</mo></mrow></mrow></mfrac></msqrt><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(mu, r1, r2, rb):\n    return (((mp.power((r2 * mp.power((r2 + rb), mp.mpf(-1))), mp.mpf(1)/2) + (mp.mpf(-1) * mp.power((r1 * mp.power((r1 + rb), mp.mpf(-1))), mp.mpf(1)/2))) * mp.power((mu * mp.power(rb, mp.mpf(-1))), mp.mpf(1)/2) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + (mp.power((mu * mp.power(r1, mp.mpf(-1))), mp.mpf(1)/2) * (mp.mpf(-1) + (mp.power((rb * mp.power((r1 + rb), mp.mpf(-1))), mp.mpf(1)/2) * mp.power(mp.mpf(2), mp.mpf(1)/2)))) + (mp.power((mu * mp.power(r2, mp.mpf(-1))), mp.mpf(1)/2) * (mp.mpf(-1) + (mp.power((rb * mp.power((r2 + rb), mp.mpf(-1))), mp.mpf(1)/2) * mp.power(mp.mpf(2), mp.mpf(1)/2)))))\n"
+   },
+   "symbols": {
+    "mu": {
+     "unit": "m**3/s**2",
+     "meaning": "gravitational parameter G*M of the central body",
+     "range": [
+      300000000000000.0,
+      450000000000000.0
+     ]
+    },
+    "r1": {
+     "unit": "m",
+     "meaning": "radius of the initial (inner) circular orbit",
+     "range": [
+      6600000.0,
+      7000000.0
+     ]
+    },
+    "r2": {
+     "unit": "m",
+     "meaning": "radius of the final (outer) circular orbit",
+     "range": [
+      70000000.0,
+      400000000.0
+     ]
+    },
+    "rb": {
+     "unit": "m",
+     "meaning": "intermediate apoapsis radius shared by the two transfer ellipses (rb >= r2)",
+     "range": [
+      500000000.0,
+      2000000000.0
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 4.2762822543252396e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "mu": "300000000000000.0",
+      "r1": "6600000.0",
+      "r2": "70000000.0",
+      "rb": "500000000.0"
+     },
+     "value": "3661.0121709303997218948069715"
+    },
+    {
+     "at": {
+      "mu": "307894736842105.25",
+      "r1": "6733333.333333333",
+      "r2": "125146494.9135195",
+      "rb": "793700525.9841008"
+     },
+     "value": "3498.0736341545697090237277043"
+    },
+    {
+     "at": {
+      "mu": "315789473684210.5",
+      "r1": "6866666.666666667",
+      "r2": "223737788.4162794",
+      "rb": "1259921049.8948715"
+     },
+     "value": "3366.02163507891605003429857194"
+    },
+    {
+     "at": {
+      "mu": "323684210526315.8",
+      "r1": "7000000.0",
+      "r2": "400000000.0",
+      "rb": "2000000000.0"
+     },
+     "value": "3260.31865963057500039012005556"
+    },
+    {
+     "at": {
+      "mu": "331578947368421.06",
+      "r1": "6600000.0",
+      "r2": "70000000.0",
+      "rb": "500000000.0"
+     },
+     "value": "3848.87688628439471950980558617"
+    },
+    {
+     "at": {
+      "mu": "339473684210526.3",
+      "r1": "6733333.333333333",
+      "r2": "125146494.9135195",
+      "rb": "793700525.9841008"
+     },
+     "value": "3673.08409311469700273193841853"
+    },
+    {
+     "at": {
+      "mu": "347368421052631.56",
+      "r1": "6866666.666666667",
+      "r2": "223737788.4162794",
+      "rb": "1259921049.8948715"
+     },
+     "value": "3530.31327400292818345945655539"
+    },
+    {
+     "at": {
+      "mu": "355263157894736.8",
+      "r1": "7000000.0",
+      "r2": "400000000.0",
+      "rb": "2000000000.0"
+     },
+     "value": "3415.65798862328563024663392821"
+    },
+    {
+     "at": {
+      "mu": "363157894736842.1",
+      "r1": "6600000.0",
+      "r2": "70000000.0",
+      "rb": "500000000.0"
+     },
+     "value": "4027.98913303499327245315843559"
+    },
+    {
+     "at": {
+      "mu": "371052631578947.4",
+      "r1": "6733333.333333333",
+      "r2": "125146494.9135195",
+      "rb": "793700525.9841008"
+     },
+     "value": "3840.12686772417375032181795575"
+    },
+    {
+     "at": {
+      "mu": "378947368421052.6",
+      "r1": "6866666.666666667",
+      "r2": "223737788.4162794",
+      "rb": "1259921049.8948715"
+     },
+     "value": "3687.29195716628984746545539072"
+    },
+    {
+     "at": {
+      "mu": "386842105263157.9",
+      "r1": "7000000.0",
+      "r2": "400000000.0",
+      "rb": "2000000000.0"
+     },
+     "value": "3564.23361021087271654757563638"
+    },
+    {
+     "at": {
+      "mu": "394736842105263.1",
+      "r1": "6600000.0",
+      "r2": "70000000.0",
+      "rb": "500000000.0"
+     },
+     "value": "4199.46896951528064859437162675"
+    },
+    {
+     "at": {
+      "mu": "402631578947368.44",
+      "r1": "6733333.333333333",
+      "r2": "125146494.9135195",
+      "rb": "793700525.9841008"
+     },
+     "value": "4000.20024065570142021873966273"
+    },
+    {
+     "at": {
+      "mu": "410526315789473.7",
+      "r1": "6866666.666666667",
+      "r2": "223737788.4162794",
+      "rb": "1259921049.8948715"
+     },
+     "value": "3837.85514866899877380377426983"
+    },
+    {
+     "at": {
+      "mu": "418421052631578.94",
+      "r1": "7000000.0",
+      "r2": "400000000.0",
+      "rb": "2000000000.0"
+     },
+     "value": "3706.85890762888269216141843332"
+    },
+    {
+     "at": {
+      "mu": "426315789473684.2",
+      "r1": "6600000.0",
+      "r2": "70000000.0",
+      "rb": "500000000.0"
+     },
+     "value": "4364.21617200562973669739127819"
+    },
+    {
+     "at": {
+      "mu": "434210526315789.5",
+      "r1": "6733333.333333333",
+      "r2": "125146494.9135195",
+      "rb": "793700525.9841008"
+     },
+     "value": "4154.10996128735009145179654505"
+    },
+    {
+     "at": {
+      "mu": "442105263157894.75",
+      "r1": "6866666.666666667",
+      "r2": "223737788.4162794",
+      "rb": "1259921049.8948715"
+     },
+     "value": "3982.73050895325794674286749286"
+    },
+    {
+     "at": {
+      "mu": "450000000000000.0",
+      "r1": "7000000.0",
+      "r2": "400000000.0",
+      "rb": "2000000000.0"
+     },
+     "value": "3844.19623510277575772884344351"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/bi-elliptic-transfer-delta-v.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "mu from 3e+14 to 4.5e+14; r1 from 6.6e+06 to 7e+06; r2 from 7e+07 to 4e+08; rb from 5e+08 to 2e+09",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/astrophysics/bi-elliptic-transfer-delta-v.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "R. F. Hoelker and R. Silber, The bi-elliptical transfer between circular coplanar orbits, Army Ballistic Missile Agency, DA-TM-2-59 (1959)",
+  "H. D. Curtis, Orbital Mechanics for Engineering Students, Elsevier, chapter 6 (to trace: edition and example number)",
+  "D. A. Vallado, Fundamentals of Astrodynamics and Applications, Microcosm Press / Springer, chapter 6 (to trace: section)",
+  "A. Sternfeld, Comptes rendus de l'Academie des sciences, Paris, 1934 (to trace: volume and pages)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "bi-elliptic-transfer-delta-v",
+  "permanent_url": "https://stoodfast.com/formulas/bi-elliptic-transfer-delta-v.html",
+  "json": "https://stoodfast.com/formulas/bi-elliptic-transfer-delta-v.json",
+  "fingerprint": "nff1:14f72f18dd2d2e60995d9dd341e321b3b594f5c7d3a49fa2f656a52a5e688609",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "596cb99255237d90",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "dv": {
+    "role": "output",
+    "unit": "m/s",
+    "ucum": "m.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC"
+   },
+   "mu": {
+    "role": "input",
+    "unit": "m**3/s**2",
+    "ucum": "m3.s-2"
+   },
+   "r1": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "r2": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "rb": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Bi-elliptic transfer delta-v.\" Stoodfast formula library, formula bi-elliptic-transfer-delta-v, record version 596cb99255237d90, 2026-12-10. https://stoodfast.com/formulas/bi-elliptic-transfer-delta-v.html",
+  "bibtex": "https://stoodfast.com/formulas/bi-elliptic-transfer-delta-v.bib",
+  "csl_json": "https://stoodfast.com/formulas/bi-elliptic-transfer-delta-v.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "dv",
+  "unit": "m/s",
+  "meaning": "total delta-v: the sum of the magnitudes of the three impulsive burns"
+ }
+}

@@ -1,0 +1,528 @@
+{
+ "id": "falkner-skan-wedge-friction",
+ "title": "Falkner-Skan wedge flow skin friction",
+ "computes": "the wall shear stress under a laminar similarity boundary layer whose edge velocity follows U = C*x^m (wedge flow of half-angle beta*pi/2, beta = 2m/(m+1)), from the wall-shear eigenvalue f''(0) of the Falkner-Skan boundary-value problem f''' + f*f'' + beta*(1 - f'^2) = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+ "plain": "",
+ "fields": [
+  "fluids"
+ ],
+ "exact_definition": {
+  "text": "tau_w = mu*U*sqrt((m + 1)*U/(2*nu*x))*fpp0",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/falkner-skan-wedge-friction.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Blasius flat-plate wall shear",
+  "expression": "0.332*mu*U*sqrt(U/(nu*x))",
+  "source": "H. Blasius, Z. Math. Phys. 56, 1 (1908)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "similarity equation",
+   "what": "similarity reduction of the Prandtl boundary-layer equations for edge velocity U = C*x^m",
+   "source": "V. M. Falkner and S. W. Skan, Phil. Mag. 12, 865 (1931)"
+  },
+  {
+   "stage": "wedge parameter and numerical solution",
+   "what": "the beta form of the equation and tabulated f''(0)(beta), including the separation point beta = -0.19884",
+   "source": "D. R. Hartree, Proc. Camb. Phil. Soc. 33, 223 (1937)"
+  },
+  {
+   "stage": "stagnation special case",
+   "what": "plane stagnation-point flow (beta = 1)",
+   "source": "K. Hiemenz, Dinglers Polytech. J. 326, 321 (1911)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "Hartree (Proc. Camb. Phil. Soc. 33, 223, 1937) normalization: η = y √[(m+1)U/(2νx)], f''' + f f'' + β(1−f'²) = 0, β = 2m/(m+1), so τ_w = μ (∂u/∂y)_w = μ U f''(0) √[(m+1)U/(2νx)]. Full wedge angle is βπ (half-angle βπ/2). Standard eigenvalues: β=0, f''(0)=0.46960 and τ_w = 0.332057 μ U √[U/(νx)] (Blasius; f''_H(0)=√2 f''_B(0)); β=0.5 (m=1/3), f''(0)=0.92768; β=1 (m=1, Hiemenz), f''(0)=1.232588. Falkner & Skan, Phil. Mag. 12, 865 (1931); Hiemenz, Dinglers Polytech. J. 326, 321 (1911); Blasius, Z. Math. Phys. 56, 1 (1908)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "mu": 0.001,
+    "nu": 1e-06,
+    "U": 1,
+    "x": 1,
+    "m": 1,
+    "fpp0": 1.232588
+   },
+   "value": 1.232588,
+   "tolerance": 0.0001,
+   "source": "Hiemenz plane stagnation flow (beta = 1): f''(0) = 1.232588, Hartree (1937) as tabulated in F. M. White, Viscous Fluid Flow, Falkner-Skan table"
+  },
+  {
+   "at": {
+    "mu": 0.001,
+    "nu": 1e-06,
+    "U": 1,
+    "x": 1,
+    "m": 0,
+    "fpp0": 0.4696
+   },
+   "value": 0.332057,
+   "tolerance": 0.0001,
+   "source": "Blasius flat plate (beta = 0): f''(0) = 0.469600, i.e. tau_w = 0.332057*mu*U*sqrt(U/(nu*x)); Hartree (1937); White, Viscous Fluid Flow"
+  },
+  {
+   "at": {
+    "mu": 0.001,
+    "nu": 1e-06,
+    "U": 1,
+    "x": 1,
+    "m": 0.3333333333333333,
+    "fpp0": 0.92768
+   },
+   "value": 0.757447,
+   "tolerance": 0.0001,
+   "source": "beta = 0.5 (m = 1/3): f''(0) = 0.927680, Hartree (1937) as tabulated in White, Viscous Fluid Flow"
+  }
+ ],
+ "defined_for": "the wall shear stress under a laminar similarity boundary layer whose edge velocity follows U = C*x^m (wedge flow of half-angle beta*pi/2, beta = 2m/(m+1)), from the wall-shear eigenvalue f''(0) of the Falkner-Skan boundary-value problem f''' + f*f'' + beta*(1 - f'^2) = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "blasius-boundary-layer-friction",
+   "to_title": "Blasius laminar skin friction on a flat plate",
+   "kind": "formula",
+   "note": "m = 0 (beta = 0) gives the Blasius flat plate, f''(0) = 0.469600"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "pohlhausen-laminar-plate-nusselt",
+   "to_title": "Laminar heat transfer from a flat plate (Pohlhausen), large-Prandtl-number form",
+   "kind": "formula",
+   "note": "the same similarity variables carry the heat transfer for the zero-pressure-gradient case"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "jeffery-hamel-wedge-flow",
+   "to_title": "Jeffery–Hamel flow between inclined plane walls: separation half-angle",
+   "kind": "formula",
+   "note": "Converging Jeffery–Hamel flow at high Re approaches the Pohlhausen sink-flow boundary layer, which is the Falkner–Skan case m = -1"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/falkner-skan-wedge-friction.html",
+ "json": "https://stoodfast.com/formulas/falkner-skan-wedge-friction.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:83b571715461a7f6b565d924cab817df00aea141ccd1c215a75997ab35a63e35",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/2)*U*fpp0*mu*sqrt(U*(1 + m)/(nu*x))*sqrt(2)"
+   },
+   "latex": {
+    "target": "\\frac{U \\mathrm{fpp0} \\mu \\sqrt{\\frac{U \\left(1 + m\\right)}{\\nu x}} \\sqrt{2}}{2}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>&tau;</mi><mi>w</mi></msub><mo>=</mo><mfrac><mrow><mi>U</mi><mo>&#x2062;</mo><mi>fpp0</mi><mo>&#x2062;</mo><mi>&mu;</mi><mo>&#x2062;</mo><msqrt><mfrac><mrow><mi>U</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>m</mi></mrow><mo>)</mo></mrow></mrow><mrow><mi>&nu;</mi><mo>&#x2062;</mo><mi>x</mi></mrow></mfrac></msqrt><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(U, fpp0, m, mu, nu, x):\n    return (mp.mpf(1)/2 * U * fpp0 * mu * mp.power((U * (mp.mpf(1) + m) * mp.power(nu, mp.mpf(-1)) * mp.power(x, mp.mpf(-1))), mp.mpf(1)/2) * mp.power(mp.mpf(2), mp.mpf(1)/2))\n"
+   },
+   "symbols": {
+    "mu": {
+     "unit": "kg/(m*s)",
+     "meaning": "dynamic viscosity",
+     "range": [
+      1e-05,
+      0.01
+     ]
+    },
+    "nu": {
+     "unit": "m**2/s",
+     "meaning": "kinematic viscosity",
+     "range": [
+      1e-06,
+      0.0001
+     ]
+    },
+    "U": {
+     "unit": "m/s",
+     "meaning": "local edge velocity U(x) = C*x^m",
+     "range": [
+      0.1,
+      10
+     ]
+    },
+    "x": {
+     "unit": "m",
+     "meaning": "distance from the wedge apex",
+     "range": [
+      0.01,
+      1
+     ]
+    },
+    "m": {
+     "unit": "1",
+     "meaning": "Falkner-Skan exponent of the edge velocity (beta = 2m/(m+1))",
+     "range": [
+      0,
+      1
+     ]
+    },
+    "fpp0": {
+     "unit": "1",
+     "meaning": "Falkner-Skan wall-shear eigenvalue f''(0) for beta = 2m/(m+1), the solution of the boundary-value problem (Hartree normalization, eta = y*sqrt((m+1)*U/(2*nu*x)))",
+     "range": [
+      0.4,
+      1.3
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.5472869239657428e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "mu": "1e-05",
+      "nu": "1e-06",
+      "U": "0.1",
+      "x": "0.01",
+      "m": "0.0",
+      "fpp0": "0.4"
+     },
+     "value": "0.000894427190999916086785009396228"
+    },
+    {
+     "at": {
+      "mu": "1.438449888287663e-05",
+      "nu": "4.641588833612782e-06",
+      "U": "0.46415888336127786",
+      "x": "0.046415888336127774",
+      "m": "0.3333333333333333",
+      "fpp0": "0.7"
+     },
+     "value": "0.00560119226839407455948140563594"
+    },
+    {
+     "at": {
+      "mu": "2.06913808111479e-05",
+      "nu": "2.1544346900318823e-05",
+      "U": "2.1544346900318834",
+      "x": "0.21544346900318834",
+      "m": "0.6666666666666666",
+      "fpp0": "1.0"
+     },
+     "value": "0.0277246145740544734063014677918"
+    },
+    {
+     "at": {
+      "mu": "2.9763514416313192e-05",
+      "nu": "0.0001",
+      "U": "10.0",
+      "x": "1.0",
+      "m": "1.0",
+      "fpp0": "1.3"
+     },
+     "value": "0.122356645744848722679493591874"
+    },
+    {
+     "at": {
+      "mu": "4.281332398719396e-05",
+      "nu": "1e-06",
+      "U": "0.1",
+      "x": "0.01",
+      "m": "0.0",
+      "fpp0": "0.4"
+     },
+     "value": "0.00382934011112352155633970819741"
+    },
+    {
+     "at": {
+      "mu": "6.158482110660267e-05",
+      "nu": "4.641588833612782e-06",
+      "U": "0.46415888336127786",
+      "x": "0.046415888336127774",
+      "m": "0.3333333333333333",
+      "fpp0": "0.7"
+     },
+     "value": "0.0239805659301321385730520398485"
+    },
+    {
+     "at": {
+      "mu": "8.858667904100833e-05",
+      "nu": "2.1544346900318823e-05",
+      "U": "2.1544346900318834",
+      "x": "0.21544346900318834",
+      "m": "0.6666666666666666",
+      "fpp0": "1.0"
+     },
+     "value": "0.11869829061790737176482158564"
+    },
+    {
+     "at": {
+      "mu": "0.00012742749857031334",
+      "nu": "0.0001",
+      "U": "10.0",
+      "x": "1.0",
+      "m": "1.0",
+      "fpp0": "1.3"
+     },
+     "value": "0.523849471626051975716003773057"
+    },
+    {
+     "at": {
+      "mu": "0.00018329807108324357",
+      "nu": "1e-06",
+      "U": "0.1",
+      "x": "0.01",
+      "m": "0.0",
+      "fpp0": "0.4"
+     },
+     "value": "0.0163946778834688481024166620037"
+    },
+    {
+     "at": {
+      "mu": "0.00026366508987303583",
+      "nu": "4.641588833612782e-06",
+      "U": "0.46415888336127786",
+      "x": "0.046415888336127774",
+      "m": "0.3333333333333333",
+      "fpp0": "0.7"
+     },
+     "value": "0.102668773856301145102927154844"
+    },
+    {
+     "at": {
+      "mu": "0.000379269019073225",
+      "nu": "2.1544346900318823e-05",
+      "U": "2.1544346900318834",
+      "x": "0.21544346900318834",
+      "m": "0.6666666666666666",
+      "fpp0": "1.0"
+     },
+     "value": "0.508186837295056765951659485048"
+    },
+    {
+     "at": {
+      "mu": "0.0005455594781168515",
+      "nu": "0.0001",
+      "U": "10.0",
+      "x": "1.0",
+      "m": "1.0",
+      "fpp0": "1.3"
+     },
+     "value": "2.24277371492465107523338554394"
+    },
+    {
+     "at": {
+      "mu": "0.0007847599703514606",
+      "nu": "1e-06",
+      "U": "0.1",
+      "x": "0.01",
+      "m": "0.0",
+      "fpp0": "0.4"
+     },
+     "value": "0.0701910655890634314173659959814"
+    },
+    {
+     "at": {
+      "mu": "0.0011288378916846883",
+      "nu": "4.641588833612782e-06",
+      "U": "0.46415888336127786",
+      "x": "0.046415888336127774",
+      "m": "0.3333333333333333",
+      "fpp0": "0.7"
+     },
+     "value": "0.43955914784777646909807418536"
+    },
+    {
+     "at": {
+      "mu": "0.001623776739188721",
+      "nu": "2.1544346900318823e-05",
+      "U": "2.1544346900318834",
+      "x": "0.21544346900318834",
+      "m": "0.6666666666666666",
+      "fpp0": "1.0"
+     },
+     "value": "2.17571677111406656066222949381"
+    },
+    {
+     "at": {
+      "mu": "0.002335721469090121",
+      "nu": "0.0001",
+      "U": "10.0",
+      "x": "1.0",
+      "m": "1.0",
+      "fpp0": "1.3"
+     },
+     "value": "9.60205976870316532278035951369"
+    },
+    {
+     "at": {
+      "mu": "0.003359818286283781",
+      "nu": "1e-06",
+      "U": "0.1",
+      "x": "0.01",
+      "m": "0.0",
+      "fpp0": "0.4"
+     },
+     "value": "0.300511283207095394535711929196"
+    },
+    {
+     "at": {
+      "mu": "0.004832930238571752",
+      "nu": "4.641588833612782e-06",
+      "U": "0.46415888336127786",
+      "x": "0.046415888336127774",
+      "m": "0.3333333333333333",
+      "fpp0": "0.7"
+     },
+     "value": "1.88189882083417433197055157029"
+    },
+    {
+     "at": {
+      "mu": "0.0069519279617756054",
+      "nu": "2.1544346900318823e-05",
+      "U": "2.1544346900318834",
+      "x": "0.21544346900318834",
+      "m": "0.6666666666666666",
+      "fpp0": "1.0"
+     },
+     "value": "9.31496670260780478745236027941"
+    },
+    {
+     "at": {
+      "mu": "0.01",
+      "nu": "0.0001",
+      "U": "10.0",
+      "x": "1.0",
+      "m": "1.0",
+      "fpp0": "1.3"
+     },
+     "value": "41.1096095821889325910627322531"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/falkner-skan-wedge-friction.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "mu from 1e-05 to 0.01; nu from 1e-06 to 0.0001; U from 0.1 to 10; x from 0.01 to 1; m from 0 to 1; fpp0 from 0.4 to 1.3",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/falkner-skan-wedge-friction.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "V. M. Falkner and S. W. Skan, Phil. Mag. 12, 865 (1931)",
+  "D. R. Hartree, Proc. Camb. Phil. Soc. 33, 223 (1937)",
+  "F. M. White, Viscous Fluid Flow, McGraw-Hill (Falkner-Skan table; edition and table number to trace)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "falkner-skan-wedge-friction",
+  "permanent_url": "https://stoodfast.com/formulas/falkner-skan-wedge-friction.html",
+  "json": "https://stoodfast.com/formulas/falkner-skan-wedge-friction.json",
+  "fingerprint": "nff1:83b571715461a7f6b565d924cab817df00aea141ccd1c215a75997ab35a63e35",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "5d4c04abf1e54b1c",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "tau_w": {
+    "role": "output",
+    "unit": "kg/(m*s**2)",
+    "ucum": "kg.m-1.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/PA"
+   },
+   "mu": {
+    "role": "input",
+    "unit": "kg/(m*s)",
+    "ucum": "kg.m-1.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M-SEC"
+   },
+   "nu": {
+    "role": "input",
+    "unit": "m**2/s",
+    "ucum": "m2.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M2-PER-SEC"
+   },
+   "U": {
+    "role": "input",
+    "unit": "m/s",
+    "ucum": "m.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC"
+   },
+   "x": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "m": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "fpp0": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Falkner-Skan wedge flow skin friction.\" Stoodfast formula library, formula falkner-skan-wedge-friction, record version 5d4c04abf1e54b1c, 2026-12-10. https://stoodfast.com/formulas/falkner-skan-wedge-friction.html",
+  "bibtex": "https://stoodfast.com/formulas/falkner-skan-wedge-friction.bib",
+  "csl_json": "https://stoodfast.com/formulas/falkner-skan-wedge-friction.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "tau_w",
+  "unit": "kg/(m*s**2)",
+  "meaning": "wall shear stress"
+ }
+}

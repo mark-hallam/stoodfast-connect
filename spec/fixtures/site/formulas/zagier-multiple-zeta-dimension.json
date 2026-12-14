@@ -1,0 +1,337 @@
+{
+ "id": "zagier-multiple-zeta-dimension",
+ "title": "Zagier's dimension numbers d_n for multiple zeta values (equality reported by OpenAI)",
+ "computes": "Zagier's numbers d_n (d_0 = 1, d_1 = 0, d_2 = 1, d_n = d_(n-2) + d_(n-3); the coefficient of t^n in 1/(1 - t^2 - t^3)): a proven upper bound on the number of multiple zeta values of weight n that are linearly independent over the rational numbers; that the dimension equals d_n is Zagier's conjecture, reported proven by OpenAI and not independently confirmed",
+ "plain": "",
+ "fields": [
+  "mathematics"
+ ],
+ "exact_definition": {
+  "text": "d = (((9 + sqrt(69))/18)^(1/3) + ((9 - sqrt(69))/18)^(1/3))^(n + 2)/(3*(((9 + sqrt(69))/18)^(1/3) + ((9 - sqrt(69))/18)^(1/3))^2 - 1) + 2*(3*((((9 + sqrt(69))/18)^(1/3) + ((9 - sqrt(69))/18)^(1/3))^(-1/2))^(n + 4)*cos(n*acos(-((((9 + sqrt(69))/18)^(1/3) + ((9 - sqrt(69))/18)^(1/3))^(3/2))/2)) - ((((9 + sqrt(69))/18)^(1/3) + ((9 - sqrt(69))/18)^(1/3))^(-1/2))^(n + 2)*cos((n + 2)*acos(-((((9 + sqrt(69))/18)^(1/3) + ((9 - sqrt(69))/18)^(1/3))^(3/2))/2)))/(9*((((9 + sqrt(69))/18)^(1/3) + ((9 - sqrt(69))/18)^(1/3))^(-1/2))^4 - 6*((((9 + sqrt(69))/18)^(1/3) + ((9 - sqrt(69))/18)^(1/3))^(-1/2))^2*cos(2*acos(-((((9 + sqrt(69))/18)^(1/3) + ((9 - sqrt(69))/18)^(1/3))^(3/2))/2)) + 1)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mathematics/zagier-multiple-zeta-dimension.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "conjecture",
+   "what": "dim Z_n = d_n",
+   "source": "D. Zagier 1994"
+  },
+  {
+   "stage": "proven bound",
+   "what": "dim Z_n <= d_n",
+   "source": "T. Terasoma, Invent. Math. 149 (2002) 339-369; P. Deligne and A. Goncharov, Ann. Sci. ENS 38 (2005) 1-56; F. Brown, Ann. of Math. 175 (2012) 949-976"
+  },
+  {
+   "stage": "reported",
+   "what": "equality for every n, with Lean code",
+   "source": "OpenAI, Algebraic independence of odd zeta values, preprint 11 December 2026 (github.com/openai/math)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-fable-5-2)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "Zagier, First European Congress of Mathematics, Vol. II, Birkhäuser 1994, 497–512: d_0=1, d_1=0, d_2=1, d_n=d_{n-2}+d_{n-3}, equivalently [t^n] 1/(1-t^2-t^3). Closed form d_n = sum_{α^3=α+1} α^{n+2}/(3α^2-1), real root the plastic number ∛((9+√69)/18)+∛((9-√69)/18) and complex pair of modulus ρ^{-1/2}. Values d_5=2, d_8=4, d_12=12. dim ≤ d_n: Terasoma, Invent. Math. 149 (2002) 339–369; Deligne–Goncharov, Ann. Sci. ENS 38 (2005) 1–56; Hoffman span and motivic equality: Brown, Ann. of Math. 175 (2012) 949–976. Real equality remains Zagier’s conjecture."
+ },
+ "published_values": [
+  {
+   "at": {
+    "n": 8
+   },
+   "value": 4,
+   "tolerance": 1e-09,
+   "source": "D. Zagier, Values of zeta functions and their applications, First European Congress of Mathematics, Vol. II, Birkhauser 1994, 497-512: table of d_k (d_8 = 4)"
+  },
+  {
+   "at": {
+    "n": 12
+   },
+   "value": 12,
+   "tolerance": 1e-09,
+   "source": "Zagier 1994, same table (d_12 = 12); also OEIS A000931 with the offset shifted"
+  },
+  {
+   "at": {
+    "n": 5
+   },
+   "value": 2,
+   "tolerance": 1e-09,
+   "source": "Zagier 1994, same table (d_5 = 2)"
+  }
+ ],
+ "defined_for": "Zagier's numbers d_n (d_0 = 1, d_1 = 0, d_2 = 1, d_n = d_(n-2) + d_(n-3); the coefficient of t^n in 1/(1 - t^2 - t^3)): a proven upper bound on the number of multiple zeta values of weight n that are linearly independent over the rational numbers; that the dimension equals d_n is Zagier's conjecture, reported proven by OpenAI and not independently confirmed",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [],
+ "page": "https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.html",
+ "json": "https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.json",
+ "provenance": {
+  "claim_status": "reported by the authors, not independently confirmed",
+  "lab": "OpenAI",
+  "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md",
+  "note": "d_n is a proven upper bound on the dimension; that the dimension equals d_n is OpenAI's report, and it would settle open questions such as whether zeta(5) is a rational multiple of pi^2 zeta(3).",
+  "lean": {
+   "present": true,
+   "covers": "the Lean statement (taken from the Formal Conjectures collection) says the rational span of the multiple zeta values of weight n has dimension d_n for every n",
+   "statement_file": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ZagierMZV.lean",
+   "compiled_by_stoodfast": ""
+  }
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:f59cace13f383d8bd266337f4e7550e6d61dbf5063f60326c711e80fd52aeae2",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "((1/6)*(9 - sqrt(69))^(1/3)*12^(1/3) + (1/6)*(9 + sqrt(69))^(1/3)*12^(1/3))^(2 + n)/((3*((1/6)*(9 - sqrt(69))^(1/3)*12^(1/3) + (1/6)*(9 + sqrt(69))^(1/3)*12^(1/3))^2 - 1)) + 2*(3*((1/6)*(9 - sqrt(69))^(1/3)*12^(1/3) + (1/6)*(9 + sqrt(69))^(1/3)*12^(1/3))^(-(1/2)*(4 + n))*cos(n*acos((-1/2)*((1/6)*(9 - sqrt(69))^(1/3)*12^(1/3) + (1/6)*(9 + sqrt(69))^(1/3)*12^(1/3))^(3/2))) - ((1/6)*(9 - sqrt(69))^(1/3)*12^(1/3) + (1/6)*(9 + sqrt(69))^(1/3)*12^(1/3))^(-(1/2)*(2 + n))*cos((2 + n)*acos((-1/2)*((1/6)*(9 - sqrt(69))^(1/3)*12^(1/3) + (1/6)*(9 + sqrt(69))^(1/3)*12^(1/3))^(3/2))))/((1 + 9/((1/6)*(9 - sqrt(69))^(1/3)*12^(1/3) + (1/6)*(9 + sqrt(69))^(1/3)*12^(1/3))^2 - 6*cos(2*acos((-1/2)*((1/6)*(9 - sqrt(69))^(1/3)*12^(1/3) + (1/6)*(9 + sqrt(69))^(1/3)*12^(1/3))^(3/2)))/(((1/6)*(9 - sqrt(69))^(1/3)*12^(1/3) + (1/6)*(9 + sqrt(69))^(1/3)*12^(1/3)))))"
+   },
+   "latex": {
+    "target": "\\frac{{\\left(\\frac{{\\left(9 - \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6} + \\frac{{\\left(9 + \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6}\\right)}^{2 + n}}{\\left(3 {\\left(\\frac{{\\left(9 - \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6} + \\frac{{\\left(9 + \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6}\\right)}^{2} - 1\\right)} + \\frac{2 \\left(3 {\\left(\\frac{{\\left(9 - \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6} + \\frac{{\\left(9 + \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6}\\right)}^{-\\frac{\\left(4 + n\\right)}{2}} \\cos\\left(n \\operatorname{acos}\\left(-\\frac{{\\left(\\frac{{\\left(9 - \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6} + \\frac{{\\left(9 + \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6}\\right)}^{\\frac{3}{2}}}{2}\\right)\\right) - {\\left(\\frac{{\\left(9 - \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6} + \\frac{{\\left(9 + \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6}\\right)}^{-\\frac{\\left(2 + n\\right)}{2}} \\cos\\left(\\left(2 + n\\right) \\operatorname{acos}\\left(-\\frac{{\\left(\\frac{{\\left(9 - \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6} + \\frac{{\\left(9 + \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6}\\right)}^{\\frac{3}{2}}}{2}\\right)\\right)\\right)}{\\left(1 + \\frac{9}{{\\left(\\frac{{\\left(9 - \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6} + \\frac{{\\left(9 + \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6}\\right)}^{2}} - \\frac{6 \\cos\\left(2 \\operatorname{acos}\\left(-\\frac{{\\left(\\frac{{\\left(9 - \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6} + \\frac{{\\left(9 + \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6}\\right)}^{\\frac{3}{2}}}{2}\\right)\\right)}{\\left(\\frac{{\\left(9 - \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6} + \\frac{{\\left(9 + \\sqrt{69}\\right)}^{\\frac{1}{3}} {12}^{\\frac{1}{3}}}{6}\\right)}\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>d</mi><mo>=</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>&#x2212;</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>+</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mrow><mn>2</mn><mo>+</mo><mi>n</mi></mrow></msup></mrow><mrow><mrow><mo>(</mo><mrow><mrow><mn>3</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>&#x2212;</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>+</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mn>3</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>&#x2212;</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>+</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mrow><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn>4</mn><mo>+</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">cos</mi><mrow><mo>(</mo><mrow><mrow><mi>n</mi><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">acos</mi><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>&#x2212;</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>+</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><msup><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>&#x2212;</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>+</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mrow><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn>2</mn><mo>+</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">cos</mi><mrow><mo>(</mo><mrow><mrow><mrow><mo>(</mo><mrow><mn>2</mn><mo>+</mo><mi>n</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">acos</mi><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>&#x2212;</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>+</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mn>9</mn></mrow><mrow><msup><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>&#x2212;</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>+</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><mn>6</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">cos</mi><mrow><mo>(</mo><mrow><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">acos</mi><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>&#x2212;</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>+</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>&#x2212;</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>9</mn><mo>+</mo><msqrt><mn>69</mn></msqrt></mrow><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>12</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(n):\n    return ((mp.power(((mp.mpf(1)/6 * mp.power((mp.mpf(9) + (mp.mpf(-1) * mp.power(mp.mpf(69), mp.mpf(1)/2))), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3)) + (mp.mpf(1)/6 * mp.power((mp.mpf(9) + mp.power(mp.mpf(69), mp.mpf(1)/2)), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3))), (mp.mpf(2) + n)) * mp.power((mp.mpf(-1) + (mp.mpf(3) * mp.power(((mp.mpf(1)/6 * mp.power((mp.mpf(9) + (mp.mpf(-1) * mp.power(mp.mpf(69), mp.mpf(1)/2))), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3)) + (mp.mpf(1)/6 * mp.power((mp.mpf(9) + mp.power(mp.mpf(69), mp.mpf(1)/2)), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3))), mp.mpf(2)))), mp.mpf(-1))) + (mp.mpf(2) * ((mp.mpf(-1) * mp.power(((mp.mpf(1)/6 * mp.power((mp.mpf(9) + (mp.mpf(-1) * mp.power(mp.mpf(69), mp.mpf(1)/2))), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3)) + (mp.mpf(1)/6 * mp.power((mp.mpf(9) + mp.power(mp.mpf(69), mp.mpf(1)/2)), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3))), (mp.mpf(-1)/2 * (mp.mpf(2) + n))) * mp.cos(((mp.mpf(2) + n) * mp.acos((mp.mpf(-1)/2 * mp.power(((mp.mpf(1)/6 * mp.power((mp.mpf(9) + (mp.mpf(-1) * mp.power(mp.mpf(69), mp.mpf(1)/2))), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3)) + (mp.mpf(1)/6 * mp.power((mp.mpf(9) + mp.power(mp.mpf(69), mp.mpf(1)/2)), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3))), mp.mpf(3)/2)))))) + (mp.mpf(3) * mp.power(((mp.mpf(1)/6 * mp.power((mp.mpf(9) + (mp.mpf(-1) * mp.power(mp.mpf(69), mp.mpf(1)/2))), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3)) + (mp.mpf(1)/6 * mp.power((mp.mpf(9) + mp.power(mp.mpf(69), mp.mpf(1)/2)), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3))), (mp.mpf(-1)/2 * (mp.mpf(4) + n))) * mp.cos((n * mp.acos((mp.mpf(-1)/2 * mp.power(((mp.mpf(1)/6 * mp.power((mp.mpf(9) + (mp.mpf(-1) * mp.power(mp.mpf(69), mp.mpf(1)/2))), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3)) + (mp.mpf(1)/6 * mp.power((mp.mpf(9) + mp.power(mp.mpf(69), mp.mpf(1)/2)), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3))), mp.mpf(3)/2))))))) * mp.power((mp.mpf(1) + (mp.mpf(-6) * mp.power(((mp.mpf(1)/6 * mp.power((mp.mpf(9) + (mp.mpf(-1) * mp.power(mp.mpf(69), mp.mpf(1)/2))), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3)) + (mp.mpf(1)/6 * mp.power((mp.mpf(9) + mp.power(mp.mpf(69), mp.mpf(1)/2)), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3))), mp.mpf(-1)) * mp.cos((mp.mpf(2) * mp.acos((mp.mpf(-1)/2 * mp.power(((mp.mpf(1)/6 * mp.power((mp.mpf(9) + (mp.mpf(-1) * mp.power(mp.mpf(69), mp.mpf(1)/2))), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3)) + (mp.mpf(1)/6 * mp.power((mp.mpf(9) + mp.power(mp.mpf(69), mp.mpf(1)/2)), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3))), mp.mpf(3)/2)))))) + (mp.mpf(9) * mp.power(((mp.mpf(1)/6 * mp.power((mp.mpf(9) + (mp.mpf(-1) * mp.power(mp.mpf(69), mp.mpf(1)/2))), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3)) + (mp.mpf(1)/6 * mp.power((mp.mpf(9) + mp.power(mp.mpf(69), mp.mpf(1)/2)), mp.mpf(1)/3) * mp.power(mp.mpf(12), mp.mpf(1)/3))), mp.mpf(-2)))), mp.mpf(-1))))\n"
+   },
+   "symbols": {
+    "n": {
+     "unit": "1",
+     "meaning": "weight, an integer of at least 2",
+     "range": [
+      2,
+      30
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "acos": "acos",
+    "cos": "cos"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 5.6267544260538705e-50
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "n": "2.0"
+     },
+     "value": "1.0"
+    },
+    {
+     "at": {
+      "n": "3.473684210526316"
+     },
+     "value": "0.746333732073047935386790290448"
+    },
+    {
+     "at": {
+      "n": "4.947368421052632"
+     },
+     "value": "1.97759885769171669346765205954"
+    },
+    {
+     "at": {
+      "n": "6.421052631578947"
+     },
+     "value": "2.25896755037212157259793108599"
+    },
+    {
+     "at": {
+      "n": "7.894736842105263"
+     },
+     "value": "3.93263188051098144545815171233"
+    },
+    {
+     "at": {
+      "n": "9.368421052631579"
+     },
+     "value": "5.68511953755605117885684577443"
+    },
+    {
+     "at": {
+      "n": "10.842105263157894"
+     },
+     "value": "8.6550916208421442829387770577"
+    },
+    {
+     "at": {
+      "n": "12.31578947368421"
+     },
+     "value": "13.2009560800120362986348227753"
+    },
+    {
+     "at": {
+      "n": "13.789473684210526"
+     },
+     "value": "19.7965453893948330278354374081"
+    },
+    {
+     "at": {
+      "n": "15.26315789473684"
+     },
+     "value": "30.1612202688151165285806239334"
+    },
+    {
+     "at": {
+      "n": "16.736842105263158"
+     },
+     "value": "45.475965718952611487148162833"
+    },
+    {
+     "at": {
+      "n": "18.210526315789473"
+     },
+     "value": "68.9455341124958396238780737819"
+    },
+    {
+     "at": {
+      "n": "19.684210526315788"
+     },
+     "value": "104.285240469168202185441677664"
+    },
+    {
+     "at": {
+      "n": "21.157894736842103"
+     },
+     "value": "157.84229274783756671850882647"
+    },
+    {
+     "at": {
+      "n": "22.63157894736842"
+     },
+     "value": "238.91312508540253260772272427"
+    },
+    {
+     "at": {
+      "n": "24.105263157894736"
+     },
+     "value": "361.542360281227203082223937167"
+    },
+    {
+     "at": {
+      "n": "25.57894736842105"
+     },
+     "value": "547.227536143994417534526888189"
+    },
+    {
+     "at": {
+      "n": "27.052631578947366"
+     },
+     "value": "828.167538813640112166157311629"
+    },
+    {
+     "at": {
+      "n": "28.52631578947368"
+     },
+     "value": "1253.42738370918438408128342316"
+    },
+    {
+     "at": {
+      "n": "30.0"
+     },
+     "value": "1897.0"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/zagier-multiple-zeta-dimension.json"
+ },
+ "accuracy": {
+  "status": "reported by a lab, not independently confirmed",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": null,
+  "range": "n from 2 to 30",
+  "method": "Reported by OpenAI. The formula is evaluated exactly as written; that it equals the quantity named is the lab's own report, which nobody outside the lab has confirmed.",
+  "evidence_url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "D. Zagier (1994)",
+  "F. Brown, Mixed Tate motives over Z, Ann. of Math. 175 (2012)",
+  "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md"
+ ],
+ "date_modified": "2026-12-14",
+ "identifier": {
+  "id": "zagier-multiple-zeta-dimension",
+  "permanent_url": "https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.html",
+  "json": "https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.json",
+  "fingerprint": "nff1:f59cace13f383d8bd266337f4e7550e6d61dbf5063f60326c711e80fd52aeae2",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "10eafd2b4ba6a238",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "d": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "n": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "acos": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   },
+   "cos": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Zagier's dimension numbers d_n for multiple zeta values (equality reported by OpenAI).\" Stoodfast formula library, formula zagier-multiple-zeta-dimension, record version 10eafd2b4ba6a238, 2026-12-14. https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.html",
+  "bibtex": "https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.bib",
+  "csl_json": "https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "d",
+  "unit": "1",
+  "meaning": "Zagier's dimension number"
+ }
+}

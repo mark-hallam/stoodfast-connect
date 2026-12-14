@@ -538,6 +538,79 @@
   "all_checks_passed": true,
   "file": "https://stoodfast.com/formulas/pure/debye-heat-capacity.json"
  },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "T from 2 to 2000; Theta from 100 to 500",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/materials/debye-heat-capacity.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "P. Debye, Zur Theorie der spezifischen Wärmen, Ann. Phys. (Leipzig) 39, 789 (1912)",
+  "A. Einstein, Ann. Phys. (Leipzig) 22, 180 (1907)",
+  "P. L. Dulong and A. T. Petit, Ann. Chim. Phys. 10, 395 (1819)",
+  "M. Born and T. von Karman, Phys. Z. 13, 297 (1912)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "debye-heat-capacity",
+  "permanent_url": "https://stoodfast.com/formulas/debye-heat-capacity.html",
+  "json": "https://stoodfast.com/formulas/debye-heat-capacity.json",
+  "fingerprint": "nff1:837534a2f2f172fd3f3e18bc65c01897e47c57bd25e78af5bf1d4ba08fccb3af",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "19897aab8d344375",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "C_V": {
+    "role": "output",
+    "unit": "kg*m**2/(s**2*K*mol)",
+    "ucum": "kg.m2.s-2.K-1.mol-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/J-PER-MOL-K"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "Theta": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {
+   "R": {
+    "name": "molar gas constant",
+    "codata_name": "molar gas constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?r",
+    "wikidata": "http://www.wikidata.org/entity/Q182333",
+    "wikipedia": "https://en.wikipedia.org/wiki/Gas_constant"
+   }
+  },
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Debye heat capacity of a solid.\" Stoodfast formula library, formula debye-heat-capacity, record version 19897aab8d344375, 2026-12-10. https://stoodfast.com/formulas/debye-heat-capacity.html",
+  "bibtex": "https://stoodfast.com/formulas/debye-heat-capacity.bib",
+  "csl_json": "https://stoodfast.com/formulas/debye-heat-capacity.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
  "target": {
   "name": "C_V",
   "unit": "kg*m**2/(s**2*K*mol)",

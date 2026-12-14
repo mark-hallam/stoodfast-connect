@@ -86,15 +86,24 @@ def accuracy_of(record: dict, catalog_entry: Optional[dict] = None) -> dict:
         status = normalise_status(site.get("status") or site.get("accuracy_status") or site.get("kind"))
         if status:
             basis = "record accuracy object"
-            kind = site.get("kind") or site.get("status")
+            kind = cat.get("kind") or site.get("kind") or site.get("status")
             value = next((site[k] for k in ("value", "bound", "largest_error") if isinstance(site.get(k), (int, float))
                           and not isinstance(site.get(k), bool)), None)
-            text = next((site[k] for k in ("text", "value_text", "bound_text", "largest_error_text")
+            text = next((site[k] for k in ("percent_text", "text", "value_text", "bound_text", "largest_error_text")
                          if isinstance(site.get(k), str)), None)
     if not status:
         claim = normalise_status(prov.get("claim_status"))
         if claim in ("reported", "machine-checked"):
             status, kind, basis = claim, prov.get("claim_status"), "record provenance"
+    if not status and normalise_status((catalog_entry or {}).get("accuracy_status")):
+        # the catalogue's own status column (it says "reported by a lab" where the older error summary said "exact")
+        status = normalise_status(catalog_entry["accuracy_status"])
+        kind, basis = (catalog_entry["accuracy_status"] if status in ("reported", "machine-checked") else cat.get("kind")), "catalogue summary"
+        text = cat.get("text") if status not in ("reported", "machine-checked") else None
+        if status == "proven":
+            value = cat.get("bound", peb.get("bound"))
+        elif status == "measured":
+            value = cat.get("largest_error")
     if not status and cat.get("kind"):
         status = normalise_status(cat["kind"])
         kind, basis = cat["kind"], "catalogue summary"
@@ -116,9 +125,10 @@ def accuracy_of(record: dict, catalog_entry: Optional[dict] = None) -> dict:
             text = "exact"
     if not status:
         status, basis = "unknown", "nothing on record"
-    if status in ("reported", "machine-checked", "exact"):
-        value = None
-        text = text or ("exact" if status == "exact" else None)
+    if status in ("reported", "machine-checked") or (status == "exact" and basis != "record accuracy object"):
+        value = None                       # the record's own object may state 0 for exact; nothing else may state a figure
+    if status == "exact":
+        text = text or "exact"
     if value is not None and not text:
         text = ("<= " if status == "proven" else "") + (_pct(value) or "")
 
@@ -137,7 +147,8 @@ def accuracy_of(record: dict, catalog_entry: Optional[dict] = None) -> dict:
     }
 
     # What the figure is about, and where it holds.
-    if status in ("proven", "measured") and mef:
+    stated_form = site.get("applies_to") if site and isinstance(site.get("applies_to"), str) else None
+    if (stated_form == "most_exact_formula" or (stated_form is None and status in ("proven", "measured"))) and mef:
         out["applies_to"] = {"form": "most_exact_formula", "record_id": mef.get("id"), "name": mef.get("name"),
                              "fingerprint": mef.get("fingerprint"), "tuned_numbers": mef.get("tuned_numbers")}
     else:
@@ -149,10 +160,11 @@ def accuracy_of(record: dict, catalog_entry: Optional[dict] = None) -> dict:
         out["fixed"] = peb.get("fixed") or None
         out["method"] = peb.get("method")
         out["certified"] = peb.get("certified")
-        measured = cat.get("measured_largest_error", mef.get("largest_error"))
+        measured = (site or {}).get("measured_value", cat.get("measured_largest_error", mef.get("largest_error")))
         if measured is not None:
             out["measured_largest_error"] = measured
-            out["measured_largest_error_text"] = cat.get("measured_largest_error_text") or mef.get("largest_error_text")
+            out["measured_largest_error_text"] = ((site or {}).get("measured_percent_text")
+                                                  or cat.get("measured_largest_error_text") or mef.get("largest_error_text"))
     elif status == "measured":
         out["range"] = record.get("in_range")
         out["method"] = mef.get("error_kind")
@@ -163,9 +175,13 @@ def accuracy_of(record: dict, catalog_entry: Optional[dict] = None) -> dict:
             out["also_proven"] = {k: peb.get(k) for k in ("bound", "bound_text", "range", "covers", "fixed", "method", "certified")
                                   if peb.get(k) not in (None, {}, "")}
     if site:
+        if isinstance(site.get("range"), str) and site["range"]:
+            out["range_text"] = site["range"]              # the site's wording of where the figure holds
         for k in ("range", "evidence_url", "method"):
-            if site.get(k) and not out.get(k):
+            if site.get(k) and not out.get(k) and not (k == "range" and isinstance(site[k], str)):
                 out[k] = site[k]
+        if site.get("independent_review"):
+            out["independent_review"] = site["independent_review"]
         out["site_accuracy"] = site
     if prov:
         out["provenance"] = {k: prov[k] for k in ("claim_status", "lab", "source", "note") if prov.get(k)}
@@ -196,7 +212,9 @@ def _quote(a: dict) -> str:
     s, text = a["status"], a.get("value_text")
     if s == "proven":
         where = ""
-        if isinstance(a.get("range"), dict) and a["range"]:
+        if a.get("range_text"):
+            where = " for " + a["range_text"]
+        elif isinstance(a.get("range"), dict) and a["range"]:
             where = " for " + ", ".join(f"{k} in [{v[0]}, {v[1]}]" for k, v in a["range"].items()
                                         if isinstance(v, list) and len(v) == 2)
         return f"proven {text} (relative error){where}"

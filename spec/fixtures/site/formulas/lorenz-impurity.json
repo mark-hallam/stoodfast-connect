@@ -1,0 +1,758 @@
+{
+ "id": "lorenz-impurity",
+ "title": "Heat carried by electrons, ionised-impurity scattering",
+ "computes": "the Lorenz number from the Seebeck coefficient (ionised-impurity scattering)",
+ "plain": "The same quantity for heavily doped samples at low temperature.",
+ "fields": [
+  "thermoelectrics",
+  "transport"
+ ],
+ "exact_definition": {
+  "text": "As lorenz-seebeck with tau ~ E^(3/2) (lam = 2): S*e/k_B = 4*F_3(eta)/(3*F_2(eta)) - eta, L*(e/k_B)^2 = (15*F_2(eta)*F_4(eta) - 16*F_3(eta)^2) / (9*F_2(eta)^2). F_j(eta) = integral from 0 to infinity of x^j / (1 + exp(x - eta)) dx (complete Fermi-Dirac integral); eta is the reduced chemical potential, fixed by the measured Seebeck coefficient S.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/lorenz_scattering.py",
+  "python": "nullius.packs.lorenz_seebeck.exact(eta, lam=2)",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": {
+  "id": "S27",
+  "fingerprint": "a7b6e8b1e0dabc0b4fcfe6fe3829dc86da81137703f0837735d1e0795858fa6e",
+  "name": "Two exact branches joined by one switch (Nullius, 2026)",
+  "expression": "(k_B/e)**2*((4 - exp(4 - (S*e/k_B))/8 + 347/15552*exp(4 - (S*e/k_B))**2/(1 + 701/2776*exp(4 - (S*e/k_B)))) + ((pi**2/3 + (S*e/k_B)**2/15 + 16*(S*e/k_B)**4/(225*pi**2)) - (4 - exp(4 - (S*e/k_B))/8 + 347/15552*exp(4 - (S*e/k_B))**2/(1 + 701/2776*exp(4 - (S*e/k_B)))))/(1 + (sinh(S*e/k_B)/3.16)**(23/5)))",
+  "largest_error": 0.0005620462933926262,
+  "data_hash": "6206c538072a8242b881c80c2894ad481b2ac6a34e899da7adf31df7eca719ff",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "0.056%",
+  "tuned_numbers": [
+   "3.16",
+   "23/5"
+  ],
+  "label": "New formula: at least twice as accurate as the formula in use, with no more tuned numbers than it.",
+  "record": "https://stoodfast.com/records/lorenz-impurity/S27-a7b6e8b1.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/lorenz-impurity/a7.jsonl",
+  "judged": "2026-12-08",
+  "referee": "0.3.1 (commit ddaba76)"
+ },
+ "formula_in_use": {
+  "name": "Kim et al. 2015 (fitted for acoustic scattering), refitted",
+  "id": "S21",
+  "fingerprint": "04b92484b5c8bf7b6be794f343206c91fe0961bdfcfa614704ea8f7849b47c6e",
+  "expression": "A + B*exp(-S/S0)",
+  "largest_error": 0.03653589209756469,
+  "data_hash": "6206c538072a8242b881c80c2894ad481b2ac6a34e899da7adf31df7eca719ff",
+  "survived": false,
+  "reason": "rejected by the data: chi2/dof = 111 (p < 0.001); worst point S = 108 µV/K off by +2.62%",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "3.65%",
+  "tuned_numbers": [
+   "A",
+   "B",
+   "S0"
+  ],
+  "label": "",
+  "record": "https://stoodfast.com/records/lorenz-impurity/S21-04b92484.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/lorenz-impurity/04.jsonl",
+  "judged": "2026-12-08",
+  "referee": "0.3.1 (commit ddaba76)"
+ },
+ "times_more_accurate": 65.00512951882769,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "S27",
+   "fingerprint": "a7b6e8b1e0dabc0b4fcfe6fe3829dc86da81137703f0837735d1e0795858fa6e",
+   "name": "Two exact branches joined by one switch (Nullius, 2026)",
+   "expression": "(k_B/e)**2*((4 - exp(4 - (S*e/k_B))/8 + 347/15552*exp(4 - (S*e/k_B))**2/(1 + 701/2776*exp(4 - (S*e/k_B)))) + ((pi**2/3 + (S*e/k_B)**2/15 + 16*(S*e/k_B)**4/(225*pi**2)) - (4 - exp(4 - (S*e/k_B))/8 + 347/15552*exp(4 - (S*e/k_B))**2/(1 + 701/2776*exp(4 - (S*e/k_B)))))/(1 + (sinh(S*e/k_B)/3.16)**(23/5)))",
+   "largest_error": 0.0005620462933926262,
+   "data_hash": "6206c538072a8242b881c80c2894ad481b2ac6a34e899da7adf31df7eca719ff",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.056%",
+   "tuned_numbers": [
+    "3.16",
+    "23/5"
+   ],
+   "label": "New formula: at least twice as accurate as the formula in use, with no more tuned numbers than it.",
+   "record": "https://stoodfast.com/records/lorenz-impurity/S27-a7b6e8b1.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/lorenz-impurity/a7.jsonl",
+   "judged": "2026-12-08",
+   "referee": "0.3.1 (commit ddaba76)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "derived",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Transport/MetalLimits.lean",
+    "theorems": [
+     "Stoodfast.Transport.MetalLimits.spec_lorenz_impurity_metal_limit",
+     "Stoodfast.Physics.FermiDirac.lorenz_r2_tendsto_atTop",
+     "Stoodfast.Physics.FermiDirac.fermi_four_sub_neg"
+    ],
+    "kind": "limits",
+    "proved": "The spec's metal (Sommerfeld) limit: L(eta) -> pi^2/3 (k_B/e)^2 as eta -> +infinity, from (15 F_2 F_4 - 16 F_3^2)/(9 F_2^2), using the exact reflection formulas up to order 4.",
+    "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^(3/2).",
+    "not_proved": "The rate of approach at finite eta as a numeric bound; that S is strictly monotone in eta."
+   },
+   {
+    "lean_file": "Stoodfast/Transport/Thermoelectrics.lean",
+    "theorems": [
+     "Stoodfast.Transport.Thermoelectrics.spec_lorenz_impurity_input",
+     "Stoodfast.Transport.Thermoelectrics.spec_lorenz_impurity_target",
+     "Stoodfast.Physics.FermiDirac.lorenz_r2_tendsto_atBot",
+     "Stoodfast.Transport.ThermoelectricLimits.lorenz_impurity_nondegenerate"
+    ],
+    "kind": "derived",
+    "proved": "Both sides of the parametric definition derived for s = 3 (ionised-impurity scattering, r = 3/2); non-degenerate limit L -> 4 (k_B/e)^2. Non-degenerate limit in physical units, L -> 4 (k_B/e)^2.",
+    "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
+    "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); that real materials obey the model. (Metal limit: see sommerfeld.json.)"
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "short form in use",
+   "what": "the 2015 acoustic-phonon fit, refitted; off by up to 50% here",
+   "source": "Kim and co-authors, 2015"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "wrong",
+  "status": "accepted over the reviewer's objections, each refuted by computation or without a test",
+  "cross_check": "agrees with nullius/packs/lorenz_seebeck.py (lam = 2) to 1e-28 at 12 points (9 December 2026)",
+  "settled": null,
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/lorenz-impurity.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "eta": 2000
+   },
+   "value": 2.443e-08,
+   "tolerance": 0.0002,
+   "source": "Sommerfeld value of the Lorenz number, 2.443e-8 W Ohm/K^2 (Sommerfeld, Z. Phys. 47, 1, 1928)"
+  },
+  {
+   "at": {
+    "eta": -40
+   },
+   "value": 2.9703373020349468e-08,
+   "tolerance": 0.0001,
+   "source": "(r + 5/2)(k_B/e)^2 with r = 1.5 for tau ~ E^r, the non-degenerate Lorenz number (Goldsmid, Introduction to Thermoelectricity, 2010, ch. 3)"
+  }
+ ],
+ "defined_for": "the Lorenz number of a single parabolic band from its Seebeck coefficient",
+ "newness": "The limits and leading coefficients are in print; no Seebeck-based closed form was found in the sources checked on 8 December 2026.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "lorenz-seebeck",
+   "to_title": "Heat carried by electrons (Lorenz number)",
+   "kind": "formula",
+   "note": "the same relation with lam = 2"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "fermi-dirac-integrals",
+   "to_title": "Fermi-Dirac integrals F_j(eta)",
+   "kind": "piece",
+   "note": ""
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "brooks-herring-ionized-impurity-mobility",
+   "to_title": "Ionized-impurity mobility in a semiconductor (Brooks-Herring)",
+   "kind": "formula",
+   "note": "the same ionized-impurity scattering, used to weight thermal rather than charge transport"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "bardeen-rickayzen-tewordt-thermal-conductivity",
+   "to_title": "Electronic thermal conductivity of a superconductor (Bardeen–Rickayzen–Tewordt)",
+   "kind": "formula",
+   "note": "the same x^2*(-df/dx) thermal integral, here cut off below the gap"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "fermi-dirac-lorenz-number",
+   "to_title": "Lorenz number of a single parabolic band from Fermi-Dirac integrals",
+   "kind": "formula",
+   "note": "the same Fermi-Dirac ratio with the ionized-impurity scattering exponent (lam = 2 in this convention)"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "onsager-electronic-thermal-conductivity",
+   "to_title": "Onsager electronic thermal conductivity (open circuit) from the three transport integrals",
+   "kind": "formula",
+   "note": "the r = 3 (ionized-impurity scattering) case"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/lorenz-impurity.html",
+ "json": "https://stoodfast.com/formulas/lorenz-impurity.json",
+ "proven_error_bound": {
+  "proven": true,
+  "bound": 0.00058,
+  "range": {
+   "eta": [
+    -12,
+    150
+   ]
+  },
+  "covers": {
+   "S": [
+    5.6686521312251716e-06,
+    0.0013787734543098224
+   ]
+  },
+  "fixed": {},
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "certified": "2026-12-11",
+  "reason": null,
+  "pieces": 187,
+  "bound_text": "<= 0.058%",
+  "error_status": "proven",
+  "error_unit": "relative fraction (multiply by 100 for percent)"
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:6961d1c31c7f0c42a163a3f6443330a29d7681c620bf0f3e7ff8d88aabba5c4e",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/9)*(15*fermi(2, eta)*fermi(4, eta) - 16*fermi(3, eta)^2)*k_B^2/(fermi(2, eta)^2*e^2)",
+    "input:S": "k_B*((4/3)*fermi(3, eta)/fermi(2, eta) - eta)/e"
+   },
+   "latex": {
+    "target": "\\frac{\\left(15 \\mathcal{F}_{2}\\left(\\eta\\right) \\mathcal{F}_{4}\\left(\\eta\\right) - 16 {\\mathcal{F}_{3}\\left(\\eta\\right)}^{2}\\right) {k_{B}}^{2}}{9 {\\mathcal{F}_{2}\\left(\\eta\\right)}^{2} {e}^{2}}",
+    "input:S": "\\frac{k_{B} \\left(\\frac{4 \\mathcal{F}_{3}\\left(\\eta\\right)}{3 \\mathcal{F}_{2}\\left(\\eta\\right)} - \\eta\\right)}{e}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mrow><mn>15</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>2</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>4</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mn>16</mn><mo>&#x2062;</mo><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>3</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><msub><mi>k</mi><mi>B</mi></msub><mn>2</mn></msup></mrow><mrow><mn>9</mn><mo>&#x2062;</mo><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>2</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>e</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>",
+    "input:S": "<math display=\"block\"><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mn>4</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>3</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>2</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow></mrow><mrow><mi>e</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(e, eta, k_B):\n    return (mp.mpf(1)/9 * ((mp.mpf(-16) * mp.power(mp.re(-mp.gamma(mp.mpf(3) + 1) * mp.polylog(mp.mpf(3) + 1, -mp.exp(eta))), mp.mpf(2))) + (mp.mpf(15) * mp.re(-mp.gamma(mp.mpf(2) + 1) * mp.polylog(mp.mpf(2) + 1, -mp.exp(eta))) * mp.re(-mp.gamma(mp.mpf(4) + 1) * mp.polylog(mp.mpf(4) + 1, -mp.exp(eta))))) * mp.power(mp.re(-mp.gamma(mp.mpf(2) + 1) * mp.polylog(mp.mpf(2) + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.power(e, mp.mpf(-2)) * mp.power(k_B, mp.mpf(2)))\n",
+    "input:S": "def f(e, eta, k_B):\n    return (k_B * ((mp.mpf(-1) * eta) + (mp.mpf(4)/3 * mp.power(mp.re(-mp.gamma(mp.mpf(2) + 1) * mp.polylog(mp.mpf(2) + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.re(-mp.gamma(mp.mpf(3) + 1) * mp.polylog(mp.mpf(3) + 1, -mp.exp(eta))))) * mp.power(e, mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "S": {
+     "unit": "kg*m**2/(s**3*A*K)",
+     "meaning": "Seebeck coefficient (magnitude)"
+    },
+    "eta": {
+     "unit": "1",
+     "meaning": "parameter",
+     "range": [
+      -12,
+      150
+     ]
+    }
+   },
+   "constants": [
+    "k_B",
+    "e"
+   ],
+   "functions": {
+    "fermi": "fermi(j, eta) = integral from 0 to oo of x^j / (1 + exp(x - eta)) dx (the complete Fermi-Dirac integral, without the 1/Gamma(j+1) normalisation)"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.0007281285450977e-47
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "eta": "-12.0"
+     },
+     "inputs": {
+      "S": "0.00137877345430982245656326313578"
+     },
+     "value": "0.0000000297033673171197407485566789705"
+    },
+    {
+     "at": {
+      "eta": "-3.473684210526315"
+     },
+     "inputs": {
+      "S": "0.000644694656360023819743339020584"
+     },
+     "value": "0.0000000296749714347002450664733933843"
+    },
+    {
+     "at": {
+      "eta": "5.05263157894737"
+     },
+     "inputs": {
+      "S": "0.000143099313085502101156695354934"
+     },
+     "value": "0.0000000258760068781274780649419874277"
+    },
+    {
+     "at": {
+      "eta": "13.578947368421055"
+     },
+     "inputs": {
+      "S": "0.0000609362955732848801474516586846"
+     },
+     "value": "0.0000000246887020194802985199615523586"
+    },
+    {
+     "at": {
+      "eta": "22.10526315789474"
+     },
+     "inputs": {
+      "S": "0.0000380685950476448094274812701211"
+     },
+     "value": "0.0000000245285676575180071573491812925"
+    },
+    {
+     "at": {
+      "eta": "30.631578947368425"
+     },
+     "inputs": {
+      "S": "0.0000276112151236105456932659139233"
+     },
+     "value": "0.0000000244814156651981912586474763321"
+    },
+    {
+     "at": {
+      "eta": "39.15789473684211"
+     },
+     "inputs": {
+      "S": "0.0000216455894839455217656302172139"
+     },
+     "value": "0.0000000244614892177593811393014658028"
+    },
+    {
+     "at": {
+      "eta": "47.684210526315795"
+     },
+     "inputs": {
+      "S": "0.0000177949117893451589333432685796"
+     },
+     "value": "0.0000000244512516496790475560105899943"
+    },
+    {
+     "at": {
+      "eta": "56.21052631578948"
+     },
+     "inputs": {
+      "S": "0.0000151054309883399101769295657121"
+     },
+     "value": "0.0000000244453067143283819117690968637"
+    },
+    {
+     "at": {
+      "eta": "64.73684210526316"
+     },
+     "inputs": {
+      "S": "0.000013121291477006802877037598311"
+     },
+     "value": "0.0000000244415515249755345938644517587"
+    },
+    {
+     "at": {
+      "eta": "73.26315789473685"
+     },
+     "inputs": {
+      "S": "0.0000115974275920805553994129324736"
+     },
+     "value": "0.0000000244390292304851803038459552781"
+    },
+    {
+     "at": {
+      "eta": "81.78947368421053"
+     },
+     "inputs": {
+      "S": "0.0000103904380255752966237435033112"
+     },
+     "value": "0.0000000244372537610051863240977546997"
+    },
+    {
+     "at": {
+      "eta": "90.31578947368422"
+     },
+     "inputs": {
+      "S": "0.00000941085200788594552749869100929"
+     },
+     "value": "0.0000000244359569479779729274645705293"
+    },
+    {
+     "at": {
+      "eta": "98.8421052631579"
+     },
+     "inputs": {
+      "S": "0.00000859996789090483833593047159195"
+     },
+     "value": "0.000000024434981011148624085286705576"
+    },
+    {
+     "at": {
+      "eta": "107.36842105263159"
+     },
+     "inputs": {
+      "S": "0.00000791767897420929361759855582747"
+     },
+     "value": "0.0000000244342282030072801887041114337"
+    },
+    {
+     "at": {
+      "eta": "115.89473684210527"
+     },
+     "inputs": {
+      "S": "0.00000733565357993733960757771257364"
+     },
+     "value": "0.0000000244336353481134662703084978656"
+    },
+    {
+     "at": {
+      "eta": "124.42105263157896"
+     },
+     "inputs": {
+      "S": "0.00000683331059420418199449575887262"
+     },
+     "value": "0.0000000244331601442722009560805565146"
+    },
+    {
+     "at": {
+      "eta": "132.94736842105266"
+     },
+     "inputs": {
+      "S": "0.00000639533950989641628461356558145"
+     },
+     "value": "0.0000000244327734021634939914283959089"
+    },
+    {
+     "at": {
+      "eta": "141.47368421052633"
+     },
+     "inputs": {
+      "S": "0.00000601011517925285544111027134109"
+     },
+     "value": "0.0000000244324544537139857714545987771"
+    },
+    {
+     "at": {
+      "eta": "150.0"
+     },
+     "inputs": {
+      "S": "0.00000566865213122517173669795970554"
+     },
+     "value": "0.0000000244321883323613155279618823544"
+    }
+   ]
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:2c69e8aa0c028baa130c6beba8666b50317319d68dd219d069f9b48b3ba69583",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(4 + ((1/15)*S^2*e^2/k_B^2 + (1/3)*pi^2 + (16/225)*S^4*e^4/(pi^2*k_B^4) - (4 + (347/15552)*exp(2*(4 - S*e/k_B))/((1 + (701/2776)*exp(4 - S*e/k_B))) - (1/8)*exp(4 - S*e/k_B)))/((1 + (sinh(S*e/k_B)/3.16)^(23/5))) + (347/15552)*exp(2*(4 - S*e/k_B))/((1 + (701/2776)*exp(4 - S*e/k_B))) - (1/8)*exp(4 - S*e/k_B))*k_B^2/e^2"
+   },
+   "latex": {
+    "target": "\\frac{\\left(4 + \\frac{\\left(\\frac{{S}^{2} {e}^{2}}{15 {k_{B}}^{2}} + \\frac{{\\pi}^{2}}{3} + \\frac{16 {S}^{4} {e}^{4}}{225 {\\pi}^{2} {k_{B}}^{4}} - \\left(4 + \\frac{347 \\mathrm{e}^{2 \\left(4 - \\frac{S e}{k_{B}}\\right)}}{15552 \\left(1 + \\frac{701 \\mathrm{e}^{4 - \\frac{S e}{k_{B}}}}{2776}\\right)} - \\frac{\\mathrm{e}^{4 - \\frac{S e}{k_{B}}}}{8}\\right)\\right)}{\\left(1 + {\\left(\\frac{\\sinh\\left(\\frac{S e}{k_{B}}\\right)}{3.16}\\right)}^{\\frac{23}{5}}\\right)} + \\frac{347 \\mathrm{e}^{2 \\left(4 - \\frac{S e}{k_{B}}\\right)}}{15552 \\left(1 + \\frac{701 \\mathrm{e}^{4 - \\frac{S e}{k_{B}}}}{2776}\\right)} - \\frac{\\mathrm{e}^{4 - \\frac{S e}{k_{B}}}}{8}\\right) {k_{B}}^{2}}{{e}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn>4</mn><mo>+</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mi>S</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>e</mi><mn>2</mn></msup></mrow><mrow><mn>15</mn><mo>&#x2062;</mo><msup><msub><mi>k</mi><mi>B</mi></msub><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>&#x3C0;</mi><mn>2</mn></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>16</mn><mo>&#x2062;</mo><msup><mi>S</mi><mn>4</mn></msup><mo>&#x2062;</mo><msup><mi>e</mi><mn>4</mn></msup></mrow><mrow><mn>225</mn><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><msub><mi>k</mi><mi>B</mi></msub><mn>4</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mrow><mo>(</mo><mrow><mn>4</mn><mo>+</mo><mfrac><mrow><mn>347</mn><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>4</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow><mrow><mn>15552</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mn>701</mn><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>4</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow><mrow><mn>2776</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>4</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow><mrow><mn>8</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo>(</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">sinh</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mn>3.16</mn></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>23</mn><mn>5</mn></mfrac></msup></mrow><mo>)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>347</mn><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>4</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow><mrow><mn>15552</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mn>701</mn><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>4</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow><mrow><mn>2776</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>4</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow><mrow><mn>8</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><msub><mi>k</mi><mi>B</mi></msub><mn>2</mn></msup></mrow><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(S, e, k_B):\n    return ((mp.mpf(4) + (((mp.mpf(-1) * (mp.mpf(4) + (mp.mpf(-1)/8 * mp.exp((mp.mpf(4) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1)))))) + (mp.mpf(347)/15552 * mp.power((mp.mpf(1) + (mp.mpf(701)/2776 * mp.exp((mp.mpf(4) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1))))))), mp.mpf(-1)) * mp.exp((mp.mpf(2) * (mp.mpf(4) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1))))))))) + (mp.mpf(1)/15 * mp.power(S, mp.mpf(2)) * mp.power(e, mp.mpf(2)) * mp.power(k_B, mp.mpf(-2))) + (mp.mpf(1)/3 * mp.power(mp.pi, mp.mpf(2))) + (mp.mpf(16)/225 * mp.power(mp.pi, mp.mpf(-2)) * mp.power(S, mp.mpf(4)) * mp.power(e, mp.mpf(4)) * mp.power(k_B, mp.mpf(-4)))) * mp.power((mp.mpf(1) + mp.power((mp.power(mp.mpf(79)/25, mp.mpf(-1)) * mp.sinh((S * e * mp.power(k_B, mp.mpf(-1))))), mp.mpf(23)/5)), mp.mpf(-1))) + (mp.mpf(-1)/8 * mp.exp((mp.mpf(4) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1)))))) + (mp.mpf(347)/15552 * mp.power((mp.mpf(1) + (mp.mpf(701)/2776 * mp.exp((mp.mpf(4) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1))))))), mp.mpf(-1)) * mp.exp((mp.mpf(2) * (mp.mpf(4) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1)))))))) * mp.power(e, mp.mpf(-2)) * mp.power(k_B, mp.mpf(2)))\n"
+   },
+   "symbols": {
+    "S": {
+     "unit": "kg*m**2/(s**3*A*K)",
+     "meaning": "Seebeck coefficient (magnitude)"
+    }
+   },
+   "constants": [
+    "e",
+    "k_B"
+   ],
+   "functions": {
+    "exp": "exp",
+    "sinh": "sinh"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 3.260196251154911e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "S": "0.00137877345430982245656326313578"
+     },
+     "value": "0.0000000297033673171197407485566748509",
+     "exact": "0.0000000297033673171197407485566789705"
+    },
+    {
+     "at": {
+      "S": "0.000644694656360023819743339020584"
+     },
+     "value": "0.0000000296749714330961231005603163764",
+     "exact": "0.0000000296749714347002450664733933843"
+    },
+    {
+     "at": {
+      "S": "0.000143099313085502101156695354934"
+     },
+     "value": "0.0000000258814437973553617829220700079",
+     "exact": "0.0000000258760068781274780649419874277"
+    },
+    {
+     "at": {
+      "S": "0.0000609362955732848801474516586846"
+     },
+     "value": "0.0000000246841651857806956769268562321",
+     "exact": "0.0000000246887020194802985199615523586"
+    },
+    {
+     "at": {
+      "S": "0.0000380685950476448094274812701211"
+     },
+     "value": "0.0000000245277840618105797308757627925",
+     "exact": "0.0000000245285676575180071573491812925"
+    },
+    {
+     "at": {
+      "S": "0.0000276112151236105456932659139233"
+     },
+     "value": "0.0000000244812048581850378564288254545",
+     "exact": "0.0000000244814156651981912586474763321"
+    },
+    {
+     "at": {
+      "S": "0.0000216455894839455217656302172139"
+     },
+     "value": "0.0000000244614138223785799438746729524",
+     "exact": "0.0000000244614892177593811393014658028"
+    },
+    {
+     "at": {
+      "S": "0.0000177949117893451589333432685796"
+     },
+     "value": "0.0000000244512191767540973869011189483",
+     "exact": "0.0000000244512516496790475560105899943"
+    },
+    {
+     "at": {
+      "S": "0.0000151054309883399101769295657121"
+     },
+     "value": "0.0000000244452907930301667764106516083",
+     "exact": "0.0000000244453067143283819117690968637"
+    },
+    {
+     "at": {
+      "S": "0.000013121291477006802877037598311"
+     },
+     "value": "0.0000000244415429387739514782756597636",
+     "exact": "0.0000000244415515249755345938644517587"
+    },
+    {
+     "at": {
+      "S": "0.0000115974275920805553994129324736"
+     },
+     "value": "0.0000000244390242499615093582734207711",
+     "exact": "0.0000000244390292304851803038459552781"
+    },
+    {
+     "at": {
+      "S": "0.0000103904380255752966237435033112"
+     },
+     "value": "0.0000000244372507009043283875210805807",
+     "exact": "0.0000000244372537610051863240977546997"
+    },
+    {
+     "at": {
+      "S": "0.00000941085200788594552749869100929"
+     },
+     "value": "0.0000000244359549781974657958018958491",
+     "exact": "0.0000000244359569479779729274645705293"
+    },
+    {
+     "at": {
+      "S": "0.00000859996789090483833593047159195"
+     },
+     "value": "0.0000000244349796935051140951330595336",
+     "exact": "0.000000024434981011148624085286705576"
+    },
+    {
+     "at": {
+      "S": "0.00000791767897420929361759855582747"
+     },
+     "value": "0.000000024434227292678187905830243936",
+     "exact": "0.0000000244342282030072801887041114337"
+    },
+    {
+     "at": {
+      "S": "0.00000733565357993733960757771257364"
+     },
+     "value": "0.0000000244336347016600241828105867545",
+     "exact": "0.0000000244336353481134662703084978656"
+    },
+    {
+     "at": {
+      "S": "0.00000683331059420418199449575887262"
+     },
+     "value": "0.0000000244331596742009764089675261065",
+     "exact": "0.0000000244331601442722009560805565146"
+    },
+    {
+     "at": {
+      "S": "0.00000639533950989641628461356558145"
+     },
+     "value": "0.0000000244327730532265909055440700836",
+     "exact": "0.0000000244327734021634939914283959089"
+    },
+    {
+     "at": {
+      "S": "0.00000601011517925285544111027134109"
+     },
+     "value": "0.0000000244324541899602846055310485378",
+     "exact": "0.0000000244324544537139857714545987771"
+    },
+    {
+     "at": {
+      "S": "0.00000566865213122517173669795970554"
+     },
+     "value": "0.0000000244321881297717053887243404701",
+     "exact": "0.0000000244321883323613155279618823544"
+    }
+   ]
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/lorenz-impurity.json"
+ },
+ "accuracy": {
+  "status": "proven",
+  "value": 0.00058,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.058%",
+  "range": "|S| 5.67–1,379 µV/K",
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/certified/lorenz-impurity.json",
+  "applies_to": "most_exact_formula",
+  "measured_value": 0.0005620462933926262,
+  "measured_percent_text": "0.056%",
+  "independent_review": "wrong"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "lorenz-impurity",
+  "permanent_url": "https://stoodfast.com/formulas/lorenz-impurity.html",
+  "json": "https://stoodfast.com/formulas/lorenz-impurity.json",
+  "fingerprint": "nff1:6961d1c31c7f0c42a163a3f6443330a29d7681c620bf0f3e7ff8d88aabba5c4e",
+  "most_exact_formula_fingerprint": "a7b6e8b1e0dabc0b4fcfe6fe3829dc86da81137703f0837735d1e0795858fa6e",
+  "record_version": "0c22c22cee4e019a",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "L": {
+    "role": "output",
+    "unit": "kg**2*m**4/(s**6*A**2*K**2)",
+    "ucum": "kg2.m4.s-6.A-2.K-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/V2-PER-K2"
+   },
+   "S": {
+    "role": "input",
+    "unit": "kg*m**2/(s**3*A*K)",
+    "ucum": "kg.m2.s-3.A-1.K-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/V-PER-K"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   },
+   "e": {
+    "name": "elementary charge",
+    "codata_name": "elementary charge",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?e",
+    "wikidata": "http://www.wikidata.org/entity/Q2101",
+    "wikipedia": "https://en.wikipedia.org/wiki/Elementary_charge"
+   }
+  },
+  "functions": {
+   "fermi": {
+    "dlmf": "https://dlmf.nist.gov/25.12",
+    "dlmf_title": "Polylogarithms (Fermi-Dirac integrals are in part iii; DLMF's F_s carries a 1/Gamma(s+1) factor that this library's fermi(j, eta) does not)"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Heat carried by electrons, ionised-impurity scattering.\" Stoodfast formula library, formula lorenz-impurity, record version 0c22c22cee4e019a, 2026-12-11. https://stoodfast.com/formulas/lorenz-impurity.html",
+  "bibtex": "https://stoodfast.com/formulas/lorenz-impurity.bib",
+  "csl_json": "https://stoodfast.com/formulas/lorenz-impurity.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "L",
+  "unit": "kg**2*m**4/(s**6*A**2*K**2)",
+  "meaning": "Lorenz number"
+ }
+}

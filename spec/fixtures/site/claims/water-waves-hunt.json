@@ -1,0 +1,316 @@
+{
+ "id": "water-waves-hunt",
+ "kind": "proven error bound",
+ "name": "(kh)^2 = y^2 + y/(1 + sum_(n=1..6) d_n y^n), y = k0h, d = 0.6666666667, 0.3555555556, 0.1…",
+ "url": "https://stoodfast.com/claims/water-waves-hunt.json",
+ "page": "https://stoodfast.com/claims/water-waves-hunt.html",
+ "formula": "(kh)^2 = y^2 + y/(1 + sum_(n=1..6) d_n y^n), y = k0h, d = 0.6666666667, 0.3555555556, 0.1608465608, 0.0632098765, 0.0217540484, 0.0065407983; and the fitted '5th order' form (kh)^2 = y (y + 1/(1 + 0.6522 y + 0.4622 y^2 + 0.0864 y^4 + 0.0675 y^5))",
+ "exact_reference": "kh tanh(kh) = k0h, as above",
+ "citation": "J. N. Hunt, 'Direct solution of wave dispersion equation', J. Waterway Port Coastal Ocean Div. ASCE 105(WW4), 457-459 (1979)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.001856,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.1856%",
+  "range": "as for Fenton-McKee",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "results": [
+  {
+   "name": "(kh)^2 = y^2 + y/(1 + sum_(n=1..6) d_n y^n), y = k0h, d = 0.6666666667, 0.3555555556, 0.1…",
+   "range": "as for Fenton-McKee",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.001856,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.1856%",
+    "range": "as for Fenton-McKee",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   },
+   "error_at_least": 0.0018549084411837206,
+   "worst_point": {
+    "k0h": 2.4821807635758435,
+    "h/L0": 0.3950513381707107
+   },
+   "claim_quoted": "The maximum errors in the Hunt1 and Hunt2 formulae are around 0.1 % and 0.01% respectively.",
+   "verdict": "original wording not found"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "This expression is a remarkably accurate approximation to Eq. 14 over all wave lengths.",
+   "source": "Fenton and McKee 1990, p. 508, about the six-coefficient form they reprint as Eq. 23 (original); no figure"
+  },
+  {
+   "wording": "The maximum errors in the Hunt1 and Hunt2 formulae are around 0.1 % and 0.01% respectively.",
+   "source": "Yamaguchi and Nonaka 2007 (a MEASURED statement, about the fitted 5th-order form 'Hunt1' and a 9th-order form 'Hunt2'); measured -0.070% to +0.078% for Hunt1",
+   "claimed_error": 0.001
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "remarkably accurate over all wave lengths (Fenton and McKee), six coefficients",
+   "verdict": "no error claimed: proven errors supplied",
+   "why": "on L between 0.1855% and 0.1856% (at k0h = 2.482); on k between 0.1858% and 0.186%"
+  },
+  {
+   "claim": "around 0.1% (Yamaguchi and Nonaka), fitted 5th-order form",
+   "verdict": "claim holds",
+   "why": "on L between 0.07844% and 0.07848%"
+  }
+ ],
+ "verdict": "original wording not found",
+ "original_wording": "NOT FOUND: Hunt 1979 (ASCE) could not be read; coefficients taken from the two reprints named. The 9th-order form is not tested: its reprinted 5-decimal coefficients (0.35550 for 16/45 = 0.35556) look mistyped.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "water-wave-dispersion",
+  "title": "Speed of water waves at any depth",
+  "page": "https://stoodfast.com/formulas/water-wave-dispersion.html",
+  "json": "https://stoodfast.com/formulas/water-wave-dispersion.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "all depths",
+  "proven_range": "as for Fenton-McKee",
+  "results": {
+   "six coefficients (Fenton-McKee reprint)": {
+    "on_wavelength_L": {
+     "proven_upper_bound": 0.001856,
+     "proven_upper_bound_pct": "0.1856%",
+     "witness_lower_bound": 0.0018549084411837206,
+     "witness_lower_bound_pct": "0.1855%",
+     "witness_point": {
+      "k0h": 2.4821807635758435,
+      "h/L0": 0.3950513381707107
+     },
+     "box_bound": 0.001856,
+     "lemma_bounds": [
+      5.000000000386111e-11,
+      3.1136647701961176e-09
+     ]
+    },
+    "on_wavenumber_k": {
+     "proven_upper_bound": 0.00186,
+     "proven_upper_bound_pct": "0.186%",
+     "witness_lower_bound": 0.0018583555205254636,
+     "witness_lower_bound_pct": "0.1858%",
+     "witness_point": {
+      "k0h": 2.4821807635758435,
+      "h/L0": 0.3950513381707107
+     },
+     "box_bound": 0.00186,
+     "lemma_bounds": [
+      5.000000000136111e-11,
+      3.113664779891026e-09
+     ]
+    },
+    "lemma_bounds": {
+     "small": {
+      "range": "0 < k0h <= 1e-10",
+      "on_k": 5.000000000136111e-11,
+      "on_L": 5.000000000386111e-11
+     },
+     "large": {
+      "range": "k0h >= 30",
+      "on_k": 3.113664779891026e-09,
+      "on_L": 3.1136647701961176e-09
+     }
+    }
+   },
+   "fitted 5th order (Yamaguchi-Nonaka reprint)": {
+    "on_wavelength_L": {
+     "proven_upper_bound": 0.0007848,
+     "proven_upper_bound_pct": "0.07848%",
+     "witness_lower_bound": 0.0007843945753221488,
+     "witness_lower_bound_pct": "0.07844%",
+     "witness_point": {
+      "k0h": 1.8098641384750969,
+      "h/L0": 0.28804882396306625
+     },
+     "box_bound": 0.0007848,
+     "lemma_bounds": [
+      4.999999999625e-11,
+      9.742768098783565e-09
+     ]
+    },
+    "on_wavenumber_k": {
+     "proven_upper_bound": 0.0007842,
+     "proven_upper_bound_pct": "0.07842%",
+     "witness_lower_bound": 0.0007837797827123421,
+     "witness_lower_bound_pct": "0.07838%",
+     "witness_point": {
+      "k0h": 1.8098641384750969,
+      "h/L0": 0.28804882396306625
+     },
+     "box_bound": 0.0007842,
+     "lemma_bounds": [
+      4.999999999875e-11,
+      9.742768193705096e-09
+     ]
+    },
+    "lemma_bounds": {
+     "small": {
+      "range": "0 < k0h <= 1e-10",
+      "on_k": 4.999999999875e-11,
+      "on_L": 4.999999999625e-11
+     },
+     "large": {
+      "range": "k0h >= 30",
+      "on_k": 9.742768193705096e-09,
+      "on_L": 9.742768098783565e-09
+     }
+    }
+   }
+  },
+  "proven_upper_bound": 0.001856,
+  "proven_upper_bound_pct": "0.1856%",
+  "witness_lower_bound": 0.0018549084411837206,
+  "witness_lower_bound_pct": "0.1855%",
+  "witness_point": {
+   "k0h": 2.4821807635758435,
+   "h/L0": 0.3950513381707107
+  },
+  "box_bound": 0.001856,
+  "lemma_bounds": [
+   5.000000000386111e-11,
+   3.1136647701961176e-09
+  ],
+  "lemmas": [
+   {
+    "range": "0 < k0h <= 1e-10",
+    "statement": "Exact: kh^2 = k0h (kh coth kh) and 1 <= x coth x <= 1 + x^2/3, so kh/sqrt(k0h) is in [1, (1 - k0h/3)^(-1/2)]. Fenton-McKee: kh/sqrt(k0h) = (t coth t)^(2/3), t = k0h^(3/4), in [1, (1 + t^2/3)^(2/3)]. Hunt: (kh)^2/k0h = k0h + 1/D, D = 1 + sum d_n k0h^n increasing (d_n >= 0). Guo: kh/sqrt(k0h) = (s/(1 - e^-s))^(1/m), s = k0h^(m/2), with 1 <= s/(1 - e^-s) <= 1 + s. The ratio of the two enclosures bounds the error (nullius.published2b.dispersion_end_lemmas)."
+   },
+   {
+    "range": "k0h >= 30",
+    "statement": "Exact: kh = k0h coth(kh) with kh > k0h, so kh/k0h is in [1, coth Y]. Each formula divided by k0h decreases to 1: Fenton-McKee coth(k0h^(3/4))^(2/3), Hunt sqrt(1 + 1/(k0h D)), Guo (1 - exp(-k0h^(m/2)))^(-1/m); so it lies in [1, its value at Y]."
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.001856,
+    "largest_enclosed_error": 0.0018558724576882243,
+    "boxes": 1356,
+    "error_at_least": 0.0018549084411837206,
+    "witness": {
+     "y": 2.4821807635758435
+    },
+    "box": {
+     "y": [
+      1e-10,
+      30.0
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 0.2,
+    "attempts": [
+     {
+      "bound": 0.001856,
+      "proven": true
+     }
+    ],
+    "label": "hunt6 on L, k0h 1e-10-30",
+    "wall_seconds": 0.2
+   },
+   {
+    "proven": true,
+    "bound": 0.00186,
+    "largest_enclosed_error": 0.0018598322480468381,
+    "boxes": 824,
+    "error_at_least": 0.0018583555205254636,
+    "witness": {
+     "y": 2.4821807635758435
+    },
+    "box": {
+     "y": [
+      1e-10,
+      30.0
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.00186,
+      "proven": true
+     }
+    ],
+    "label": "hunt6 on k, k0h 1e-10-30",
+    "wall_seconds": 0.1
+   },
+   {
+    "proven": true,
+    "bound": 0.0007848,
+    "largest_enclosed_error": 0.0007847964295756279,
+    "boxes": 1572,
+    "error_at_least": 0.0007843945753221488,
+    "witness": {
+     "y": 1.8098641384750969
+    },
+    "box": {
+     "y": [
+      1e-10,
+      30.0
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 0.2,
+    "attempts": [
+     {
+      "bound": 0.0007848,
+      "proven": true
+     }
+    ],
+    "label": "hunt5 on L, k0h 1e-10-30",
+    "wall_seconds": 0.2
+   },
+   {
+    "proven": true,
+    "bound": 0.0007842,
+    "largest_enclosed_error": 0.0007841665175253729,
+    "boxes": 1401,
+    "error_at_least": 0.0007837797827123421,
+    "witness": {
+     "y": 1.8098641384750969
+    },
+    "box": {
+     "y": [
+      1e-10,
+      30.0
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 0.2,
+    "attempts": [
+     {
+      "bound": 0.0007842,
+      "proven": true
+     }
+    ],
+    "label": "hunt5 on k, k0h 1e-10-30",
+    "wall_seconds": 0.2
+   }
+  ],
+  "batch": "2b"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

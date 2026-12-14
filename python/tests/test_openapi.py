@@ -89,6 +89,26 @@ def test_catalogue_graph_claims_and_summary_match_their_schemas(lib):
         validator(STATIC, "PureFile").validate(pure)
 
 
+def test_the_sites_small_index_files_and_claims_match_their_schemas(lib):
+    site = FIXTURES / "site"
+    validator(STATIC, "Lookup").validate(json.loads((site / "formulas/lookup.json").read_text()))
+    validator(STATIC, "ClaimsIndex").validate(json.loads((site / "claims/index.json").read_text()))
+    checked = 0
+    for folder in ("aliases", "keywords", "symbols", "alpha", "fields"):
+        for path in sorted((site / "formulas" / folder).glob("*.json")):
+            if path.name == "index.json":
+                continue
+            validator(STATIC, "SplitFile").validate(json.loads(path.read_text()))
+            checked += 1
+    assert checked > 60
+    index, _about, _doc = lib._claims_index()
+    for cid in index:                                              # every audit in the library
+        claim, _ = lib._one_claim(cid)
+        errors = list(validator(STATIC, "Claim").iter_errors(claim))
+        assert not errors, (cid, [e.message[:160] for e in errors[:3]])
+    assert len(index) == 33
+
+
 def test_connector_document_is_generated_from_the_action_spec():
     spec = json.loads((ROOT / "spec/actions.json").read_text())
     assert sorted(CONNECTOR["paths"]) == sorted(f"/v1/{a['name']}" for a in spec["actions"])

@@ -1,0 +1,460 @@
+{
+ "id": "hicks-dresselhaus-quantum-well-zt",
+ "title": "Best thermoelectric figure of merit of a 2D quantum well",
+ "computes": "the maximum over reduced chemical potential of the dimensionless figure of merit Z_2D*T of a two-dimensional quantum well with one parabolic subband and a constant relaxation time, as a function of the Hicks-Dresselhaus parameter B_2D, which is inversely proportional to the well width a",
+ "plain": "",
+ "fields": [
+  "thermoelectrics",
+  "materials",
+  "quantum"
+ ],
+ "exact_definition": {
+  "text": "ZT = (2*fermi(1, eta)/fermi(0, eta) - eta)^2*fermi(0, eta)*(2*(1 - 2*fermi(1, eta)/(1 + exp(-eta))/fermi(0, eta)^2)*fermi(0, eta) + (2*fermi(1, eta)/fermi(0, eta) - eta)/(1 + exp(-eta)))/((2*fermi(1, eta)/fermi(0, eta) - eta)*fermi(0, eta)*(-2*fermi(1, eta) + 4*fermi(1, eta)^2/(1 + exp(-eta))/fermi(0, eta)^2)), with B = 1/((2*fermi(1, eta)/fermi(0, eta) - eta)*fermi(0, eta)*(-2*fermi(1, eta) + 4*fermi(1, eta)^2/(1 + exp(-eta))/fermi(0, eta)^2)/(2*(1 - 2*fermi(1, eta)/(1 + exp(-eta))/fermi(0, eta)^2)*fermi(0, eta) + (2*fermi(1, eta)/fermi(0, eta) - eta)/(1 + exp(-eta))) - 3*fermi(2, eta) + 4*fermi(1, eta)^2/fermi(0, eta)), as eta runs over [-10, 0.5]",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/hicks-dresselhaus-quantum-well-zt.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Hicks-Dresselhaus 2D figure of merit at a given reduced chemical potential (constant relaxation time, one parabolic subband)",
+  "expression": "(2*fermi(1, eta)/fermi(0, eta) - eta)**2*fermi(0, eta)/(1/B + 3*fermi(2, eta) - 4*fermi(1, eta)**2/fermi(0, eta))",
+  "source": "L. D. Hicks and M. S. Dresselhaus, Phys. Rev. B 47, 12727 (1993)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "bulk antecedent",
+   "what": "material parameter (beta) controlling the optimum figure of merit of a parabolic-band semiconductor",
+   "source": "R. P. Chasmar and R. Stratton, J. Electron. Control 7, 52 (1959)"
+  },
+  {
+   "stage": "exact derivation",
+   "what": "2D quantum-well transport coefficients from Fermi integrals F0, F1, F2; the parameter B_2D proportional to 1/a; ZT maximised over the reduced chemical potential",
+   "source": "L. D. Hicks and M. S. Dresselhaus, Phys. Rev. B 47, 12727 (1993)"
+  },
+  {
+   "stage": "one-dimensional extension",
+   "what": "the same construction for quantum wires",
+   "source": "L. D. Hicks and M. S. Dresselhaus, Phys. Rev. B 47, 16631 (1993)"
+  },
+  {
+   "stage": "experimental test",
+   "what": "PbTe/Pb(1-x)Eu(x)Te multiple quantum wells showing enhanced power factor",
+   "source": "L. D. Hicks, T. C. Harman, X. Sun and M. S. Dresselhaus, Phys. Rev. B 53, R10493 (1996)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "minor issues",
+  "reference": "L. D. Hicks and M. S. Dresselhaus, Phys. Rev. B 47, 12727 (1993): for one parabolic subband and constant relaxation time, Z_2D*T=(2*F1/F0-eta)^2*F0/(1/B+3*F2-4*F1^2/F0) with unnormalized F_j(eta)=integral_0^inf x^j/(exp(x-eta)+1) dx and B_2D=(1/(2*pi*a))*(2*k_B*T/hbar^2)*sqrt(m_x*m_y)*k_B^2*T*mu_x/(e*kappa_l); the spec quantity is that expression maximized over eta. Nondegenerate limit ZT=W(4B)*(W(4B)+2)/2."
+ },
+ "published_values": [
+  {
+   "at": {
+    "eta": 0
+   },
+   "value": 0.40478,
+   "tolerance": 0.001,
+   "source": "Hand evaluation (not printed by Hicks and Dresselhaus) of the optimum condition at eta* = 0, using the published closed forms F0(0) = ln 2, F1(0) = pi^2/12 and F2(0) = (3/2)*zeta(3) of the complete Fermi-Dirac integrals (NIST DLMF ch. 25, polylogarithm at -1). The corresponding B is 0.12287. The ZT-vs-well-width values printed in Hicks & Dresselhaus 1993 for Bi2Te3 are to trace."
+  }
+ ],
+ "defined_for": "the maximum over reduced chemical potential of the dimensionless figure of merit Z_2D*T of a two-dimensional quantum well with one parabolic subband and a constant relaxation time, as a function of the Hicks-Dresselhaus parameter B_2D, which is inversely proportional to the well width a",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "thermoelectric-quality-factor-optimal-zt",
+   "to_title": "Peak zT and its optimal Fermi level from the quality factor B",
+   "kind": "formula",
+   "note": "the 3D analogue: ZT maximised over reduced chemical potential at a fixed quality factor B. In 2D, B also scales as 1/a"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "two-dimensional-fermi-gas-chemical-potential",
+   "to_title": "Chemical potential of a two-dimensional electron gas",
+   "kind": "formula",
+   "note": "2D carrier density n = sqrt(m_x*m_y)*k_B*T/(pi*hbar**2*a)*F0(eta), with F0 = ln(1+exp(eta))"
+  },
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "nondegenerate-seebeck-reduced-fermi-level",
+   "to_title": "Seebeck coefficient from the reduced Fermi level",
+   "kind": "formula",
+   "note": "in the thin-well limit the optimum is non-degenerate, where S = (k_B/e)*(2 - eta) in 2D"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "optimal-carrier-concentration",
+   "to_title": "Optimal carrier concentration for peak zT",
+   "kind": "formula",
+   "note": "the optimal eta* fixes the optimal sheet carrier density"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "lorenz-seebeck",
+   "to_title": "Heat carried by electrons (Lorenz number)",
+   "kind": "formula",
+   "note": "2D Lorenz number (k_B/e)**2*(3*F2/F0 - 4*F1**2/F0**2) enters the electronic thermal conductivity"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "engineering-figure-of-merit",
+   "to_title": "Engineering figure of merit (ZT)eng",
+   "kind": "formula",
+   "note": "ZT = S**2*sigma*T/(kappa_e + kappa_l)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "pisarenko",
+   "to_title": "Seebeck coefficient from carrier density (Pisarenko relation)",
+   "kind": "formula",
+   "note": "Seebeck coefficient against carrier density from Fermi integrals"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "two-dimensional-electron-gas-seebeck",
+   "to_title": "Seebeck coefficient of a 2D electron gas",
+   "kind": "formula",
+   "note": "the quantum-well ZT model uses this thermopower with r = 0"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-well-zt.html",
+ "json": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-well-zt.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:fded0a25b824c7848621e680d332c0cb3afeb5627f640e2773ebc4953814d040",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "((2*fermi(1, eta)/fermi(0, eta) - eta)/((1 + exp(-eta))) + 2*(1 - 2*fermi(1, eta)/(fermi(0, eta)^2*(1 + exp(-eta))))*fermi(0, eta))*(2*fermi(1, eta)/fermi(0, eta) - eta)/((4*fermi(1, eta)^2/(fermi(0, eta)^2*(1 + exp(-eta))) - 2*fermi(1, eta)))",
+    "input:B": "1/((2*fermi(1, eta)/fermi(0, eta) - eta)*(4*fermi(1, eta)^2/(fermi(0, eta)^2*(1 + exp(-eta))) - 2*fermi(1, eta))*fermi(0, eta)/(((2*fermi(1, eta)/fermi(0, eta) - eta)/((1 + exp(-eta))) + 2*(1 - 2*fermi(1, eta)/(fermi(0, eta)^2*(1 + exp(-eta))))*fermi(0, eta))) + 4*fermi(1, eta)^2/fermi(0, eta) - 3*fermi(2, eta))"
+   },
+   "latex": {
+    "target": "\\frac{\\left(\\frac{\\left(\\frac{2 \\mathcal{F}_{1}\\left(\\eta\\right)}{\\mathcal{F}_{0}\\left(\\eta\\right)} - \\eta\\right)}{\\left(1 + \\mathrm{e}^{-\\eta}\\right)} + 2 \\left(1 - \\frac{2 \\mathcal{F}_{1}\\left(\\eta\\right)}{{\\mathcal{F}_{0}\\left(\\eta\\right)}^{2} \\left(1 + \\mathrm{e}^{-\\eta}\\right)}\\right) \\mathcal{F}_{0}\\left(\\eta\\right)\\right) \\left(\\frac{2 \\mathcal{F}_{1}\\left(\\eta\\right)}{\\mathcal{F}_{0}\\left(\\eta\\right)} - \\eta\\right)}{\\left(\\frac{4 {\\mathcal{F}_{1}\\left(\\eta\\right)}^{2}}{{\\mathcal{F}_{0}\\left(\\eta\\right)}^{2} \\left(1 + \\mathrm{e}^{-\\eta}\\right)} - 2 \\mathcal{F}_{1}\\left(\\eta\\right)\\right)}",
+    "input:B": "\\frac{1}{\\left(\\frac{\\left(\\frac{2 \\mathcal{F}_{1}\\left(\\eta\\right)}{\\mathcal{F}_{0}\\left(\\eta\\right)} - \\eta\\right) \\left(\\frac{4 {\\mathcal{F}_{1}\\left(\\eta\\right)}^{2}}{{\\mathcal{F}_{0}\\left(\\eta\\right)}^{2} \\left(1 + \\mathrm{e}^{-\\eta}\\right)} - 2 \\mathcal{F}_{1}\\left(\\eta\\right)\\right) \\mathcal{F}_{0}\\left(\\eta\\right)}{\\left(\\frac{\\left(\\frac{2 \\mathcal{F}_{1}\\left(\\eta\\right)}{\\mathcal{F}_{0}\\left(\\eta\\right)} - \\eta\\right)}{\\left(1 + \\mathrm{e}^{-\\eta}\\right)} + 2 \\left(1 - \\frac{2 \\mathcal{F}_{1}\\left(\\eta\\right)}{{\\mathcal{F}_{0}\\left(\\eta\\right)}^{2} \\left(1 + \\mathrm{e}^{-\\eta}\\right)}\\right) \\mathcal{F}_{0}\\left(\\eta\\right)\\right)} + \\frac{4 {\\mathcal{F}_{1}\\left(\\eta\\right)}^{2}}{\\mathcal{F}_{0}\\left(\\eta\\right)} - 3 \\mathcal{F}_{2}\\left(\\eta\\right)\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>ZT</mi><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi></mrow></mrow></msup></mrow><mo>)</mo></mrow></mrow></mfrac><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi></mrow></mrow></msup></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mrow><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi></mrow></mrow></msup></mrow><mo>)</mo></mrow></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></math>",
+    "input:B": "<math display=\"block\"><mrow><mi>B</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mrow><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi></mrow></mrow></msup></mrow><mo>)</mo></mrow></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi></mrow></mrow></msup></mrow><mo>)</mo></mrow></mrow></mfrac><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi></mrow></mrow></msup></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>2</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(eta):\n    return (((((mp.mpf(-1) * eta) + (mp.mpf(2) * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))))) * mp.power((mp.mpf(1) + mp.exp((mp.mpf(-1) * eta))), mp.mpf(-1))) + (mp.mpf(2) * (mp.mpf(1) + (mp.mpf(-2) * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.power((mp.mpf(1) + mp.exp((mp.mpf(-1) * eta))), mp.mpf(-1)) * mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))))) * mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))))) * mp.power(((mp.mpf(-2) * mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta)))) + (mp.mpf(4) * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.power((mp.mpf(1) + mp.exp((mp.mpf(-1) * eta))), mp.mpf(-1)) * mp.power(mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))), mp.mpf(2)))), mp.mpf(-1)) * ((mp.mpf(-1) * eta) + (mp.mpf(2) * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))))))\n",
+    "input:B": "def f(eta):\n    return mp.power(((mp.power(((((mp.mpf(-1) * eta) + (mp.mpf(2) * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))))) * mp.power((mp.mpf(1) + mp.exp((mp.mpf(-1) * eta))), mp.mpf(-1))) + (mp.mpf(2) * (mp.mpf(1) + (mp.mpf(-2) * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.power((mp.mpf(1) + mp.exp((mp.mpf(-1) * eta))), mp.mpf(-1)) * mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))))) * mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))))), mp.mpf(-1)) * ((mp.mpf(-1) * eta) + (mp.mpf(2) * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))))) * ((mp.mpf(-2) * mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta)))) + (mp.mpf(4) * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.power((mp.mpf(1) + mp.exp((mp.mpf(-1) * eta))), mp.mpf(-1)) * mp.power(mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))), mp.mpf(2)))) * mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta)))) + (mp.mpf(-3) * mp.re(-mp.gamma(mp.mpf(2) + 1) * mp.polylog(mp.mpf(2) + 1, -mp.exp(eta)))) + (mp.mpf(4) * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.power(mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))), mp.mpf(2)))), mp.mpf(-1))\n"
+   },
+   "symbols": {
+    "B": {
+     "unit": "1",
+     "meaning": "Hicks-Dresselhaus quantum-well parameter B_2D = (1/(2*pi*a))*(2*k_B*T/hbar**2)*sqrt(m_x*m_y)*k_B**2*T*mu_x/(e*kappa_l), with a the well width, m_x and m_y the in-plane effective masses, mu_x the in-plane mobility and kappa_l the lattice thermal conductivity. B_2D is proportional to 1/a",
+     "range": [
+      0.02,
+      50000
+     ]
+    },
+    "eta": {
+     "unit": "1",
+     "meaning": "parameter",
+     "range": [
+      -10,
+      0.5
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "exp": "exp",
+    "fermi": "fermi(j, eta) = integral from 0 to oo of x^j / (1 + exp(x - eta)) dx (the complete Fermi-Dirac integral, without the 1/Gamma(j+1) normalisation)"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.36981638935951e-49
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "eta": "-10.0"
+     },
+     "inputs": {
+      "B": "55065.3520603534018657778050186"
+     },
+     "value": "59.9995687175566089373874397637"
+    },
+    {
+     "at": {
+      "eta": "-9.447368421052632"
+     },
+     "inputs": {
+      "B": "29935.1186340714806780869155542"
+     },
+     "value": "54.0730990771755351001138281194"
+    },
+    {
+     "at": {
+      "eta": "-8.894736842105264"
+     },
+     "inputs": {
+      "B": "16217.8536085319070407858936681"
+     },
+     "value": "48.4519262053944277241676189386"
+    },
+    {
+     "at": {
+      "eta": "-8.342105263157894"
+     },
+     "inputs": {
+      "B": "8752.33815119224221314711259271"
+     },
+     "value": "43.1360090666317238431911881"
+    },
+    {
+     "at": {
+      "eta": "-7.789473684210526"
+     },
+     "inputs": {
+      "B": "4702.64877036791444655916219581"
+     },
+     "value": "38.1252975039784018317683124003"
+    },
+    {
+     "at": {
+      "eta": "-7.2368421052631575"
+     },
+     "inputs": {
+      "B": "2514.01665501805629435150265745"
+     },
+     "value": "33.419736951704807438300980467"
+    },
+    {
+     "at": {
+      "eta": "-6.684210526315789"
+     },
+     "inputs": {
+      "B": "1336.15120859934406596351046147"
+     },
+     "value": "29.019282005782877353317150827"
+    },
+    {
+     "at": {
+      "eta": "-6.131578947368421"
+     },
+     "inputs": {
+      "B": "705.301866461244110714616533037"
+     },
+     "value": "24.9239270935500506713570481255"
+    },
+    {
+     "at": {
+      "eta": "-5.578947368421052"
+     },
+     "inputs": {
+      "B": "369.304784597886664261975073441"
+     },
+     "value": "21.1337680937294742486293983926"
+    },
+    {
+     "at": {
+      "eta": "-5.026315789473684"
+     },
+     "inputs": {
+      "B": "191.511715823012399762113102272"
+     },
+     "value": "17.6491167141513797921874560568"
+    },
+    {
+     "at": {
+      "eta": "-4.473684210526315"
+     },
+     "inputs": {
+      "B": "98.1561093596994288839188754965"
+     },
+     "value": "14.4706987075584226976172212975"
+    },
+    {
+     "at": {
+      "eta": "-3.921052631578947"
+     },
+     "inputs": {
+      "B": "49.5899137978877236331392281866"
+     },
+     "value": "11.5999721067601665002335677577"
+    },
+    {
+     "at": {
+      "eta": "-3.3684210526315788"
+     },
+     "inputs": {
+      "B": "24.6092920591251581900704728229"
+     },
+     "value": "9.03958494216536216334261439899"
+    },
+    {
+     "at": {
+      "eta": "-2.8157894736842097"
+     },
+     "inputs": {
+      "B": "11.9397870474805293209178195984"
+     },
+     "value": "6.79390746101957886868069684293"
+    },
+    {
+     "at": {
+      "eta": "-2.2631578947368416"
+     },
+     "inputs": {
+      "B": "5.62704039145226684318015025376"
+     },
+     "value": "4.86932557429695859447676572297"
+    },
+    {
+     "at": {
+      "eta": "-1.7105263157894726"
+     },
+     "inputs": {
+      "B": "2.55167318261609597671638304904"
+     },
+     "value": "3.27344205744047003631925983999"
+    },
+    {
+     "at": {
+      "eta": "-1.1578947368421044"
+     },
+     "inputs": {
+      "B": "1.09564470505386975639635576007"
+     },
+     "value": "2.01157884804266637268347401668"
+    },
+    {
+     "at": {
+      "eta": "-0.6052631578947363"
+     },
+     "inputs": {
+      "B": "0.430463081273272273993243355002"
+     },
+     "value": "1.07900839579043106596840050654"
+    },
+    {
+     "at": {
+      "eta": "-0.05263157894736814"
+     },
+     "inputs": {
+      "B": "0.139595170846912938827830062716"
+     },
+     "value": "0.45045366014686471655248009939"
+    },
+    {
+     "at": {
+      "eta": "0.5"
+     },
+     "inputs": {
+      "B": "0.0191872743156374347994469452138"
+     },
+     "value": "0.0745997512232547060344181543455"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/hicks-dresselhaus-quantum-well-zt.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "B from 0.02 to 50000; eta from -10 to 0.5",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/hicks-dresselhaus-quantum-well-zt.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "L. D. Hicks and M. S. Dresselhaus, Effect of quantum-well structures on the thermoelectric figure of merit, Phys. Rev. B 47, 12727 (1993)",
+  "L. D. Hicks and M. S. Dresselhaus, Thermoelectric figure of merit of a one-dimensional conductor, Phys. Rev. B 47, 16631 (1993)",
+  "L. D. Hicks, T. C. Harman, X. Sun and M. S. Dresselhaus, Phys. Rev. B 53, R10493 (1996)",
+  "R. P. Chasmar and R. Stratton, J. Electron. Control 7, 52 (1959)",
+  "NIST Digital Library of Mathematical Functions, chapter 25 (Fermi-Dirac integrals and polylogarithms)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "hicks-dresselhaus-quantum-well-zt",
+  "permanent_url": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-well-zt.html",
+  "json": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-well-zt.json",
+  "fingerprint": "nff1:fded0a25b824c7848621e680d332c0cb3afeb5627f640e2773ebc4953814d040",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "1ad7cbdc9b16642f",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "ZT": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "B": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   },
+   "fermi": {
+    "dlmf": "https://dlmf.nist.gov/25.12",
+    "dlmf_title": "Polylogarithms (Fermi-Dirac integrals are in part iii; DLMF's F_s carries a 1/Gamma(s+1) factor that this library's fermi(j, eta) does not)"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Best thermoelectric figure of merit of a 2D quantum well.\" Stoodfast formula library, formula hicks-dresselhaus-quantum-well-zt, record version 1ad7cbdc9b16642f, 2026-12-10. https://stoodfast.com/formulas/hicks-dresselhaus-quantum-well-zt.html",
+  "bibtex": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-well-zt.bib",
+  "csl_json": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-well-zt.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "ZT",
+  "unit": "1",
+  "meaning": "maximum over reduced chemical potential of the 2D quantum-well figure of merit Z_2D*T"
+ }
+}

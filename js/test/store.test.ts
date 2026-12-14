@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { StoodfastError } from "../src/spec.ts";
-import { checkPath, Store } from "../src/store.ts";
+import { checkPath, parseSiteJson, Store } from "../src/store.ts";
 import { fakeSite, SITE } from "./helpers.ts";
 
 const codeOf = async (p: Promise<unknown>) => { try { await p; return "no error"; } catch (e) { return e instanceof StoodfastError ? e.code : "threw " + String(e); } };
@@ -13,13 +13,15 @@ test("paths outside the site layout are refused before any request", async () =>
   const site = fakeSite();
   const store = new Store({ fetch: site.fetch });
   for (const bad of ["../secret.json", "formulas/../../x.json", "/etc/passwd", "formulas//x.json", "formulas/x.html", "formulas/x.json?y=1",
-    "formulas/X.json", "http://evil.example/x.json", "formulas/a/b/c.json", "formulas/x.json\u0000", "formulas\\x.json", "", "formulas/.json", 5, null]) {
+    "formulas/X.json", "http://evil.example/x.json", "formulas/a/b/c.json", "formulas/x.json\u0000", "formulas\\x.json", "", "formulas/.json",
+    "formulas/aliases/../x.json", "formulas/x.1000.json", "claims/x.1.2.json", "formulas/a.b.json", 5, null]) {
     assert.throws(() => checkPath(bad), /not a Stoodfast document path/, String(bad));
     assert.equal(await codeOf(store.read(bad as string)), "invalid_input");
   }
   assert.equal(site.requests.length, 0);
   for (const good of ["llms.txt", "stoodfast.json", "formulas/catalog.json", "formulas/hall-factor.json", "formulas/pure/hall-factor.json",
-    "formulas/fields/atmospheric-physics.json", "published-claims.json", "published-claims/cooper-jacob.json"]) {
+    "formulas/fields/atmospheric-physics.json", "published-claims.json", "claims/cooper-jacob.json", "claims/index.json",
+    "formulas/aliases/ha.1.json", "formulas/keywords/fr.3.json", "formulas/symbols/r.json", "formulas/alpha/c.1.json", "formulas/hall-factor.bib"]) {
     assert.equal(checkPath(good), good);
   }
 });
@@ -53,7 +55,7 @@ test("a missing file is not_found, remembered, and tryJson gives nulls", async (
   const store = new Store({ fetch: site.fetch });
   assert.equal(await codeOf(store.read("formulas/never-existed.json")), "not_found");
   assert.deepEqual(await store.tryJson("formulas/never-existed.json"), [null, null]);
-  assert.deepEqual(await store.tryJson("formulas/aliases.json"), [null, null]);
+  assert.deepEqual(await store.tryJson("formulas/symbols.json"), [null, null]);
   assert.equal(site.requests.filter((p) => p === "formulas/never-existed.json").length, 1);
 });
 
@@ -91,4 +93,17 @@ test("only the query path is sent: no cookies, no credentials, no extra headers"
   assert.equal(seen[0].init?.redirect, "manual");
   assert.equal(seen[0].init?.method, undefined);
   assert.equal(seen[0].init?.body, undefined);
+});
+
+test("a site file with a bare Infinity or NaN is still read (as null), and strings are left alone", async () => {
+  assert.deepEqual(parseSiteJson('{"a": Infinity, "b": [-Infinity, NaN, 1], "c": "Infinity and NaN in \\"text\\" stay", "d": 1e3}'),
+    { a: null, b: [null, null, 1], c: 'Infinity and NaN in "text" stay', d: 1000 });
+  assert.throws(() => parseSiteJson("<html>Infinity</html>"));
+  assert.throws(() => parseSiteJson('{"a": }'));
+  // a real record on the site has carried this: it must be readable, and results must stay strict JSON
+  const site = fakeSite();
+  const store = new Store({ fetch: site.fetch });
+  const [record] = await store.readJson("formulas/seebeck-mass.json");
+  assert.equal(record.id, "seebeck-mass");
+  assert.doesNotThrow(() => JSON.parse(JSON.stringify(record)));
 });

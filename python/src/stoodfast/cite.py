@@ -49,6 +49,8 @@ def citation(record: dict, cit: dict, accuracy_quote: str = "", site_author: str
     fingerprint = cit.get("fingerprint") or ""
     lic = cit.get("license") or ""
     note_bits = [f"Formula record {rid}"]
+    if cit.get("record_version"):
+        note_bits.append(f"record version {cit['record_version']}")
     if fingerprint:
         note_bits.append(f"fingerprint {fingerprint}")
     if accuracy_quote:
@@ -71,6 +73,7 @@ def citation(record: dict, cit: dict, accuracy_quote: str = "", site_author: str
         f"}}"
     )
     plain = (f"{site_author}. \"{title}.\" Stoodfast formula library, record {rid}"
+             + (f", record version {cit['record_version']}" if cit.get("record_version") else "")
              + (f", fingerprint {fingerprint}" if fingerprint else "")
              + f". {page} (retrieved {_long_date(retrieved)})."
              + (f" Accuracy: {accuracy_quote}." if accuracy_quote else "")
@@ -86,4 +89,4 @@ def citation(record: dict, cit: dict, accuracy_quote: str = "", site_author: str
     return {"bibtex": bibtex, "plain": plain, "csl": {k: v for k, v in csl.items() if v is not None},
             "attribution": cit.get("attribution"), "license": lic or None, "license_url": cit.get("license_url"),
             "primary_sources": primary_sources(record),
-            "site_citation": record.get("citation") if isinstance(record.get("citation"), (dict, str)) else None}
+            "site_citation": next((record[k] for k in ("cite", "citation") if isinstance(record.get(k), (dict, str))), None)}

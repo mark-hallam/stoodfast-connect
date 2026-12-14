@@ -1,0 +1,431 @@
+{
+ "id": "achromatic-doublet-powers",
+ "title": "Element powers of a thin achromatic doublet",
+ "computes": "the optical power of the first (crown) element of a thin cemented or contacted doublet that brings the C (656.3 nm) and F (486.1 nm) focal lengths together for a given total power",
+ "plain": "",
+ "fields": [
+  "optics"
+ ],
+ "exact_definition": {
+  "text": "phi_1 = phi*V_1/(V_1 - V_2)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/optics/achromatic-doublet-powers.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "power of the second (flint) element",
+  "expression": "-phi*V_2/(V_1 - V_2)",
+  "source": "R. Kingslake and R. B. Johnson, Lens Design Fundamentals, 2nd ed., Academic Press (2010); W. J. Smith, Modern Optical Engineering, 4th ed., McGraw-Hill (2008)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "derived",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Optics/ParaxialImaging.lean",
+    "theorems": [
+     "Stoodfast.Fields.Optics.ParaxialImaging.achromat_crown_power",
+     "Stoodfast.Fields.Optics.ParaxialImaging.tendsto_achromat_dispersion_free"
+    ],
+    "kind": "derived",
+    "proved": "phi1 + phi2 = phi and phi1/V1 + phi2/V2 = 0 force phi1 = phi V1/(V1 - V2); phi1 -> phi as V1 -> infinity (a spec limit).",
+    "assumed": "Thin elements in contact; the achromatism condition for the C and F lines in terms of Abbe numbers.",
+    "not_proved": "The achromatism condition from the dispersion of each glass; secondary spectrum."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "first achromatic doublet",
+   "what": "crown and flint elements combined to cancel colour",
+   "source": "Chester Moor Hall (c. 1733), unpublished; John Dollond, patent and Phil. Trans. account (1758)"
+  },
+  {
+   "stage": "dispersion characterised by a single number",
+   "what": "Abbe number V = (n_d - 1)/(n_F - n_C) and the power split phi_1 = phi*V_1/(V_1 - V_2)",
+   "source": "Ernst Abbe, Jena glass work with Schott (1880s); exact primary reference: to trace"
+  },
+  {
+   "stage": "textbook form",
+   "what": "thin-lens achromat equations and secondary spectrum via partial dispersion",
+   "source": "Kingslake and Johnson, Lens Design Fundamentals (2010); Smith, Modern Optical Engineering (2008)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "minor issues",
+  "reference": "W. J. Smith, Modern Optical Engineering, 4th ed., McGraw-Hill (2008), ch. 12; R. Kingslake and R. B. Johnson, Lens Design Fundamentals, 2nd ed., Academic Press (2010), ch. 4."
+ },
+ "published_values": [
+  {
+   "at": {
+    "phi": 10,
+    "V_1": 64.17,
+    "V_2": 36.37
+   },
+   "value": 23.0827,
+   "tolerance": 0.0001,
+   "source": "Abbe numbers from the Schott optical glass catalogue (N-BK7 v_d = 64.17, F2 v_d = 36.37). A textbook worked example with these exact glasses and this value: to trace (candidate: Kingslake and Johnson, Lens Design Fundamentals, 2nd ed., ch. on achromats)"
+  }
+ ],
+ "defined_for": "the optical power of the first (crown) element of a thin cemented or contacted doublet that brings the C (656.3 nm) and F (486.1 nm) focal lengths together for a given total power",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "sellmeier-refractive-index",
+   "to_title": "Sellmeier dispersion equation",
+   "kind": "formula",
+   "note": "the full index curves n(lambda) behind V, the partial dispersions and the exact residual colour"
+  },
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "thick-lens-focal-length",
+   "to_title": "Focal length of a thick lens",
+   "kind": "formula",
+   "note": "the thin-element powers are the zero-thickness limit of each element's lensmaker power"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "prism-minimum-deviation",
+   "to_title": "Deviation of a ray through a prism",
+   "kind": "formula",
+   "note": "the achromatic prism pair cancels angular dispersion with the same V-weighted split"
+  },
+  {
+   "type": "used by",
+   "direction": "in",
+   "to": "lensmaker-equation",
+   "to_title": "Focal length of a thin lens in air",
+   "kind": "formula",
+   "note": "each thin element's power is (n - 1)*(curv_1 - curv_2)"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "thin-lens-conjugate-equation",
+   "to_title": "Image distance of a thin lens",
+   "kind": "formula",
+   "note": "a doublet's combined focal length is used as f in this equation"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/achromatic-doublet-powers.html",
+ "json": "https://stoodfast.com/formulas/achromatic-doublet-powers.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:3484b76c635d1622f9c9436ccd4fdf704ab1f91fe094567d1772f98e1c71eca6",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "V_1*phi/((V_1 - V_2))"
+   },
+   "latex": {
+    "target": "\\frac{V_{1} \\phi}{\\left(V_{1} - V_{2}\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>&phi;</mi><mi>1</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mi>1</mi></msub><mo>&#x2062;</mo><mi>&phi;</mi></mrow><mrow><mrow><mo>(</mo><mrow><msub><mi>V</mi><mi>1</mi></msub><mo>&#x2212;</mo><msub><mi>V</mi><mi>2</mi></msub></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(V_1, V_2, phi):\n    return (V_1 * phi * mp.power((V_1 + (mp.mpf(-1) * V_2)), mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "phi": {
+     "unit": "1/m",
+     "meaning": "total optical power of the doublet at the d line (1/focal length)",
+     "range": [
+      0.5,
+      50
+     ]
+    },
+    "V_1": {
+     "unit": "1",
+     "meaning": "Abbe number of the first glass, V = (n_d - 1)/(n_F - n_C) (crown)",
+     "range": [
+      50,
+      95
+     ]
+    },
+    "V_2": {
+     "unit": "1",
+     "meaning": "Abbe number of the second glass (flint)",
+     "range": [
+      17,
+      45
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.4954619029662817e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "phi": "0.5",
+      "V_1": "50.0",
+      "V_2": "17.0"
+     },
+     "value": "0.757575757575757575757575757576"
+    },
+    {
+     "at": {
+      "phi": "0.6371374928515668",
+      "V_1": "65.0",
+      "V_2": "26.333333333333336"
+     },
+     "value": "1.07105009574185812324234709166"
+    },
+    {
+     "at": {
+      "phi": "0.8118883695943608",
+      "V_1": "80.0",
+      "V_2": "35.66666666666667"
+     },
+     "value": "1.46506171956877159164839253032"
+    },
+    {
+     "at": {
+      "phi": "1.0345690405573948",
+      "V_1": "95.0",
+      "V_2": "45.0"
+     },
+     "value": "1.96568117705905021086465467306"
+    },
+    {
+     "at": {
+      "phi": "1.318325449365179",
+      "V_1": "50.0",
+      "V_2": "17.0"
+     },
+     "value": "1.99746280206845308518295772074"
+    },
+    {
+     "at": {
+      "phi": "1.6799091431418909",
+      "V_1": "65.0",
+      "V_2": "26.333333333333336"
+     },
+     "value": "2.8239851975230063962296732625"
+    },
+    {
+     "at": {
+      "phi": "2.1406661993596967",
+      "V_1": "80.0",
+      "V_2": "35.66666666666667"
+     },
+     "value": "3.86285629959644560123890885566"
+    },
+    {
+     "at": {
+      "phi": "2.7277973905842594",
+      "V_1": "95.0",
+      "V_2": "45.0"
+     },
+     "value": "5.18281504211009287352851515607"
+    },
+    {
+     "at": {
+      "phi": "3.4759639808878022",
+      "V_1": "50.0",
+      "V_2": "17.0"
+     },
+     "value": "5.266612092254245802040934381"
+    },
+    {
+     "at": {
+      "phi": "4.429333952050413",
+      "V_1": "65.0",
+      "V_2": "26.333333333333336"
+     },
+     "value": "7.44586310905026429208008156675"
+    },
+    {
+     "at": {
+      "phi": "5.644189458423444",
+      "V_1": "80.0",
+      "V_2": "35.66666666666667"
+     },
+     "value": "10.185003533997193259070027116"
+    },
+    {
+     "at": {
+      "phi": "7.192249441438314",
+      "V_1": "95.0",
+      "V_2": "45.0"
+     },
+     "value": "13.6652739387327962106155609945"
+    },
+    {
+     "at": {
+      "phi": "9.164903554162176",
+      "V_1": "50.0",
+      "V_2": "17.0"
+     },
+     "value": "13.8862175063063278654143769844"
+    },
+    {
+     "at": {
+      "phi": "11.678607345450605",
+      "V_1": "65.0",
+      "V_2": "26.333333333333336"
+     },
+     "value": "19.6321416583005863981259287378"
+    },
+    {
+     "at": {
+      "phi": "14.881757208156586",
+      "V_1": "80.0",
+      "V_2": "35.66666666666667"
+     },
+     "value": "26.854298721485570955750760815"
+    },
+    {
+     "at": {
+      "phi": "18.963450953661248",
+      "V_1": "95.0",
+      "V_2": "45.0"
+     },
+     "value": "36.0305568119563705664631925174"
+    },
+    {
+     "at": {
+      "phi": "24.164651192858756",
+      "V_1": "50.0",
+      "V_2": "17.0"
+     },
+     "value": "36.6131078679678117196365774637"
+    },
+    {
+     "at": {
+      "phi": "30.7924105533013",
+      "V_1": "65.0",
+      "V_2": "26.333333333333336"
+     },
+     "value": "51.7631039473599444341461657786"
+    },
+    {
+     "at": {
+      "phi": "39.23799851757305",
+      "V_1": "80.0",
+      "V_2": "35.66666666666667"
+     },
+     "value": "70.805410858778437876235019904"
+    },
+    {
+     "at": {
+      "phi": "50.0",
+      "V_1": "95.0",
+      "V_2": "45.0"
+     },
+     "value": "95.0"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/achromatic-doublet-powers.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "phi from 0.5 to 50; V_1 from 50 to 95; V_2 from 17 to 45",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/optics/achromatic-doublet-powers.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "R. Kingslake and R. B. Johnson, Lens Design Fundamentals, 2nd ed., Academic Press (2010)",
+  "W. J. Smith, Modern Optical Engineering, 4th ed., McGraw-Hill (2008)",
+  "SCHOTT AG, Optical Glass data sheets (N-BK7, F2)",
+  "J. Dollond, Phil. Trans. R. Soc. 50, 733 (1758): exact citation to trace"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "achromatic-doublet-powers",
+  "permanent_url": "https://stoodfast.com/formulas/achromatic-doublet-powers.html",
+  "json": "https://stoodfast.com/formulas/achromatic-doublet-powers.json",
+  "fingerprint": "nff1:3484b76c635d1622f9c9436ccd4fdf704ab1f91fe094567d1772f98e1c71eca6",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "bc905a206cfab259",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "phi_1": {
+    "role": "output",
+    "unit": "1/m",
+    "ucum": "m-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-M"
+   },
+   "phi": {
+    "role": "input",
+    "unit": "1/m",
+    "ucum": "m-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-M"
+   },
+   "V_1": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "V_2": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Element powers of a thin achromatic doublet.\" Stoodfast formula library, formula achromatic-doublet-powers, record version bc905a206cfab259, 2026-12-10. https://stoodfast.com/formulas/achromatic-doublet-powers.html",
+  "bibtex": "https://stoodfast.com/formulas/achromatic-doublet-powers.bib",
+  "csl_json": "https://stoodfast.com/formulas/achromatic-doublet-powers.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "phi_1",
+  "unit": "1/m",
+  "meaning": "optical power of the first element (the crown, higher Abbe number), at the d line"
+ }
+}

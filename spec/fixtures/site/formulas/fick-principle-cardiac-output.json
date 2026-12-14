@@ -1,0 +1,423 @@
+{
+ "id": "fick-principle-cardiac-output",
+ "title": "Fick principle cardiac output",
+ "computes": "steady pulmonary blood flow from whole-body oxygen uptake and the arterial minus mixed-venous oxygen-content difference",
+ "plain": "",
+ "fields": [
+  "biophysics",
+  "transport"
+ ],
+ "exact_definition": {
+  "text": "Q = VO2/(Ca - Cv)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/fick-principle-cardiac-output.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "direct Fick",
+  "expression": "VO2/(Ca - Cv)",
+  "source": "A. Fick, 1870; measured-uptake form used in right-heart catheterization",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "statement",
+   "what": "Steady blood flow equals uptake of a substance divided by its arteriovenous content difference; proposed for the ventricles, and not then measured in people because mixed venous blood could not be sampled.",
+   "source": "A. Fick, Ueber die Messung des Blutquantums in den Herzventrikeln, proceedings of the Physikalisch-Medizinische Gesellschaft zu Wuerzburg (1870), series and page to trace"
+  },
+  {
+   "stage": "human measurement",
+   "what": "Right-heart catheterization supplied mixed venous blood, so the quotient could be evaluated in people.",
+   "source": "A. Cournand and co-authors, Journal of Clinical Investigation (1945), volume and pages to trace"
+  },
+  {
+   "stage": "assumed uptake",
+   "what": "When uptake is not measured, laboratories still divide an assumed VO2 by the measured content difference.",
+   "source": "C. G. LaFarge and O. S. Miettinen, Cardiovascular Research (1970), pages to trace"
+  }
+ ],
+ "checked": {
+  "author": "cursor-cli (grok-4.7-medium)",
+  "reviewer": "claude-cli (claude-fable-5-2)",
+  "review": "minor issues",
+  "reference": "Q = VO2/(CaO2 - CvO2). A. Fick, Sitzungsber. Phys.-Med. Ges. Wuerzburg (1870) p. 16; Cournand et al., J Clin Invest 24:106-116 (1945); Guyton and Hall, Textbook of Medical Physiology, cardiac output chapter (oxygen Fick principle: 200 mL/min / (200 - 160 mL/L) = 5 L/min)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "VO2": 4.166666666666667e-06,
+    "Ca": 0.2,
+    "Cv": 0.15
+   },
+   "value": 8.333333333333334e-05,
+   "tolerance": 1e-06,
+   "source": "A. C. Guyton and J. E. Hall, Textbook of Medical Physiology, worked Fick example: uptake 250 mL/min, arterial 200 mL/L, mixed venous 150 mL/L, stated output 5 L/min (edition and page to trace)"
+  }
+ ],
+ "defined_for": "steady pulmonary blood flow from whole-body oxygen uptake and the arterial minus mixed-venous oxygen-content difference",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "shares",
+   "direction": "in",
+   "to": "alveolar-gas-equation",
+   "to_title": "Alveolar gas equation",
+   "kind": "formula",
+   "note": "RQ is carbon dioxide output divided by the oxygen uptake of the Fick principle"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "adair-hemoglobin-oxygen-saturation",
+   "to_title": "Oxygen saturation of hemoglobin from four stepwise binding constants (Adair equation)",
+   "kind": "formula",
+   "note": "Each content is hemoglobin capacity times saturation plus dissolved oxygen; the bound part follows the Adair isotherm."
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "krogh-cylinder-oxygen-profile",
+   "to_title": "Oxygen pressure around a capillary (Krogh cylinder)",
+   "kind": "formula",
+   "note": "Whole-body uptake in this quotient is the integral of the capillary extraction whose radial piece is the Krogh cylinder."
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "pennes-bioheat-perfused-tissue-temperature",
+   "to_title": "Steady temperature in blood-perfused tissue (Pennes bioheat equation)",
+   "kind": "formula",
+   "note": "Pennes carries heat as perfusion times an arteriovenous temperature difference, the thermal analogue of this oxygen balance."
+  },
+  {
+   "type": "namesake",
+   "direction": "out",
+   "to": "fick-erfc-carburization-depth",
+   "to_title": "Case depth in carburizing from the error-function profile",
+   "kind": "formula",
+   "note": "Both trace to Adolf Fick: diffusion in 1855, this steady convective balance in 1870."
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "roughton-forster-diffusing-capacity",
+   "to_title": "Roughton-Forster diffusing capacity of the lung",
+   "kind": "formula",
+   "note": "another whole-organ gas-exchange relation of respiratory physiology"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/fick-principle-cardiac-output.html",
+ "json": "https://stoodfast.com/formulas/fick-principle-cardiac-output.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:39365daa69d2030ff24cc4d34b790c30ed8742e99be8f29244043d938e5d568a",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "VO2/((Ca - Cv))"
+   },
+   "latex": {
+    "target": "\\frac{\\mathrm{VO2}}{\\left(\\mathrm{Ca} - \\mathrm{Cv}\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><mi>VO2</mi></mrow><mrow><mrow><mo>(</mo><mrow><mi>Ca</mi><mo>&#x2212;</mo><mi>Cv</mi></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(Ca, Cv, VO2):\n    return (VO2 * mp.power((Ca + (mp.mpf(-1) * Cv)), mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "VO2": {
+     "unit": "m**3/s",
+     "meaning": "oxygen uptake, gas volume on the same reference state as the contents",
+     "range": [
+      1e-06,
+      0.0001
+     ]
+    },
+    "Ca": {
+     "unit": "m**3/m**3",
+     "meaning": "arterial oxygen content (volume of oxygen per volume of blood)",
+     "range": [
+      0.16,
+      0.23
+     ]
+    },
+    "Cv": {
+     "unit": "m**3/m**3",
+     "meaning": "mixed venous oxygen content (volume of oxygen per volume of blood)",
+     "range": [
+      0.02,
+      0.15
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.8145378636071298e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "VO2": "1e-06",
+      "Ca": "0.16",
+      "Cv": "0.02"
+     },
+     "value": "0.00000714285714285714238522450081546"
+    },
+    {
+     "at": {
+      "VO2": "1.2742749857031348e-06",
+      "Ca": "0.18333333333333335",
+      "Cv": "0.06333333333333334"
+     },
+     "value": "0.0000106189582141927889459285636908"
+    },
+    {
+     "at": {
+      "VO2": "1.6237767391887209e-06",
+      "Ca": "0.20666666666666667",
+      "Cv": "0.10666666666666667"
+     },
+     "value": "0.0000162377673918872100980421640571"
+    },
+    {
+     "at": {
+      "VO2": "2.06913808111479e-06",
+      "Ca": "0.23",
+      "Cv": "0.15"
+     },
+     "value": "0.0000258642260139348712475676812435"
+    },
+    {
+     "at": {
+      "VO2": "2.6366508987303555e-06",
+      "Ca": "0.16",
+      "Cv": "0.02"
+     },
+     "value": "0.0000188332207052168246027932902387"
+    },
+    {
+     "at": {
+      "VO2": "3.359818286283781e-06",
+      "Ca": "0.18333333333333335",
+      "Cv": "0.06333333333333334"
+     },
+     "value": "0.0000279984857190315067911662347334"
+    },
+    {
+     "at": {
+      "VO2": "4.281332398719396e-06",
+      "Ca": "0.20666666666666667",
+      "Cv": "0.10666666666666667"
+     },
+     "value": "0.0000428133239871939643643702761317"
+    },
+    {
+     "at": {
+      "VO2": "5.455594781168514e-06",
+      "Ca": "0.23",
+      "Cv": "0.15"
+     },
+     "value": "0.000068194934764606413876906652473"
+    },
+    {
+     "at": {
+      "VO2": "6.951927961775606e-06",
+      "Ca": "0.16",
+      "Cv": "0.02"
+     },
+     "value": "0.0000496566282983971818709372996248"
+    },
+    {
+     "at": {
+      "VO2": "8.858667904100832e-06",
+      "Ca": "0.18333333333333335",
+      "Cv": "0.06333333333333334"
+     },
+     "value": "0.0000738222325341735914988136575181"
+    },
+    {
+     "at": {
+      "VO2": "1.1288378916846883e-05",
+      "Ca": "0.20666666666666667",
+      "Cv": "0.10666666666666667"
+     },
+     "value": "0.000112883789168468843421179598358"
+    },
+    {
+     "at": {
+      "VO2": "1.438449888287663e-05",
+      "Ca": "0.23",
+      "Cv": "0.15"
+     },
+     "value": "0.000179806236035957829853514373894"
+    },
+    {
+     "at": {
+      "VO2": "1.8329807108324375e-05",
+      "Ca": "0.16",
+      "Cv": "0.02"
+     },
+     "value": "0.000130927193630888389067854269401"
+    },
+    {
+     "at": {
+      "VO2": "2.3357214690901213e-05",
+      "Ca": "0.18333333333333335",
+      "Cv": "0.06333333333333334"
+     },
+     "value": "0.00019464345575751009195782325298"
+    },
+    {
+     "at": {
+      "VO2": "2.9763514416313192e-05",
+      "Ca": "0.20666666666666667",
+      "Cv": "0.10666666666666667"
+     },
+     "value": "0.000297635144163131949504996972816"
+    },
+    {
+     "at": {
+      "VO2": "3.792690190732254e-05",
+      "Ca": "0.23",
+      "Cv": "0.15"
+     },
+     "value": "0.000474086273841531620903684083026"
+    },
+    {
+     "at": {
+      "VO2": "4.8329302385717524e-05",
+      "Ca": "0.16",
+      "Cv": "0.02"
+     },
+     "value": "0.000345209302755125162187441628403"
+    },
+    {
+     "at": {
+      "VO2": "6.158482110660255e-05",
+      "Ca": "0.18333333333333335",
+      "Cv": "0.06333333333333334"
+     },
+     "value": "0.000513206842555021209769099949856"
+    },
+    {
+     "at": {
+      "VO2": "7.847599703514606e-05",
+      "Ca": "0.20666666666666667",
+      "Cv": "0.10666666666666667"
+     },
+     "value": "0.000784759970351460705726695828277"
+    },
+    {
+     "at": {
+      "VO2": "0.0001",
+      "Ca": "0.23",
+      "Cv": "0.15"
+     },
+     "value": "0.00124999999999999981704088339307"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/fick-principle-cardiac-output.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "VO2 from 1e-06 to 0.0001; Ca from 0.16 to 0.23; Cv from 0.02 to 0.15",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/fick-principle-cardiac-output.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "A. Fick, Ueber die Messung des Blutquantums in den Herzventrikeln (1870), bibliographic details to trace",
+  "A. Cournand and co-authors, Journal of Clinical Investigation (1945), volume and pages to trace",
+  "A. C. Guyton and J. E. Hall, Textbook of Medical Physiology, Fick worked example stating 5 L/min (edition and page to trace)",
+  "C. G. LaFarge and O. S. Miettinen, Cardiovascular Research (1970), pages to trace"
+ ],
+ "date_modified": "2026-12-14",
+ "identifier": {
+  "id": "fick-principle-cardiac-output",
+  "permanent_url": "https://stoodfast.com/formulas/fick-principle-cardiac-output.html",
+  "json": "https://stoodfast.com/formulas/fick-principle-cardiac-output.json",
+  "fingerprint": "nff1:39365daa69d2030ff24cc4d34b790c30ed8742e99be8f29244043d938e5d568a",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "01bb3e335c7c38aa",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "Q": {
+    "role": "output",
+    "unit": "m**3/s",
+    "ucum": "m3.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M3-PER-SEC"
+   },
+   "VO2": {
+    "role": "input",
+    "unit": "m**3/s",
+    "ucum": "m3.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M3-PER-SEC"
+   },
+   "Ca": {
+    "role": "input",
+    "unit": "m**3/m**3",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "Cv": {
+    "role": "input",
+    "unit": "m**3/m**3",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Fick principle cardiac output.\" Stoodfast formula library, formula fick-principle-cardiac-output, record version 01bb3e335c7c38aa, 2026-12-14. https://stoodfast.com/formulas/fick-principle-cardiac-output.html",
+  "bibtex": "https://stoodfast.com/formulas/fick-principle-cardiac-output.bib",
+  "csl_json": "https://stoodfast.com/formulas/fick-principle-cardiac-output.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "Q",
+  "unit": "m**3/s",
+  "meaning": "pulmonary blood volume flow (cardiac output when the two circulations are equal)"
+ }
+}

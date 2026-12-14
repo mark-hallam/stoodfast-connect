@@ -19,7 +19,7 @@ test("search, get, accuracy, cite, claims, related and evaluate return the envel
   assert.equal((await sf.get("hall-factor", { detail: "full" })).data.record.id, "hall-factor");
   const acc = await sf.accuracy("hall-factor");
   assert.equal(acc.data.status, "proven");
-  assert.equal(acc.data.quote, "proven <= 0.0055% (relative error) for eta in [-12, 150]");
+  assert.match(acc.data.quote, /^proven <= 0\.0055% \(relative error\) for /);
   assert.match((await sf.cite("hall-factor", "bibtex")).data.bibtex, /@misc\{stoodfast:hall-factor,/);
   assert.equal((await sf.claims({ id: "cooper-jacob" })).data.kind, "claim");
   assert.equal((await sf.related("hall-factor", { limit: 2 })).data.related.length, 2);

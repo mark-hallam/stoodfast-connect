@@ -1,0 +1,180 @@
+{
+ "id": "thomas-fermi-slope",
+ "kind": "certified constant",
+ "name": "y'(0) of y'' = y^(3/2)/sqrt(x), y(0) = 1, y(oo) = 0",
+ "url": "https://stoodfast.com/claims/thomas-fermi-slope.json",
+ "page": "https://stoodfast.com/claims/thomas-fermi-slope.html",
+ "formula": "y'(0) of y'' = y^(3/2)/sqrt(x), y(0) = 1, y(oo) = 0",
+ "exact_reference": "Two-sided validated shooting: from slope lo the solution is proven to reach 0 (y > 0, y' < 0 and y'^2 > 2 y^(5/2)/sqrt(x) at some x: it then crosses zero), from slope hi it is proven to turn up (y > 0, y' > 0). Comparison: solutions are ordered by their slope while positive, and the Thomas-Fermi solution is positive and decreasing to 0, so lo < y'(0) < hi. Start: y and y' at x0 = 1e-14 enclosed from the integral equation y = 1 + B x + integral (x - s) s^(-1/2) y^(3/2) ds; then validated Taylor steps (order 36, 320-bit balls) for the system (x, y, y').",
+ "citation": null,
+ "accuracy": {
+  "status": "proven",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": null,
+  "range": null,
+  "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
+  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "results": [
+  {
+   "name": "y'(0) of y'' = y^(3/2)/sqrt(x), y(0) = 1, y(oo) = 0",
+   "certified_value": "(-1.5880710226113753128, -1.5880710226113753126)",
+   "printed_values": [
+    {
+     "printed": "-1.588071",
+     "source": "Kobayashi et al. 1955 (as tabulated by Amore, Boyd and Fernandez 2014)",
+     "check": "correct to the digits printed"
+    },
+    {
+     "printed": "-1.5880710226",
+     "source": "MacLeod 1992 (as listed by Parand et al. 2016)",
+     "check": "correct to the digits printed"
+    },
+    {
+     "printed": "-1.5880710226113753127186845",
+     "source": "Boyd 2013 (as tabulated by Amore, Boyd and Fernandez 2014)",
+     "check": "consistent with the proven bracket (more digits printed than proven here)"
+    },
+    {
+     "printed": "-1.588071022611375312718684",
+     "source": "Amore, Boyd and Fernandez 2014, arXiv:1205.1704, Table 1 (original)",
+     "check": "consistent with the proven bracket (more digits printed than proven here)"
+    },
+    {
+     "printed": "-1.588071022611374",
+     "source": "Tavassoli Kajan 2013 (as listed by Parand et al. 2016)",
+     "check": "wrong in the digits printed"
+    },
+    {
+     "printed": "-1.588071034",
+     "source": "Oulne 2011 (as listed by Parand et al. 2016)",
+     "check": "wrong in the digits printed"
+    },
+    {
+     "printed": "-1.5880659888022421",
+     "source": "Marinca and Herisanu 2011, as quoted by Parand et al. 2016, arXiv:1606.07615",
+     "check": "wrong in the digits printed"
+    },
+    {
+     "printed": "-1.58794357",
+     "source": "Zhu et al. 2012 (as listed by Parand et al. 2016)",
+     "check": "wrong in the digits printed"
+    },
+    {
+     "printed": "-1.586494973",
+     "source": "Khan and Xu 2007 (as listed by Parand et al. 2016)",
+     "check": "wrong in the digits printed"
+    },
+    {
+     "printed": "-1.5881",
+     "source": "Epele et al. 1999 (as listed by Parand et al. 2016)",
+     "check": "correct to the digits printed"
+    }
+   ],
+   "verdict": "the value -1.5880659888 is proven wrong from the 6th significant digit; the many-digit values of Boyd and of Amore, Boyd and Fernandez agree with the proven 19 digits",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": null,
+    "unit": "relative fraction",
+    "percent_text": null,
+    "range": null,
+    "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
+    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   }
+  }
+ ],
+ "claims_quoted": [],
+ "verdicts": [],
+ "verdict": "the value -1.5880659888 is proven wrong from the 6th significant digit; the many-digit values of Boyd and of Amore, Boyd and Fernandez agree with the proven 19 digits",
+ "original_wording": null,
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "thomas-fermi-atom-total-energy",
+  "title": "Thomas–Fermi total energy of a neutral atom",
+  "page": "https://stoodfast.com/formulas/thomas-fermi-atom-total-energy.html",
+  "json": "https://stoodfast.com/formulas/thomas-fermi-atom-total-energy.json"
+ },
+ "relation": "the constant phi'(0) in this formula, certified to many digits",
+ "entry": {
+  "kind": "certified constant",
+  "enclosure": "(-1.5880710226113753128, -1.5880710226113753126)",
+  "shooting": {
+   "lo": "-1.5880710226113753128",
+   "hi": "-1.5880710226113753126",
+   "lo_outcome": {
+    "outcome": "cross",
+    "x": 1248.7056040737536,
+    "steps": 5416
+   },
+   "hi_outcome": {
+    "outcome": "up",
+    "x": 1390.7056040737536,
+    "steps": 5984
+   },
+   "proven": true
+  },
+  "printed_values": [
+   {
+    "printed": "-1.588071",
+    "source": "Kobayashi et al. 1955 (as tabulated by Amore, Boyd and Fernandez 2014)",
+    "check": "correct to the digits printed"
+   },
+   {
+    "printed": "-1.5880710226",
+    "source": "MacLeod 1992 (as listed by Parand et al. 2016)",
+    "check": "correct to the digits printed"
+   },
+   {
+    "printed": "-1.5880710226113753127186845",
+    "source": "Boyd 2013 (as tabulated by Amore, Boyd and Fernandez 2014)",
+    "check": "consistent with the proven bracket (more digits printed than proven here)"
+   },
+   {
+    "printed": "-1.588071022611375312718684",
+    "source": "Amore, Boyd and Fernandez 2014, arXiv:1205.1704, Table 1 (original)",
+    "check": "consistent with the proven bracket (more digits printed than proven here)"
+   },
+   {
+    "printed": "-1.588071022611374",
+    "source": "Tavassoli Kajan 2013 (as listed by Parand et al. 2016)",
+    "check": "wrong in the digits printed"
+   },
+   {
+    "printed": "-1.588071034",
+    "source": "Oulne 2011 (as listed by Parand et al. 2016)",
+    "check": "wrong in the digits printed"
+   },
+   {
+    "printed": "-1.5880659888022421",
+    "source": "Marinca and Herisanu 2011, as quoted by Parand et al. 2016, arXiv:1606.07615",
+    "check": "wrong in the digits printed"
+   },
+   {
+    "printed": "-1.58794357",
+    "source": "Zhu et al. 2012 (as listed by Parand et al. 2016)",
+    "check": "wrong in the digits printed"
+   },
+   {
+    "printed": "-1.586494973",
+    "source": "Khan and Xu 2007 (as listed by Parand et al. 2016)",
+    "check": "wrong in the digits printed"
+   },
+   {
+    "printed": "-1.5881",
+    "source": "Epele et al. 1999 (as listed by Parand et al. 2016)",
+    "check": "correct to the digits printed"
+   }
+  ],
+  "wall_seconds": 16.1,
+  "batch": "3"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

@@ -1,0 +1,450 @@
+{
+ "id": "blackbody-band-emission-fraction",
+ "title": "Blackbody fractional emission in a wavelength band",
+ "computes": "the fraction of a blackbody's total emitted power that lies at wavelengths from 0 up to lam, at temperature T (a function of the product lam*T only)",
+ "plain": "",
+ "fields": [
+  "thermodynamics",
+  "optics",
+  "astrophysics"
+ ],
+ "exact_definition": {
+  "text": "F = 15/pi^4*integral(t^3/(exp(t)-1), t, h*c/(lam*k_B*T), oo)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermodynamics/blackbody-band-emission-fraction.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Exponential series (exact; a few terms suffice for x = h*c/(lam*k_B*T) above about 2)",
+  "expression": "15/pi**4*Sum(exp(-n*h*c/(lam*k_B*T))/n*((h*c/(lam*k_B*T))**3 + 3*(h*c/(lam*k_B*T))**2/n + 6*(h*c/(lam*k_B*T))/n**2 + 6/n**3), (n, 1, oo))",
+  "source": "Chang and Rhee, Int. Commun. Heat Mass Transfer 11, 451 (1984); also given in Siegel and Howell, Thermal Radiation Heat Transfer",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "exact derivation",
+   "what": "Planck's spectral distribution integrated over wavelength from 0 to lam and divided by the Stefan-Boltzmann total; the result depends only on lam*T",
+   "source": "Planck, 1901"
+  },
+  {
+   "stage": "tabulation",
+   "what": "tables of the blackbody radiation function against lam*T for engineering use",
+   "source": "Dunkle, Trans. ASME 76, 549 (1954)"
+  },
+  {
+   "stage": "series form",
+   "what": "the rapidly converging exponential series used in computer codes",
+   "source": "Chang and Rhee, 1984"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-fable-5-2)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "correct",
+  "reference": "F. P. Incropera and D. P. DeWitt, Fundamentals of Heat and Mass Transfer, Ch. 12 (Table 12.1); R. Siegel and J. R. Howell, Thermal Radiation Heat Transfer; R. V. Dunkle, Trans. ASME 76, 549 (1954)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "lam": 2e-06,
+    "T": 1000
+   },
+   "value": 0.066728,
+   "tolerance": 0.0003,
+   "source": "Incropera and DeWitt, Fundamentals of Heat and Mass Transfer, table of blackbody radiation functions, row lam*T = 2000 um*K (Table 12.1 in the 6th edition; table number in other editions to trace). The table was computed with C2 = 14388 um*K, slightly different from the current h*c/k_B, hence the tolerance."
+  },
+  {
+   "at": {
+    "lam": 4e-06,
+    "T": 1000
+   },
+   "value": 0.480877,
+   "tolerance": 0.0001,
+   "source": "Incropera and DeWitt, same table, row lam*T = 4000 um*K"
+  },
+  {
+   "at": {
+    "lam": 6e-06,
+    "T": 1000
+   },
+   "value": 0.737818,
+   "tolerance": 0.0001,
+   "source": "Incropera and DeWitt, same table, row lam*T = 6000 um*K"
+  }
+ ],
+ "defined_for": "the fraction of a blackbody's total emitted power that lies at wavelengths from 0 up to lam, at temperature T (a function of the product lam*T only)",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "planck-brightness-temperature",
+   "to_title": "Planck brightness temperature from specific intensity",
+   "kind": "formula",
+   "note": "both come from the same Planck spectral law"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "wien-displacement-peak-wavelength",
+   "to_title": "Wien displacement law",
+   "kind": "formula",
+   "note": "the band fraction integrates the same per-wavelength spectral radiance"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "blackbody",
+   "to_title": "Glow of a hot object",
+   "kind": "formula",
+   "note": "the integrand is the Planck spectral law; F is its cumulative integral normalised by sigma_SB*T^4"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "debye-heat-capacity",
+   "to_title": "Debye heat capacity of a solid",
+   "kind": "formula",
+   "note": "both are incomplete Bose-Einstein integrals of the kind t^n/(exp(t)-1); the full integral of t^3/(exp(t)-1) is pi^4/15"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "maxwell-boltzmann-speed-fraction",
+   "to_title": "Fraction of gas molecules faster than a given speed",
+   "kind": "formula",
+   "note": "a cumulative fraction of a thermal distribution below a cut-off"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "concentric-cylinders-radiation-exchange",
+   "to_title": "Grey radiation exchange between long concentric cylinders",
+   "kind": "formula",
+   "note": "the grey assumption replaces band-by-band exchange; band fractions are needed for non-grey surfaces"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "rosseland-radiative-conductivity",
+   "to_title": "Rosseland radiative conductivity of an optically thick medium",
+   "kind": "formula",
+   "note": "both integrate Planck-type x^n/(exp(x)-1) kernels"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/blackbody-band-emission-fraction.html",
+ "json": "https://stoodfast.com/formulas/blackbody-band-emission-fraction.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:fee7074ec958105f686d5e3e854f1ba47cac71abb76d4b2df5e72d7db71b7985",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "15*integral(_b1^3/((exp(_b1) - 1)), _b1, c*h/(T*k_B*lam), oo)/pi^4"
+   },
+   "latex": {
+    "target": "\\frac{15 \\int_{\\frac{c h}{T k_{B} \\mathrm{lam}}}^{\\infty} \\frac{{u_{1}}^{3}}{\\left(\\mathrm{e}^{u_{1}} - 1\\right)} \\, du_{1}}{{\\pi}^{4}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mn>15</mn><mo>&#x2062;</mo><mrow><msubsup><mo>&#x222B;</mo><mfrac><mrow><mi>c</mi><mo>&#x2062;</mo><mi>h</mi></mrow><mrow><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mi>lam</mi></mrow></mfrac><mi>&#x221E;</mi></msubsup><mfrac><mrow><msup><msub><mi>u</mi><mn>1</mn></msub><mn>3</mn></msup></mrow><mrow><mrow><mo>(</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>1</mn></msub></msup><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></mfrac><mo>d</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mrow><msup><mi>&#x3C0;</mi><mn>4</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, c, h, k_B, lam):\n    return (mp.mpf(15) * mp.power(mp.pi, mp.mpf(-4)) * mp.quad(lambda _b1: (mp.power((mp.mpf(-1) + mp.exp(_b1)), mp.mpf(-1)) * mp.power(_b1, mp.mpf(3))), [(c * h * mp.power(T, mp.mpf(-1)) * mp.power(k_B, mp.mpf(-1)) * mp.power(lam, mp.mpf(-1))), mp.inf]))\n"
+   },
+   "symbols": {
+    "lam": {
+     "unit": "m",
+     "meaning": "upper wavelength of the band (the band runs from 0 to lam)",
+     "range": [
+      1e-06,
+      2e-05
+     ]
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "absolute temperature of the blackbody",
+     "range": [
+      1000,
+      6000
+     ]
+    }
+   },
+   "constants": [
+    "h",
+    "c",
+    "k_B"
+   ],
+   "functions": {
+    "exp": "exp",
+    "integral": "integral(f, t, a, b): the integral of f over t from a to b"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 8.13705628468466e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "lam": "1e-06",
+      "T": "1000.0"
+     },
+     "value": "0.000320769784044889553166369613919"
+    },
+    {
+     "at": {
+      "lam": "1.1707799137227806e-06",
+      "T": "1817.12059283214"
+     },
+     "value": "0.0878070898367892193487855381341"
+    },
+    {
+     "at": {
+      "lam": "1.3707256063767185e-06",
+      "T": "3301.9272488946244"
+     },
+     "value": "0.568252042121849192359499347846"
+    },
+    {
+     "at": {
+      "lam": "1.6048180071713404e-06",
+      "T": "6000.0"
+     },
+     "value": "0.906080144485261587522808113495"
+    },
+    {
+     "at": {
+      "lam": "1.8788886879768226e-06",
+      "T": "1000.0"
+     },
+     "value": "0.0492543106356934537038371625178"
+    },
+    {
+     "at": {
+      "lam": "2.1997651360042126e-06",
+      "T": "1817.12059283214"
+     },
+     "value": "0.480362950366506440691266477794"
+    },
+    {
+     "at": {
+      "lam": "2.575440836141387e-06",
+      "T": "3301.9272488946244"
+     },
+     "value": "0.874700075814354980712164203523"
+    },
+    {
+     "at": {
+      "lam": "3.015274399935739e-06",
+      "T": "6000.0"
+     },
+     "value": "0.981071518453195964358863707667"
+    },
+    {
+     "at": {
+      "lam": "3.5302227018072658e-06",
+      "T": "1000.0"
+     },
+     "value": "0.389215281353239432803696395131"
+    },
+    {
+     "at": {
+      "lam": "4.133113830244111e-06",
+      "T": "1817.12059283214"
+     },
+     "value": "0.834861799936533646357236171587"
+    },
+    {
+     "at": {
+      "lam": "4.838966653579622e-06",
+      "T": "3301.9272488946244"
+     },
+     "value": "0.973671674132546992353413404722"
+    },
+    {
+     "at": {
+      "lam": "5.6653649611853616e-06",
+      "T": "6000.0"
+     },
+     "value": "0.996690659230346732459856666492"
+    },
+    {
+     "at": {
+      "lam": "6.632895500464647e-06",
+      "T": "1000.0"
+     },
+     "value": "0.785362405376365458905984144804"
+    },
+    {
+     "at": {
+      "lam": "7.765660821766218e-06",
+      "T": "1817.12059283214"
+     },
+     "value": "0.963601072054491584713969688725"
+    },
+    {
+     "at": {
+      "lam": "9.09187970690783e-06",
+      "T": "3301.9272488946244"
+     },
+     "value": "0.995300302928682351483385180197"
+    },
+    {
+     "at": {
+      "lam": "1.0644590138831426e-05",
+      "T": "6000.0"
+     },
+     "value": "0.999461258693725549041293727569"
+    },
+    {
+     "at": {
+      "lam": "1.2462472324355392e-05",
+      "T": "1000.0"
+     },
+     "value": "0.95002872246166412237515744248"
+    },
+    {
+     "at": {
+      "lam": "1.4590812272681345e-05",
+      "T": "1817.12059283214"
+     },
+     "value": "0.993346114491475799772486225187"
+    },
+    {
+     "at": {
+      "lam": "1.7082629933755153e-05",
+      "T": "3301.9272488946244"
+     },
+     "value": "0.999226826183271527170551624402"
+    },
+    {
+     "at": {
+      "lam": "2e-05",
+      "T": "6000.0"
+     },
+     "value": "0.99991544202847498078390998332"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/blackbody-band-emission-fraction.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "lam from 1e-06 to 2e-05; T from 1000 to 6000",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermodynamics/blackbody-band-emission-fraction.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "M. Planck, Ann. Phys. 4, 553 (1901)",
+  "R. V. Dunkle, Trans. ASME 76, 549 (1954)",
+  "S. L. Chang and K. T. Rhee, Int. Commun. Heat Mass Transfer 11, 451 (1984)",
+  "F. P. Incropera and D. P. DeWitt, Fundamentals of Heat and Mass Transfer, chapter 12 (blackbody radiation functions table)",
+  "R. Siegel and J. R. Howell, Thermal Radiation Heat Transfer (section and page to trace)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "blackbody-band-emission-fraction",
+  "permanent_url": "https://stoodfast.com/formulas/blackbody-band-emission-fraction.html",
+  "json": "https://stoodfast.com/formulas/blackbody-band-emission-fraction.json",
+  "fingerprint": "nff1:fee7074ec958105f686d5e3e854f1ba47cac71abb76d4b2df5e72d7db71b7985",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "3905f6997cfed5aa",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "F": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "lam": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {
+   "h": {
+    "name": "Planck constant",
+    "codata_name": "Planck constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?h",
+    "wikidata": "http://www.wikidata.org/entity/Q122894",
+    "wikipedia": "https://en.wikipedia.org/wiki/Planck_constant"
+   },
+   "c": {
+    "name": "speed of light in vacuum",
+    "codata_name": "speed of light in vacuum",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+    "wikidata": "http://www.wikidata.org/entity/Q2111",
+    "wikipedia": "https://en.wikipedia.org/wiki/Speed_of_light"
+   },
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   }
+  },
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Blackbody fractional emission in a wavelength band.\" Stoodfast formula library, formula blackbody-band-emission-fraction, record version 3905f6997cfed5aa, 2026-12-10. https://stoodfast.com/formulas/blackbody-band-emission-fraction.html",
+  "bibtex": "https://stoodfast.com/formulas/blackbody-band-emission-fraction.bib",
+  "csl_json": "https://stoodfast.com/formulas/blackbody-band-emission-fraction.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "F",
+  "unit": "1",
+  "meaning": "fraction of total blackbody emissive power emitted between wavelength 0 and lam"
+ }
+}

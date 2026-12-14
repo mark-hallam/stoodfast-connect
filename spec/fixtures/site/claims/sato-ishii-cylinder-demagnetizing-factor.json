@@ -1,0 +1,174 @@
+{
+ "id": "sato-ishii-cylinder-demagnetizing-factor",
+ "kind": "proven error bound",
+ "name": "Sato–Ishii cylinder demagnetizing factor",
+ "url": "https://stoodfast.com/claims/sato-ishii-cylinder-demagnetizing-factor.json",
+ "page": "https://stoodfast.com/claims/sato-ishii-cylinder-demagnetizing-factor.html",
+ "formula": "N ~ 1/[2 (2 n/sqrt(pi)) + 1] = 1/(4 n/sqrt(pi) + 1), n = length/diameter",
+ "exact_reference": "magnetometric (volume-averaged) demagnetizing factor of a uniformly magnetized cylinder along its axis: N_m = 1 - k_N, k_N Nagaoka's coefficient at d/l = 1/n (closed form as for Wheeler; the same N_m as Chen, Brug and Goldfarb 1991, IEEE Trans. Magn. 27, 3601, and Joseph 1966)",
+ "citation": "M. Sato and Y. Ishii, 'Simple and approximate expressions of demagnetizing factors of uniformly magnetized rectangular rod and cylinder', J. Appl. Phys. 66, 983-985 (1989), doi:10.1063/1.343481",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.04255,
+  "unit": "relative fraction",
+  "percent_text": "<= 4.255%",
+  "range": "length/diameter < 100",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
+ },
+ "results": [
+  {
+   "name": "Sato–Ishii cylinder demagnetizing factor",
+   "field": "magnetism",
+   "range": "length/diameter < 100",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.04255,
+    "unit": "relative fraction",
+    "percent_text": "<= 4.255%",
+    "range": "length/diameter < 100",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
+   },
+   "error_at_least": 0.042525834115368664,
+   "worst_point": {
+    "n": 99.99
+   },
+   "claim_quoted": "less than 4.25%",
+   "verdict": "Holds only to rounding."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "the cylinder is also found to be less than 4.25% for n<100",
+   "source": "Sato and Ishii 1989, abstract (seen)",
+   "claimed_error": 0.0425
+  },
+  {
+   "wording": "differs from the exact value by less than 4.5%",
+   "source": "Roghani et al., arXiv:2501.09353 (seen)",
+   "claimed_error": 0.045
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "less than 4.25% for n < 100 (Sato and Ishii 1989)",
+   "verdict": "claim holds only to rounding",
+   "why": "proven at most 4.255%, but at least 4.2526% at n = 99.99: above 4.25% for n above about 98.3 to 98.4 (proven within 4.25% up to n = 98.3, above it at n = 98.4)"
+  },
+  {
+   "claim": "less than 4.5% (Roghani et al.)",
+   "verdict": "claim holds",
+   "why": "proven at most 4.255%"
+  }
+ ],
+ "verdict": "the paper's 4.25% holds only to rounding (worst 4.2526% as n nears 100)",
+ "original_wording": "seen (abstract): 'less than 4.25% for n<100'",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "cylinder-magnetometric-demagnetizing-factor",
+  "title": "Magnetometric demagnetizing factor of a circular cylinder",
+  "page": "https://stoodfast.com/formulas/cylinder-magnetometric-demagnetizing-factor.html",
+  "json": "https://stoodfast.com/formulas/cylinder-magnetometric-demagnetizing-factor.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "formula_note": "the brief for this batch wrote 1/(2 (l/d)/sqrt(pi) + 1); the paper's abstract prints 1/[2(2n/sqrt(pi)) + 1], which is what is proven here (the other form is off by tens of percent)",
+  "stated_range": "0 < n < 100",
+  "proven_range": "n in [1e-06, 100] by the box prover (log scale); (0, 1e-06] by a lemma",
+  "proven_upper_bound": 0.04255,
+  "proven_upper_bound_pct": "4.255%",
+  "witness_lower_bound": 0.042525834115368664,
+  "witness_lower_bound_pct": "4.253%",
+  "witness_point": {
+   "n": 99.99
+  },
+  "end_value": {
+   "n": 100,
+   "error_at_least": 0.04252598610505101,
+   "note": "the error grows with n; n = 100 itself is outside 'n < 100', so the witness is n = 99.99"
+  },
+  "over_4.25pct": {
+   "proven_within_up_to_n": 98.3,
+   "proven_over_at_n": 98.4,
+   "error_at_least_there": 0.042501278928136904
+  },
+  "long_limit": {
+   "value": 0.04406149940594522,
+   "note": "exact limit as n -> infinity: 3 pi^(3/2)/16 - 1 (not part of the claim)"
+  },
+  "lemmas": [
+   {
+    "range": "0 < n <= 1e-06",
+    "bound": 9.359547301286964e-06,
+    "statement": "N_m = 2 integral (J1(s)^2/s) (1 - exp(-2 n s))/(2 n s) ds decreases in n and is at most 1, so N_m is in [N_m(delta), 1] and the ratio in [1/(1 + 4 delta/sqrt(pi)), 1/N_m(delta)] (nullius.published2a.demag_small_p)"
+   },
+   {
+    "range": "all",
+    "statement": "1 - N_m equals Nagaoka's coefficient: the field of uniform M is that of a current sheet of surface current M, and the field energy (mu0/2) M^2 V (1 - N_m) equals (1/2) L I^2; cross-checked in the tests against the Bessel-integral definition"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.04255,
+    "largest_enclosed_error": 0.042549902052637006,
+    "boxes": 3196,
+    "error_at_least": 0.04252598610505101,
+    "witness": {
+     "p": 100.0
+    },
+    "box": {
+     "p": [
+      1e-06,
+      100
+     ]
+    },
+    "log_scale": [
+     "p"
+    ],
+    "seconds": 0.8,
+    "attempts": [
+     {
+      "bound": 0.04255,
+      "proven": true
+     }
+    ],
+    "label": "p = l/d in [1e-06, 100]",
+    "wall_seconds": 0.9
+   },
+   {
+    "proven": true,
+    "bound": 0.0425,
+    "largest_enclosed_error": 0.04249998082943608,
+    "boxes": 3433,
+    "error_at_least": 0.04249970152342884,
+    "witness": {
+     "p": 98.29956868565539
+    },
+    "box": {
+     "p": [
+      1e-06,
+      98.3
+     ]
+    },
+    "log_scale": [
+     "p"
+    ],
+    "seconds": 0.9,
+    "label": "within 4.25% for p in [1e-06, 98.3]"
+   }
+  ],
+  "batch": "2a"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

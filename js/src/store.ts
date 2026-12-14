@@ -6,7 +6,7 @@
 import { invalid, notFound, unavailable } from "./spec.ts";
 
 export const DEFAULT_BASE_URL = "https://stoodfast.com";
-const PATH_RE = /^(?:[a-z0-9][a-z0-9-]{0,127}\.(?:json|txt)|(?:formulas|formulas\/pure|formulas\/fields|published-claims|claims|agents|verify)\/[a-z0-9][a-z0-9-]{0,127}\.(?:json|txt))$/;
+const PATH_RE = /^(?:[a-z0-9][a-z0-9-]{0,127}\.(?:json|txt)|(?:formulas|formulas\/pure|formulas\/fields|formulas\/aliases|formulas\/keywords|formulas\/symbols|formulas\/alpha|formulas\/quantities|claims|published-claims|agents|verify)\/[a-z0-9][a-z0-9-]{0,127}(?:\.[0-9]{1,3})?(?:\.csl)?\.(?:json|txt|bib))$/;
 
 export interface Doc {
   path: string;
@@ -38,6 +38,34 @@ export interface StoreOptions {
 export function checkPath(path: unknown): string {
   if (typeof path !== "string" || !PATH_RE.test(path)) throw invalid(`path ${JSON.stringify(String(path).slice(0, 80))} is not a Stoodfast document path`);
   return path;
+}
+
+/**
+ * Parse JSON from the site. Strict JSON first. Some site files have carried the bare tokens
+ * Infinity or NaN (which Python writes and JSON forbids); those tokens, outside strings, are
+ * read as null so that one such number cannot make a whole record unreadable.
+ */
+export function parseSiteJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch (first) {
+    let out = "";
+    let inString = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inString) {
+        out += ch;
+        if (ch === "\\") { out += text[++i] ?? ""; } else if (ch === '"') inString = false;
+        continue;
+      }
+      if (ch === '"') { inString = true; out += ch; continue; }
+      const token = ["-Infinity", "Infinity", "NaN"].find((t) => text.startsWith(t, i));
+      if (token) { out += "null"; i += token.length - 1; continue; }
+      out += ch;
+    }
+    if (out === text) throw first;
+    return JSON.parse(out);
+  }
 }
 
 export async function sha256Hex(bytes: Uint8Array): Promise<string> {
@@ -132,7 +160,7 @@ export class Store {
     if (bytes.byteLength > this.maxBytes) throw unavailable(`${path} is larger than ${this.maxBytes} bytes; refused`);
     const text = new TextDecoder("utf-8").decode(bytes);
     if (path.endsWith(".json")) {
-      try { JSON.parse(text); } catch { throw unavailable(`${path} from the site is not valid JSON`); }
+      try { parseSiteJson(text); } catch { throw unavailable(`${path} from the site is not valid JSON`); }
     }
     const doc: Doc = {
       path, url: this.url(path), text, sha256: await sha256Hex(bytes),
@@ -169,10 +197,10 @@ export class Store {
   private parsed(path: string, doc: Doc): unknown {
     const entry = this.cache.get(path);
     if (entry && entry.doc && entry.doc.sha256 === doc.sha256) {
-      if (entry.json === undefined) entry.json = JSON.parse(doc.text);
+      if (entry.json === undefined) entry.json = parseSiteJson(doc.text);
       return entry.json;
     }
-    return JSON.parse(doc.text);
+    return parseSiteJson(doc.text);
   }
 
   /** Forget everything held in memory. */

@@ -126,5 +126,39 @@
  ],
  "page": "https://stoodfast.com/formulas/zt-seebeck.html",
  "json": "https://stoodfast.com/formulas/zt-seebeck.json",
- "pure": null
+ "pure": null,
+ "accuracy": {
+  "status": "measured",
+  "value": 0.0005223871467929797,
+  "unit": "relative fraction",
+  "percent_text": "0.052%",
+  "range": null,
+  "method": "Measured, not proven: the largest gap from the exact answer over the referee's 400-point test grid.",
+  "evidence_url": "https://stoodfast.com/records/zt-seebeck/Z7-f2b2dd76.html",
+  "applies_to": "most_exact_formula"
+ },
+ "date_modified": "2026-12-08",
+ "identifier": {
+  "id": "zt-seebeck",
+  "permanent_url": "https://stoodfast.com/formulas/zt-seebeck.html",
+  "json": "https://stoodfast.com/formulas/zt-seebeck.json",
+  "fingerprint": null,
+  "most_exact_formula_fingerprint": "f2b2dd764ca50e30b00d60c936d905f4db13da178f51af6d4b11cb89108491ba",
+  "record_version": "5262004170320f63",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {},
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Thermoelectric figure of merit.\" Stoodfast formula library, formula zt-seebeck, record version 5262004170320f63, 2026-12-08. https://stoodfast.com/formulas/zt-seebeck.html",
+  "bibtex": "https://stoodfast.com/formulas/zt-seebeck.bib",
+  "csl_json": "https://stoodfast.com/formulas/zt-seebeck.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
 }

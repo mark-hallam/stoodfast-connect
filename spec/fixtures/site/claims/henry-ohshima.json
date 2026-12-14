@@ -1,0 +1,142 @@
+{
+ "id": "henry-ohshima",
+ "kind": "proven error bound",
+ "name": "Ohshima’s Henry function",
+ "url": "https://stoodfast.com/claims/henry-ohshima.json",
+ "page": "https://stoodfast.com/claims/henry-ohshima.html",
+ "formula": "f(ka) ~ 1 + 1/(2 [1 + 2.5/(ka (1 + 2 exp(-ka)))]^3)  (from 1 at ka = 0 to 3/2 at ka = infinity)",
+ "exact_reference": "Henry's function for a sphere, f(ka) = (3/2) F, F = 1 - e^ka [5 E7(ka) - 2 E5(ka)], E_n the exponential integrals (Henry 1931; as written by Vinogradova and Silkina, arXiv:2307.10921, Eq. 13)",
+ "citation": "H. Ohshima, 'A simple expression for Henry's function for the retardation effect in electrophoresis of spherical colloidal particles', J. Colloid Interface Sci. 168, 269-271 (1994), doi:10.1006/jcis.1994.1419",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.009662,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.9662%",
+  "range": "all κa",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
+ },
+ "results": [
+  {
+   "name": "Ohshima’s Henry function",
+   "field": "colloids, zeta potential",
+   "range": "all κa",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.009662,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.9662%",
+    "range": "all κa",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
+   },
+   "error_at_least": 0.009656830718369997,
+   "worst_point": {
+    "x": 3.877995795634835
+   },
+   "claim_quoted": "less than 1%",
+   "verdict": "Holds."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "simple approximate formula for Henry's function f(ka) with relative errors of less than 1%",
+   "source": "Taylor and Francis encyclopedia chapter 'Henry's formula' (search snippet only; UNVERIFIED)",
+   "claimed_error": 0.01
+  },
+  {
+   "wording": "MEASURED in our earlier survey: about 0.96%",
+   "source": "Nullius breakthrough-path survey (a sampled measurement, not a proof)"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "relative errors of less than 1% (as quoted)",
+   "verdict": "claim holds",
+   "why": "proven between 0.9657% and 0.9662%, worst at ka = 3.8780"
+  }
+ ],
+ "verdict": "the quoted 1% holds (original wording not found)",
+ "original_wording": "NOT FOUND: the 1994 paper and its abstract could not be read.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "henry-electrophoretic-mobility",
+  "title": "Electrophoretic mobility of a charged sphere at any kappa*a (Henry)",
+  "page": "https://stoodfast.com/formulas/henry-electrophoretic-mobility.html",
+  "json": "https://stoodfast.com/formulas/henry-electrophoretic-mobility.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "all ka from 0 to infinity",
+  "proven_range": "ka in (0, infinity): [1e-08, 10000] by the box prover, the ends by lemmas",
+  "proven_upper_bound": 0.009662,
+  "proven_upper_bound_pct": "0.9662%",
+  "witness_lower_bound": 0.009656830718369997,
+  "witness_lower_bound_pct": "0.9657%",
+  "witness_point": {
+   "x": 3.877995795634835
+  },
+  "box_bound": 0.009662,
+  "lemma_bounds": [
+   1.5000000350000008e-08,
+   5.01651071092013e-05
+  ],
+  "lemmas": [
+   {
+    "range": "0 < ka <= 1e-08",
+    "bound": 1.5000000350000008e-08,
+    "statement": "E_n' = -E_(n-1) and 0 <= E_(n-1) <= 1/(n-2) give E_n in [1/(n-1) - x/(n-2), 1/(n-1)], so F is in [1 - e^d (1/3 + 2d/3), 2/3 + d]; Ohshima's value is between its limits at 0 and d (nullius.published2b.henry_small_lemma)"
+   },
+   {
+    "range": "ka >= 10000",
+    "bound": 5.01651071092013e-05,
+    "statement": "1/(x + n) < e^x E_n(x) <= 1/(x + n - 1) (DLMF 8.19.21) bounds F; both sides evaluated in ball arithmetic over s = 1/x in [0, 1/R] in 2000 pieces, with exp(-x) in [0, e^-R] (nullius.published2b.henry_large_lemma)"
+   },
+   {
+    "range": "all boxes",
+    "statement": "G_n(x) = e^x E_n(x) is decreasing, enclosed by its end values on a wide ball; G_n' = G_n - G_(n-1)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.009662,
+    "largest_enclosed_error": 0.009661477005471009,
+    "boxes": 455,
+    "error_at_least": 0.009656830718369997,
+    "witness": {
+     "x": 3.877995795634835
+    },
+    "box": {
+     "x": [
+      1e-08,
+      10000.0
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 0.5,
+    "attempts": [
+     {
+      "bound": 0.009662,
+      "proven": true
+     }
+    ],
+    "label": "Ohshima, ka 1e-08-10000",
+    "wall_seconds": 0.5
+   }
+  ],
+  "batch": "2b"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

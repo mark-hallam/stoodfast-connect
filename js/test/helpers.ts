@@ -14,13 +14,20 @@ export interface FakeSite {
   overrides: Map<string, string | null | (() => Response)>;
 }
 
-export function fakeSite(options: { overlay?: boolean } = {}): FakeSite {
+/** Paths of the site's newer index and claim files; `shards: false` hides them, to act as a site without them. */
+const NEWER = /^(?:formulas\/(?:aliases|keywords|symbols|alpha|fields|quantities)\/|formulas\/(?:aliases|lookup)\.json$|claims\/)/;
+
+export function fakeSite(options: { overlay?: boolean; shards?: boolean } = {}): FakeSite {
   const site: FakeSite = { requests: [], overrides: new Map(), fetch: undefined as unknown as typeof fetch };
   site.fetch = (async (input: RequestInfo | URL): Promise<Response> => {
     const url = new URL(String(input));
     if (url.origin !== "https://stoodfast.com") throw new TypeError("test fetch: unexpected host " + url.origin);
     const path = url.pathname.replace(/^\//, "");
     site.requests.push(path);
+    if (options.shards === false && NEWER.test(path) && !site.overrides.has(path)) {
+      // the overlay's flat index files (formulas/aliases.json and friends) are the older layout and stay visible
+      if (!(options.overlay && /^formulas\/(?:aliases|symbols|quantities)\.json$/.test(path))) return new Response("not found", { status: 404 });
+    }
     if (site.overrides.has(path)) {
       const o = site.overrides.get(path)!;
       if (o === null) return new Response("not found", { status: 404 });
@@ -38,7 +45,7 @@ export function fakeSite(options: { overlay?: boolean } = {}): FakeSite {
   return site;
 }
 
-export function fixtureLibrary(options: { overlay?: boolean } = {}): { lib: Library; site: FakeSite } {
+export function fixtureLibrary(options: { overlay?: boolean; shards?: boolean } = {}): { lib: Library; site: FakeSite } {
   const site = fakeSite(options);
   return { lib: new Library({ fetch: site.fetch }), site };
 }

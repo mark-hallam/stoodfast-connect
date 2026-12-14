@@ -838,6 +838,93 @@
   "all_checks_passed": true,
   "file": "https://stoodfast.com/formulas/pure/seebeck-mass.json"
  },
+ "accuracy": {
+  "status": "measured",
+  "value": 0.0003910452599302783,
+  "unit": "relative fraction",
+  "percent_text": "0.039%",
+  "range": "n_H from 1e+24 to 1e+27; T from 300 to 900; eta from -12 to 150",
+  "method": "Measured, not proven: the largest gap from the exact answer over the referee's 400-point test grid.",
+  "evidence_url": "https://stoodfast.com/records/seebeck-mass/E7-a8311c97.html",
+  "applies_to": "most_exact_formula",
+  "independent_review": "wrong"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "seebeck-mass",
+  "permanent_url": "https://stoodfast.com/formulas/seebeck-mass.html",
+  "json": "https://stoodfast.com/formulas/seebeck-mass.json",
+  "fingerprint": "nff1:8ccc63b232b553cd40f8e2151df1616bfa2c102bdecd95c07c4adf69063fee85",
+  "most_exact_formula_fingerprint": "a8311c975b8c2d69122c51e6717c63e330cf290422c641a4f41d5be1e3dc6675",
+  "record_version": "508a5d611ac0ebd1",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "m_S": {
+    "role": "output",
+    "unit": "kg",
+    "ucum": "kg",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM"
+   },
+   "S": {
+    "role": "input",
+    "unit": "kg*m**2/(s**3*A*K)",
+    "ucum": "kg.m2.s-3.A-1.K-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/V-PER-K"
+   },
+   "n_H": {
+    "role": "input",
+    "unit": "1/m**3",
+    "ucum": "m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-M3"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {
+   "h": {
+    "name": "Planck constant",
+    "codata_name": "Planck constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?h",
+    "wikidata": "http://www.wikidata.org/entity/Q122894",
+    "wikipedia": "https://en.wikipedia.org/wiki/Planck_constant"
+   },
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   },
+   "e": {
+    "name": "elementary charge",
+    "codata_name": "elementary charge",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?e",
+    "wikidata": "http://www.wikidata.org/entity/Q2101",
+    "wikipedia": "https://en.wikipedia.org/wiki/Elementary_charge"
+   }
+  },
+  "functions": {
+   "fermi": {
+    "dlmf": "https://dlmf.nist.gov/25.12",
+    "dlmf_title": "Polylogarithms (Fermi-Dirac integrals are in part iii; DLMF's F_s carries a 1/Gamma(s+1) factor that this library's fermi(j, eta) does not)"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Seebeck effective mass.\" Stoodfast formula library, formula seebeck-mass, record version 508a5d611ac0ebd1, 2026-12-11. https://stoodfast.com/formulas/seebeck-mass.html",
+  "bibtex": "https://stoodfast.com/formulas/seebeck-mass.bib",
+  "csl_json": "https://stoodfast.com/formulas/seebeck-mass.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
  "target": {
   "name": "m_S",
   "unit": "kg",

@@ -129,7 +129,8 @@ class Server:
             if not isinstance(args, dict):
                 raise _RpcError(-32602, "arguments must be an object")
             envelope = self.library.run(name, args)
-            return {"content": [{"type": "text", "text": json.dumps(envelope, ensure_ascii=False, separators=(",", ":"))}],
+            return {"content": [{"type": "text", "text": json.dumps(envelope, ensure_ascii=False, separators=(",", ":"),
+                                                                    allow_nan=False)}],
                     "structuredContent": envelope, "isError": not envelope["ok"]}
         if method == "resources/list":
             return {"resources": resource_definitions()}
@@ -156,7 +157,7 @@ class Server:
         stdout = stdout or sys.stdout.buffer
 
         def send(obj):
-            stdout.write(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8") + b"\n")
+            stdout.write(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8") + b"\n")
             stdout.flush()
         while True:
             line = stdin.readline(MAX_LINE_BYTES + 1)

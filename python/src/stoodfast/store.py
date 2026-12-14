@@ -37,13 +37,18 @@ from .errors import InvalidInput, NotFound, Unavailable
 
 DEFAULT_BASE_URL = "https://stoodfast.com"
 MAX_BYTES = 64 * 1024 * 1024
-CORE_PATHS = ("stoodfast.json", "llms.txt", "formulas/catalog.json", "formulas/graph.json", "published-claims.json")
+CORE_PATHS = ("stoodfast.json", "llms.txt", "formulas/catalog.json", "formulas/graph.json", "published-claims.json",
+              "formulas/aliases.json")
 OPTIONAL_INDEXES = {"aliases": "formulas/aliases.json", "symbols": "formulas/symbols.json",
                     "quantities": "formulas/quantities.json"}
+VOLATILE_PATHS = frozenset({"stoodfast.json", "manifest.json", "findings.json"})     # these carry the build time
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,127}$")
 # Paths this client will ever read. Anything else is refused before a URL or file path is built.
+_NAME = r"[a-z0-9][a-z0-9-]{0,127}"
 _PATH_RE = re.compile(
-    r"^(?:[a-z0-9][a-z0-9-]{0,127}\.(?:json|txt)"
-    r"|(?:formulas|formulas/pure|formulas/fields|published-claims|claims|agents|verify|derived)/[a-z0-9][a-z0-9-]{0,127}\.(?:json|txt))$")
+    rf"^(?:{_NAME}\.(?:json|txt)"
+    rf"|(?:formulas|formulas/pure|formulas/fields|formulas/aliases|formulas/keywords|formulas/symbols|formulas/alpha"
+    rf"|formulas/quantities|claims|published-claims|agents|verify|derived)/{_NAME}(?:\.[0-9]{{1,3}})?(?:\.csl)?\.(?:json|txt|bib))$")
 
 
 def check_path(path: str) -> str:
@@ -55,6 +60,12 @@ def check_path(path: str) -> str:
 def today() -> str:
     """Today's date in UTC: the 'retrieved' date of everything fetched now."""
     return datetime.now(timezone.utc).date().isoformat()
+
+
+def parse_json(data: bytes):
+    """Parse JSON from the site. The bare tokens Infinity and NaN (which JSON forbids, and
+    some site files have carried) are read as null, so that results stay strict JSON."""
+    return json.loads(data.decode("utf-8"), parse_constant=lambda _token: None)
 
 
 def sha256(data: bytes) -> str:
@@ -72,7 +83,7 @@ class Doc:
     origin: str             # live | cache | snapshot
 
     def json(self):
-        return json.loads(self.data.decode("utf-8"))
+        return parse_json(self.data)
 
     def text(self) -> str:
         return self.data.decode("utf-8")
@@ -84,6 +95,10 @@ class _NoCrossHostRedirect(urllib.request.HTTPRedirectHandler):
         if (old.scheme, old.netloc) != (new.scheme, new.netloc):
             raise urllib.error.HTTPError(newurl, code, "redirect to another host refused", headers, fp)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+class IntegrityMismatch(Unavailable):
+    """Bytes from the site do not have the hash its manifest gives for them."""
 
 
 def default_cache_dir() -> Path:
@@ -202,9 +217,10 @@ class Store:
             return ""
         return f"{self.base_url}/{check_path(path)}"
 
-    def _from_live(self, path: str, etag: str = ""):
+    def _from_live(self, path: str, etag: str = "", expect_sha256: Optional[str] = None):
         """Returns a Doc, or 'unchanged' on a 304, or None when the site has no such file.
-        Raises Unavailable when the site cannot be reached."""
+        Raises Unavailable when the site cannot be reached, and IntegrityMismatch when
+        ``expect_sha256`` is given and the bytes received do not have that hash."""
         if path.startswith("derived/"):
             return None
         req = urllib.request.Request(self._url(path), headers={
@@ -226,9 +242,11 @@ class Store:
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             raise Unavailable(f"could not reach {self.base_url}: {getattr(e, 'reason', e)}",
                               hint="offline data is used when it is held; run 'stoodfast update' when online") from None
+        if expect_sha256 and sha256(data) != expect_sha256:
+            raise IntegrityMismatch(f"{path} does not match the SHA-256 in the site's manifest.json")
         if path.endswith(".json"):
             try:
-                json.loads(data.decode("utf-8"))
+                parse_json(data)
             except (ValueError, UnicodeDecodeError):
                 raise Unavailable(f"{path} from the site is not valid JSON") from None
         self._to_cache(path, data, new_etag)
@@ -313,20 +331,68 @@ class Store:
     # ---- update -----------------------------------------------------------
     def update(self, records: bool = True, workers: int = 8,
                progress: Optional[Callable[[str], None]] = None) -> dict:
-        """Refresh the local cache from the live site. Conditional requests, so a
-        second run mostly gets 'not modified' answers. Returns a summary."""
+        """Refresh the local cache from the live site.
+
+        When the site publishes manifest.json (the SHA-256 of every data file), a file
+        whose cached hash already matches is not requested at all, and every file that
+        is fetched must match its hash there: bytes that do not are never cached.
+        Without a manifest, conditional requests keep a second run cheap.
+        Returns a summary."""
         say = progress or (lambda _msg: None)
         started = time.monotonic()
-        changed, unchanged, absent, failed = [], [], [], []
+        changed, unchanged, absent, failed, mismatched = [], [], [], [], []
+        site_hashes: dict = {}
+        state = {"manifest_reloads": 0, "release": None, "verified": 0}
+
+        def load_site_manifest() -> None:
+            try:
+                got = self._from_live("manifest.json")
+            except Unavailable:
+                return
+            if isinstance(got, Doc):
+                try:
+                    listing = got.json()
+                    files = listing.get("files") or {}
+                    site_hashes.clear()
+                    site_hashes.update({p: v["sha256"] for p, v in files.items()
+                                        if isinstance(v, dict) and isinstance(v.get("sha256"), str)
+                                        and p not in VOLATILE_PATHS})
+                    state["release"] = listing.get("release")
+                except (ValueError, AttributeError, TypeError):
+                    site_hashes.clear()
 
         def fetch(path: str) -> Optional[Doc]:
             entry = self._cache_manifest()["files"].get(path) or {}
             have = self._from_cache(path)
-            try:
-                got = self._from_live(path, entry.get("etag", "") if have else "")
-            except Unavailable:
-                failed.append(path)
-                return have
+            want = site_hashes.get(path)
+            if site_hashes and want is None and path not in VOLATILE_PATHS:
+                absent.append(path)                              # the manifest lists every data file: this one is not served
+                return None
+            if want and have is not None and have.sha256 == want:
+                with self._lock:
+                    self._cache_manifest()["files"][path]["retrieved"] = today()
+                    state["verified"] += 1
+                unchanged.append(path)
+                return Doc(path, have.data, have.url, have.sha256, today(), "cache")
+            for attempt in (1, 2):
+                try:
+                    etag = entry.get("etag", "") if have and not want else ""
+                    got = self._from_live(path, etag, expect_sha256=site_hashes.get(path))
+                    break
+                except IntegrityMismatch:
+                    # The site may have been rebuilt since its manifest was read: read the manifest again, once.
+                    with self._lock:
+                        reload = state["manifest_reloads"] < 3
+                        state["manifest_reloads"] += 1
+                    if attempt == 1 and reload:
+                        load_site_manifest()
+                        continue
+                    mismatched.append(path)
+                    failed.append(path)
+                    return None                                  # bytes that fail the check are never used
+                except Unavailable:
+                    failed.append(path)
+                    return have
             if got == "unchanged":
                 with self._lock:
                     self._cache_manifest()["files"][path]["retrieved"] = today()
@@ -335,48 +401,94 @@ class Store:
             if got is None:
                 absent.append(path)
                 return None
+            if site_hashes.get(path):
+                with self._lock:
+                    state["verified"] += 1
             (unchanged if have is not None and have.sha256 == got.sha256 else changed).append(path)
             return got
 
+        def fetch_all(paths: list, label: str) -> None:
+            if not paths:
+                return
+            say(f"fetching {len(paths)} {label}")
+            with ThreadPoolExecutor(max_workers=max(1, min(workers, 16))) as pool:
+                list(pool.map(fetch, paths))
+
+        load_site_manifest()
         for p in CORE_PATHS:
             if fetch(p) is None and p in failed:
                 raise Unavailable(f"could not fetch {p} from {self.base_url}", hint="check the connection and retry")
-        site = self._from_cache("stoodfast.json")
-        optional = dict(OPTIONAL_INDEXES)
-        if site:
-            for key, value in (site.json().get("resources") or {}).items():
-                for name in OPTIONAL_INDEXES:
-                    if name[:-1] in key.lower() and isinstance(value, str) and _PATH_RE.match(value):
-                        optional[name] = value
-        present = {name: path for name, path in optional.items() if fetch(path) is not None}
+        if self._from_cache("formulas/catalog.json") is None:
+            raise Unavailable(f"{self.base_url} serves no formulas/catalog.json")
+
+        # Older flat index files (one file per index), read whatever their shape.
+        present = {name: path for name, path in OPTIONAL_INDEXES.items() if fetch(path) is not None}
         with self._lock:
             self._cache_manifest()["site_indexes"] = present
-        catalog = self._from_cache("formulas/catalog.json").json()
-        ids = [i for i in catalog.get("formulas", {}) if re.match(r"^[a-z0-9][a-z0-9-]{0,127}$", i)]
-        if records:
-            say(f"fetching {len(ids)} formula records")
-            done = [0]
 
-            def one(i):
-                fetch(f"formulas/{i}.json")
-                done[0] += 1
-                if done[0] % 200 == 0:
-                    say(f"  {done[0]} of {len(ids)}")
-            with ThreadPoolExecutor(max_workers=max(1, min(workers, 16))) as pool:
-                list(pool.map(one, ids))
+        # Audited claims: the index, then one small file per claim.
+        claims_index = fetch("claims/index.json")
+        claim_ids = []
+        if claims_index is not None:
+            try:
+                claim_ids = [c for c in (claims_index.json().get("claims") or {}) if ID_RE.match(c)]
+            except (ValueError, AttributeError):
+                claim_ids = []
+        fetch_all([f"claims/{c}.json" for c in claim_ids], "audited claims")
+
+        # Names that find formulas: two-letter shards, the long ones split into parts.
+        alias_paths: list = []
+        names_index = self._from_cache("formulas/aliases.json")
+        shards = []
+        if names_index is not None:
+            try:
+                listing = names_index.json()
+                shards = [x for x in (listing.get("shards") or []) if isinstance(x, str) and re.fullmatch(r"[a-z0-9]{1,2}", x)]
+            except (ValueError, AttributeError):
+                shards = []
+        first = [f"formulas/aliases/{x}.json" for x in shards]
+        fetch_all(first, "name index files")
+        parts = []
+        for path in first:
+            doc = self._from_cache(path)
+            if doc is None:
+                continue
+            alias_paths.append(path)
+            try:
+                for part in doc.json().get("parts") or []:
+                    name = str(part.get("url", "")).rsplit("/", 1)[-1]
+                    if re.fullmatch(r"[a-z0-9]{1,2}\.[0-9]{1,3}\.json", name):
+                        parts.append(f"formulas/aliases/{name}")
+            except (ValueError, AttributeError):
+                continue
+        fetch_all(parts, "name index parts")
+        alias_paths += [p for p in parts if self._from_cache(p) is not None]
+
+        catalog = self._from_cache("formulas/catalog.json").json()
+        ids = [i for i in catalog.get("formulas", {}) if ID_RE.match(i)]
+        if records:
+            fetch_all([f"formulas/{i}.json" for i in ids], "formula records")
         self._mem.clear()
         self._json.clear()
         from .derive import build_derived                 # late import: derive reads through this store
-        derived = build_derived(self, ids, fetch_pure=lambda i: fetch(f"formulas/pure/{i}.json"), say=say)
+        mode, self.mode = self.mode, "offline"            # derive from what was just fetched and checked: no second request
+        try:
+            derived = build_derived(self, ids, fetch_pure=lambda i: fetch(f"formulas/pure/{i}.json"), say=say,
+                                    alias_paths=alias_paths)
+        finally:
+            self.mode = mode
         with self._lock:
             man = self._cache_manifest()
             man["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
             man["base_url"] = self.base_url
+            man["site_release"] = state["release"]
         self.save_manifest()
         self._mem.clear()
         self._json.clear()
-        return {"formulas": len(ids), "changed": len(changed), "unchanged": len(unchanged),
+        return {"formulas": len(ids), "claims": len(claim_ids), "changed": len(changed), "unchanged": len(unchanged),
                 "absent": sorted(absent), "failed": sorted(failed)[:20], "failed_count": len(failed),
+                "integrity": {"manifest": bool(site_hashes), "site_release": state["release"],
+                              "files_verified": state["verified"], "mismatched": sorted(mismatched)},
                 "site_indexes": present, "derived": derived, "seconds": round(time.monotonic() - started, 1),
                 "cache_dir": str(self.cache_dir), "retrieved": today()}
 

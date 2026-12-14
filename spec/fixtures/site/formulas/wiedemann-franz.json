@@ -859,6 +859,75 @@
   "all_checks_passed": true,
   "file": "https://stoodfast.com/formulas/pure/wiedemann-franz.json"
  },
+ "accuracy": {
+  "status": "measured",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": "within the measurements' uncertainty",
+  "range": "sigma from 1e+06 to 1e+08; T from 4 to 1000",
+  "method": "Measured, not proven: judged against measurements, and agrees with them within their uncertainty.",
+  "evidence_url": "https://stoodfast.com/records/wiedemann-franz/W6-c3c8c353.html",
+  "applies_to": "most_exact_formula",
+  "independent_review": "correct"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "wiedemann-franz",
+  "permanent_url": "https://stoodfast.com/formulas/wiedemann-franz.html",
+  "json": "https://stoodfast.com/formulas/wiedemann-franz.json",
+  "fingerprint": "nff1:1c68c6f2524bc0ece390b2cf35a63441dfaab2af499e31a5a33d6a2f13411209",
+  "most_exact_formula_fingerprint": "c3c8c353d8b4397dcccb622c579ecfa7d4fea9cc1b03f9293d9cc215c2aed93f",
+  "record_version": "2e3b635febb58834",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "kappa": {
+    "role": "output",
+    "unit": "kg*m/(s**3*K)",
+    "ucum": "kg.m.s-3.K-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/W-PER-M-K"
+   },
+   "sigma": {
+    "role": "input",
+    "unit": "s**3*A**2/(kg*m**3)",
+    "ucum": "kg-1.m-3.s3.A2",
+    "qudt_unit": "http://qudt.org/vocab/unit/S-PER-M"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   },
+   "e": {
+    "name": "elementary charge",
+    "codata_name": "elementary charge",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?e",
+    "wikidata": "http://www.wikidata.org/entity/Q2101",
+    "wikipedia": "https://en.wikipedia.org/wiki/Elementary_charge"
+   }
+  },
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Heat and electricity in metals.\" Stoodfast formula library, formula wiedemann-franz, record version 2e3b635febb58834, 2026-12-11. https://stoodfast.com/formulas/wiedemann-franz.html",
+  "bibtex": "https://stoodfast.com/formulas/wiedemann-franz.bib",
+  "csl_json": "https://stoodfast.com/formulas/wiedemann-franz.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
  "target": {
   "name": "kappa",
   "unit": "kg*m/(s**3*K)",

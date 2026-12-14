@@ -741,6 +741,76 @@
   "all_checks_passed": true,
   "file": "https://stoodfast.com/formulas/pure/hall-factor.json"
  },
+ "accuracy": {
+  "status": "proven",
+  "value": 5.5e-05,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.0055%",
+  "range": "|S| 1.89–1,206 µV/K",
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/certified/hall-factor.json",
+  "applies_to": "most_exact_formula",
+  "measured_value": 5.379599691646142e-05,
+  "measured_percent_text": "0.0054%",
+  "independent_review": "correct"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "hall-factor",
+  "permanent_url": "https://stoodfast.com/formulas/hall-factor.html",
+  "json": "https://stoodfast.com/formulas/hall-factor.json",
+  "fingerprint": "nff1:ee395b039957cf9a78dc90395d5985d6e5c8d713315cf4f1395363184cfcd5c9",
+  "most_exact_formula_fingerprint": "848f05e3410daf9731a3a243a9deb4543ff28f3963b0f20fa35abcbb261a6234",
+  "record_version": "dc9555f732596599",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "r_H": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "S": {
+    "role": "input",
+    "unit": "kg*m**2/(s**3*A*K)",
+    "ucum": "kg.m2.s-3.A-1.K-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/V-PER-K"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   },
+   "e": {
+    "name": "elementary charge",
+    "codata_name": "elementary charge",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?e",
+    "wikidata": "http://www.wikidata.org/entity/Q2101",
+    "wikipedia": "https://en.wikipedia.org/wiki/Elementary_charge"
+   }
+  },
+  "functions": {
+   "fermi": {
+    "dlmf": "https://dlmf.nist.gov/25.12",
+    "dlmf_title": "Polylogarithms (Fermi-Dirac integrals are in part iii; DLMF's F_s carries a 1/Gamma(s+1) factor that this library's fermi(j, eta) does not)"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Hall factor.\" Stoodfast formula library, formula hall-factor, record version dc9555f732596599, 2026-12-11. https://stoodfast.com/formulas/hall-factor.html",
+  "bibtex": "https://stoodfast.com/formulas/hall-factor.bib",
+  "csl_json": "https://stoodfast.com/formulas/hall-factor.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
  "target": {
   "name": "r_H",
   "unit": "1",

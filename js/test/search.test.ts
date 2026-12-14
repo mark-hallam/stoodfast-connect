@@ -30,8 +30,8 @@ test("site index files are read whatever their shape", () => {
   }
 });
 
-test("the site's alias, symbol and quantity indexes are used when it serves them", async () => {
-  const { lib } = fixtureLibrary({ overlay: true });
+test("older flat alias, symbol and quantity files are used when a site serves those instead", async () => {
+  const { lib } = fixtureLibrary({ overlay: true, shards: false });
   assert.equal(ids(await lib.run("search_formulas", { query: "Planck's law" }))[0], "blackbody");
   assert.equal(ids(await lib.run("search_formulas", { query: "spectral radiance" }))[0], "blackbody");
   assert.deepEqual(ids(await lib.run("search_formulas", { symbol: "ZT" })), ["zt-seebeck"]);
@@ -40,8 +40,8 @@ test("the site's alias, symbol and quantity indexes are used when it serves them
   assert.equal(bySymbol.data.results[0].matched_symbol, "r_H");
 });
 
-test("without those files, search still works from the catalogue, and says what a status rests on", async () => {
-  const { lib, site } = fixtureLibrary();
+test("without any index files, search still works from the catalogue, and says what a status rests on", async () => {
+  const { lib, site } = fixtureLibrary({ shards: false });
   const r: any = await lib.run("search_formulas", { query: "hall factor" });
   assert.equal(r.data.results[0].id, "hall-factor");
   assert.equal(r.data.results[0].accuracy.basis, "catalogue summary");
@@ -89,12 +89,78 @@ test("the record's own accuracy object and license field win when present", asyn
   assert.match(c.data.bibtex, /CC0-1\.0/);
 });
 
-test("explicit claim links win over word matching", async () => {
+test("claims are linked to formulas only where the site says so", async () => {
   const { lib, site } = fixtureLibrary();
-  const linked = await fixtureRecord("colebrook-friction-factor");
-  linked.claims = ["colebrook-swamee-jain"];
-  site.overrides.set("formulas/colebrook-friction-factor.json", JSON.stringify(linked));
   const acc: any = await lib.run("get_accuracy", { id: "colebrook-friction-factor" });
-  assert.deepEqual(acc.data.audited_claims.map((c: any) => c.id), ["colebrook-swamee-jain"]);
-  assert.deepEqual(acc.data.possibly_related_claims.map((c: any) => c.id), ["colebrook-haaland"]);
+  assert.deepEqual(acc.data.audited_claims.map((c: any) => c.id), ["colebrook-swamee-jain", "colebrook-haaland"]);
+  assert.ok(!("possibly_related_claims" in acc.data));
+  // two formulas carry the name Peters; the audits belong to one of them, and the site says which
+  const wrong: any = await lib.run("get_claims", { id: "bradt-peters-reaction-cross-section" });
+  assert.deepEqual(wrong.data.claims, []);
+  const wrongAcc: any = await lib.run("get_accuracy", { id: "bradt-peters-reaction-cross-section" });
+  assert.ok(!("audited_claims" in wrongAcc.data));
+  const right: any = await lib.run("get_claims", { id: "peters-eccentric-inspiral-time" });
+  assert.equal(right.data.count, 7);
+  assert.ok(right.data.claims.every((c: any) => c.match === "linked" && c.id.startsWith("peters-")));
+  for (const id of ["peters-mandel", "peters-zwick", "peters-high-e"]) {
+    const one: any = await lib.run("get_claims", { id });
+    assert.equal(one.data.library_formula.id, "peters-eccentric-inspiral-time");
+  }
+  // a record that states no audits and is named by no audit gets none, whatever its name shares with one
+  const renamed = await fixtureRecord("kepler");
+  renamed.title = "Peters Mandel Colebrook Swamee Jain Voigt";
+  site.overrides.set("formulas/kepler.json", JSON.stringify(renamed));
+  lib.store.clear();
+  assert.deepEqual(((await lib.run("get_claims", { id: "kepler" })) as any).data.claims, []);
+});
+
+test("an older site without claim files: links come from explicit fields only, and there are no guesses", async () => {
+  const { lib, site } = fixtureLibrary({ shards: false });
+  const plain: any = await lib.run("get_claims", { id: "colebrook-friction-factor" });
+  assert.equal(plain.data.count, 2);                                 // the record's own audited_everyday_formulas
+  const stripped = await fixtureRecord("colebrook-friction-factor");
+  delete stripped.audited_everyday_formulas;
+  site.overrides.set("formulas/colebrook-friction-factor.json", JSON.stringify(stripped));
+  lib.store.clear();
+  const none: any = await lib.run("get_claims", { id: "colebrook-friction-factor" });
+  assert.deepEqual(none.data.claims, []);                            // published-claims.json names no formula: nothing is inferred
+  assert.equal(((await lib.run("get_claims", {})) as any).data.count, 4);
+  assert.equal(((await lib.run("get_claims", { id: "cooper-jacob" })) as any).data.claim.id, "cooper-jacob");
+});
+
+test("search through the site's index files: small fetches only, the record's own status", async () => {
+  const { lib, site } = fixtureLibrary();
+  const run = async (args: any) => {
+    const before = site.requests.length;
+    const r: any = await lib.run("search_formulas", args);
+    return { r, fetched: site.requests.slice(before) };
+  };
+  const first = await run({ query: "hall factor", limit: 3 });
+  assert.equal(first.r.data.results[0].id, "hall-factor");
+  assert.equal(first.r.data.results[0].accuracy.basis, "record");
+  assert.equal(first.r.data.index, "site index files");
+  assert.ok(first.fetched.length <= 12, `cold search used ${first.fetched.length} fetches`);
+  assert.equal((await run({ query: "hall factor", limit: 3 })).fetched.length, 0);            // warm: all from memory
+  const reported = await run({ query: "rectangular matrix multiplication exponent", limit: 2 });
+  assert.equal(reported.r.data.results[0].accuracy.status, "reported");
+  assert.equal(reported.r.data.results[0].accuracy.text, null);
+  const byStatus = await run({ status: "reported", limit: 10 });
+  assert.ok(byStatus.r.data.results.length >= 1 && byStatus.r.data.results.every((h: any) => h.accuracy.status === "reported"));
+  assert.ok(byStatus.fetched.length < 50, `status search used ${byStatus.fetched.length} fetches`);
+  const fieldAndStatus = await run({ field: "fluids", status: "exact", limit: 3 });
+  assert.ok(fieldAndStatus.r.data.results.every((h: any) => h.accuracy.status === "exact" && h.fields.includes("fluids")));
+  const big = await run({ query: "friction", limit: 50 });
+  assert.ok(big.r.data.results.length <= 15);
+  assert.match(big.r.data.limit_note, /at most 15/);
+  assert.equal((await run({ field: "no such field" })).r.data.count, 0);
+  const symbol = await run({ query: "r_H" });
+  assert.equal(symbol.r.data.results[0].matched_symbol, "r_H");
+  // nothing large is ever downloaded on this path
+  for (const args of [["get_formula", { id: "hall-factor" }], ["get_accuracy", { id: "hall-factor" }], ["cite_formula", { id: "hall-factor" }],
+    ["related_formulas", { id: "hall-factor" }], ["get_claims", {}], ["get_claims", { id: "cooper-jacob" }], ["get_claims", { id: "colebrook-friction-factor" }],
+    ["evaluate_formula", { id: "hall-factor", inputs: { S: 1e-4 } }]] as const) {
+    assert.equal(((await lib.run(args[0], args[1])) as any).ok, true, args[0]);
+  }
+  const large = site.requests.filter((p) => /catalog\.json|published-claims\.json|graph\.json|all\.json|compact\.json|manifest\.json/.test(p));
+  assert.deepEqual(large, []);
 });

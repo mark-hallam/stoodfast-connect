@@ -1,0 +1,173 @@
+{
+ "id": "sersic-macarthur",
+ "kind": "proven error bound",
+ "name": "MacArthur Sérsic b_n",
+ "url": "https://stoodfast.com/claims/sersic-macarthur.json",
+ "page": "https://stoodfast.com/claims/sersic-macarthur.html",
+ "formula": "b ~ 0.01945 - 0.8902 n + 10.95 n^2 - 19.67 n^3 + 13.43 n^4 (n <= 0.36)",
+ "exact_reference": "b_n as above",
+ "citation": "L. A. MacArthur, S. Courteau and J. A. Holtzman, 'Structure of disk-dominated galaxies I', ApJ 582, 689-722 (2003), appendix A, Eq. A2",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.04132,
+  "unit": "relative fraction",
+  "percent_text": "<= 4.132% (0.00156 absolute)",
+  "range": "0.1 ≤ n ≤ 0.36",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
+ },
+ "results": [
+  {
+   "name": "MacArthur Sérsic b_n",
+   "field": "astronomy",
+   "range": "0.1 ≤ n ≤ 0.36",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.04132,
+    "unit": "relative fraction",
+    "percent_text": "<= 4.132% (0.00156 absolute)",
+    "range": "0.1 ≤ n ≤ 0.36",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
+   },
+   "error_at_least": 0.04129214312043242,
+   "worst_point": {
+    "n": 0.1
+   },
+   "claim_quoted": "better than two parts in 10^3",
+   "verdict": "Too optimistic as a relative error; holds as an absolute one."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "This fit is accurate to better than two parts in 10^3.",
+   "source": "MacArthur et al. 2003, appendix A (original); they use it for 'Sersic n's as small as 0.1'",
+   "claimed_error": 0.002
+  },
+  {
+   "wording": "a polynomial expression (4th order) accurate to one part in 10^3",
+   "source": "MacArthur et al. 2003, section 3 (original)",
+   "claimed_error": 0.001
+  },
+  {
+   "wording": "a fourth order polynomial which is accurate to better than two parts in 10^3",
+   "source": "Graham and Driver 2005 (original)",
+   "claimed_error": 0.002
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "better than two parts in 10^3, as a relative error",
+   "verdict": "claim too optimistic",
+   "why": "proven at least 4.129% at n = 0.1 (at most 4.132%)"
+  },
+  {
+   "claim": "better than two parts in 10^3, as an absolute error in b",
+   "verdict": "claim holds",
+   "why": "|b_approx - b| proven at most 0.00156, at least 0.001559 at n = 0.207"
+  },
+  {
+   "claim": "one part in 10^3 (main text), as an absolute error",
+   "verdict": "claim too optimistic",
+   "why": "|b_approx - b| proven at least 0.001559"
+  }
+ ],
+ "verdict": "holds as an absolute error of 2e-3; too optimistic as a relative error",
+ "original_wording": "FOUND; range n <= 0.36, used down to n = 0.1. 'Parts in 10^3' can mean a relative error or an absolute error in b; both are proven.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "entry": {
+  "stated_range": "0.1 <= n <= 0.36",
+  "proven_range": "[0.1, 0.36] by the box prover",
+  "proven_upper_bound": 0.04132,
+  "proven_upper_bound_pct": "4.132%",
+  "witness_lower_bound": 0.04129214312043242,
+  "witness_lower_bound_pct": "4.129%",
+  "witness_point": {
+   "n": 0.1
+  },
+  "box_bound": 0.04132,
+  "lemma_bounds": [],
+  "absolute_reading": {
+   "proven_upper_bound": 0.00156,
+   "witness_lower_bound": 0.001559134179780885,
+   "witness_point": {
+    "n": 0.20744842162766455
+   }
+  },
+  "lemmas": [
+   {
+    "range": "all boxes",
+    "statement": "b(n) and b'(n) both increase with n (the median of Gamma(a) is positive, convex and 0 at 0: Berg and Pedersen 2008), so on each box they are enclosed by their values at its two ends, each a point root proven by interval Newton; dP/da by its series with a proven tail (nullius.published2b.sersic_b)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.04132,
+    "largest_enclosed_error": 0.04130080389846845,
+    "boxes": 45,
+    "error_at_least": 0.04129214312043242,
+    "witness": {
+     "n": 0.1
+    },
+    "box": {
+     "n": [
+      0.1,
+      0.36
+     ]
+    },
+    "log_scale": [
+     "n"
+    ],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.04132,
+      "proven": true
+     }
+    ],
+    "label": "MacArthur, n 0.1-0.36, relative",
+    "wall_seconds": 0.2
+   },
+   {
+    "proven": true,
+    "bound": 0.00156,
+    "largest_enclosed_error": 0.0015599841487550187,
+    "boxes": 103,
+    "error_at_least": 0.001559134179780885,
+    "witness": {
+     "n": 0.20744842162766455
+    },
+    "box": {
+     "n": [
+      0.1,
+      0.36
+     ]
+    },
+    "log_scale": [
+     "n"
+    ],
+    "seconds": 0.2,
+    "attempts": [
+     {
+      "bound": 0.00156,
+      "proven": true
+     }
+    ],
+    "label": "MacArthur, n 0.1-0.36, absolute (b_approx - b)",
+    "wall_seconds": 0.4
+   }
+  ],
+  "batch": "2b"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

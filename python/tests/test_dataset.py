@@ -27,7 +27,7 @@ def rows(path):
 def test_one_row_per_formula_with_licence_provenance_and_accuracy(built):
     out, module = built
     formulas = rows(out / "formulas.jsonl")
-    assert len(formulas) >= 1360 and len({r["id"] for r in formulas}) == len(formulas)
+    assert len(formulas) >= 1400 and len({r["id"] for r in formulas}) == len(formulas)
     assert [r["id"] for r in formulas] == sorted(r["id"] for r in formulas)
     columns = [c for c, _ in module.FORMULA_COLUMNS]
     for r in formulas:
@@ -40,7 +40,9 @@ def test_one_row_per_formula_with_licence_provenance_and_accuracy(built):
     hall = by_id["hall-factor"]
     assert hall["accuracy_status"] == "proven" and hall["accuracy_value"] == 5.5e-05 and hall["exact_fingerprint"].startswith("nff1:")
     assert hall["exact_python"].startswith("def f(eta)") and json.loads(hall["symbols_json"])["eta"]["range"] == [-12, 150]
-    assert hall["accuracy_evidence_url"].startswith("https://stoodfast.com/records/hall-factor/")
+    assert hall["accuracy_evidence_url"].startswith("https://") and hall["record_version"] and hall["date_modified"]
+    assert by_id["colebrook-friction-factor"]["audited_claims"] == ["colebrook-swamee-jain", "colebrook-haaland"]
+    assert by_id["bradt-peters-reaction-cross-section"]["audited_claims"] == []
     assert by_id["zt-seebeck"]["accuracy_status"] == "measured"
     reported = by_id["rectangular-matrix-multiplication-exponent-reported"]
     assert reported["accuracy_status"] == "reported" and reported["provenance_lab"] == "OpenAI" and reported["accuracy_value"] is None
@@ -52,7 +54,9 @@ def test_claims_and_edges(built):
     claims = rows(out / "claims.jsonl")
     assert len(claims) == 33 and all(c["license"] == "CC-BY-4.0" for c in claims)
     voigt = next(c for c in claims if c["id"] == "voigt-olivero-longbothum")
-    assert voigt["proven_upper_bound"] == 0.0002368 and json.loads(voigt["verdicts_json"])[0]["verdict"]
+    assert voigt["proven_worst_error"] == 0.0002368 and json.loads(voigt["verdicts_json"])[0]["verdict"]
+    assert voigt["library_formula"] == "voigt-line-profile" and voigt["source_url"].endswith("/claims/voigt-olivero-longbothum.json")
+    assert {c["library_formula"] for c in claims if c["id"].startswith("peters-")} == {"peters-eccentric-inspiral-time"}
     edges = rows(out / "graph_edges.jsonl")
     assert len(edges) > 4000 and {"source", "target", "type"} <= set(edges[0])
 
@@ -60,7 +64,7 @@ def test_claims_and_edges(built):
 def test_manifest_hashes_card_and_zenodo(built):
     out, _ = built
     manifest = json.loads((out / "manifest.json").read_text())
-    assert manifest["license"]["spdx"] == "CC-BY-4.0" and manifest["counts"]["formulas"] >= 1360
+    assert manifest["license"]["spdx"] == "CC-BY-4.0" and manifest["counts"]["formulas"] >= 1400
     sums = dict(line.split("  ")[::-1] for line in (out / "SHA256SUMS").read_text().splitlines())
     for name, meta in manifest["files"].items():
         digest = hashlib.sha256((out / name).read_bytes()).hexdigest()

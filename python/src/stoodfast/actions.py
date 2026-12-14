@@ -60,12 +60,16 @@ class Library:
         lic = dict(spec.data_license())
         own = (record or {}).get("license")
         if isinstance(own, str) and own:
-            lic.update({"spdx": own, "url": (record or {}).get("license_url") or lic["url"]})
+            lic.update({"spdx": own, "url": (record or {}).get("license_url") or lic["url"],
+                        "attribution": (record or {}).get("attribution") or lic["attribution"]})
         elif isinstance(own, dict):
             lic.update({"spdx": own.get("spdx") or own.get("id") or lic["spdx"], "url": own.get("url") or lic["url"],
                         "attribution": own.get("attribution") or lic["attribution"]})
         out = {"source": "Stoodfast", "url": doc.url or None, "page": (record or {}).get("page"),
-               "fingerprint": fingerprint, "content_sha256": doc.sha256, "retrieved": doc.retrieved,
+               "fingerprint": fingerprint,
+               "record_version": ((record or {}).get("identifier") or {}).get("record_version")
+               if isinstance((record or {}).get("identifier"), dict) else None,
+               "content_sha256": doc.sha256, "retrieved": doc.retrieved,
                "origin": doc.origin, "license": lic["spdx"], "license_url": lic["url"],
                "attribution": lic["attribution"]}
         return {k: v for k, v in out.items() if v is not None or k in ("fingerprint",)}
@@ -114,6 +118,7 @@ class Library:
                     "quantity": " ".join([x.get("q", "")] + list(x.get("m") or [])), "extra": x.get("x", ""),
                     "target": x.get("tn", ""),
                     "status": x.get("st") or (accuracy_of({"id": i}, e)["status"] if err else "unknown"),
+                    "status_basis": "record" if x.get("st") else "catalogue summary",
                     "error_text": err.get("text"),
                 }
             known = set(docs)
@@ -132,7 +137,7 @@ class Library:
                             d["symbols"].append(key)
                         elif name == "quantities":
                             d["quantity"] += " " + key
-            self._search = SearchIndex(docs)
+            self._search = SearchIndex(docs, (derived or {}).get("names") or {})
         return self._search
 
     def _constants(self) -> dict:
@@ -161,7 +166,9 @@ class Library:
         for i in found["ids"]:
             e, d = entries[i], index.docs[i]
             hit = {"id": i, "title": e.get("title"), "computes": e.get("computes"), "fields": e.get("fields"),
-                   "accuracy": {"status": d["status"], "text": d.get("error_text")},
+                   "accuracy": {"status": d["status"], "basis": d["status_basis"],
+                                # the catalogue's text says "exact" for a lab's report: never repeat it beside that status
+                                "text": d.get("error_text") if d["status"] in ("proven", "measured", "exact") else None},
                    "score": found["scores"].get(i, 0.0), "coverage": found["coverage"].get(i, 0.0),
                    "json": e.get("json") or f"{self.store.base_url}/formulas/{i}.json",
                    "page": f"{self.store.base_url}/formulas/{i}.html"}
@@ -236,16 +243,11 @@ class Library:
         record, doc = self._record(id)
         entries, _f, _d = self._catalog_or_empty()
         acc = accuracy_of(record, entries.get(id))
-        linked = self._claims_for_formula(record)
-        def short(c):
-            return {"id": c["id"], "formula": c.get("formula"), "proven_upper_bound": c.get("proven_upper_bound"),
-                    "proven_upper_bound_pct": c.get("proven_upper_bound_pct"), "verdict": c.get("verdict")}
-        if any(c["match"] == "linked" for c in linked):
-            acc["audited_claims"] = [short(c) for c in linked if c["match"] == "linked"]
-        if any(c["match"] == "lexical" for c in linked):
-            # found by a shared rare word only: offered for the reader to check, never asserted as a link
-            acc["possibly_related_claims"] = [{**short(c), "matched_on": c["matched_on"]}
-                                              for c in linked if c["match"] == "lexical"]
+        linked = self._claims_for_formula(record)             # explicit links from the site only
+        if linked:
+            acc["audited_claims"] = [{k: c[k] for k in ("id", "name", "kind", "formula", "range", "proven_worst_error",
+                                                         "claim_quoted", "verdict", "json") if c.get(k) is not None}
+                                     for c in linked]
         return acc, self._citation(doc, record, (acc.get("applies_to") or {}).get("fingerprint") or self._fingerprint(record))
 
     def cite_formula(self, id: str, style: str = "all"):
@@ -300,107 +302,114 @@ class Library:
         return data, self._citation(source_doc, record, self._fingerprint(record))
 
     # ---- audited claims ---------------------------------------------------
+    # Links between an audit and a library formula are taken only from what the site states:
+    # the formula record's audited_everyday_formulas, and library_formula in claims/index.json
+    # and claims/<id>.json. Nothing is inferred from names.
+    def _claims_index(self):
+        """({claim id: {name, kind, library_formula, results}}, about, Doc) from claims/index.json,
+        or the same built from published-claims.json when the site has no index."""
+        index, doc = self.store.try_json("claims/index.json", live_on_miss=self.store.mode != "offline")
+        if isinstance(index, dict) and isinstance(index.get("claims"), dict):
+            return ({k: v for k, v in index["claims"].items() if spec.ID_RE.match(k) and isinstance(v, dict)},
+                    {"about": index.get("about")}, doc)
+        claims, whole, doc = self._claims()
+        built = {}
+        for c in claims:
+            built[c["id"]] = {"name": c.get("formula"), "kind": c.get("kind") or "proven error bound",
+                              "library_formula": self._library_formula(c),
+                              "results": [{"name": c.get("formula"), "range": c.get("proven_range"),
+                                           "proven_worst_error": c.get("proven_upper_bound_pct"), "verdict": c.get("verdict")}]}
+        return built, {"about": whole.get("_about") or whole.get("about"), "method": whole.get("method")}, doc
+
+    @staticmethod
+    def _library_formula(claim: dict) -> Optional[str]:
+        """The library formula a claim file or index entry names, or None."""
+        v = claim.get("library_formula")
+        if isinstance(v, dict):
+            v = v.get("id")
+        if not isinstance(v, str):
+            v = next((claim[k] for k in ("formula_id", "library_id", "parent_formula") if isinstance(claim.get(k), str)), None)
+        return v if isinstance(v, str) and spec.ID_RE.match(v) else None
+
+    def _one_claim(self, claim_id: str):
+        """(claim, Doc): the claim's own file, or its entry in published-claims.json."""
+        own, doc = self.store.try_json(f"claims/{claim_id}.json", live_on_miss=self.store.mode != "offline")
+        if isinstance(own, dict) and own.get("id") == claim_id:
+            return own, doc
+        try:
+            claims, _whole, doc = self._claims()
+        except StoodfastError:
+            return None, None
+        return next(((c, doc) for c in claims if c["id"] == claim_id), (None, None))
+
     @staticmethod
     def _claim_summary(c: dict, full: bool = False) -> dict:
         if full:
             return dict(c)
-        keep = ("id", "formula", "exact", "citation", "kind", "stated_range", "proven_range", "proven_upper_bound",
-                "proven_upper_bound_pct", "witness_lower_bound", "witness_lower_bound_pct", "witness_point",
-                "claims", "original_wording", "verdicts", "verdict", "not_covered", "note", "error_meaning",
-                "formula_id", "library_id", "license")
-        return {k: c[k] for k in keep if k in c}
-
-    @staticmethod
-    def _claim_links(c: dict) -> list:
-        """Formula ids a claim names explicitly (fields the site is adding)."""
-        out = []
-        for k in ("formula_id", "library_id", "parent", "parent_formula", "formula_ids", "library_formula", "formulas"):
-            v = c.get(k)
-            for x in (v if isinstance(v, list) else [v]):
-                if isinstance(x, str) and spec.ID_RE.match(x):
-                    out.append(x)
-        return out
-
-    def _lexical_claim_score(self, claim: dict, formula_id: str) -> tuple:
-        """A claim and a formula are 'possibly related' when the claim's id shares a rare,
-        name-like word (five letters or more, used by at most 1% of the library) with the
-        formula's id, title or aliases. Returns (score, shared words); 0 means no match."""
-        index = self._index()
-        d = index.docs.get(formula_id)
-        if d is None:
-            return 0.0, []
-        have = set(tokens(formula_id.replace("-", " "))) | set(tokens(d.get("title", "")))
-        for a in d.get("aliases") or []:
-            have |= set(tokens(a))
-        rare = max(3, index.n // 100)
-        shared = [t for t in dict.fromkeys(tokens(claim["id"].replace("-", " ")))
-                  if t in have and len(t) >= 5 and not t.isdigit() and 0 < len(index.postings.get(t, ())) <= rare]
-        return (5.0 + len(shared) if shared else 0.0), shared
+        drop = {"runs", "lemmas", "lemma_details", "lemma_bounds", "box_bound", "entry", "wall_seconds", "full_file"}
+        return {k: v for k, v in c.items() if k not in drop}
 
     def _claims_for_formula(self, record: dict) -> list:
-        try:
-            claims, _obj, _doc = self._claims()
-        except StoodfastError:
-            return []
+        """Audits the site links to this formula. Explicit links only."""
         fid = record.get("id")
-        named = set()
-        for k in ("claims", "published_claims", "audited_claims"):
-            v = record.get(k)
-            for x in (v if isinstance(v, list) else []):
-                x = x.get("id") if isinstance(x, dict) else x
-                if isinstance(x, str):
-                    named.add(x)
-        out = []
-        for c in claims:
-            if c["id"] in named or fid in self._claim_links(c):
-                out.append({**self._claim_summary(c), "match": "linked"})
-                continue
-            score, shared = self._lexical_claim_score(c, fid)
-            if score >= 5.0:
-                out.append({**self._claim_summary(c), "match": "lexical", "matched_on": shared})
+        out, seen = [], set()
+        for a in record.get("audited_everyday_formulas") or []:
+            cid = (a.get("claim_id") or a.get("id")) if isinstance(a, dict) else None
+            if isinstance(cid, str) and spec.ID_RE.match(cid) and cid not in seen:
+                seen.add(cid)
+                out.append({"id": cid, "match": "linked", **{k: v for k, v in a.items() if k not in ("claim_id", "id")}})
+        try:
+            index, _about, _doc = self._claims_index()
+        except StoodfastError:
+            index = {}
+        for cid, entry in sorted(index.items()):
+            if cid not in seen and entry.get("library_formula") == fid:
+                seen.add(cid)
+                out.append({"id": cid, "match": "linked", "name": entry.get("name"), "kind": entry.get("kind"),
+                            "results": entry.get("results"), "json": f"{self.store.base_url}/claims/{cid}.json"})
         return out
 
     def get_claims(self, id: Optional[str] = None, query: Optional[str] = None, detail: str = "summary"):
-        claims, whole, doc = self._claims()
-        about = {"about": whole.get("_about") or whole.get("about"), "method": whole.get("method"),
-                 "error_unit": spec.load()["error_unit"]}
+        index, about, index_doc = self._claims_index()
+        about = {**{k: v for k, v in about.items() if v}, "error_unit": spec.load()["error_unit"]}
         full = detail == "full"
         if id:
             spec.check_id(id)
-            for c in claims:
-                if c["id"] == id:
-                    related = [{"id": f, "match": "linked"} for f in self._claim_links(c)]
-                    if not related:
-                        scored = []
-                        for fid in self._index().docs:
-                            s, shared = self._lexical_claim_score(c, fid)
-                            if s >= 5.0:
-                                scored.append((-s, fid, shared))
-                        related = [{"id": fid, "match": "lexical", "matched_on": shared} for _s, fid, shared in sorted(scored)[:5]]
-                    return {"kind": "claim", "claim": self._claim_summary(c, full),
-                            "possibly_related_formulas": related, **about}, self._citation(doc, c)
-            record, _rdoc = self._record(id)              # NotFound if it is neither a claim nor a formula
+            if id in index:
+                claim, doc = self._one_claim(id)
+                if claim is None:
+                    raise NotFound(f"the audit {id!r} is listed but its file could not be read")
+                linked = self._library_formula(claim) or index[id].get("library_formula")
+                data = {"kind": "claim", "claim": self._claim_summary(claim, full), **about}
+                if linked:
+                    data["library_formula"] = {"id": linked, "match": "linked",
+                                               "json": f"{self.store.base_url}/formulas/{linked}.json"}
+                return data, self._citation(doc, claim)
+            record, rdoc = self._record(id)               # NotFound if it is neither an audit nor a formula
             linked = self._claims_for_formula(record)
+            if full:
+                linked = [{**(self._one_claim(c["id"])[0] or {}), "id": c["id"], "match": "linked"} for c in linked]
             data = {"kind": "claims_for_formula", "formula": {"id": id, "title": record.get("title")},
-                    "count": len(linked), "claims": linked if not full else
-                    [{**next(c for c in claims if c["id"] == l["id"]), "match": l["match"]} for l in linked], **about}
+                    "count": len(linked), "claims": linked, **about}
             if not linked:
-                data["note"] = "No audited claim is linked to this formula."
-            elif any(l["match"] == "lexical" for l in linked):
-                data["note"] = "match=lexical means found by shared rare words in the ids: possibly related, not an established link."
-            return data, self._citation(doc)
-        chosen = claims
+                data["note"] = "The site links no audited claim to this formula."
+            from_record = bool(record.get("audited_everyday_formulas"))
+            return data, self._citation(rdoc if from_record else index_doc, record if from_record else None)
+        rows = [{"id": cid, "name": e.get("name"), "kind": e.get("kind"), "library_formula": e.get("library_formula"),
+                 "results": e.get("results"), "json": f"{self.store.base_url}/claims/{cid}.json"}
+                for cid, e in sorted(index.items())]
         if query:
-            docs = {c["id"]: {"title": str(c.get("formula", "")), "computes": str(c.get("exact", "")),
-                              "extra": str(c.get("citation", "")) + " " + str(c.get("verdict", ""))} for c in claims}
+            def words(r, key):
+                return " ".join(str(x.get(key) or "") for x in (r.get("results") or []) if isinstance(x, dict))
+            docs = {r["id"]: {"title": str(r.get("name") or ""), "computes": words(r, "name"),
+                              "extra": words(r, "verdict") + " " + str(r.get("library_formula") or "").replace("-", " ")}
+                    for r in rows}
             order = SearchIndex(docs).search(query, limit=50)["ids"]
-            by_id = {c["id"]: c for c in claims}
-            chosen = [by_id[i] for i in order]
-        brief_keys = ("id", "formula", "citation", "proven_upper_bound", "proven_upper_bound_pct", "verdict")
-        data = {"kind": "claim_list", "query": query, "count": len(chosen),
-                "claims": [self._claim_summary(c, True) if full else {k: c[k] for k in brief_keys if k in c} for c in chosen],
-                **about}
-        return data, self._citation(doc)
+            by_id = {r["id"]: r for r in rows}
+            rows = [by_id[i] for i in order]
+        data = {"kind": "claim_list", "query": query, "count": len(rows),
+                "claims": [{k: v for k, v in r.items() if v is not None} for r in rows], **about}
+        return data, self._citation(index_doc)
 
     # ---- evaluation -------------------------------------------------------
     eval_time_limit = 20.0          # seconds; adapters may change it (the command line's --time-limit)

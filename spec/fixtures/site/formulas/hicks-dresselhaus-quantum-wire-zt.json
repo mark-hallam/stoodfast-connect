@@ -1,0 +1,477 @@
+{
+ "id": "hicks-dresselhaus-quantum-wire-zt",
+ "title": "Best figure of merit of a quantum wire (Hicks-Dresselhaus)",
+ "computes": "the thermoelectric figure of merit ZT of a one-dimensional quantum wire, with one parabolic subband and an energy-independent relaxation time, maximised over doping (the reduced chemical potential eta measured from the lowest subband edge), as a function of the wire parameter B_1D, which grows as 1/a^2 as the wire width a shrinks",
+ "plain": "",
+ "fields": [
+  "thermoelectrics",
+  "transport",
+  "materials",
+  "quantum"
+ ],
+ "exact_definition": {
+  "text": "ZT = (2*(3*fermi(1/2, eta) - eta*fermi(-1/2, eta))*(fermi(-1/2, eta)/2 + eta*sqrt(pi)*polylog(-1/2, -exp(eta)))/fermi(-1/2, eta) + (3*fermi(1/2, eta) - eta*fermi(-1/2, eta))**2*sqrt(pi)*polylog(-1/2, -exp(eta))/fermi(-1/2, eta)**2)/(-3*fermi(1/2, eta)/2 - 9*fermi(1/2, eta)**2*sqrt(pi)*polylog(-1/2, -exp(eta))/fermi(-1/2, eta)**2), with B = 2*(2*(3*fermi(1/2, eta) - eta*fermi(-1/2, eta))*(fermi(-1/2, eta)/2 + eta*sqrt(pi)*polylog(-1/2, -exp(eta)))/fermi(-1/2, eta) + (3*fermi(1/2, eta) - eta*fermi(-1/2, eta))**2*sqrt(pi)*polylog(-1/2, -exp(eta))/fermi(-1/2, eta)**2)/((3*fermi(1/2, eta) - eta*fermi(-1/2, eta))**2/fermi(-1/2, eta)*(-3*fermi(1/2, eta)/2 - 9*fermi(1/2, eta)**2*sqrt(pi)*polylog(-1/2, -exp(eta))/fermi(-1/2, eta)**2) - (5*fermi(3/2, eta) - 9*fermi(1/2, eta)**2/fermi(-1/2, eta))*(2*(3*fermi(1/2, eta) - eta*fermi(-1/2, eta))*(fermi(-1/2, eta)/2 + eta*sqrt(pi)*polylog(-1/2, -exp(eta)))/fermi(-1/2, eta) + (3*fermi(1/2, eta) - eta*fermi(-1/2, eta))**2*sqrt(pi)*polylog(-1/2, -exp(eta))/fermi(-1/2, eta)**2)), as eta runs over [-6, -1]",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/hicks-dresselhaus-quantum-wire-zt.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Hicks-Dresselhaus 1D figure of merit at fixed doping",
+  "expression": "F_m12*(3*F_12/F_m12 - eta)**2/(2/B + 5*F_32 - 9*F_12**2/F_m12)",
+  "source": "L. D. Hicks and M. S. Dresselhaus, Phys. Rev. B 47, 16631 (1993)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "transport theory",
+   "what": "Boltzmann-equation transport coefficients with constant relaxation time, written as Fermi-Dirac integrals",
+   "source": "standard; e.g. H. J. Goldsmid, Introduction to Thermoelectricity (Springer)"
+  },
+  {
+   "stage": "low-dimensional proposal",
+   "what": "quantum-well (2D) figure of merit as layer thickness shrinks",
+   "source": "L. D. Hicks and M. S. Dresselhaus, Phys. Rev. B 47, 12727 (1993)"
+  },
+  {
+   "stage": "exact derivation (this formula)",
+   "what": "1D wire with one subband, Z_1D*T from F_{-1/2}, F_{1/2} and F_{3/2}, optimised over eta as the width a shrinks",
+   "source": "L. D. Hicks and M. S. Dresselhaus, Phys. Rev. B 47, 16631 (1993)"
+  },
+  {
+   "stage": "experimental test (2D)",
+   "what": "PbTe/Pb1-xEuxTe quantum wells",
+   "source": "L. D. Hicks, T. C. Harman, X. Sun and M. S. Dresselhaus, Phys. Rev. B 53, R10493 (1996)"
+  },
+  {
+   "stage": "refinement",
+   "what": "cylindrical Bi nanowires with multiple subbands and anisotropic carrier pockets",
+   "source": "Y.-M. Lin, X. Sun and M. S. Dresselhaus, Phys. Rev. B 62, 4610 (2000)"
+  },
+  {
+   "stage": "review",
+   "what": "low-dimensional thermoelectrics",
+   "source": "M. S. Dresselhaus et al., Adv. Mater. 19, 1043 (2007)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "wrong",
+  "reference": "L. D. Hicks and M. S. Dresselhaus, Thermoelectric figure of merit of a one-dimensional conductor, Phys. Rev. B 47, 16631 (1993)"
+ },
+ "published_values": [
+  {
+   "at": {
+    "eta": -2
+   },
+   "value": 3.3949,
+   "tolerance": 0.0005,
+   "source": "To trace. This is NOT an outside table value. It was computed by hand from the alternating series F_j(eta) = Gamma(j+1)*sum (-1)^(k+1) exp(k*eta)/k^(j+1), giving B = 4.1474 at this point. The published curve of the best Z_1D*T against wire width (Hicks & Dresselhaus, Phys. Rev. B 47, 16631 (1993), figures) still has to be checked against it."
+  }
+ ],
+ "defined_for": "the thermoelectric figure of merit ZT of a one-dimensional quantum wire, with one parabolic subband and an energy-independent relaxation time, maximised over doping (the reduced chemical potential eta measured from the lowest subband edge), as a function of the wire parameter B_1D, which grows as 1/a^2 as the wire width a shrinks",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "thermoelectric-quality-factor-optimal-zt",
+   "to_title": "Peak zT and its optimal Fermi level from the quality factor B",
+   "kind": "formula",
+   "note": "the same optimisation over reduced Fermi level at fixed quality factor B, for a 3D band (Fermi integral orders shifted by one)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "optimal-carrier-concentration",
+   "to_title": "Optimal carrier concentration for peak zT",
+   "kind": "formula",
+   "note": "optimal doping, here as the optimal eta against B"
+  },
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "nondegenerate-seebeck-reduced-fermi-level",
+   "to_title": "Seebeck coefficient from the reduced Fermi level",
+   "kind": "formula",
+   "note": "S = (k_B/e)*(3/2 - eta) for 1D with constant tau, the non-degenerate limit of 3*F_{1/2}/F_{-1/2} - eta"
+  },
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "pisarenko",
+   "to_title": "Seebeck coefficient from carrier density (Pisarenko relation)",
+   "kind": "formula",
+   "note": "non-degenerate Seebeck against carrier density"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "lorenz-seebeck",
+   "to_title": "Heat carried by electrons (Lorenz number)",
+   "kind": "formula",
+   "note": "electronic thermal conductivity term 5*F_{3/2} - 9*F_{1/2}^2/F_{-1/2} is the 1D Lorenz number times F_{-1/2}"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "engineering-figure-of-merit",
+   "to_title": "Engineering figure of merit (ZT)eng",
+   "kind": "formula",
+   "note": "ZT = sigma*S^2*T/(kappa_e + kappa_L)"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "semiconductor-fermi-dirac-carrier-density",
+   "to_title": "Electron density in a semiconductor from the Fermi-Dirac integral",
+   "kind": "formula",
+   "note": "carrier density per unit length is proportional to F_{-1/2}(eta)"
+  },
+  {
+   "type": "related",
+   "direction": "out",
+   "to": "landauer-finite-temperature-conductance",
+   "to_title": "Landauer conductance at finite temperature",
+   "kind": "formula",
+   "note": "ballistic counterpart of 1D transport"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-wire-zt.html",
+ "json": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-wire-zt.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:6377fb3abc81f67b71371e346044de8858018ff4fc347cdcb13565a6bd4333a7",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "((3*fermi(1/2, eta) - eta*fermi(-1/2, eta))^2*sqrt(pi)*polylog(-1/2, -exp(eta))/fermi(-1/2, eta)^2 + 2*(3*fermi(1/2, eta) - eta*fermi(-1/2, eta))*((1/2)*fermi(-1/2, eta) + eta*sqrt(pi)*polylog(-1/2, -exp(eta)))/fermi(-1/2, eta))/((-(3/2)*fermi(1/2, eta) - 9*fermi(1/2, eta)^2*sqrt(pi)*polylog(-1/2, -exp(eta))/fermi(-1/2, eta)^2))",
+    "input:B": "2*((3*fermi(1/2, eta) - eta*fermi(-1/2, eta))^2*sqrt(pi)*polylog(-1/2, -exp(eta))/fermi(-1/2, eta)^2 + 2*(3*fermi(1/2, eta) - eta*fermi(-1/2, eta))*((1/2)*fermi(-1/2, eta) + eta*sqrt(pi)*polylog(-1/2, -exp(eta)))/fermi(-1/2, eta))/(((3*fermi(1/2, eta) - eta*fermi(-1/2, eta))^2*(-(3/2)*fermi(1/2, eta) - 9*fermi(1/2, eta)^2*sqrt(pi)*polylog(-1/2, -exp(eta))/fermi(-1/2, eta)^2)/fermi(-1/2, eta) - ((3*fermi(1/2, eta) - eta*fermi(-1/2, eta))^2*sqrt(pi)*polylog(-1/2, -exp(eta))/fermi(-1/2, eta)^2 + 2*(3*fermi(1/2, eta) - eta*fermi(-1/2, eta))*((1/2)*fermi(-1/2, eta) + eta*sqrt(pi)*polylog(-1/2, -exp(eta)))/fermi(-1/2, eta))*(5*fermi(3/2, eta) - 9*fermi(1/2, eta)^2/fermi(-1/2, eta))))"
+   },
+   "latex": {
+    "target": "\\frac{\\left(\\frac{{\\left(3 \\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right) - \\eta \\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)\\right)}^{2} \\sqrt{\\pi} \\operatorname{Li}_{-\\frac{1}{2}}\\left(-\\mathrm{e}^{\\eta}\\right)}{{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}^{2}} + \\frac{2 \\left(3 \\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right) - \\eta \\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)\\right) \\left(\\frac{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}{2} + \\eta \\sqrt{\\pi} \\operatorname{Li}_{-\\frac{1}{2}}\\left(-\\mathrm{e}^{\\eta}\\right)\\right)}{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}\\right)}{\\left(-\\frac{3 \\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right)}{2} - \\frac{9 {\\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right)}^{2} \\sqrt{\\pi} \\operatorname{Li}_{-\\frac{1}{2}}\\left(-\\mathrm{e}^{\\eta}\\right)}{{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}^{2}}\\right)}",
+    "input:B": "\\frac{2 \\left(\\frac{{\\left(3 \\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right) - \\eta \\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)\\right)}^{2} \\sqrt{\\pi} \\operatorname{Li}_{-\\frac{1}{2}}\\left(-\\mathrm{e}^{\\eta}\\right)}{{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}^{2}} + \\frac{2 \\left(3 \\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right) - \\eta \\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)\\right) \\left(\\frac{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}{2} + \\eta \\sqrt{\\pi} \\operatorname{Li}_{-\\frac{1}{2}}\\left(-\\mathrm{e}^{\\eta}\\right)\\right)}{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}\\right)}{\\left(\\frac{{\\left(3 \\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right) - \\eta \\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)\\right)}^{2} \\left(-\\frac{3 \\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right)}{2} - \\frac{9 {\\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right)}^{2} \\sqrt{\\pi} \\operatorname{Li}_{-\\frac{1}{2}}\\left(-\\mathrm{e}^{\\eta}\\right)}{{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}^{2}}\\right)}{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)} - \\left(\\frac{{\\left(3 \\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right) - \\eta \\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)\\right)}^{2} \\sqrt{\\pi} \\operatorname{Li}_{-\\frac{1}{2}}\\left(-\\mathrm{e}^{\\eta}\\right)}{{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}^{2}} + \\frac{2 \\left(3 \\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right) - \\eta \\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)\\right) \\left(\\frac{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}{2} + \\eta \\sqrt{\\pi} \\operatorname{Li}_{-\\frac{1}{2}}\\left(-\\mathrm{e}^{\\eta}\\right)\\right)}{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}\\right) \\left(5 \\mathcal{F}_{\\frac{3}{2}}\\left(\\eta\\right) - \\frac{9 {\\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right)}^{2}}{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right)}\\right)\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>ZT</mi><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">Li</mi><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mo>,</mo><mrow><mo>&#x2212;</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><mi>&eta;</mi></msup></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mrow><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mrow><mi>&eta;</mi><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">Li</mi><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mo>,</mo><mrow><mo>&#x2212;</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><mi>&eta;</mi></msup></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>&#x2212;</mo><mfrac><mrow><mn>9</mn><mo>&#x2062;</mo><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">Li</mi><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mo>,</mo><mrow><mo>&#x2212;</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><mi>&eta;</mi></msup></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mrow><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></math>",
+    "input:B": "<math display=\"block\"><mrow><mi>B</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">Li</mi><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mo>,</mo><mrow><mo>&#x2212;</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><mi>&eta;</mi></msup></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mrow><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mrow><mi>&eta;</mi><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">Li</mi><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mo>,</mo><mrow><mo>&#x2212;</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><mi>&eta;</mi></msup></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>&#x2212;</mo><mfrac><mrow><mn>9</mn><mo>&#x2062;</mo><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">Li</mi><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mo>,</mo><mrow><mo>&#x2212;</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><mi>&eta;</mi></msup></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mrow><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>&#x2212;</mo><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">Li</mi><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mo>,</mo><mrow><mo>&#x2212;</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><mi>&eta;</mi></msup></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mrow><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mi>&eta;</mi><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mrow><mi>&eta;</mi><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">Li</mi><mrow><mo>(</mo><mrow><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mo>,</mo><mrow><mo>&#x2212;</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><mi>&eta;</mi></msup></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mn>5</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>3</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mfrac><mrow><mn>9</mn><mo>&#x2062;</mo><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(eta):\n    return (((mp.power(((mp.mpf(-1) * eta * mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta)))) + (mp.mpf(3) * mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))))), mp.mpf(2)) * mp.power(mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.power(mp.pi, mp.mpf(1)/2) * mp.polylog(mp.mpf(-1)/2, (mp.mpf(-1) * mp.exp(eta)))) + (mp.mpf(2) * ((mp.mpf(-1) * eta * mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta)))) + (mp.mpf(3) * mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))))) * mp.power(mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta))), mp.mpf(-1)) * ((mp.mpf(1)/2 * mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta)))) + (eta * mp.power(mp.pi, mp.mpf(1)/2) * mp.polylog(mp.mpf(-1)/2, (mp.mpf(-1) * mp.exp(eta))))))) * mp.power(((mp.mpf(-3)/2 * mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta)))) + (mp.mpf(-9) * mp.power(mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.power(mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))), mp.mpf(2)) * mp.power(mp.pi, mp.mpf(1)/2) * mp.polylog(mp.mpf(-1)/2, (mp.mpf(-1) * mp.exp(eta))))), mp.mpf(-1)))\n",
+    "input:B": "def f(eta):\n    return (mp.mpf(2) * mp.power(((mp.power(((mp.mpf(-1) * eta * mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta)))) + (mp.mpf(3) * mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))))), mp.mpf(2)) * mp.power(mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta))), mp.mpf(-1)) * ((mp.mpf(-3)/2 * mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta)))) + (mp.mpf(-9) * mp.power(mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.power(mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))), mp.mpf(2)) * mp.power(mp.pi, mp.mpf(1)/2) * mp.polylog(mp.mpf(-1)/2, (mp.mpf(-1) * mp.exp(eta)))))) + (mp.mpf(-1) * ((mp.power(((mp.mpf(-1) * eta * mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta)))) + (mp.mpf(3) * mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))))), mp.mpf(2)) * mp.power(mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.power(mp.pi, mp.mpf(1)/2) * mp.polylog(mp.mpf(-1)/2, (mp.mpf(-1) * mp.exp(eta)))) + (mp.mpf(2) * ((mp.mpf(-1) * eta * mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta)))) + (mp.mpf(3) * mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))))) * mp.power(mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta))), mp.mpf(-1)) * ((mp.mpf(1)/2 * mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta)))) + (eta * mp.power(mp.pi, mp.mpf(1)/2) * mp.polylog(mp.mpf(-1)/2, (mp.mpf(-1) * mp.exp(eta))))))) * ((mp.mpf(-9) * mp.power(mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.power(mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))), mp.mpf(2))) + (mp.mpf(5) * mp.re(-mp.gamma(mp.mpf(3)/2 + 1) * mp.polylog(mp.mpf(3)/2 + 1, -mp.exp(eta))))))), mp.mpf(-1)) * ((mp.power(((mp.mpf(-1) * eta * mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta)))) + (mp.mpf(3) * mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))))), mp.mpf(2)) * mp.power(mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.power(mp.pi, mp.mpf(1)/2) * mp.polylog(mp.mpf(-1)/2, (mp.mpf(-1) * mp.exp(eta)))) + (mp.mpf(2) * ((mp.mpf(-1) * eta * mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta)))) + (mp.mpf(3) * mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))))) * mp.power(mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta))), mp.mpf(-1)) * ((mp.mpf(1)/2 * mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta)))) + (eta * mp.power(mp.pi, mp.mpf(1)/2) * mp.polylog(mp.mpf(-1)/2, (mp.mpf(-1) * mp.exp(eta))))))))\n"
+   },
+   "symbols": {
+    "B": {
+     "unit": "1",
+     "meaning": "Hicks-Dresselhaus 1D material parameter B_1D = (2/(pi*a^2))*sqrt(2*k_B*T/hbar^2)*k_B^2*T*sqrt(m_x)*mu_x/(e*kappa_L); a is the wire width, m_x and mu_x the effective mass and mobility along the wire, and kappa_L the lattice thermal conductivity",
+     "range": [
+      0.3,
+      1000
+     ]
+    },
+    "eta": {
+     "unit": "1",
+     "meaning": "parameter",
+     "range": [
+      -6,
+      -1
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "exp": "exp",
+    "fermi": "fermi(j, eta) = integral from 0 to oo of x^j / (1 + exp(x - eta)) dx (the complete Fermi-Dirac integral, without the 1/Gamma(j+1) normalisation)",
+    "polylog": "polylog(s, x): the polylogarithm Li_s(x)"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 4.80811108503613e-50
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "eta": "-6.0"
+     },
+     "inputs": {
+      "B": "833.136070040218462756108252262"
+     },
+     "value": "27.4709294423454494932564053826"
+    },
+    {
+     "at": {
+      "eta": "-5.7368421052631575"
+     },
+     "inputs": {
+      "B": "609.483167156042806293486772575"
+     },
+     "value": "25.2310829134461951850146179378"
+    },
+    {
+     "at": {
+      "eta": "-5.473684210526316"
+     },
+     "inputs": {
+      "B": "444.706602200738624006593917705"
+     },
+     "value": "23.0828060684600267985106995708"
+    },
+    {
+     "at": {
+      "eta": "-5.2105263157894735"
+     },
+     "inputs": {
+      "B": "323.538877530606407109847643517"
+     },
+     "value": "21.0260584040433044497136513605"
+    },
+    {
+     "at": {
+      "eta": "-4.947368421052632"
+     },
+     "inputs": {
+      "B": "234.625268583757663690126243308"
+     },
+     "value": "19.0608262326823572419159058541"
+    },
+    {
+     "at": {
+      "eta": "-4.684210526315789"
+     },
+     "inputs": {
+      "B": "169.53051655352522801224702343"
+     },
+     "value": "17.1871368454934971002402556798"
+    },
+    {
+     "at": {
+      "eta": "-4.421052631578947"
+     },
+     "inputs": {
+      "B": "121.995705354353236445463651037"
+     },
+     "value": "15.4050769017014017152130426576"
+    },
+    {
+     "at": {
+      "eta": "-4.157894736842105"
+     },
+     "inputs": {
+      "B": "87.382725820431413948099051573"
+     },
+     "value": "13.7148156117216227603549234409"
+    },
+    {
+     "at": {
+      "eta": "-3.8947368421052633"
+     },
+     "inputs": {
+      "B": "62.2593035468681276032616813661"
+     },
+     "value": "12.1166329500052116026195927578"
+    },
+    {
+     "at": {
+      "eta": "-3.6315789473684212"
+     },
+     "inputs": {
+      "B": "44.0892848077686275549229237376"
+     },
+     "value": "10.6109524349525835273768286335"
+    },
+    {
+     "at": {
+      "eta": "-3.368421052631579"
+     },
+     "inputs": {
+      "B": "31.0016879969948783050418726773"
+     },
+     "value": "9.19837672897586884920510237139"
+    },
+    {
+     "at": {
+      "eta": "-3.105263157894737"
+     },
+     "inputs": {
+      "B": "21.6186530554757388797872414188"
+     },
+     "value": "7.87972215645107138013802502115"
+    },
+    {
+     "at": {
+      "eta": "-2.8421052631578947"
+     },
+     "inputs": {
+      "B": "14.9273990997799327287444202975"
+     },
+     "value": "6.65604489095565740180457754237"
+    },
+    {
+     "at": {
+      "eta": "-2.5789473684210527"
+     },
+     "inputs": {
+      "B": "10.1850385533494462837717587049"
+     },
+     "value": "5.52864678679064548133493245113"
+    },
+    {
+     "at": {
+      "eta": "-2.3157894736842106"
+     },
+     "inputs": {
+      "B": "6.84790160163987395799312679204"
+     },
+     "value": "4.49904272852299486368558119646"
+    },
+    {
+     "at": {
+      "eta": "-2.0526315789473686"
+     },
+     "inputs": {
+      "B": "4.51912897717542036578361269485"
+     },
+     "value": "3.56886487681164491640387957567"
+    },
+    {
+     "at": {
+      "eta": "-1.7894736842105265"
+     },
+     "inputs": {
+      "B": "2.90986792337043614838600752654"
+     },
+     "value": "2.73967474494438982592062515826"
+    },
+    {
+     "at": {
+      "eta": "-1.526315789473684"
+     },
+     "inputs": {
+      "B": "1.81058656018929331288338260506"
+     },
+     "value": "2.0126562375429652308789151663"
+    },
+    {
+     "at": {
+      "eta": "-1.2631578947368425"
+     },
+     "inputs": {
+      "B": "1.06990429373501559048293124639"
+     },
+     "value": "1.38817813599067491034050810388"
+    },
+    {
+     "at": {
+      "eta": "-1.0"
+     },
+     "inputs": {
+      "B": "0.578994774542382360578255564814"
+     },
+     "value": "0.865249052246886448589449572138"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/hicks-dresselhaus-quantum-wire-zt.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "B from 0.3 to 1000; eta from -6 to -1",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/hicks-dresselhaus-quantum-wire-zt.json",
+  "applies_to": "exact_definition",
+  "independent_review": "wrong"
+ },
+ "sources": [
+  "L. D. Hicks and M. S. Dresselhaus, Thermoelectric figure of merit of a one-dimensional conductor, Phys. Rev. B 47, 16631 (1993)",
+  "L. D. Hicks and M. S. Dresselhaus, Effect of quantum-well structures on the thermoelectric figure of merit, Phys. Rev. B 47, 12727 (1993)",
+  "L. D. Hicks, T. C. Harman, X. Sun and M. S. Dresselhaus, Phys. Rev. B 53, R10493 (1996)",
+  "Y.-M. Lin, X. Sun and M. S. Dresselhaus, Phys. Rev. B 62, 4610 (2000)",
+  "M. S. Dresselhaus et al., New directions for low-dimensional thermoelectric materials, Adv. Mater. 19, 1043 (2007)",
+  "G. D. Mahan and J. O. Sofo, The best thermoelectric, Proc. Natl. Acad. Sci. USA 93, 7436 (1996)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "hicks-dresselhaus-quantum-wire-zt",
+  "permanent_url": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-wire-zt.html",
+  "json": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-wire-zt.json",
+  "fingerprint": "nff1:6377fb3abc81f67b71371e346044de8858018ff4fc347cdcb13565a6bd4333a7",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "4ad6478e6d3d5b67",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "ZT": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "B": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   },
+   "fermi": {
+    "dlmf": "https://dlmf.nist.gov/25.12",
+    "dlmf_title": "Polylogarithms (Fermi-Dirac integrals are in part iii; DLMF's F_s carries a 1/Gamma(s+1) factor that this library's fermi(j, eta) does not)"
+   },
+   "polylog": {
+    "dlmf": "https://dlmf.nist.gov/25.12",
+    "dlmf_title": "Polylogarithms"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Best figure of merit of a quantum wire (Hicks-Dresselhaus).\" Stoodfast formula library, formula hicks-dresselhaus-quantum-wire-zt, record version 4ad6478e6d3d5b67, 2026-12-10. https://stoodfast.com/formulas/hicks-dresselhaus-quantum-wire-zt.html",
+  "bibtex": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-wire-zt.bib",
+  "csl_json": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-wire-zt.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "ZT",
+  "unit": "1",
+  "meaning": "the largest dimensionless figure of merit over doping, Z_1D*T at the optimal reduced chemical potential"
+ }
+}

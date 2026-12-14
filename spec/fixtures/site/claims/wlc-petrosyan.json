@@ -1,0 +1,149 @@
+{
+ "id": "wlc-petrosyan",
+ "kind": "proven error bound",
+ "name": "f Lp/kT = 1/(4 (1 - x)^2) - 1/4 + x - 0.8 x^2.15",
+ "url": "https://stoodfast.com/claims/wlc-petrosyan.json",
+ "page": "https://stoodfast.com/claims/wlc-petrosyan.html",
+ "formula": "f Lp/kT = 1/(4 (1 - x)^2) - 1/4 + x - 0.8 x^2.15",
+ "exact_reference": "x(f) = -E0'(f), E0 the ground state of L^2/2 - f cos(theta) (f in kT/Lp); E0 by interval Newton on the Schur-complement (continued-fraction) equation of the Legendre-basis Jacobi operator, its infinite tail enclosed by Gershgorin and resolvent bounds (nothing truncated); x = Phi_f/Phi_lambda. The error is the formula's force at the exact extension, divided by the exact force, minus 1.",
+ "citation": "R. Petrosyan, Rheol. Acta 56, 21 (2017), arXiv:1606.02519, Eq. 2",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.008601,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.8601%",
+  "range": "0 < f <= 100 kT/Lp (x up to 0.9500): (0, 0.001] by a lemma, [0.001, 20] by certify_ratio, [20, 100] by prove_ratio at the bound",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "results": [
+  {
+   "name": "f Lp/kT = 1/(4 (1 - x)^2) - 1/4 + x - 0.8 x^2.15",
+   "range": "0 < f <= 100 kT/Lp (x up to 0.9500): (0, 0.001] by a lemma, [0.001, 20] by certify_ratio, [20, 100] by prove_ratio at the bound",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.008601,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.8601%",
+    "range": "0 < f <= 100 kT/Lp (x up to 0.9500): (0, 0.001] by a lemma, [0.001, 20] by certify_ratio, [20, 100] by prove_ratio at the bound",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   },
+   "error_at_least": 0.008596109658126861,
+   "worst_point": {
+    "f_kT_per_Lp": 0.15202158542949543,
+    "x": 0.10022373725817198
+   },
+   "claim_quoted": "has less than 0.9 % relative error (Figure 2)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "has less than 0.9 % relative error (Figure 2)",
+   "source": "Petrosyan 2017 (original preprint); measured against Bouchiat's table, f 0.1-200",
+   "claimed_error": 0.009
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "less than 0.9% relative error",
+   "verdict": "claim holds",
+   "why": "proven between 0.8596% and 0.8601% at x = 0.1002, over all f up to 100 (most of the claimed range 0.1-200; MEASURED below 0.051% on 100-1000)"
+  }
+ ],
+ "verdict": "holds",
+ "original_wording": "FOUND (arXiv preprint).",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "entry": {
+  "stated_range": "f 0.1-200 kT/Lp (the table it was checked on)",
+  "proven_upper_bound": 0.008601,
+  "proven_upper_bound_pct": "0.8601%",
+  "witness_lower_bound": 0.008596109658126861,
+  "witness_lower_bound_pct": "0.8596%",
+  "witness_point": {
+   "f_kT_per_Lp": 0.15202158542949543,
+   "x": 0.10022373725817198
+  },
+  "box_bound": 0.008601,
+  "lemma_bounds": [
+   0.00046558999315859993
+  ],
+  "lemmas": [
+   "0 < f <= 1e-3: -E0 is within f^2/3 (1 - 0.37 f^2, 1 + 0.1 f^2) (two levels of the continued fraction with Gershgorin tails); E0 is concave, so x(f) lies between the one-sided difference quotients with step f^2, giving 2/3 - 0.16 f <= x/f <= 2/3; the formula's F(x)/x is enclosed for x <= 2e-3/3 (nullius.published3.wlc_low_force_lemma)."
+  ],
+  "lemma_details": {
+   "range": "0 < f <= 0.001",
+   "bound": 0.00046558999315859993,
+   "x_over_f": [
+    0.6665095059261732,
+    0.6666666666666666
+   ]
+  },
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.008601,
+    "largest_enclosed_error": 0.008600975921745729,
+    "boxes": 1402,
+    "error_at_least": 0.008596109658126861,
+    "witness": {
+     "f": 0.15202158542949543
+    },
+    "box": {
+     "f": [
+      0.001,
+      20.0
+     ]
+    },
+    "log_scale": [
+     "f"
+    ],
+    "seconds": 24.5,
+    "attempts": [
+     {
+      "bound": 0.008601,
+      "proven": true
+     }
+    ],
+    "label": "Petrosyan, f 0.001-20",
+    "wall_seconds": 25.7
+   },
+   {
+    "proven": true,
+    "bound": 0.008601,
+    "largest_enclosed_error": 0.008599349467720147,
+    "boxes": 3787,
+    "error_at_least": 0.0009886170855463788,
+    "witness": {
+     "f": 23.496071488385592
+    },
+    "box": {
+     "f": [
+      20.0,
+      100.0
+     ]
+    },
+    "log_scale": [
+     "f"
+    ],
+    "seconds": 84.1,
+    "label": "Petrosyan, f 20-100 at 0.008601",
+    "wall_seconds": 84.1
+   }
+  ],
+  "proven_range": "0 < f <= 100 kT/Lp (x up to 0.9500): (0, 0.001] by a lemma, [0.001, 20] by certify_ratio, [20, 100] by prove_ratio at the bound",
+  "not_covered": "f > 100 kT/Lp (x > 0.950): the enclosure of E0 used here loosens at high force (the continued fraction is evaluated on wide balls), so the proof stops at f = 100. Every formula here has the exact leading high-force term; MEASURED errors at f = 100-1000 are below 0.0012% for Bouchiat, 0.051% for Petrosyan and 0.67% for Marko-Siggia (a 21-point grid).",
+  "batch": "3"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

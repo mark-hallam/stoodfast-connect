@@ -1,0 +1,184 @@
+{
+ "about": "Every field of the Stoodfast formula library. Fetch https://stoodfast.com/formulas/fields/<slug>.json for its formulas; a large field is split into parts listed in that file. A field with a single formula says which larger field also lists that formula (also_listed_under).",
+ "fields": {
+  "acoustics": {
+   "field": "acoustics",
+   "name": "Acoustics",
+   "count": 111,
+   "url": "https://stoodfast.com/formulas/fields/acoustics.json",
+   "parts": 2
+  },
+  "astrophysics": {
+   "field": "astrophysics",
+   "name": "Astrophysics",
+   "count": 82,
+   "url": "https://stoodfast.com/formulas/fields/astrophysics.json",
+   "parts": 2
+  },
+  "atmospheric-physics": {
+   "field": "atmospheric physics",
+   "name": "Atmospheric physics",
+   "count": 1,
+   "url": "https://stoodfast.com/formulas/fields/atmospheric-physics.json",
+   "parts": 0,
+   "also_listed_under": [
+    "thermodynamics",
+    "chemistry"
+   ]
+  },
+  "biophysics": {
+   "field": "biophysics",
+   "name": "Biophysics",
+   "count": 95,
+   "url": "https://stoodfast.com/formulas/fields/biophysics.json",
+   "parts": 2
+  },
+  "chemical-engineering": {
+   "field": "chemical engineering",
+   "name": "Chemical engineering",
+   "count": 4,
+   "url": "https://stoodfast.com/formulas/fields/chemical-engineering.json",
+   "parts": 0
+  },
+  "chemistry": {
+   "field": "chemistry",
+   "name": "Chemistry",
+   "count": 216,
+   "url": "https://stoodfast.com/formulas/fields/chemistry.json",
+   "parts": 4
+  },
+  "circuits": {
+   "field": "circuits",
+   "name": "Circuits",
+   "count": 33,
+   "url": "https://stoodfast.com/formulas/fields/circuits.json",
+   "parts": 0
+  },
+  "condensed-matter": {
+   "field": "condensed matter",
+   "name": "Condensed matter",
+   "count": 1,
+   "url": "https://stoodfast.com/formulas/fields/condensed-matter.json",
+   "parts": 0,
+   "also_listed_under": [
+    "materials",
+    "thermodynamics"
+   ]
+  },
+  "control": {
+   "field": "control",
+   "name": "Control",
+   "count": 27,
+   "url": "https://stoodfast.com/formulas/fields/control.json",
+   "parts": 0
+  },
+  "electrochemistry": {
+   "field": "electrochemistry",
+   "name": "Electrochemistry",
+   "count": 97,
+   "url": "https://stoodfast.com/formulas/fields/electrochemistry.json",
+   "parts": 2
+  },
+  "electromagnetism": {
+   "field": "electromagnetism",
+   "name": "Electromagnetism",
+   "count": 200,
+   "url": "https://stoodfast.com/formulas/fields/electromagnetism.json",
+   "parts": 4
+  },
+  "engineering": {
+   "field": "engineering",
+   "name": "Engineering",
+   "count": 1,
+   "url": "https://stoodfast.com/formulas/fields/engineering.json",
+   "parts": 0,
+   "also_listed_under": [
+    "fluids"
+   ]
+  },
+  "fluids": {
+   "field": "fluids",
+   "name": "Fluids",
+   "count": 186,
+   "url": "https://stoodfast.com/formulas/fields/fluids.json",
+   "parts": 4
+  },
+  "geophysics": {
+   "field": "geophysics",
+   "name": "Geophysics",
+   "count": 121,
+   "url": "https://stoodfast.com/formulas/fields/geophysics.json",
+   "parts": 3
+  },
+  "materials": {
+   "field": "materials",
+   "name": "Materials science",
+   "count": 306,
+   "url": "https://stoodfast.com/formulas/fields/materials.json",
+   "parts": 6
+  },
+  "mathematics": {
+   "field": "mathematics",
+   "name": "Mathematics",
+   "count": 82,
+   "url": "https://stoodfast.com/formulas/fields/mathematics.json",
+   "parts": 2
+  },
+  "mechanics": {
+   "field": "mechanics",
+   "name": "Classical mechanics",
+   "count": 201,
+   "url": "https://stoodfast.com/formulas/fields/mechanics.json",
+   "parts": 4
+  },
+  "nuclear": {
+   "field": "nuclear",
+   "name": "Nuclear",
+   "count": 103,
+   "url": "https://stoodfast.com/formulas/fields/nuclear.json",
+   "parts": 2
+  },
+  "optics": {
+   "field": "optics",
+   "name": "Optics",
+   "count": 152,
+   "url": "https://stoodfast.com/formulas/fields/optics.json",
+   "parts": 3
+  },
+  "quantum": {
+   "field": "quantum",
+   "name": "Quantum and atomic physics",
+   "count": 145,
+   "url": "https://stoodfast.com/formulas/fields/quantum.json",
+   "parts": 3
+  },
+  "superconductivity": {
+   "field": "superconductivity",
+   "name": "Superconductivity",
+   "count": 49,
+   "url": "https://stoodfast.com/formulas/fields/superconductivity.json",
+   "parts": 0
+  },
+  "thermodynamics": {
+   "field": "thermodynamics",
+   "name": "Thermodynamics and statistical physics",
+   "count": 261,
+   "url": "https://stoodfast.com/formulas/fields/thermodynamics.json",
+   "parts": 5
+  },
+  "thermoelectrics": {
+   "field": "thermoelectrics",
+   "name": "Thermoelectrics",
+   "count": 67,
+   "url": "https://stoodfast.com/formulas/fields/thermoelectrics.json",
+   "parts": 2
+  },
+  "transport": {
+   "field": "transport",
+   "name": "Transport phenomena",
+   "count": 229,
+   "url": "https://stoodfast.com/formulas/fields/transport.json",
+   "parts": 5
+  }
+ }
+}

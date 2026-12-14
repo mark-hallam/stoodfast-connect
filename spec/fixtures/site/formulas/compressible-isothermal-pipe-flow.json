@@ -1,0 +1,566 @@
+{
+ "id": "compressible-isothermal-pipe-flow",
+ "title": "Gas flow rate through a long pipe at constant temperature",
+ "computes": "the mass flow rate of an ideal gas (compressibility factor Z = 1) through a straight, horizontal pipe of constant diameter at constant temperature, with a constant Darcy friction factor. It uses the full isothermal momentum balance, including the acceleration (logarithmic) term. Limitation: real natural gas at 4-10 MPa and 270-320 K has Z of about 0.8-0.9. A real pipeline therefore carries roughly 5-10% more than this ideal-gas result. Practical pipeline formulas replace R*T/M with Z_avg*R*T/M. This spec is exact only for the ideal-gas model it states.",
+ "plain": "",
+ "fields": [
+  "fluids",
+  "thermodynamics"
+ ],
+ "exact_definition": {
+  "text": "m_dot = (pi*D**2/4)*sqrt((p1**2 - p2**2)/((R*T/M)*(f*L/D + 2*log(p1/p2))))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/compressible-isothermal-pipe-flow.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "general flow equation, simplified form (horizontal pipe, Z = 1, pipeline efficiency 1, base-condition conversion and log term dropped)",
+  "expression": "(pi*D**2/4)*sqrt((p1**2 - p2**2)*D*M/(f*L*R*T))",
+  "source": "E. S. Menon, Gas Pipeline Hydraulics (CRC Press, 2005), ch. 2. Menon's full form also carries Z_avg, an elevation correction and an efficiency factor, which are set here to 1, 0 and 1",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "empirical pipeline formula",
+   "what": "Weymouth's flow formula for long gas lines. It leaves out the acceleration term and uses a friction factor that depends on the diameter",
+   "source": "T. R. Weymouth, Trans. ASME 34 (1912)"
+  },
+  {
+   "stage": "exact derivation",
+   "what": "Integrating the momentum equation for steady isothermal ideal-gas flow with constant friction in a horizontal pipe gives p1^2 - p2^2 = G^2 (R T/M) (f L/D + 2 ln(p1/p2)). This holds on the subsonic branch, below the isothermal choking limit at Mach number = 1/sqrt(gamma), i.e. G^2 R T/M < p2^2. That condition holds over all the declared ranges, because fL/D >= 160, so G^2 R T/M < p1^2/160 <= 6.25e11 Pa^2 < 1e12 Pa^2 <= p2^2.",
+   "source": "A. H. Shapiro, The Dynamics and Thermodynamics of Compressible Fluid Flow, Vol. 1 (Ronald Press, 1953), chapter on isothermal flow with friction"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "minor issues",
+  "reference": "A. H. Shapiro, The Dynamics and Thermodynamics of Compressible Fluid Flow, Vol. 1 (Ronald Press, 1953), isothermal constant-area flow with friction: for Darcy f, p1^2 - p2^2 = G^2 (R T/M) (f L/D + 2 ln(p1/p2)), on the branch V < sqrt(R T/M) (adiabatic Mach number below 1/sqrt(gamma)). Dropping 2 ln(p1/p2) is the horizontal Z = 1 general flow equation used by Weymouth-type formulas (Weymouth, Trans. ASME 34, 1912; Menon, Gas Pipeline Hydraulics, 2005)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "p1": 5000000.0,
+    "p2": 3000000.0,
+    "T": 288.15,
+    "M": 0.016043,
+    "f": 0.01,
+    "L": 50000,
+    "D": 0.5
+   },
+   "value": 64.237,
+   "tolerance": 0.001,
+   "source": "to trace: this is a hand calculation of the closed form, not a published value. The steps: fL/D = 1000; 2 ln(5/3) = 1.021651; R*T/M = 149336.9 J/kg with R = 8.314462618 J/(mol K); G^2 = 16e12/(149336.9*1001.021651) = 107031; G = 327.156 kg/(m^2 s); A = 0.1963495 m^2. It is an internal consistency check only. Replace it with a published worked example (Shapiro 1953, Crane TP-410 or Menon 2005, converted to SI with the stated f) once the example's numbers have been checked against the book."
+  }
+ ],
+ "defined_for": "the mass flow rate of an ideal gas (compressibility factor Z = 1) through a straight, horizontal pipe of constant diameter at constant temperature, with a constant Darcy friction factor. It uses the full isothermal momentum balance, including the acceleration (logarithmic) term. Limitation: real natural gas at 4-10 MPa and 270-320 K has Z of about 0.8-0.9. A real pipeline therefore carries roughly 5-10% more than this ideal-gas result. Practical pipeline formulas replace R*T/M with Z_avg*R*T/M. This spec is exact only for the ideal-gas model it states.",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "james-martin-compressibility-correction",
+   "to_title": "Average carrier-gas velocity in a gas chromatography column",
+   "kind": "formula",
+   "note": "In isothermal compressible duct flow, p^2 also varies linearly with length"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "fanno-flow-choking-length",
+   "to_title": "Fanno flow choking length",
+   "kind": "formula",
+   "note": "the adiabatic counterpart: constant-area flow with friction, which chokes at Mach 1 rather than at 1/sqrt(gamma)"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "colebrook-friction-factor",
+   "to_title": "Colebrook–White friction factor for turbulent pipe flow",
+   "kind": "formula",
+   "note": "supplies f. With f taken from Colebrook at the pipe's Reynolds number, the flow rate becomes implicit"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "ideal-gas-sound-speed",
+   "to_title": "Speed of sound in an ideal gas",
+   "kind": "formula",
+   "note": "the isothermal choking velocity is sqrt(R*T/M), the isothermal sound speed. It is smaller by a factor sqrt(gamma) than the usual adiabatic sound speed sqrt(gamma*R*T/M), which is why isothermal flow chokes at an adiabatic Mach number of 1/sqrt(gamma)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "venturi-expansibility-factor",
+   "to_title": "Expansibility factor of a Venturi tube or nozzle",
+   "kind": "formula",
+   "note": "another correction that accounts for gas compressibility in a flow measurement or flow calculation"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/compressible-isothermal-pipe-flow.html",
+ "json": "https://stoodfast.com/formulas/compressible-isothermal-pipe-flow.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:54b993b4d407355cb67068f6dd76de3d588ea03f42804e5e3c1f3885832c5c40",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/4)*pi*sqrt(M*(p1^2 - p2^2)/((2*log(p1/p2) + L*f/D)*R*T))*D^2"
+   },
+   "latex": {
+    "target": "\\frac{\\pi \\sqrt{\\frac{M \\left({\\mathrm{p1}}^{2} - {\\mathrm{p2}}^{2}\\right)}{\\left(2 \\ln\\left(\\frac{\\mathrm{p1}}{\\mathrm{p2}}\\right) + \\frac{L f}{D}\\right) R T}} {D}^{2}}{4}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>m</mi><mi>dot</mi></msub><mo>=</mo><mfrac><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><msqrt><mfrac><mrow><mi>M</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><msup><mi>p1</mi><mn>2</mn></msup><mo>&#x2212;</mo><msup><mi>p2</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>p1</mi></mrow><mrow><mi>p2</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mo>+</mo><mfrac><mrow><mi>L</mi><mo>&#x2062;</mo><mi>f</mi></mrow><mrow><mi>D</mi></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mi>R</mi><mo>&#x2062;</mo><mi>T</mi></mrow></mfrac></msqrt><mo>&#x2062;</mo><msup><mi>D</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(D, L, M, R, T, f, p1, p2):\n    return (mp.mpf(1)/4 * mp.pi * mp.power((M * mp.power(((mp.mpf(2) * mp.log((p1 * mp.power(p2, mp.mpf(-1))))) + (L * f * mp.power(D, mp.mpf(-1)))), mp.mpf(-1)) * ((mp.mpf(-1) * mp.power(p2, mp.mpf(2))) + mp.power(p1, mp.mpf(2))) * mp.power(R, mp.mpf(-1)) * mp.power(T, mp.mpf(-1))), mp.mpf(1)/2) * mp.power(D, mp.mpf(2)))\n"
+   },
+   "symbols": {
+    "p1": {
+     "unit": "kg/(m*s**2)",
+     "meaning": "inlet pressure (absolute). At the top of this range a real natural gas departs from ideal-gas behaviour by 10-20% in Z; the formula still holds exactly for an ideal gas",
+     "range": [
+      4000000.0,
+      10000000.0
+     ]
+    },
+    "p2": {
+     "unit": "kg/(m*s**2)",
+     "meaning": "outlet pressure (absolute), always below p1",
+     "range": [
+      1000000.0,
+      3500000.0
+     ]
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "gas temperature, the same all along the pipe",
+     "range": [
+      270,
+      320
+     ]
+    },
+    "M": {
+     "unit": "kg/mol",
+     "meaning": "molar mass of the gas",
+     "range": [
+      0.016,
+      0.03
+     ]
+    },
+    "f": {
+     "unit": "1",
+     "meaning": "Darcy friction factor, taken as constant along the pipe",
+     "range": [
+      0.008,
+      0.02
+     ]
+    },
+    "L": {
+     "unit": "m",
+     "meaning": "pipe length (horizontal pipe, no change in elevation)",
+     "range": [
+      20000,
+      200000
+     ]
+    },
+    "D": {
+     "unit": "m",
+     "meaning": "pipe inside diameter",
+     "range": [
+      0.3,
+      1.0
+     ]
+    }
+   },
+   "constants": [
+    "R"
+   ],
+   "functions": {
+    "log": "log(x): the natural logarithm"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 4.114160229079278e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "p1": "4000000.0",
+      "p2": "1000000.0",
+      "T": "270.0",
+      "M": "0.016",
+      "f": "0.008",
+      "L": "20000.0",
+      "D": "0.3"
+     },
+     "value": "31.5655771702006349401820529209"
+    },
+    {
+     "at": {
+      "p1": "4197630.456732949",
+      "p2": "1518294.4859378312",
+      "T": "286.6666666666667",
+      "M": "0.020666666666666667",
+      "f": "0.012",
+      "L": "43088.69380063765",
+      "D": "0.5333333333333333"
+     },
+     "value": "82.5934712603853956787967542136"
+    },
+    {
+     "at": {
+      "p1": "4405025.362823016",
+      "p2": "2305218.146029223",
+      "T": "303.3333333333333",
+      "M": "0.025333333333333333",
+      "f": "0.016",
+      "L": "92831.77667225566",
+      "D": "0.7666666666666666"
+     },
+     "value": "124.732824140042259346909920756"
+    },
+    {
+     "at": {
+      "p1": "4622667.156416749",
+      "p2": "3500000.0",
+      "T": "320.0",
+      "M": "0.03",
+      "f": "0.02",
+      "L": "200000.0",
+      "D": "1.0"
+     },
+     "value": "125.913722871023624357727378499"
+    },
+    {
+     "at": {
+      "p1": "4851062.111778509",
+      "p2": "1000000.0",
+      "T": "270.0",
+      "M": "0.016",
+      "f": "0.008",
+      "L": "20000.0",
+      "D": "0.3"
+     },
+     "value": "38.6740369635365017933223275368"
+    },
+    {
+     "at": {
+      "p1": "5090741.516976169",
+      "p2": "1518294.4859378312",
+      "T": "286.6666666666667",
+      "M": "0.020666666666666667",
+      "f": "0.012",
+      "L": "43088.69380063765",
+      "D": "0.5333333333333333"
+     },
+     "value": "102.530863821103407374823694664"
+    },
+    {
+     "at": {
+      "p1": "5342262.909753515",
+      "p2": "2305218.146029223",
+      "T": "303.3333333333333",
+      "M": "0.025333333333333333",
+      "f": "0.016",
+      "L": "92831.77667225566",
+      "D": "0.7666666666666666"
+     },
+     "value": "160.126604719006640995597998691"
+    },
+    {
+     "at": {
+      "p1": "5606211.374464034",
+      "p2": "3500000.0",
+      "T": "320.0",
+      "M": "0.03",
+      "f": "0.02",
+      "L": "200000.0",
+      "D": "1.0"
+     },
+     "value": "182.598467139668714783342272488"
+    },
+    {
+     "at": {
+      "p1": "5883200.903083228",
+      "p2": "1000000.0",
+      "T": "270.0",
+      "M": "0.016",
+      "f": "0.008",
+      "L": "20000.0",
+      "D": "0.3"
+     },
+     "value": "47.2175349515654065596893082808"
+    },
+    {
+     "at": {
+      "p1": "6173875.8234652355",
+      "p2": "1518294.4859378312",
+      "T": "286.6666666666667",
+      "M": "0.020666666666666667",
+      "f": "0.012",
+      "L": "43088.69380063765",
+      "D": "0.5333333333333333"
+     },
+     "value": "126.248981358897620832911225439"
+    },
+    {
+     "at": {
+      "p1": "6478912.29816622",
+      "p2": "2305218.146029223",
+      "T": "303.3333333333333",
+      "M": "0.025333333333333333",
+      "f": "0.016",
+      "L": "92831.77667225566",
+      "D": "0.7666666666666666"
+     },
+     "value": "201.161650927466089407938142186"
+    },
+    {
+     "at": {
+      "p1": "6799019.897321046",
+      "p2": "3500000.0",
+      "T": "320.0",
+      "M": "0.03",
+      "f": "0.02",
+      "L": "200000.0",
+      "D": "1.0"
+     },
+     "value": "243.02265703299254717839886838"
+    },
+    {
+     "at": {
+      "p1": "7134943.249232036",
+      "p2": "1000000.0",
+      "T": "270.0",
+      "M": "0.016",
+      "f": "0.008",
+      "L": "20000.0",
+      "D": "0.3"
+     },
+     "value": "57.5151612277836383759596762744"
+    },
+    {
+     "at": {
+      "p1": "7487463.772509384",
+      "p2": "1518294.4859378312",
+      "T": "286.6666666666667",
+      "M": "0.020666666666666667",
+      "f": "0.012",
+      "L": "43088.69380063765",
+      "D": "0.5333333333333333"
+     },
+     "value": "154.649108850683313413029995807"
+    },
+    {
+     "at": {
+      "p1": "7857401.493792475",
+      "p2": "2305218.146029223",
+      "T": "303.3333333333333",
+      "M": "0.025333333333333333",
+      "f": "0.016",
+      "L": "92831.77667225566",
+      "D": "0.7666666666666666"
+     },
+     "value": "249.532452739430220752395155978"
+    },
+    {
+     "at": {
+      "p1": "8245616.955280564",
+      "p2": "3500000.0",
+      "T": "320.0",
+      "M": "0.03",
+      "f": "0.02",
+      "L": "200000.0",
+      "D": "1.0"
+     },
+     "value": "311.257388871829674025626188157"
+    },
+    {
+     "at": {
+      "p1": "8653013.216509823",
+      "p2": "1000000.0",
+      "T": "270.0",
+      "M": "0.016",
+      "f": "0.008",
+      "L": "20000.0",
+      "D": "0.3"
+     },
+     "value": "69.9506264821395144706965084294"
+    },
+    {
+     "at": {
+      "p1": "9080537.955033591",
+      "p2": "1518294.4859378312",
+      "T": "286.6666666666667",
+      "M": "0.020666666666666667",
+      "f": "0.012",
+      "L": "43088.69380063765",
+      "D": "0.5333333333333333"
+     },
+     "value": "188.798508953468410993081734845"
+    },
+    {
+     "at": {
+      "p1": "9529185.67089213",
+      "p2": "2305218.146029223",
+      "T": "303.3333333333333",
+      "M": "0.025333333333333333",
+      "f": "0.016",
+      "L": "92831.77667225566",
+      "D": "0.7666666666666666"
+     },
+     "value": "307.121486346152621234382185196"
+    },
+    {
+     "at": {
+      "p1": "10000000.0",
+      "p2": "3500000.0",
+      "T": "320.0",
+      "M": "0.03",
+      "f": "0.02",
+      "L": "200000.0",
+      "D": "1.0"
+     },
+     "value": "390.515288386072787943388969797"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/compressible-isothermal-pipe-flow.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "p1 from 4e+06 to 1e+07; p2 from 1e+06 to 3.5e+06; T from 270 to 320; M from 0.016 to 0.03; f from 0.008 to 0.02; L from 20000 to 200000; D from 0.3 to 1",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/compressible-isothermal-pipe-flow.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "A. H. Shapiro, The Dynamics and Thermodynamics of Compressible Fluid Flow, Vol. 1 (Ronald Press, 1953)",
+  "T. R. Weymouth, Problems in Natural Gas Engineering, Trans. ASME 34 (1912)",
+  "E. S. Menon, Gas Pipeline Hydraulics (CRC Press, 2005)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "compressible-isothermal-pipe-flow",
+  "permanent_url": "https://stoodfast.com/formulas/compressible-isothermal-pipe-flow.html",
+  "json": "https://stoodfast.com/formulas/compressible-isothermal-pipe-flow.json",
+  "fingerprint": "nff1:54b993b4d407355cb67068f6dd76de3d588ea03f42804e5e3c1f3885832c5c40",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "1c9dd6f599efb077",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "m_dot": {
+    "role": "output",
+    "unit": "kg/s",
+    "ucum": "kg.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-SEC"
+   },
+   "p1": {
+    "role": "input",
+    "unit": "kg/(m*s**2)",
+    "ucum": "kg.m-1.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/PA"
+   },
+   "p2": {
+    "role": "input",
+    "unit": "kg/(m*s**2)",
+    "ucum": "kg.m-1.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/PA"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "M": {
+    "role": "input",
+    "unit": "kg/mol",
+    "ucum": "kg.mol-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-MOL"
+   },
+   "f": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "L": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "D": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   }
+  },
+  "constants": {
+   "R": {
+    "name": "molar gas constant",
+    "codata_name": "molar gas constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?r",
+    "wikidata": "http://www.wikidata.org/entity/Q182333",
+    "wikipedia": "https://en.wikipedia.org/wiki/Gas_constant"
+   }
+  },
+  "functions": {
+   "log": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Gas flow rate through a long pipe at constant temperature.\" Stoodfast formula library, formula compressible-isothermal-pipe-flow, record version 1c9dd6f599efb077, 2026-12-10. https://stoodfast.com/formulas/compressible-isothermal-pipe-flow.html",
+  "bibtex": "https://stoodfast.com/formulas/compressible-isothermal-pipe-flow.bib",
+  "csl_json": "https://stoodfast.com/formulas/compressible-isothermal-pipe-flow.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "m_dot",
+  "unit": "kg/s",
+  "meaning": "mass flow rate"
+ }
+}

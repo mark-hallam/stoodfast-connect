@@ -63,9 +63,9 @@ export function accuracyOf(record: Dict, catalogEntry?: Dict | null): Accuracy {
     status = normaliseStatus(site.status ?? site.accuracy_status ?? site.kind);
     if (status) {
       basis = "record accuracy object";
-      kind = site.kind ?? site.status ?? null;
+      kind = cat.kind ?? site.kind ?? site.status ?? null;
       for (const k of ["value", "bound", "largest_error"]) if (value === null && isNum(site[k])) value = site[k];
-      for (const k of ["text", "value_text", "bound_text", "largest_error_text"]) if (text === null && typeof site[k] === "string") text = site[k];
+      for (const k of ["percent_text", "text", "value_text", "bound_text", "largest_error_text"]) if (text === null && typeof site[k] === "string") text = site[k];
     }
   }
   if (!status) {
@@ -73,6 +73,16 @@ export function accuracyOf(record: Dict, catalogEntry?: Dict | null): Accuracy {
     if (claim === "reported" || claim === "machine-checked") {
       status = claim; kind = prov.claim_status; basis = "record provenance";
     }
+  }
+  if (!status && normaliseStatus(catalogEntry?.accuracy_status)) {
+    // the catalogue's own status column (it says "reported by a lab" where the older error summary said "exact")
+    status = normaliseStatus(catalogEntry!.accuracy_status);
+    const lab = status === "reported" || status === "machine-checked";
+    kind = lab ? catalogEntry!.accuracy_status : (cat.kind ?? null);
+    basis = "catalogue summary";
+    text = lab ? null : (cat.text ?? null);
+    if (status === "proven") value = isNum(cat.bound) ? cat.bound : (isNum(peb.bound) ? peb.bound : null);
+    else if (status === "measured") value = isNum(cat.largest_error) ? cat.largest_error : null;
   }
   if (!status && cat.kind) {
     status = normaliseStatus(cat.kind);
@@ -96,10 +106,10 @@ export function accuracyOf(record: Dict, catalogEntry?: Dict | null): Accuracy {
     }
   }
   if (!status) { status = "unknown"; basis = "nothing on record"; }
-  if (status === "reported" || status === "machine-checked" || status === "exact") {
-    value = null;
-    text = text ?? (status === "exact" ? "exact" : null);
+  if (status === "reported" || status === "machine-checked" || (status === "exact" && basis !== "record accuracy object")) {
+    value = null;                        // the record's own object may state 0 for exact; nothing else may state a figure
   }
+  if (status === "exact") text = text ?? "exact";
   if (value !== null && !text) text = (status === "proven" ? "<= " : "") + pct(value);
 
   const info = statusInfo(status);
@@ -108,7 +118,8 @@ export function accuracyOf(record: Dict, catalogEntry?: Dict | null): Accuracy {
     kind, value, value_text: text, unit: value !== null ? unit : null, basis,
     quote: "", evidence_url: null, evidence: [],
   };
-  if ((status === "proven" || status === "measured") && Object.keys(mef).length) {
+  const statedForm: string | null = site && typeof site.applies_to === "string" ? site.applies_to : null;
+  if ((statedForm === "most_exact_formula" || (statedForm === null && (status === "proven" || status === "measured"))) && Object.keys(mef).length) {
     out.applies_to = { form: "most_exact_formula", record_id: mef.id ?? null, name: mef.name ?? null,
       fingerprint: mef.fingerprint ?? null, tuned_numbers: mef.tuned_numbers ?? null };
   } else {
@@ -120,10 +131,10 @@ export function accuracyOf(record: Dict, catalogEntry?: Dict | null): Accuracy {
     out.fixed = peb.fixed && Object.keys(peb.fixed).length ? peb.fixed : null;
     out.method = peb.method ?? null;
     out.certified = peb.certified ?? null;
-    const measured = cat.measured_largest_error ?? mef.largest_error;
+    const measured = site?.measured_value ?? cat.measured_largest_error ?? mef.largest_error;
     if (measured !== undefined && measured !== null) {
       out.measured_largest_error = measured;
-      out.measured_largest_error_text = cat.measured_largest_error_text || mef.largest_error_text || null;
+      out.measured_largest_error_text = site?.measured_percent_text || cat.measured_largest_error_text || mef.largest_error_text || null;
     }
   } else if (status === "measured") {
     out.range = record.in_range ?? null;
@@ -142,7 +153,11 @@ export function accuracyOf(record: Dict, catalogEntry?: Dict | null): Accuracy {
     }
   }
   if (site) {
-    for (const k of ["range", "evidence_url", "method"]) if (site[k] && !out[k]) out[k] = site[k];
+    if (typeof site.range === "string" && site.range) out.range_text = site.range;     // the site's wording of where the figure holds
+    for (const k of ["range", "evidence_url", "method"]) {
+      if (site[k] && !out[k] && !(k === "range" && typeof site[k] === "string")) out[k] = site[k];
+    }
+    if (site.independent_review) out.independent_review = site.independent_review;
     out.site_accuracy = site;
   }
   if (Object.keys(prov).length) {
@@ -182,7 +197,9 @@ function quoteOf(a: Accuracy): string {
   if (a.status === "proven") {
     let where = "";
     const range = a.range as Dict | null | undefined;
-    if (range && typeof range === "object" && Object.keys(range).length) {
+    if (typeof a.range_text === "string" && a.range_text) {
+      where = " for " + a.range_text;
+    } else if (range && typeof range === "object" && Object.keys(range).length) {
       where = " for " + Object.entries(range).filter(([, v]) => Array.isArray(v) && v.length === 2)
         .map(([k, v]) => `${k} in [${(v as number[])[0]}, ${(v as number[])[1]}]`).join(", ");
     }

@@ -1,0 +1,446 @@
+{
+ "id": "blasius-boundary-layer-friction",
+ "title": "Blasius laminar skin friction on a flat plate",
+ "computes": "the local skin-friction coefficient Cf = tau_w/(rho*U^2/2) of the steady, incompressible, zero-pressure-gradient laminar boundary layer on a flat plate, Cf = 2*f''(0)/sqrt(Re_x), where f''(0) is the wall curvature of the Blasius solution of f''' + (1/2)*f*f'' = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+ "plain": "",
+ "fields": [
+  "fluids",
+  "mechanics"
+ ],
+ "exact_definition": {
+  "text": "C_f = 2*0.332057336215196/sqrt(Re_x)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/blasius-boundary-layer-friction.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "local laminar skin friction (Blasius)",
+  "expression": "0.664/sqrt(Re_x)",
+  "source": "H. Schlichting and K. Gersten, Boundary-Layer Theory, Springer (Blasius flat-plate chapter); exact edition and page to trace",
+  "note": "audited by proof: see audited_everyday_formulas"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "boundary-layer equations",
+   "what": "Prandtl reduces the Navier-Stokes equations near a wall to the boundary-layer equations",
+   "source": "L. Prandtl, 'Uber Flussigkeitsbewegung bei sehr kleiner Reibung', Verh. III. Int. Math.-Kongr., Heidelberg 1904 (published 1905)"
+  },
+  {
+   "stage": "similarity solution",
+   "what": "Blasius reduces the flat-plate problem to f''' + f*f''/2 = 0 and matches a series to an asymptotic expansion, giving f''(0) of about 0.332",
+   "source": "H. Blasius, 'Grenzschichten in Flussigkeiten mit kleiner Reibung', Z. Math. Phys. 56, 1-37 (1908)"
+  },
+  {
+   "stage": "scaling trick",
+   "what": "Topfer shows that one initial-value integration plus a scaling gives f''(0) without iteration",
+   "source": "C. Topfer, Z. Math. Phys. 60, 397-398 (1912)"
+  },
+  {
+   "stage": "accurate numerics",
+   "what": "Howarth tabulates the solution, with f''(0) = 0.33206",
+   "source": "L. Howarth, Proc. R. Soc. Lond. A 164, 547-579 (1938)"
+  },
+  {
+   "stage": "high-precision value",
+   "what": "f''(0) = 0.332057336215196... and the complex-plane structure of the Blasius function",
+   "source": "J. P. Boyd, Experimental Mathematics 8, 381-394 (1999); J. P. Boyd, SIAM Review 50, 791-804 (2008)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "minor issues",
+  "reference": "H. Schlichting and K. Gersten, Boundary-Layer Theory, Springer, flat-plate laminar boundary-layer treatment; corroborating numerical value: L. Howarth, “On the solution of the laminar boundary layer equations,” Proceedings of the Royal Society of London A 164 (1938), 547–579."
+ },
+ "published_values": [
+  {
+   "at": {
+    "Re_x": 10000
+   },
+   "value": 0.00664114672430393,
+   "tolerance": 1e-09,
+   "source": "f''(0) = 0.332057336215196... (J. P. Boyd, 'The Blasius function in the complex plane', Experimental Mathematics 8, 381-394 (1999)); value = 2*f''(0)/sqrt(1e4)"
+  },
+  {
+   "at": {
+    "Re_x": 1000000
+   },
+   "value": 0.00066412,
+   "tolerance": 0.0001,
+   "source": "f''(0) = 0.33206 (L. Howarth, 'On the solution of the laminar boundary layer equations', Proc. R. Soc. Lond. A 164, 547-579 (1938)); value = 2*0.33206/sqrt(1e6)"
+  }
+ ],
+ "defined_for": "the local skin-friction coefficient Cf = tau_w/(rho*U^2/2) of the steady, incompressible, zero-pressure-gradient laminar boundary layer on a flat plate, Cf = 2*f''(0)/sqrt(Re_x), where f''(0) is the wall curvature of the Blasius solution of f''' + (1/2)*f*f'' = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same field",
+   "direction": "out",
+   "to": "colebrook-friction-factor",
+   "to_title": "Colebrook–White friction factor for turbulent pipe flow",
+   "kind": "formula",
+   "note": "the turbulent pipe-flow counterpart of a wall-friction law; Blasius also gave the turbulent pipe correlation f = 0.316/Re^(1/4)"
+  },
+  {
+   "type": "same field",
+   "direction": "out",
+   "to": "rectangular-duct-poiseuille-flow",
+   "to_title": "Laminar flow rate in a rectangular duct",
+   "kind": "formula",
+   "note": "laminar wall friction in a fully developed internal flow, against the developing external boundary layer here"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "fanno-flow-choking-length",
+   "to_title": "Fanno flow choking length",
+   "kind": "formula",
+   "note": "Fanno flow needs a wall-friction coefficient as an input"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "falkner-skan-wedge-friction",
+   "to_title": "Falkner-Skan wedge flow skin friction",
+   "kind": "formula",
+   "note": "m = 0 (beta = 0) gives the Blasius flat plate, f''(0) = 0.469600"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "hiemenz-stagnation-point-flow",
+   "to_title": "Wall shear stress at a plane stagnation point (Hiemenz flow)",
+   "kind": "formula",
+   "note": "both are Falkner-Skan similarity solutions: Blasius is beta = 0 and Hiemenz is beta = 1"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "joukowski-airfoil-lift",
+   "to_title": "Lift coefficient of a Joukowski airfoil",
+   "kind": "formula",
+   "note": "another classical ideal or laminar flow result"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "one-seventh-power-skin-friction",
+   "to_title": "One-seventh-power turbulent skin friction on a smooth flat plate",
+   "kind": "formula",
+   "note": "matches the Blasius laminar flat-plate friction law C_f = 1.328*Re_L**(-1/2) at Re_L = Re_cr"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "orr-sommerfeld-critical-reynolds-number",
+   "to_title": "Onset of linear instability in plane Poiseuille flow",
+   "kind": "formula",
+   "note": "Orr-Sommerfeld analysis of the Blasius profile gives its critical displacement-thickness Reynolds number (to trace)"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "pohlhausen-laminar-plate-nusselt",
+   "to_title": "Laminar heat transfer from a flat plate (Pohlhausen), large-Prandtl-number form",
+   "kind": "formula",
+   "note": "the same Blasius profile; the wall-shear constant alpha = f''(0) sets the coefficient"
+  },
+  {
+   "type": "same field",
+   "direction": "in",
+   "to": "spalding-law-of-the-wall",
+   "to_title": "Spalding single-formula law of the wall",
+   "kind": "formula",
+   "note": "laminar boundary-layer skin friction; Spalding's profile is the turbulent near-wall counterpart"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "stokes-first-problem",
+   "to_title": "Impulsively started plate (Stokes' first problem)",
+   "kind": "formula",
+   "note": "with t = x/U, Rayleigh's analogy maps the sqrt(nu*t) layer growth onto the sqrt(nu*x/U) growth of a steady boundary layer"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "von-karman-rotating-disk-torque",
+   "to_title": "Torque on a disk spinning in still fluid (von Kármán)",
+   "kind": "formula",
+   "note": "wall shear from the wall derivative of a similarity ODE solution, scaling as Re^(-1/2)"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/blasius-boundary-layer-friction.html",
+ "json": "https://stoodfast.com/formulas/blasius-boundary-layer-friction.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:87ea59bbe21a665938661f9ac3c938169e02b2578aa6487e10a13094495f1b8d",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "2*0.332057336215196/sqrt(Re_x)"
+   },
+   "latex": {
+    "target": "\\frac{2 0.332057336215196}{\\sqrt{\\mathrm{Re}_{x}}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>C</mi><mi>f</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mn>0.332057336215196</mn></mrow><mrow><msqrt><msub><mi>Re</mi><mi>x</mi></msub></msqrt></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(Re_x):\n    return (mp.mpf(2) * mp.mpf(83014334053799)/250000000000000 * mp.power(Re_x, mp.mpf(-1)/2))\n"
+   },
+   "symbols": {
+    "Re_x": {
+     "unit": "1",
+     "meaning": "local Reynolds number U*x/nu, with x measured from the leading edge",
+     "range": [
+      1000,
+      500000
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.9885553289219532e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "Re_x": "1000.0"
+     },
+     "value": "0.0210011499241666971155721340808"
+    },
+    {
+     "at": {
+      "Re_x": "1386.9188565300285"
+     },
+     "value": "0.0178327182884033605278857362205"
+    },
+    {
+     "at": {
+      "Re_x": "1923.5439145985601"
+     },
+     "value": "0.015142306145227613943932554958"
+    },
+    {
+     "at": {
+      "Re_x": "2667.799326520327"
+     },
+     "value": "0.012857794963592577409516537169"
+    },
+    {
+     "at": {
+      "Re_x": "3700.0211913891526"
+     },
+     "value": "0.010917946694525867777230060776"
+    },
+    {
+     "at": {
+      "Re_x": "5131.629159898318"
+     },
+     "value": "0.00927076223894010411827199314553"
+    },
+    {
+     "at": {
+      "Re_x": "7117.153246582319"
+     },
+     "value": "0.00787208757247831471772696086668"
+    },
+    {
+     "at": {
+      "Re_x": "9870.91404249892"
+     },
+     "value": "0.00668443016351720491367222488707"
+    },
+    {
+     "at": {
+      "Re_x": "13690.156816728806"
+     },
+     "value": "0.00567595395751826208950020333757"
+    },
+    {
+     "at": {
+      "Re_x": "18987.13663797429"
+     },
+     "value": "0.00481962598752256430524299888015"
+    },
+    {
+     "at": {
+      "Re_x": "26333.617834718716"
+     },
+     "value": "0.00409249173503855259683408078269"
+    },
+    {
+     "at": {
+      "Re_x": "36522.591135626775"
+     },
+     "value": "0.00347505981682369451759057401741"
+    },
+    {
+     "at": {
+      "Re_x": "50653.87033533725"
+     },
+     "value": "0.00295077950362408163048058098683"
+    },
+    {
+     "at": {
+      "Re_x": "70252.80792430627"
+     },
+     "value": "0.00250559706536692760609756702326"
+    },
+    {
+     "at": {
+      "Re_x": "97434.94403440239"
+     },
+     "value": "0.00212757905030343524543320789208"
+    },
+    {
+     "at": {
+      "Re_x": "135134.3611662607"
+     },
+     "value": "0.00180659239981476202815851205644"
+    },
+    {
+     "at": {
+      "Re_x": "187420.3936666262"
+     },
+     "value": "0.00153403282411667922117085012827"
+    },
+    {
+     "at": {
+      "Re_x": "259936.87807452498"
+     },
+     "value": "0.0013025941577683402519330061304"
+    },
+    {
+     "at": {
+      "Re_x": "360511.35770910565"
+     },
+     "value": "0.00110607251238527340733223815909"
+    },
+    {
+     "at": {
+      "Re_x": "500000.0"
+     },
+     "value": "0.000939199976722025763496638624368"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/blasius-boundary-layer-friction.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "Re_x from 1000 to 500000",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/blasius-boundary-layer-friction.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "audited_everyday_formulas": [
+  {
+   "claim_id": "blasius-fpp0",
+   "name": "f''(0) of f''' + f f''/2 = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+   "kind": "certified constant",
+   "relation": "the constant f''(0) in this formula, certified to many digits",
+   "formula": "f''(0) of f''' + f f''/2 = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+   "citation": null,
+   "range": null,
+   "proven_worst_error": {
+    "status": "proven",
+    "value": null,
+    "unit": "relative fraction",
+    "percent_text": null,
+    "range": null,
+    "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
+    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   },
+   "certified_value": "[0.3320573362151962989371800620 +/- 6.30e-29]",
+   "claim_quoted": null,
+   "verdict": "printed many-digit values confirmed; the second value on the Wikipedia page is wrong from the 5th significant digit",
+   "json": "https://stoodfast.com/claims/blasius-fpp0.json",
+   "page": "https://stoodfast.com/claims/blasius-fpp0.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  }
+ ],
+ "sources": [
+  "H. Blasius, Z. Math. Phys. 56, 1-37 (1908)",
+  "C. Topfer, Z. Math. Phys. 60, 397-398 (1912)",
+  "L. Howarth, Proc. R. Soc. Lond. A 164, 547-579 (1938)",
+  "J. P. Boyd, Experimental Mathematics 8, 381-394 (1999)",
+  "J. P. Boyd, SIAM Review 50, 791-804 (2008)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "blasius-boundary-layer-friction",
+  "permanent_url": "https://stoodfast.com/formulas/blasius-boundary-layer-friction.html",
+  "json": "https://stoodfast.com/formulas/blasius-boundary-layer-friction.json",
+  "fingerprint": "nff1:87ea59bbe21a665938661f9ac3c938169e02b2578aa6487e10a13094495f1b8d",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "f542a258702edfd8",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "C_f": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "Re_x": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Blasius laminar skin friction on a flat plate.\" Stoodfast formula library, formula blasius-boundary-layer-friction, record version f542a258702edfd8, 2026-12-10. https://stoodfast.com/formulas/blasius-boundary-layer-friction.html",
+  "bibtex": "https://stoodfast.com/formulas/blasius-boundary-layer-friction.bib",
+  "csl_json": "https://stoodfast.com/formulas/blasius-boundary-layer-friction.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "C_f",
+  "unit": "1",
+  "meaning": "local skin-friction coefficient, wall shear stress divided by rho*U^2/2"
+ }
+}

@@ -1,0 +1,444 @@
+{
+ "id": "mahan-sofo-narrow-band-zt",
+ "title": "Figure of merit of a narrow transport band (Mahan–Sofo)",
+ "computes": "the dimensionless thermoelectric figure of merit ZT of a box-shaped transport distribution of reduced width w centred at reduced energy b above the chemical potential. It is written as the ratio of Fermi-window energy integrals and tends to the Mahan–Sofo delta-function limit b^2 e^b/(1+e^b)^2/lam as w goes to 0",
+ "plain": "",
+ "fields": [
+  "thermoelectrics",
+  "transport",
+  "materials"
+ ],
+ "exact_definition": {
+  "text": "ZT = (integral(t*exp(t)/(1+exp(t))**2, t, b-w/2, b+w/2)**2/integral(exp(t)/(1+exp(t))**2, t, b-w/2, b+w/2))/(integral(t**2*exp(t)/(1+exp(t))**2, t, b-w/2, b+w/2) - integral(t*exp(t)/(1+exp(t))**2, t, b-w/2, b+w/2)**2/integral(exp(t)/(1+exp(t))**2, t, b-w/2, b+w/2) + w*lam)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/mahan-sofo-narrow-band-zt.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Mahan–Sofo delta-function limit",
+  "expression": "b**2*exp(b)/(1+exp(b))**2/lam",
+  "source": "G. D. Mahan and J. O. Sofo, Proc. Natl. Acad. Sci. USA 93, 7436 (1996)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "transport-distribution formalism",
+   "what": "sigma, S and kappa_e written as the moments I_n = integral of x^n * Sigma(x) * (-df/dx) over the reduced energy x",
+   "source": "G. D. Mahan and J. O. Sofo, Proc. Natl. Acad. Sci. USA 93, 7436 (1996)"
+  },
+  {
+   "stage": "best thermoelectric",
+   "what": "a delta-function transport distribution maximises ZT, because the electronic thermal conductivity I2 - I1^2/I0 vanishes, and the best level is about 2.4 k_B*T from mu",
+   "source": "G. D. Mahan and J. O. Sofo, Proc. Natl. Acad. Sci. USA 93, 7436 (1996)"
+  },
+  {
+   "stage": "finite band width",
+   "what": "ZT of a band of finite width W, and the optimal width when lattice heat conduction is included",
+   "source": "J. Zhou, R. Yang, G. Chen and M. S. Dresselhaus, Phys. Rev. Lett. 107, 226601 (2011) (to trace: exact form of their transport distribution)"
+  },
+  {
+   "stage": "Landauer view",
+   "what": "the best band structure for thermoelectric performance, recast in terms of the number of conducting modes",
+   "source": "C. Jeong, R. Kim and M. S. Lundstrom, J. Appl. Phys. 111, 113707 (2012) (to trace)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "minor issues",
+  "reference": "G. D. Mahan and J. O. Sofo, 'The best thermoelectric', Proc. Natl. Acad. Sci. USA 93, 7436–7439 (1996)"
+ },
+ "published_values": [
+  {
+   "at": {
+    "b": 2.4,
+    "w": 0.001,
+    "lam": 0.4392
+   },
+   "value": 1.0,
+   "tolerance": 0.001,
+   "source": "Mahan & Sofo, PNAS 93, 7436 (1996): in the delta-function limit ZT is largest when the transport level sits at b ≈ 2.4 k_B*T above mu. The peak value of x^2 e^x/(1+e^x)^2 ≈ 0.4392 at that point, and so ZT ≈ 1 for lam = 0.4392, still needs checking against a published table (to trace)."
+  }
+ ],
+ "defined_for": "the dimensionless thermoelectric figure of merit ZT of a box-shaped transport distribution of reduced width w centred at reduced energy b above the chemical potential. It is written as the ratio of Fermi-window energy integrals and tends to the Mahan–Sofo delta-function limit b^2 e^b/(1+e^b)^2/lam as w goes to 0",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "heremans-resonant-level-density-of-states",
+   "to_title": "Resonant-level impurity density of states (Lorentzian addition)",
+   "kind": "formula",
+   "note": "as Gam goes to zero the Lorentzian becomes the delta-function density of states of the Mahan-Sofo narrow-band optimum"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "mott-formula-seebeck",
+   "to_title": "Mott formula for the diffusion Seebeck coefficient",
+   "kind": "formula",
+   "note": "the Seebeck coefficient is -(k_B/e)*I1/I0 for the same transport distribution; Mott's formula is its degenerate limit"
+  },
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "wiedemann-franz",
+   "to_title": "Heat and electricity in metals",
+   "kind": "formula",
+   "note": "for a wide, flat distribution the Lorenz number (I2 - I1^2/I0)/I0 goes to pi^2/3; for a narrow band it goes to 0, which is why the band raises ZT"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "lorenz-seebeck",
+   "to_title": "Heat carried by electrons (Lorenz number)",
+   "kind": "formula",
+   "note": "Lorenz number and Seebeck coefficient from the same Fermi-window integrals"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "thermoelectric-quality-factor-optimal-zt",
+   "to_title": "Peak zT and its optimal Fermi level from the quality factor B",
+   "kind": "formula",
+   "note": "lam plays the role of the inverse quality factor B"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "engineering-figure-of-merit",
+   "to_title": "Engineering figure of merit (ZT)eng",
+   "kind": "formula",
+   "note": "ZT at a single temperature, the input to the engineering figure of merit"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "mahan-thermionic-refrigerator",
+   "to_title": "Best efficiency of a thermionic refrigerator over barrier height",
+   "kind": "formula",
+   "note": "same energy-filtering idea: carriers in a narrow energy window above the Fermi level give near-reversible heat transport"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/mahan-sofo-narrow-band-zt.html",
+ "json": "https://stoodfast.com/formulas/mahan-sofo-narrow-band-zt.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:908b11f6d2bdcc849bff471bcaadbe4e0221f10e83274a5583d54b48e18d1356",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "integral(_b5*exp(_b5)/(1 + exp(_b5))^2, _b5, b - (1/2)*w, b + (1/2)*w)^2/(integral(exp(_b4)/(1 + exp(_b4))^2, _b4, b - (1/2)*w, b + (1/2)*w)*(lam*w + integral(_b3^2*exp(_b3)/(1 + exp(_b3))^2, _b3, b - (1/2)*w, b + (1/2)*w) - integral(_b2*exp(_b2)/(1 + exp(_b2))^2, _b2, b - (1/2)*w, b + (1/2)*w)^2/integral(exp(_b1)/(1 + exp(_b1))^2, _b1, b - (1/2)*w, b + (1/2)*w)))"
+   },
+   "latex": {
+    "target": "\\frac{{\\int_{b - \\frac{w}{2}}^{b + \\frac{w}{2}} \\frac{u_{5} \\mathrm{e}^{u_{5}}}{{\\left(1 + \\mathrm{e}^{u_{5}}\\right)}^{2}} \\, du_{5}}^{2}}{\\int_{b - \\frac{w}{2}}^{b + \\frac{w}{2}} \\frac{\\mathrm{e}^{u_{4}}}{{\\left(1 + \\mathrm{e}^{u_{4}}\\right)}^{2}} \\, du_{4} \\left(\\mathrm{lam} w + \\int_{b - \\frac{w}{2}}^{b + \\frac{w}{2}} \\frac{{u_{3}}^{2} \\mathrm{e}^{u_{3}}}{{\\left(1 + \\mathrm{e}^{u_{3}}\\right)}^{2}} \\, du_{3} - \\frac{{\\int_{b - \\frac{w}{2}}^{b + \\frac{w}{2}} \\frac{u_{2} \\mathrm{e}^{u_{2}}}{{\\left(1 + \\mathrm{e}^{u_{2}}\\right)}^{2}} \\, du_{2}}^{2}}{\\int_{b - \\frac{w}{2}}^{b + \\frac{w}{2}} \\frac{\\mathrm{e}^{u_{1}}}{{\\left(1 + \\mathrm{e}^{u_{1}}\\right)}^{2}} \\, du_{1}}\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>ZT</mi><mo>=</mo><mfrac><mrow><msup><mrow><msubsup><mo>&#x222B;</mo><mrow><mi>b</mi><mo>&#x2212;</mo><mfrac><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mrow><mi>b</mi><mo>+</mo><mfrac><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msubsup><mfrac><mrow><msub><mi>u</mi><mn>5</mn></msub><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>5</mn></msub></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>5</mn></msub></msup></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>d</mo><msub><mi>u</mi><mn>5</mn></msub></mrow><mn>2</mn></msup></mrow><mrow><mrow><msubsup><mo>&#x222B;</mo><mrow><mi>b</mi><mo>&#x2212;</mo><mfrac><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mrow><mi>b</mi><mo>+</mo><mfrac><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msubsup><mfrac><mrow><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>4</mn></msub></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>4</mn></msub></msup></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>d</mo><msub><mi>u</mi><mn>4</mn></msub></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>lam</mi><mo>&#x2062;</mo><mi>w</mi></mrow><mo>+</mo><mrow><msubsup><mo>&#x222B;</mo><mrow><mi>b</mi><mo>&#x2212;</mo><mfrac><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mrow><mi>b</mi><mo>+</mo><mfrac><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msubsup><mfrac><mrow><msup><msub><mi>u</mi><mn>3</mn></msub><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>3</mn></msub></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>3</mn></msub></msup></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>d</mo><msub><mi>u</mi><mn>3</mn></msub></mrow><mo>&#x2212;</mo><mfrac><mrow><msup><mrow><msubsup><mo>&#x222B;</mo><mrow><mi>b</mi><mo>&#x2212;</mo><mfrac><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mrow><mi>b</mi><mo>+</mo><mfrac><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msubsup><mfrac><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>2</mn></msub></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>2</mn></msub></msup></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>d</mo><msub><mi>u</mi><mn>2</mn></msub></mrow><mn>2</mn></msup></mrow><mrow><mrow><msubsup><mo>&#x222B;</mo><mrow><mi>b</mi><mo>&#x2212;</mo><mfrac><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mrow><mi>b</mi><mo>+</mo><mfrac><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msubsup><mfrac><mrow><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>1</mn></msub></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>1</mn></msub></msup></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>d</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(b, lam, w):\n    return (mp.power(mp.quad(lambda _b4: (mp.power((mp.mpf(1) + mp.exp(_b4)), mp.mpf(-2)) * mp.exp(_b4)), [(b + (mp.mpf(-1)/2 * w)), (b + (mp.mpf(1)/2 * w))]), mp.mpf(-1)) * mp.power(((mp.mpf(-1) * mp.power(mp.quad(lambda _b1: (mp.power((mp.mpf(1) + mp.exp(_b1)), mp.mpf(-2)) * mp.exp(_b1)), [(b + (mp.mpf(-1)/2 * w)), (b + (mp.mpf(1)/2 * w))]), mp.mpf(-1)) * mp.power(mp.quad(lambda _b2: (_b2 * mp.power((mp.mpf(1) + mp.exp(_b2)), mp.mpf(-2)) * mp.exp(_b2)), [(b + (mp.mpf(-1)/2 * w)), (b + (mp.mpf(1)/2 * w))]), mp.mpf(2))) + (lam * w) + mp.quad(lambda _b3: (mp.power((mp.mpf(1) + mp.exp(_b3)), mp.mpf(-2)) * mp.power(_b3, mp.mpf(2)) * mp.exp(_b3)), [(b + (mp.mpf(-1)/2 * w)), (b + (mp.mpf(1)/2 * w))])), mp.mpf(-1)) * mp.power(mp.quad(lambda _b5: (_b5 * mp.power((mp.mpf(1) + mp.exp(_b5)), mp.mpf(-2)) * mp.exp(_b5)), [(b + (mp.mpf(-1)/2 * w)), (b + (mp.mpf(1)/2 * w))]), mp.mpf(2)))\n"
+   },
+   "symbols": {
+    "b": {
+     "unit": "1",
+     "meaning": "reduced centre of the transport distribution, (E_0 - mu)/(k_B*T)",
+     "range": [
+      0.5,
+      8
+     ]
+    },
+    "w": {
+     "unit": "1",
+     "meaning": "reduced full width of the box-shaped transport distribution, W/(k_B*T)",
+     "range": [
+      0.01,
+      10
+     ]
+    },
+    "lam": {
+     "unit": "1",
+     "meaning": "reduced lattice thermal conductivity, kappa_L*e^2/(k_B^2*T*sigma_0), where sigma_0 is the transport distribution's total weight on the reduced-energy axis (its integral over x = (E - mu)/(k_B*T))",
+     "range": [
+      0.001,
+      1
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "exp": "exp",
+    "integral": "integral(f, t, a, b): the integral of f over t from a to b"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 8.557143720862417e-49
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "b": "0.5",
+      "w": "0.01",
+      "lam": "0.001"
+     },
+     "value": "58.6355187479064479141753363562"
+    },
+    {
+     "at": {
+      "b": "0.8947368421052632",
+      "w": "0.1",
+      "lam": "0.01"
+     },
+     "value": "16.1955099862556002805814603356"
+    },
+    {
+     "at": {
+      "b": "1.2894736842105263",
+      "w": "1.0",
+      "lam": "0.1"
+     },
+     "value": "2.29911515546011977212524989622"
+    },
+    {
+     "at": {
+      "b": "1.6842105263157894",
+      "w": "10.0",
+      "lam": "1.0"
+     },
+     "value": "0.00167918891052791148287511820711"
+    },
+    {
+     "at": {
+      "b": "2.0789473684210527",
+      "w": "0.01",
+      "lam": "0.001"
+     },
+     "value": "426.677229721725500890206574248"
+    },
+    {
+     "at": {
+      "b": "2.473684210526316",
+      "w": "0.1",
+      "lam": "0.01"
+     },
+     "value": "43.5886117526657128202343707717"
+    },
+    {
+     "at": {
+      "b": "2.8684210526315788",
+      "w": "1.0",
+      "lam": "0.1"
+     },
+     "value": "3.92422177154021420961314738687"
+    },
+    {
+     "at": {
+      "b": "3.263157894736842",
+      "w": "10.0",
+      "lam": "1.0"
+     },
+     "value": "0.0177110826861803996823655302129"
+    },
+    {
+     "at": {
+      "b": "3.6578947368421053",
+      "w": "0.01",
+      "lam": "0.001"
+     },
+     "value": "327.835307109933390360556219853"
+    },
+    {
+     "at": {
+      "b": "4.052631578947368",
+      "w": "0.1",
+      "lam": "0.01"
+     },
+     "value": "27.5333061323587716808052144258"
+    },
+    {
+     "at": {
+      "b": "4.447368421052632",
+      "w": "1.0",
+      "lam": "0.1"
+     },
+     "value": "2.24622012622674760988163448362"
+    },
+    {
+     "at": {
+      "b": "4.842105263157895",
+      "w": "10.0",
+      "lam": "1.0"
+     },
+     "value": "0.081930785002997041258757785565"
+    },
+    {
+     "at": {
+      "b": "5.2368421052631575",
+      "w": "0.01",
+      "lam": "0.001"
+     },
+     "value": "144.272183533477448343260672733"
+    },
+    {
+     "at": {
+      "b": "5.631578947368421",
+      "w": "0.1",
+      "lam": "0.01"
+     },
+     "value": "11.2800477369276953547100362371"
+    },
+    {
+     "at": {
+      "b": "6.026315789473684",
+      "w": "1.0",
+      "lam": "0.1"
+     },
+     "value": "0.882663814688002555217488815588"
+    },
+    {
+     "at": {
+      "b": "6.421052631578948",
+      "w": "10.0",
+      "lam": "1.0"
+     },
+     "value": "0.122113360331286435551354289827"
+    },
+    {
+     "at": {
+      "b": "6.815789473684211",
+      "w": "0.01",
+      "lam": "0.001"
+     },
+     "value": "50.8180059182653462200395066243"
+    },
+    {
+     "at": {
+      "b": "7.2105263157894735",
+      "w": "0.1",
+      "lam": "0.01"
+     },
+     "value": "3.83578196711669024037987133804"
+    },
+    {
+     "at": {
+      "b": "7.605263157894737",
+      "w": "1.0",
+      "lam": "0.1"
+     },
+     "value": "0.293212340816752319461316129824"
+    },
+    {
+     "at": {
+      "b": "8.0",
+      "w": "10.0",
+      "lam": "1.0"
+     },
+     "value": "0.0764220617687726646445950743042"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/mahan-sofo-narrow-band-zt.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "b from 0.5 to 8; w from 0.01 to 10; lam from 0.001 to 1",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/mahan-sofo-narrow-band-zt.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "G. D. Mahan and J. O. Sofo, 'The best thermoelectric', Proc. Natl. Acad. Sci. USA 93, 7436-7439 (1996)",
+  "J. Zhou, R. Yang, G. Chen and M. S. Dresselhaus, Phys. Rev. Lett. 107, 226601 (2011) (to trace)",
+  "C. Jeong, R. Kim and M. S. Lundstrom, J. Appl. Phys. 111, 113707 (2012) (to trace)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "mahan-sofo-narrow-band-zt",
+  "permanent_url": "https://stoodfast.com/formulas/mahan-sofo-narrow-band-zt.html",
+  "json": "https://stoodfast.com/formulas/mahan-sofo-narrow-band-zt.json",
+  "fingerprint": "nff1:908b11f6d2bdcc849bff471bcaadbe4e0221f10e83274a5583d54b48e18d1356",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "3ba7e351233188d1",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "ZT": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "b": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "w": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "lam": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Figure of merit of a narrow transport band (Mahan–Sofo).\" Stoodfast formula library, formula mahan-sofo-narrow-band-zt, record version 3ba7e351233188d1, 2026-12-10. https://stoodfast.com/formulas/mahan-sofo-narrow-band-zt.html",
+  "bibtex": "https://stoodfast.com/formulas/mahan-sofo-narrow-band-zt.bib",
+  "csl_json": "https://stoodfast.com/formulas/mahan-sofo-narrow-band-zt.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "ZT",
+  "unit": "1",
+  "meaning": "thermoelectric figure of merit sigma*S^2*T/(kappa_e + kappa_L)"
+ }
+}

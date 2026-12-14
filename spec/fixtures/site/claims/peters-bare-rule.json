@@ -1,0 +1,134 @@
+{
+ "id": "peters-bare-rule",
+ "kind": "proven error bound",
+ "name": "T/T_circ = (1 - e0^2)^(7/2)",
+ "url": "https://stoodfast.com/claims/peters-bare-rule.json",
+ "page": "https://stoodfast.com/claims/peters-bare-rule.html",
+ "formula": "T/T_circ = (1 - e0^2)^(7/2)",
+ "exact_reference": "T(e0)/T_circ = (48/19) g(e0)^-4 integral_0^e0 e^(29/19) (1 + 121 e^2/304)^(1181/2299) (1 - e^2)^(-3/2) de, g(e) = e^(12/19) (1 + 121 e^2/304)^(870/2299)/(1 - e^2) (Peters 1964), rewritten without cancellation as 48 J(e0)/H(e0), J = integral_0^1 u^47 h(e0 u^19) du, and enclosed by Arb's rigorous quadrature",
+ "citation": "Iorio et al. 2022 (SEVN), Appendix D, Eq. D2",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.03656,
+  "unit": "relative fraction",
+  "percent_text": "<= 3.656%",
+  "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.8] by the box prover",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "results": [
+  {
+   "name": "T/T_circ = (1 - e0^2)^(7/2)",
+   "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.8] by the box prover",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.03656,
+    "unit": "relative fraction",
+    "percent_text": "<= 3.656%",
+    "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.8] by the box prover",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   },
+   "error_at_least": 0.036537348828130346,
+   "worst_point": {
+    "e0": 0.8,
+    "1-e0": 0.2
+   },
+   "claim_quoted": "",
+   "verdict": "holds ('a few %': the proven figure is supplied)"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "this simple modification is enough to have a good approximation of the merger time (within a few %) up to e ≈ 0.8.",
+   "source": "Iorio et al. 2022, Appendix D (original arXiv text); their benchmark is a Runge-Kutta integration, not the exact integral"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "within a few % up to e = 0.8",
+   "verdict": "claim holds",
+   "why": "proven between 3.654% and 3.656% (largest at e0 = 0.800)"
+  }
+ ],
+ "verdict": "holds ('a few %': the proven figure is supplied)",
+ "original_wording": "FOUND (reprint text).",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "peters-eccentric-inspiral-time",
+  "title": "Gravitational-wave merger time of an eccentric binary",
+  "page": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.html",
+  "json": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "0 <= e0 <= 0.8",
+  "proven_range": "e0 in [0, 0.01] by a lemma, [0.01, 0.8] by the box prover",
+  "proven_upper_bound": 0.03656,
+  "proven_upper_bound_pct": "3.656%",
+  "witness_lower_bound": 0.036537348828130346,
+  "witness_lower_bound_pct": "3.654%",
+  "witness_point": {
+   "e0": 0.8,
+   "1-e0": 0.2
+  },
+  "box_bound": 0.03656,
+  "lemma_bounds": [
+   0.0005971670280472437
+  ],
+  "lemmas": [
+   "0 <= e0 <= 0.01: with e = e0 s, R(e0) = (48/19) integral_0^1 s^(29/19) h(e0 s) ds/H(e0); h increases from h(0) = 1 and h/H = (1 + 121 e0^2/304)^(-1)(1 - e0^2)^(5/2) <= 1, so 1/H(0.01) <= R <= 1; the approximation is enclosed on [0, 0.01] in 256 pieces (nullius.published3.peters_small_e_lemma)."
+  ],
+  "lemma_details": {
+   "small_e": {
+    "range": "0 <= e0 <= 0.01",
+    "bound": 0.0005971670280472437,
+    "exact_enclosure": [
+     0.9995398377973133,
+     1.0
+    ]
+   }
+  },
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.03656,
+    "largest_enclosed_error": 0.036554041302058,
+    "boxes": 139,
+    "error_at_least": 0.036537348828130346,
+    "witness": {
+     "y": 0.2
+    },
+    "box": {
+     "y": [
+      0.2,
+      0.99
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 0.9,
+    "attempts": [
+     {
+      "bound": 0.03656,
+      "proven": true
+     }
+    ],
+    "label": "bare (1-e^2)^(7/2) rule, e0 0-0.8",
+    "wall_seconds": 2.0
+   }
+  ],
+  "batch": "3"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

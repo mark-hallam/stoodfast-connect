@@ -1,0 +1,966 @@
+{
+ "id": "bcs-gap",
+ "title": "Energy gap of a superconductor",
+ "computes": "the energy gap of a weak-coupling superconductor against temperature",
+ "plain": "How strongly a superconductor holds its special state, as it warms up.",
+ "fields": [
+  "superconductivity",
+  "thermodynamics"
+ ],
+ "exact_definition": {
+  "text": "The BCS gap equation: log(T_c/T) = 2*sum over n >= 0 of [1/(2n + 1) - 1/sqrt((2n + 1)^2 + y)], y = (Delta/(pi*k_B*T))^2. Delta(0) = pi*exp(-euler_gamma)*k_B*T_c.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/bcs_gap.py",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": {
+  "id": "G7",
+  "fingerprint": "d5a9366ff19df73f3e7a9ddcf6a26103a43d8a5d3fe6cd4c2127734a1a980171",
+  "name": "Two exact branches joined by one switch (Nullius, 2026)",
+  "expression": "(pi*exp(-euler_gamma))*k_B*T_c*(exp(-(0.6*(T_c/T - 1))**5)*(T/T_c)*sqrt((8*exp(2*euler_gamma)/(7*zeta3))*log(T_c/T)*exp((93*zeta5/(98*zeta3**2))*log(T_c/T) + ((25947*zeta5**2 - 17780*zeta3*zeta7)/(19208*zeta3**4))*log(T_c/T)**2 + (5*(175273*zeta3**2*zeta9 - 661416*zeta3*zeta5*zeta7 + 536238*zeta5**3)/(941192*zeta3**6))*log(T_c/T)**3)) + (1 - exp(-(0.6*(T_c/T - 1))**5))*(1 - sqrt((2*exp(euler_gamma))*T/T_c)*exp(-(pi*exp(-euler_gamma))*T_c/T)*(1 - T/((8*pi*exp(-euler_gamma))*T_c))))",
+  "largest_error": 0.00010018877575812546,
+  "data_hash": "f5454b1d5077acaad3a77f25c88bd1f7f190bb2d28f0881cdb116400aa777aa3",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "0.01%",
+  "tuned_numbers": [
+   "0.6",
+   "5"
+  ],
+  "label": "Better fit: 2 more tuned numbers than the formula in use. More accurate, but tuning is not a discovery.",
+  "record": "https://stoodfast.com/records/bcs-gap/G7-d5a9366f.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/bcs-gap/d5.jsonl",
+  "judged": "2026-12-09",
+  "referee": "0.4.2 (commit 38488d9)"
+ },
+ "formula_in_use": {
+  "name": "Langmann and Triola (2023)",
+  "id": "G4",
+  "fingerprint": "d3cc039c495b2093ee36d97da9e1514c7eecb89cdc81d4158c6bde509ad782b2",
+  "expression": "k_B*T_c*(1.763876989*(1 - (T/T_c)**2)**(3/2) + 3.0633*(T/T_c)**2*sqrt(1 - T/T_c))",
+  "largest_error": 0.0029256384570104377,
+  "data_hash": "f5454b1d5077acaad3a77f25c88bd1f7f190bb2d28f0881cdb116400aa777aa3",
+  "survived": false,
+  "reason": "rejected by the data: chi2/dof = 2.73 (p = 7.8e-15); worst point T/T_c = 0.839 off by +0.292%",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "0.293%",
+  "tuned_numbers": [],
+  "label": "",
+  "record": "https://stoodfast.com/records/bcs-gap/G4-d3cc039c.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/bcs-gap/d3.jsonl",
+  "judged": "2026-12-08",
+  "referee": "0.3.1 (commit ddaba76)"
+ },
+ "times_more_accurate": 29.20125967077868,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "G7",
+   "fingerprint": "d5a9366ff19df73f3e7a9ddcf6a26103a43d8a5d3fe6cd4c2127734a1a980171",
+   "name": "Two exact branches joined by one switch (Nullius, 2026)",
+   "expression": "(pi*exp(-euler_gamma))*k_B*T_c*(exp(-(0.6*(T_c/T - 1))**5)*(T/T_c)*sqrt((8*exp(2*euler_gamma)/(7*zeta3))*log(T_c/T)*exp((93*zeta5/(98*zeta3**2))*log(T_c/T) + ((25947*zeta5**2 - 17780*zeta3*zeta7)/(19208*zeta3**4))*log(T_c/T)**2 + (5*(175273*zeta3**2*zeta9 - 661416*zeta3*zeta5*zeta7 + 536238*zeta5**3)/(941192*zeta3**6))*log(T_c/T)**3)) + (1 - exp(-(0.6*(T_c/T - 1))**5))*(1 - sqrt((2*exp(euler_gamma))*T/T_c)*exp(-(pi*exp(-euler_gamma))*T_c/T)*(1 - T/((8*pi*exp(-euler_gamma))*T_c))))",
+   "largest_error": 0.00010018877575812546,
+   "data_hash": "f5454b1d5077acaad3a77f25c88bd1f7f190bb2d28f0881cdb116400aa777aa3",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.01%",
+   "tuned_numbers": [
+    "0.6",
+    "5"
+   ],
+   "label": "Better fit: 2 more tuned numbers than the formula in use. More accurate, but tuning is not a discovery.",
+   "record": "https://stoodfast.com/records/bcs-gap/G7-d5a9366f.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/bcs-gap/d5.jsonl",
+   "judged": "2026-12-09",
+   "referee": "0.4.2 (commit 38488d9)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Physics/Superconductivity/BCS.lean",
+    "theorems": [
+     "Stoodfast.Physics.BCS.inv_sub_inv_sqrt",
+     "Stoodfast.Physics.BCS.gapTerm_eq_sub",
+     "Stoodfast.Physics.BCS.gap_equation",
+     "Stoodfast.Physics.BCS.summable_gapTerm",
+     "Stoodfast.Physics.BCS.gapSum_strictMonoOn",
+     "Stoodfast.Physics.BCS.gapSum_continuousOn",
+     "Stoodfast.Physics.BCS.gapSum_tendsto_atTop",
+     "Stoodfast.Physics.BCS.temperature_strictAntiOn",
+     "Stoodfast.Physics.BCS.exists_unique_parameter",
+     "Stoodfast.Physics.BCS.gapSum_div_tendsto",
+     "Stoodfast.Physics.BCS.tsum_odd_inv_cube",
+     "Stoodfast.Physics.BCS.zeta3_eq_riemannZeta",
+     "Stoodfast.Physics.BCS.gap_ginzburgLandau",
+     "Stoodfast.Physics.BCS.gapSum_asymptotic",
+     "Stoodfast.Physics.BCS.gap_zeroTemperature",
+     "Stoodfast.Physics.BCS.dim_gap"
+    ],
+    "kind": "limits",
+    "proved": "The spec's summand equals 1/m - 1/sqrt(m^2+y) (m = 2k+1), so its parametric form is exactly the Matsubara gap equation ln(T_c/T) = 2 sum[...] solved for T; the series converges, S(0) = 0, S is continuous, strictly increasing and unbounded, so for every T in (0, T_c] there is exactly one y >= 0 (Delta(T) well defined); S(y)/y -> (7/16) zeta(3) and both stated limits hold as ratios tending to 1: Delta / (pi k_B T_c sqrt(8(1 - T/T_c)/(7 zeta(3)))) -> 1 as y -> 0+, and Delta / (pi e^(-gamma) k_B T_c) -> 1 as y -> oo (via the bound |S(s^2) - gamma/2 - (ln s)/2| <= 1/s); Delta = pi k_B T sqrt(y) is an energy.",
+    "assumed": "The weak-coupling BCS gap equation in Matsubara form is the cited definition (Bardeen, Cooper and Schrieffer, Phys. Rev. 108, 1175 (1957); Tinkham, Introduction to Superconductivity, 2nd ed., section 3.6, to check); zeta(3) is Mathlib's riemannZeta 3.",
+    "not_proved": "The gap equation itself is not derived from the BCS pairing Hamiltonian (no mean-field theory, no Debye cutoff, no elimination of the coupling); monotonicity of Delta in T; the numerical value 1.764."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "exact derivation",
+   "what": "the gap equation",
+   "source": "Bardeen, Cooper and Schrieffer, Physical Review 108, 1175, 1957"
+  },
+  {
+   "stage": "numerical tables",
+   "what": "the gap and thermodynamics tabulated",
+   "source": "Muhlschlegel, Zeitschrift fur Physik 155, 313, 1959"
+  },
+  {
+   "stage": "short form in use",
+   "what": "1.764*k_B*T_c*tanh(1.74*sqrt(T_c/T - 1)), about 2%",
+   "source": "Gross and co-authors, 1986"
+  },
+  {
+   "stage": "best closed form in print",
+   "what": "about 0.3%",
+   "source": "Langmann and Triola, 2023"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "correct",
+  "status": "reviewed: correct",
+  "cross_check": "agrees with nullius/packs/bcs_gap.py (Matsubara sum and Bessel series) to 4e-31 at 6 points, y 1e-4 to 300 (9 December 2026)",
+  "settled": null,
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/superconductivity/bcs-gap.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "y": 4000,
+    "T_c": 1
+   },
+   "value": 2.4354648360000002e-23,
+   "tolerance": 0.0003,
+   "source": "Delta(0) = 1.764 k_B T_c (Bardeen, Cooper and Schrieffer, Phys. Rev. 108, 1175, 1957)"
+  }
+ ],
+ "defined_for": "the superconducting energy gap against temperature",
+ "newness": "Most ingredients are in print; the joined formula was not found in the sources checked on 8 December 2026. Einzel's own summary of his 2003 papers describes an interpolation for response functions, not for the gap; the full papers and the standard textbooks were not opened.",
+ "links": [
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "bcs-gap-equation",
+   "to_title": "The BCS gap equation",
+   "kind": "piece",
+   "note": ""
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "zeta-values",
+   "to_title": "The Riemann zeta values zeta(3), zeta(5), ...",
+   "kind": "piece",
+   "note": "the series near T_c has coefficients in zeta(3), zeta(5), zeta(7) ..."
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "bcs-critical-field",
+   "to_title": "Critical field of a superconductor",
+   "kind": "formula",
+   "note": "the critical field is an integral over the gap"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "weiss-mean-field-magnetization",
+   "to_title": "Spontaneous magnetization of a ferromagnet in mean-field theory",
+   "kind": "formula",
+   "note": "a self-consistent order-parameter equation whose order parameter vanishes as sqrt(1 - T/Tc) at Tc"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "abrikosov-gorkov-pair-breaking",
+   "to_title": "Critical temperature of a superconductor with a pair breaker",
+   "kind": "formula",
+   "note": "alpha_c = Delta_00/2, with Delta_00 = pi k_B Tc0/e^euler_gamma the BCS zero-temperature gap"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "ambegaokar-baratoff-critical-current",
+   "to_title": "Josephson critical current of a tunnel junction against temperature",
+   "kind": "formula",
+   "note": "Delta(T) comes from the same weak-coupling BCS gap equation"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "aslamazov-larkin-paraconductivity",
+   "to_title": "Aslamazov-Larkin paraconductivity",
+   "kind": "formula",
+   "note": "Both come from the BCS pairing instability. Above Tc the equilibrium gap is zero and the Gaussian fluctuations of that instability give this excess conductivity."
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "bardeen-rickayzen-tewordt-thermal-conductivity",
+   "to_title": "Electronic thermal conductivity of a superconductor (Bardeen–Rickayzen–Tewordt)",
+   "kind": "formula",
+   "note": "Delta(T) from the BCS gap equation gives kappa_es/kappa_en as a function of T/Tc"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "bcs-electronic-heat-capacity",
+   "to_title": "Electronic heat capacity of a BCS superconductor",
+   "kind": "formula",
+   "note": "the parameter y = Delta/(k_B T) and t = exp(-G(y)) are the weak-coupling BCS gap equation"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "bcs-penetration-depth-temperature",
+   "to_title": "BCS London penetration depth against temperature",
+   "kind": "formula",
+   "note": "the self-consistent BCS gap Delta(T) enters the superfluid density integral"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "clogston-chandrasekhar-pauli-limit",
+   "to_title": "Pauli paramagnetic limiting field of a superconductor",
+   "kind": "formula",
+   "note": "Delta0 from the T = 0 gap equation with a cutoff; its ratio Delta0/(k_B*Tc) tends to pi*exp(-euler_gamma) = 1.764"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "cooper-limit-proximity-bilayer-tc",
+   "to_title": "Transition temperature of a thin superconductor–normal metal bilayer (Cooper limit)",
+   "kind": "formula",
+   "note": "the same BCS self-consistency integral, taken at Delta = 0"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "de-gennes-long-sns-critical-current",
+   "to_title": "de Gennes long SNS critical current",
+   "kind": "formula",
+   "note": "assumes superconducting leads with Delta >> pi*k_B*T so the boundary anomalous angle saturates at pi/2"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "dirty-limit-coherence-length",
+   "to_title": "Dirty-limit coherence length of a superconductor",
+   "kind": "formula",
+   "note": "the clean coherence length xi_0 = hbar * v_F / (pi * Delta_0) is defined via the zero-temperature BCS gap"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "kinetic-inductance-thin-film",
+   "to_title": "Kinetic inductance of a superconducting film",
+   "kind": "formula",
+   "note": "Delta(T) comes from the BCS gap equation; at T -> 0, Delta_0 = 1.764 k_B T_c"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "kupriyanov-lukichev-depairing-current",
+   "to_title": "Depairing critical current of a dirty superconductor at zero temperature (Kupriyanov-Lukichev)",
+   "kind": "formula",
+   "note": "Delta0 = 1.764 k_B Tc in weak coupling"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "larkin-ovchinnikov-flux-flow-conductivity",
+   "to_title": "Larkin-Ovchinnikov nonlinear flux-flow conductivity",
+   "kind": "formula",
+   "note": "quasiparticle escape from vortex cores and the critical velocity v* depend on the BCS energy gap"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "mattis-bardeen-complex-conductivity",
+   "to_title": "Mattis-Bardeen imaginary conductivity of a dirty BCS superconductor",
+   "kind": "formula",
+   "note": "depends on the temperature-dependent BCS energy gap Delta(T)"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "mcmillan-allen-dynes-tc",
+   "to_title": "McMillan / Allen–Dynes superconducting critical temperature",
+   "kind": "formula",
+   "note": "At weak coupling the exponential form reduces to a BCS-type Tc proportional to omega*exp(-1/(lambda - mu*)), with lambda-dependent renormalisation"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "morel-anderson-coulomb-pseudopotential",
+   "to_title": "Morel-Anderson Coulomb pseudopotential",
+   "kind": "formula",
+   "note": "Reduces the Coulomb part of the BCS pairing kernel to the phonon window"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "pippard-effective-coherence-length",
+   "to_title": "Pippard effective coherence length",
+   "kind": "formula",
+   "note": "the clean length xi0 is hbar*v_F/(pi*Delta(0)), with Delta the BCS gap"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "rcsj-overdamped-voltage",
+   "to_title": "DC voltage of an overdamped Josephson junction (RSJ / RCSJ time average)",
+   "kind": "formula",
+   "note": "the gap sets Ic through Ambegaokar-Baratoff"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "short-channel-andreev-current-phase",
+   "to_title": "Short-channel Andreev current-phase relation",
+   "kind": "formula",
+   "note": "Delta is the lead pair potential, held fixed in the short-junction model"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "whh-upper-critical-field",
+   "to_title": "Werthamer–Helfand–Hohenberg upper critical field",
+   "kind": "formula",
+   "note": "the same BCS pairing theory, here with orbital pair breaking replacing the gap equation's cutoff"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "yosida-function-spin-susceptibility",
+   "to_title": "Yosida function: spin susceptibility and normal-fluid fraction of a superconductor",
+   "kind": "formula",
+   "note": "Y(T) for a BCS superconductor takes Delta(T) from the gap equation"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/bcs-gap.html",
+ "json": "https://stoodfast.com/formulas/bcs-gap.json",
+ "proven_error_bound": {
+  "proven": true,
+  "bound": 0.00011,
+  "range": {
+   "y": [
+    1e-06,
+    300
+   ]
+  },
+  "covers": {
+   "T": [
+    0.03825073650921631,
+    1.1799987588777892
+   ]
+  },
+  "fixed": {
+   "T_c": 1.18
+  },
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "certified": "2026-12-11",
+  "reason": null,
+  "pieces": 74,
+  "bound_text": "<= 0.011%",
+  "error_status": "proven",
+  "error_unit": "relative fraction (multiply by 100 for percent)"
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:aa493a34db1e98fd1d84141b107fab873a2b541693412da051b26207c1d2d491",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "pi*T*k_B*sqrt(y)",
+    "input:T": "T_c*exp((-2)*nsum(y/((1 + sqrt(y + (1 + 2*_b1)^2) + 2*_b1)*(1 + 2*_b1)*sqrt(y + (1 + 2*_b1)^2)), _b1, 0, oo))"
+   },
+   "latex": {
+    "target": "\\pi T k_{B} \\sqrt{y}",
+    "input:T": "T_{c} \\mathrm{e}^{-2 \\sum_{u_{1}=0}^{\\infty} \\left[\\frac{y}{\\left(1 + \\sqrt{y + {\\left(1 + 2 u_{1}\\right)}^{2}} + 2 u_{1}\\right) \\left(1 + 2 u_{1}\\right) \\sqrt{y + {\\left(1 + 2 u_{1}\\right)}^{2}}}\\right]}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>&Delta;</mi><mo>=</mo><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><msqrt><mi>y</mi></msqrt></mrow></mrow></math>",
+    "input:T": "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><munderover><mo>&#x2211;</mo><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><mi>&#x221E;</mi></munderover><mfrac><mrow><mi>y</mi></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msqrt><mrow><mi>y</mi><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mrow><mi>y</mi><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></mrow></mrow></msup></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, k_B, y):\n    return (mp.pi * T * k_B * mp.power(y, mp.mpf(1)/2))\n",
+    "input:T": "def f(T_c, y):\n    return (T_c * mp.exp((mp.mpf(-2) * mp.nsum(lambda _b1: (y * mp.power((mp.mpf(1) + mp.power((y + mp.power((mp.mpf(1) + (mp.mpf(2) * _b1)), mp.mpf(2))), mp.mpf(1)/2) + (mp.mpf(2) * _b1)), mp.mpf(-1)) * mp.power((mp.mpf(1) + (mp.mpf(2) * _b1)), mp.mpf(-1)) * mp.power((y + mp.power((mp.mpf(1) + (mp.mpf(2) * _b1)), mp.mpf(2))), mp.mpf(-1)/2)), [mp.mpf(0), mp.inf]))))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature"
+    },
+    "T_c": {
+     "unit": "K",
+     "meaning": "critical temperature",
+     "range": [
+      1.18,
+      9.25
+     ]
+    },
+    "y": {
+     "unit": "1",
+     "meaning": "parameter",
+     "range": [
+      1e-06,
+      300
+     ]
+    }
+   },
+   "constants": [
+    "k_B"
+   ],
+   "functions": {
+    "exp": "exp",
+    "nsum": "nsum(f, n, a, b): the sum of f over the integers n from a to b"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 3.8132712363265876e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "y": "1e-06",
+      "T_c": "1.18"
+     },
+     "inputs": {
+      "T": "1.17999875887778913402616048169"
+     },
+     "value": "5.11816998830249574481687634993e-26"
+    },
+    {
+     "at": {
+      "y": "2.793600350820411e-06",
+      "T_c": "3.87"
+     },
+     "inputs": {
+      "T": "3.86998862878648215909496834129"
+     },
+     "value": "2.80559502383792455587268820019e-25"
+    },
+    {
+     "at": {
+      "y": "7.80420292010394e-06",
+      "T_c": "6.56"
+     },
+     "inputs": {
+      "T": "6.55994615303100384938864649416"
+     },
+     "value": "7.94872928967424884948646318028e-25"
+    },
+    {
+     "at": {
+      "y": "2.180182401547604e-05",
+      "T_c": "9.25"
+     },
+     "inputs": {
+      "T": "9.24978789257046842395462404041"
+     },
+     "value": "1.8733173017705743330964997007e-24"
+    },
+    {
+     "at": {
+      "y": "6.0905583218158853e-05",
+      "T_c": "1.18"
+     },
+     "inputs": {
+      "T": "1.1799244143525369876833297989"
+     },
+     "value": "3.99407205885294508318719459111e-25"
+    },
+    {
+     "at": {
+      "y": "0.0001701458586451703",
+      "T_c": "3.87"
+     },
+     "inputs": {
+      "T": "3.86930757355229772679539538137"
+     },
+     "value": "2.18915796365843668605719551229e-24"
+    },
+    {
+     "at": {
+      "y": "0.00047531953040178785",
+      "T_c": "6.56"
+     },
+     "inputs": {
+      "T": "6.55672232242475147038176087858"
+     },
+     "value": "6.20030104912647004772344458919e-24"
+    },
+    {
+     "at": {
+      "y": "0.001327852806882229",
+      "T_c": "9.25"
+     },
+     "inputs": {
+      "T": "9.23710239756021491756234198729"
+     },
+     "value": "1.45996983029649578487108388898e-23"
+    },
+    {
+     "at": {
+      "y": "0.003709490067144066",
+      "T_c": "1.18"
+     },
+     "inputs": {
+      "T": "1.17541718155398970442131246774"
+     },
+     "value": "3.10514794011180781086204132672e-24"
+    },
+    {
+     "at": {
+      "y": "0.010362832752938493",
+      "T_c": "3.87"
+     },
+     "inputs": {
+      "T": "3.82835458148624386468211555356"
+     },
+     "value": "1.69038081543444835582178703571e-23"
+    },
+    {
+     "at": {
+      "y": "0.02894961321410228",
+      "T_c": "6.56"
+     },
+     "inputs": {
+      "T": "6.36718854095404288663082282295"
+     },
+     "value": "4.69896541193280318038481924576e-23"
+    },
+    {
+     "at": {
+      "y": "0.08087364963103133",
+      "T_c": "9.25"
+     },
+     "inputs": {
+      "T": "8.5350338389508689824066767612"
+     },
+     "value": "1.05279041857461829535954988359e-22"
+    },
+    {
+     "at": {
+      "y": "0.22592865598137615",
+      "T_c": "1.18"
+     },
+     "inputs": {
+      "T": "0.961089727489270571984632992849"
+     },
+     "value": "1.98144832247134709130120750689e-23"
+    },
+    {
+     "at": {
+      "y": "0.6311543726099577",
+      "T_c": "3.87"
+     },
+     "inputs": {
+      "T": "2.42980005923661979640071523346"
+     },
+     "value": "8.37281492120058973590767593028e-23"
+    },
+    {
+     "at": {
+      "y": "1.7631930767450141",
+      "T_c": "6.56"
+     },
+     "inputs": {
+      "T": "2.72367936184764643477224124182"
+     },
+     "value": "1.56869701940108363837291563326e-22"
+    },
+    {
+     "at": {
+      "y": "4.925656797759001",
+      "T_c": "9.25"
+     },
+     "inputs": {
+      "T": "2.33802045918289798596991877329"
+     },
+     "value": "2.25067888618924520818237813341e-22"
+    },
+    {
+     "at": {
+      "y": "13.760316558240488",
+      "T_c": "1.18"
+     },
+     "inputs": {
+      "T": "0.178600830864416038871284357306"
+     },
+     "value": "2.87362995946318165727919862762e-23"
+    },
+    {
+     "at": {
+      "y": "38.44082516450054",
+      "T_c": "3.87"
+     },
+     "inputs": {
+      "T": "0.350455625163833310960799752007"
+     },
+     "value": "9.42459163460097956767512132399e-23"
+    },
+    {
+     "at": {
+      "y": "107.3883026653748",
+      "T_c": "6.56"
+     },
+     "inputs": {
+      "T": "0.355421562811032615761314432068"
+     },
+     "value": "1.59755352052177363140594894065e-22"
+    },
+    {
+     "at": {
+      "y": "300.0",
+      "T_c": "9.25"
+     },
+     "inputs": {
+      "T": "0.299846875178178709894684820316"
+     },
+     "value": "2.25264787573573993174844650374e-22"
+    }
+   ]
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:091b502efa115f564c6526b1f1c12cb803c786c4ae6fa02759b414b66c0c1865",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "pi*T_c*k_B*((1 - exp(-(T_c/T - 1)^5*0.6^5))*(1 - sqrt(T/T_c)*(1 - (1/8)*T*exp(euler_gamma)/(pi*T_c))*sqrt(2)*exp(-pi*T_c*exp(-euler_gamma)/T)*exp((1/2)*euler_gamma)) + (2/7)*T*sqrt(exp((1/19208)*log(T_c/T)^2*(25947*zeta(5)^2 - 17780*zeta(3)*zeta(7))/zeta(3)^4 + (5/941192)*log(T_c/T)^3*(175273*zeta(3)^2*zeta(9) + 536238*zeta(5)^3 - 661416*zeta(3)*zeta(5)*zeta(7))/zeta(3)^6 + (93/98)*log(T_c/T)*zeta(5)/zeta(3)^2)*log(T_c/T)/zeta(3))*sqrt(14)*exp(-(T_c/T - 1)^5*0.6^5)*exp(euler_gamma)/T_c)*exp(-euler_gamma)"
+   },
+   "latex": {
+    "target": "\\pi T_{c} k_{B} \\left(\\left(1 - \\mathrm{e}^{-{\\left(\\frac{T_{c}}{T} - 1\\right)}^{5} {\\left(0.6\\right)}^{5}}\\right) \\left(1 - \\sqrt{\\frac{T}{T_{c}}} \\left(1 - \\frac{T \\mathrm{e}^{\\gamma}}{8 \\pi T_{c}}\\right) \\sqrt{2} \\mathrm{e}^{-\\frac{\\pi T_{c} \\mathrm{e}^{-\\gamma}}{T}} \\mathrm{e}^{\\frac{\\gamma}{2}}\\right) + \\frac{2 T \\sqrt{\\frac{\\mathrm{e}^{\\frac{{\\ln\\left(\\frac{T_{c}}{T}\\right)}^{2} \\left(25947 {\\zeta\\left(5\\right)}^{2} - 17780 \\zeta\\left(3\\right) \\zeta\\left(7\\right)\\right)}{19208 {\\zeta\\left(3\\right)}^{4}} + \\frac{5 {\\ln\\left(\\frac{T_{c}}{T}\\right)}^{3} \\left(175273 {\\zeta\\left(3\\right)}^{2} \\zeta\\left(9\\right) + 536238 {\\zeta\\left(5\\right)}^{3} - 661416 \\zeta\\left(3\\right) \\zeta\\left(5\\right) \\zeta\\left(7\\right)\\right)}{941192 {\\zeta\\left(3\\right)}^{6}} + \\frac{93 \\ln\\left(\\frac{T_{c}}{T}\\right) \\zeta\\left(5\\right)}{98 {\\zeta\\left(3\\right)}^{2}}} \\ln\\left(\\frac{T_{c}}{T}\\right)}{\\zeta\\left(3\\right)}} \\sqrt{14} \\mathrm{e}^{-{\\left(\\frac{T_{c}}{T} - 1\\right)}^{5} {\\left(0.6\\right)}^{5}} \\mathrm{e}^{\\gamma}}{7 T_{c}}\\right) \\mathrm{e}^{-\\gamma}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>&Delta;</mi><mo>=</mo><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><msub><mi>T</mi><mi>c</mi></msub><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><msup><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow><mn>5</mn></msup><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mn>0.6</mn><mo>)</mo></mrow><mn>5</mn></msup></mrow></mrow></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mrow><msqrt><mfrac><mrow><mi>T</mi></mrow><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow></mfrac></msqrt><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><mi>T</mi><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mi>&#x3B3;</mi></msup></mrow><mrow><mn>8</mn><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><msub><mi>T</mi><mi>c</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mfrac><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><msub><mi>T</mi><mi>c</mi></msub><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mi>&#x3B3;</mi></mrow></mrow></msup></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></msup><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mfrac><mrow><mi>&#x3B3;</mi></mrow><mrow><mn>2</mn></mrow></mfrac></msup></mrow></mrow><mo>)</mo></mrow></mrow><mo>+</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mi>T</mi><mo>&#x2062;</mo><msqrt><mfrac><mrow><msup><mi mathvariant=\"normal\">e</mi><mrow><mfrac><mrow><msup><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mn>25947</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>5</mn></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mo>&#x2212;</mo><mrow><mn>17780</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>7</mn></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>19208</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mn>4</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>5</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>3</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mn>175273</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>9</mn></mrow><mo>)</mo></mrow></mrow></mrow><mo>+</mo><mrow><mn>536238</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>5</mn></mrow><mo>)</mo></mrow></mrow><mn>3</mn></msup></mrow><mo>&#x2212;</mo><mrow><mn>661416</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>5</mn></mrow><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>7</mn></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>941192</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mn>6</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>93</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>5</mn></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mn>98</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mfrac></mrow></msup><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow></mrow></mfrac></msqrt><mo>&#x2062;</mo><msqrt><mn>14</mn></msqrt><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><msup><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow><mn>5</mn></msup><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mn>0.6</mn><mo>)</mo></mrow><mn>5</mn></msup></mrow></mrow></msup><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mi>&#x3B3;</mi></msup></mrow><mrow><mn>7</mn><mo>&#x2062;</mo><msub><mi>T</mi><mi>c</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mi>&#x3B3;</mi></mrow></mrow></msup></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, T_c, k_B):\n    return (mp.pi * T_c * k_B * (((mp.mpf(1) + (mp.mpf(-1) * mp.exp((mp.mpf(-1) * mp.power((mp.mpf(-1) + (T_c * mp.power(T, mp.mpf(-1)))), mp.mpf(5)) * mp.power(mp.mpf(3)/5, mp.mpf(5)))))) * (mp.mpf(1) + (mp.mpf(-1) * mp.power((T * mp.power(T_c, mp.mpf(-1))), mp.mpf(1)/2) * (mp.mpf(1) + (mp.mpf(-1)/8 * T * mp.power(mp.pi, mp.mpf(-1)) * mp.power(T_c, mp.mpf(-1)) * mp.exp(mp.euler))) * mp.power(mp.mpf(2), mp.mpf(1)/2) * mp.exp((mp.mpf(-1) * mp.pi * T_c * mp.power(T, mp.mpf(-1)) * mp.exp((mp.mpf(-1) * mp.euler)))) * mp.exp((mp.mpf(1)/2 * mp.euler))))) + (mp.mpf(2)/7 * T * mp.power((mp.power(mp.zeta(mp.mpf(3)), mp.mpf(-1)) * mp.exp(((mp.mpf(1)/19208 * mp.power(mp.log((T_c * mp.power(T, mp.mpf(-1)))), mp.mpf(2)) * ((mp.mpf(-17780) * mp.zeta(mp.mpf(3)) * mp.zeta(mp.mpf(7))) + (mp.mpf(25947) * mp.power(mp.zeta(mp.mpf(5)), mp.mpf(2)))) * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(-4))) + (mp.mpf(5)/941192 * mp.power(mp.log((T_c * mp.power(T, mp.mpf(-1)))), mp.mpf(3)) * ((mp.mpf(-661416) * mp.zeta(mp.mpf(3)) * mp.zeta(mp.mpf(5)) * mp.zeta(mp.mpf(7))) + (mp.mpf(175273) * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(2)) * mp.zeta(mp.mpf(9))) + (mp.mpf(536238) * mp.power(mp.zeta(mp.mpf(5)), mp.mpf(3)))) * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(-6))) + (mp.mpf(93)/98 * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(-2)) * mp.log((T_c * mp.power(T, mp.mpf(-1)))) * mp.zeta(mp.mpf(5))))) * mp.log((T_c * mp.power(T, mp.mpf(-1))))), mp.mpf(1)/2) * mp.power(mp.mpf(14), mp.mpf(1)/2) * mp.power(T_c, mp.mpf(-1)) * mp.exp((mp.mpf(-1) * mp.power((mp.mpf(-1) + (T_c * mp.power(T, mp.mpf(-1)))), mp.mpf(5)) * mp.power(mp.mpf(3)/5, mp.mpf(5)))) * mp.exp(mp.euler))) * mp.exp((mp.mpf(-1) * mp.euler)))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature"
+    },
+    "T_c": {
+     "unit": "K",
+     "meaning": "critical temperature"
+    }
+   },
+   "constants": [
+    "k_B"
+   ],
+   "functions": {
+    "exp": "exp",
+    "log": "log(x): the natural logarithm",
+    "zeta": "zeta(s): the Riemann zeta function"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 7.132030158437392e-46
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "T": "1.17999875887778913402616048169",
+      "T_c": "1.18"
+     },
+     "value": "5.11816998830249574481687616537e-26",
+     "exact": "5.11816998830249574481687634993e-26"
+    },
+    {
+     "at": {
+      "T": "3.86998862878648215909496834129",
+      "T_c": "3.87"
+     },
+     "value": "2.80559502383792455587268771995e-25",
+     "exact": "2.80559502383792455587268820019e-25"
+    },
+    {
+     "at": {
+      "T": "6.55994615303100384938864649416",
+      "T_c": "6.56"
+     },
+     "value": "7.94872928967424884948637908465e-25",
+     "exact": "7.94872928967424884948646318028e-25"
+    },
+    {
+     "at": {
+      "T": "9.24978789257046842395462404041",
+      "T_c": "9.25"
+     },
+     "value": "1.87331730177057433309532336503e-24",
+     "exact": "1.8733173017705743330964997007e-24"
+    },
+    {
+     "at": {
+      "T": "1.1799244143525369876833297989",
+      "T_c": "1.18"
+     },
+     "value": "3.99407205885294508304101935846e-25",
+     "exact": "3.99407205885294508318719459111e-25"
+    },
+    {
+     "at": {
+      "T": "3.86930757355229772679539538137",
+      "T_c": "3.87"
+     },
+     "value": "2.18915796365843668153735182893e-24",
+     "exact": "2.18915796365843668605719551229e-24"
+    },
+    {
+     "at": {
+      "T": "6.55672232242475147038176087858",
+      "T_c": "6.56"
+     },
+     "value": "6.20030104912646936834524706648e-24",
+     "exact": "6.20030104912647004772344458919e-24"
+    },
+    {
+     "at": {
+      "T": "9.23710239756021491756234198729",
+      "T_c": "9.25"
+     },
+     "value": "1.45996983029648830992880824819e-23",
+     "exact": "1.45996983029649578487108388898e-23"
+    },
+    {
+     "at": {
+      "T": "1.17541718155398970442131246774",
+      "T_c": "1.18"
+     },
+     "value": "3.10514794011128279551162312669e-24",
+     "exact": "3.10514794011180781086204132672e-24"
+    },
+    {
+     "at": {
+      "T": "3.82835458148624386468211555356",
+      "T_c": "3.87"
+     },
+     "value": "1.69038081543741471518783356874e-23",
+     "exact": "1.69038081543444835582178703571e-23"
+    },
+    {
+     "at": {
+      "T": "6.36718854095404288663082282295",
+      "T_c": "6.56"
+     },
+     "value": "4.69896541642874163287858018912e-23",
+     "exact": "4.69896541193280318038481924576e-23"
+    },
+    {
+     "at": {
+      "T": "8.5350338389508689824066767612",
+      "T_c": "9.25"
+     },
+     "value": "1.05279051815014739550578178619e-22",
+     "exact": "1.05279041857461829535954988359e-22"
+    },
+    {
+     "at": {
+      "T": "0.961089727489270571984632992849",
+      "T_c": "1.18"
+     },
+     "value": "1.98145769339596169590781101127e-23",
+     "exact": "1.98144832247134709130120750689e-23"
+    },
+    {
+     "at": {
+      "T": "2.42980005923661979640071523346",
+      "T_c": "3.87"
+     },
+     "value": "8.37341452196352882617286090658e-23",
+     "exact": "8.37281492120058973590767593028e-23"
+    },
+    {
+     "at": {
+      "T": "2.72367936184764643477224124182",
+      "T_c": "6.56"
+     },
+     "value": "1.56867153254028476813507915402e-22",
+     "exact": "1.56869701940108363837291563326e-22"
+    },
+    {
+     "at": {
+      "T": "2.33802045918289798596991877329",
+      "T_c": "9.25"
+     },
+     "value": "2.2506920453712378391751520661e-22",
+     "exact": "2.25067888618924520818237813341e-22"
+    },
+    {
+     "at": {
+      "T": "0.178600830864416038871284357306",
+      "T_c": "1.18"
+     },
+     "value": "2.87362996942087333963904648136e-23",
+     "exact": "2.87362995946318165727919862762e-23"
+    },
+    {
+     "at": {
+      "T": "0.350455625163833310960799752007",
+      "T_c": "3.87"
+     },
+     "value": "9.42459163460425493896224570336e-23",
+     "exact": "9.42459163460097956767512132399e-23"
+    },
+    {
+     "at": {
+      "T": "0.355421562811032615761314432068",
+      "T_c": "6.56"
+     },
+     "value": "1.59755352052177363173382954104e-22",
+     "exact": "1.59755352052177363140594894065e-22"
+    },
+    {
+     "at": {
+      "T": "0.299846875178178709894684820316",
+      "T_c": "9.25"
+     },
+     "value": "2.25264787573573993174844650379e-22",
+     "exact": "2.25264787573573993174844650374e-22"
+    }
+   ]
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/bcs-gap.json"
+ },
+ "accuracy": {
+  "status": "proven",
+  "value": 0.00011,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.011%",
+  "range": "T from 0.03825 to 1.18",
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/certified/bcs-gap.json",
+  "applies_to": "most_exact_formula",
+  "measured_value": 0.00010018877575812546,
+  "measured_percent_text": "0.01%",
+  "independent_review": "correct"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "bcs-gap",
+  "permanent_url": "https://stoodfast.com/formulas/bcs-gap.html",
+  "json": "https://stoodfast.com/formulas/bcs-gap.json",
+  "fingerprint": "nff1:aa493a34db1e98fd1d84141b107fab873a2b541693412da051b26207c1d2d491",
+  "most_exact_formula_fingerprint": "d5a9366ff19df73f3e7a9ddcf6a26103a43d8a5d3fe6cd4c2127734a1a980171",
+  "record_version": "3ab3560771a0607c",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "Delta": {
+    "role": "output",
+    "unit": "kg*m**2/s**2",
+    "ucum": "kg.m2.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/J"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "T_c": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   }
+  },
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Energy gap of a superconductor.\" Stoodfast formula library, formula bcs-gap, record version 3ab3560771a0607c, 2026-12-11. https://stoodfast.com/formulas/bcs-gap.html",
+  "bibtex": "https://stoodfast.com/formulas/bcs-gap.bib",
+  "csl_json": "https://stoodfast.com/formulas/bcs-gap.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "Delta",
+  "unit": "kg*m**2/s**2",
+  "meaning": "energy gap"
+ }
+}

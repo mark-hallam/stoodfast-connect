@@ -1,0 +1,279 @@
+{
+ "id": "colebrook-swamee-jain",
+ "kind": "proven error bound",
+ "name": "Swamee–Jain pipe friction",
+ "url": "https://stoodfast.com/claims/colebrook-swamee-jain.json",
+ "page": "https://stoodfast.com/claims/colebrook-swamee-jain.html",
+ "formula": "f = 0.25/[log10(r/3.7 + 5.74/Re^0.9)]^2 (equivalently 1.325/[ln(...)]^2 with 1.325 rounded), r = e/D",
+ "exact_reference": "Colebrook-White: 1/sqrt(f) = -2 log10(r/3.7 + 2.51/(Re sqrt f)), solved exactly with the Wright omega function: 1/sqrt(f) = -(2/ln 10) ln(c omega(a/c - ln c)), a = r/3.7, c = 2 (2.51/Re)/ln 10",
+ "citation": "P. K. Swamee and A. K. Jain, 'Explicit equations for pipe-flow problems', J. Hydraulics Division ASCE 102(HY5), 657-664 (1976), doi:10.1061/JYCEAJ.0004542",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0283,
+  "unit": "relative fraction",
+  "percent_text": "<= 2.83%",
+  "range": "Re 5,000–10^8, ε/D ≤ 0.01",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+ },
+ "results": [
+  {
+   "name": "Swamee–Jain pipe friction",
+   "field": "fluids",
+   "range": "Re 5,000–10^8, ε/D ≤ 0.01",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0283,
+    "unit": "relative fraction",
+    "percent_text": "<= 2.83%",
+    "range": "Re 5,000–10^8, ε/D ≤ 0.01",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.028279295919229504,
+   "worst_point": {
+    "Re": 5000.0,
+    "r": 0.01
+   },
+   "claim_quoted": "1% (no checkable source)",
+   "verdict": "Too optimistic."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "within 1% (commonly quoted; no checkable source found)",
+   "source": "unverified",
+   "claimed_error": 0.01
+  },
+  {
+   "wording": "accurate to 2% compared to iterative solutions using the Colebrook equation",
+   "source": "Cimbala, Penn State lecture notes (secondary)",
+   "claimed_error": 0.02
+  },
+  {
+   "wording": "range 5000 <= Re <= 10^8, 0.000001 <= e/D <= 0.05",
+   "source": "Wikipedia 'Darcy friction factor formulae'; Genic et al., FME Transactions 39(2), 67-71 (2011), Table 1 (secondary)"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "within 1% (unverified attribution)",
+   "verdict": "claim too optimistic",
+   "why": "proven at least 2.828% at Re = 5000, e/D = 0.01 on the narrower range"
+  },
+  {
+   "claim": "accurate to 2% (Cimbala)",
+   "verdict": "claim too optimistic",
+   "why": "proven at least 2.828% (e/D <= 1e-2) and 2.994% (e/D <= 0.05)"
+  }
+ ],
+ "verdict": "original wording not found",
+ "original_wording": "NOT FOUND: the 1976 paper (ASCE) could not be read; neither its printed form (1.325 with ln, or 0.25 with log10), its range, nor its accuracy statement was seen. Both printed forms and both quoted roughness ranges are proven here.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "colebrook-friction-factor",
+  "title": "Colebrook–White friction factor for turbulent pipe flow",
+  "page": "https://stoodfast.com/formulas/colebrook-friction-factor.html",
+  "json": "https://stoodfast.com/formulas/colebrook-friction-factor.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "Re 5e3 to 1e8; e/D 1e-6 to 1e-2 (as in the breakthrough plan) or to 0.05 (Wikipedia, Genic 2011)",
+  "results": {
+   "0.25/log10^2, e/D <= 1e-2": {
+    "proven_upper_bound": 0.0283,
+    "proven_upper_bound_pct": "2.83%",
+    "witness_lower_bound": 0.028279295919229504,
+    "witness_lower_bound_pct": "2.828%",
+    "witness_point": {
+     "Re": 5000.0,
+     "r": 0.01
+    }
+   },
+   "0.25/log10^2, e/D <= 0.05": {
+    "proven_upper_bound": 0.02996,
+    "proven_upper_bound_pct": "2.996%",
+    "witness_lower_bound": 0.0299447057220825,
+    "witness_lower_bound_pct": "2.994%",
+    "witness_point": {
+     "Re": 5000.0,
+     "r": 0.019575596763104483
+    }
+   },
+   "1.325/ln^2, e/D <= 1e-2": {
+    "proven_upper_bound": 0.02793,
+    "proven_upper_bound_pct": "2.793%",
+    "witness_lower_bound": 0.027911165927737097,
+    "witness_lower_bound_pct": "2.791%",
+    "witness_point": {
+     "Re": 5000.0,
+     "r": 0.01
+    }
+   },
+   "1.325/ln^2, e/D <= 0.05": {
+    "proven_upper_bound": 0.0296,
+    "proven_upper_bound_pct": "2.96%",
+    "witness_lower_bound": 0.029575979504157267,
+    "witness_lower_bound_pct": "2.958%",
+    "witness_point": {
+     "Re": 5000.0,
+     "r": 0.019575596763104483
+    }
+   }
+  },
+  "proven_upper_bound": 0.0283,
+  "witness_lower_bound": 0.028279295919229504,
+  "witness_point": {
+   "Re": 5000.0,
+   "r": 0.01
+  },
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0283,
+    "largest_enclosed_error": 0.028299098928895233,
+    "boxes": 8527,
+    "error_at_least": 0.028279295919229504,
+    "witness": {
+     "Re": 5000.0,
+     "r": 0.01
+    },
+    "box": {
+     "Re": [
+      5000.0,
+      100000000.0
+     ],
+     "r": [
+      1e-06,
+      0.01
+     ]
+    },
+    "log_scale": [
+     "Re",
+     "r"
+    ],
+    "seconds": 4.5,
+    "attempts": [
+     {
+      "bound": 0.0283,
+      "proven": true
+     }
+    ],
+    "label": "Swamee-Jain, Re 5e3-1e8, r 1e-6-1e-2",
+    "wall_seconds": 4.6
+   },
+   {
+    "proven": true,
+    "bound": 0.02996,
+    "largest_enclosed_error": 0.02995990988694914,
+    "boxes": 14505,
+    "error_at_least": 0.0299447057220825,
+    "witness": {
+     "Re": 5000.0,
+     "r": 0.019575596763104483
+    },
+    "box": {
+     "Re": [
+      5000.0,
+      100000000.0
+     ],
+     "r": [
+      1e-06,
+      0.05
+     ]
+    },
+    "log_scale": [
+     "Re",
+     "r"
+    ],
+    "seconds": 8.2,
+    "attempts": [
+     {
+      "bound": 0.02996,
+      "proven": true
+     }
+    ],
+    "label": "Swamee-Jain, Re 5e3-1e8, r 1e-6-0.05",
+    "wall_seconds": 8.2
+   },
+   {
+    "proven": true,
+    "bound": 0.02793,
+    "largest_enclosed_error": 0.02792720807532136,
+    "boxes": 8537,
+    "error_at_least": 0.027911165927737097,
+    "witness": {
+     "Re": 5000.0,
+     "r": 0.01
+    },
+    "box": {
+     "Re": [
+      5000.0,
+      100000000.0
+     ],
+     "r": [
+      1e-06,
+      0.01
+     ]
+    },
+    "log_scale": [
+     "Re",
+     "r"
+    ],
+    "seconds": 4.5,
+    "attempts": [
+     {
+      "bound": 0.02793,
+      "proven": true
+     }
+    ],
+    "label": "Swamee-Jain 1.325/ln^2 form, r 1e-6-1e-2",
+    "wall_seconds": 4.6
+   },
+   {
+    "proven": true,
+    "bound": 0.0296,
+    "largest_enclosed_error": 0.029599507884764634,
+    "boxes": 14513,
+    "error_at_least": 0.029575979504157267,
+    "witness": {
+     "Re": 5000.0,
+     "r": 0.019575596763104483
+    },
+    "box": {
+     "Re": [
+      5000.0,
+      100000000.0
+     ],
+     "r": [
+      1e-06,
+      0.05
+     ]
+    },
+    "log_scale": [
+     "Re",
+     "r"
+    ],
+    "seconds": 8.3,
+    "attempts": [
+     {
+      "bound": 0.0296,
+      "proven": true
+     }
+    ],
+    "label": "Swamee-Jain 1.325/ln^2 form, r 1e-6-0.05",
+    "wall_seconds": 8.3
+   }
+  ]
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

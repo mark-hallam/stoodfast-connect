@@ -1,0 +1,477 @@
+{
+ "id": "harman-method-zt",
+ "title": "Harman method: ZT from the voltage ratio with heat-loss corrections",
+ "computes": "the ratio V_dc/V_ac of the steady (dc) voltage to the instantaneous ohmic (ac) voltage across a thermoelectric bar carrying a small current. Its ends are held by leads that conduct heat, its side faces lose heat by linearised radiation, and its contacts have electrical resistance",
+ "plain": "",
+ "fields": [
+  "thermoelectrics",
+  "materials"
+ ],
+ "exact_definition": {
+  "text": "ratio = 1 + 2*ZT/((mL*cosh(mL/2)/sinh(mL/2) + Ke)*(1 + rc))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/harman-method-zt.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Harman ideal relation",
+  "expression": "ZT = V_dc/V_ac - 1",
+  "source": "T. C. Harman, J. Appl. Phys. 29, 1373 (1958)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "original method",
+   "what": "The dc/ac voltage ratio of a current-carrying sample gives 1 + ZT when heat losses are negligible.",
+   "source": "T. C. Harman, J. Appl. Phys. 29, 1373 (1958)"
+  },
+  {
+   "stage": "loss analysis",
+   "what": "Peltier-effect measurements of thermal properties, with corrections for heat losses.",
+   "source": "T. C. Harman, J. H. Cahn and M. J. Logan, J. Appl. Phys. 30, 1351 (1959) (exact correction formulas there to trace)"
+  },
+  {
+   "stage": "this definition",
+   "what": "Exact steady solution of the linearised one-dimensional model, to first order in current. Joule and Thomson heats are second order and drop out. Lateral losses enter as a fin term theta'' = m^2*theta with antisymmetric Peltier sources S*T*I at the ends, end conductances Ke, and contact resistance in V_ac. The model is exact; the closed form needs checking against a published one (to trace).",
+   "source": "to trace"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "minor issues",
+  "reference": "T. C. Harman, J. Appl. Phys. 29, 1373 (1958); T. C. Harman, J. H. Cahn, and M. J. Logan, J. Appl. Phys. 30, 1351 (1959)"
+ },
+ "published_values": [
+  {
+   "at": {
+    "ZT": 1,
+    "mL": 2,
+    "Ke": 0,
+    "rc": 0
+   },
+   "value": 1.7615941559557649,
+   "tolerance": 1e-09,
+   "source": "Here the ratio reduces to 1 + tanh(1). Tabulated value tanh(1) = 0.7615941559557649 from Abramowitz and Stegun, Handbook of Mathematical Functions (1964), table of hyperbolic functions (table number to trace). The check covers only the tanh arithmetic of the model, not a published Harman measurement."
+  }
+ ],
+ "defined_for": "the ratio V_dc/V_ac of the steady (dc) voltage to the instantaneous ohmic (ac) voltage across a thermoelectric bar carrying a small current. Its ends are held by leads that conduct heat, its side faces lose heat by linearised radiation, and its contacts have electrical resistance",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same family",
+   "direction": "in",
+   "to": "cahill-3-omega-thermal-conductivity",
+   "to_title": "Thermal conductivity by the 3-omega method",
+   "kind": "formula",
+   "note": "another AC or transient electrical measurement of thermal transport"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "engineering-figure-of-merit",
+   "to_title": "Engineering figure of merit (ZT)eng",
+   "kind": "formula",
+   "note": "Both give a figure of merit; Harman measures ZT at a single temperature."
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "thermoelectric-generator-max-efficiency",
+   "to_title": "Maximum efficiency of a thermoelectric generator",
+   "kind": "formula",
+   "note": "The ZT measured here feeds the efficiency formula."
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "fin-efficiency-convective-tip",
+   "to_title": "Straight fin efficiency with a convective tip",
+   "kind": "formula",
+   "note": "The lateral-loss factor tanh(mL/2)/(mL/2) is the fin-efficiency function."
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "contact-resistance-teg-power",
+   "to_title": "Generator power with electrical and thermal contact resistances",
+   "kind": "formula",
+   "note": "Contact resistance divides the ohmic and Seebeck parts in the same way."
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "thomson-heat-leg-temperature-profile",
+   "to_title": "Temperature profile along a thermoelectric leg with Thomson heat",
+   "kind": "formula",
+   "note": "One-dimensional heat balance in a thermoelectric leg; the Thomson term is second order here."
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "min-rowe-contact-figure-of-merit",
+   "to_title": "Min–Rowe contact-corrected figure of merit",
+   "kind": "formula",
+   "note": "the Harman measurement returns a device ZT that includes contact resistance in this way"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/harman-method-zt.html",
+ "json": "https://stoodfast.com/formulas/harman-method-zt.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:758736a885e90357b32e73abb9890fea953893d4d0d59430fbef0ee473fab50b",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "1 + 2*ZT/((1 + rc)*(Ke + mL*cosh((1/2)*mL)/sinh((1/2)*mL)))"
+   },
+   "latex": {
+    "target": "1 + \\frac{2 \\mathrm{ZT}}{\\left(1 + \\mathrm{rc}\\right) \\left(\\mathrm{Ke} + \\frac{\\mathrm{mL} \\cosh\\left(\\frac{\\mathrm{mL}}{2}\\right)}{\\sinh\\left(\\frac{\\mathrm{mL}}{2}\\right)}\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>ratio</mi><mo>=</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mi>ZT</mi></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>rc</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>Ke</mi><mo>+</mo><mfrac><mrow><mi>mL</mi><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">cosh</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>mL</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">sinh</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>mL</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(Ke, ZT, mL, rc):\n    return (mp.mpf(1) + (mp.mpf(2) * ZT * mp.power((mp.mpf(1) + rc), mp.mpf(-1)) * mp.power((Ke + (mL * mp.power(mp.sinh((mp.mpf(1)/2 * mL)), mp.mpf(-1)) * mp.cosh((mp.mpf(1)/2 * mL)))), mp.mpf(-1))))\n"
+   },
+   "symbols": {
+    "ZT": {
+     "unit": "1",
+     "meaning": "true dimensionless figure of merit S^2*sigma*T/kappa of the sample",
+     "range": [
+      0.01,
+      3
+     ]
+    },
+    "mL": {
+     "unit": "1",
+     "meaning": "lateral-loss fin parameter m*L, with m = sqrt(h_r*P/(kappa*A)), where h_r is the linearised radiative (plus gas) surface conductance, P the perimeter, A the cross-section and L the length",
+     "range": [
+      0.01,
+      5
+     ]
+    },
+    "Ke": {
+     "unit": "1",
+     "meaning": "end (lead plus thermal-contact) heat conductance at each end divided by the sample conductance kappa*A/L",
+     "range": [
+      0,
+      1
+     ]
+    },
+    "rc": {
+     "unit": "1",
+     "meaning": "total electrical contact resistance of both ends divided by the sample resistance R (2*r_c/R)",
+     "range": [
+      0,
+      0.5
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "cosh": "cosh",
+    "sinh": "sinh"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.522172508568991e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "ZT": "0.01",
+      "mL": "0.01",
+      "Ke": "0.0",
+      "rc": "0.0"
+     },
+     "value": "1.00999991666749999177570735732"
+    },
+    {
+     "at": {
+      "ZT": "0.013501275609964633",
+      "mL": "0.07937005259841",
+      "Ke": "0.3333333333333333",
+      "rc": "0.16666666666666666"
+     },
+     "value": "1.00991484359806176447707043124"
+    },
+    {
+     "at": {
+      "ZT": "0.018228444309622588",
+      "mL": "0.6299605249474366",
+      "Ke": "0.6666666666666666",
+      "rc": "0.3333333333333333"
+     },
+     "value": "1.01000692309390987461977254998"
+    },
+    {
+     "at": {
+      "ZT": "0.024610725056510605",
+      "mL": "5.0",
+      "Ke": "1.0",
+      "rc": "0.5"
+     },
+     "value": "1.00540790771307352606488729719"
+    },
+    {
+     "at": {
+      "ZT": "0.033227618194901214",
+      "mL": "0.01",
+      "Ke": "0.0",
+      "rc": "0.0"
+     },
+     "value": "1.03322734130085186297558072768"
+    },
+    {
+     "at": {
+      "ZT": "0.04486152311120368",
+      "mL": "0.07937005259841",
+      "Ke": "0.3333333333333333",
+      "rc": "0.16666666666666666"
+     },
+     "value": "1.03294466375385568822208690662"
+    },
+    {
+     "at": {
+      "ZT": "0.060568778780715864",
+      "mL": "0.6299605249474366",
+      "Ke": "0.6666666666666666",
+      "rc": "0.3333333333333333"
+     },
+     "value": "1.03325062198701767005650478524"
+    },
+    {
+     "at": {
+      "ZT": "0.08177557756774226",
+      "mL": "5.0",
+      "Ke": "1.0",
+      "rc": "0.5"
+     },
+     "value": "1.01796918927232684178503131611"
+    },
+    {
+     "at": {
+      "ZT": "0.11040746109061295",
+      "mL": "0.01",
+      "Ke": "0.0",
+      "rc": "0.0"
+     },
+     "value": "1.11040654103763771965757767536"
+    },
+    {
+     "at": {
+      "ZT": "0.1490641561580812",
+      "mL": "0.07937005259841",
+      "Ke": "0.3333333333333333",
+      "rc": "0.16666666666666666"
+     },
+     "value": "1.10946727087725172333076537049"
+    },
+    {
+     "at": {
+      "ZT": "0.2012556255857061",
+      "mL": "0.6299605249474366",
+      "Ke": "0.6666666666666666",
+      "rc": "0.3333333333333333"
+     },
+     "value": "1.1104838972127610627146748147"
+    },
+    {
+     "at": {
+      "ZT": "0.2717207669088468",
+      "mL": "5.0",
+      "Ke": "1.0",
+      "rc": "0.5"
+     },
+     "value": "1.05970733604127909779705479869"
+    },
+    {
+     "at": {
+      "ZT": "0.36685769629872966",
+      "mL": "0.01",
+      "Ke": "0.0",
+      "rc": "0.0"
+     },
+     "value": "1.36685463918183167228014457374"
+    },
+    {
+     "at": {
+      "ZT": "0.4953046867365851",
+      "mL": "0.07937005259841",
+      "Ke": "0.3333333333333333",
+      "rc": "0.16666666666666666"
+     },
+     "value": "1.36373366815471467907380131249"
+    },
+    {
+     "at": {
+      "ZT": "0.668724508653783",
+      "mL": "0.6299605249474366",
+      "Ke": "0.6666666666666666",
+      "rc": "0.3333333333333333"
+     },
+     "value": "1.36711167532703326847390929503"
+    },
+    {
+     "at": {
+      "ZT": "0.9028633898472904",
+      "mL": "5.0",
+      "Ke": "1.0",
+      "rc": "0.5"
+     },
+     "value": "1.19839325654142853404165737296"
+    },
+    {
+     "at": {
+      "ZT": "1.218980746447521",
+      "mL": "0.01",
+      "Ke": "0.0",
+      "rc": "0.0"
+     },
+     "value": "2.21897058837621471793967287602"
+    },
+    {
+     "at": {
+      "ZT": "1.64577950210284",
+      "mL": "0.07937005259841",
+      "Ke": "0.3333333333333333",
+      "rc": "0.16666666666666666"
+     },
+     "value": "2.20860034500757570210381089591"
+    },
+    {
+     "at": {
+      "ZT": "2.222012265112081",
+      "mL": "0.6299605249474366",
+      "Ke": "0.6666666666666666",
+      "rc": "0.3333333333333333"
+     },
+     "value": "2.21982465826571962112637341765"
+    },
+    {
+     "at": {
+      "ZT": "3.0",
+      "mL": "5.0",
+      "Ke": "1.0",
+      "rc": "0.5"
+     },
+     "value": "1.65921353808016717148113429024"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/harman-method-zt.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "ZT from 0.01 to 3; mL from 0.01 to 5; Ke from 0 to 1; rc from 0 to 0.5",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/harman-method-zt.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "T. C. Harman, Special techniques for measurement of thermoelectric properties, J. Appl. Phys. 29, 1373 (1958)",
+  "T. C. Harman, J. H. Cahn, M. J. Logan, J. Appl. Phys. 30, 1351 (1959)",
+  "M. Abramowitz and I. A. Stegun, Handbook of Mathematical Functions (1964)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "harman-method-zt",
+  "permanent_url": "https://stoodfast.com/formulas/harman-method-zt.html",
+  "json": "https://stoodfast.com/formulas/harman-method-zt.json",
+  "fingerprint": "nff1:758736a885e90357b32e73abb9890fea953893d4d0d59430fbef0ee473fab50b",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "4e35666ccc9636d9",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "ratio": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "ZT": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "mL": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "Ke": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "rc": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "cosh": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   },
+   "sinh": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Harman method: ZT from the voltage ratio with heat-loss corrections.\" Stoodfast formula library, formula harman-method-zt, record version 4e35666ccc9636d9, 2026-12-10. https://stoodfast.com/formulas/harman-method-zt.html",
+  "bibtex": "https://stoodfast.com/formulas/harman-method-zt.bib",
+  "csl_json": "https://stoodfast.com/formulas/harman-method-zt.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "ratio",
+  "unit": "1",
+  "meaning": "V_dc/V_ac, the steady-state voltage divided by the ohmic voltage"
+ }
+}

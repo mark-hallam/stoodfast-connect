@@ -43,6 +43,8 @@ export function makeCitation(record: Dict, cit: Citation, accuracyQuote = "", si
   const fingerprint = cit.fingerprint || "";
   const lic = cit.license || "";
   const notes = [`Formula record ${rid}`];
+  const version = (cit as Dict).record_version;
+  if (version) notes.push(`record version ${version}`);
   if (fingerprint) notes.push(`fingerprint ${fingerprint}`);
   if (accuracyQuote) notes.push(`accuracy: ${accuracyQuote}`);
   if (lic) notes.push(`data licence ${lic}`);
@@ -63,6 +65,7 @@ export function makeCitation(record: Dict, cit: Citation, accuracyQuote = "", si
     `  note         = {${bibtexEscape(notes.join("; "))}}\n` +
     `}`;
   const plain = `${siteAuthor}. "${title}." Stoodfast formula library, record ${rid}` +
+    (version ? `, record version ${version}` : "") +
     (fingerprint ? `, fingerprint ${fingerprint}` : "") +
     `. ${page} (retrieved ${longDate(retrieved)}).` +
     (accuracyQuote ? ` Accuracy: ${accuracyQuote}.` : "") +
@@ -75,7 +78,7 @@ export function makeCitation(record: Dict, cit: Citation, accuracyQuote = "", si
   if (/^\d{4}-\d{2}-\d{2}$/.test(retrieved)) csl.accessed = { "date-parts": [retrieved.split("-").map(Number)] };
   csl.note = notes.join("; ");
   if (lic) csl.license = lic;
-  const site = record.citation;
+  const site = record.cite ?? record.citation;
   return {
     bibtex, plain, csl, attribution: cit.attribution, license: lic || null, license_url: cit.license_url,
     primary_sources: primarySources(record),

@@ -1,0 +1,743 @@
+{
+ "id": "lorenz-polar",
+ "title": "Heat carried by electrons, polar-optical scattering",
+ "computes": "the Lorenz number from the Seebeck coefficient (polar-optical-like scattering)",
+ "plain": "The same quantity for a second kind of material, where the standard formula does not apply.",
+ "fields": [
+  "thermoelectrics",
+  "transport"
+ ],
+ "exact_definition": {
+  "text": "As lorenz-seebeck with tau ~ E^(1/2) (lam = 1): S*e/k_B = 3*F_2(eta)/(2*F_1(eta)) - eta, L*(e/k_B)^2 = (8*F_1(eta)*F_3(eta) - 9*F_2(eta)^2) / (4*F_1(eta)^2). F_j(eta) = integral from 0 to infinity of x^j / (1 + exp(x - eta)) dx (complete Fermi-Dirac integral); eta is the reduced chemical potential, fixed by the measured Seebeck coefficient S.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/lorenz_scattering.py",
+  "python": "nullius.packs.lorenz_seebeck.exact(eta, lam=1)",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": {
+  "id": "S17",
+  "fingerprint": "29ca4d6ed8039493cbd6b8e6902a0ad391de148e722732b5c307d7f38c4c1d1f",
+  "name": "Two exact branches joined by one switch (Nullius, 2026)",
+  "expression": "(k_B/e)**2*((3 + 13/1728*exp(3 - (S*e/k_B))**2/(1 + 11/52*exp(3 - (S*e/k_B)))) + ((pi**2/3 - (S*e/k_B)**2/5) - (3 + 13/1728*exp(3 - (S*e/k_B))**2/(1 + 11/52*exp(3 - (S*e/k_B)))))/(1 + (sinh(S*e/k_B)/0.864)**(147/25)))",
+  "largest_error": 0.00013556124731595176,
+  "data_hash": "6717029b7ed920649918f11403d6da18126baf4a9721a6bd141984ab8c8d4f89",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "0.014%",
+  "tuned_numbers": [
+   "0.864",
+   "147/25"
+  ],
+  "label": "New formula: at least twice as accurate as the formula in use, with no more tuned numbers than it.",
+  "record": "https://stoodfast.com/records/lorenz-polar/S17-29ca4d6e.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/lorenz-polar/29.jsonl",
+  "judged": "2026-12-08",
+  "referee": "0.3.1 (commit ddaba76)"
+ },
+ "formula_in_use": {
+  "name": "Kim et al. 2015 (fitted for acoustic scattering), refitted",
+  "id": "S11",
+  "fingerprint": "1c5d629f3a365c5fc28b81886abcc19de31755d689ec7e2cf2ad4ca25bed9675",
+  "expression": "A + B*exp(-S/S0)",
+  "largest_error": 0.012302753147825252,
+  "data_hash": "6717029b7ed920649918f11403d6da18126baf4a9721a6bd141984ab8c8d4f89",
+  "survived": false,
+  "reason": "rejected by the data: chi2/dof = 7.25 (p = 1.2e-39); worst point S = 47 µV/K off by -1.1%",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "1.23%",
+  "tuned_numbers": [
+   "A",
+   "B",
+   "S0"
+  ],
+  "label": "",
+  "record": "https://stoodfast.com/records/lorenz-polar/S11-1c5d629f.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/lorenz-polar/1c.jsonl",
+  "judged": "2026-12-08",
+  "referee": "0.3.1 (commit ddaba76)"
+ },
+ "times_more_accurate": 90.75420440143414,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "S17",
+   "fingerprint": "29ca4d6ed8039493cbd6b8e6902a0ad391de148e722732b5c307d7f38c4c1d1f",
+   "name": "Two exact branches joined by one switch (Nullius, 2026)",
+   "expression": "(k_B/e)**2*((3 + 13/1728*exp(3 - (S*e/k_B))**2/(1 + 11/52*exp(3 - (S*e/k_B)))) + ((pi**2/3 - (S*e/k_B)**2/5) - (3 + 13/1728*exp(3 - (S*e/k_B))**2/(1 + 11/52*exp(3 - (S*e/k_B)))))/(1 + (sinh(S*e/k_B)/0.864)**(147/25)))",
+   "largest_error": 0.00013556124731595176,
+   "data_hash": "6717029b7ed920649918f11403d6da18126baf4a9721a6bd141984ab8c8d4f89",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.014%",
+   "tuned_numbers": [
+    "0.864",
+    "147/25"
+   ],
+   "label": "New formula: at least twice as accurate as the formula in use, with no more tuned numbers than it.",
+   "record": "https://stoodfast.com/records/lorenz-polar/S17-29ca4d6e.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/lorenz-polar/29.jsonl",
+   "judged": "2026-12-08",
+   "referee": "0.3.1 (commit ddaba76)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "derived",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Transport/MetalLimits.lean",
+    "theorems": [
+     "Stoodfast.Transport.MetalLimits.spec_lorenz_polar_metal_limit",
+     "Stoodfast.Physics.FermiDirac.lorenz_r1_tendsto_atTop",
+     "Stoodfast.Physics.FermiDirac.fermi_three_zero",
+     "Stoodfast.Physics.FermiDirac.fermi_three_add_neg"
+    ],
+    "kind": "limits",
+    "proved": "The spec's metal (Sommerfeld) limit: L(eta) -> pi^2/3 (k_B/e)^2 as eta -> +infinity, from (8 F_1 F_3 - 9 F_2^2)/(4 F_1^2); uses F_3(0) = 7 pi^4/120 (zeta(4) = pi^4/90) and the exact order-3 reflection formula.",
+    "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^(1/2).",
+    "not_proved": "The rate of approach at finite eta as a numeric bound; that S is strictly monotone in eta."
+   },
+   {
+    "lean_file": "Stoodfast/Transport/Thermoelectrics.lean",
+    "theorems": [
+     "Stoodfast.Transport.Thermoelectrics.spec_lorenz_polar_input",
+     "Stoodfast.Transport.Thermoelectrics.spec_lorenz_polar_target",
+     "Stoodfast.Physics.FermiDirac.lorenz_r1_tendsto_atBot",
+     "Stoodfast.Transport.ThermoelectricLimits.lorenz_polar_nondegenerate"
+    ],
+    "kind": "derived",
+    "proved": "Both sides of the parametric definition derived for s = 2 (polar-optical scattering, r = 1/2); non-degenerate limit L -> 3 (k_B/e)^2. Non-degenerate limit in physical units, L -> 3 (k_B/e)^2.",
+    "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
+    "not_proved": "That S is strictly monotone in eta (needed for eta to be determined by S); that real materials obey the model. (Metal limit: see sommerfeld.json.)"
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "short form in use",
+   "what": "the 2015 acoustic-phonon fit, refitted; off by up to 33% here",
+   "source": "Kim and co-authors, 2015"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "wrong",
+  "status": "accepted over the reviewer's objections, each refuted by computation or without a test",
+  "cross_check": "agrees with nullius/packs/lorenz_seebeck.py (lam = 1) to 1e-28 at 12 points (9 December 2026)",
+  "settled": null,
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/lorenz-polar.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "eta": 2000
+   },
+   "value": 2.443e-08,
+   "tolerance": 0.0002,
+   "source": "Sommerfeld value of the Lorenz number, 2.443e-8 W Ohm/K^2 (Sommerfeld, Z. Phys. 47, 1, 1928)"
+  },
+  {
+   "at": {
+    "eta": -40
+   },
+   "value": 2.2277529765262102e-08,
+   "tolerance": 0.0001,
+   "source": "(r + 5/2)(k_B/e)^2 with r = 0.5 for tau ~ E^r, the non-degenerate Lorenz number (Goldsmid, Introduction to Thermoelectricity, 2010, ch. 3)"
+  }
+ ],
+ "defined_for": "the Lorenz number of a single parabolic band from its Seebeck coefficient",
+ "newness": "The limits and leading coefficients are in print; no Seebeck-based closed form was found in the sources checked on 8 December 2026.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "lorenz-seebeck",
+   "to_title": "Heat carried by electrons (Lorenz number)",
+   "kind": "formula",
+   "note": "the same relation with a different scattering exponent (lam = 1 instead of 0)"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "fermi-dirac-integrals",
+   "to_title": "Fermi-Dirac integrals F_j(eta)",
+   "kind": "piece",
+   "note": ""
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "fermi-dirac-lorenz-number",
+   "to_title": "Lorenz number of a single parabolic band from Fermi-Dirac integrals",
+   "kind": "formula",
+   "note": "the Lorenz number for polar optical scattering, a different scattering exponent"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "polar-optical-phonon-mobility",
+   "to_title": "Mobility limited by polar optical phonons",
+   "kind": "formula",
+   "note": "polar-optical scattering in thermoelectric transport"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/lorenz-polar.html",
+ "json": "https://stoodfast.com/formulas/lorenz-polar.json",
+ "proven_error_bound": {
+  "proven": true,
+  "bound": 0.00014,
+  "range": {
+   "eta": [
+    -12,
+    150
+   ]
+  },
+  "covers": {
+   "S": [
+    3.7794327313073595e-06,
+    0.0012926001878715793
+   ]
+  },
+  "fixed": {},
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "certified": "2026-12-11",
+  "reason": null,
+  "pieces": 163,
+  "bound_text": "<= 0.014%",
+  "error_status": "proven",
+  "error_unit": "relative fraction (multiply by 100 for percent)"
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:fe58c9d4530a25dc15b1bd268fea025b1a2cb9021265b06ef6145e6bc6d72d33",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/4)*(8*fermi(1, eta)*fermi(3, eta) - 9*fermi(2, eta)^2)*k_B^2/(fermi(1, eta)^2*e^2)",
+    "input:S": "k_B*((3/2)*fermi(2, eta)/fermi(1, eta) - eta)/e"
+   },
+   "latex": {
+    "target": "\\frac{\\left(8 \\mathcal{F}_{1}\\left(\\eta\\right) \\mathcal{F}_{3}\\left(\\eta\\right) - 9 {\\mathcal{F}_{2}\\left(\\eta\\right)}^{2}\\right) {k_{B}}^{2}}{4 {\\mathcal{F}_{1}\\left(\\eta\\right)}^{2} {e}^{2}}",
+    "input:S": "\\frac{k_{B} \\left(\\frac{3 \\mathcal{F}_{2}\\left(\\eta\\right)}{2 \\mathcal{F}_{1}\\left(\\eta\\right)} - \\eta\\right)}{e}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mrow><mn>8</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>3</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mn>9</mn><mo>&#x2062;</mo><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>2</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><msub><mi>k</mi><mi>B</mi></msub><mn>2</mn></msup></mrow><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>e</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>",
+    "input:S": "<math display=\"block\"><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>2</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow></mrow><mrow><mi>e</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(e, eta, k_B):\n    return (mp.mpf(1)/4 * ((mp.mpf(-9) * mp.power(mp.re(-mp.gamma(mp.mpf(2) + 1) * mp.polylog(mp.mpf(2) + 1, -mp.exp(eta))), mp.mpf(2))) + (mp.mpf(8) * mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))) * mp.re(-mp.gamma(mp.mpf(3) + 1) * mp.polylog(mp.mpf(3) + 1, -mp.exp(eta))))) * mp.power(mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.power(e, mp.mpf(-2)) * mp.power(k_B, mp.mpf(2)))\n",
+    "input:S": "def f(e, eta, k_B):\n    return (k_B * ((mp.mpf(-1) * eta) + (mp.mpf(3)/2 * mp.power(mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.re(-mp.gamma(mp.mpf(2) + 1) * mp.polylog(mp.mpf(2) + 1, -mp.exp(eta))))) * mp.power(e, mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "S": {
+     "unit": "kg*m**2/(s**3*A*K)",
+     "meaning": "Seebeck coefficient (magnitude)"
+    },
+    "eta": {
+     "unit": "1",
+     "meaning": "parameter",
+     "range": [
+      -12,
+      150
+     ]
+    }
+   },
+   "constants": [
+    "k_B",
+    "e"
+   ],
+   "functions": {
+    "fermi": "fermi(j, eta) = integral from 0 to oo of x^j / (1 + exp(x - eta)) dx (the complete Fermi-Dirac integral, without the 1/Gamma(j+1) normalisation)"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.563718675066194e-47
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "eta": "-12.0"
+     },
+     "inputs": {
+      "S": "0.00129260018787157923335705046847"
+     },
+     "value": "0.0000000222775297652642025836014368451"
+    },
+    {
+     "at": {
+      "eta": "-3.473684210526315"
+     },
+     "inputs": {
+      "S": "0.000558850319261169795349576469091"
+     },
+     "value": "0.0000000222775819020275175596875013363"
+    },
+    {
+     "at": {
+      "eta": "5.05263157894737"
+     },
+     "inputs": {
+      "S": "0.0000997595076118218106844937007717"
+     },
+     "value": "0.0000000231938000430947501836223083356"
+    },
+    {
+     "at": {
+      "eta": "13.578947368421055"
+     },
+     "inputs": {
+      "S": "0.0000410237223936735098983838651603"
+     },
+     "value": "0.0000000241174489439776548602934208696"
+    },
+    {
+     "at": {
+      "eta": "22.10526315789474"
+     },
+     "inputs": {
+      "S": "0.0000254783632394523434767039918293"
+     },
+     "value": "0.0000000243037120794460201791593280625"
+    },
+    {
+     "at": {
+      "eta": "30.631578947368425"
+     },
+     "inputs": {
+      "S": "0.0000184455632338979197889492836938"
+     },
+     "value": "0.0000000243629516930412185045736018592"
+    },
+    {
+     "at": {
+      "eta": "39.15789473684211"
+     },
+     "inputs": {
+      "S": "0.0000144487819078348203372589526522"
+     },
+     "value": "0.0000000243886499685296720748195912702"
+    },
+    {
+     "at": {
+      "eta": "47.684210526315795"
+     },
+     "inputs": {
+      "S": "0.0000118735029737057388411902059741"
+     },
+     "value": "0.0000000244020122599531012702544846407"
+    },
+    {
+     "at": {
+      "eta": "56.21052631578948"
+     },
+     "inputs": {
+      "S": "0.0000100765476279848454781150756249"
+     },
+     "value": "0.0000000244098223061779730498370485527"
+    },
+    {
+     "at": {
+      "eta": "64.73684210526316"
+     },
+     "inputs": {
+      "S": "0.00000875163250798839074639055326703"
+     },
+     "value": "0.0000000244147749762624241852789864728"
+    },
+    {
+     "at": {
+      "eta": "73.26315789473685"
+     },
+     "inputs": {
+      "S": "0.00000773445349689053257651143224969"
+     },
+     "value": "0.0000000244181100695570094136551682286"
+    },
+    {
+     "at": {
+      "eta": "81.78947368421053"
+     },
+     "inputs": {
+      "S": "0.00000692899791468594408513129503776"
+     },
+     "value": "0.0000000244204617775575020210838371936"
+    },
+    {
+     "at": {
+      "eta": "90.31578947368422"
+     },
+     "inputs": {
+      "S": "0.00000627541668136071296608094328595"
+     },
+     "value": "0.0000000244221816263407143326929852301"
+    },
+    {
+     "at": {
+      "eta": "98.8421052631579"
+     },
+     "inputs": {
+      "S": "0.0000057344684629980212722909922442"
+     },
+     "value": "0.0000000244234771237433031115204906494"
+    },
+    {
+     "at": {
+      "eta": "107.36842105263159"
+     },
+     "inputs": {
+      "S": "0.00000527935525200448856975499196368"
+     },
+     "value": "0.0000000244244771355839253745676707265"
+    },
+    {
+     "at": {
+      "eta": "115.89473684210527"
+     },
+     "inputs": {
+      "S": "0.00000489115359083148739044818410153"
+     },
+     "value": "0.0000000244252651017883028654251132071"
+    },
+    {
+     "at": {
+      "eta": "124.42105263157896"
+     },
+     "inputs": {
+      "S": "0.0000045561206860423700728516208597"
+     },
+     "value": "0.0000000244258969727540891125735470385"
+    },
+    {
+     "at": {
+      "eta": "132.94736842105266"
+     },
+     "inputs": {
+      "S": "0.00000426403540262443047576372008818"
+     },
+     "value": "0.0000000244264113985422615828014378342"
+    },
+    {
+     "at": {
+      "eta": "141.47368421052633"
+     },
+     "inputs": {
+      "S": "0.00000400713830274495278319999513511"
+     },
+     "value": "0.0000000244268357707355683900273601592"
+    },
+    {
+     "at": {
+      "eta": "150.0"
+     },
+     "inputs": {
+      "S": "0.00000377943273130735935416902527396"
+     },
+     "value": "0.000000024427189939239245329607670564"
+    }
+   ]
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:f531f0fbc014182b7b40b13c8ccceb40e214f8a792e629b0639e2c59b24bc508",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(3 + ((1/3)*pi^2 - (3 + (13/1728)*exp(2*(3 - S*e/k_B))/((1 + (11/52)*exp(3 - S*e/k_B)))) - (1/5)*S^2*e^2/k_B^2)/((1 + (sinh(S*e/k_B)/0.864)^(147/25))) + (13/1728)*exp(2*(3 - S*e/k_B))/((1 + (11/52)*exp(3 - S*e/k_B))))*k_B^2/e^2"
+   },
+   "latex": {
+    "target": "\\frac{\\left(3 + \\frac{\\left(\\frac{{\\pi}^{2}}{3} - \\left(3 + \\frac{13 \\mathrm{e}^{2 \\left(3 - \\frac{S e}{k_{B}}\\right)}}{1728 \\left(1 + \\frac{11 \\mathrm{e}^{3 - \\frac{S e}{k_{B}}}}{52}\\right)}\\right) - \\frac{{S}^{2} {e}^{2}}{5 {k_{B}}^{2}}\\right)}{\\left(1 + {\\left(\\frac{\\sinh\\left(\\frac{S e}{k_{B}}\\right)}{0.864}\\right)}^{\\frac{147}{25}}\\right)} + \\frac{13 \\mathrm{e}^{2 \\left(3 - \\frac{S e}{k_{B}}\\right)}}{1728 \\left(1 + \\frac{11 \\mathrm{e}^{3 - \\frac{S e}{k_{B}}}}{52}\\right)}\\right) {k_{B}}^{2}}{{e}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mn>3</mn><mo>+</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mi>&#x3C0;</mi><mn>2</mn></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>&#x2212;</mo><mrow><mo>(</mo><mrow><mn>3</mn><mo>+</mo><mfrac><mrow><mn>13</mn><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>3</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow><mrow><mn>1728</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mn>11</mn><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>3</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow><mrow><mn>52</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2212;</mo><mfrac><mrow><msup><mi>S</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>e</mi><mn>2</mn></msup></mrow><mrow><mn>5</mn><mo>&#x2062;</mo><msup><msub><mi>k</mi><mi>B</mi></msub><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo>(</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">sinh</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mn>0.864</mn></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>147</mn><mn>25</mn></mfrac></msup></mrow><mo>)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>13</mn><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>3</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow><mrow><mn>1728</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mn>11</mn><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>3</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow><mrow><mn>52</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><msub><mi>k</mi><mi>B</mi></msub><mn>2</mn></msup></mrow><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(S, e, k_B):\n    return ((mp.mpf(3) + (((mp.mpf(-1) * (mp.mpf(3) + (mp.mpf(13)/1728 * mp.power((mp.mpf(1) + (mp.mpf(11)/52 * mp.exp((mp.mpf(3) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1))))))), mp.mpf(-1)) * mp.exp((mp.mpf(2) * (mp.mpf(3) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1))))))))) + (mp.mpf(-1)/5 * mp.power(S, mp.mpf(2)) * mp.power(e, mp.mpf(2)) * mp.power(k_B, mp.mpf(-2))) + (mp.mpf(1)/3 * mp.power(mp.pi, mp.mpf(2)))) * mp.power((mp.mpf(1) + mp.power((mp.power(mp.mpf(108)/125, mp.mpf(-1)) * mp.sinh((S * e * mp.power(k_B, mp.mpf(-1))))), mp.mpf(147)/25)), mp.mpf(-1))) + (mp.mpf(13)/1728 * mp.power((mp.mpf(1) + (mp.mpf(11)/52 * mp.exp((mp.mpf(3) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1))))))), mp.mpf(-1)) * mp.exp((mp.mpf(2) * (mp.mpf(3) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1)))))))) * mp.power(e, mp.mpf(-2)) * mp.power(k_B, mp.mpf(2)))\n"
+   },
+   "symbols": {
+    "S": {
+     "unit": "kg*m**2/(s**3*A*K)",
+     "meaning": "Seebeck coefficient (magnitude)"
+    }
+   },
+   "constants": [
+    "e",
+    "k_B"
+   ],
+   "functions": {
+    "exp": "exp",
+    "sinh": "sinh"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.787778905379861e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "S": "0.00129260018787157923335705046847"
+     },
+     "value": "0.0000000222775297652642025836014365186",
+     "exact": "0.0000000222775297652642025836014368451"
+    },
+    {
+     "at": {
+      "S": "0.000558850319261169795349576469091"
+     },
+     "value": "0.0000000222775819018309016553731355882",
+     "exact": "0.0000000222775819020275175596875013363"
+    },
+    {
+     "at": {
+      "S": "0.0000997595076118218106844937007717"
+     },
+     "value": "0.0000000231922586745885455404537278505",
+     "exact": "0.0000000231938000430947501836223083356"
+    },
+    {
+     "at": {
+      "S": "0.0000410237223936735098983838651603"
+     },
+     "value": "0.0000000241141842402987396647012942342",
+     "exact": "0.0000000241174489439776548602934208696"
+    },
+    {
+     "at": {
+      "S": "0.0000254783632394523434767039918293"
+     },
+     "value": "0.000000024302152543388855730960046801",
+     "exact": "0.0000000243037120794460201791593280625"
+    },
+    {
+     "at": {
+      "S": "0.0000184455632338979197889492836938"
+     },
+     "value": "0.0000000243623492386584378019828162921",
+     "exact": "0.0000000243629516930412185045736018592"
+    },
+    {
+     "at": {
+      "S": "0.0000144487819078348203372589526522"
+     },
+     "value": "0.0000000243883850885852483936747119702",
+     "exact": "0.0000000243886499685296720748195912702"
+    },
+    {
+     "at": {
+      "S": "0.0000118735029737057388411902059741"
+     },
+     "value": "0.000000024401880709645039318907612899",
+     "exact": "0.0000000244020122599531012702544846407"
+    },
+    {
+     "at": {
+      "S": "0.0000100765476279848454781150756249"
+     },
+     "value": "0.0000000244097503933003006231599047931",
+     "exact": "0.0000000244098223061779730498370485527"
+    },
+    {
+     "at": {
+      "S": "0.00000875163250798839074639055326703"
+     },
+     "value": "0.0000000244147326106952789614021995051",
+     "exact": "0.0000000244147749762624241852789864728"
+    },
+    {
+     "at": {
+      "S": "0.00000773445349689053257651143224969"
+     },
+     "value": "0.0000000244180835885123299611783963898",
+     "exact": "0.0000000244181100695570094136551682286"
+    },
+    {
+     "at": {
+      "S": "0.00000692899791468594408513129503776"
+     },
+     "value": "0.0000000244204444157684108449834532429",
+     "exact": "0.0000000244204617775575020210838371936"
+    },
+    {
+     "at": {
+      "S": "0.00000627541668136071296608094328595"
+     },
+     "value": "0.0000000244221697883829814293204386258",
+     "exact": "0.0000000244221816263407143326929852301"
+    },
+    {
+     "at": {
+      "S": "0.0000057344684629980212722909922442"
+     },
+     "value": "0.0000000244234687839223102836827979414",
+     "exact": "0.0000000244234771237433031115204906494"
+    },
+    {
+     "at": {
+      "S": "0.00000527935525200448856975499196368"
+     },
+     "value": "0.0000000244244710954875699104524365103",
+     "exact": "0.0000000244244771355839253745676707265"
+    },
+    {
+     "at": {
+      "S": "0.00000489115359083148739044818410153"
+     },
+     "value": "0.0000000244252606224910439805854936231",
+     "exact": "0.0000000244252651017883028654251132071"
+    },
+    {
+     "at": {
+      "S": "0.0000045561206860423700728516208597"
+     },
+     "value": "0.0000000244258935822101637948931779101",
+     "exact": "0.0000000244258969727540891125735470385"
+    },
+    {
+     "at": {
+      "S": "0.00000426403540262443047576372008818"
+     },
+     "value": "0.0000000244264087858033395251438006521",
+     "exact": "0.0000000244264113985422615828014378342"
+    },
+    {
+     "at": {
+      "S": "0.00000400713830274495278319999513511"
+     },
+     "value": "0.0000000244268337254097474575430773925",
+     "exact": "0.0000000244268357707355683900273601592"
+    },
+    {
+     "at": {
+      "S": "0.00000377943273130735935416902527396"
+     },
+     "value": "0.0000000244271883155731067929095506171",
+     "exact": "0.000000024427189939239245329607670564"
+    }
+   ]
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/lorenz-polar.json"
+ },
+ "accuracy": {
+  "status": "proven",
+  "value": 0.00014,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.014%",
+  "range": "|S| 3.78–1,293 µV/K",
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/certified/lorenz-polar.json",
+  "applies_to": "most_exact_formula",
+  "measured_value": 0.00013556124731595176,
+  "measured_percent_text": "0.014%",
+  "independent_review": "wrong"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "lorenz-polar",
+  "permanent_url": "https://stoodfast.com/formulas/lorenz-polar.html",
+  "json": "https://stoodfast.com/formulas/lorenz-polar.json",
+  "fingerprint": "nff1:fe58c9d4530a25dc15b1bd268fea025b1a2cb9021265b06ef6145e6bc6d72d33",
+  "most_exact_formula_fingerprint": "29ca4d6ed8039493cbd6b8e6902a0ad391de148e722732b5c307d7f38c4c1d1f",
+  "record_version": "f5908b2700d4bd11",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "L": {
+    "role": "output",
+    "unit": "kg**2*m**4/(s**6*A**2*K**2)",
+    "ucum": "kg2.m4.s-6.A-2.K-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/V2-PER-K2"
+   },
+   "S": {
+    "role": "input",
+    "unit": "kg*m**2/(s**3*A*K)",
+    "ucum": "kg.m2.s-3.A-1.K-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/V-PER-K"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   },
+   "e": {
+    "name": "elementary charge",
+    "codata_name": "elementary charge",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?e",
+    "wikidata": "http://www.wikidata.org/entity/Q2101",
+    "wikipedia": "https://en.wikipedia.org/wiki/Elementary_charge"
+   }
+  },
+  "functions": {
+   "fermi": {
+    "dlmf": "https://dlmf.nist.gov/25.12",
+    "dlmf_title": "Polylogarithms (Fermi-Dirac integrals are in part iii; DLMF's F_s carries a 1/Gamma(s+1) factor that this library's fermi(j, eta) does not)"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Heat carried by electrons, polar-optical scattering.\" Stoodfast formula library, formula lorenz-polar, record version f5908b2700d4bd11, 2026-12-11. https://stoodfast.com/formulas/lorenz-polar.html",
+  "bibtex": "https://stoodfast.com/formulas/lorenz-polar.bib",
+  "csl_json": "https://stoodfast.com/formulas/lorenz-polar.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "L",
+  "unit": "kg**2*m**4/(s**6*A**2*K**2)",
+  "meaning": "Lorenz number"
+ }
+}

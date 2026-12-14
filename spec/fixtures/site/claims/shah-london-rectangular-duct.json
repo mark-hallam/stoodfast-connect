@@ -1,0 +1,141 @@
+{
+ "id": "shah-london-rectangular-duct",
+ "kind": "proven error bound",
+ "name": "Shah–London duct flow (fRe)",
+ "url": "https://stoodfast.com/claims/shah-london-rectangular-duct.json",
+ "page": "https://stoodfast.com/claims/shah-london-rectangular-duct.html",
+ "formula": "fRe ~ 24 (1 - 1.3553 a + 1.9467 a^2 - 1.7012 a^3 + 0.9564 a^4 - 0.2537 a^5), a = short side/long side",
+ "exact_reference": "fRe = 24/((1 + a)^2 [1 - (192 a/pi^5) sum_(n odd) tanh(n pi/(2a))/n^5]) (fully developed laminar flow, Fanning friction factor, hydraulic diameter)",
+ "citation": "R. K. Shah and A. L. London, Laminar Flow Forced Convection in Ducts, Academic Press (1978), rectangular ducts chapter (the polynomial); also in Kakac, Shah and Aung, Handbook of Single-Phase Convective Heat Transfer (1987)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0006337,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.06337%",
+  "range": "aspect ratio 0–1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
+ },
+ "results": [
+  {
+   "name": "Shah–London duct flow (fRe)",
+   "field": "fluids, microchannels",
+   "range": "aspect ratio 0–1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0006337,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.06337%",
+    "range": "aspect ratio 0–1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
+   },
+   "error_at_least": 0.0006333438173550406,
+   "worst_point": {
+    "a": 0.9235345590114592
+   },
+   "claim_quoted": "0.05% (usually quoted); 0.1%",
+   "verdict": "0.05% is too optimistic; 0.1% holds."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "0.05% (the accuracy usually quoted)",
+   "source": "commonly quoted; no checkable printed source found",
+   "claimed_error": 0.0005
+  },
+  {
+   "wording": "accurate to ±0.05% and 0.1% (for the Nusselt number and the friction factor respectively)",
+   "source": "Davidson and Bullard, Purdue IRACC 2006, 'Semi-empirical 3D rectangular channel air flow heat transfer and friction factor correlations' (seen only as a search snippet)",
+   "claimed_error": 0.001
+  },
+  {
+   "wording": "fit to the exact solution over the entire range 0 ≤ ε ≤ 1 (printed with 96 for the Darcy friction factor; its Figure 2(b) plots the polynomial's relative error)",
+   "source": "Miyoshi, Kirk, Hodes and Crowdy, J. Fluid Mech. 991, A2 (2024), doi:10.1017/jfm.2024.505 (seen)"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "0.05% (usually quoted)",
+   "verdict": "claim too optimistic",
+   "why": "proven at least 0.06333% at a = 0.9235, and at most 0.06337% everywhere"
+  },
+  {
+   "claim": "0.1% for the friction factor (Davidson and Bullard, seen second-hand)",
+   "verdict": "claim holds",
+   "why": "proven at most 0.06337% over 0 <= a <= 1"
+  }
+ ],
+ "verdict": "original wording not found; 0.05% too optimistic, 0.1% holds",
+ "original_wording": "NOT FOUND: the 1978 book and the 1971 Stanford report could not be read.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "rectangular-duct-poiseuille-flow",
+  "title": "Laminar flow rate in a rectangular duct",
+  "page": "https://stoodfast.com/formulas/rectangular-duct-poiseuille-flow.html",
+  "json": "https://stoodfast.com/formulas/rectangular-duct-poiseuille-flow.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "existing_analysis": "Miyoshi et al. (2024) plot the polynomial's relative error against the exact series (Figure 2(b)) without stating a maximum; this result is a proof of the size of that error.",
+  "stated_range": "aspect ratio a from 0 (parallel plates) to 1 (square)",
+  "proven_range": "a in [0, 1], including a = 0, by the box prover (the series enclosure holds on the closed range)",
+  "proven_upper_bound": 0.0006337,
+  "proven_upper_bound_pct": "0.06337%",
+  "witness_lower_bound": 0.0006333438173550406,
+  "witness_lower_bound_pct": "0.06333%",
+  "witness_point": {
+   "a": 0.9235345590114592
+  },
+  "sign": "MEASURED: the polynomial is above the exact value across the range (the bound itself is two-sided)",
+  "above_0.05pct": {
+   "from_a": 0.8626,
+   "note": "MEASURED: the error exceeds 0.05% for a above about 0.863 (up to the end, a = 1); the value at the witness is proven"
+  },
+  "lemmas": [
+   {
+    "range": "a in [0, 1] (all of it)",
+    "statement": "S(a) = (31/32) zeta(5) - sum_(n odd) 2/(n^5 (exp(n pi/a) + 1)); 41 odd terms one by one, the rest at most 2 exp(-43 pi/a)/43^5/(1 - exp(-2 pi/a)). Every term increases with a, so S decreases and tends to (31/32) zeta(5) as a -> 0; S' is enclosed the same way (each (pi/(2a^2)) sech^2(n pi/(2a)) increases with a on (0, 1]). So the exact value is enclosed on any ball in [0, 1], a = 0 included (nullius.published2a.odd_tanh_sum)."
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0006337,
+    "largest_enclosed_error": 0.000633693541305712,
+    "boxes": 297,
+    "error_at_least": 0.0006333438173550406,
+    "witness": {
+     "a": 0.9235345590114592
+    },
+    "box": {
+     "a": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.0006337,
+      "proven": true
+     }
+    ],
+    "label": "a in [0, 1]",
+    "wall_seconds": 0.2
+   }
+  ],
+  "batch": "2a"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

@@ -1,0 +1,200 @@
+{
+ "id": "forbes-schottky-nordheim-v",
+ "kind": "proven error bound",
+ "name": "Forbes barrier function v(f)",
+ "url": "https://stoodfast.com/claims/forbes-schottky-nordheim-v.json",
+ "page": "https://stoodfast.com/claims/forbes-schottky-nordheim-v.html",
+ "formula": "v(f) ~ 1 - f + (f/6) ln f (printed as v(y) ~ 1 - y^2 + (1/3) y^2 ln y, f = y^2)",
+ "exact_reference": "v(f) = sqrt(1 + y) [E(m) - y K(m)], y = sqrt f, m = (1 - y)/(1 + y), K and E the complete elliptic integrals of parameter m",
+ "citation": "R. G. Forbes, 'Simple good approximations for the special elliptic functions in standard Fowler-Nordheim tunneling theory for a Schottky-Nordheim barrier', Appl. Phys. Lett. 89, 113122 (2006), doi:10.1063/1.2354582",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.00332,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.332%",
+  "range": "f 0–1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
+ },
+ "results": [
+  {
+   "name": "Forbes barrier function v(f)",
+   "field": "field emission",
+   "range": "f 0–1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.00332,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.332%",
+    "range": "f 0–1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
+   },
+   "error_at_least": 0.0033179548779434295,
+   "worst_point": {
+    "f": 0.29557674443416043
+   },
+   "claim_quoted": "within 0.33%",
+   "verdict": "Holds only to rounding."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "predicts exact values of v(y) to within 0.33% in 0 ≤ y ≤ 1",
+   "source": "Forbes 2006, abstract (seen)",
+   "claimed_error": 0.0033
+  },
+  {
+   "wording": "maximum error magnitude 0.0024 (0.33%) over the range 0 ≤ x ≤ 1",
+   "source": "Forbes, arXiv:2107.08801 (2021) (seen)",
+   "claimed_error": [
+    0.0024,
+    0.0033
+   ]
+  },
+  {
+   "wording": "precise to better than 0.35% over the whole range 0 ≤ fC ≤ 1",
+   "source": "Forbes, arXiv:1111.7298 (seen)",
+   "claimed_error": 0.0035
+  },
+  {
+   "wording": "has absolute error |ε| < 0.0025",
+   "source": "Deane, Forbes and Shail, arXiv:0708.0996 (2007) (seen)",
+   "claimed_error": 0.0025
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "to within 0.33% (Forbes 2006)",
+   "verdict": "claim holds only to rounding",
+   "why": "the largest relative error is proven to lie between 0.3318% and 0.332% (at f = 0.2956): above 0.33%, but it rounds to 0.33%"
+  },
+  {
+   "claim": "better than 0.35% (Forbes, arXiv:1111.7298)",
+   "verdict": "claim holds",
+   "why": "proven at most 0.332%"
+  },
+  {
+   "claim": "maximum error magnitude 0.0024 (absolute)",
+   "verdict": "claim holds",
+   "why": "the largest absolute error is proven between 0.002377 and 0.002379 (at f = 0.1757), which is 0.0024 to two figures"
+  },
+  {
+   "claim": "absolute error below 0.0025 (Deane, Forbes and Shail)",
+   "verdict": "claim holds",
+   "why": "proven at most 0.002379"
+  }
+ ],
+ "verdict": "0.33% holds only to rounding; 0.35%, 0.0024 and 0.0025 hold",
+ "original_wording": "seen (the 2006 abstract): 'to within 0.33% in 0 <= y <= 1'",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "fowler-nordheim-murphy-good-emission",
+  "title": "Field emission current density (Murphy-Good form of the Fowler-Nordheim law)",
+  "page": "https://stoodfast.com/formulas/fowler-nordheim-murphy-good-emission.html",
+  "json": "https://stoodfast.com/formulas/fowler-nordheim-murphy-good-emission.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "0 <= f <= 1 (0 <= y <= 1)",
+  "proven_range": "f in [1e-08, 1] by the box prover (f = 1 included: the forms used have no 0/0 there); (0, 1e-08] by a lemma",
+  "proven_upper_bound": 0.00332,
+  "proven_upper_bound_pct": "0.332%",
+  "witness_lower_bound": 0.0033179548779434295,
+  "witness_lower_bound_pct": "0.3318%",
+  "witness_point": {
+   "f": 0.29557674443416043
+  },
+  "absolute_error": {
+   "proven_upper_bound": 0.002379,
+   "witness_lower_bound": 0.0023771850054490943,
+   "witness_point": {
+    "f": 0.17565337005697257
+   }
+  },
+  "note": "the largest relative error (near f = 0.296) and the largest absolute error (near f = 0.176) are at different places: the pair '0.0024 (0.33%)' names two different maxima",
+  "lemmas": [
+   {
+    "range": "0 < f <= 1e-08",
+    "bound": {
+     "relative": 4.421168416559317e-08,
+     "absolute": 4.421168221092024e-08
+    },
+    "statement": "dv/dy = -(3/2) y K(m)/sqrt(1 + y) < 0 (from DLMF 19.4.1), so v falls from 1 and lies in [v(delta), 1]; the approximation also falls from 1 on (0, 1/e): both lie in [L, 1] (nullius.published2a.forbes_small_f)"
+   },
+   {
+    "range": "f near 1",
+    "statement": "v = sqrt(1 + y)(1 - y)[K(m) - pi 2F1(1/2, 3/2; 2; m)/(4 (1 + y))] and 1 - f + (f/6) ln f = (1 - f)(1 - (f/6) 2F1(1, 1; 2; 1 - f)): the common factor 1 - y cancels exactly, so f = 1 is inside the box"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.00332,
+    "largest_enclosed_error": 0.003319940135396423,
+    "boxes": 408,
+    "error_at_least": 0.0033179548779434295,
+    "witness": {
+     "f": 0.29557674443416043
+    },
+    "box": {
+     "f": [
+      1e-08,
+      1
+     ]
+    },
+    "log_scale": [
+     "f"
+    ],
+    "seconds": 0.6,
+    "attempts": [
+     {
+      "bound": 0.00332,
+      "proven": true
+     }
+    ],
+    "label": "relative, f in [1e-08, 1]",
+    "wall_seconds": 0.8
+   },
+   {
+    "proven": true,
+    "bound": 0.002379,
+    "largest_enclosed_error": 0.002378892424666938,
+    "boxes": 451,
+    "error_at_least": 0.0023771850054490943,
+    "witness": {
+     "f": 0.17565337005697257
+    },
+    "box": {
+     "f": [
+      1e-08,
+      1
+     ]
+    },
+    "log_scale": [
+     "f"
+    ],
+    "seconds": 0.8,
+    "attempts": [
+     {
+      "bound": 0.002379,
+      "proven": true
+     }
+    ],
+    "label": "absolute, f in [1e-08, 1]",
+    "wall_seconds": 1.0
+   }
+  ],
+  "batch": "2a"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

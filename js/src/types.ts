@@ -14,6 +14,8 @@ export interface Citation {
   page?: string;
   /** The formula fingerprint from the record, when the result is about one record. */
   fingerprint: string | null;
+  /** The record's version on the site, when the record states one. */
+  record_version?: string;
   /** SHA-256 of the exact bytes served at `url`. */
   content_sha256: string;
   /** ISO date the bytes were fetched from stoodfast.com. */

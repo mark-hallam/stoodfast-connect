@@ -51,5 +51,38 @@
  ],
  "page": "https://stoodfast.com/formulas/metals-lattice.html",
  "json": "https://stoodfast.com/formulas/metals-lattice.json",
- "pure": null
+ "pure": null,
+ "accuracy": {
+  "status": "measured",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": null,
+  "range": null,
+  "method": "An open question: no exact relation is known. Candidate formulas for it are judged against measurements.",
+  "evidence_url": "https://stoodfast.com/formulas/metals-lattice.html",
+  "applies_to": null
+ },
+ "identifier": {
+  "id": "metals-lattice",
+  "permanent_url": "https://stoodfast.com/formulas/metals-lattice.html",
+  "json": "https://stoodfast.com/formulas/metals-lattice.json",
+  "fingerprint": null,
+  "most_exact_formula_fingerprint": null,
+  "record_version": "ab862e8de2f8b6d8",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {},
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Heat conduction in metals, with the lattice.\" Stoodfast formula library, formula metals-lattice, record version ab862e8de2f8b6d8, 2026-12-14. https://stoodfast.com/formulas/metals-lattice.html",
+  "bibtex": "https://stoodfast.com/formulas/metals-lattice.bib",
+  "csl_json": "https://stoodfast.com/formulas/metals-lattice.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
 }

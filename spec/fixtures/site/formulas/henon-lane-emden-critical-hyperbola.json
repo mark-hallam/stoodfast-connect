@@ -1,0 +1,445 @@
+{
+ "id": "henon-lane-emden-critical-hyperbola",
+ "title": "Critical hyperbola of the Henon-Lane-Emden system (nonexistence below it reported by OpenAI)",
+ "computes": "the critical exponent q on the hyperbola (n + A)/(p + 1) + (n + B)/(q + 1) = n - 2 for the system -Laplace u = |x|^A v^p, -Laplace v = |x|^B u^q in n dimensions: the classical dividing curve, with positive radial solutions known on and above it; that the system has no positive solution on all of space anywhere below it (q smaller) is proven in low dimensions and special cases, and reported for every n >= 2 by OpenAI, not independently confirmed",
+ "plain": "",
+ "fields": [
+  "mathematics"
+ ],
+ "exact_definition": {
+  "text": "q_c = (n + B)/(n - 2 - (n + A)/(p + 1)) - 1",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mathematics/henon-lane-emden-critical-hyperbola.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "classical",
+   "what": "the critical hyperbola",
+   "source": "E. Mitidieri, A Rellich type identity and applications, Comm. Partial Differential Equations 18 (1993) 125-151"
+  },
+  {
+   "stage": "proven cases",
+   "what": "radial; n = 3, 4 unweighted; n = 3 weighted and bounded",
+   "source": "Mitidieri 1996; Serrin and Zou 1996; Polacik, Quittner and Souplet 2007; Souplet 2009; Phan 2012; Fazly and Ghoussoub 2014"
+  },
+  {
+   "stage": "reported",
+   "what": "nonexistence below the hyperbola for every n >= 2, with Lean code",
+   "source": "OpenAI, The Subcritical Henon-Lane-Emden Conjecture, preprint 24 September 2026 (github.com/openai/math)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-fable-5-2)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "Mitidieri, Comm. PDE 18 (1993) 125–151: for −Δu=|x|^A v^p, −Δv=|x|^B u^q the critical hyperbola is (n+A)/(p+1)+(n+B)/(q+1)=n−2 (nonexistence when the left side is larger). It is exactly the solved q in the spec. A=B=0 recovers 1/(p+1)+1/(q+1)=(n−2)/n; p=q and A=B=a recovers the Hénon exponent (n+2+2a)/(n−2), from the Pohozaev identity (n−2)/2=(n+a)/(p+1). Radial existence on and above the curve and nonexistence below it in the cases named in the notes match Serrin–Zou, Souplet (Adv. Math. 221 (2009) 1409–1427), and Phan–Souplet (JDE 252 (2012) 2544–2562); the three published checks (5, 3, and 7) are those classical exponents."
+ },
+ "published_values": [
+  {
+   "at": {
+    "p": 5,
+    "n": 3,
+    "A": 0,
+    "B": 0
+   },
+   "value": 5,
+   "tolerance": 1e-09,
+   "source": "the scalar critical (Sobolev) exponent (n + 2)/(n - 2) = 5 in three dimensions: no positive solution of -Laplace u = u^p below it (B. Gidas and J. Spruck, Comm. Pure Appl. Math. 34 (1981) 525-598)"
+  },
+  {
+   "at": {
+    "p": 3,
+    "n": 4,
+    "A": 0,
+    "B": 0
+   },
+   "value": 3,
+   "tolerance": 1e-09,
+   "source": "(n + 2)/(n - 2) = 3 in four dimensions (Gidas and Spruck 1981)"
+  },
+  {
+   "at": {
+    "p": 7,
+    "n": 3,
+    "A": 1,
+    "B": 1
+   },
+   "value": 7,
+   "tolerance": 1e-09,
+   "source": "the Henon critical exponent (n + 2 + 2a)/(n - 2) = 7 for n = 3, a = 1 (Q. H. Phan and P. Souplet, Liouville-type theorems and bounds of solutions of Hardy-Henon equations, J. Differential Equations 252 (2012) 2544-2562)"
+  }
+ ],
+ "defined_for": "the critical exponent q on the hyperbola (n + A)/(p + 1) + (n + B)/(q + 1) = n - 2 for the system -Laplace u = |x|^A v^p, -Laplace v = |x|^B u^q in n dimensions: the classical dividing curve, with positive radial solutions known on and above it; that the system has no positive solution on all of space anywhere below it (q smaller) is proven in low dimensions and special cases, and reported for every n >= 2 by OpenAI, not independently confirmed",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "lane-emden-polytrope",
+   "to_title": "Mass inside a polytropic star (Lane-Emden, n = 1)",
+   "kind": "formula",
+   "note": "the same family of equations; that entry is the n = 1 polytrope"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/henon-lane-emden-critical-hyperbola.html",
+ "json": "https://stoodfast.com/formulas/henon-lane-emden-critical-hyperbola.json",
+ "provenance": {
+  "claim_status": "reported by the authors, not independently confirmed",
+  "lab": "OpenAI",
+  "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/370.md",
+  "note": "The hyperbola is the classical dividing curve; that no positive solution exists anywhere below it, in every dimension, is OpenAI's report.",
+  "lean": {
+   "present": true,
+   "covers": "the Lean statement says there is no positive solution, continuous everywhere and twice differentiable away from the origin, strictly below the hyperbola, for every n >= 2; the curve itself is not covered",
+   "statement_file": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/HenonEmden.lean",
+   "compiled_by_stoodfast": ""
+  }
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:b36cf4e3217c23e079498413ad5303a35ef758c4478ff2193d467b966f76d5d0",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(B + n)/((n - 2 - (A + n)/((1 + p)))) - 1"
+   },
+   "latex": {
+    "target": "\\frac{\\left(B + n\\right)}{\\left(n - 2 - \\frac{\\left(A + n\\right)}{\\left(1 + p\\right)}\\right)} - 1"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>q</mi><mi>c</mi></msub><mo>=</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mi>B</mi><mo>+</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mi>n</mi><mo>&#x2212;</mo><mn>2</mn><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mi>A</mi><mo>+</mo><mi>n</mi></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>p</mi></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac><mo>&#x2212;</mo><mn>1</mn></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(A, B, n, p):\n    return (mp.mpf(-1) + (mp.power((mp.mpf(-2) + n + (mp.mpf(-1) * mp.power((mp.mpf(1) + p), mp.mpf(-1)) * (A + n))), mp.mpf(-1)) * (B + n)))\n"
+   },
+   "symbols": {
+    "p": {
+     "unit": "1",
+     "meaning": "the other exponent",
+     "range": [
+      6,
+      12
+     ]
+    },
+    "n": {
+     "unit": "1",
+     "meaning": "space dimension, an integer of at least 3",
+     "range": [
+      3,
+      7
+     ]
+    },
+    "A": {
+     "unit": "1",
+     "meaning": "weight exponent in the first equation",
+     "range": [
+      0,
+      2
+     ]
+    },
+    "B": {
+     "unit": "1",
+     "meaning": "weight exponent in the second equation",
+     "range": [
+      0,
+      2
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 3.0734543100891724e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "p": "6.0",
+      "n": "3.0",
+      "A": "0.0",
+      "B": "0.0"
+     },
+     "value": "4.25"
+    },
+    {
+     "at": {
+      "p": "6.315789473684211",
+      "n": "4.333333333333333",
+      "A": "0.6666666666666666",
+      "B": "0.6666666666666666"
+     },
+     "value": "2.0305232558139537306369218721"
+    },
+    {
+     "at": {
+      "p": "6.631578947368421",
+      "n": "5.666666666666666",
+      "A": "1.3333333333333333",
+      "B": "1.3333333333333333"
+     },
+     "value": "1.54598662207357879970405222341"
+    },
+    {
+     "at": {
+      "p": "6.947368421052632",
+      "n": "7.0",
+      "A": "2.0",
+      "B": "2.0"
+     },
+     "value": "1.32705479452054792115828624182"
+    },
+    {
+     "at": {
+      "p": "7.2631578947368425",
+      "n": "3.0",
+      "A": "0.0",
+      "B": "0.0"
+     },
+     "value": "3.70999999999999987849719218502"
+    },
+    {
+     "at": {
+      "p": "7.578947368421053",
+      "n": "4.333333333333333",
+      "A": "0.6666666666666666",
+      "B": "0.6666666666666666"
+     },
+     "value": "1.85630841121495344867211539086"
+    },
+    {
+     "at": {
+      "p": "7.894736842105263",
+      "n": "5.666666666666666",
+      "A": "1.3333333333333333",
+      "B": "1.3333333333333333"
+     },
+     "value": "1.43082191780821940780616915832"
+    },
+    {
+     "at": {
+      "p": "8.210526315789473",
+      "n": "7.0",
+      "A": "2.0",
+      "B": "2.0"
+     },
+     "value": "1.23721590909090915710097759161"
+    },
+    {
+     "at": {
+      "p": "8.526315789473685",
+      "n": "3.0",
+      "A": "0.0",
+      "B": "0.0"
+     },
+     "value": "3.37903225806451597099010429894"
+    },
+    {
+     "at": {
+      "p": "8.842105263157894",
+      "n": "4.333333333333333",
+      "A": "0.6666666666666666",
+      "B": "0.6666666666666666"
+     },
+     "value": "1.73925781250000028346306980956"
+    },
+    {
+     "at": {
+      "p": "9.157894736842106",
+      "n": "5.666666666666666",
+      "A": "1.3333333333333333",
+      "B": "1.3333333333333333"
+     },
+     "value": "1.3509280742459398171083694766"
+    },
+    {
+     "at": {
+      "p": "9.473684210526315",
+      "n": "7.0",
+      "A": "2.0",
+      "B": "2.0"
+     },
+     "value": "1.17354368932038838172557705529"
+    },
+    {
+     "at": {
+      "p": "9.789473684210526",
+      "n": "3.0",
+      "A": "0.0",
+      "B": "0.0"
+     },
+     "value": "3.15540540540540550247895985948"
+    },
+    {
+     "at": {
+      "p": "10.105263157894736",
+      "n": "4.333333333333333",
+      "A": "0.6666666666666666",
+      "B": "0.6666666666666666"
+     },
+     "value": "1.6552013422818794249868508336"
+    },
+    {
+     "at": {
+      "p": "10.421052631578947",
+      "n": "5.666666666666666",
+      "A": "1.3333333333333333",
+      "B": "1.3333333333333333"
+     },
+     "value": "1.29225352112676076475824248241"
+    },
+    {
+     "at": {
+      "p": "10.736842105263158",
+      "n": "7.0",
+      "A": "2.0",
+      "B": "2.0"
+     },
+     "value": "1.12605932203389831735588361748"
+    },
+    {
+     "at": {
+      "p": "11.052631578947368",
+      "n": "3.0",
+      "A": "0.0",
+      "B": "0.0"
+     },
+     "value": "2.99418604651162793777957877949"
+    },
+    {
+     "at": {
+      "p": "11.368421052631579",
+      "n": "4.333333333333333",
+      "A": "0.6666666666666666",
+      "B": "0.6666666666666666"
+     },
+     "value": "1.59191176470588255010090302008"
+    },
+    {
+     "at": {
+      "p": "11.68421052631579",
+      "n": "5.666666666666666",
+      "A": "1.3333333333333333",
+      "B": "1.3333333333333333"
+     },
+     "value": "1.24733570159857921925085934355"
+    },
+    {
+     "at": {
+      "p": "12.0",
+      "n": "7.0",
+      "A": "2.0",
+      "B": "2.0"
+     },
+     "value": "1.08928571428571428571428571429"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/henon-lane-emden-critical-hyperbola.json"
+ },
+ "accuracy": {
+  "status": "reported by a lab, not independently confirmed",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": null,
+  "range": "p from 6 to 12; n from 3 to 7; A from 0 to 2; B from 0 to 2",
+  "method": "Reported by OpenAI. The formula is evaluated exactly as written; that it equals the quantity named is the lab's own report, which nobody outside the lab has confirmed.",
+  "evidence_url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/370.md",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "E. Mitidieri, Comm. PDE 18 (1993)",
+  "P. Souplet, The proof of the Lane-Emden conjecture in four space dimensions, Adv. Math. 221 (2009) 1409-1427",
+  "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/370.md"
+ ],
+ "date_modified": "2026-12-14",
+ "identifier": {
+  "id": "henon-lane-emden-critical-hyperbola",
+  "permanent_url": "https://stoodfast.com/formulas/henon-lane-emden-critical-hyperbola.html",
+  "json": "https://stoodfast.com/formulas/henon-lane-emden-critical-hyperbola.json",
+  "fingerprint": "nff1:b36cf4e3217c23e079498413ad5303a35ef758c4478ff2193d467b966f76d5d0",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "69439d0c565860a6",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "q_c": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "p": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "n": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "A": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "B": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Critical hyperbola of the Henon-Lane-Emden system (nonexistence below it reported by OpenAI).\" Stoodfast formula library, formula henon-lane-emden-critical-hyperbola, record version 69439d0c565860a6, 2026-12-14. https://stoodfast.com/formulas/henon-lane-emden-critical-hyperbola.html",
+  "bibtex": "https://stoodfast.com/formulas/henon-lane-emden-critical-hyperbola.bib",
+  "csl_json": "https://stoodfast.com/formulas/henon-lane-emden-critical-hyperbola.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "q_c",
+  "unit": "1",
+  "meaning": "critical exponent q for the given p"
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "id": "cubic-three-torus-isoperimetric-profile",
+ "title": "Least-area profile of the cubic three-torus: balls, tubes, slabs (equality reported by OpenAI)",
+ "computes": "the smallest of the areas of a ball, a tube and a slab enclosing volume V in the unit cubic flat three-torus, min((36 pi)^(1/3) v^(2/3), 2 sqrt(pi v), 2) with v = min(V, 1 - V): a proven upper bound on the least area enclosing V, known to be the least area for small V and near V = 1/2; that it is the least area for every V is reported by OpenAI and not independently confirmed",
+ "plain": "",
+ "fields": [
+  "mathematics"
+ ],
+ "exact_definition": {
+  "text": "A = (((((36*pi)^(1/3)*((1 - abs(1 - 2*V))/2)^(2/3)) + (2*sqrt(pi*((1 - abs(1 - 2*V))/2))) - abs(((36*pi)^(1/3)*((1 - abs(1 - 2*V))/2)^(2/3)) - (2*sqrt(pi*((1 - abs(1 - 2*V))/2)))))/2) + (2) - abs(((((36*pi)^(1/3)*((1 - abs(1 - 2*V))/2)^(2/3)) + (2*sqrt(pi*((1 - abs(1 - 2*V))/2))) - abs(((36*pi)^(1/3)*((1 - abs(1 - 2*V))/2)^(2/3)) - (2*sqrt(pi*((1 - abs(1 - 2*V))/2)))))/2) - (2)))/2",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mathematics/cubic-three-torus-isoperimetric-profile.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "conjecture",
+   "what": "spheres, cylinders and planes are the only minimisers",
+   "source": "A. Ros, The isoperimetric problem, Clay Math. Proc. 2 (2005); L. Hauswirth, J. Perez, P. Romon, A. Ros, The periodic isoperimetric problem, Trans. AMS 356 (2004) 2025-2047"
+  },
+  {
+   "stage": "reported",
+   "what": "the profile and all minimisers at every volume, with Lean code",
+   "source": "OpenAI, The Isoperimetric Conjecture for the Cubic Flat Three-Torus, preprint 24 September 2026 (github.com/openai/math)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-fable-5-2)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "On the unit flat three-torus R^3/Z^3 the classical competitors are a round ball A=(36π)^{1/3} v^{2/3} (Euclidean isoperimetric equality), a geodesic tube of length 1 with A=2√(π v), and a slab bounded by two flat 2-tori with A=2; v=min(V,1-V). They meet at v=4π/81 and v=1/π. This envelope is the standard conjectured profile (Hauswirth–Pérez–Romon–Ros, Trans. AMS 356 (2004) 2025–2047; Ros, Clay Math. Proc. 2 (2005)); it is an upper bound for every V, the minimizer for small V (Morgan–Johnson, Indiana Univ. Math. J. 49 (2000) 1017–1041) and for the slab at half volume (area 2)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "V": 0.5
+   },
+   "value": 2,
+   "tolerance": 1e-09,
+   "source": "two parallel flat tori, area 2, minimise at and near half volume (H. Hadwiger, Gitterperiodische Punktmengen und Isoperimetrie, Monatsh. Math. 76 (1972) 410-418; E. Acerbi, N. Fusco, M. Morini, Comm. Math. Phys. 322 (2013) 515-557)"
+  },
+  {
+   "at": {
+    "V": 0.001
+   },
+   "value": 0.04835976,
+   "tolerance": 1e-05,
+   "source": "area of the Euclidean ball of volume 0.001, (36 pi)^(1/3) V^(2/3) (classical isoperimetric inequality; balls minimise for small volumes in a compact flat manifold: F. Morgan and D. L. Johnson, Indiana Univ. Math. J. 49 (2000) 1017-1041)"
+  }
+ ],
+ "defined_for": "the smallest of the areas of a ball, a tube and a slab enclosing volume V in the unit cubic flat three-torus, min((36 pi)^(1/3) v^(2/3), 2 sqrt(pi v), 2) with v = min(V, 1 - V): a proven upper bound on the least area enclosing V, known to be the least area for small V and near V = 1/2; that it is the least area for every V is reported by OpenAI and not independently confirmed",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [],
+ "page": "https://stoodfast.com/formulas/cubic-three-torus-isoperimetric-profile.html",
+ "json": "https://stoodfast.com/formulas/cubic-three-torus-isoperimetric-profile.json",
+ "provenance": {
+  "claim_status": "reported by the authors, not independently confirmed",
+  "lab": "OpenAI",
+  "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/354.md",
+  "note": "The formula is a proven upper bound, known to be exact for small volumes and near half volume; that it is exact at every volume is OpenAI's report.",
+  "lean": {
+   "present": true,
+   "covers": "the Lean statement says a minimiser exists at every volume in (0, 1), has this area, and is a ball, tube or slab (or the complement of one)",
+   "statement_file": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/CubicTorus.lean",
+   "compiled_by_stoodfast": ""
+  }
+ },
+ "pure": null,
+ "accuracy": {
+  "status": "reported by a lab, not independently confirmed",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": null,
+  "range": null,
+  "method": "Reported by OpenAI. The formula is evaluated exactly as written; that it equals the quantity named is the lab's own report, which nobody outside the lab has confirmed.",
+  "evidence_url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/354.md",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "A. Ros, The isoperimetric problem, Clay Mathematics Proceedings 2 (2005)",
+  "F. Morgan and D. L. Johnson, Indiana Univ. Math. J. 49 (2000)",
+  "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/354.md"
+ ],
+ "date_modified": "2026-12-14",
+ "identifier": {
+  "id": "cubic-three-torus-isoperimetric-profile",
+  "permanent_url": "https://stoodfast.com/formulas/cubic-three-torus-isoperimetric-profile.html",
+  "json": "https://stoodfast.com/formulas/cubic-three-torus-isoperimetric-profile.json",
+  "fingerprint": null,
+  "most_exact_formula_fingerprint": null,
+  "record_version": "1822ec3beea24480",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "A": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "V": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Least-area profile of the cubic three-torus: balls, tubes, slabs (equality reported by OpenAI).\" Stoodfast formula library, formula cubic-three-torus-isoperimetric-profile, record version 1822ec3beea24480, 2026-12-14. https://stoodfast.com/formulas/cubic-three-torus-isoperimetric-profile.html",
+  "bibtex": "https://stoodfast.com/formulas/cubic-three-torus-isoperimetric-profile.bib",
+  "csl_json": "https://stoodfast.com/formulas/cubic-three-torus-isoperimetric-profile.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "A",
+  "unit": "1",
+  "meaning": "area, in units where the torus has side 1"
+ }
+}

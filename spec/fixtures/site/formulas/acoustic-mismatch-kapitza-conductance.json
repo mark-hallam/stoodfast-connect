@@ -1,0 +1,561 @@
+{
+ "id": "acoustic-mismatch-kapitza-conductance",
+ "title": "Kapitza conductance of an interface in the acoustic mismatch model",
+ "computes": "the thermal boundary (Kapitza) conductance between two media. It is the phonon heat flux (heat carried by sound-wave quanta) crossing a flat interface per unit temperature difference. Each phonon is transmitted with the angle-dependent acoustic (Fresnel-type) transmission coefficient, integrated over the critical cone allowed by Snell's law, and weighted by the Debye-model phonon heat capacity of side 1.",
+ "plain": "",
+ "fields": [
+  "transport",
+  "materials",
+  "acoustics"
+ ],
+ "exact_definition": {
+  "text": "h_K = k_B**4*T**3/(8*pi**2*hbar**3*c1**2) * 2*integral(4*rho1*c1*rho2*c2*s*sqrt(1-s**2)*sqrt(1-(c2*s/c1)**2)/(rho1*c1*sqrt(1-(c2*s/c1)**2)+rho2*c2*sqrt(1-s**2))**2, s, 0, c1/c2) * integral(x**4*exp(x)/(exp(x)-1)**2, x, 0, Theta/T)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/transport/acoustic-mismatch-kapitza-conductance.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Acoustic mismatch model, low-temperature T^3 law summed over phonon branches (Swartz and Pohl)",
+  "expression": "pi**2*k_B**4*T**3/(30*hbar**3) * Gam/c1**2",
+  "source": "E. T. Swartz and R. O. Pohl, Rev. Mod. Phys. 61, 605 (1989). Here it is written for one branch; Gam = 2*int_0^(pi/2) alpha(theta) cos(theta) sin(theta) dtheta is the hemispherical transmission. In use it is summed over the three acoustic branches.",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "observation",
+   "what": "a temperature jump at the boundary between liquid helium and a solid during heat flow",
+   "source": "P. L. Kapitza, J. Phys. USSR 4, 181 (1941)"
+  },
+  {
+   "stage": "exact derivation",
+   "what": "the acoustic mismatch theory: phonons crossing the boundary with acoustic transmission coefficients, limited to a narrow critical cone, giving a T^3 conductance",
+   "source": "I. M. Khalatnikov, Zh. Eksp. Teor. Fiz. 22, 687 (1952)"
+  },
+  {
+   "stage": "generalisation",
+   "what": "the acoustic mismatch model between two solids, including all phonon branches and mode conversion",
+   "source": "W. A. Little, Can. J. Phys. 37, 334 (1959)"
+  },
+  {
+   "stage": "review and everyday form",
+   "what": "the phonon-radiation form h = (1/4) sum_j c_j Gamma_j C_j, its T^3 limit, and the comparison of the acoustic mismatch model with the diffuse mismatch model",
+   "source": "E. T. Swartz and R. O. Pohl, Rev. Mod. Phys. 61, 605 (1989)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "minor issues",
+  "reference": "E. T. Swartz and R. O. Pohl, Rev. Mod. Phys. 61, 605 (1989)"
+ },
+ "published_values": [
+  {
+   "at": {
+    "T": 1,
+    "Theta": 100,
+    "c1": 200,
+    "c2": 10000,
+    "rho1": 100,
+    "rho2": 20000
+   },
+   "value": 0.02718,
+   "tolerance": 0.005,
+   "source": "to trace: not yet matched to a published table. This number is the closed-form large-mismatch expression 4*pi^2*k_B^4*T^3*rho1*c1/(45*hbar^3*rho2*c2^3) evaluated with CODATA 2018 k_B and hbar, using the published Debye integral value integral_0^oo x^4 e^x/(e^x-1)^2 dx = 4*pi^4/15. It does not come from the spec's integral definition, but it is not an independent published measurement. Replace it with a tabulated acoustic-mismatch-model value (for example from Swartz and Pohl 1989) once one has been traced."
+  }
+ ],
+ "defined_for": "the thermal boundary (Kapitza) conductance between two media. It is the phonon heat flux (heat carried by sound-wave quanta) crossing a flat interface per unit temperature difference. Each phonon is transmitted with the angle-dependent acoustic (Fresnel-type) transmission coefficient, integrated over the critical cone allowed by Snell's law, and weighted by the Debye-model phonon heat capacity of side 1.",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "debye-heat-capacity",
+   "to_title": "Debye heat capacity of a solid",
+   "kind": "formula",
+   "note": "the per-branch Debye integral x^4 e^x/(e^x-1)^2 up to Theta/T supplies the phonon heat capacity on side 1"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "fluid-fluid-reflection-coefficient",
+   "to_title": "Plane-wave reflection at a fluid-fluid interface",
+   "kind": "formula",
+   "note": "alpha(theta) = 1 - |R|^2 with the oblique-incidence acoustic reflection coefficient between two fluids; total reflection outside the critical cone"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "blackbody",
+   "to_title": "Glow of a hot object",
+   "kind": "formula",
+   "note": "phonon-radiation analogue of the Stefan-Boltzmann law: flux = (1/4) * speed * energy density * transmission, giving a T^3 conductance (T^4 flux)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "callaway-lattice-thermal-conductivity",
+   "to_title": "Lattice thermal conductivity in the Callaway (Debye relaxation-time) model",
+   "kind": "formula",
+   "note": "Debye-model phonon spectral integrals with the same x^4 e^x/(e^x-1)^2 weight"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "temperature-jump-gas-gap-conductance",
+   "to_title": "Heat flux across a rarefied gas gap with temperature jump",
+   "kind": "formula",
+   "note": "boundary conductance set by imperfect energy transmission at an interface"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "three-medium-layer-transmission",
+   "to_title": "Normal-incidence sound transmission through a fluid layer",
+   "kind": "formula",
+   "note": "the same acoustic impedance-mismatch transmission physics"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/acoustic-mismatch-kapitza-conductance.html",
+ "json": "https://stoodfast.com/formulas/acoustic-mismatch-kapitza-conductance.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:edd4b38f8401c15f9c6c9897c19bda92fa3cb8edf7f71b80a006f4d2c034e8c4",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/4)*T^3*k_B^4*integral(_b1^4*exp(_b1)/(exp(_b1) - 1)^2, _b1, 0, Theta/T)*integral(4*_b2*c1*c2*rho1*rho2*sqrt(1 - _b2^2*c2^2/c1^2)*sqrt(1 - _b2^2)/(c1*rho1*sqrt(1 - _b2^2*c2^2/c1^2) + c2*rho2*sqrt(1 - _b2^2))^2, _b2, 0, c1/c2)/(pi^2*c1^2*hbar^3)"
+   },
+   "latex": {
+    "target": "\\frac{{T}^{3} {k_{B}}^{4} \\int_{0}^{\\frac{\\Theta}{T}} \\frac{{u_{1}}^{4} \\mathrm{e}^{u_{1}}}{{\\left(\\mathrm{e}^{u_{1}} - 1\\right)}^{2}} \\, du_{1} \\int_{0}^{\\frac{\\mathrm{c1}}{\\mathrm{c2}}} \\frac{4 u_{2} \\mathrm{c1} \\mathrm{c2} \\mathrm{rho1} \\mathrm{rho2} \\sqrt{1 - \\frac{{u_{2}}^{2} {\\mathrm{c2}}^{2}}{{\\mathrm{c1}}^{2}}} \\sqrt{1 - {u_{2}}^{2}}}{{\\left(\\mathrm{c1} \\mathrm{rho1} \\sqrt{1 - \\frac{{u_{2}}^{2} {\\mathrm{c2}}^{2}}{{\\mathrm{c1}}^{2}}} + \\mathrm{c2} \\mathrm{rho2} \\sqrt{1 - {u_{2}}^{2}}\\right)}^{2}} \\, du_{2}}{4 {\\pi}^{2} {\\mathrm{c1}}^{2} {\\mathrm{hbar}}^{3}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>h</mi><mi>K</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>T</mi><mn>3</mn></msup><mo>&#x2062;</mo><msup><msub><mi>k</mi><mi>B</mi></msub><mn>4</mn></msup><mo>&#x2062;</mo><mrow><msubsup><mo>&#x222B;</mo><mn>0</mn><mfrac><mrow><mi>&Theta;</mi></mrow><mrow><mi>T</mi></mrow></mfrac></msubsup><mfrac><mrow><msup><msub><mi>u</mi><mn>1</mn></msub><mn>4</mn></msup><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>1</mn></msub></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>1</mn></msub></msup><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>d</mo><msub><mi>u</mi><mn>1</mn></msub></mrow><mo>&#x2062;</mo><mrow><msubsup><mo>&#x222B;</mo><mn>0</mn><mfrac><mrow><mi>c1</mi></mrow><mrow><mi>c2</mi></mrow></mfrac></msubsup><mfrac><mrow><mn>4</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>2</mn></msub><mo>&#x2062;</mo><mi>c1</mi><mo>&#x2062;</mo><mi>c2</mi><mo>&#x2062;</mo><mi>rho1</mi><mo>&#x2062;</mo><mi>rho2</mi><mo>&#x2062;</mo><msqrt><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><msup><msub><mi>u</mi><mn>2</mn></msub><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>c2</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c1</mi><mn>2</mn></msup></mrow></mfrac></mrow></msqrt><mo>&#x2062;</mo><msqrt><mrow><mn>1</mn><mo>&#x2212;</mo><msup><msub><mi>u</mi><mn>2</mn></msub><mn>2</mn></msup></mrow></msqrt></mrow><mrow><msup><mrow><mo>(</mo><mrow><mrow><mi>c1</mi><mo>&#x2062;</mo><mi>rho1</mi><mo>&#x2062;</mo><msqrt><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><msup><msub><mi>u</mi><mn>2</mn></msub><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>c2</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c1</mi><mn>2</mn></msup></mrow></mfrac></mrow></msqrt></mrow><mo>+</mo><mrow><mi>c2</mi><mo>&#x2062;</mo><mi>rho2</mi><mo>&#x2062;</mo><msqrt><mrow><mn>1</mn><mo>&#x2212;</mo><msup><msub><mi>u</mi><mn>2</mn></msub><mn>2</mn></msup></mrow></msqrt></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>d</mo><msub><mi>u</mi><mn>2</mn></msub></mrow></mrow><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>c1</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>hbar</mi><mn>3</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, Theta, c1, c2, hbar, k_B, rho1, rho2):\n    return (mp.mpf(1)/4 * mp.power(mp.pi, mp.mpf(-2)) * mp.power(T, mp.mpf(3)) * mp.power(c1, mp.mpf(-2)) * mp.power(hbar, mp.mpf(-3)) * mp.power(k_B, mp.mpf(4)) * mp.quad(lambda _b1: (mp.power((mp.mpf(-1) + mp.exp(_b1)), mp.mpf(-2)) * mp.power(_b1, mp.mpf(4)) * mp.exp(_b1)), [mp.mpf(0), (Theta * mp.power(T, mp.mpf(-1)))]) * mp.quad(lambda _b2: (mp.mpf(4) * _b2 * c1 * c2 * rho1 * rho2 * mp.power(((c1 * rho1 * mp.power((mp.mpf(1) + (mp.mpf(-1) * mp.power(_b2, mp.mpf(2)) * mp.power(c1, mp.mpf(-2)) * mp.power(c2, mp.mpf(2)))), mp.mpf(1)/2)) + (c2 * rho2 * mp.power((mp.mpf(1) + (mp.mpf(-1) * mp.power(_b2, mp.mpf(2)))), mp.mpf(1)/2))), mp.mpf(-2)) * mp.power((mp.mpf(1) + (mp.mpf(-1) * mp.power(_b2, mp.mpf(2)) * mp.power(c1, mp.mpf(-2)) * mp.power(c2, mp.mpf(2)))), mp.mpf(1)/2) * mp.power((mp.mpf(1) + (mp.mpf(-1) * mp.power(_b2, mp.mpf(2)))), mp.mpf(1)/2)), [mp.mpf(0), (c1 * mp.power(c2, mp.mpf(-1)))]))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature of the interface",
+     "range": [
+      1,
+      300
+     ]
+    },
+    "Theta": {
+     "unit": "K",
+     "meaning": "Debye temperature of side 1 (cut-off of the phonon spectrum on the emitting side)",
+     "range": [
+      50,
+      400
+     ]
+    },
+    "c1": {
+     "unit": "m/s",
+     "meaning": "sound speed of the (single, longitudinal) phonon branch in medium 1, the slower side",
+     "range": [
+      200,
+      1500
+     ]
+    },
+    "c2": {
+     "unit": "m/s",
+     "meaning": "sound speed in medium 2, the faster side (c2 > c1, so a critical cone exists)",
+     "range": [
+      2000,
+      10000
+     ]
+    },
+    "rho1": {
+     "unit": "kg/m**3",
+     "meaning": "mass density of medium 1",
+     "range": [
+      100,
+      3000
+     ]
+    },
+    "rho2": {
+     "unit": "kg/m**3",
+     "meaning": "mass density of medium 2",
+     "range": [
+      1000,
+      20000
+     ]
+    }
+   },
+   "constants": [
+    "k_B",
+    "hbar"
+   ],
+   "functions": {
+    "exp": "exp",
+    "integral": "integral(f, t, a, b): the integral of f over t from a to b"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.605171565707605e-50
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "T": "1.0",
+      "Theta": "50.0",
+      "c1": "200.0",
+      "c2": "2000.0",
+      "rho1": "100.0",
+      "rho2": "1000.0"
+     },
+     "value": "67.0763431338203776117759338686"
+    },
+    {
+     "at": {
+      "T": "1.3501275609964631",
+      "Theta": "166.66666666666669",
+      "c1": "633.3333333333333",
+      "c2": "4666.666666666666",
+      "rho1": "1066.6666666666665",
+      "rho2": "7333.333333333333"
+     },
+     "value": "59.0944755147037364335660915602"
+    },
+    {
+     "at": {
+      "T": "1.8228444309622587",
+      "Theta": "283.33333333333337",
+      "c1": "1066.6666666666665",
+      "c2": "7333.333333333333",
+      "rho1": "2033.3333333333333",
+      "rho2": "13666.666666666666"
+     },
+     "value": "64.4198619510675884896704774598"
+    },
+    {
+     "at": {
+      "T": "2.46107250565106",
+      "Theta": "400.0",
+      "c1": "1500.0",
+      "c2": "10000.0",
+      "rho1": "3000.0",
+      "rho2": "20000.0"
+     },
+     "value": "88.5567401557296606010120362077"
+    },
+    {
+     "at": {
+      "T": "3.3227618194901205",
+      "Theta": "50.0",
+      "c1": "200.0",
+      "c2": "2000.0",
+      "rho1": "100.0",
+      "rho2": "1000.0"
+     },
+     "value": "2458.8684310954474154668103287"
+    },
+    {
+     "at": {
+      "T": "4.4861523111203665",
+      "Theta": "166.66666666666669",
+      "c1": "633.3333333333333",
+      "c2": "4666.666666666666",
+      "rho1": "1066.6666666666665",
+      "rho2": "7333.333333333333"
+     },
+     "value": "2167.92631511756705892319163148"
+    },
+    {
+     "at": {
+      "T": "6.056877878071586",
+      "Theta": "283.33333333333337",
+      "c1": "1066.6666666666665",
+      "c2": "7333.333333333333",
+      "rho1": "2033.3333333333333",
+      "rho2": "13666.666666666666"
+     },
+     "value": "2363.29221512508089989038716436"
+    },
+    {
+     "at": {
+      "T": "8.177557756774226",
+      "Theta": "400.0",
+      "c1": "1500.0",
+      "c2": "10000.0",
+      "rho1": "3000.0",
+      "rho2": "20000.0"
+     },
+     "value": "3248.77216852562007998193727762"
+    },
+    {
+     "at": {
+      "T": "11.040746109061295",
+      "Theta": "50.0",
+      "c1": "200.0",
+      "c2": "2000.0",
+      "rho1": "100.0",
+      "rho2": "1000.0"
+     },
+     "value": "46066.8788675986726809243185709"
+    },
+    {
+     "at": {
+      "T": "14.906415615808118",
+      "Theta": "166.66666666666669",
+      "c1": "633.3333333333333",
+      "c2": "4666.666666666666",
+      "rho1": "1066.6666666666665",
+      "rho2": "7333.333333333333"
+     },
+     "value": "78549.9977019262349924782685963"
+    },
+    {
+     "at": {
+      "T": "20.12556255857061",
+      "Theta": "283.33333333333337",
+      "c1": "1066.6666666666665",
+      "c2": "7333.333333333333",
+      "rho1": "2033.3333333333333",
+      "rho2": "13666.666666666666"
+     },
+     "value": "86562.7018351727777813596682485"
+    },
+    {
+     "at": {
+      "T": "27.17207669088468",
+      "Theta": "400.0",
+      "c1": "1500.0",
+      "c2": "10000.0",
+      "rho1": "3000.0",
+      "rho2": "20000.0"
+     },
+     "value": "119067.38212885471936407856608"
+    },
+    {
+     "at": {
+      "T": "36.685769629872965",
+      "Theta": "50.0",
+      "c1": "200.0",
+      "c2": "2000.0",
+      "rho1": "100.0",
+      "rho2": "1000.0"
+     },
+     "value": "98228.1392397542621097173346163"
+    },
+    {
+     "at": {
+      "T": "49.53046867365851",
+      "Theta": "166.66666666666669",
+      "c1": "633.3333333333333",
+      "c2": "4666.666666666666",
+      "rho1": "1066.6666666666665",
+      "rho2": "7333.333333333333"
+     },
+     "value": "859551.757262428841566899072228"
+    },
+    {
+     "at": {
+      "T": "66.8724508653783",
+      "Theta": "283.33333333333337",
+      "c1": "1066.6666666666665",
+      "c2": "7333.333333333333",
+      "rho1": "2033.3333333333333",
+      "rho2": "13666.666666666666"
+     },
+     "value": "1454334.21819571208437165063838"
+    },
+    {
+     "at": {
+      "T": "90.28633898472904",
+      "Theta": "400.0",
+      "c1": "1500.0",
+      "c2": "10000.0",
+      "rho1": "3000.0",
+      "rho2": "20000.0"
+     },
+     "value": "2153896.03761089965497113309088"
+    },
+    {
+     "at": {
+      "T": "121.89807464475211",
+      "Theta": "50.0",
+      "c1": "200.0",
+      "c2": "2000.0",
+      "rho1": "100.0",
+      "rho2": "1000.0"
+     },
+     "value": "106694.751110314285408167948317"
+    },
+    {
+     "at": {
+      "T": "164.577950210284",
+      "Theta": "166.66666666666669",
+      "c1": "633.3333333333333",
+      "c2": "4666.666666666666",
+      "rho1": "1066.6666666666665",
+      "rho2": "7333.333333333333"
+     },
+     "value": "1355973.15107970962851840880193"
+    },
+    {
+     "at": {
+      "T": "222.20122651120812",
+      "Theta": "283.33333333333337",
+      "c1": "1066.6666666666665",
+      "c2": "7333.333333333333",
+      "rho1": "2033.3333333333333",
+      "rho2": "13666.666666666666"
+     },
+     "value": "2865954.52369657541912711060979"
+    },
+    {
+     "at": {
+      "T": "300.0",
+      "Theta": "400.0",
+      "c1": "1500.0",
+      "c2": "10000.0",
+      "rho1": "3000.0",
+      "rho2": "20000.0"
+     },
+     "value": "4471492.48989446164843046027637"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/acoustic-mismatch-kapitza-conductance.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "T from 1 to 300; Theta from 50 to 400; c1 from 200 to 1500; c2 from 2000 to 10000; rho1 from 100 to 3000; rho2 from 1000 to 20000",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/transport/acoustic-mismatch-kapitza-conductance.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "P. L. Kapitza, J. Phys. USSR 4, 181 (1941)",
+  "I. M. Khalatnikov, Zh. Eksp. Teor. Fiz. 22, 687 (1952)",
+  "W. A. Little, Can. J. Phys. 37, 334 (1959)",
+  "G. L. Pollack, Rev. Mod. Phys. 41, 48 (1969)",
+  "E. T. Swartz and R. O. Pohl, Rev. Mod. Phys. 61, 605 (1989)",
+  "integral_0^oo x^4 e^x/(e^x-1)^2 dx = 4*pi^4/15 (standard Debye integral; e.g. Gradshteyn and Ryzhik)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "acoustic-mismatch-kapitza-conductance",
+  "permanent_url": "https://stoodfast.com/formulas/acoustic-mismatch-kapitza-conductance.html",
+  "json": "https://stoodfast.com/formulas/acoustic-mismatch-kapitza-conductance.json",
+  "fingerprint": "nff1:edd4b38f8401c15f9c6c9897c19bda92fa3cb8edf7f71b80a006f4d2c034e8c4",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "28b5225886ba6860",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "h_K": {
+    "role": "output",
+    "unit": "kg/(s**3*K)",
+    "ucum": "kg.s-3.K-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/W-PER-M2-K"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "Theta": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "c1": {
+    "role": "input",
+    "unit": "m/s",
+    "ucum": "m.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC"
+   },
+   "c2": {
+    "role": "input",
+    "unit": "m/s",
+    "ucum": "m.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC"
+   },
+   "rho1": {
+    "role": "input",
+    "unit": "kg/m**3",
+    "ucum": "kg.m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M3"
+   },
+   "rho2": {
+    "role": "input",
+    "unit": "kg/m**3",
+    "ucum": "kg.m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M3"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   },
+   "hbar": {
+    "name": "reduced Planck constant",
+    "codata_name": "reduced Planck constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?hbar",
+    "wikidata": "http://www.wikidata.org/entity/Q2115969"
+   }
+  },
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Kapitza conductance of an interface in the acoustic mismatch model.\" Stoodfast formula library, formula acoustic-mismatch-kapitza-conductance, record version 28b5225886ba6860, 2026-12-10. https://stoodfast.com/formulas/acoustic-mismatch-kapitza-conductance.html",
+  "bibtex": "https://stoodfast.com/formulas/acoustic-mismatch-kapitza-conductance.bib",
+  "csl_json": "https://stoodfast.com/formulas/acoustic-mismatch-kapitza-conductance.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "h_K",
+  "unit": "kg/(s**3*K)",
+  "meaning": "Kapitza (thermal boundary) conductance per unit interface area, W/(m^2 K)"
+ }
+}

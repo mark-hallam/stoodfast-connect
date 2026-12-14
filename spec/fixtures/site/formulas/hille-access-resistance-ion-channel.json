@@ -1,0 +1,425 @@
+{
+ "id": "hille-access-resistance-ion-channel",
+ "title": "Conductance of an ion channel including access resistance",
+ "computes": "the conductance of a cylindrical ion-channel pore filled with electrolyte, as the pore resistance in series with the access (convergence) resistance of a disk-shaped mouth at each end",
+ "plain": "",
+ "fields": [
+  "biophysics",
+  "electrochemistry"
+ ],
+ "exact_definition": {
+  "text": "g = 1/(rho*L/(pi*a**2) + rho/(2*a))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/hille-access-resistance-ion-channel.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "pore-only conductance (no access resistance; overestimates g)",
+  "expression": "pi*a**2/(rho*L)",
+  "source": "B. Hille, Ion Channels of Excitable Membranes, 3rd ed., Sinauer (2001), the chapter on selective permeability and pore size (chapter and page to trace)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Biophysics/Membrane.lean",
+    "theorems": [
+     "Stoodfast.Fields.Biophysics.Membrane.hille_resistance",
+     "Stoodfast.Fields.Biophysics.Membrane.hille_short",
+     "Stoodfast.Fields.Biophysics.Membrane.hille_long"
+    ],
+    "kind": "limits",
+    "proved": "1/g = rho L/(pi a^2) + 2 rho/(4a) (pore plus two access resistances in series); at L = 0, g = 2a/rho exactly; g/(pi a^2/(rho L)) -> 1 as L -> oo.",
+    "assumed": "The Hille expression as the definition; rho, a > 0 for the long-pore limit.",
+    "not_proved": "The access resistance of a disk (Hall's result); surface charge and ion selectivity."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "disk access resistance",
+   "what": "resistance from an equipotential circular disk of radius a in an insulating plane to infinity in a half-space, rho/(4a)",
+   "source": "J. C. Maxwell, A Treatise on Electricity and Magnetism (1873), Vol. 1, Art. 308"
+  },
+  {
+   "stage": "pore resistance with convergence at the mouths",
+   "what": "Hille estimated channel size from conductance by adding a convergence resistance at each end of a cylindrical pore, modelled with hemispheres",
+   "source": "B. Hille, J. Gen. Physiol. 51, 199 (1968) (to trace the exact convergence term used)"
+  },
+  {
+   "stage": "access resistance of a small circular pore",
+   "what": "Hall replaced the hemisphere with Maxwell's disk result, rho/(4a) per mouth, giving R = rho*(L + pi*a/2)/(pi*a**2). The series sum is the standard model, not an exact field solution: the disk term is exact for an equipotential mouth, and treating the pore end as equipotential is the model's assumption.",
+   "source": "J. E. Hall, J. Gen. Physiol. 66, 531-532 (1975)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-medium)",
+  "review": "minor issues",
+  "reference": "J. E. Hall, 'Access resistance of a small circular pore', J. Gen. Physiol. 66, 531–532 (1975); B. Hille, Ion Channels of Excitable Membranes, 3rd ed., Sinauer Associates (2001), Ch. 11"
+ },
+ "published_values": [
+  {
+   "at": {
+    "rho": 1,
+    "L": 1e-14,
+    "a": 1e-09
+   },
+   "value": 2e-09,
+   "tolerance": 0.0001,
+   "source": "Constriction resistance of a circular disk of radius a in an insulating plane, one side, R = rho/(4a): J. C. Maxwell, A Treatise on Electricity and Magnetism (1873), Vol. 1, Art. 308; applied to a channel mouth by J. E. Hall, J. Gen. Physiol. 66, 531 (1975). Two mouths with a negligible pore give g = 2a/rho = 2e-9 S at rho = 1 ohm m, a = 1 nm. This anchors the access term only; a published worked value for the full pore-plus-access sum is still to be traced (Hille's textbook example)."
+  }
+ ],
+ "defined_for": "the conductance of a cylindrical ion-channel pore filled with electrolyte, as the pore resistance in series with the access (convergence) resistance of a disk-shaped mouth at each end",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "boltzmann-channel-open-probability",
+   "to_title": "Boltzmann open probability of a two-state voltage-gated channel",
+   "kind": "formula",
+   "note": "single-channel conductance scaled by open probability gives the mean conductance"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "newman-disk-ohmic-resistance",
+   "to_title": "Electrolyte resistance of a disk electrode",
+   "kind": "formula",
+   "note": "Newman's disk-electrode resistance 1/(4*kappa*a) is the same Maxwell disk constriction resistance as each channel mouth's rho/(4*a)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "renkin-hindered-pore-diffusion",
+   "to_title": "Hindered diffusion in a cylindrical pore",
+   "kind": "formula",
+   "note": "both estimate transport through a narrow cylindrical pore from its radius and length; Renkin adds steric and hydrodynamic hindrance"
+  },
+  {
+   "type": "related",
+   "direction": "out",
+   "to": "goldman-hodgkin-katz-current",
+   "to_title": "Ionic current through a membrane with a constant field",
+   "kind": "formula",
+   "note": "an alternative description of single-channel current from permeability rather than pore geometry"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/hille-access-resistance-ion-channel.html",
+ "json": "https://stoodfast.com/formulas/hille-access-resistance-ion-channel.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:51ccad758455fdc2d860c30299662a32cc1eab16c849960cfb4dfa28e4933b45",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "1/((1/2)*rho/a + L*rho/(pi*a^2))"
+   },
+   "latex": {
+    "target": "\\frac{1}{\\left(\\frac{\\rho}{2 a} + \\frac{L \\rho}{\\pi {a}^{2}}\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>g</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo>(</mo><mrow><mfrac><mrow><mi>&rho;</mi></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><mi>a</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>L</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(L, a, rho):\n    return mp.power(((mp.mpf(1)/2 * rho * mp.power(a, mp.mpf(-1))) + (L * rho * mp.power(mp.pi, mp.mpf(-1)) * mp.power(a, mp.mpf(-2)))), mp.mpf(-1))\n"
+   },
+   "symbols": {
+    "rho": {
+     "unit": "kg*m**3/(s**3*A**2)",
+     "meaning": "resistivity of the electrolyte filling the pore and the bath (ohm metre)",
+     "range": [
+      0.3,
+      5
+     ]
+    },
+    "L": {
+     "unit": "m",
+     "meaning": "length of the cylindrical pore",
+     "range": [
+      1e-10,
+      2e-08
+     ]
+    },
+    "a": {
+     "unit": "m",
+     "meaning": "radius of the pore and of each circular mouth",
+     "range": [
+      1e-10,
+      5e-09
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.4973105719893438e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "rho": "0.3",
+      "L": "1e-10",
+      "a": "1e-10"
+     },
+     "value": "4.07343646901104889502230901898e-10"
+    },
+    {
+     "at": {
+      "rho": "0.34787969740894675",
+      "L": "5.84803547642574e-10",
+      "a": "3.6840314986403866e-10"
+     },
+     "value": "0.00000000105342799370556934167074860305"
+    },
+    {
+     "at": {
+      "rho": "0.4034009462311345",
+      "L": "3.4199518933533897e-09",
+      "a": "1.3572088082974532e-09"
+     },
+     "value": "0.00000000258385736537780851474463045511"
+    },
+    {
+     "at": {
+      "rho": "0.4677833303645662",
+      "L": "2e-08",
+      "a": "5e-09"
+     },
+     "value": "0.00000000602778640922739741946521720687"
+    },
+    {
+     "at": {
+      "rho": "0.542441078067249",
+      "L": "1e-10",
+      "a": "1e-10"
+     },
+     "value": "2.2528362804997849919383003511e-10"
+    },
+    {
+     "at": {
+      "rho": "0.6290141270007248",
+      "L": "5.84803547642574e-10",
+      "a": "3.6840314986403866e-10"
+     },
+     "value": "5.8260410372625075114103612043e-10"
+    },
+    {
+     "at": {
+      "rho": "0.7294041472232163",
+      "L": "3.4199518933533897e-09",
+      "a": "1.3572088082974532e-09"
+     },
+     "value": "0.00000000142901642400548941029356028862"
+    },
+    {
+     "at": {
+      "rho": "0.8458163134161446",
+      "L": "2e-08",
+      "a": "5e-09"
+     },
+     "value": "0.00000000333370018585508243466164400985"
+    },
+    {
+     "at": {
+      "rho": "0.9808077439158642",
+      "L": "1e-10",
+      "a": "1e-10"
+     },
+     "value": "1.24594340561012437751670385672e-10"
+    },
+    {
+     "at": {
+      "rho": "1.1373436705660087",
+      "L": "5.84803547642574e-10",
+      "a": "3.6840314986403866e-10"
+     },
+     "value": "3.22212380634282962595401111436e-10"
+    },
+    {
+     "at": {
+      "rho": "1.318862573221613",
+      "L": "3.4199518933533897e-09",
+      "a": "1.3572088082974532e-09"
+     },
+     "value": "7.90325335848731932363834695961e-10"
+    },
+    {
+     "at": {
+      "rho": "1.529351709654399",
+      "L": "2e-08",
+      "a": "5e-09"
+     },
+     "value": "0.00000000184372109007669263369655073535"
+    },
+    {
+     "at": {
+      "rho": "1.7734346999547586",
+      "L": "1e-10",
+      "a": "1e-10"
+     },
+     "value": "6.89075803430760326011821570646e-11"
+    },
+    {
+     "at": {
+      "rho": "2.056473089315959",
+      "L": "5.84803547642574e-10",
+      "a": "3.6840314986403866e-10"
+     },
+     "value": "1.78201316417081986658756237518e-10"
+    },
+    {
+     "at": {
+      "rho": "2.384684120136259",
+      "L": "3.4199518933533897e-09",
+      "a": "1.3572088082974532e-09"
+     },
+     "value": "4.37093742235401852524958011949e-10"
+    },
+    {
+     "at": {
+      "rho": "2.7652773004297413",
+      "L": "2e-08",
+      "a": "5e-09"
+     },
+     "value": "0.0000000010196800157425308909485985833"
+    },
+    {
+     "at": {
+      "rho": "3.2066127684177586",
+      "L": "1e-10",
+      "a": "1e-10"
+     },
+     "value": "3.81097135500493346665817534179e-11"
+    },
+    {
+     "at": {
+      "rho": "3.718384931949449",
+      "L": "5.84803547642574e-10",
+      "a": "3.6840314986403866e-10"
+     },
+     "value": "9.85552110389708797588265643188e-11"
+    },
+    {
+     "at": {
+      "rho": "4.311835416588539",
+      "L": "3.4199518933533897e-09",
+      "a": "1.3572088082974532e-09"
+     },
+     "value": "2.41737080712688876567013610037e-10"
+    },
+    {
+     "at": {
+      "rho": "5.0",
+      "L": "2e-08",
+      "a": "5e-09"
+     },
+     "value": "5.63939600246932384888245724264e-10"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/hille-access-resistance-ion-channel.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "rho from 0.3 to 5; L from 1e-10 to 2e-08; a from 1e-10 to 5e-09",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/hille-access-resistance-ion-channel.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "J. E. Hall, Access resistance of a small circular pore, J. Gen. Physiol. 66, 531-532 (1975)",
+  "B. Hille, J. Gen. Physiol. 51, 199-219 (1968)",
+  "B. Hille, Ion Channels of Excitable Membranes, 3rd ed., Sinauer Associates (2001)",
+  "J. C. Maxwell, A Treatise on Electricity and Magnetism, Vol. 1 (1873), Art. 308"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "hille-access-resistance-ion-channel",
+  "permanent_url": "https://stoodfast.com/formulas/hille-access-resistance-ion-channel.html",
+  "json": "https://stoodfast.com/formulas/hille-access-resistance-ion-channel.json",
+  "fingerprint": "nff1:51ccad758455fdc2d860c30299662a32cc1eab16c849960cfb4dfa28e4933b45",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "4f26a02051922e2c",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "g": {
+    "role": "output",
+    "unit": "A**2*s**3/(kg*m**2)",
+    "ucum": "kg-1.m-2.s3.A2",
+    "qudt_unit": "http://qudt.org/vocab/unit/S"
+   },
+   "rho": {
+    "role": "input",
+    "unit": "kg*m**3/(s**3*A**2)",
+    "ucum": "kg.m3.s-3.A-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/OHM-M"
+   },
+   "L": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "a": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Conductance of an ion channel including access resistance.\" Stoodfast formula library, formula hille-access-resistance-ion-channel, record version 4f26a02051922e2c, 2026-12-10. https://stoodfast.com/formulas/hille-access-resistance-ion-channel.html",
+  "bibtex": "https://stoodfast.com/formulas/hille-access-resistance-ion-channel.bib",
+  "csl_json": "https://stoodfast.com/formulas/hille-access-resistance-ion-channel.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "g",
+  "unit": "A**2*s**3/(kg*m**2)",
+  "meaning": "single-channel conductance (siemens)"
+ }
+}

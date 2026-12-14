@@ -1,0 +1,415 @@
+{
+ "id": "binary-mass-function-companion",
+ "title": "Companion mass from the spectroscopic binary mass function",
+ "computes": "the mass M2 of the unseen companion in a single-lined spectroscopic binary, found by solving the cubic f(M) = (M2 sin i)^3/(M1+M2)^2 for given mass function, primary mass and inclination. At i = 90 degrees it gives the minimum companion mass.",
+ "plain": "",
+ "fields": [
+  "astrophysics",
+  "mechanics"
+ ],
+ "exact_definition": {
+  "text": "M2 = M1*root(x^3/((f_M/(M1*sin(incl)^3))*(1+x)^2) - 1, x, (f_M/(M1*sin(incl)^3))^(1/3) + f_M/(M1*sin(incl)^3))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/astrophysics/binary-mass-function-companion.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "mass function from the radial-velocity orbit",
+  "expression": "P*K1**3*(1 - e_orb**2)**(3/2)/(2*pi*G)",
+  "source": "R. W. Hilditch, An Introduction to Close Binary Stars, Cambridge University Press (2001); chapter to trace",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "derived",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Astrophysics/Orbits.lean",
+    "theorems": [
+     "Stoodfast.Fields.Astrophysics.mass_function_circular",
+     "Stoodfast.Fields.Astrophysics.massfn_existsUnique",
+     "Stoodfast.Fields.Astrophysics.massfn_strictMonoOn",
+     "Stoodfast.Fields.Astrophysics.massfn_heavy",
+     "Stoodfast.Fields.Astrophysics.massfn_light"
+    ],
+    "kind": "derived",
+    "proved": "For a circular binary obeying Newton's law (TwoBodyLaw), P K1^3/(2 pi G) = (M2 sin i)^3/(M1 + M2)^2; the equation x^3/(c(1+x)^2) = 1 has exactly one positive root, so the spec's root is well defined; heavy-companion limit x - c - 2 -> 0 and light-companion limit x/c^(1/3) -> 1.",
+    "assumed": "Circular orbits, Newtonian gravity.",
+    "not_proved": "Eccentric orbits."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "exact derivation",
+   "what": "Kepler's third law combined with the primary's radial-velocity semi-amplitude K1 gives f(M) = (M2 sin i)^3/(M1+M2)^2; for known M1 and i, M2 is the unique positive root of this cubic (x^3/(1+x)^2 rises monotonically for x > 0)",
+   "source": "R. W. Hilditch, An Introduction to Close Binary Stars, Cambridge University Press (2001)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "minor issues",
+  "reference": "R. W. Hilditch, An Introduction to Close Binary Stars, Cambridge University Press (2001): f(M)=P K1^3 (1-e^2)^(3/2)/(2πG)=(M2 sin i)^3/(M1+M2)^2. Unique positive root for M2; i=90° is the minimum companion mass. If M2<<M1, M2 sin i=(f M1^2)^(1/3). If M2>>M1, M2=f/sin^3 i+2*M1-3*M1^2*sin^3 i/f+…. The f_M=M1, i=90° root is psi^2*M1 with psi the supergolden ratio, real root of u^3=u^2+1 (OEIS A092526)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "f_M": 1e+30,
+    "M1": 1e+30,
+    "incl": 1.5707963267948966
+   },
+   "value": 2.147899035704787e+30,
+   "tolerance": 1e-09,
+   "source": "With f_M = M1 and sin i = 1, x = M2/M1 solves x^3 = (1+x)^2; with x = u^2 this is u^3 = u^2 + 1, whose real root is the supergolden ratio psi = 1.4655712318767680 (OEIS A092526), so M2 = psi^2*M1 = 2.1478990357047874*M1"
+  }
+ ],
+ "defined_for": "the mass M2 of the unseen companion in a single-lined spectroscopic binary, found by solving the cubic f(M) = (M2 sin i)^3/(M1+M2)^2 for given mass function, primary mass and inclination. At i = 90 degrees it gives the minimum companion mass.",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "kepler",
+   "to_title": "Planetary orbits",
+   "kind": "formula",
+   "note": "the mass function is Kepler's third law written with the observed velocity semi-amplitude of one star"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "kepler-equation-orbit-position",
+   "to_title": "Kepler equation for orbital position",
+   "kind": "formula",
+   "note": "both recover an orbital quantity as the root of a transcendental or polynomial equation with no closed form in general use"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "gravitational-wave-chirp-coalescence-time",
+   "to_title": "Time to merger of a circular binary from its gravitational-wave frequency",
+   "kind": "formula",
+   "note": "both reduce a binary's masses to one observable combination"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/binary-mass-function-companion.html",
+ "json": "https://stoodfast.com/formulas/binary-mass-function-companion.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:473f813744cb548bb1f3be5d0a3f581a689bf2e71d63dfde8b0f77abe1a96871",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "M1*root(M1*sin(incl)^3*_b1^3/((1 + _b1)^2*f_M) - 1, _b1, (f_M/(sin(incl)^3*M1))^(1/3) + f_M/(sin(incl)^3*M1))"
+   },
+   "latex": {
+    "target": "\\mathrm{M1} \\operatorname{root}_{u_{1} \\approx {\\left(\\frac{f_{M}}{{\\sin\\left(\\mathrm{incl}\\right)}^{3} \\mathrm{M1}}\\right)}^{\\frac{1}{3}} + \\frac{f_{M}}{{\\sin\\left(\\mathrm{incl}\\right)}^{3} \\mathrm{M1}}}\\left[\\frac{\\mathrm{M1} {\\sin\\left(\\mathrm{incl}\\right)}^{3} {u_{1}}^{3}}{{\\left(1 + u_{1}\\right)}^{2} f_{M}} - 1 = 0\\right]"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>M2</mi><mo>=</mo><mrow><mi>M1</mi><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">root</mi><mrow><mo>(</mo><mrow><mrow><mfrac><mrow><mi>M1</mi><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">sin</mi><mrow><mo>(</mo><mrow><mi>incl</mi></mrow><mo>)</mo></mrow></mrow><mn>3</mn></msup><mo>&#x2062;</mo><msup><msub><mi>u</mi><mn>1</mn></msub><mn>3</mn></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msub><mi>u</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msub><mi>f</mi><mi>M</mi></msub></mrow></mfrac><mo>&#x2212;</mo><mn>1</mn></mrow><mo>,</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mrow><msup><mrow><mo>(</mo><mfrac><mrow><msub><mi>f</mi><mi>M</mi></msub></mrow><mrow><msup><mrow><mi mathvariant=\"normal\">sin</mi><mrow><mo>(</mo><mrow><mi>incl</mi></mrow><mo>)</mo></mrow></mrow><mn>3</mn></msup><mo>&#x2062;</mo><mi>M1</mi></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>+</mo><mfrac><mrow><msub><mi>f</mi><mi>M</mi></msub></mrow><mrow><msup><mrow><mi mathvariant=\"normal\">sin</mi><mrow><mo>(</mo><mrow><mi>incl</mi></mrow><mo>)</mo></mrow></mrow><mn>3</mn></msup><mo>&#x2062;</mo><mi>M1</mi></mrow></mfrac></mrow></mrow><mo>)</mo></mrow></mrow></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(M1, f_M, incl):\n    return (M1 * mp.findroot(lambda _b1: (mp.mpf(-1) + (M1 * mp.power((mp.mpf(1) + _b1), mp.mpf(-2)) * mp.power(mp.sin(incl), mp.mpf(3)) * mp.power(_b1, mp.mpf(3)) * mp.power(f_M, mp.mpf(-1)))), (mp.power((f_M * mp.power(mp.sin(incl), mp.mpf(-3)) * mp.power(M1, mp.mpf(-1))), mp.mpf(1)/3) + (f_M * mp.power(mp.sin(incl), mp.mpf(-3)) * mp.power(M1, mp.mpf(-1))))))\n"
+   },
+   "symbols": {
+    "f_M": {
+     "unit": "kg",
+     "meaning": "spectroscopic mass function, P*K1^3/(2*pi*G)",
+     "range": [
+      1e+24,
+      1e+31
+     ]
+    },
+    "M1": {
+     "unit": "kg",
+     "meaning": "mass of the visible (primary) star",
+     "range": [
+      2e+29,
+      4e+31
+     ]
+    },
+    "incl": {
+     "unit": "1",
+     "meaning": "orbital inclination in radians (pi/2 = edge-on)",
+     "range": [
+      0.3,
+      1.5707963267948966
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "root": "root(f, x, x0): the root x of f = 0 nearest x0, found by Newton's method from x0",
+    "sin": "sin"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "f_M": "1e+24",
+      "M1": "2e+29",
+      "incl": "0.3"
+     },
+     "value": "12032266871417250731301275676.9"
+    },
+    {
+     "at": {
+      "f_M": "2.3357214690901212e+24",
+      "M1": "1.1696070952851434e+30",
+      "incl": "0.7235987755982989"
+     },
+     "value": "22530818117915707120338556224.9"
+    },
+    {
+     "at": {
+      "f_M": "5.455594781168514e+24",
+      "M1": "6.839903786706808e+30",
+      "incl": "1.1471975511965977"
+     },
+     "value": "70057185627114757955410185574.7"
+    },
+    {
+     "at": {
+      "f_M": "1.274274985703132e+25",
+      "M1": "4e+31",
+      "incl": "1.5707963267948966"
+     },
+     "value": "274435756743914348696862761479.0"
+    },
+    {
+     "at": {
+      "f_M": "2.976351441631313e+25",
+      "M1": "2e+29",
+      "incl": "0.3"
+     },
+     "value": "40562653616523881303408268045.9"
+    },
+    {
+     "at": {
+      "f_M": "6.951927961775591e+25",
+      "M1": "1.1696070952851434e+30",
+      "incl": "0.7235987755982989"
+     },
+     "value": "71732237245545816323396040128.8"
+    },
+    {
+     "at": {
+      "f_M": "1.6237767391887176e+26",
+      "M1": "6.839903786706808e+30",
+      "incl": "1.1471975511965977"
+     },
+     "value": "220245106173774171728007000155.0"
+    },
+    {
+     "at": {
+      "f_M": "3.7926901907322384e+26",
+      "M1": "4e+31",
+      "incl": "1.5707963267948966"
+     },
+     "value": "858694698528351674604456923740.0"
+    },
+    {
+     "at": {
+      "f_M": "8.858667904100796e+26",
+      "M1": "2e+29",
+      "incl": "0.3"
+     },
+     "value": "166410595284385919532261847138.0"
+    },
+    {
+     "at": {
+      "f_M": "2.0691380811147816e+27",
+      "M1": "1.1696070952851434e+30",
+      "incl": "0.7235987755982989"
+     },
+     "value": "242215661338223167184747790472.0"
+    },
+    {
+     "at": {
+      "f_M": "4.832930238571732e+27",
+      "M1": "6.839903786706808e+30",
+      "incl": "1.1471975511965977"
+     },
+     "value": "714013776525084767296567857170.0"
+    },
+    {
+     "at": {
+      "f_M": "1.1288378916846929e+28",
+      "M1": "4e+31",
+      "incl": "1.5707963267948966"
+     },
+     "value": "2.74230541882579580462223896126e+30"
+    },
+    {
+     "at": {
+      "f_M": "2.6366508987303446e+28",
+      "M1": "2e+29",
+      "incl": "0.3"
+     },
+     "value": "1.34741637465047316685406666858e+30"
+    },
+    {
+     "at": {
+      "f_M": "6.15848211066028e+28",
+      "M1": "1.1696070952851434e+30",
+      "incl": "0.7235987755982989"
+     },
+     "value": "999438116834949877015957441255.0"
+    },
+    {
+     "at": {
+      "f_M": "1.4384498882876659e+29",
+      "M1": "6.839903786706808e+30",
+      "incl": "1.1471975511965977"
+     },
+     "value": "2.55996740595919316580256000316e+30"
+    },
+    {
+     "at": {
+      "f_M": "3.359818286283788e+29",
+      "M1": "4e+31",
+      "incl": "1.5707963267948966"
+     },
+     "value": "9.35374037301798481815717613033e+30"
+    },
+    {
+     "at": {
+      "f_M": "7.847599703514623e+29",
+      "M1": "2e+29",
+      "incl": "0.3"
+     },
+     "value": "3.08032583679008378768966389003e+31"
+    },
+    {
+     "at": {
+      "f_M": "1.8329807108324374e+30",
+      "M1": "1.1696070952851434e+30",
+      "incl": "0.7235987755982989"
+     },
+     "value": "8.2365980747154404499044576329e+30"
+    },
+    {
+     "at": {
+      "f_M": "4.281332398719396e+30",
+      "M1": "6.839903786706808e+30",
+      "incl": "1.1471975511965977"
+     },
+     "value": "1.30959923440045715629281334008e+31"
+    },
+    {
+     "at": {
+      "f_M": "1e+31",
+      "M1": "4e+31",
+      "incl": "1.5707963267948966"
+     },
+     "value": "3.9999999999999998543585179861e+31"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/binary-mass-function-companion.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "f_M from 1e+24 to 1e+31; M1 from 2e+29 to 4e+31; incl from 0.3 to 1.5708",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/astrophysics/binary-mass-function-companion.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "R. W. Hilditch, An Introduction to Close Binary Stars, Cambridge University Press (2001)",
+  "OEIS A092526: decimal expansion of the supergolden ratio, the real root of x^3 = x^2 + 1"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "binary-mass-function-companion",
+  "permanent_url": "https://stoodfast.com/formulas/binary-mass-function-companion.html",
+  "json": "https://stoodfast.com/formulas/binary-mass-function-companion.json",
+  "fingerprint": "nff1:473f813744cb548bb1f3be5d0a3f581a689bf2e71d63dfde8b0f77abe1a96871",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "3f6ea269086385c1",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "M2": {
+    "role": "output",
+    "unit": "kg",
+    "ucum": "kg",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM"
+   },
+   "f_M": {
+    "role": "input",
+    "unit": "kg",
+    "ucum": "kg",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM"
+   },
+   "M1": {
+    "role": "input",
+    "unit": "kg",
+    "ucum": "kg",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM"
+   },
+   "incl": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "sin": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Companion mass from the spectroscopic binary mass function.\" Stoodfast formula library, formula binary-mass-function-companion, record version 3f6ea269086385c1, 2026-12-10. https://stoodfast.com/formulas/binary-mass-function-companion.html",
+  "bibtex": "https://stoodfast.com/formulas/binary-mass-function-companion.bib",
+  "csl_json": "https://stoodfast.com/formulas/binary-mass-function-companion.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "M2",
+  "unit": "kg",
+  "meaning": "companion mass (the minimum companion mass when incl = pi/2)"
+ }
+}

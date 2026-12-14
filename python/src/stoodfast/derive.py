@@ -47,8 +47,15 @@ def search_doc(record: dict, catalog_entry: Optional[dict] = None) -> dict:
     return doc
 
 
+def site_names(text: str) -> str:
+    """A name as the site's name index writes it: lower case, accents removed, anything
+    that is not a letter or digit becomes a space."""
+    from .index import fold
+    return " ".join(re.findall(r"[a-z0-9]+", fold(text)))
+
+
 def build_derived(store, ids: list, fetch_pure: Optional[Callable] = None,
-                  say: Optional[Callable[[str], None]] = None) -> dict:
+                  say: Optional[Callable[[str], None]] = None, alias_paths: Optional[list] = None) -> dict:
     """Build derived/search-index.json and derived/constants.json into the cache."""
     say = say or (lambda _m: None)
     catalog, _ = store.read_json("formulas/catalog.json", live_on_miss=False)
@@ -64,8 +71,24 @@ def build_derived(store, ids: list, fetch_pure: Optional[Callable] = None,
             for name in (pure.get(part) or {}).get("constants") or []:
                 if isinstance(name, str) and _CONST_NAME.match(name):
                     users.setdefault(name, []).append(i)
-    store.write_derived("search-index", {"about": "Search documents derived from the formula records by stoodfast-connect.",
-                                         "docs": docs})
+    # The site's own name index (eponyms, common names, formulas in use), folded into one map.
+    known = set(ids)
+    names: dict = {}
+    for path in alias_paths or []:
+        listing, _doc = store.try_json(path)
+        table = (listing or {}).get("names") if isinstance(listing, dict) else None
+        if not isinstance(table, dict):
+            continue
+        for name, found in table.items():
+            if not isinstance(name, str) or not 0 < len(name) <= 200 or not isinstance(found, list):
+                continue
+            kept = [i for i in found if isinstance(i, str) and i in known]
+            if kept:
+                slot = names.setdefault(name, [])
+                slot.extend(i for i in kept if i not in slot)
+    store.write_derived("search-index", {"about": "Search documents derived from the formula records by stoodfast-connect; "
+                                                  "'names' is the site's own name index (formulas/aliases/), ids in the site's order.",
+                                         "docs": docs, "names": names})
 
     # Constants: values live in formulas/pure/<id>.json. Keep what is known, fetch what is new.
     known, _ = store.try_json("derived/constants.json")
@@ -74,7 +97,7 @@ def build_derived(store, ids: list, fetch_pure: Optional[Callable] = None,
     for name in sorted(users):
         if name in table or fetch_pure is None:
             continue
-        for i in users[name][:3]:
+        for i in users[name][:60]:
             doc = fetch_pure(i)
             if doc is None:
                 continue
@@ -96,5 +119,5 @@ def build_derived(store, ids: list, fetch_pure: Optional[Callable] = None,
                  "number or an expression in other constants.",
         "constants": table, "conflicts": sorted(set(conflicts))})
     missing = sorted(n for n in users if n not in table)
-    say(f"derived: {len(docs)} search documents, {len(table)} constants")
-    return {"search_documents": len(docs), "constants": len(table), "constants_missing": missing}
+    say(f"derived: {len(docs)} search documents, {len(names)} names, {len(table)} constants")
+    return {"search_documents": len(docs), "names": len(names), "constants": len(table), "constants_missing": missing}

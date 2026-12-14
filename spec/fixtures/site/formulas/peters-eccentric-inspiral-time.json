@@ -1,0 +1,695 @@
+{
+ "id": "peters-eccentric-inspiral-time",
+ "title": "Gravitational-wave merger time of an eccentric binary",
+ "computes": "the time for two point masses on a Keplerian orbit of semi-major axis a0 and eccentricity e0 to coalesce under quadrupole gravitational-wave emission (Peters 1964 orbit-averaged equations)",
+ "plain": "",
+ "fields": [
+  "astrophysics"
+ ],
+ "exact_definition": {
+  "text": "T = (12/19)*(a0*(1-e0^2)*e0^(-12/19)*(1+121/304*e0^2)^(-870/2299))^4/((64/5)*G^3*m1*m2*(m1+m2)/c^5)*integral(t^(29/19)*(1+121/304*t^2)^(1181/2299)/(1-t^2)^(3/2), t, 0, e0)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/astrophysics/peters-eccentric-inspiral-time.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Peters circular-orbit merger time",
+  "expression": "a0**4/(4*(64*G**3*m1*m2*(m1+m2)/(5*c**5)))",
+  "source": "P. C. Peters, Phys. Rev. 136, B1224 (1964); equation number to trace",
+  "note": "audited by proof: see audited_everyday_formulas"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Astrophysics/Peters.lean",
+    "theorems": [
+     "Stoodfast.Fields.Astrophysics.peters_circular",
+     "Stoodfast.Fields.Astrophysics.peters_integral_bounds",
+     "Stoodfast.Fields.Astrophysics.petersG_bounds",
+     "Stoodfast.Fields.Astrophysics.integral_t_pow"
+    ],
+    "kind": "limits",
+    "proved": "Near-circular limit: T/(a0^4/(4 beta)) -> 1 as e0 -> 0+ (integrand squeezed between t^(29/19) and M(e0) t^(29/19), M -> 1, with the exact integral (19/48) e0^(48/19)).",
+    "assumed": "Peters' orbit-averaged evolution equations behind the spec's integral.",
+    "not_proved": "The high-eccentricity limit; Peters' equations."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "orbit-averaged radiation reaction",
+   "what": "quadrupole-formula energy and angular-momentum loss averaged over a Keplerian orbit",
+   "source": "P. C. Peters and J. Mathews, Phys. Rev. 131, 435 (1963)"
+  },
+  {
+   "stage": "exact derivation",
+   "what": "the coupled da/dt and de/dt equations, the integral a(e) = c0 e^(12/19)/(1-e^2) (1+121/304 e^2)^(870/2299), and the merger time as an integral over e",
+   "source": "P. C. Peters, Phys. Rev. 136, B1224 (1964)"
+  },
+  {
+   "stage": "observational test",
+   "what": "orbital decay of PSR B1913+16 matches the Peters-Mathews prediction",
+   "source": "J. H. Taylor and J. M. Weisberg, ApJ 253, 908 (1982)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "P. C. Peters, Phys. Rev. 136, B1224 (1964): c0 = a0(1-e0^2) e0^{-12/19} (1+(121/304)e0^2)^{-870/2299}, T = (12/19) c0^4/β ∫_0^{e0} t^{29/19} (1+(121/304)t^2)^{1181/2299} (1-t^2)^{-3/2} dt with β = (64/5) G^3 m1 m2 (m1+m2)/c^5. Circular limit T = a0^4/(4β); e0→1 limit T = (768/425)(1-e0^2)^{7/2} a0^4/(4β) = (3/85) c^5 a0^4 (1-e0^2)^{7/2} / (G^3 m1 m2 (m1+m2)). Coalescence time ~85 Myr is Burgay et al., Nature 426, 531 (2003); masses 1.3381 and 1.2489 Msun are Kramer et al., Science 314, 97 (2006)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "a0": 878900000.0,
+    "e0": 0.0878,
+    "m1": 2.6606e+30,
+    "m2": 2.4834e+30
+   },
+   "value": 2680000000000000.0,
+   "tolerance": 0.03,
+   "source": "Double pulsar PSR J0737-3039A/B: published merger time of about 85 Myr (M. Burgay et al., Nature 426, 531 (2003)). Inputs: orbital period Pb = 0.10225 d (2.4540 h) and e = 0.0878, with masses 1.3381 and 1.2489 solar masses from M. Kramer et al., Science 314, 97 (2006); a0 follows from Kepler's third law. The published figure is rounded and Burgay et al. used the total mass from periastron advance rather than these later separate masses, so the tolerance is loose (3%)."
+  }
+ ],
+ "defined_for": "the time for two point masses on a Keplerian orbit of semi-major axis a0 and eccentricity e0 to coalesce under quadrupole gravitational-wave emission (Peters 1964 orbit-averaged equations)",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "gravitational-wave-chirp-coalescence-time",
+   "to_title": "Time to merger of a circular binary from its gravitational-wave frequency",
+   "kind": "formula",
+   "note": "at e = 0, Peters' decay time a^4/(4 beta), rewritten with Kepler's third law in terms of f = 2*f_orb, is this formula"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "kerr-isco-radius",
+   "to_title": "Innermost stable circular orbit of a spinning black hole",
+   "kind": "formula",
+   "note": "an inspiral ends near the ISCO, where the orbit becomes unstable"
+  },
+  {
+   "type": "used with",
+   "direction": "in",
+   "to": "kozai-lidov-maximum-eccentricity",
+   "to_title": "Peak eccentricity of a Kozai-Lidov cycle",
+   "kind": "formula",
+   "note": "the high e_max from Kozai-Lidov cycles shortens the gravitational-wave inspiral time of inner binaries"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "kepler",
+   "to_title": "Planetary orbits",
+   "kind": "formula",
+   "note": "the orbit is Keplerian; a0 follows from the period through Kepler's third law"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "kepler-equation-orbit-position",
+   "to_title": "Kepler equation for orbital position",
+   "kind": "formula",
+   "note": "the same Keplerian ellipse, parametrised by a and e"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.html",
+ "json": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:ab7ef2bbb7d7fa74e78236b62e2095010d96fd15d8718c5ebe4111b45ca304d5",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(15/304)*(1 - e0^2)^4*a0^4*c^5*integral((1 + (121/304)*_b1^2)^(1181/2299)*_b1^(29/19)/(1 - _b1^2)^(3/2), _b1, 0, e0)/((1 + (121/304)*e0^2)^(3480/2299)*(m1 + m2)*G^3*e0^(48/19)*m1*m2)"
+   },
+   "latex": {
+    "target": "\\frac{15 {\\left(1 - {\\mathrm{e0}}^{2}\\right)}^{4} {\\mathrm{a0}}^{4} {c}^{5} \\int_{0}^{\\mathrm{e0}} \\frac{{\\left(1 + \\frac{121 {u_{1}}^{2}}{304}\\right)}^{\\frac{1181}{2299}} {u_{1}}^{\\frac{29}{19}}}{{\\left(1 - {u_{1}}^{2}\\right)}^{\\frac{3}{2}}} \\, du_{1}}{304 {\\left(1 + \\frac{121 {\\mathrm{e0}}^{2}}{304}\\right)}^{\\frac{3480}{2299}} \\left(\\mathrm{m1} + \\mathrm{m2}\\right) {G}^{3} {\\mathrm{e0}}^{\\frac{48}{19}} \\mathrm{m1} \\mathrm{m2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mn>15</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><msup><mi>e0</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow><mn>4</mn></msup><mo>&#x2062;</mo><msup><mi>a0</mi><mn>4</mn></msup><mo>&#x2062;</mo><msup><mi>c</mi><mn>5</mn></msup><mo>&#x2062;</mo><mrow><msubsup><mo>&#x222B;</mo><mn>0</mn><mi>e0</mi></msubsup><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mn>121</mn><mo>&#x2062;</mo><msup><msub><mi>u</mi><mn>1</mn></msub><mn>2</mn></msup></mrow><mrow><mn>304</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mfrac><mn>1181</mn><mn>2299</mn></mfrac></msup><mo>&#x2062;</mo><msup><msub><mi>u</mi><mn>1</mn></msub><mfrac><mn>29</mn><mn>19</mn></mfrac></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><msup><msub><mi>u</mi><mn>1</mn></msub><mn>2</mn></msup></mrow><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup></mrow></mfrac><mo>d</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mrow><mn>304</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mn>121</mn><mo>&#x2062;</mo><msup><mi>e0</mi><mn>2</mn></msup></mrow><mrow><mn>304</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mfrac><mn>3480</mn><mn>2299</mn></mfrac></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>m1</mi><mo>+</mo><mi>m2</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>G</mi><mn>3</mn></msup><mo>&#x2062;</mo><msup><mi>e0</mi><mfrac><mn>48</mn><mn>19</mn></mfrac></msup><mo>&#x2062;</mo><mi>m1</mi><mo>&#x2062;</mo><mi>m2</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(G, a0, c, e0, m1, m2):\n    return (mp.mpf(15)/304 * mp.power((mp.mpf(1) + (mp.mpf(-1) * mp.power(e0, mp.mpf(2)))), mp.mpf(4)) * mp.power((mp.mpf(1) + (mp.mpf(121)/304 * mp.power(e0, mp.mpf(2)))), mp.mpf(-3480)/2299) * mp.power((m1 + m2), mp.mpf(-1)) * mp.power(G, mp.mpf(-3)) * mp.power(a0, mp.mpf(4)) * mp.power(c, mp.mpf(5)) * mp.power(e0, mp.mpf(-48)/19) * mp.power(m1, mp.mpf(-1)) * mp.power(m2, mp.mpf(-1)) * mp.quad(lambda _b1: (mp.power((mp.mpf(1) + (mp.mpf(-1) * mp.power(_b1, mp.mpf(2)))), mp.mpf(-3)/2) * mp.power((mp.mpf(1) + (mp.mpf(121)/304 * mp.power(_b1, mp.mpf(2)))), mp.mpf(1181)/2299) * mp.power(_b1, mp.mpf(29)/19)), [mp.mpf(0), e0]))\n"
+   },
+   "symbols": {
+    "a0": {
+     "unit": "m",
+     "meaning": "initial semi-major axis",
+     "range": [
+      100000000.0,
+      10000000000.0
+     ]
+    },
+    "e0": {
+     "unit": "1",
+     "meaning": "initial orbital eccentricity",
+     "range": [
+      0.01,
+      0.95
+     ]
+    },
+    "m1": {
+     "unit": "kg",
+     "meaning": "mass of the first body",
+     "range": [
+      1e+30,
+      1e+32
+     ]
+    },
+    "m2": {
+     "unit": "kg",
+     "meaning": "mass of the second body",
+     "range": [
+      1e+30,
+      1e+32
+     ]
+    }
+   },
+   "constants": [
+    "G",
+    "c"
+   ],
+   "functions": {
+    "integral": "integral(f, t, a, b): the integral of f over t from a to b"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 5.751084233263212e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "a0": "100000000.0",
+      "e0": "0.01",
+      "m1": "1e+30",
+      "m2": "1e+30"
+     },
+     "value": "7951110929657.11709655607842394"
+    },
+    {
+     "at": {
+      "a0": "127427498.57031322",
+      "e0": "0.3233333333333333",
+      "m1": "4.6415888336127913e+30",
+      "m2": "4.6415888336127913e+30"
+     },
+     "value": "140657573537.870104388684699094"
+    },
+    {
+     "at": {
+      "a0": "162377673.91887242",
+      "e0": "0.6366666666666666",
+      "m1": "2.154434690031878e+31",
+      "m2": "2.154434690031878e+31"
+     },
+     "value": "883969161.548484621714714488122"
+    },
+    {
+     "at": {
+      "a0": "206913808.111479",
+      "e0": "0.95",
+      "m1": "1e+32",
+      "m2": "1e+32"
+     },
+     "value": "53046.9644467169989788816328986"
+    },
+    {
+     "at": {
+      "a0": "263665089.87303555",
+      "e0": "0.01",
+      "m1": "1e+30",
+      "m2": "1e+30"
+     },
+     "value": "384271644421780.833665750425174"
+    },
+    {
+     "at": {
+      "a0": "335981828.6283788",
+      "e0": "0.3233333333333333",
+      "m1": "4.6415888336127913e+30",
+      "m2": "4.6415888336127913e+30"
+     },
+     "value": "6797882404353.10777252499260957"
+    },
+    {
+     "at": {
+      "a0": "428133239.8719396",
+      "e0": "0.6366666666666666",
+      "m1": "2.154434690031878e+31",
+      "m2": "2.154434690031878e+31"
+     },
+     "value": "42721612908.1257391151609289335"
+    },
+    {
+     "at": {
+      "a0": "545559478.1168514",
+      "e0": "0.95",
+      "m1": "1e+32",
+      "m2": "1e+32"
+     },
+     "value": "2563722.7853897818577080562127"
+    },
+    {
+     "at": {
+      "a0": "695192796.1775591",
+      "e0": "0.01",
+      "m1": "1e+30",
+      "m2": "1e+30"
+     },
+     "value": "18571580501517093.2516254124787"
+    },
+    {
+     "at": {
+      "a0": "885866790.4100832",
+      "e0": "0.3233333333333333",
+      "m1": "4.6415888336127913e+30",
+      "m2": "4.6415888336127913e+30"
+     },
+     "value": "328536914302528.35732358648965"
+    },
+    {
+     "at": {
+      "a0": "1128837891.6846883",
+      "e0": "0.6366666666666666",
+      "m1": "2.154434690031878e+31",
+      "m2": "2.154434690031878e+31"
+     },
+     "value": "2064705748642.37285361780478911"
+    },
+    {
+     "at": {
+      "a0": "1438449888.2876658",
+      "e0": "0.95",
+      "m1": "1e+32",
+      "m2": "1e+32"
+     },
+     "value": "123902933.728258241660382383523"
+    },
+    {
+     "at": {
+      "a0": "1832980710.8324375",
+      "e0": "0.01",
+      "m1": "1e+30",
+      "m2": "1e+30"
+     },
+     "value": "897551529838525897.996822077542"
+    },
+    {
+     "at": {
+      "a0": "2335721469.0901213",
+      "e0": "0.3233333333333333",
+      "m1": "4.6415888336127913e+30",
+      "m2": "4.6415888336127913e+30"
+     },
+     "value": "15877959876197393.0436755321185"
+    },
+    {
+     "at": {
+      "a0": "2976351441.6313133",
+      "e0": "0.6366666666666666",
+      "m1": "2.154434690031878e+31",
+      "m2": "2.154434690031878e+31"
+     },
+     "value": "99785788463666.1319070603713186"
+    },
+    {
+     "at": {
+      "a0": "3792690190.7322536",
+      "e0": "0.95",
+      "m1": "1e+32",
+      "m2": "1e+32"
+     },
+     "value": "5988142350.63048663964695098502"
+    },
+    {
+     "at": {
+      "a0": "4832930238.571753",
+      "e0": "0.01",
+      "m1": "1e+30",
+      "m2": "1e+30"
+     },
+     "value": "43378039292329318272.7064902523"
+    },
+    {
+     "at": {
+      "a0": "6158482110.6602545",
+      "e0": "0.3233333333333333",
+      "m1": "4.6415888336127913e+30",
+      "m2": "4.6415888336127913e+30"
+     },
+     "value": "767370724125030666.308210427655"
+    },
+    {
+     "at": {
+      "a0": "7847599703.514623",
+      "e0": "0.6366666666666666",
+      "m1": "2.154434690031878e+31",
+      "m2": "2.154434690031878e+31"
+     },
+     "value": "4822577544457820.88912341546594"
+    },
+    {
+     "at": {
+      "a0": "10000000000.0",
+      "e0": "0.95",
+      "m1": "1e+32",
+      "m2": "1e+32"
+     },
+     "value": "289402742392.340977410396994592"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/peters-eccentric-inspiral-time.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "a0 from 1e+08 to 1e+10; e0 from 0.01 to 0.95; m1 from 1e+30 to 1e+32; m2 from 1e+30 to 1e+32",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/astrophysics/peters-eccentric-inspiral-time.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "audited_everyday_formulas": [
+  {
+   "claim_id": "peters-mandel",
+   "name": "Mandel merger time of an eccentric binary",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "T/T_circ = (1 + 0.27 e0^10 + 0.33 e0^20 + 0.2 e0^1000)(1 - e0^2)^(7/2) (Mandel 2021, Eq. 5)",
+   "citation": "I. Mandel, 'Fitting formula for the merger timescale of eccentric binaries', Research Notes of the AAS 5, 223 (2021), arXiv:2110.09254",
+   "range": "eccentricity 0–0.99999",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.02805,
+    "unit": "relative fraction",
+    "percent_text": "<= 2.805%",
+    "range": "eccentricity 0–0.99999",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+   },
+   "error_at_least": 0.028032654983366632,
+   "worst_point": {
+    "e0": 0.9978530079937661,
+    "1-e0": 0.00214699200623394
+   },
+   "claim_quoted": "within 3%",
+   "verdict": "Holds.",
+   "json": "https://stoodfast.com/claims/peters-mandel.json",
+   "page": "https://stoodfast.com/claims/peters-mandel.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+  },
+  {
+   "claim_id": "peters-mandel-sevn-reprint",
+   "name": "Mandel merger time, as reprinted with e^100",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "T/T_circ = (1 + 0.27 e^10 + 0.33 e^20 + 0.2 e^100)(1 - e^2)^(7/2) (the exponent 1000 printed as 100)",
+   "citation": "M. Iorio et al., 'Compact object mergers: exploring uncertainties in compact-object merger rates with the SEVN code', arXiv:2211.11774, Appendix D, Eq. D4",
+   "range": "eccentricity 0–0.99999",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.06225,
+    "unit": "relative fraction",
+    "percent_text": "<= 6.225%",
+    "range": "eccentricity 0–0.99999",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+   },
+   "error_at_least": 0.06221553687760096,
+   "worst_point": {
+    "e0": 0.9947948221824002,
+    "1-e0": 0.005205177817599747
+   },
+   "claim_quoted": "within 3%",
+   "verdict": "The reprint’s exponent breaks the claim.",
+   "json": "https://stoodfast.com/claims/peters-mandel-sevn-reprint.json",
+   "page": "https://stoodfast.com/claims/peters-mandel-sevn-reprint.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+  },
+  {
+   "claim_id": "peters-high-e",
+   "name": "T/T_circ = (768/425)(1 - e0^2)^(7/2) (Peters 1964, after Eq. 5.14; Mandel Eq. 4)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "T/T_circ = (768/425)(1 - e0^2)^(7/2) (Peters 1964, after Eq. 5.14; Mandel Eq. 4)",
+   "citation": "P. C. Peters, 'Gravitational radiation and the motion of two point masses', Phys. Rev. 136, B1224 (1964)",
+   "range": "e0 in [0.9999, 1 - 1e-12] by the box prover, [1 - 1e-12, 1) by a lemma",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0206,
+    "unit": "relative fraction",
+    "percent_text": "<= 2.06%",
+    "range": "e0 in [0.9999, 1 - 1e-12] by the box prover, [1 - 1e-12, 1) by a lemma",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   },
+   "error_at_least": 0.020584969452127136,
+   "worst_point": {
+    "e0": 0.9999,
+    "1-e0": 0.0001
+   },
+   "claim_quoted": "high-eccentricity cutoff 0.9999 'to keep relative error below approximately 2%'",
+   "verdict": "holds only to rounding ('approximately 2%')",
+   "json": "https://stoodfast.com/claims/peters-high-e.json",
+   "page": "https://stoodfast.com/claims/peters-high-e.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  },
+  {
+   "claim_id": "peters-low-e",
+   "name": "T/T_circ = [(1 - e0^2)/(1 + 121 e0^2/304)^(870/2299)]^4 (Peters 1964, after Eq. 5.14; Man…",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "T/T_circ = [(1 - e0^2)/(1 + 121 e0^2/304)^(870/2299)]^4 (Peters 1964, after Eq. 5.14; Mandel Eq. 3)",
+   "citation": "P. C. Peters, 'Gravitational radiation and the motion of two point masses', Phys. Rev. 136, B1224 (1964)",
+   "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.15] by the box prover",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.02139,
+    "unit": "relative fraction",
+    "percent_text": "<= 2.139%",
+    "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.15] by the box prover",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   },
+   "error_at_least": 0.021370687214918922,
+   "worst_point": {
+    "e0": 0.15000000000000002,
+    "1-e0": 0.85
+   },
+   "claim_quoted": "low-eccentricity cutoff 0.15 'to keep relative error below approximately 2%'",
+   "verdict": "holds only to rounding ('approximately 2%')",
+   "json": "https://stoodfast.com/claims/peters-low-e.json",
+   "page": "https://stoodfast.com/claims/peters-low-e.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  },
+  {
+   "claim_id": "peters-bare-rule",
+   "name": "T/T_circ = (1 - e0^2)^(7/2)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "T/T_circ = (1 - e0^2)^(7/2)",
+   "citation": "Iorio et al. 2022 (SEVN), Appendix D, Eq. D2",
+   "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.8] by the box prover",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.03656,
+    "unit": "relative fraction",
+    "percent_text": "<= 3.656%",
+    "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.8] by the box prover",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   },
+   "error_at_least": 0.036537348828130346,
+   "worst_point": {
+    "e0": 0.8,
+    "1-e0": 0.2
+   },
+   "claim_quoted": null,
+   "verdict": "holds ('a few %': the proven figure is supplied)",
+   "json": "https://stoodfast.com/claims/peters-bare-rule.json",
+   "page": "https://stoodfast.com/claims/peters-bare-rule.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  },
+  {
+   "claim_id": "peters-lu",
+   "name": "T/T0 = 768/425 - p (1 - e0^2)^0.5 + (p - 343/425)(1 - e0^2)^0.8, p = 2.66, T0 = T_circ (1…",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "T/T0 = 768/425 - p (1 - e0^2)^0.5 + (p - 343/425)(1 - e0^2)^0.8, p = 2.66, T0 = T_circ (1 - e0^2)^(7/2)",
+   "citation": "W. Lu, note 'Tgw_fit' (wenbinlu.github.io/files/Tgw_fit.pdf)",
+   "range": "e0 in [0, 0.01] and [1 - 1e-12, 1) by lemmas, the rest by the box prover",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.009133,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.9133%",
+    "range": "e0 in [0, 0.01] and [1 - 1e-12, 1) by lemmas, the rest by the box prover",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   },
+   "error_at_least": 0.009128195243817357,
+   "worst_point": {
+    "e0": 0.7406425362452305,
+    "1-e0": 0.25935746375476953
+   },
+   "claim_quoted": "fractional error < 1% for all eccentricities",
+   "verdict": "holds",
+   "json": "https://stoodfast.com/claims/peters-lu.json",
+   "page": "https://stoodfast.com/claims/peters-lu.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  },
+  {
+   "claim_id": "peters-zwick",
+   "name": "Zwick merger-time correction",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "T = t_peters 8^(1 - sqrt(1 - e0)), t_peters = T_circ (1 - e0^2)^(7/2)/(1 + 73/24 e0^2 + 37/96 e0^4)",
+   "citation": "L. Zwick et al., MNRAS 495, 2321 (2020), arXiv:1911.06024, Sec. 3.3",
+   "range": "eccentricity 0–0.9999",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.1186,
+    "unit": "relative fraction",
+    "percent_text": "<= 11.86%",
+    "range": "eccentricity 0–0.9999",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+   },
+   "error_at_least": 0.11847481604002058,
+   "worst_point": {
+    "e0": 0.2371940071093035,
+    "1-e0": 0.7628059928906965
+   },
+   "claim_quoted": "about 10% or less",
+   "verdict": "Slightly too optimistic.",
+   "json": "https://stoodfast.com/claims/peters-zwick.json",
+   "page": "https://stoodfast.com/claims/peters-zwick.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+  }
+ ],
+ "sources": [
+  "P. C. Peters, Gravitational Radiation and the Motion of Two Point Masses, Phys. Rev. 136, B1224 (1964)",
+  "P. C. Peters and J. Mathews, Phys. Rev. 131, 435 (1963)",
+  "M. Burgay et al., Nature 426, 531 (2003)",
+  "M. Kramer et al., Science 314, 97 (2006)",
+  "J. H. Taylor and J. M. Weisberg, ApJ 253, 908 (1982)",
+  "I. Mandel, Res. Notes AAS 5, 223 (2021)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "peters-eccentric-inspiral-time",
+  "permanent_url": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.html",
+  "json": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.json",
+  "fingerprint": "nff1:ab7ef2bbb7d7fa74e78236b62e2095010d96fd15d8718c5ebe4111b45ca304d5",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "5d7153c650915691",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "T": {
+    "role": "output",
+    "unit": "s",
+    "ucum": "s",
+    "qudt_unit": "http://qudt.org/vocab/unit/SEC"
+   },
+   "a0": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "e0": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "m1": {
+    "role": "input",
+    "unit": "kg",
+    "ucum": "kg",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM"
+   },
+   "m2": {
+    "role": "input",
+    "unit": "kg",
+    "ucum": "kg",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM"
+   }
+  },
+  "constants": {
+   "G": {
+    "name": "Newtonian constant of gravitation",
+    "codata_name": "Newtonian constant of gravitation",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?bg",
+    "wikidata": "http://www.wikidata.org/entity/Q18373",
+    "wikipedia": "https://en.wikipedia.org/wiki/Gravitational_constant"
+   },
+   "c": {
+    "name": "speed of light in vacuum",
+    "codata_name": "speed of light in vacuum",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+    "wikidata": "http://www.wikidata.org/entity/Q2111",
+    "wikipedia": "https://en.wikipedia.org/wiki/Speed_of_light"
+   }
+  },
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Gravitational-wave merger time of an eccentric binary.\" Stoodfast formula library, formula peters-eccentric-inspiral-time, record version 5d7153c650915691, 2026-12-10. https://stoodfast.com/formulas/peters-eccentric-inspiral-time.html",
+  "bibtex": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.bib",
+  "csl_json": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "T",
+  "unit": "s",
+  "meaning": "coalescence (merger) time"
+ }
+}

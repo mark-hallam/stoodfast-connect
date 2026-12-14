@@ -1,0 +1,550 @@
+{
+ "id": "bolt-torque-preload",
+ "title": "Bolt tightening torque for a given preload",
+ "computes": "the torque needed to tighten a threaded fastener or power screw against an axial load F. The model treats the thread as a rigid helical inclined plane with Coulomb friction, using the exact normal flank angle alpha_n, where tan(alpha_n) = tan(alpha)*cos(lambda) and tan(lambda) = l/(pi*d_m). It adds Coulomb friction under the nut or head face, taken to act at the effective collar diameter d_c",
+ "plain": "",
+ "fields": [
+  "mechanics"
+ ],
+ "exact_definition": {
+  "text": "T = F*d_m/2*(l/(pi*d_m) + f*sqrt(1 + tan(alpha)**2*cos(atan(l/(pi*d_m)))**2))/(1 - f*l/(pi*d_m)*sqrt(1 + tan(alpha)**2*cos(atan(l/(pi*d_m)))**2)) + F*f_c*d_c/2",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/bolt-torque-preload.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "shop short-form torque (nut factor K = 0.2 for unplated steel, f = f_c = 0.15)",
+  "expression": "0.2*F*(d_c/1.25)",
+  "source": "Budynas and Nisbett, Shigley's Mechanical Engineering Design, Sec. 8-8, T = K*F*d with nominal diameter d, and the collar taken as d_c = 1.25*d, which gives K close to 0.2. Equation and table numbers are still to trace",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "inclined-plane model",
+   "what": "the screw thread treated as an inclined plane wrapped round a cylinder with Coulomb friction, giving T = F*d_m/2*tan(lambda + phi) for a square thread",
+   "source": "classical statics of the screw; the first published statement is still to trace"
+  },
+  {
+   "stage": "power-screw design relation",
+   "what": "the thread-angle factor sec(alpha) and the collar-friction term added, in the form used across machine design",
+   "source": "Shigley's Mechanical Engineering Design (Budynas and Nisbett), Ch. 8"
+  },
+  {
+   "stage": "bolt-tightening split",
+   "what": "tightening torque split into pitch, thread-friction and under-head-friction parts, which explains the nut factor K",
+   "source": "N. Motosh, J. Eng. Ind. 98, 849 (1976), with the volume and page still to trace; VDI 2230 Part 1"
+  },
+  {
+   "stage": "exact flank geometry",
+   "what": "the normal flank angle alpha_n with tan(alpha_n) = tan(alpha)*cos(lambda) replaces alpha, which makes the rigid Coulomb helix result exact for any lead angle",
+   "source": "standard screw-thread geometry; a primary source is still to trace"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "correct",
+  "reference": "R. G. Budynas and J. K. Nisbett, Shigley's Mechanical Engineering Design, Ch. 8; VDI 2230 Part 1 (2015); N. Motosh, J. Eng. Ind. 98(3), 849-851 (1976)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "F": 6400,
+    "d_m": 0.03,
+    "l": 0.008,
+    "f": 0.08,
+    "f_c": 0.08,
+    "d_c": 0.04,
+    "alpha": 0
+   },
+   "value": 26.18,
+   "tolerance": 0.001,
+   "source": "Budynas and Nisbett, Shigley's Mechanical Engineering Design, Example 8-1: double-start square-thread power screw, 32 mm major diameter, 4 mm pitch, f = f_c = 0.08, 40 mm collar, 6.4 kN load; torque to raise = 15.94 N m (thread) + 10.24 N m (collar). The example number is as recalled; the edition and page are still to trace"
+  }
+ ],
+ "defined_for": "the torque needed to tighten a threaded fastener or power screw against an axial load F. The model treats the thread as a rigid helical inclined plane with Coulomb friction, using the exact normal flank angle alpha_n, where tan(alpha_n) = tan(alpha)*cos(lambda) and tan(lambda) = l/(pi*d_m). It adds Coulomb friction under the nut or head face, taken to act at the effective collar diameter d_c",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "capstan-belt-friction",
+   "to_title": "Capstan (belt friction) equation",
+   "kind": "formula",
+   "note": "Coulomb friction on a curved contact sets how much input moment is needed to hold or move a load"
+  },
+  {
+   "type": "used with",
+   "direction": "out",
+   "to": "belleville-spring-load",
+   "to_title": "Load against deflection of a Belleville (conical disc) spring",
+   "kind": "formula",
+   "note": "Belleville washers keep a bolt's preload as the joint relaxes"
+  },
+  {
+   "type": "related",
+   "direction": "out",
+   "to": "shrink-fit-interference-pressure",
+   "to_title": "Contact pressure in a shrink fit between two thick cylinders",
+   "kind": "formula",
+   "note": "another way to set a clamp load in a joint by assembly"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/bolt-torque-preload.html",
+ "json": "https://stoodfast.com/formulas/bolt-torque-preload.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:cebb32fba11a0d87334c936bd0bd93951bd35ce808de16ca502ffa3eb27a15cf",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/2)*F*d_c*f_c + (1/2)*F*d_m*(f*sqrt(1 + tan(alpha)^2/((1 + l^2/(pi^2*d_m^2)))) + l/(pi*d_m))/((1 - f*l*sqrt(1 + tan(alpha)^2/((1 + l^2/(pi^2*d_m^2))))/(pi*d_m)))"
+   },
+   "latex": {
+    "target": "\\frac{F d_{c} f_{c}}{2} + \\frac{F d_{m} \\left(f \\sqrt{1 + \\frac{{\\tan\\left(\\alpha\\right)}^{2}}{\\left(1 + \\frac{{l}^{2}}{{\\pi}^{2} {d_{m}}^{2}}\\right)}} + \\frac{l}{\\pi d_{m}}\\right)}{2 \\left(1 - \\frac{f l \\sqrt{1 + \\frac{{\\tan\\left(\\alpha\\right)}^{2}}{\\left(1 + \\frac{{l}^{2}}{{\\pi}^{2} {d_{m}}^{2}}\\right)}}}{\\pi d_{m}}\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mrow><mfrac><mrow><mi>F</mi><mo>&#x2062;</mo><msub><mi>d</mi><mi>c</mi></msub><mo>&#x2062;</mo><msub><mi>f</mi><mi>c</mi></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>F</mi><mo>&#x2062;</mo><msub><mi>d</mi><mi>m</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>f</mi><mo>&#x2062;</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mrow><mi mathvariant=\"normal\">tan</mi><mrow><mo>(</mo><mrow><mi>&alpha;</mi></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mi>l</mi><mn>2</mn></msup></mrow><mrow><msup><mi>&#x3C0;</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><msub><mi>d</mi><mi>m</mi></msub><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></msqrt></mrow><mo>+</mo><mfrac><mrow><mi>l</mi></mrow><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><msub><mi>d</mi><mi>m</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><mi>f</mi><mo>&#x2062;</mo><mi>l</mi><mo>&#x2062;</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mrow><mi mathvariant=\"normal\">tan</mi><mrow><mo>(</mo><mrow><mi>&alpha;</mi></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mi>l</mi><mn>2</mn></msup></mrow><mrow><msup><mi>&#x3C0;</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><msub><mi>d</mi><mi>m</mi></msub><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></msqrt></mrow><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><msub><mi>d</mi><mi>m</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(F, alpha, d_c, d_m, f, f_c, l):\n    return ((mp.mpf(1)/2 * F * d_c * f_c) + (mp.mpf(1)/2 * F * d_m * mp.power((mp.mpf(1) + (mp.mpf(-1) * f * l * mp.power((mp.mpf(1) + (mp.power((mp.mpf(1) + (mp.power(mp.pi, mp.mpf(-2)) * mp.power(d_m, mp.mpf(-2)) * mp.power(l, mp.mpf(2)))), mp.mpf(-1)) * mp.power(mp.tan(alpha), mp.mpf(2)))), mp.mpf(1)/2) * mp.power(mp.pi, mp.mpf(-1)) * mp.power(d_m, mp.mpf(-1)))), mp.mpf(-1)) * ((f * mp.power((mp.mpf(1) + (mp.power((mp.mpf(1) + (mp.power(mp.pi, mp.mpf(-2)) * mp.power(d_m, mp.mpf(-2)) * mp.power(l, mp.mpf(2)))), mp.mpf(-1)) * mp.power(mp.tan(alpha), mp.mpf(2)))), mp.mpf(1)/2)) + (l * mp.power(mp.pi, mp.mpf(-1)) * mp.power(d_m, mp.mpf(-1))))))\n"
+   },
+   "symbols": {
+    "F": {
+     "unit": "kg*m/s**2",
+     "meaning": "axial preload (clamp force) in the bolt",
+     "range": [
+      1000,
+      100000
+     ]
+    },
+    "d_m": {
+     "unit": "m",
+     "meaning": "mean (pitch) diameter of the thread",
+     "range": [
+      0.004,
+      0.03
+     ]
+    },
+    "l": {
+     "unit": "m",
+     "meaning": "lead of the thread (equal to the pitch for a single-start thread)",
+     "range": [
+      0.0005,
+      0.004
+     ]
+    },
+    "f": {
+     "unit": "1",
+     "meaning": "Coulomb friction coefficient in the thread",
+     "range": [
+      0.05,
+      0.3
+     ]
+    },
+    "f_c": {
+     "unit": "1",
+     "meaning": "Coulomb friction coefficient under the nut or head (collar)",
+     "range": [
+      0.05,
+      0.3
+     ]
+    },
+    "d_c": {
+     "unit": "m",
+     "meaning": "effective mean diameter of the nut or head bearing face",
+     "range": [
+      0.005,
+      0.05
+     ]
+    },
+    "alpha": {
+     "unit": "1",
+     "meaning": "thread half-angle in the axial plane, in radians (0 for a square thread, pi/6 for ISO metric and Unified threads)",
+     "range": [
+      0,
+      0.55
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "tan": "tan"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.3219635485402603e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "F": "1000.0",
+      "d_m": "0.004",
+      "l": "0.0005",
+      "f": "0.05",
+      "f_c": "0.05",
+      "d_c": "0.005",
+      "alpha": "0.0"
+     },
+     "value": "0.304935441733313694090870317608"
+    },
+    {
+     "at": {
+      "F": "1274.2749857031336",
+      "d_m": "0.012666666666666666",
+      "l": "0.0016666666666666668",
+      "f": "0.13333333333333333",
+      "f_c": "0.13333333333333333",
+      "d_c": "0.02",
+      "alpha": "0.18333333333333335"
+     },
+     "value": "3.13958979100977755960588726157"
+    },
+    {
+     "at": {
+      "F": "1623.776739188721",
+      "d_m": "0.021333333333333333",
+      "l": "0.0028333333333333335",
+      "f": "0.21666666666666667",
+      "f_c": "0.21666666666666667",
+      "d_c": "0.035",
+      "alpha": "0.3666666666666667"
+     },
+     "value": "10.9556074199228146942117659477"
+    },
+    {
+     "at": {
+      "F": "2069.13808111479",
+      "d_m": "0.03",
+      "l": "0.004",
+      "f": "0.3",
+      "f_c": "0.3",
+      "d_c": "0.05",
+      "alpha": "0.55"
+     },
+     "value": "27.9404034695714696744544594825"
+    },
+    {
+     "at": {
+      "F": "2636.650898730358",
+      "d_m": "0.004",
+      "l": "0.0005",
+      "f": "0.05",
+      "f_c": "0.05",
+      "d_c": "0.005",
+      "alpha": "0.0"
+     },
+     "value": "0.804008306500880334984461349808"
+    },
+    {
+     "at": {
+      "F": "3359.818286283781",
+      "d_m": "0.012666666666666666",
+      "l": "0.0016666666666666668",
+      "f": "0.13333333333333333",
+      "f_c": "0.13333333333333333",
+      "d_c": "0.02",
+      "alpha": "0.18333333333333335"
+     },
+     "value": "8.2780022441105868265595357213"
+    },
+    {
+     "at": {
+      "F": "4281.332398719395",
+      "d_m": "0.021333333333333333",
+      "l": "0.0028333333333333335",
+      "f": "0.21666666666666667",
+      "f_c": "0.21666666666666667",
+      "d_c": "0.035",
+      "alpha": "0.3666666666666667"
+     },
+     "value": "28.8861121498764953292315896014"
+    },
+    {
+     "at": {
+      "F": "5455.59478116852",
+      "d_m": "0.03",
+      "l": "0.004",
+      "f": "0.3",
+      "f_c": "0.3",
+      "d_c": "0.05",
+      "alpha": "0.55"
+     },
+     "value": "73.669089918934432696666418336"
+    },
+    {
+     "at": {
+      "F": "6951.927961775606",
+      "d_m": "0.004",
+      "l": "0.0005",
+      "f": "0.05",
+      "f_c": "0.05",
+      "d_c": "0.005",
+      "alpha": "0.0"
+     },
+     "value": "2.11988922392221940569478209931"
+    },
+    {
+     "at": {
+      "F": "8858.667904100823",
+      "d_m": "0.012666666666666666",
+      "l": "0.0016666666666666668",
+      "f": "0.13333333333333333",
+      "f_c": "0.13333333333333333",
+      "d_c": "0.02",
+      "alpha": "0.18333333333333335"
+     },
+     "value": "21.8262020566260991382080555355"
+    },
+    {
+     "at": {
+      "F": "11288.378916846883",
+      "d_m": "0.021333333333333333",
+      "l": "0.0028333333333333335",
+      "f": "0.21666666666666667",
+      "f_c": "0.21666666666666667",
+      "d_c": "0.035",
+      "alpha": "0.3666666666666667"
+     },
+     "value": "76.162593560797706658100276539"
+    },
+    {
+     "at": {
+      "F": "14384.498882876629",
+      "d_m": "0.03",
+      "l": "0.004",
+      "f": "0.3",
+      "f_c": "0.3",
+      "d_c": "0.05",
+      "alpha": "0.55"
+     },
+     "value": "194.239672143406026665621455894"
+    },
+    {
+     "at": {
+      "F": "18329.807108324374",
+      "d_m": "0.004",
+      "l": "0.0005",
+      "f": "0.05",
+      "f_c": "0.05",
+      "d_c": "0.005",
+      "alpha": "0.0"
+     },
+     "value": "5.5894078274633263147257212202"
+    },
+    {
+     "at": {
+      "F": "23357.21469090121",
+      "d_m": "0.012666666666666666",
+      "l": "0.0016666666666666668",
+      "f": "0.13333333333333333",
+      "f_c": "0.13333333333333333",
+      "d_c": "0.02",
+      "alpha": "0.18333333333333335"
+     },
+     "value": "57.5480752684735931529205478013"
+    },
+    {
+     "at": {
+      "F": "29763.51441631319",
+      "d_m": "0.021333333333333333",
+      "l": "0.0028333333333333335",
+      "f": "0.21666666666666667",
+      "f_c": "0.21666666666666667",
+      "d_c": "0.035",
+      "alpha": "0.3666666666666667"
+     },
+     "value": "200.814170761712471017111093369"
+    },
+    {
+     "at": {
+      "F": "37926.901907322535",
+      "d_m": "0.03",
+      "l": "0.004",
+      "f": "0.3",
+      "f_c": "0.3",
+      "d_c": "0.05",
+      "alpha": "0.55"
+     },
+     "value": "512.142206126002133273764281045"
+    },
+    {
+     "at": {
+      "F": "48329.30238571752",
+      "d_m": "0.004",
+      "l": "0.0005",
+      "f": "0.05",
+      "f_c": "0.05",
+      "d_c": "0.005",
+      "alpha": "0.0"
+     },
+     "value": "14.7373171716516637081824826092"
+    },
+    {
+     "at": {
+      "F": "61584.82110660255",
+      "d_m": "0.012666666666666666",
+      "l": "0.0016666666666666668",
+      "f": "0.13333333333333333",
+      "f_c": "0.13333333333333333",
+      "d_c": "0.02",
+      "alpha": "0.18333333333333335"
+     },
+     "value": "151.734184376823054593107998369"
+    },
+    {
+     "at": {
+      "F": "78475.99703514607",
+      "d_m": "0.021333333333333333",
+      "l": "0.0028333333333333335",
+      "f": "0.21666666666666667",
+      "f_c": "0.21666666666666667",
+      "d_c": "0.035",
+      "alpha": "0.3666666666666667"
+     },
+     "value": "529.476863816660236601468444662"
+    },
+    {
+     "at": {
+      "F": "100000.0",
+      "d_m": "0.03",
+      "l": "0.004",
+      "f": "0.3",
+      "f_c": "0.3",
+      "d_c": "0.05",
+      "alpha": "0.55"
+     },
+     "value": "1350.34020805987054116269058688"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/bolt-torque-preload.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "F from 1000 to 100000; d_m from 0.004 to 0.03; l from 0.0005 to 0.004; f from 0.05 to 0.3; f_c from 0.05 to 0.3; d_c from 0.005 to 0.05; alpha from 0 to 0.55",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/bolt-torque-preload.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "R. G. Budynas and J. K. Nisbett, Shigley's Mechanical Engineering Design, McGraw-Hill, Ch. 8 (Screws, Fasteners, and the Design of Nonpermanent Joints); the edition is still to trace",
+  "VDI 2230 Part 1: Systematic calculation of highly stressed bolted joints (2015)",
+  "ISO 16047:2005 Fasteners: Torque/clamp force testing",
+  "N. Motosh, Development of design charts for bolts preloaded up to the plastic range, J. Eng. Ind. 98 (1976); the page is still to trace"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "bolt-torque-preload",
+  "permanent_url": "https://stoodfast.com/formulas/bolt-torque-preload.html",
+  "json": "https://stoodfast.com/formulas/bolt-torque-preload.json",
+  "fingerprint": "nff1:cebb32fba11a0d87334c936bd0bd93951bd35ce808de16ca502ffa3eb27a15cf",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "9e2973e50fe9c40c",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "T": {
+    "role": "output",
+    "unit": "kg*m**2/s**2",
+    "ucum": "kg.m2.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/J"
+   },
+   "F": {
+    "role": "input",
+    "unit": "kg*m/s**2",
+    "ucum": "kg.m.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/N"
+   },
+   "d_m": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "l": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "f": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "f_c": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "d_c": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "alpha": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "tan": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Bolt tightening torque for a given preload.\" Stoodfast formula library, formula bolt-torque-preload, record version 9e2973e50fe9c40c, 2026-12-10. https://stoodfast.com/formulas/bolt-torque-preload.html",
+  "bibtex": "https://stoodfast.com/formulas/bolt-torque-preload.bib",
+  "csl_json": "https://stoodfast.com/formulas/bolt-torque-preload.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "T",
+  "unit": "kg*m**2/s**2",
+  "meaning": "tightening (raising) torque"
+ }
+}

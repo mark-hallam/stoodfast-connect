@@ -298,6 +298,69 @@
   "all_checks_passed": true,
   "file": "https://stoodfast.com/formulas/pure/haaland-friction-factor.json"
  },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "Re from 4000 to 1e+08; eps_D from 1e-06 to 0.05",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/haaland-friction-factor.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "S. E. Haaland, Simple and explicit formulas for the friction factor in turbulent pipe flow, J. Fluids Eng. 105, 89 (1983)",
+  "C. F. Colebrook, Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civ. Eng. 11, 133 (1939)"
+ ],
+ "date_modified": "2026-12-12",
+ "identifier": {
+  "id": "haaland-friction-factor",
+  "permanent_url": "https://stoodfast.com/formulas/haaland-friction-factor.html",
+  "json": "https://stoodfast.com/formulas/haaland-friction-factor.json",
+  "fingerprint": "nff1:b16ecd575759187456379dc103a5813e0e51f52b95ce7e3ae47146771bcd134e",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "16fd500465605b4c",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "f": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "Re": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "eps_D": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "log": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Haaland equation for the Darcy friction factor.\" Stoodfast formula library, formula haaland-friction-factor, record version 16fd500465605b4c, 2026-12-12. https://stoodfast.com/formulas/haaland-friction-factor.html",
+  "bibtex": "https://stoodfast.com/formulas/haaland-friction-factor.bib",
+  "csl_json": "https://stoodfast.com/formulas/haaland-friction-factor.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
  "target": {
   "name": "f",
   "unit": "1",

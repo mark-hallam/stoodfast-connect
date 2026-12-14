@@ -1,0 +1,124 @@
+{
+ "id": "sir-mt",
+ "kind": "proven error bound",
+ "name": "Turkyilmazoglu epidemic peak time",
+ "url": "https://stoodfast.com/claims/sir-mt.json",
+ "page": "https://stoodfast.com/claims/sir-mt.html",
+ "formula": "tau_peak = [ln A - B (arcoth C + artanh D)/E]/(2 - 3k) (MT approximant; A..E as in Kroger, Turkyilmazoglu and Schlickeiser 2021, Eqs. 14-15; Turkyilmazoglu 2021, Eq. 7b)",
+ "exact_reference": "tau_peak = integral_k^(1-eta) dS/(S I(S)) = integral_0^ln((1-eta)/k) dv/(1 - e^-v - k v + eta e^-v) (reduced time tau = beta t, N = 1, k = 1/R0, eta the starting infected share), enclosed by Arb's rigorous quadrature",
+ "citation": "M. Turkyilmazoglu, Physica D 422, 132902 (2021); M. Kroger, M. Turkyilmazoglu and R. Schlickeiser, Physica D 425, 132981 (2021) (PMC8225312)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.03648,
+  "unit": "relative fraction",
+  "percent_text": "<= 3.648%",
+  "range": "R_0 1.52–20",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+ },
+ "results": [
+  {
+   "name": "Turkyilmazoglu epidemic peak time",
+   "field": "epidemiology",
+   "range": "R_0 1.52–20",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.03648,
+    "unit": "relative fraction",
+    "percent_text": "<= 3.648%",
+    "range": "R_0 1.52–20",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+   },
+   "error_at_least": 0.036455413897003346,
+   "worst_point": {
+    "k": 0.2871855547428132,
+    "R0": 3.4820692875571067,
+    "eta": 0.06299901879179215
+   },
+   "claim_quoted": "more accurate than 4.3%",
+   "verdict": "Holds on this range."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "the performance of the MT approximant is more accurate than 4.3% over the shown k-eta-domain",
+   "source": "Kroger, Turkyilmazoglu and Schlickeiser 2021, Fig. 1 discussion (original); the plotted domain's limits are not stated in the text",
+   "claimed_error": 0.043
+  },
+  {
+   "wording": "mean relative deviation 2.38% for the MT approximant over k in [0, 1] and eta in [1e-9, 1]",
+   "source": "same paper, Sec. 3 (a MEASURED average, not a worst case)"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "more accurate than 4.3% over the shown domain",
+   "verdict": "claim holds on the proven region (R0 1.52-20)",
+   "why": "proven between 3.646% and 3.648% (MT below the exact time) at R0 = 3.482, eta = 0.063"
+  }
+ ],
+ "verdict": "4.3% holds on the proven region (proven worst 3.648%)",
+ "original_wording": "FOUND (open-access full text).",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "entry": {
+  "stated_range": "the plotted k-eta domain (limits not stated; the summary uses k in [0, 1], eta in [1e-9, 1])",
+  "proven_range": "k in [0.05, 0.66] (R0 1.52-20) with eta in [1e-9, 0.3]",
+  "not_covered": "R0 below 1.52 (k > 0.66): near R0 = 1.5 the printed formula is 0/0 (2 - 3k = 0, a removable point that ball arithmetic cannot cross in this form), and for R0 1.05-1.49 the box proof was too slow for this batch (thousands of boxes per small strip). Also the edges k < 0.05 and eta outside [1e-9, 0.3]. A floating-point grid (MEASURED) over k 0.02-0.99 and eta 1e-9-0.25 found no error above 3.6%, and below 2.3% for R0 under 1.5.",
+  "proven_upper_bound": 0.03648,
+  "proven_upper_bound_pct": "3.648%",
+  "witness_lower_bound": 0.036455413897003346,
+  "witness_lower_bound_pct": "3.646%",
+  "witness_point": {
+   "k": 0.2871855547428132,
+   "R0": 3.4820692875571067,
+   "eta": 0.06299901879179215
+  },
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.03648,
+    "largest_enclosed_error": 0.03647999689152577,
+    "boxes": 68314,
+    "error_at_least": 0.036455413897003346,
+    "witness": {
+     "k": 0.2871855547428132,
+     "eta": 0.06299901879179215
+    },
+    "box": {
+     "k": [
+      0.05,
+      0.66
+     ],
+     "eta": [
+      1e-09,
+      0.3
+     ]
+    },
+    "log_scale": [
+     "eta"
+    ],
+    "seconds": 500.2,
+    "attempts": [
+     {
+      "bound": 0.03648,
+      "proven": true
+     }
+    ],
+    "label": "MT, k 0.05-0.66, eta 1e-9-0.3",
+    "wall_seconds": 502.2
+   }
+  ],
+  "batch": "3"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

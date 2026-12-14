@@ -1,0 +1,120 @@
+{
+ "id": "sersic-capaccioli",
+ "kind": "proven error bound",
+ "name": "b ~ 1.9992 n - 0.3271",
+ "url": "https://stoodfast.com/claims/sersic-capaccioli.json",
+ "page": "https://stoodfast.com/claims/sersic-capaccioli.html",
+ "formula": "b ~ 1.9992 n - 0.3271",
+ "exact_reference": "b_n as above",
+ "citation": "M. Capaccioli, in 'The World of Galaxies', ed. Corwin and Bottinelli (Springer, 1989), p. 208",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.02981,
+  "unit": "relative fraction",
+  "percent_text": "<= 2.981%",
+  "range": "[0.5, 10] by the box prover",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "results": [
+  {
+   "name": "b ~ 1.9992 n - 0.3271",
+   "range": "[0.5, 10] by the box prover",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.02981,
+    "unit": "relative fraction",
+    "percent_text": "<= 2.981%",
+    "range": "[0.5, 10] by the box prover",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   },
+   "error_at_least": 0.029787585002172108,
+   "worst_point": {
+    "n": 0.5
+   },
+   "claim_quoted": "",
+   "verdict": "no figure claimed"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "bn = 1.9992n - 0.3271, for 0.5 < n < 10",
+   "source": "Graham and Driver 2005 (original); no figure"
+  },
+  {
+   "wording": "These expressions provide an accurate fit in the range 0.5 <= m <= 10",
+   "source": "Ciotti and Bertin 1999, section 2 (original), about C89, C91 and PS97; their Table 1 MEASURES 4e-3 at m = 1"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "an accurate fit for 0.5 < n < 10 (no figure)",
+   "verdict": "no error claimed: proven errors supplied",
+   "why": "between 2.979% and 2.981%, worst at n = 0.5 (where b = ln 2 exactly); about 0.4% at n = 1"
+  }
+ ],
+ "verdict": "no figure claimed",
+ "original_wording": "NOT FOUND: the 1989 conference volume could not be read.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "entry": {
+  "stated_range": "0.5 < n < 10",
+  "proven_range": "[0.5, 10] by the box prover",
+  "proven_upper_bound": 0.02981,
+  "proven_upper_bound_pct": "2.981%",
+  "witness_lower_bound": 0.029787585002172108,
+  "witness_lower_bound_pct": "2.979%",
+  "witness_point": {
+   "n": 0.5
+  },
+  "box_bound": 0.02981,
+  "lemma_bounds": [],
+  "lemmas": [
+   {
+    "range": "all boxes",
+    "statement": "b(n) and b'(n) both increase with n (the median of Gamma(a) is positive, convex and 0 at 0: Berg and Pedersen 2008), so on each box they are enclosed by their values at its two ends, each a point root proven by interval Newton; dP/da by its series with a proven tail (nullius.published2b.sersic_b)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.02981,
+    "largest_enclosed_error": 0.0297932487883176,
+    "boxes": 43,
+    "error_at_least": 0.029787585002172108,
+    "witness": {
+     "n": 0.5
+    },
+    "box": {
+     "n": [
+      0.5,
+      10.0
+     ]
+    },
+    "log_scale": [
+     "n"
+    ],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.02981,
+      "proven": true
+     }
+    ],
+    "label": "Capaccioli, n 0.5-10",
+    "wall_seconds": 0.3
+   }
+  ],
+  "batch": "2b"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

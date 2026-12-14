@@ -1,0 +1,510 @@
+{
+ "id": "shockley-read-hall-recombination",
+ "title": "Shockley–Read–Hall recombination",
+ "computes": "the net electron-hole recombination rate through one defect level",
+ "plain": "",
+ "fields": [
+  "materials"
+ ],
+ "exact_definition": {
+  "text": "U = (n*p - n1*p1)/(tau_p*(n + n1) + tau_n*(p + p1))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/materials/shockley-read-hall-recombination.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Shockley-Read steady state",
+  "expression": "(n*p - n1*p1)/(tau_p*(n + n1) + tau_n*(p + p1))",
+  "source": "W. Shockley and W. T. Read, Jr., Phys. Rev. 87, 835 (1952)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "observation",
+   "what": "Recombination in germanium was tied to defect centers and described by a carrier lifetime.",
+   "source": "R. N. Hall, Phys. Rev. 87, 387 (1952)"
+  },
+  {
+   "stage": "exact derivation",
+   "what": "Steady occupation of one trap gives the net rate (n*p - n1*p1) over tau_p*(n + n1) + tau_n*(p + p1), with n1*p1 the equilibrium mass-action product and the lifetimes the inverses of the capture rates times the trap density.",
+   "source": "W. Shockley and W. T. Read, Jr., Phys. Rev. 87, 835 (1952)"
+  },
+  {
+   "stage": "application",
+   "what": "In a depleted junction, n and p fall to zero and a midgap trap generates pairs at ni over the sum of the two lifetimes.",
+   "source": "C. T. Sah, R. N. Noyce and W. Shockley, Proc. IRE 45, 1228 (1957)"
+  }
+ ],
+ "checked": {
+  "author": "cursor-cli (grok-4.7-medium)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "minor issues",
+  "reference": "W. Shockley and W. T. Read, Jr., Phys. Rev. 87, 835 (1952); S. M. Sze and K. K. Ng, Physics of Semiconductor Devices, 3rd ed. (Wiley, 2007)"
+ },
+ "published_values": [
+  {
+   "at": {
+    "n": 2e+20,
+    "p": 2e+20,
+    "n1": 1e+20,
+    "p1": 1e+20,
+    "tau_n": 1e-05,
+    "tau_p": 1e-05
+   },
+   "value": 5e+24,
+   "tolerance": 1e-12,
+   "source": "to trace"
+  }
+ ],
+ "defined_for": "the net electron-hole recombination rate through one defect level",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "semiconductor-fermi-dirac-carrier-density",
+   "to_title": "Electron density in a semiconductor from the Fermi-Dirac integral",
+   "kind": "formula",
+   "note": "n and p, and the equilibrium product n1*p1, are the band carrier densities; for nondegenerate bands n1 = ni*exp((E_t - E_i)/(k*T)) and p1 = ni**2/n1."
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "donor-ionization-fraction",
+   "to_title": "Incomplete donor ionization in a semiconductor",
+   "kind": "formula",
+   "note": "Both come from the occupation of one localized level. Donor ionization is the equilibrium case; here the same occupation is held in steady state by capture and emission of both carrier types."
+  },
+  {
+   "type": "used by",
+   "direction": "out",
+   "to": "finite-base-diode-saturation-current",
+   "to_title": "Diode saturation current with a base of finite width",
+   "kind": "formula",
+   "note": "The minority-carrier diffusion length in the ideal diode current is fixed by the lifetime, which in an indirect-gap semiconductor is this capture lifetime."
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "van-roosbroeck-shockley-recombination",
+   "to_title": "van Roosbroeck-Shockley radiative recombination coefficient",
+   "kind": "formula",
+   "note": "the nonradiative bulk channel that competes with this radiative coefficient"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/shockley-read-hall-recombination.html",
+ "json": "https://stoodfast.com/formulas/shockley-read-hall-recombination.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:6c8d3620e6a4ab505b2d1a8546e7f0bcb23ca88f9a1425cb8337395c34c86a43",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(n*p - n1*p1)/((tau_n*(p + p1) + tau_p*(n + n1)))"
+   },
+   "latex": {
+    "target": "\\frac{\\left(n p - \\mathrm{n1} \\mathrm{p1}\\right)}{\\left(\\tau_{n} \\left(p + \\mathrm{p1}\\right) + \\tau_{p} \\left(n + \\mathrm{n1}\\right)\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>U</mi><mo>=</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mrow><mi>n</mi><mo>&#x2062;</mo><mi>p</mi></mrow><mo>&#x2212;</mo><mrow><mi>n1</mi><mo>&#x2062;</mo><mi>p1</mi></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mrow><msub><mi>&tau;</mi><mi>n</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>p</mi><mo>+</mo><mi>p1</mi></mrow><mo>)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>&tau;</mi><mi>p</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>n</mi><mo>+</mo><mi>n1</mi></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(n, n1, p, p1, tau_n, tau_p):\n    return (mp.power(((tau_n * (p + p1)) + (tau_p * (n + n1))), mp.mpf(-1)) * ((mp.mpf(-1) * n1 * p1) + (n * p)))\n"
+   },
+   "symbols": {
+    "n": {
+     "unit": "1/m**3",
+     "meaning": "electron concentration",
+     "range": [
+      1000000000000.0,
+      1e+26
+     ]
+    },
+    "p": {
+     "unit": "1/m**3",
+     "meaning": "hole concentration",
+     "range": [
+      1000000000000.0,
+      1e+26
+     ]
+    },
+    "n1": {
+     "unit": "1/m**3",
+     "meaning": "electron concentration with the Fermi level at the trap",
+     "range": [
+      10000000000.0,
+      1e+24
+     ]
+    },
+    "p1": {
+     "unit": "1/m**3",
+     "meaning": "hole concentration with the Fermi level at the trap",
+     "range": [
+      10000000000.0,
+      1e+24
+     ]
+    },
+    "tau_n": {
+     "unit": "s",
+     "meaning": "electron capture lifetime",
+     "range": [
+      1e-10,
+      0.001
+     ]
+    },
+    "tau_p": {
+     "unit": "s",
+     "meaning": "hole capture lifetime",
+     "range": [
+      1e-10,
+      0.001
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.6366382453300918e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "n": "1000000000000.0",
+      "p": "1000000000000.0",
+      "n1": "10000000000.0",
+      "p1": "10000000000.0",
+      "tau_n": "1e-10",
+      "tau_p": "1e-10"
+     },
+     "value": "4949999999999999819660.62328829"
+    },
+    {
+     "at": {
+      "n": "5455594781168.515",
+      "p": "4.641588833612791e+16",
+      "n1": "464158883361279.1",
+      "p1": "464158883361279.1",
+      "tau_n": "2.1544346900318866e-08",
+      "tau_p": "2.1544346900318866e-08"
+     },
+     "value": "37037701821511549123.0523153149"
+    },
+    {
+     "at": {
+      "n": "29763514416313.133",
+      "p": "2.1544346900318954e+21",
+      "n1": "2.1544346900318953e+19",
+      "p1": "2.1544346900318953e+19",
+      "tau_n": "4.641588833612782e-06",
+      "tau_p": "4.641588833612782e-06"
+     },
+     "value": "-45499485639957895181099.2716358"
+    },
+    {
+     "at": {
+      "n": "162377673918871.75",
+      "p": "1e+26",
+      "n1": "1e+24",
+      "p1": "1e+24",
+      "tau_n": "0.001",
+      "tau_p": "0.001"
+     },
+     "value": "-9803921409418044798077442.27774"
+    },
+    {
+     "at": {
+      "n": "885866790410083.2",
+      "p": "1000000000000.0",
+      "n1": "10000000000.0",
+      "p1": "10000000000.0",
+      "tau_n": "1e-10",
+      "tau_p": "1e-10"
+     },
+     "value": "9988497968274751806609.7165386"
+    },
+    {
+     "at": {
+      "n": "4832930238571752.0",
+      "p": "4.641588833612791e+16",
+      "n1": "464158883361279.1",
+      "p1": "464158883361279.1",
+      "tau_n": "2.1544346900318866e-08",
+      "tau_p": "2.1544346900318866e-08"
+     },
+     "value": "199363807404374017425860.600968"
+    },
+    {
+     "at": {
+      "n": "2.636650898730345e+16",
+      "p": "2.1544346900318954e+21",
+      "n1": "2.1544346900318953e+19",
+      "p1": "2.1544346900318953e+19",
+      "tau_n": "4.641588833612782e-06",
+      "tau_p": "4.641588833612782e-06"
+     },
+     "value": "-39936183750415687588417.349209"
+    },
+    {
+     "at": {
+      "n": "1.438449888287666e+17",
+      "p": "1e+26",
+      "n1": "1e+24",
+      "p1": "1e+24",
+      "tau_n": "0.001",
+      "tau_p": "0.001"
+     },
+     "value": "-9803780530302865899262791.12932"
+    },
+    {
+     "at": {
+      "n": "7.847599703514623e+17",
+      "p": "1000000000000.0",
+      "n1": "10000000000.0",
+      "p1": "10000000000.0",
+      "tau_n": "1e-10",
+      "tau_p": "1e-10"
+     },
+     "value": "9999987001137765885514.20401493"
+    },
+    {
+     "at": {
+      "n": "4.281332398719396e+18",
+      "p": "4.641588833612791e+16",
+      "n1": "464158883361279.1",
+      "p1": "464158883361279.1",
+      "tau_n": "2.1544346900318866e-08",
+      "tau_p": "2.1544346900318866e-08"
+     },
+     "value": "2130868595977560879877795.91205"
+    },
+    {
+     "at": {
+      "n": "2.3357214690901213e+19",
+      "p": "2.1544346900318954e+21",
+      "n1": "2.1544346900318953e+19",
+      "p1": "2.1544346900318953e+19",
+      "tau_n": "4.641588833612782e-06",
+      "tau_p": "4.641588833612782e-06"
+     },
+     "value": "4836576399694749438930751.44802"
+    },
+    {
+     "at": {
+      "n": "1.2742749857031322e+20",
+      "p": "1e+26",
+      "n1": "1e+24",
+      "p1": "1e+24",
+      "tau_n": "0.001",
+      "tau_p": "0.001"
+     },
+     "value": "-9678980556614583699903145.60436"
+    },
+    {
+     "at": {
+      "n": "6.95192796177559e+20",
+      "p": "1000000000000.0",
+      "n1": "10000000000.0",
+      "p1": "10000000000.0",
+      "tau_n": "1e-10",
+      "tau_p": "1e-10"
+     },
+     "value": "9999999985326372346784.96944568"
+    },
+    {
+     "at": {
+      "n": "3.792690190732238e+21",
+      "p": "4.641588833612791e+16",
+      "n1": "464158883361279.1",
+      "p1": "464158883361279.1",
+      "tau_n": "2.1544346900318866e-08",
+      "tau_p": "2.1544346900318866e-08"
+     },
+     "value": "2154407793891813559530569.32351"
+    },
+    {
+     "at": {
+      "n": "2.0691380811147984e+22",
+      "p": "2.1544346900318954e+21",
+      "n1": "2.1544346900318953e+19",
+      "p1": "2.1544346900318953e+19",
+      "tau_n": "4.641588833612782e-06",
+      "tau_p": "4.641588833612782e-06"
+     },
+     "value": "419591437435943238829591889.631"
+    },
+    {
+     "at": {
+      "n": "1.128837891684693e+23",
+      "p": "1e+26",
+      "n1": "1e+24",
+      "p1": "1e+24",
+      "tau_n": "0.001",
+      "tau_p": "0.001"
+     },
+     "value": "100754954076992382839367011.684"
+    },
+    {
+     "at": {
+      "n": "6.158482110660279e+23",
+      "p": "1000000000000.0",
+      "n1": "10000000000.0",
+      "p1": "10000000000.0",
+      "tau_n": "1e-10",
+      "tau_p": "1e-10"
+     },
+     "value": "9999999999983435489161.59017059"
+    },
+    {
+     "at": {
+      "n": "3.3598182862837877e+24",
+      "p": "4.641588833612791e+16",
+      "n1": "464158883361279.1",
+      "p1": "464158883361279.1",
+      "tau_n": "2.1544346900318866e-08",
+      "tau_p": "2.1544346900318866e-08"
+     },
+     "value": "2154434659670125977179118.10212"
+    },
+    {
+     "at": {
+      "n": "1.8329807108324375e+25",
+      "p": "2.1544346900318954e+21",
+      "n1": "2.1544346900318953e+19",
+      "p1": "2.1544346900318953e+19",
+      "tau_n": "4.641588833612782e-06",
+      "tau_p": "4.641588833612782e-06"
+     },
+     "value": "464103237510185592565480642.57"
+    },
+    {
+     "at": {
+      "n": "1e+26",
+      "p": "1e+26",
+      "n1": "1e+24",
+      "p1": "1e+24",
+      "tau_n": "0.001",
+      "tau_p": "0.001"
+     },
+     "value": "49500000000000001360327535269.8"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/shockley-read-hall-recombination.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "n from 1e+12 to 1e+26; p from 1e+12 to 1e+26; n1 from 1e+10 to 1e+24; p1 from 1e+10 to 1e+24; tau_n from 1e-10 to 0.001; tau_p from 1e-10 to 0.001",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/materials/shockley-read-hall-recombination.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "R. N. Hall, Phys. Rev. 87, 387 (1952)",
+  "W. Shockley and W. T. Read, Jr., Phys. Rev. 87, 835 (1952)",
+  "C. T. Sah, R. N. Noyce and W. Shockley, Proc. IRE 45, 1228 (1957)",
+  "S. M. Sze and K. K. Ng, Physics of Semiconductor Devices, 3rd ed. (Wiley, 2007)"
+ ],
+ "date_modified": "2026-12-12",
+ "identifier": {
+  "id": "shockley-read-hall-recombination",
+  "permanent_url": "https://stoodfast.com/formulas/shockley-read-hall-recombination.html",
+  "json": "https://stoodfast.com/formulas/shockley-read-hall-recombination.json",
+  "fingerprint": "nff1:6c8d3620e6a4ab505b2d1a8546e7f0bcb23ca88f9a1425cb8337395c34c86a43",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "61cff8be57bf6666",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "U": {
+    "role": "output",
+    "unit": "1/(m**3*s)",
+    "ucum": "m-3.s-1"
+   },
+   "n": {
+    "role": "input",
+    "unit": "1/m**3",
+    "ucum": "m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-M3"
+   },
+   "p": {
+    "role": "input",
+    "unit": "1/m**3",
+    "ucum": "m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-M3"
+   },
+   "n1": {
+    "role": "input",
+    "unit": "1/m**3",
+    "ucum": "m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-M3"
+   },
+   "p1": {
+    "role": "input",
+    "unit": "1/m**3",
+    "ucum": "m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-M3"
+   },
+   "tau_n": {
+    "role": "input",
+    "unit": "s",
+    "ucum": "s",
+    "qudt_unit": "http://qudt.org/vocab/unit/SEC"
+   },
+   "tau_p": {
+    "role": "input",
+    "unit": "s",
+    "ucum": "s",
+    "qudt_unit": "http://qudt.org/vocab/unit/SEC"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Shockley–Read–Hall recombination.\" Stoodfast formula library, formula shockley-read-hall-recombination, record version 61cff8be57bf6666, 2026-12-12. https://stoodfast.com/formulas/shockley-read-hall-recombination.html",
+  "bibtex": "https://stoodfast.com/formulas/shockley-read-hall-recombination.bib",
+  "csl_json": "https://stoodfast.com/formulas/shockley-read-hall-recombination.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "U",
+  "unit": "1/(m**3*s)",
+  "meaning": "net recombination rate, positive when electron-hole pairs recombine"
+ }
+}

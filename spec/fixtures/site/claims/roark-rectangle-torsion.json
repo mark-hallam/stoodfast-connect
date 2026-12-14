@@ -1,0 +1,122 @@
+{
+ "id": "roark-rectangle-torsion",
+ "kind": "proven error bound",
+ "name": "Roark rectangle torsion constant",
+ "url": "https://stoodfast.com/claims/roark-rectangle-torsion.json",
+ "page": "https://stoodfast.com/claims/roark-rectangle-torsion.html",
+ "formula": "K = a b^3 [16/3 - 3.36 (b/a)(1 - b^4/(12 a^4))], a >= b half-sides (equivalently J = k1 (2a)(2b)^3, k1 = 1/3 - 0.21 (b/a)(1 - b^4/(12 a^4)))",
+ "exact_reference": "Saint-Venant: k1 = (1/3)[1 - (192 beta/pi^5) sum_(n odd) tanh(n pi/(2 beta))/n^5], beta = b/a (Timoshenko and Goodier, Theory of Elasticity)",
+ "citation": "W. C. Young and R. G. Budynas, Roark's Formulas for Stress and Strain, 7th ed. (2002), ch. 10, table 10.7 (p. 401 as cited by amesweb.info)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.004881,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.4881%",
+  "range": "b/a 0–1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
+ },
+ "results": [
+  {
+   "name": "Roark rectangle torsion constant",
+   "field": "structures",
+   "range": "b/a 0–1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.004881,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.4881%",
+    "range": "b/a 0–1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
+   },
+   "error_at_least": 0.004878468867864633,
+   "worst_point": {
+    "beta": 0.8734190440177918
+   },
+   "claim_quoted": "not greater than 4%",
+   "verdict": "Holds."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "the following equation can be used with an error of not greater than 4%",
+   "source": "Wikipedia, 'Torsion constant' (seen), citing Roark 7th ed. without a page; whether the 4% is printed in Roark itself is not verified",
+   "claimed_error": 0.04
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "error not greater than 4% (Wikipedia, citing Roark)",
+   "verdict": "claim holds",
+   "why": "proven at most 0.4881%, about eight times smaller than claimed; largest at b/a = 0.8734 (at least 0.4878%)"
+  }
+ ],
+ "verdict": "the quoted 4% holds with a wide margin (proven worst error about 0.49%)",
+ "original_wording": "NOT FOUND: Roark's table could not be read; the amesweb.info page that reproduces the formula from it states no accuracy.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "saint-venant-rectangular-torsion",
+  "title": "Saint-Venant torsion constant of a rectangular bar",
+  "page": "https://stoodfast.com/formulas/saint-venant-rectangular-torsion.html",
+  "json": "https://stoodfast.com/formulas/saint-venant-rectangular-torsion.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "a >= b, i.e. beta = b/a from 0 (thin strip) to 1 (square)",
+  "proven_range": "beta in [0, 1], beta = 0 included, by the box prover (same series enclosure as above)",
+  "proven_upper_bound": 0.004881,
+  "proven_upper_bound_pct": "0.4881%",
+  "witness_lower_bound": 0.004878468867864633,
+  "witness_lower_bound_pct": "0.4878%",
+  "witness_point": {
+   "beta": 0.8734190440177918
+  },
+  "sign": "MEASURED: the formula is below the exact value across the range (the bound itself is two-sided)",
+  "lemmas": [
+   {
+    "range": "beta in [0, 1]",
+    "statement": "the same tanh/n^5 series enclosure as for Shah-London"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.004881,
+    "largest_enclosed_error": 0.0048804952333918175,
+    "boxes": 58,
+    "error_at_least": 0.004878468867864633,
+    "witness": {
+     "beta": 0.8734190440177918
+    },
+    "box": {
+     "beta": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.004881,
+      "proven": true
+     }
+    ],
+    "label": "beta = b/a in [0, 1]",
+    "wall_seconds": 0.1
+   }
+  ],
+  "batch": "2a"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

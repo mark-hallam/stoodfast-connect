@@ -1,0 +1,172 @@
+{
+ "id": "wlc-marko-siggia",
+ "kind": "proven error bound",
+ "name": "Marko–Siggia DNA stretching",
+ "url": "https://stoodfast.com/claims/wlc-marko-siggia.json",
+ "page": "https://stoodfast.com/claims/wlc-marko-siggia.html",
+ "formula": "f Lp/kT = 1/(4 (1 - x)^2) - 1/4 + x",
+ "exact_reference": "x(f) = -E0'(f), E0 the ground state of L^2/2 - f cos(theta) (f in kT/Lp); E0 by interval Newton on the Schur-complement (continued-fraction) equation of the Legendre-basis Jacobi operator, its infinite tail enclosed by Gershgorin and resolvent bounds (nothing truncated); x = Phi_f/Phi_lambda. The error is the formula's force at the exact extension, divided by the exact force, minus 1.",
+ "citation": "J. F. Marko and E. D. Siggia, Macromolecules 28, 8759 (1995)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.1667,
+  "unit": "relative fraction",
+  "percent_text": "<= 16.67%",
+  "range": "force 0–100 kT/L_p",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+ },
+ "results": [
+  {
+   "name": "Marko–Siggia DNA stretching",
+   "field": "biophysics",
+   "range": "force 0–100 kT/L_p",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.1667,
+    "unit": "relative fraction",
+    "percent_text": "<= 16.67%",
+    "range": "force 0–100 kT/L_p",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+   },
+   "error_at_least": 0.16659509489361812,
+   "worst_point": {
+    "f_kT_per_Lp": 1.380114689891789,
+    "x": 0.5612636224069606
+   },
+   "claim_quoted": "17% at worst; also quoted as about 15%",
+   "verdict": "17% holds; 15% is too optimistic."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "The result is accurate to 17% when at its worst",
+   "source": "H. Flyvbjerg, arXiv:cond-mat/0103417 (a MEASURED figure: max F_MS/F_exact = 1.17 at x = 0.56)",
+   "claimed_error": 0.17
+  },
+  {
+   "wording": "gives less than 17 % of the relative error",
+   "source": "Petrosyan 2017, arXiv:1606.02519 (measured against Bouchiat's table, f 0.1-200)",
+   "claimed_error": 0.17
+  },
+  {
+   "wording": "about 15% relative error",
+   "source": "Wikipedia, 'Worm-like chain' (secondary)",
+   "claimed_error": 0.15
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "accurate to 17% at worst (Flyvbjerg; Petrosyan: less than 17%)",
+   "verdict": "claim holds",
+   "why": "proven between 16.66% and 16.67% at x = 0.5613 (f = 1.3801), for f up to 100"
+  },
+  {
+   "claim": "about 15% (Wikipedia)",
+   "verdict": "claim too optimistic",
+   "why": "at least 16.66% at x = 0.5613"
+  }
+ ],
+ "verdict": "17% holds; 15% too optimistic",
+ "original_wording": "NOT FOUND: Marko and Siggia 1995 could not be read; tested as later sources quote it.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "marko-siggia-wormlike-chain-force",
+  "title": "Marko-Siggia wormlike-chain force",
+  "page": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.html",
+  "json": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.json"
+ },
+ "relation": "this formula itself, audited against the exact worm-like chain model",
+ "entry": {
+  "stated_range": "all extensions 0 < x < 1",
+  "proven_upper_bound": 0.1667,
+  "proven_upper_bound_pct": "16.67%",
+  "witness_lower_bound": 0.16659509489361812,
+  "witness_lower_bound_pct": "16.66%",
+  "witness_point": {
+   "f_kT_per_Lp": 1.380114689891789,
+   "x": 0.5612636224069606
+  },
+  "box_bound": 0.1667,
+  "lemma_bounds": [
+   0.00044496481824515415
+  ],
+  "lemmas": [
+   "0 < f <= 1e-3: -E0 is within f^2/3 (1 - 0.37 f^2, 1 + 0.1 f^2) (two levels of the continued fraction with Gershgorin tails); E0 is concave, so x(f) lies between the one-sided difference quotients with step f^2, giving 2/3 - 0.16 f <= x/f <= 2/3; the formula's F(x)/x is enclosed for x <= 2e-3/3 (nullius.published3.wlc_low_force_lemma)."
+  ],
+  "lemma_details": {
+   "range": "0 < f <= 0.001",
+   "bound": 0.00044496481824515415,
+   "x_over_f": [
+    0.6665095059261732,
+    0.6666666666666666
+   ]
+  },
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.1667,
+    "largest_enclosed_error": 0.16668281400731694,
+    "boxes": 469,
+    "error_at_least": 0.16659509489361812,
+    "witness": {
+     "f": 1.380114689891789
+    },
+    "box": {
+     "f": [
+      0.001,
+      20.0
+     ]
+    },
+    "log_scale": [
+     "f"
+    ],
+    "seconds": 7.8,
+    "attempts": [
+     {
+      "bound": 0.1667,
+      "proven": true
+     }
+    ],
+    "label": "Marko-Siggia, f 0.001-20",
+    "wall_seconds": 8.9
+   },
+   {
+    "proven": true,
+    "bound": 0.1667,
+    "largest_enclosed_error": 0.16664387103745984,
+    "boxes": 918,
+    "error_at_least": 0.029978370798692394,
+    "witness": {
+     "f": 20.031459050108527
+    },
+    "box": {
+     "f": [
+      20.0,
+      100.0
+     ]
+    },
+    "log_scale": [
+     "f"
+    ],
+    "seconds": 18.7,
+    "label": "Marko-Siggia, f 20-100 at 0.1667",
+    "wall_seconds": 18.7
+   }
+  ],
+  "proven_range": "0 < f <= 100 kT/Lp (x up to 0.9500): (0, 0.001] by a lemma, [0.001, 20] by certify_ratio, [20, 100] by prove_ratio at the bound",
+  "not_covered": "f > 100 kT/Lp (x > 0.950): the enclosure of E0 used here loosens at high force (the continued fraction is evaluated on wide balls), so the proof stops at f = 100. Every formula here has the exact leading high-force term; MEASURED errors at f = 100-1000 are below 0.0012% for Bouchiat, 0.051% for Petrosyan and 0.67% for Marko-Siggia (a 21-point grid).",
+  "batch": "3"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

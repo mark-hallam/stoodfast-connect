@@ -1,0 +1,136 @@
+{
+ "id": "peters-zwick",
+ "kind": "proven error bound",
+ "name": "Zwick merger-time correction",
+ "url": "https://stoodfast.com/claims/peters-zwick.json",
+ "page": "https://stoodfast.com/claims/peters-zwick.html",
+ "formula": "T = t_peters 8^(1 - sqrt(1 - e0)), t_peters = T_circ (1 - e0^2)^(7/2)/(1 + 73/24 e0^2 + 37/96 e0^4)",
+ "exact_reference": "T(e0)/T_circ = (48/19) g(e0)^-4 integral_0^e0 e^(29/19) (1 + 121 e^2/304)^(1181/2299) (1 - e^2)^(-3/2) de, g(e) = e^(12/19) (1 + 121 e^2/304)^(870/2299)/(1 - e^2) (Peters 1964), rewritten without cancellation as 48 J(e0)/H(e0), J = integral_0^1 u^47 h(e0 u^19) du, and enclosed by Arb's rigorous quadrature",
+ "citation": "L. Zwick et al., MNRAS 495, 2321 (2020), arXiv:1911.06024, Sec. 3.3",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.1186,
+  "unit": "relative fraction",
+  "percent_text": "<= 11.86%",
+  "range": "eccentricity 0–0.9999",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+ },
+ "results": [
+  {
+   "name": "Zwick merger-time correction",
+   "field": "gravitational waves",
+   "range": "eccentricity 0–0.9999",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.1186,
+    "unit": "relative fraction",
+    "percent_text": "<= 11.86%",
+    "range": "eccentricity 0–0.9999",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+   },
+   "error_at_least": 0.11847481604002058,
+   "worst_point": {
+    "e0": 0.2371940071093035,
+    "1-e0": 0.7628059928906965
+   },
+   "claim_quoted": "about 10% or less",
+   "verdict": "Slightly too optimistic."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "the relative error falls below a few per cent [for eccentric orbits]; for more circular orbits, we incur into some errors of fractional order (≲10 per cent)",
+   "source": "Zwick et al. 2020, Sec. 3.3 (original arXiv text via ar5iv; their benchmark is numerical integration of Peters' equations)",
+   "claimed_error": 0.1
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "about 10% at worst (more circular orbits), a few % for eccentric ones",
+   "verdict": "slightly too optimistic",
+   "why": "proven between 11.85% and 11.86% at e0 = 0.2372"
+  }
+ ],
+ "verdict": "slightly too optimistic",
+ "original_wording": "PARTLY FOUND (arXiv HTML); fitted to numerical integrations for e0 from 0 to 0.9999.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "peters-eccentric-inspiral-time",
+  "title": "Gravitational-wave merger time of an eccentric binary",
+  "page": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.html",
+  "json": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "0 <= e0 <= 0.9999",
+  "proven_range": "e0 in [0, 0.01] by a lemma, the rest by the box prover",
+  "proven_upper_bound": 0.1186,
+  "proven_upper_bound_pct": "11.86%",
+  "witness_lower_bound": 0.11847481604002058,
+  "witness_lower_bound_pct": "11.85%",
+  "witness_point": {
+   "e0": 0.2371940071093035,
+   "1-e0": 0.7628059928906965
+  },
+  "box_bound": 0.1186,
+  "lemma_bounds": [
+   0.010423899049269205
+  ],
+  "lemmas": [
+   "0 <= e0 <= 0.01: with e = e0 s, R(e0) = (48/19) integral_0^1 s^(29/19) h(e0 s) ds/H(e0); h increases from h(0) = 1 and h/H = (1 + 121 e0^2/304)^(-1)(1 - e0^2)^(5/2) <= 1, so 1/H(0.01) <= R <= 1; the approximation is enclosed on [0, 0.01] in 256 pieces (nullius.published3.peters_small_e_lemma)."
+  ],
+  "lemma_details": {
+   "small_e": {
+    "range": "0 <= e0 <= 0.01",
+    "bound": 0.010423899049269205,
+    "exact_enclosure": [
+     0.9995398377973133,
+     1.0
+    ]
+   }
+  },
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.1186,
+    "largest_enclosed_error": 0.11859292565869438,
+    "boxes": 364,
+    "error_at_least": 0.11847481604002058,
+    "witness": {
+     "y": 0.7628059928906965
+    },
+    "box": {
+     "y": [
+      0.0001,
+      0.99
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 4.3,
+    "attempts": [
+     {
+      "bound": 0.1186,
+      "proven": true
+     }
+    ],
+    "label": "Zwick et al. 2020, e0 0-0.9999",
+    "wall_seconds": 6.1
+   }
+  ],
+  "batch": "3"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

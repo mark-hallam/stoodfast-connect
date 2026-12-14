@@ -805,6 +805,87 @@
   "all_checks_passed": true,
   "file": "https://stoodfast.com/formulas/pure/blackbody.json"
  },
+ "accuracy": {
+  "status": "measured",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": "within the measurements' uncertainty",
+  "range": "nu from 1e+09 to 1e+15; T from 2.725 to 6000",
+  "method": "Measured, not proven: judged against measurements, and agrees with them within their uncertainty.",
+  "evidence_url": "https://stoodfast.com/records/blackbody/B1-624c7f6c.html",
+  "applies_to": "most_exact_formula",
+  "independent_review": "minor issues"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "blackbody",
+  "permanent_url": "https://stoodfast.com/formulas/blackbody.html",
+  "json": "https://stoodfast.com/formulas/blackbody.json",
+  "fingerprint": "nff1:13f82c952cd0b2710d23583437b1a9053b8dc2210a1651d667fcb5883d008bbe",
+  "most_exact_formula_fingerprint": "624c7f6c1a8ba8716f6822fb6c6d25fdd496bf83937a03463c6c942738388884",
+  "record_version": "a9ecd20ff140e150",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "B": {
+    "role": "output",
+    "unit": "kg/s**2",
+    "ucum": "kg.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/N-PER-M"
+   },
+   "nu": {
+    "role": "input",
+    "unit": "1/s",
+    "ucum": "s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-SEC"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {
+   "h": {
+    "name": "Planck constant",
+    "codata_name": "Planck constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?h",
+    "wikidata": "http://www.wikidata.org/entity/Q122894",
+    "wikipedia": "https://en.wikipedia.org/wiki/Planck_constant"
+   },
+   "c": {
+    "name": "speed of light in vacuum",
+    "codata_name": "speed of light in vacuum",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+    "wikidata": "http://www.wikidata.org/entity/Q2111",
+    "wikipedia": "https://en.wikipedia.org/wiki/Speed_of_light"
+   },
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   }
+  },
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Glow of a hot object.\" Stoodfast formula library, formula blackbody, record version a9ecd20ff140e150, 2026-12-11. https://stoodfast.com/formulas/blackbody.html",
+  "bibtex": "https://stoodfast.com/formulas/blackbody.bib",
+  "csl_json": "https://stoodfast.com/formulas/blackbody.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
  "target": {
   "name": "B",
   "unit": "kg/s**2",

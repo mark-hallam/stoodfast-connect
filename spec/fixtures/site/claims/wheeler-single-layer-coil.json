@@ -1,0 +1,328 @@
+{
+ "id": "wheeler-single-layer-coil",
+ "kind": "proven error bound",
+ "name": "Wheeler single-layer coil",
+ "url": "https://stoodfast.com/claims/wheeler-single-layer-coil.json",
+ "page": "https://stoodfast.com/claims/wheeler-single-layer-coil.html",
+ "formula": "L = r^2 N^2/(9 r + 10 l) microhenries, r and l in inches",
+ "exact_reference": "inductance of a single-layer current sheet: L = mu0 pi r^2 N^2 k_N/l with Nagaoka's coefficient k_N = (4/(3 pi k')) [(k'^2/k^2)(K(m) - E(m)) + E(m) - k], m = k^2 = d^2/(d^2 + l^2), k' = sqrt(1 - m) (Lorenz's closed form); mu0 = 4 pi 1e-7 H/m",
+ "citation": "H. A. Wheeler, 'Simple inductance formulas for radio coils', Proc. IRE 16(10), 1398-1400 (1928), doi:10.1109/JRPROC.1928.221309",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.005851,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.5851%",
+  "range": "length > 0.8 × radius",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
+ },
+ "results": [
+  {
+   "name": "Wheeler single-layer coil",
+   "field": "electronics",
+   "range": "length > 0.8 × radius",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.005851,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.5851%",
+    "range": "length > 0.8 × radius",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
+   },
+   "error_at_least": 0.005847261446131921,
+   "worst_point": {
+    "q": 0.14309620261192318
+   },
+   "claim_quoted": "within ±1%",
+   "verdict": "Holds."
+  },
+  {
+   "name": "Wheeler single-layer coil",
+   "field": "electronics",
+   "range": "radius/length < 1.5",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.01127,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.127%",
+    "range": "radius/length < 1.5",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
+   },
+   "error_at_least": 0.011263946904175799,
+   "worst_point": {
+    "q": 1.5
+   },
+   "claim_quoted": "within 1%",
+   "verdict": "Too optimistic."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "The accuracy is claimed to be within ±1% for b > 0.8a (a = radius, b = length)",
+   "source": "D. W. Knight, 'An introduction to the art of solenoid inductance calculation', v0.19 (2013), section 8c, reporting Wheeler's own claim (seen)",
+   "claimed_error": 0.01,
+   "r_over_l_max": 1.25
+  },
+  {
+   "wording": "This formula is accurate to within 1% for l > 0.8r",
+   "source": "Terman, Radio Engineers' Handbook, p. 55, as quoted on sci.electronics.design, 30 Aug 1997 (second-hand)",
+   "claimed_error": 0.01,
+   "r_over_l_max": 1.25
+  },
+  {
+   "wording": "accuracy ... is also to 1% when the length of the winding is greater than four-fifths times the diameter",
+   "source": "Nason, Radio-Craft, May 1932 (rfcafe.com, seen)",
+   "claimed_error": 0.01,
+   "r_over_l_max": 0.625
+  },
+  {
+   "wording": "accurate within 1% for all values of 2*a/len less than 3",
+   "source": "Radiotron Designer's Handbook (1942), as quoted on Usenet, 12 Oct 1997 (second-hand); read here with a = radius",
+   "claimed_error": 0.01,
+   "r_over_l_max": 1.5
+  },
+  {
+   "wording": "Requires cylinder length ℓ > 0.4 r (metric form L = r^2 N^2/(23 r + 25 ℓ), cm)",
+   "source": "Wikipedia, 'Inductor' (seen); no accuracy stated",
+   "r_over_l_max": 2.5
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "within 1% for l > 0.8 r (Wheeler as reported by Knight; Terman)",
+   "verdict": "claim holds",
+   "why": "proven at most 0.5851% for every r/l up to 1.25 (largest at r/l = 0.143, at least 0.5847%)"
+  },
+  {
+   "claim": "within 1% for l > 0.8 d (Nason 1932)",
+   "verdict": "claim holds",
+   "why": "proven at most 0.5851% for r/l up to 0.625"
+  },
+  {
+   "claim": "within 1% for d/l < 3 (Radiotron Designer's Handbook, second-hand, a read as the radius)",
+   "verdict": "claim too optimistic",
+   "why": "proven at least 1.126% at r/l = 1.5; the formula stays within 1% only up to r/l = 1.449 (proven), and is proven above 1% at r/l = 1.45"
+  },
+  {
+   "claim": "metric form, l > 0.4 r (Wikipedia, no accuracy stated)",
+   "verdict": "no error claimed: proven errors supplied",
+   "why": "between 3.9995% and 4.002% (largest at r/l = 2.5); +1.3% even for a very long coil"
+  }
+ ],
+ "verdict": "original wording not found; the 1% claim for l > 0.8 r holds (proven worst 0.585%)",
+ "original_wording": "NOT FOUND: the 1928 paper could not be read; Knight reports its claim as above.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "solenoid-inductance-nagaoka",
+  "title": "Inductance of a single-layer coil of finite length (Nagaoka coefficient)",
+  "page": "https://stoodfast.com/formulas/solenoid-inductance-nagaoka.html",
+  "json": "https://stoodfast.com/formulas/solenoid-inductance-nagaoka.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "existing_analysis": "Knight (2013, section 8c) tabulates the formula's error against Nagaoka's coefficient (about -0.27% in the long-coil limit, -1.4% at l = 0.3 D); this result is a proof of the worst error over each stated range.",
+  "stated_range": "l > 0.8 r (r/l < 1.25) in most quotations; also l > 0.8 d (r/l < 0.625) and d/l < 3 (r/l < 1.5)",
+  "proven_range": "r/l in [0, X], r/l = 0 (the infinitely long coil, the limit) included: k_N is analytic there",
+  "error_meaning": "relative error against the current-sheet inductance (no wire-size or spacing corrections, which Wheeler's formula also leaves out)",
+  "ranges": {
+   "r/l <= 0.625": {
+    "proven_upper_bound": 0.005851,
+    "proven_upper_bound_pct": "0.5851%",
+    "witness_lower_bound": 0.005847261446131921,
+    "witness_lower_bound_pct": "0.5847%",
+    "witness_point": {
+     "q": 0.14309620261192318
+    }
+   },
+   "r/l <= 1.25": {
+    "proven_upper_bound": 0.005851,
+    "proven_upper_bound_pct": "0.5851%",
+    "witness_lower_bound": 0.005847261446131921,
+    "witness_lower_bound_pct": "0.5847%",
+    "witness_point": {
+     "q": 0.14309620261192318
+    }
+   },
+   "r/l <= 1.5": {
+    "proven_upper_bound": 0.01127,
+    "proven_upper_bound_pct": "1.127%",
+    "witness_lower_bound": 0.011263946904175799,
+    "witness_lower_bound_pct": "1.126%",
+    "witness_point": {
+     "q": 1.5
+    }
+   }
+  },
+  "metric_form": {
+   "proven_upper_bound": 0.04002,
+   "proven_upper_bound_pct": "4.002%",
+   "witness_lower_bound": 0.03999549518463325,
+   "witness_lower_bound_pct": "4%",
+   "witness_point": {
+    "q": 2.5
+   }
+  },
+  "long_coil_limit": {
+   "r/l": 0,
+   "error_at_least": 0.002744255488801462,
+   "note": "the inch form is low by 0.27% for a very long coil (1/(10 mu0 pi per inch) - 1)"
+  },
+  "one_percent_threshold": {
+   "proven_within_1pct_up_to_r_over_l": 1.449,
+   "proven_over_1pct_at_r_over_l": 1.45,
+   "error_at_least_there": 0.01000573043485125
+  },
+  "proven_upper_bound": 0.005851,
+  "proven_upper_bound_pct": "0.5851%",
+  "witness_lower_bound": 0.005847261446131921,
+  "witness_lower_bound_pct": "0.5847%",
+  "witness_point": {
+   "q": 0.14309620261192318
+  },
+  "lemmas": [
+   {
+    "range": "all",
+    "statement": "k_N = (4 s/(3 pi)) [pi 2F1(1/2, 3/2; 2; m)/(4 s^2) + E(m) - x/s], x = d/l, s = sqrt(1 + x^2): analytic at x = 0, so no separate lemma is needed for long coils; each 2F1 is monotone in m (Euler's integral) and enclosed by its end values"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.005851,
+    "largest_enclosed_error": 0.0058506774830139165,
+    "boxes": 100,
+    "error_at_least": 0.005847261446131921,
+    "witness": {
+     "q": 0.14309620261192318
+    },
+    "box": {
+     "q": [
+      0,
+      0.625
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.005851,
+      "proven": true
+     }
+    ],
+    "label": "r/l in [0, 0.625]",
+    "wall_seconds": 0.1
+   },
+   {
+    "proven": true,
+    "bound": 0.005851,
+    "largest_enclosed_error": 0.0058506774830139165,
+    "boxes": 138,
+    "error_at_least": 0.005847261446131921,
+    "witness": {
+     "q": 0.14309620261192318
+    },
+    "box": {
+     "q": [
+      0,
+      1.25
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.005851,
+      "proven": true
+     }
+    ],
+    "label": "r/l in [0, 1.25]",
+    "wall_seconds": 0.2
+   },
+   {
+    "proven": true,
+    "bound": 0.01127,
+    "largest_enclosed_error": 0.011269972874164882,
+    "boxes": 76,
+    "error_at_least": 0.011263946904175799,
+    "witness": {
+     "q": 1.5
+    },
+    "box": {
+     "q": [
+      0,
+      1.5
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.01127,
+      "proven": true
+     }
+    ],
+    "label": "r/l in [0, 1.5]",
+    "wall_seconds": 0.3
+   },
+   {
+    "proven": true,
+    "bound": 0.01,
+    "largest_enclosed_error": 0.009989965891104291,
+    "boxes": 75,
+    "error_at_least": 0.00996347975235362,
+    "witness": {
+     "q": 1.44829248046875
+    },
+    "box": {
+     "q": [
+      0,
+      1.449
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "label": "within 1% for r/l in [0, 1.449]"
+   },
+   {
+    "proven": true,
+    "bound": 0.04002,
+    "largest_enclosed_error": 0.040014035926384965,
+    "boxes": 74,
+    "error_at_least": 0.03999549518463325,
+    "witness": {
+     "q": 2.5
+    },
+    "box": {
+     "q": [
+      0,
+      2.5
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.04002,
+      "proven": true
+     }
+    ],
+    "label": "metric form 23r + 25l, r/l in [0, 2.5]",
+    "wall_seconds": 0.3
+   }
+  ],
+  "batch": "2a"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

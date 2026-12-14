@@ -74,8 +74,6 @@ def schemas() -> dict:
         "formulas": {"type": "object", "description": "Formula id to [title, fields, error summary text].",
                      "additionalProperties": {"type": "array", "prefixItems": [STR, {"type": "array", "items": STR}, STR], "minItems": 3, "maxItems": 3}},
     }, ["count", "formulas"])
-    s["FieldShard"] = obj({"field": STR, "name": STR, "count": {"type": "integer"},
-                           "formulas": {"type": "object", "additionalProperties": ref("CatalogEntry")}}, ["field", "formulas"])
     s["Symbol"] = obj({"unit": {"type": "string", "description": "SI unit as an expression in base units; '1' for a pure number."},
                        "meaning": STR, "range": RANGE}, ["unit", "meaning"])
     s["TestValue"] = obj({
@@ -122,6 +120,55 @@ def schemas() -> dict:
     }, description="Where a result reported by a lab comes from, and how far Stoodfast has checked it.")
     s["Link"] = obj({"type": STR, "direction": {"type": "string", "enum": ["in", "out"]}, "to": STR, "to_title": STR_OR_NULL,
                      "kind": {"type": "string", "examples": ["formula", "piece"]}, "note": STR}, ["type", "to"])
+    s["Accuracy"] = obj({
+        "status": {"type": "string", "description": "How the accuracy is known. Starts with one of: proven, measured, exact, reported, machine-checked.",
+                   "examples": ["proven", "measured", "exact", "reported by a lab, not independently confirmed",
+                                "machine-checked by Stoodfast, awaiting outside review"]},
+        "value": nullable({**FRACTION, "description": "The error figure; 0 for exact; null when no figure applies. " + FRACTION["description"]}),
+        "unit": STR, "percent_text": STR_OR_NULL,
+        "range": {"type": ["string", "null"], "description": "Where the figure holds, in words."},
+        "method": STR_OR_NULL, "evidence_url": {"type": ["string", "null"]},
+        "applies_to": {"type": ["string", "null"], "examples": ["most_exact_formula", "exact_definition"]},
+        "measured_value": NUM_OR_NULL, "measured_percent_text": STR_OR_NULL, "independent_review": STR_OR_NULL,
+        "bound_kind": STR,
+    }, ["status"], "The one place that says how accurate a formula is, how that is known, where it holds and where the evidence is. "
+                    "'proven' is a theorem over the stated range; 'measured' is an observation; never read one as the other.")
+    s["AuditedEverydayFormula"] = obj({
+        "claim_id": STR, "name": STR_OR_NULL, "kind": STR_OR_NULL, "relation": STR_OR_NULL, "formula": STR_OR_NULL, "citation": STR_OR_NULL, "range": STR_OR_NULL,
+        "proven_worst_error": nullable(ref("Accuracy")), "error_at_least": NUM_OR_NULL, "worst_point": {"type": ["object", "null"]},
+        "claim_quoted": STR_OR_NULL, "verdict": STR_OR_NULL, "json": URL, "page": URL, "proof_script": STR,
+    }, ["claim_id"], "An everyday formula for this quantity whose quoted accuracy was audited against this entry's exact definition.")
+    s["Claim"] = obj({
+        "id": STR, "kind": STR, "name": STR, "url": URL, "page": URL, "formula": STR_OR_NULL, "exact_reference": STR_OR_NULL, "citation": STR_OR_NULL,
+        "accuracy": nullable(ref("Accuracy")), "results": {"type": "array", "items": {"type": "object"}},
+        "claims_quoted": {"type": "array", "items": {"type": "object"}}, "verdicts": {"type": "array", "items": {"type": "object"}},
+        "verdict": STR_OR_NULL, "original_wording": STR_OR_NULL,
+        "library_formula": nullable(obj({"id": ref("FormulaId"), "title": STR, "page": URL, "json": URL}, ["id"])),
+        "relation": STR_OR_NULL, "license": STR, "license_url": URL, "attribution": STR,
+    }, ["id", "name", "verdict"], "One audit of the accuracy quoted for a published everyday formula. " + NOTE)
+    s["ClaimsIndex"] = obj({
+        "about": STR, "count": {"type": "integer"}, "full_file": URL, "license": STR, "attribution": STR,
+        "claims": {"type": "object", "additionalProperties": obj({
+            "name": STR, "kind": STR, "library_formula": {"type": ["string", "null"], "description": "Id of the library formula the audit is against, when there is one."},
+            "results": {"type": "array", "items": {"type": "object"}}}, ["name", "kind"])},
+    }, ["claims"])
+    s["SplitFile"] = obj({
+        "about": STR, "count": {"type": "integer"},
+        "split": {"type": "string", "description": "Present when the file is split into parts."},
+        "parts": {"type": "array", "items": obj({"url": URL, "from": STR, "to": STR, "count": {"type": "integer"}}, ["url", "from", "to"])},
+        "names": {"type": "object", "additionalProperties": {"type": "array", "items": STR}, "description": "Name index: name to formula ids."},
+        "words": {"type": "object", "additionalProperties": {"type": "array", "items": STR}, "description": "Word index: word to formula ids, title matches first."},
+        "uses": {"type": "array", "items": {"type": "array"}, "description": "Symbol index rows: [symbol, id, role, meaning, unit]."},
+        "by_title": {"type": "array", "items": {"type": "array"}, "description": "Title list rows: [title, id, accuracy_status, accuracy_text]."},
+        "formulas": {"type": "array", "items": {"type": "array"}, "description": "Field or quantity rows; see 'columns'."},
+        "columns": {"type": "array", "items": STR}, "ids": {"type": "array", "items": STR},
+    }, description="A small index file, under 15 kB. When it is too long for one file it lists its parts instead; fetch each part whose from-to range can hold the term.")
+    s["Lookup"] = obj({"about": STR, "normalise": STR, "questions": {"type": "array", "items": {"type": "object"}},
+                       "indexes": {"type": "object", "additionalProperties": STR}}, ["questions"],
+                      "The recipe: which small file to fetch for what you have (an id, a title, a name, a symbol, a unit, words, a field).")
+    s["Manifest"] = obj({"base": URL, "release": STR, "algorithm": STR, "license": STR, "count": {"type": "integer"},
+                         "files": {"type": "object", "additionalProperties": obj({"bytes": {"type": "integer"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}, ["sha256"])}},
+                        ["files"], "Every data file with its size and SHA-256.")
     s["Formula"] = obj({
         "id": ref("FormulaId"), "title": STR, "computes": STR, "plain": STR, "fields": {"type": "array", "items": STR},
         "exact_definition": obj({"text": STR, "code": STR, "closed_form_exists": BOOL, "python": STR}, ["text"]),
@@ -144,9 +191,16 @@ def schemas() -> dict:
         "pure": nullable(obj({"exact_definition": nullable(ref("PureForm")), "most_exact_formula": nullable(ref("PureForm")),
                               "all_checks_passed": BOOL, "file": URL})),
         "target": obj({"name": STR, "unit": STR, "meaning": STR}),
-        "accuracy": {"type": "object", "description": "Unified accuracy object (being added to records): status, value, range and evidence in one place."},
-        "license": {"description": "Licence of this record when it differs from the default (SPDX id, or an object with spdx and url).",
+        "accuracy": ref("Accuracy"),
+        "audited_everyday_formulas": {"type": "array", "items": ref("AuditedEverydayFormula")},
+        "identifier": obj({"id": STR, "permanent_url": URL, "json": URL, "fingerprint": STR_OR_NULL,
+                           "most_exact_formula_fingerprint": STR_OR_NULL, "record_version": STR, "policy": STR},
+                          description="Permanent identifiers of the record and the version of its content."),
+        "cite": obj({"text": STR, "bibtex": URL, "csl_json": URL}, description="How to cite this record."),
+        "date_modified": STR, "sources": {"type": "array", "items": STR},
+        "license": {"description": "SPDX id of the licence of this record (or an object with spdx and url).",
                     "anyOf": [STR, {"type": "object"}]},
+        "license_url": URL, "attribution": STR,
     }, ["id", "title", "computes", "fields", "exact_definition", "page", "json"],
         "One formula in full: exact definition, the most exact everyday formula, pure forms, test values, errors, Lean links and provenance. " + NOTE)
     s["PureFile"] = obj({
@@ -227,11 +281,36 @@ def static_api() -> dict:
                          {"type": "string"}, media="text/plain", tag="Guide", op="getLlmsTxt"),
         "/stoodfast.json": get("Site summary", "Counts, the inventory of machine-readable resources and the headline findings.",
                                ref("SiteSummary"), tag="Guide", op="getSiteSummary"),
+        "/formulas/lookup.json": get("How to find a formula with small fetches", "The recipe: which small index file to fetch for what you have. Every file it names is under 15 kB or split into parts under 15 kB.",
+                                     ref("Lookup"), tag="Guide", op="getLookup"),
+        "/formulas/aliases/{shard}.json": get("Find by another name", "Names (eponyms, common names, formulas in use, ids) starting with these two letters, each with its formula ids. Lower case, accents removed, anything that is not a letter or digit as a space.",
+                                              ref("SplitFile"), {"count": 1, "names": {"moody": ["colebrook-friction-factor"]}}, tag="Find", op="getAliasShard",
+                                              params=[{"name": "shard", "in": "path", "required": True, "example": "mo", "schema": {"type": "string", "pattern": "^[a-z0-9]{2}(\\.[0-9]{1,3})?$"},
+                                                       "description": "The first two letters or digits of the name (spaces ignored); a part of a split file adds .1, .2, ..."}]),
+        "/formulas/keywords/{shard}.json": get("Find by descriptive words", "Words starting with these two letters and the formulas they appear in, title matches first. For several words, keep the ids every word lists.",
+                                               ref("SplitFile"), {"count": 1, "words": {"friction": ["colebrook-friction-factor", "haaland-friction-factor"]}}, tag="Find", op="getKeywordShard",
+                                               params=[{"name": "shard", "in": "path", "required": True, "example": "pi", "schema": {"type": "string", "pattern": "^[a-z0-9]{2}(\\.[0-9]{1,3})?$"}}]),
+        "/formulas/symbols/{shard}.json": get("Find by symbol", "Every use of the symbols starting with this letter (either case): rows of [symbol, id, role, meaning, unit]. Symbols are matched exactly: T and t differ.",
+                                              ref("SplitFile"), tag="Find", op="getSymbolShard",
+                                              params=[{"name": "shard", "in": "path", "required": True, "example": "r", "schema": {"type": "string", "pattern": "^[a-z](\\.[0-9]{1,3})?$"}}]),
+        "/formulas/alpha/{shard}.json": get("Find by title or id", "Titles starting with this character (rows of [title, id, accuracy_status, accuracy_text]) and every id starting with it.",
+                                            ref("SplitFile"), tag="Find", op="getAlphaShard",
+                                            params=[{"name": "shard", "in": "path", "required": True, "example": "h", "schema": {"type": "string", "pattern": "^[a-z0-9](\\.[0-9]{1,3})?$"}}]),
+        "/formulas/quantities.json": get("Find by the unit of the quantity", "Formulas grouped by the SI unit of their output; each group names its file under formulas/quantities/.",
+                                         {"type": "object"}, tag="Find", op="getQuantities"),
+        "/claims/index.json": get("Index of audited claims", "Every audited everyday formula with its proven worst error, verdict and the library formula it was audited against.",
+                                  ref("ClaimsIndex"), tag="Audits", op="getClaimsIndex"),
+        "/claims/{id}.json": get("One audited claim", "The audit of one published everyday formula: what is quoted for it, the proven worst error and where it occurs, the verdicts and the proof.",
+                                 ref("Claim"), tag="Audits", op="getClaim",
+                                 params=[{"name": "id", "in": "path", "required": True, "example": "colebrook-swamee-jain", "schema": {"type": "string", "pattern": ID_PATTERN}}]),
+        "/manifest.json": get("Integrity manifest", "Every data file with its size and SHA-256. To check a file, hash it and compare.", ref("Manifest"), tag="Guide", op="getManifest"),
+        "/changelog.json": get("What changed", "Changes to the library, newest first.", {"type": "object"}, tag="Guide", op="getChangelog"),
+        "/errata.json": get("Corrections", "What was found wrong, what it affected and how it was fixed.", {"type": "object"}, tag="Guide", op="getErrata"),
         "/formulas/compact.json": get("Compact lookup index", "Every formula as id -> [title, fields, error text]. The smallest file that lists everything: start here to find an id.",
                                       ref("CompactIndex"), {"count": 1363, "formulas": {"hall-factor": ["Hall factor", ["thermoelectrics", "transport"], "<= 0.0055%"]}}, op="getCompactIndex"),
         "/formulas/catalog.json": get("Catalogue", "One short entry per formula: title, what it computes, fields and a structured error summary.",
                                       ref("Catalog"), {"fields": {"thermoelectrics": "Thermoelectrics"}, "formulas": {"hall-factor": catalog["formulas"]["hall-factor"]}}, op="getCatalog"),
-        "/formulas/fields/{field}.json": get("Formulas of one field", "The catalogue entries of one field (a few kilobytes to tens of kilobytes).", ref("FieldShard"), op="getField",
+        "/formulas/fields/{field}.json": get("Formulas of one field", "The formulas of one field: rows of [title, id, accuracy_status, accuracy_text, computes], split into parts when long. /formulas/fields/index.json lists the fields.", ref("SplitFile"), tag="Find", op="getField",
                                              params=[{"name": "field", "in": "path", "required": True, "example": "thermoelectrics",
                                                       "schema": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
                                                       "description": "Field key with spaces written as hyphens, for example thermoelectrics, condensed-matter."}]),
@@ -257,7 +336,7 @@ def static_api() -> dict:
             "version": "1.0.0",
             "summary": "The formulas of science in exact form, with stated accuracy, as static JSON.",
             "description": ("Read-only JSON files served at https://stoodfast.com. There is no server logic, no key and no rate plan: "
-                            "every path is a file. Find an id in /formulas/compact.json, then read /formulas/{id}.json. "
+                            "every path is a file. Find an id with the small index files (start at /formulas/lookup.json), then read /formulas/{id}.json. "
                             "Errors are relative fractions (multiply by 100 for percent); always say whether a figure is proven, measured, reported or exact. "
                             + NOTE + f" Data licence: {LICENSE['name']} ({LICENSE['spdx']}). Attribution: {LICENSE['attribution']}. "
                             "A record's own license field, when present, governs that record."),
@@ -266,7 +345,8 @@ def static_api() -> dict:
         },
         "externalDocs": {"description": "Guide for agents", "url": "https://stoodfast.com/llms.txt"},
         "servers": [{"url": "https://stoodfast.com", "description": "The library (static files)"}],
-        "tags": [{"name": "Guide", "description": "Where to start"}, {"name": "Library", "description": "Formulas"},
+        "tags": [{"name": "Guide", "description": "Where to start"}, {"name": "Find", "description": "Small index files: find a formula without a large download"},
+                 {"name": "Library", "description": "Formulas"},
                  {"name": "Audits", "description": "Audited claims and judged candidates"}, {"name": "Other", "description": "Collected reports, not checked"}],
         "paths": paths,
         "components": {"schemas": schemas()},

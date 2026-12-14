@@ -52,17 +52,18 @@ FORMULA_COLUMNS = [
     ("lean_kind", "string"), ("lean_repository", "string"), ("lean_commit", "string"), ("lean_proved", "string"),
     ("review_author", "string"), ("review_reviewer", "string"), ("review_verdict", "string"),
     ("provenance_claim_status", "string"), ("provenance_lab", "string"), ("provenance_source", "string"),
-    ("primary_reference", "string"), ("related_count", "int64"),
+    ("primary_reference", "string"), ("related_count", "int64"), ("audited_claims", "list<string>"),
+    ("record_version", "string"), ("date_modified", "string"),
     ("license", "string"), ("attribution", "string"), ("source_url", "string"), ("page_url", "string"),
     ("content_sha256", "string"), ("retrieved", "string"), ("dataset_version", "string"),
 ]
 CLAIM_COLUMNS = [
-    ("id", "string"), ("formula", "string"), ("exact", "string"), ("citation", "string"), ("stated_range", "string"),
-    ("proven_range", "string"), ("proven_upper_bound", "double"), ("proven_upper_bound_pct", "string"),
-    ("witness_lower_bound", "double"), ("witness_point_json", "string"), ("quoted_claims_json", "string"),
+    ("id", "string"), ("name", "string"), ("kind", "string"), ("formula", "string"), ("exact_reference", "string"),
+    ("citation", "string"), ("library_formula", "string"), ("accuracy_status", "string"), ("proven_worst_error", "double"),
+    ("proven_worst_error_text", "string"), ("range", "string"), ("results_json", "string"), ("quoted_claims_json", "string"),
     ("verdicts_json", "string"), ("verdict", "string"), ("original_wording", "string"),
-    ("license", "string"), ("attribution", "string"), ("source_url", "string"), ("content_sha256", "string"),
-    ("retrieved", "string"), ("dataset_version", "string"),
+    ("license", "string"), ("attribution", "string"), ("source_url", "string"), ("page_url", "string"),
+    ("content_sha256", "string"), ("retrieved", "string"), ("dataset_version", "string"),
 ]
 EDGE_COLUMNS = [("source", "string"), ("target", "string"), ("type", "string"), ("note", "string"),
                 ("license", "string"), ("dataset_version", "string")]
@@ -122,28 +123,37 @@ def formula_row(record: dict, catalog_entry, doc, version: str, default_license:
         "review_verdict": checked.get("status") or checked.get("review"),
         "provenance_claim_status": prov.get("claim_status"), "provenance_lab": prov.get("lab"), "provenance_source": prov.get("source"),
         "primary_reference": checked.get("reference"), "related_count": len(record.get("links") or []),
+        "audited_claims": [a["claim_id"] for a in (record.get("audited_everyday_formulas") or [])
+                           if isinstance(a, dict) and isinstance(a.get("claim_id"), str)],
+        "record_version": (record.get("identifier") or {}).get("record_version") if isinstance(record.get("identifier"), dict) else None,
+        "date_modified": record.get("date_modified"),
         "license": spdx, "attribution": attribution, "source_url": doc.url, "page_url": record.get("page"),
         "content_sha256": doc.sha256, "retrieved": doc.retrieved, "dataset_version": version,
     }
 
 
-def claim_row(claim: dict, doc, version: str, default_license: dict) -> dict:
+def claim_row(claim: dict, entry: dict, doc, version: str, default_license: dict) -> dict:
+    """One audited claim: from its own file (claims/<id>.json), or from published-claims.json on an older site."""
     spdx, attribution = record_license(claim, default_license)
-
-    def number(key):
-        v = claim.get(key)
-        return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+    acc = claim.get("accuracy") if isinstance(claim.get("accuracy"), dict) else {}
+    worst = acc.get("value", claim.get("proven_upper_bound"))
+    library = claim.get("library_formula")
+    library = library.get("id") if isinstance(library, dict) else (library or entry.get("library_formula"))
+    quoted = claim.get("claims_quoted") or claim.get("claims")
     return {
-        "id": claim["id"], "formula": claim.get("formula"), "exact": claim.get("exact"), "citation": claim.get("citation"),
-        "stated_range": claim.get("stated_range"), "proven_range": claim.get("proven_range"),
-        "proven_upper_bound": number("proven_upper_bound"), "proven_upper_bound_pct": claim.get("proven_upper_bound_pct"),
-        "witness_lower_bound": number("witness_lower_bound"),
-        "witness_point_json": dumps(claim["witness_point"]) if claim.get("witness_point") else None,
-        "quoted_claims_json": dumps(claim["claims"]) if claim.get("claims") else None,
+        "id": claim["id"], "name": claim.get("name") or entry.get("name"), "kind": claim.get("kind") or entry.get("kind"),
+        "formula": claim.get("formula"), "exact_reference": claim.get("exact_reference") or claim.get("exact"),
+        "citation": claim.get("citation"), "library_formula": library if isinstance(library, str) else None,
+        "accuracy_status": acc.get("status") or ("proven" if isinstance(worst, (int, float)) else None),
+        "proven_worst_error": float(worst) if isinstance(worst, (int, float)) and not isinstance(worst, bool) else None,
+        "proven_worst_error_text": acc.get("percent_text") or claim.get("proven_upper_bound_pct"),
+        "range": acc.get("range") or claim.get("proven_range"),
+        "results_json": dumps(claim["results"]) if claim.get("results") else None,
+        "quoted_claims_json": dumps(quoted) if quoted else None,
         "verdicts_json": dumps(claim["verdicts"]) if claim.get("verdicts") else None,
         "verdict": claim.get("verdict"), "original_wording": claim.get("original_wording"),
-        "license": spdx, "attribution": attribution, "source_url": doc.url, "content_sha256": doc.sha256,
-        "retrieved": doc.retrieved, "dataset_version": version,
+        "license": spdx, "attribution": attribution, "source_url": doc.url, "page_url": claim.get("page"),
+        "content_sha256": doc.sha256, "retrieved": doc.retrieved, "dataset_version": version,
     }
 
 
@@ -236,7 +246,7 @@ Rows by status in this version:
 | File | Rows | What |
 | --- | --- | --- |
 | `formulas` | {counts['formulas']} | one formula per row |
-| `claims` | {counts['claims']} | audits of the accuracy quoted for published everyday formulas, beside the proven worst error |
+| `claims` | {counts['claims']} | audits of the accuracy quoted for published everyday formulas, beside the proven worst error; `library_formula` is the formula each was audited against |
 | `graph_edges` | {counts['edges']} | how formulas relate (built on, limit of, uses, same structure, ...) |
 
 `manifest.json` and `SHA256SUMS` list every file with its SHA-256. Each formula row also carries `source_url`,
@@ -253,6 +263,7 @@ Rows by status in this version:
 `accuracy_range_json`, `accuracy_method`, `accuracy_evidence_url`;
 `lean_kind`, `lean_repository`, `lean_commit`, `lean_proved`; `review_author`, `review_reviewer`, `review_verdict`;
 `provenance_claim_status`, `provenance_lab`, `provenance_source`, `primary_reference`; `related_count`;
+`audited_claims` (ids of the audits the site links to this formula), `record_version`, `date_modified`;
 `license`, `attribution`, `source_url`, `page_url`, `content_sha256`, `retrieved`, `dataset_version`.
 
 ## Use
@@ -354,8 +365,12 @@ def main(argv=None) -> int:
             print(f"no record for {fid}; skipped", file=sys.stderr)
             continue
         formulas.append(formula_row(record, entries.get(fid), doc, version, default_license))
-    claims_list, _whole, claims_doc = lib._claims()
-    claims = [claim_row(c, claims_doc, version, default_license) for c in sorted(claims_list, key=lambda c: c["id"])]
+    claims_index, _about, _index_doc = lib._claims_index()
+    claims = []
+    for cid in sorted(claims_index):
+        claim, claim_doc = lib._one_claim(cid)
+        if claim is not None:
+            claims.append(claim_row(claim, claims_index[cid], claim_doc, version, default_license))
     graph, _gdoc = store.read_json("formulas/graph.json")
     edges = sorted(({"source": l.get("from"), "target": l.get("to"), "type": l.get("type"), "note": l.get("note") or None,
                      "license": default_license["spdx"], "dataset_version": version} for l in graph.get("links", [])),

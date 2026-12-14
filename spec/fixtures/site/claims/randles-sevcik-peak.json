@@ -1,0 +1,152 @@
+{
+ "id": "randles-sevcik-peak",
+ "kind": "certified constant",
+ "name": "i_p = 0.4463 n F A C (n F v D/(R T))^(1/2): 0.4463 is the peak of the current function pi…",
+ "url": "https://stoodfast.com/claims/randles-sevcik-peak.json",
+ "page": "https://stoodfast.com/claims/randles-sevcik-peak.html",
+ "formula": "i_p = 0.4463 n F A C (n F v D/(R T))^(1/2): 0.4463 is the peak of the current function pi^(1/2) chi",
+ "exact_reference": "pi^(1/2) chi(x) = D^(1/2) L(x), the half-derivative of the logistic function L = 1/(1 + e^-x); = -Li_(-1/2)(-e^x), the complete Fermi-Dirac integral F_(-3/2)(x). Its maximum is at the unique zero x* of F_(-5/2)(x) = -Li_(-3/2)(-e^x), proven by interval Newton; F increases before x* and decreases after it on [-1, 8] (signs proven on 16 pieces), and is smaller than the peak outside [-1, 8] (lemmas).",
+ "citation": "R. S. Nicholson and I. Shain, Anal. Chem. 36, 706 (1964), Table I",
+ "accuracy": {
+  "status": "proven",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": null,
+  "range": null,
+  "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
+  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "results": [
+  {
+   "name": "i_p = 0.4463 n F A C (n F v D/(R T))^(1/2): 0.4463 is the peak of the current function pi…",
+   "certified_value": {
+    "peak": "[0.446294694844991122686614658527 +/- 2.16e-31]",
+    "x_star": "[1.10894923342229867650567599814 +/- 1.69e-30]",
+    "peak_potential_mV_at_298.15K": "[28.49176592 +/- 9.71e-10]",
+    "constant_at_298.15K_C_per_mol_per_sqrtV": "[268645.251914 +/- 2.12e-7]"
+   },
+   "printed_values": [
+    {
+     "printed": "0.4463",
+     "source": "Nicholson and Shain 1964, Table I; Wikipedia 'Randles-Sevcik equation' (citing Zanello)",
+     "correct_to_the_digits_printed": true
+    },
+    {
+     "printed": "0.446",
+     "source": "IUPAC Gold Book, k = 0.446 (as quoted; secondary)",
+     "correct_to_the_digits_printed": true
+    },
+    {
+     "printed": "2.69e5",
+     "source": "Bard and Faulkner 2001, as cited by Wikipedia (constant at 25 C)",
+     "correct_to_the_digits_printed": true
+    },
+    {
+     "printed": "2.68648e5",
+     "source": "Pine Research knowledge base (secondary; computed from the rounded 0.4463)",
+     "correct_to_the_digits_printed": false
+    },
+    {
+     "printed": "2.687e5",
+     "source": "US patent 8062491 (secondary)",
+     "correct_to_the_digits_printed": false
+    },
+    {
+     "printed": "28.5",
+     "source": "Nicholson and Shain 1964: peak 28.5/n mV from the half-wave potential at 25 C",
+     "correct_to_the_digits_printed": true
+    }
+   ],
+   "verdict": "0.4463 correct to the digits printed; the proven digits are new only as a proof",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": null,
+    "unit": "relative fraction",
+    "percent_text": null,
+    "range": null,
+    "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
+    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   }
+  }
+ ],
+ "claims_quoted": [],
+ "verdicts": [],
+ "verdict": "0.4463 correct to the digits printed; the proven digits are new only as a proof",
+ "original_wording": null,
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "randles-sevcik-peak-current",
+  "title": "Randles–Sevcik voltammetric peak current",
+  "page": "https://stoodfast.com/formulas/randles-sevcik-peak-current.html",
+  "json": "https://stoodfast.com/formulas/randles-sevcik-peak-current.json"
+ },
+ "relation": "the constant 0.4463 in this formula's everyday form, certified to many digits",
+ "entry": {
+  "kind": "certified constant",
+  "enclosure": {
+   "peak": "[0.446294694844991122686614658527 +/- 2.16e-31]",
+   "x_star": "[1.10894923342229867650567599814 +/- 1.69e-30]",
+   "peak_potential_mV_at_298.15K": "[28.49176592 +/- 9.71e-10]",
+   "constant_at_298.15K_C_per_mol_per_sqrtV": "[268645.251914 +/- 2.12e-7]"
+  },
+  "tails": {
+   "left": {
+    "range": "x <= -1",
+    "F_at_most": 0.36787944117144233
+   },
+   "right": {
+    "range": "x >= 8",
+    "F_at_most": 0.32342876248206226
+   }
+  },
+  "lemmas": [
+   "F(x) = (1/sqrt pi) integral_0^oo s^(-1/2) L'(x - s) ds with 0 < L'(u) <= min(e^u, 1/4), integral L' = 1",
+   "x <= -1: F <= e^x <= 1/e = 0.3679",
+   "x >= 8: F <= (sqrt(2x) e^(-x/2) + sqrt(2/x))/sqrt(pi) <= 0.3235"
+  ],
+  "si_constants": "exact 2019 SI: F = N_A e, R = N_A k",
+  "printed_values": [
+   {
+    "printed": "0.4463",
+    "source": "Nicholson and Shain 1964, Table I; Wikipedia 'Randles-Sevcik equation' (citing Zanello)",
+    "correct_to_the_digits_printed": true
+   },
+   {
+    "printed": "0.446",
+    "source": "IUPAC Gold Book, k = 0.446 (as quoted; secondary)",
+    "correct_to_the_digits_printed": true
+   },
+   {
+    "printed": "2.69e5",
+    "source": "Bard and Faulkner 2001, as cited by Wikipedia (constant at 25 C)",
+    "correct_to_the_digits_printed": true
+   },
+   {
+    "printed": "2.68648e5",
+    "source": "Pine Research knowledge base (secondary; computed from the rounded 0.4463)",
+    "correct_to_the_digits_printed": false
+   },
+   {
+    "printed": "2.687e5",
+    "source": "US patent 8062491 (secondary)",
+    "correct_to_the_digits_printed": false
+   },
+   {
+    "printed": "28.5",
+    "source": "Nicholson and Shain 1964: peak 28.5/n mV from the half-wave potential at 25 C",
+    "correct_to_the_digits_printed": true
+   }
+  ],
+  "identity_note": "The series sum (-1)^(j+1) sqrt(j) e^(jx) for the reversible current is classical, and polylogarithms were used for it by Mocak and Bond (2004); a 2026 ChemTexts tutorial calls 0.4463 the maximum of the semi-derivative of the sigmoid. Naming it the Fermi-Dirac integral F_(-3/2) is a relabelling, likely known; no novelty is claimed for the identity.",
+  "wall_seconds": 0.0,
+  "batch": "3"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

@@ -320,6 +320,66 @@
   "all_checks_passed": true,
   "file": "https://stoodfast.com/formulas/pure/ackeret-supersonic-airfoil-lift.json"
  },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "alpha from 0.02 to 0.2; Ma from 1.2 to 4",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/ackeret-supersonic-airfoil-lift.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "J. Ackeret, Luftkraefte auf Fluegel, die mit groesserer als Schallgeschwindigkeit bewegt werden, Z. Flugtech. Motorluftschiffahrt 16, 72 (1925)",
+  "H. W. Liepmann and A. Roshko, Elements of Gasdynamics, John Wiley and Sons (1957)",
+  "J. D. Anderson, Modern Compressible Flow: With Historical Perspective, McGraw-Hill",
+  "A. Busemann, Aerodynamischer Auftrieb bei Ueberschallgeschwindigkeit, Luftfahrtforschung 12, 210 (1935)"
+ ],
+ "date_modified": "2026-12-12",
+ "identifier": {
+  "id": "ackeret-supersonic-airfoil-lift",
+  "permanent_url": "https://stoodfast.com/formulas/ackeret-supersonic-airfoil-lift.html",
+  "json": "https://stoodfast.com/formulas/ackeret-supersonic-airfoil-lift.json",
+  "fingerprint": "nff1:ac308c53d9a1d75745c9d0036ad8282df79970427e57b7bcf49af9e912db6a92",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "36ec4e074e08c384",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "c_l": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "alpha": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "Ma": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Ackeret supersonic airfoil lift.\" Stoodfast formula library, formula ackeret-supersonic-airfoil-lift, record version 36ec4e074e08c384, 2026-12-12. https://stoodfast.com/formulas/ackeret-supersonic-airfoil-lift.html",
+  "bibtex": "https://stoodfast.com/formulas/ackeret-supersonic-airfoil-lift.bib",
+  "csl_json": "https://stoodfast.com/formulas/ackeret-supersonic-airfoil-lift.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
  "target": {
   "name": "c_l",
   "unit": "1",

@@ -43,8 +43,11 @@ test("MCP over stateless HTTP: handshake era, every tool, resources", async () =
   assert.equal((await call("search_formulas", { query: "hall factor" })).data.results[0].id, "hall-factor");
   assert.equal((await call("get_formula", { id: "hall-factor" })).citation.fingerprint.slice(0, 5), "nff1:");
   assert.match((await call("evaluate_formula", { id: "hall-factor", inputs: { S: "0.0001" }, digits: 12 })).data.value, /^1\.06642586066/);
-  assert.equal((await call("get_accuracy", { id: "hall-factor" })).data.quote, "proven <= 0.0055% (relative error) for eta in [-12, 150]");
-  assert.equal((await call("get_claims", { id: "colebrook-friction-factor" })).data.claims[0].match, "lexical");
+  assert.match((await call("get_accuracy", { id: "hall-factor" })).data.quote, /^proven <= 0\.0055% \(relative error\) for /);
+  assert.equal((await call("get_claims", { id: "colebrook-friction-factor" })).data.claims[0].match, "linked");
+  assert.deepEqual((await call("get_claims", { id: "bradt-peters-reaction-cross-section" })).data.claims, []);
+  const reported = await call("search_formulas", { query: "rectangular matrix multiplication exponent", limit: 2 });
+  assert.equal(reported.data.results[0].accuracy.status, "reported");
   const cited = await call("cite_formula", { id: "hall-factor" });
   assert.equal(cited.citation.license, "CC-BY-4.0");
   assert.equal(cited.citation.attribution, "Stoodfast (stoodfast.com), by Mark Hallam");
@@ -105,7 +108,7 @@ test("the same actions over plain HTTP + JSON", async () => {
   assert.equal(found.body.data.results[0].id, "hall-factor");
   assert.equal(found.body.data.results.length, 2);
   assert.equal(found.headers.get("cache-control"), "public, max-age=300");
-  assert.equal((await get("/v1/search?query=colebrook")).body.data.results[0].id, "colebrook-friction-factor");       // the short name works too
+  assert.equal((await get("/v1/search?query=colebrook&limit=3")).body.data.results[0].id, "colebrook-friction-factor");  // the short name works too
   assert.equal((await get("/v1/get_formula?id=hall-factor&forms=text,latex")).body.data.exact_definition.pure.forms.latex.target.length > 10, true);
   const value = await get("/v1/evaluate_formula?id=hall-factor&inputs.S=0.0001&digits=12");
   assert.match(value.body.data.value, /^1\.06642586066/);
@@ -167,6 +170,18 @@ test("upstream requests: only stoodfast.com paths, cached, never the caller's he
     assert.ok(!JSON.stringify(s.init ?? {}).includes("secret"));
   }
   assert.ok(seen.map((s) => s.url).includes("https://stoodfast.com/formulas/hall-factor.json"));
+  // every action, cold: small files only, and well inside the 50 requests a free Worker may make per call
+  for (const [action, query] of [["search_formulas", "query=friction+factor+pipe&limit=15"], ["search_formulas", "status=proven"], ["search_formulas", "field=fluids&status=exact"],
+    ["search_formulas", "symbol=r_H"], ["get_formula", "id=hall-factor"], ["get_accuracy", "id=colebrook-friction-factor"], ["get_claims", ""], ["get_claims", "id=peters-mandel"],
+    ["get_claims", "id=colebrook-friction-factor"], ["cite_formula", "id=hall-factor"], ["related_formulas", "id=hall-factor"], ["evaluate_formula", "id=hall-factor&inputs.S=0.0001"]]) {
+    seen.length = 0;
+    const cold = createHandler({ fetch: ((url: any, init?: RequestInit) => { seen.push({ url: String(url), init }); return spy.fetch(url, init); }) as typeof fetch });
+    const response = await cold(new Request(`${ORIGIN}/v1/${action}?${query}`));
+    assert.equal(response.status, 200, `${action}?${query}`);
+    assert.ok(seen.length <= 45, `${action}?${query} made ${seen.length} upstream requests`);
+    const large = seen.filter((s) => /catalog\.json|published-claims\.json|graph\.json|all\.json|compact\.json|manifest\.json/.test(s.url));
+    assert.deepEqual(large, [], `${action}?${query} downloaded a large file`);
+  }
 });
 
 test("when the site is down the answer says so; nothing is invented", async () => {

@@ -72,6 +72,71 @@
   }
  },
  "pure": null,
+ "accuracy": {
+  "status": "reported by a lab, not independently confirmed",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": null,
+  "range": null,
+  "method": "Reported by OpenAI. The formula is evaluated exactly as written; that it equals the quantity named is the lab's own report, which nobody outside the lab has confirmed.",
+  "evidence_url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/379.md",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "V. Vassilevska Williams, Y. Xu, Z. Xu, R. Zhou, SODA 2024",
+  "J. Alman et al., SODA 2025",
+  "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/379.md"
+ ],
+ "date_modified": "2026-12-14",
+ "identifier": {
+  "id": "rectangular-matrix-multiplication-exponent-reported",
+  "permanent_url": "https://stoodfast.com/formulas/rectangular-matrix-multiplication-exponent-reported.html",
+  "json": "https://stoodfast.com/formulas/rectangular-matrix-multiplication-exponent-reported.json",
+  "fingerprint": null,
+  "most_exact_formula_fingerprint": null,
+  "record_version": "52dcff992f9416b7",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "omega": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "x": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "y": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "z": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Rectangular matrix multiplication exponent: the closed form reported by OpenAI (not confirmed).\" Stoodfast formula library, formula rectangular-matrix-multiplication-exponent-reported, record version 52dcff992f9416b7, 2026-12-14. https://stoodfast.com/formulas/rectangular-matrix-multiplication-exponent-reported.html",
+  "bibtex": "https://stoodfast.com/formulas/rectangular-matrix-multiplication-exponent-reported.bib",
+  "csl_json": "https://stoodfast.com/formulas/rectangular-matrix-multiplication-exponent-reported.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
  "target": {
   "name": "omega",
   "unit": "1",

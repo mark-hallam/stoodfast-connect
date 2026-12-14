@@ -1,0 +1,465 @@
+{
+ "id": "nernst-coefficient-parabolic-band",
+ "title": "Nernst coefficient of a parabolic band",
+ "computes": "the isothermal, low-field transverse thermomagnetic (Nernst) coefficient N = E_y/(B_z dT/dx) of a single parabolic band with relaxation time tau = tau0*(E/k_B T)^r, at any degeneracy, from complete Fermi-Dirac integrals",
+ "plain": "",
+ "fields": [
+  "thermoelectrics",
+  "transport",
+  "materials"
+ ],
+ "exact_definition": {
+  "text": "N = k_B/e*mu0*((2*r+5/2)*fermi(2*r+3/2, eta)*(r+3/2)*fermi(r+1/2, eta) - (2*r+3/2)*fermi(2*r+1/2, eta)*(r+5/2)*fermi(r+3/2, eta))/((r+3/2)*fermi(r+1/2, eta))**2",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/nernst-coefficient-parabolic-band.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "nondegenerate single-band Nernst coefficient",
+  "expression": "r*k_B/e*mu_H",
+  "source": "Putley, The Hall Effect and Related Phenomena (Butterworths, 1960); Delves, Rep. Prog. Phys. 28, 249 (1965): to trace to the exact equation",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "degenerate metals",
+   "what": "Boltzmann theory of galvanomagnetic and thermomagnetic effects in metals, with the Nernst coefficient set by the energy derivative of the mobility at the Fermi level; it vanishes for an energy-independent tau (the Sondheimer cancellation)",
+   "source": "E. H. Sondheimer, Proc. R. Soc. Lond. A 193, 484 (1948)"
+  },
+  {
+   "stage": "semiconductors, any degeneracy",
+   "what": "Fermi-integral form for a parabolic band with power-law scattering, and the nondegenerate Q = r(k_B/e)mu_H",
+   "source": "Putley 1960; Delves, Rep. Prog. Phys. 28, 249 (1965): to trace"
+  },
+  {
+   "stage": "Nernst effect in thermoelectric and correlated materials",
+   "what": "Nernst coefficient as a probe of the scattering exponent and of mobility",
+   "source": "K. Behnia, J. Phys.: Condens. Matter 21, 113101 (2009): to trace"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "minor issues",
+  "reference": "E. H. Sondheimer, Proc. R. Soc. Lond. A 193, 484 (1948); E. H. Putley, The Hall Effect and Related Phenomena (Butterworths, 1960); R. T. Delves, Rep. Prog. Phys. 28, 249 (1965)"
+ },
+ "published_values": [
+  {
+   "at": {
+    "eta": -20,
+    "r": -0.5,
+    "mu0": 1
+   },
+   "value": -3.818456e-05,
+   "tolerance": 0.0001,
+   "source": "Nondegenerate acoustic-phonon scattering: Q = r*(k_B/e)*mu_H with r = -1/2 and mu_H = (3*pi/8)*mu, so Q = -(3*pi/16)*(k_B/e)*mu (Putley, The Hall Effect and Related Phenomena, 1960; Delves, Rep. Prog. Phys. 28, 249 (1965)); exact page or equation to trace. Here mu = mu0*Gamma(2)/Gamma(5/2)."
+  },
+  {
+   "at": {
+    "eta": -20,
+    "r": 1.5,
+    "mu0": 1
+   },
+   "value": 0.0011276379,
+   "tolerance": 0.0001,
+   "source": "Nondegenerate ionized-impurity scattering: Q = r*(k_B/e)*mu_H with r = 3/2 and Hall factor 315*pi/512 (Putley 1960; Delves 1965); exact page or equation to trace. Here mu_H = mu0*Gamma(11/2)/Gamma(4)."
+  }
+ ],
+ "defined_for": "the isothermal, low-field transverse thermomagnetic (Nernst) coefficient N = E_y/(B_z dT/dx) of a single parabolic band with relaxation time tau = tau0*(E/k_B T)^r, at any degeneracy, from complete Fermi-Dirac integrals",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "hall-factor",
+   "to_title": "Hall factor",
+   "kind": "formula",
+   "note": "uses the same <tau^2>/<tau>^2 Fermi-integral averages; nondegenerate N = r(k_B/e)r_H*mu"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "mott-formula-seebeck",
+   "to_title": "Mott formula for the diffusion Seebeck coefficient",
+   "kind": "formula",
+   "note": "the degenerate limit is a Mott-type energy derivative: of the mobility here, of the conductivity there"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "nondegenerate-seebeck-reduced-fermi-level",
+   "to_title": "Seebeck coefficient from the reduced Fermi level",
+   "kind": "formula",
+   "note": "the same parabolic band, power-law tau and Fermi-integral formalism give the Seebeck coefficient"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "pisarenko",
+   "to_title": "Seebeck coefficient from carrier density (Pisarenko relation)",
+   "kind": "formula",
+   "note": "single parabolic band with scattering exponent r"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "acoustic-phonon-mobility-fermi-dirac",
+   "to_title": "Acoustic-phonon deformation-potential mobility at any degeneracy",
+   "kind": "formula",
+   "note": "r = -1/2 sets the mobility prefactor mu0"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "brooks-herring-ionized-impurity-mobility",
+   "to_title": "Ionized-impurity mobility in a semiconductor (Brooks-Herring)",
+   "kind": "formula",
+   "note": "r = 3/2 (apart from the logarithm) for ionized-impurity scattering"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "weighted-mobility",
+   "to_title": "Weighted mobility",
+   "kind": "formula",
+   "note": "the same mobility prefactor and Fermi integrals"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/nernst-coefficient-parabolic-band.html",
+ "json": "https://stoodfast.com/formulas/nernst-coefficient-parabolic-band.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:18d88d98c4fae96ec4566183c1fd200151419f39fb8886b74035edeb42ec903f",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "k_B*mu0*((3/2 + r)*(5/2 + 2*r)*fermi(1/2 + r, eta)*fermi(3/2 + 2*r, eta) - (3/2 + 2*r)*(5/2 + r)*fermi(1/2 + 2*r, eta)*fermi(3/2 + r, eta))/(fermi(1/2 + r, eta)^2*(3/2 + r)^2*e)"
+   },
+   "latex": {
+    "target": "\\frac{k_{B} \\mathrm{mu0} \\left(\\left(\\frac{3}{2} + r\\right) \\left(\\frac{5}{2} + 2 r\\right) \\mathcal{F}_{\\frac{1}{2} + r}\\left(\\eta\\right) \\mathcal{F}_{\\frac{3}{2} + 2 r}\\left(\\eta\\right) - \\left(\\frac{3}{2} + 2 r\\right) \\left(\\frac{5}{2} + r\\right) \\mathcal{F}_{\\frac{1}{2} + 2 r}\\left(\\eta\\right) \\mathcal{F}_{\\frac{3}{2} + r}\\left(\\eta\\right)\\right)}{{\\mathcal{F}_{\\frac{1}{2} + r}\\left(\\eta\\right)}^{2} {\\left(\\frac{3}{2} + r\\right)}^{2} e}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>N</mi><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mi>mu0</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mrow><mo>(</mo><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>+</mo><mi>r</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>r</mi></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mi>r</mi></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>r</mi></mrow></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mrow><mo>(</mo><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>r</mi></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mn>5</mn><mn>2</mn></mfrac><mo>+</mo><mi>r</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>r</mi></mrow></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>+</mo><mi>r</mi></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mi>r</mi></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>+</mo><mi>r</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mi>e</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(e, eta, k_B, mu0, r):\n    return (k_B * mu0 * mp.power(mp.re(-mp.gamma((mp.mpf(1)/2 + r) + 1) * mp.polylog((mp.mpf(1)/2 + r) + 1, -mp.exp(eta))), mp.mpf(-2)) * (((mp.mpf(3)/2 + r) * (mp.mpf(5)/2 + (mp.mpf(2) * r)) * mp.re(-mp.gamma((mp.mpf(1)/2 + r) + 1) * mp.polylog((mp.mpf(1)/2 + r) + 1, -mp.exp(eta))) * mp.re(-mp.gamma((mp.mpf(3)/2 + (mp.mpf(2) * r)) + 1) * mp.polylog((mp.mpf(3)/2 + (mp.mpf(2) * r)) + 1, -mp.exp(eta)))) + (mp.mpf(-1) * (mp.mpf(3)/2 + (mp.mpf(2) * r)) * (mp.mpf(5)/2 + r) * mp.re(-mp.gamma((mp.mpf(1)/2 + (mp.mpf(2) * r)) + 1) * mp.polylog((mp.mpf(1)/2 + (mp.mpf(2) * r)) + 1, -mp.exp(eta))) * mp.re(-mp.gamma((mp.mpf(3)/2 + r) + 1) * mp.polylog((mp.mpf(3)/2 + r) + 1, -mp.exp(eta))))) * mp.power((mp.mpf(3)/2 + r), mp.mpf(-2)) * mp.power(e, mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "eta": {
+     "unit": "1",
+     "meaning": "reduced chemical potential (E_F - E_band_edge)/(k_B*T)",
+     "range": [
+      -15,
+      30
+     ]
+    },
+    "r": {
+     "unit": "1",
+     "meaning": "scattering exponent in tau proportional to E^r (-1/2 acoustic-phonon deformation potential, 3/2 ionized impurity)",
+     "range": [
+      -0.5,
+      1.5
+     ]
+    },
+    "mu0": {
+     "unit": "A*s**2/kg",
+     "meaning": "mobility prefactor e*tau0/m*, the mobility of a carrier with energy k_B*T",
+     "range": [
+      0.001,
+      10
+     ]
+    }
+   },
+   "constants": [
+    "k_B",
+    "e"
+   ],
+   "functions": {
+    "fermi": "fermi(j, eta) = integral from 0 to oo of x^j / (1 + exp(x - eta)) dx (the complete Fermi-Dirac integral, without the 1/Gamma(j+1) normalisation)"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 5.690722448581231e-48
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "eta": "-15.0",
+      "r": "-0.5",
+      "mu0": "0.001"
+     },
+     "value": "-0.0000000381845606848461888025156633629"
+    },
+    {
+     "at": {
+      "eta": "-12.631578947368421",
+      "r": "0.16666666666666663",
+      "mu0": "0.021544346900318832"
+     },
+     "value": "0.000000354660683529658925294307769979"
+    },
+    {
+     "at": {
+      "eta": "-10.263157894736842",
+      "r": "0.8333333333333333",
+      "mu0": "0.46415888336127775"
+     },
+     "value": "0.0000890960944370798814509849259178"
+    },
+    {
+     "at": {
+      "eta": "-7.894736842105264",
+      "r": "1.5",
+      "mu0": "10.0"
+     },
+     "value": "0.0112763586743641189231037446552"
+    },
+    {
+     "at": {
+      "eta": "-5.526315789473685",
+      "r": "-0.5",
+      "mu0": "0.001"
+     },
+     "value": "-0.000000038143965481159725187268635974"
+    },
+    {
+     "at": {
+      "eta": "-3.157894736842106",
+      "r": "0.16666666666666663",
+      "mu0": "0.021544346900318832"
+     },
+     "value": "0.000000353181711963449848433826446238"
+    },
+    {
+     "at": {
+      "eta": "-0.7894736842105274",
+      "r": "0.8333333333333333",
+      "mu0": "0.46415888336127775"
+     },
+     "value": "0.0000880521653193357344828753109118"
+    },
+    {
+     "at": {
+      "eta": "1.5789473684210513",
+      "r": "1.5",
+      "mu0": "10.0"
+     },
+     "value": "0.0112951194370830662918539953852"
+    },
+    {
+     "at": {
+      "eta": "3.94736842105263",
+      "r": "-0.5",
+      "mu0": "0.001"
+     },
+     "value": "-0.0000000135949031737409454458694210338"
+    },
+    {
+     "at": {
+      "eta": "6.315789473684209",
+      "r": "0.16666666666666663",
+      "mu0": "0.021544346900318832"
+     },
+     "value": "0.000000187182974472681703760994413174"
+    },
+    {
+     "at": {
+      "eta": "8.684210526315788",
+      "r": "0.8333333333333333",
+      "mu0": "0.46415888336127775"
+     },
+     "value": "0.0000740601985022946548662866311896"
+    },
+    {
+     "at": {
+      "eta": "11.052631578947366",
+      "r": "1.5",
+      "mu0": "10.0"
+     },
+     "value": "0.0151444716655766416432571727507"
+    },
+    {
+     "at": {
+      "eta": "13.421052631578945",
+      "r": "-0.5",
+      "mu0": "0.001"
+     },
+     "value": "-0.00000000283905583691774101168848953195"
+    },
+    {
+     "at": {
+      "eta": "15.789473684210524",
+      "r": "0.16666666666666663",
+      "mu0": "0.021544346900318832"
+     },
+     "value": "0.0000000992869452881830528742954149876"
+    },
+    {
+     "at": {
+      "eta": "18.157894736842103",
+      "r": "0.8333333333333333",
+      "mu0": "0.46415888336127775"
+     },
+     "value": "0.0000670357011718821545848162041713"
+    },
+    {
+     "at": {
+      "eta": "20.526315789473685",
+      "r": "1.5",
+      "mu0": "10.0"
+     },
+     "value": "0.0196831462111858398453503258824"
+    },
+    {
+     "at": {
+      "eta": "22.89473684210526",
+      "r": "-0.5",
+      "mu0": "0.001"
+     },
+     "value": "-0.00000000128752069134284826877570753326"
+    },
+    {
+     "at": {
+      "eta": "25.263157894736835",
+      "r": "0.16666666666666663",
+      "mu0": "0.021544346900318832"
+     },
+     "value": "0.000000068264342320961300694568295636"
+    },
+    {
+     "at": {
+      "eta": "27.631578947368418",
+      "r": "0.8333333333333333",
+      "mu0": "0.46415888336127775"
+     },
+     "value": "0.0000628153221582448934699869688625"
+    },
+    {
+     "at": {
+      "eta": "30.0",
+      "r": "1.5",
+      "mu0": "10.0"
+     },
+     "value": "0.0235301665618993281460341575877"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/nernst-coefficient-parabolic-band.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "eta from -15 to 30; r from -0.5 to 1.5; mu0 from 0.001 to 10",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/nernst-coefficient-parabolic-band.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "E. H. Sondheimer, The theory of the galvanomagnetic and thermomagnetic effects in metals, Proc. R. Soc. Lond. A 193, 484 (1948)",
+  "R. T. Delves, Thermomagnetic effects in semiconductors and semimetals, Rep. Prog. Phys. 28, 249 (1965): to trace the equation numbers",
+  "E. H. Putley, The Hall Effect and Related Phenomena (Butterworths, London, 1960): to trace the page"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "nernst-coefficient-parabolic-band",
+  "permanent_url": "https://stoodfast.com/formulas/nernst-coefficient-parabolic-band.html",
+  "json": "https://stoodfast.com/formulas/nernst-coefficient-parabolic-band.json",
+  "fingerprint": "nff1:18d88d98c4fae96ec4566183c1fd200151419f39fb8886b74035edeb42ec903f",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "9f0351c97e03afa6",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "N": {
+    "role": "output",
+    "unit": "m**2/(s*K)",
+    "ucum": "m2.s-1.K-1"
+   },
+   "eta": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "r": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "mu0": {
+    "role": "input",
+    "unit": "A*s**2/kg",
+    "ucum": "kg-1.s2.A",
+    "qudt_unit": "http://qudt.org/vocab/unit/M2-PER-V-SEC"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   },
+   "e": {
+    "name": "elementary charge",
+    "codata_name": "elementary charge",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?e",
+    "wikidata": "http://www.wikidata.org/entity/Q2101",
+    "wikipedia": "https://en.wikipedia.org/wiki/Elementary_charge"
+   }
+  },
+  "functions": {
+   "fermi": {
+    "dlmf": "https://dlmf.nist.gov/25.12",
+    "dlmf_title": "Polylogarithms (Fermi-Dirac integrals are in part iii; DLMF's F_s carries a 1/Gamma(s+1) factor that this library's fermi(j, eta) does not)"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Nernst coefficient of a parabolic band.\" Stoodfast formula library, formula nernst-coefficient-parabolic-band, record version 9f0351c97e03afa6, 2026-12-10. https://stoodfast.com/formulas/nernst-coefficient-parabolic-band.html",
+  "bibtex": "https://stoodfast.com/formulas/nernst-coefficient-parabolic-band.bib",
+  "csl_json": "https://stoodfast.com/formulas/nernst-coefficient-parabolic-band.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "N",
+  "unit": "m**2/(s*K)",
+  "meaning": "isothermal Nernst coefficient E_y/(B_z*dT/dx) at low field (V/(K*T)); sign convention: N = r*(k_B/e)*mu_H in the nondegenerate limit, the same for electrons and holes"
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "id": "blasius-fpp0",
+ "kind": "certified constant",
+ "name": "f''(0) of f''' + f f''/2 = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+ "url": "https://stoodfast.com/claims/blasius-fpp0.json",
+ "page": "https://stoodfast.com/claims/blasius-fpp0.html",
+ "formula": "f''(0) of f''' + f f''/2 = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+ "exact_reference": "Toepfer's scaling: f''(0) = F'(oo)^(-3/2) for F''' + F F''/2 = 0, F(0) = F'(0) = 0, F''(0) = 1; F integrated from 0 to 12 by validated Taylor steps (order 40, step 0.05, a Picard a-priori box on each step, 320-bit balls); tail lemma F'(12) <= F'(oo) <= F'(12) + 2 F''(12)/F(12).",
+ "citation": null,
+ "accuracy": {
+  "status": "proven",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": null,
+  "range": null,
+  "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
+  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "results": [
+  {
+   "name": "f''(0) of f''' + f f''/2 = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+   "certified_value": "[0.3320573362151962989371800620 +/- 6.30e-29]",
+   "printed_values": [
+    {
+     "printed": "0.33205733621519630",
+     "source": "Boyd 1999 (Experimental Mathematics 8, 381), as quoted (secondary)",
+     "check": "correct to the digits printed"
+    },
+    {
+     "printed": "0.332057336215196",
+     "source": "Wikipedia 'Blasius boundary layer' (small-eta series)",
+     "check": "correct to the digits printed"
+    },
+    {
+     "printed": "0.332057336215",
+     "source": "Fazio, free-boundary method (secondary)",
+     "check": "correct to the digits printed"
+    },
+    {
+     "printed": "0.332057336",
+     "source": "Asaithambi (secondary)",
+     "check": "correct to the digits printed"
+    },
+    {
+     "printed": "0.332043934904293",
+     "source": "Wikipedia 'Blasius boundary layer', a second value on the same page, uncited",
+     "check": "wrong in the digits printed"
+    }
+   ],
+   "verdict": "printed many-digit values confirmed; the second value on the Wikipedia page is wrong from the 5th significant digit",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": null,
+    "unit": "relative fraction",
+    "percent_text": null,
+    "range": null,
+    "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
+    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   }
+  }
+ ],
+ "claims_quoted": [],
+ "verdicts": [],
+ "verdict": "printed many-digit values confirmed; the second value on the Wikipedia page is wrong from the 5th significant digit",
+ "original_wording": null,
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "blasius-boundary-layer-friction",
+  "title": "Blasius laminar skin friction on a flat plate",
+  "page": "https://stoodfast.com/formulas/blasius-boundary-layer-friction.html",
+  "json": "https://stoodfast.com/formulas/blasius-boundary-layer-friction.json"
+ },
+ "relation": "the constant f''(0) in this formula, certified to many digits",
+ "entry": {
+  "kind": "certified constant",
+  "enclosure": "[0.3320573362151962989371800620 +/- 6.30e-29]",
+  "enclosure_width": 5.283562740756786e-29,
+  "tail_width": 2.2121460615006294e-28,
+  "steps": 240,
+  "printed_values": [
+   {
+    "printed": "0.33205733621519630",
+    "source": "Boyd 1999 (Experimental Mathematics 8, 381), as quoted (secondary)",
+    "check": "correct to the digits printed"
+   },
+   {
+    "printed": "0.332057336215196",
+    "source": "Wikipedia 'Blasius boundary layer' (small-eta series)",
+    "check": "correct to the digits printed"
+   },
+   {
+    "printed": "0.332057336215",
+    "source": "Fazio, free-boundary method (secondary)",
+    "check": "correct to the digits printed"
+   },
+   {
+    "printed": "0.332057336",
+    "source": "Asaithambi (secondary)",
+    "check": "correct to the digits printed"
+   },
+   {
+    "printed": "0.332043934904293",
+    "source": "Wikipedia 'Blasius boundary layer', a second value on the same page, uncited",
+    "check": "wrong in the digits printed"
+   }
+  ],
+  "earlier_rigorous_enclosure": {
+   "wording": "f''(0) = 0.469600 ± 0.000022 (normalisation f''' + f f'' = 0)",
+   "source": "Costin and Tanveer, arXiv:1303.1416 (abstract)",
+   "in_this_normalisation": [
+    0.3320417880960166,
+    0.33207290079438884
+   ],
+   "contains_ours": true
+  },
+  "wall_seconds": 0.1,
+  "batch": "3"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

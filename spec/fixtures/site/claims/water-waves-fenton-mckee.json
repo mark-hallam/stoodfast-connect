@@ -1,0 +1,200 @@
+{
+ "id": "water-waves-fenton-mckee",
+ "kind": "proven error bound",
+ "name": "Fenton–McKee wavelength",
+ "url": "https://stoodfast.com/claims/water-waves-fenton-mckee.json",
+ "page": "https://stoodfast.com/claims/water-waves-fenton-mckee.html",
+ "formula": "L = L0 [tanh((2 pi h/L0)^(3/4))]^(2/3), i.e. kh = k0h [coth((k0h)^(3/4))]^(2/3), k0h = omega^2 h/g",
+ "exact_reference": "kh, the unique positive root of kh tanh(kh) = k0h (linear dispersion omega^2 = g k tanh(k h)), enclosed by interval Newton (which also proves the root unique)",
+ "citation": "J. D. Fenton and W. D. McKee, 'On calculating the lengths of water waves', Coastal Engineering 14, 499-513 (1990), doi:10.1016/0378-3839(90)90032-R",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0166,
+  "unit": "relative fraction",
+  "percent_text": "<= 1.66%",
+  "range": "all depths",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
+ },
+ "results": [
+  {
+   "name": "Fenton–McKee wavelength",
+   "field": "coastal engineering",
+   "range": "all depths",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0166,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.66%",
+    "range": "all depths",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
+   },
+   "error_at_least": 0.01658481997306527,
+   "worst_point": {
+    "k0h": 0.34009721454820663,
+    "h/L0": 0.054128152827131945
+   },
+   "claim_quoted": "always better than 1.7%",
+   "verdict": "Holds."
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "which is exact in the limits of short and long waves, and in the intermediate range has an accuracy always better than 1.7%.",
+   "source": "Fenton and McKee 1990, abstract (original, read in the author's PDF at johndfenton.com)",
+   "claimed_error": 0.017,
+   "quantity": "wavelength L"
+  },
+  {
+   "wording": "In either form, this approximation has a maximum error of only 1.7%",
+   "source": "Fenton and McKee 1990, p. 507 (original)",
+   "claimed_error": 0.017
+  },
+  {
+   "wording": "MEASURED by others: error from -1.39% (h/L0 = 0.321) to +1.66% (h/L0 = 0.054), on a grid h/L0 = 1e-4 to 1 in steps of 1e-4",
+   "source": "Yamaguchi and Nonaka, 'Comparative study of explicit solutions to wave dispersion equation', Memoirs of the Faculty of Engineering, Ehime University 6 (2007), Eq. 18 (original)"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "accuracy always better than 1.7% (Fenton and McKee 1990), on L",
+   "verdict": "claim holds",
+   "why": "proven at most 1.66% on L over all depths; at least 1.658% at h/L0 = 0.0541"
+  },
+  {
+   "claim": "the same 1.7%, read as an error in k (or kh)",
+   "verdict": "claim holds",
+   "why": "on k: between 1.631% and 1.633%"
+  }
+ ],
+ "verdict": "holds (original wording found)",
+ "original_wording": "FOUND (abstract and body); the error is on the wavelength L, over all depths.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+ },
+ "library_formula": {
+  "id": "water-wave-dispersion",
+  "title": "Speed of water waves at any depth",
+  "page": "https://stoodfast.com/formulas/water-wave-dispersion.html",
+  "json": "https://stoodfast.com/formulas/water-wave-dispersion.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "all depths: 0 < k0h < infinity",
+  "proven_range": "k0h in (0, infinity): [1e-10, 30] by the box prover, the two ends by lemmas",
+  "proven_upper_bound": 0.0166,
+  "proven_upper_bound_pct": "1.66%",
+  "witness_lower_bound": 0.01658481997306527,
+  "witness_lower_bound_pct": "1.658%",
+  "witness_point": {
+   "k0h": 0.34009721454820663,
+   "h/L0": 0.054128152827131945
+  },
+  "box_bound": 0.0166,
+  "lemma_bounds": {
+   "small": {
+    "range": "0 < k0h <= 1e-10",
+    "on_k": 1.6666666666805556e-11,
+    "on_L": 1.6666666667083334e-11
+   },
+   "large": {
+    "range": "k0h >= 30",
+    "on_k": 9.791188069676701e-12,
+    "on_L": 9.791188069580834e-12
+   }
+  },
+  "on_wavenumber_k": {
+   "proven_upper_bound": 0.01633,
+   "proven_upper_bound_pct": "1.633%",
+   "witness_lower_bound": 0.016314251056301125,
+   "witness_lower_bound_pct": "1.631%",
+   "witness_point": {
+    "k0h": 0.34009721454820663,
+    "h/L0": 0.054128152827131945
+   },
+   "box_bound": 0.01633,
+   "lemma_bounds": [
+    1.6666666666805556e-11,
+    9.791188069676701e-12
+   ]
+  },
+  "lemmas": [
+   {
+    "range": "0 < k0h <= 1e-10",
+    "statement": "Exact: kh^2 = k0h (kh coth kh) and 1 <= x coth x <= 1 + x^2/3, so kh/sqrt(k0h) is in [1, (1 - k0h/3)^(-1/2)]. Fenton-McKee: kh/sqrt(k0h) = (t coth t)^(2/3), t = k0h^(3/4), in [1, (1 + t^2/3)^(2/3)]. Hunt: (kh)^2/k0h = k0h + 1/D, D = 1 + sum d_n k0h^n increasing (d_n >= 0). Guo: kh/sqrt(k0h) = (s/(1 - e^-s))^(1/m), s = k0h^(m/2), with 1 <= s/(1 - e^-s) <= 1 + s. The ratio of the two enclosures bounds the error (nullius.published2b.dispersion_end_lemmas)."
+   },
+   {
+    "range": "k0h >= 30",
+    "statement": "Exact: kh = k0h coth(kh) with kh > k0h, so kh/k0h is in [1, coth Y]. Each formula divided by k0h decreases to 1: Fenton-McKee coth(k0h^(3/4))^(2/3), Hunt sqrt(1 + 1/(k0h D)), Guo (1 - exp(-k0h^(m/2)))^(-1/m); so it lies in [1, its value at Y]."
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0166,
+    "largest_enclosed_error": 0.016599136847669716,
+    "boxes": 668,
+    "error_at_least": 0.01658481997306527,
+    "witness": {
+     "y": 0.34009721454820663
+    },
+    "box": {
+     "y": [
+      1e-10,
+      30.0
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.0166,
+      "proven": true
+     }
+    ],
+    "label": "fm on L, k0h 1e-10-30",
+    "wall_seconds": 0.1
+   },
+   {
+    "proven": true,
+    "bound": 0.01633,
+    "largest_enclosed_error": 0.016328929435523283,
+    "boxes": 461,
+    "error_at_least": 0.016314251056301125,
+    "witness": {
+     "y": 0.34009721454820663
+    },
+    "box": {
+     "y": [
+      1e-10,
+      30.0
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.01633,
+      "proven": true
+     }
+    ],
+    "label": "fm on k, k0h 1e-10-30",
+    "wall_seconds": 0.1
+   }
+  ],
+  "batch": "2b"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

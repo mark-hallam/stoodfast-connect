@@ -315,6 +315,71 @@
   "all_checks_passed": true,
   "file": "https://stoodfast.com/formulas/pure/crossing-number-complete-bipartite-zarankiewicz.json"
  },
+ "accuracy": {
+  "status": "machine-checked by Stoodfast, awaiting outside review",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": null,
+  "range": "m from 3 to 11; n from 3 to 12",
+  "method": "Reported by OpenAI. Stoodfast compiled this Lean proof on 14 December 2026 (Lean 4.34.1, Mathlib d13f23b7): it builds, the theorem it proves is identical to the one in the lab's statement file (every definition included), and it rests only on Lean's three standard axioms. A second proof checker was not run. No mathematician outside the lab has confirmed the result yet.",
+  "evidence_url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/BipartiteCrossing.lean",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "K. Zarankiewicz, Fund. Math. 41 (1954) 137-145",
+  "D. J. Kleitman, J. Combin. Theory 9 (1970) 315-323",
+  "D. R. Woodall, J. Graph Theory 17 (1993) 657-671",
+  "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/165.md"
+ ],
+ "date_modified": "2026-12-14",
+ "identifier": {
+  "id": "crossing-number-complete-bipartite-zarankiewicz",
+  "permanent_url": "https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.html",
+  "json": "https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.json",
+  "fingerprint": "nff1:d9df949c6f9f12b4354bfb33512bd14b7e1d44e5efdd76606f88890738e34a26",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "b8158c0d3a54f58c",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "Zc": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "m": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "n": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "cos": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Zarankiewicz's formula for the crossing number of the complete bipartite graph (equality reported by OpenAI).\" Stoodfast formula library, formula crossing-number-complete-bipartite-zarankiewicz, record version b8158c0d3a54f58c, 2026-12-14. https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.html",
+  "bibtex": "https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.bib",
+  "csl_json": "https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
  "target": {
   "name": "Zc",
   "unit": "1",

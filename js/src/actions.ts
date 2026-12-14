@@ -8,7 +8,8 @@ import { accuracyBrief, accuracyOf, normaliseStatus } from "./accuracy.ts";
 import { makeCitation } from "./cite.ts";
 import { build, constantValue, Deadline, NUMBER_RE, parse, readNumber } from "./evaluate.ts";
 import type { Parsed } from "./evaluate.ts";
-import { normalizeSiteIndex, SearchIndex, symbolKey, tokens } from "./search.ts";
+import { normalizeSiteIndex, SearchIndex, stem, symbolKey } from "./search.ts";
+import { SiteShards, siteName } from "./shards.ts";
 import type { SearchDoc } from "./search.ts";
 import { checkId, CONSTANTS, findAction, ID_RE, invalid, NOTICE, notFound, refused, SPEC, StoodfastError, validateArgs } from "./spec.ts";
 import { Store } from "./store.ts";
@@ -16,6 +17,10 @@ import type { Doc, StoreOptions } from "./store.ts";
 import type { Accuracy, Citation, Dict, Envelope, Status } from "./types.ts";
 
 const NAME_RE = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
+/** Most results returned per request when searching through the site's index files (each result costs one record fetch). */
+const SHARD_PAGE_MAX = 15;
+const SHARD_PAGE_MAX_WITH_STATUS = 8;
+const SHARD_STOP = new Set("and are for from its that the this with".split(" "));
 const SUMMARY_FORMS = ["text", "latex", "python"];
 type Out = [Dict, Citation];
 
@@ -27,12 +32,14 @@ export interface LibraryOptions extends StoreOptions {
 
 export class Library {
   readonly store: Store;
+  readonly shards: SiteShards;
   evalTimeLimitMs: number;
   private index?: { at: string; value: SearchIndex };
   private indexJob?: Promise<SearchIndex>;
 
   constructor(options: LibraryOptions = {}) {
     this.store = options.store ?? new Store(options);
+    this.shards = new SiteShards(this.store);
     this.evalTimeLimitMs = options.evalTimeLimitMs ?? 5000;
   }
 
@@ -43,6 +50,7 @@ export class Library {
     if (typeof own === "string" && own) {
       lic.spdx = own;
       lic.url = record?.license_url || lic.url;
+      lic.attribution = (typeof record?.attribution === "string" && record.attribution) || lic.attribution;
     } else if (own && typeof own === "object") {
       lic.spdx = own.spdx || own.id || lic.spdx;
       lic.url = own.url || lic.url;
@@ -51,6 +59,8 @@ export class Library {
     const out: Dict = { source: "Stoodfast", url: doc.url };
     if (record?.page) out.page = record.page;
     out.fingerprint = fingerprint ?? null;
+    const version = record?.identifier?.record_version;
+    if (typeof version === "string" && version) out.record_version = version;
     out.content_sha256 = doc.sha256;
     out.retrieved = doc.retrieved;
     out.origin = doc.origin;
@@ -78,6 +88,12 @@ export class Library {
     }
   }
 
+  /** The accuracy object of a record. The catalogue is consulted only for a record that does not state its own accuracy. */
+  private async accuracyFor(record: Dict): Promise<Accuracy> {
+    const own = record.accuracy && typeof record.accuracy === "object" && normaliseStatus(record.accuracy.status ?? record.accuracy.kind);
+    return accuracyOf(record, own ? null : await this.catalogEntry(record.id));
+  }
+
   private async record(id: string): Promise<[Dict, Doc]> {
     checkId(id);
     const path = `formulas/${id}.json`;
@@ -85,8 +101,12 @@ export class Library {
     if (!doc) {
       let near: string[] = [];
       try {
-        const found = (await this.searchIndex()).search({ query: id.replace(/-/g, " "), limit: 3 });
-        near = found.ids.filter((i) => (found.coverage[i] ?? 0) >= 1);
+        if (await this.shards.available()) {
+          near = (await this.shards.names(siteName(id))).slice(0, 3);
+        } else {
+          const found = (await this.searchIndex()).search({ query: id.replace(/-/g, " "), limit: 3 });
+          near = found.ids.filter((i) => (found.coverage[i] ?? 0) >= 1);
+        }
       } catch { /* the hint is optional */ }
       throw notFound(`no formula with id '${id}' in Stoodfast`, near.length ? "closest ids: " + near.join(", ") : "use search_formulas to find the id");
     }
@@ -104,12 +124,14 @@ export class Library {
         const docs = new Map<string, SearchDoc>();
         for (const [id, e] of Object.entries<Dict>(entries)) {
           if (!ID_RE.test(id)) continue;
-          const status = normaliseStatus(e.error?.kind) ?? "unknown";       // the catalogue's headline, as accuracyOf reads it
+          // the catalogue's own status column first: it says "reported by a lab" where the older summary said "exact"
+          const status = normaliseStatus(e.accuracy_status) ?? normaliseStatus(e.claim_status) ?? normaliseStatus(e.error?.kind) ?? "unknown";
           docs.set(id, {
             title: String(e.title ?? ""), computes: String(e.computes ?? ""), fields: Array.isArray(e.fields) ? e.fields : [],
             fieldNames: Object.fromEntries((Array.isArray(e.fields) ? e.fields : []).map((f: string) => [f, fields[f] ?? f])),
             plain: "", aliases: [], symbols: [], quantity: "", extra: "", target: "",
-            status: status as Status, statusBasis: "catalogue summary", errorText: e.error?.text ?? null,
+            status: status as Status, statusBasis: "catalogue summary",
+            errorText: status === "proven" || status === "measured" || status === "exact" ? (e.error?.text ?? null) : null,
           });
         }
         const known = new Set(docs.keys());
@@ -144,6 +166,136 @@ export class Library {
   // ------------------------------------------------------------- actions
   async search_formulas(a: Dict): Promise<Out> {
     if (!(a.query || a.field || a.symbol || a.quantity || a.status)) throw invalid("give a query, or at least one of field, symbol, quantity, status");
+    if (await this.shards.available()) return this.searchWithShards(a);
+    return this.searchWithCatalog(a);
+  }
+
+  /**
+   * Search through the site's small index files: a few fetches of at most 15 kB each, then the
+   * records of the results shown. No large download and no index built here, so it fits a small
+   * processor-time budget. Scoring: each query word (three letters or more) adds
+   * ln(1 + 2000/n) * (1 + 0.5 * (1 - position/n)) for a formula at `position` in the word's list
+   * of n formulas (the site lists title matches first); the sum is scaled by coverage as in the
+   * catalogue search; then +40 when the whole query is a name of the formula in the site's name
+   * index (+10 more for the first formula under that name), +100 when it is the formula's id,
+   * +20 when a one-word query is exactly one of its symbols (+40 when that symbol is its output).
+   */
+  private async searchWithShards(a: Dict): Promise<Out> {
+    const sh = this.shards;
+    const query: string = a.query ?? "";
+    // A status filter without a field reads the site's title lists (about 30 small files) to learn every
+    // formula's status, so the rest of the request is kept smaller: the whole request stays under 50 fetches.
+    const statusFromTitles = !!a.status && !a.field;
+    const pageMax = statusFromTitles ? SHARD_PAGE_MAX_WITH_STATUS : SHARD_PAGE_MAX;
+    const limit = Math.min(a.limit ?? 10, pageMax);
+    const offset: number = a.offset ?? 0;
+    const phrase = siteName(query);
+    const words = [...new Set(phrase.split(" ").filter((t) => t.length >= 3 && !SHARD_STOP.has(t)))].slice(0, statusFromTitles ? 3 : 6);
+    const scores = new Map<string, number>();
+    const matched = new Map<string, Set<string>>();
+    const coverage = new Map<string, number>();
+    const symbolOf = new Map<string, string>();
+    const add = (id: string, by: number) => scores.set(id, (scores.get(id) ?? 0) + by);
+
+    const raw = query.trim();
+    const single = raw.length > 0 && raw.split(/\s+/).length === 1;
+    const symbolLike = single && (raw.length <= 3 || /[_\\{]/.test(raw));
+    const quantityWords = a.quantity ? [...new Set(siteName(a.quantity).split(" ").filter((t: string) => t.length >= 3 && !SHARD_STOP.has(t)))].slice(0, 6) : [];
+    // "black body" also finds "blackbody"
+    const pairs = statusFromTitles ? [] : words.slice(0, -1).map((w, k) => [w, words[k + 1]] as const);
+    const [lists, joined, named, byId, uses, fieldRows, quantityLists, titles, docForCitation] = await Promise.all([
+      Promise.all(words.map((w) => sh.words(w).then((ids) => (ids.length ? ids : sh.words(stem(w)))))),
+      Promise.all(pairs.map(([x, y]) => sh.words(x + y))),
+      // the whole query as a name; failing that, its words run together ("black body" is listed as "blackbody")
+      phrase ? sh.names(phrase).then((ids) => (ids.length || !phrase.includes(" ") ? ids : sh.names(phrase.replace(/ /g, "")))) : Promise.resolve([] as string[]),
+      ID_RE.test(raw.toLowerCase()) && raw.includes("-") ? sh.names(raw.toLowerCase()) : Promise.resolve([] as string[]),
+      a.symbol || symbolLike ? sh.symbolUses(a.symbol ?? raw) : Promise.resolve([]),
+      a.field ? sh.fieldRows(a.field) : Promise.resolve(null),
+      Promise.all(quantityWords.map((w: string) => sh.words(w).then((ids) => (ids.length ? ids : sh.words(stem(w)))))),
+      statusFromTitles ? sh.allTitles() : Promise.resolve(null),
+      this.store.read("formulas/keywords/index.json"),
+    ]);
+
+    words.forEach((w, k) => {
+      const ids = lists[k];
+      const weight = Math.log(1 + 2000 / Math.max(1, ids.length));
+      ids.forEach((id, pos) => {
+        add(id, weight * (1 + 0.5 * (1 - pos / ids.length)));
+        let set = matched.get(id);
+        if (!set) matched.set(id, (set = new Set()));
+        set.add(w);
+      });
+    });
+    pairs.forEach(([x, y], k) => {
+      const ids = joined[k];
+      const weight = Math.log(1 + 2000 / Math.max(1, ids.length));
+      ids.forEach((id, pos) => {
+        add(id, weight * (1 + 0.5 * (1 - pos / ids.length)));
+        let set = matched.get(id);
+        if (!set) matched.set(id, (set = new Set()));
+        set.add(x).add(y);
+      });
+    });
+    for (const [id, s] of scores) {
+      const c = matched.get(id)!.size / words.length;
+      coverage.set(id, c);
+      scores.set(id, s * (0.3 + 0.7 * c) ** 2);
+    }
+    named.forEach((id, i) => { add(id, 40 + (i === 0 ? 10 : 0)); coverage.set(id, 1); });
+    for (const id of byId) if (id === raw.toLowerCase()) { add(id, 100); coverage.set(id, 1); }
+    for (const u of uses) {
+      if (!symbolOf.has(u.id) || u.role === "output") symbolOf.set(u.id, u.symbol);
+      if (!a.symbol) { add(u.id, u.role === "output" ? 40 : 20); coverage.set(u.id, 1); }
+    }
+
+    // Filters. With no query, a filter also supplies the candidates.
+    let candidates: Set<string> | null = scores.size || query ? new Set(scores.keys()) : null;
+    const restrict = (ids: Iterable<string>) => {
+      const allowed = new Set(ids);
+      candidates = candidates === null ? allowed : new Set([...candidates].filter((id) => allowed.has(id)));
+    };
+    if (a.symbol) restrict(uses.map((u) => u.id));
+    if (a.field) restrict((fieldRows ?? []).map((r) => r.id));
+    if (a.quantity) {
+      let all: Set<string> | null = null;
+      for (const ids of quantityLists) all = all === null ? new Set(ids) : new Set(ids.filter((id) => all!.has(id)));
+      restrict(all ?? []);
+    }
+    const statusRows = titles ?? (a.status ? fieldRows : null);           // a field's own list carries each formula's status
+    if (a.status) restrict((statusRows ?? []).filter((r) => normaliseStatus(r.status) === a.status).map((r) => r.id));
+    const ranked = [...(candidates ?? [])].sort((x, y) => ((scores.get(y) ?? 0) - (scores.get(x) ?? 0)) || (x < y ? -1 : x > y ? 1 : 0));
+
+    // Details of the results shown come from the records themselves, so the status is the record's own.
+    const page = ranked.slice(offset, offset + limit);
+    const loaded = await Promise.all(page.map((id) => this.store.tryJson<Dict>(`formulas/${id}.json`)));
+    const round = (x: number, places: number) => Math.round(x * 10 ** places) / 10 ** places;
+    const results: Dict[] = [];
+    page.forEach((id, k) => {
+      const record = loaded[k][0];
+      if (!record || record.id !== id) return;                      // listed in an index but not served: not shown
+      const acc = accuracyOf(record, null);
+      const hit: Dict = {
+        id, title: record.title, computes: record.computes, fields: record.fields ?? [],
+        accuracy: { status: acc.status, text: acc.value_text, basis: "record" },
+        score: round(scores.get(id) ?? 0, 4), coverage: round(coverage.get(id) ?? (words.length ? 0 : 1), 3),
+        json: `${this.store.citeBaseUrl}/formulas/${id}.json`, page: record.page ?? `${this.store.citeBaseUrl}/formulas/${id}.html`,
+      };
+      if (symbolOf.has(id)) hit.matched_symbol = symbolOf.get(id);
+      results.push(hit);
+    });
+    const filters: Dict = {};
+    for (const k of ["field", "symbol", "quantity", "status"]) if (a[k]) filters[k] = a[k];
+    const data: Dict = { query, filters, total: ranked.length - (page.length - results.length), offset, count: results.length, results, index: "site index files" };
+    if (a.field && fieldRows === null) data.note = `Stoodfast has no field '${String(a.field).slice(0, 60)}'.`;
+    else if (!results.length) data.note = "No match. The formula may not be in Stoodfast: say so and do not cite Stoodfast for it.";
+    else if (words.length && offset === 0 && results.every((h) => h.coverage < 1)) {
+      data.note = "No formula matches every word of the query (coverage < 1): these are partial matches. The formula asked for may not be in Stoodfast; check before citing.";
+    }
+    if ((a.limit ?? 10) > pageMax) data.limit_note = `at most ${pageMax} results are returned per request here; use offset for more`;
+    return [data, this.citation(docForCitation)];
+  }
+
+  private async searchWithCatalog(a: Dict): Promise<Out> {
     const index = await this.searchIndex();
     const { entries, doc } = await this.catalog();
     const query: string = a.query ?? "";
@@ -177,7 +329,7 @@ export class Library {
 
   async get_formula(a: Dict): Promise<Out> {
     const [record, doc] = await this.record(a.id);
-    const acc = accuracyOf(record, await this.catalogEntry(a.id));
+    const acc = await this.accuracyFor(record);
     const cit = this.citation(doc, record, this.fingerprint(record));
     if (a.detail === "full") return [{ record, accuracy: acc }, cit];
     const wanted: string[] = (a.forms ?? SUMMARY_FORMS).filter((f: string) => ["text", "latex", "mathml", "python"].includes(f));
@@ -226,14 +378,12 @@ export class Library {
 
   async get_accuracy(a: Dict): Promise<Out> {
     const [record, doc] = await this.record(a.id);
-    const acc = accuracyOf(record, await this.catalogEntry(a.id));
-    const linked = await this.claimsForFormula(record);
-    const short = (c: Dict) => ({ id: c.id, formula: c.formula ?? null, proven_upper_bound: c.proven_upper_bound ?? null,
-      proven_upper_bound_pct: c.proven_upper_bound_pct ?? null, verdict: c.verdict ?? null });
-    if (linked.some((c) => c.match === "linked")) acc.audited_claims = linked.filter((c) => c.match === "linked").map(short);
-    if (linked.some((c) => c.match === "lexical")) {
-      // found by a shared rare word only: offered for the reader to check, never asserted as a link
-      acc.possibly_related_claims = linked.filter((c) => c.match === "lexical").map((c) => ({ ...short(c), matched_on: c.matched_on }));
+    const acc = await this.accuracyFor(record);
+    const linked = await this.claimsForFormula(record);             // explicit links from the site only
+    if (linked.length) {
+      acc.audited_claims = linked.map((c) => Object.fromEntries(
+        ["id", "name", "kind", "formula", "range", "proven_worst_error", "claim_quoted", "verdict", "json"]
+          .filter((k) => c[k] !== null && c[k] !== undefined).map((k) => [k, c[k]])));
     }
     const applies = acc.applies_to as Dict | undefined;
     return [acc, this.citation(doc, record, applies?.fingerprint || this.fingerprint(record))];
@@ -241,7 +391,7 @@ export class Library {
 
   async cite_formula(a: Dict): Promise<Out> {
     const [record, doc] = await this.record(a.id);
-    const acc = accuracyOf(record, await this.catalogEntry(a.id));
+    const acc = await this.accuracyFor(record);
     const cit = this.citation(doc, record, this.fingerprint(record));
     const full = makeCitation(record, cit, acc.status !== "unknown" ? acc.quote : "");
     const data: Dict = { id: a.id, title: record.title };
@@ -293,116 +443,118 @@ export class Library {
   }
 
   // ---- audited claims ---------------------------------------------------
+  // Links between an audit and a library formula are taken only from what the site states: the
+  // formula record's audited_everyday_formulas, and library_formula in claims/index.json and
+  // claims/<id>.json. Nothing is inferred from names.
+  private async claimsIndex(): Promise<{ index: Record<string, Dict>; about: Dict; doc: Doc }> {
+    const [idx, doc] = await this.store.tryJson<Dict>("claims/index.json");
+    if (idx && doc && idx.claims && typeof idx.claims === "object") {
+      const index: Record<string, Dict> = {};
+      for (const [k, v] of Object.entries<Dict>(idx.claims)) if (ID_RE.test(k) && v && typeof v === "object") index[k] = v;
+      return { index, about: { about: idx.about ?? null }, doc };
+    }
+    const { claims, whole, doc: mono } = await this.claims();
+    const index: Record<string, Dict> = {};
+    for (const c of claims) {
+      index[c.id] = { name: c.formula ?? null, kind: c.kind ?? "proven error bound", library_formula: this.libraryFormula(c),
+        results: [{ name: c.formula ?? null, range: c.proven_range ?? null, proven_worst_error: c.proven_upper_bound_pct ?? null, verdict: c.verdict ?? null }] };
+    }
+    return { index, about: { about: whole._about ?? whole.about ?? null, method: whole.method ?? null }, doc: mono };
+  }
+
+  /** The library formula a claim file or index entry names, or null. */
+  private libraryFormula(claim: Dict): string | null {
+    let v: unknown = claim.library_formula;
+    if (v && typeof v === "object") v = (v as Dict).id;
+    if (typeof v !== "string") v = ["formula_id", "library_id", "parent_formula"].map((k) => claim[k]).find((x) => typeof x === "string");
+    return typeof v === "string" && ID_RE.test(v) ? v : null;
+  }
+
+  /** The claim's own file, or its entry in published-claims.json. */
+  private async oneClaim(id: string): Promise<[Dict, Doc] | [null, null]> {
+    const [own, doc] = await this.store.tryJson<Dict>(`claims/${id}.json`);
+    if (own && doc && own.id === id) return [own, doc];
+    try {
+      const { claims, doc: mono } = await this.claims();
+      const c = claims.find((x) => x.id === id);
+      return c ? [c, mono] : [null, null];
+    } catch {
+      return [null, null];
+    }
+  }
+
   private claimSummary(c: Dict, full = false): Dict {
     if (full) return { ...c };
-    const keep = ["id", "formula", "exact", "citation", "kind", "stated_range", "proven_range", "proven_upper_bound",
-      "proven_upper_bound_pct", "witness_lower_bound", "witness_lower_bound_pct", "witness_point", "claims", "original_wording",
-      "verdicts", "verdict", "not_covered", "note", "error_meaning", "formula_id", "library_id", "license"];
-    const out: Dict = {};
-    for (const k of keep) if (k in c) out[k] = c[k];
-    return out;
+    const drop = new Set(["runs", "lemmas", "lemma_details", "lemma_bounds", "box_bound", "entry", "wall_seconds", "full_file"]);
+    return Object.fromEntries(Object.entries(c).filter(([k]) => !drop.has(k)));
   }
 
-  /** Formula ids a claim names explicitly (fields the site is adding). */
-  private claimLinks(c: Dict): string[] {
-    const out: string[] = [];
-    for (const k of ["formula_id", "library_id", "parent", "parent_formula", "formula_ids", "library_formula", "formulas"]) {
-      const v = c[k];
-      for (const x of Array.isArray(v) ? v : [v]) if (typeof x === "string" && ID_RE.test(x)) out.push(x);
-    }
-    return out;
-  }
-
-  /**
-   * A claim and a formula are "possibly related" when the claim's id shares a rare, name-like
-   * word (five letters or more, used by at most 1% of the library) with the formula's id,
-   * title or aliases. Returns the shared words; empty means no match.
-   */
-  private lexicalClaimMatch(index: SearchIndex, claim: Dict, formulaId: string): string[] {
-    const d = index.docs.get(formulaId);
-    if (!d) return [];
-    const have = new Set([...tokens(formulaId.replace(/-/g, " ")), ...tokens(d.title), ...d.aliases.flatMap((x) => tokens(x))]);
-    const rare = Math.max(3, Math.floor(index.n / 100));
-    return [...new Set(tokens(String(claim.id).replace(/-/g, " ")))].filter((t) =>
-      have.has(t) && t.length >= 5 && !/^[0-9]+$/.test(t) && index.df(t) > 0 && index.df(t) <= rare);
-  }
-
+  /** Audits the site links to this formula. Explicit links only. */
   private async claimsForFormula(record: Dict): Promise<Dict[]> {
-    let claims: Dict[];
-    let index: SearchIndex;
-    try {
-      claims = (await this.claims()).claims;
-      index = await this.searchIndex();
-    } catch {
-      return [];
-    }
-    const named = new Set<string>();
-    for (const k of ["claims", "published_claims", "audited_claims"]) {
-      for (const x of Array.isArray(record[k]) ? record[k] : []) {
-        const id = x && typeof x === "object" ? x.id : x;
-        if (typeof id === "string") named.add(id);
-      }
-    }
     const out: Dict[] = [];
-    for (const c of claims) {
-      if (named.has(c.id) || this.claimLinks(c).includes(record.id)) {
-        out.push({ ...this.claimSummary(c), match: "linked" });
-        continue;
-      }
-      const shared = this.lexicalClaimMatch(index, c, record.id);
-      if (shared.length) out.push({ ...this.claimSummary(c), match: "lexical", matched_on: shared });
+    const seen = new Set<string>();
+    for (const a of Array.isArray(record.audited_everyday_formulas) ? record.audited_everyday_formulas : []) {
+      const cid = a && typeof a === "object" ? (a.claim_id ?? a.id) : null;
+      if (typeof cid !== "string" || !ID_RE.test(cid) || seen.has(cid)) continue;
+      seen.add(cid);
+      const rest = Object.fromEntries(Object.entries(a).filter(([k]) => k !== "claim_id" && k !== "id"));
+      out.push({ id: cid, match: "linked", ...rest });
+    }
+    if (Array.isArray(record.audited_everyday_formulas)) return out;      // the record states its audits: nothing more to fetch
+    let index: Record<string, Dict> = {};
+    try { index = (await this.claimsIndex()).index; } catch { /* no index: no links */ }
+    for (const cid of Object.keys(index).sort()) {
+      const entry = index[cid];
+      if (seen.has(cid) || entry.library_formula !== record.id) continue;
+      out.push({ id: cid, match: "linked", name: entry.name ?? null, kind: entry.kind ?? null, results: entry.results ?? null,
+        json: `${this.store.citeBaseUrl}/claims/${cid}.json` });
     }
     return out;
   }
 
   async get_claims(a: Dict): Promise<Out> {
-    const { claims, whole, doc } = await this.claims();
-    const about = { about: whole._about ?? whole.about ?? null, method: whole.method ?? null, error_unit: SPEC.error_unit };
+    const { index, about: rawAbout, doc: indexDoc } = await this.claimsIndex();
+    const about: Dict = { error_unit: SPEC.error_unit };
+    for (const [k, v] of Object.entries(rawAbout)) if (v) about[k] = v;
     const full = a.detail === "full";
     if (a.id) {
       checkId(a.id);
-      const c = claims.find((x) => x.id === a.id);
-      if (c) {
-        let related: Dict[] = this.claimLinks(c).map((f) => ({ id: f, match: "linked" }));
-        if (!related.length) {
-          const index = await this.searchIndex();
-          const scored: [number, string, string[]][] = [];
-          for (const fid of index.docs.keys()) {
-            const shared = this.lexicalClaimMatch(index, c, fid);
-            if (shared.length) scored.push([-(5 + shared.length), fid, shared]);
-          }
-          scored.sort((x, y) => (x[0] - y[0]) || (x[1] < y[1] ? -1 : 1));
-          related = scored.slice(0, 5).map(([, fid, shared]) => ({ id: fid, match: "lexical", matched_on: shared }));
-        }
-        return [{ kind: "claim", claim: this.claimSummary(c, full), possibly_related_formulas: related, ...about }, this.citation(doc, c)];
+      if (Object.prototype.hasOwnProperty.call(index, a.id)) {
+        const [claim, doc] = await this.oneClaim(a.id);
+        if (!claim || !doc) throw notFound(`the audit '${a.id}' is listed but its file could not be read`);
+        const linked = this.libraryFormula(claim) ?? index[a.id].library_formula ?? null;
+        const data: Dict = { kind: "claim", claim: this.claimSummary(claim, full), ...about };
+        if (linked) data.library_formula = { id: linked, match: "linked", json: `${this.store.citeBaseUrl}/formulas/${linked}.json` };
+        return [data, this.citation(doc, claim)];
       }
-      const [record] = await this.record(a.id);                   // not_found if it is neither a claim nor a formula
-      const linked = await this.claimsForFormula(record);
-      const data: Dict = {
-        kind: "claims_for_formula", formula: { id: a.id, title: record.title }, count: linked.length,
-        claims: full ? linked.map((l) => ({ ...claims.find((x) => x.id === l.id)!, match: l.match })) : linked, ...about,
-      };
-      if (!linked.length) data.note = "No audited claim is linked to this formula.";
-      else if (linked.some((l) => l.match === "lexical")) data.note = "match=lexical means found by shared rare words in the ids: possibly related, not an established link.";
-      return [data, this.citation(doc)];
+      const [record, rdoc] = await this.record(a.id);               // not_found if it is neither an audit nor a formula
+      let linked = await this.claimsForFormula(record);
+      if (full) {
+        linked = await Promise.all(linked.map(async (l) => ({ ...((await this.oneClaim(l.id))[0] ?? {}), id: l.id, match: "linked" })));
+      }
+      const data: Dict = { kind: "claims_for_formula", formula: { id: a.id, title: record.title }, count: linked.length, claims: linked, ...about };
+      if (!linked.length) data.note = "The site links no audited claim to this formula.";
+      const fromRecord = Array.isArray(record.audited_everyday_formulas) && record.audited_everyday_formulas.length > 0;
+      return [data, fromRecord ? this.citation(rdoc, record) : this.citation(indexDoc)];
     }
-    let chosen = claims;
+    let rows: Dict[] = Object.keys(index).sort().map((cid) => ({
+      id: cid, name: index[cid].name ?? null, kind: index[cid].kind ?? null, library_formula: index[cid].library_formula ?? null,
+      results: index[cid].results ?? null, json: `${this.store.citeBaseUrl}/claims/${cid}.json`,
+    }));
     if (a.query) {
-      const docs = new Map<string, SearchDoc>(claims.map((c) => [c.id, {
-        title: String(c.formula ?? ""), computes: String(c.exact ?? ""), fields: [], fieldNames: {}, plain: "", aliases: [], symbols: [],
-        quantity: "", extra: String(c.citation ?? "") + " " + String(c.verdict ?? ""), target: "", status: "unknown" as Status,
-        statusBasis: "", errorText: null,
+      const words = (r: Dict, key: string) => (Array.isArray(r.results) ? r.results : []).map((x: Dict) => String(x?.[key] ?? "")).join(" ");
+      const docs = new Map<string, SearchDoc>(rows.map((r) => [r.id, {
+        title: String(r.name ?? ""), computes: words(r, "name"), fields: [], fieldNames: {}, plain: "", aliases: [], symbols: [], quantity: "",
+        extra: words(r, "verdict") + " " + String(r.library_formula ?? "").replace(/-/g, " "), target: "", status: "unknown" as Status, statusBasis: "", errorText: null,
       }]));
       const order = new SearchIndex(docs).search({ query: a.query, limit: 50 }).ids;
-      chosen = order.map((id) => claims.find((c) => c.id === id)!);
+      rows = order.map((id) => rows.find((r) => r.id === id)!);
     }
-    const brief = ["id", "formula", "citation", "proven_upper_bound", "proven_upper_bound_pct", "verdict"];
     const data = {
-      kind: "claim_list", query: a.query ?? null, count: chosen.length,
-      claims: chosen.map((c) => full ? this.claimSummary(c, true) : Object.fromEntries(brief.filter((k) => k in c).map((k) => [k, c[k]]))),
-      ...about,
+      kind: "claim_list", query: a.query ?? null, count: rows.length,
+      claims: rows.map((r) => Object.fromEntries(Object.entries(r).filter(([, v]) => v !== null))), ...about,
     };
-    return [data, this.citation(doc)];
+    return [data, this.citation(indexDoc)];
   }
 
   // ---- evaluation -------------------------------------------------------
@@ -575,7 +727,7 @@ export class Library {
     if (check.passed === null) warnings.push("this record carries no test values, so the result is not self-checked");
     if (digits > 15) warnings.push("this evaluator works in float64: about 15 digits; the Python package gives more");
 
-    const acc: Accuracy = accuracyOf(record, await this.catalogEntry(id));
+    const acc: Accuracy = await this.accuracyFor(record);
     let formAccuracy: Dict;
     if (key === "exact") {
       formAccuracy = acc.status === "reported" || acc.status === "machine-checked" ? accuracyBrief(acc)

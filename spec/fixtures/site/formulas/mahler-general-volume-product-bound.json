@@ -1,0 +1,341 @@
+{
+ "id": "mahler-general-volume-product-bound",
+ "title": "Mahler's bound (n+1)^(n+1)/(n!)^2 for general convex bodies (proven for n up to 2; all n reported by OpenAI)",
+ "computes": "the conjectured least value (n+1)^(n+1)/(n!)^2 of the volume of a convex body in n dimensions times the smallest volume of its polar body about an interior point: attained by the simplex, proven to be the minimum for n = 1, 2; that it is the minimum in every dimension is reported by OpenAI and not independently confirmed",
+ "plain": "",
+ "fields": [
+  "mathematics"
+ ],
+ "exact_definition": {
+  "text": "P = (n + 1)^(n + 1)/gamma(n + 1)^2",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mathematics/mahler-general-volume-product-bound.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "conjecture",
+   "what": "simplices minimise the volume product",
+   "source": "K. Mahler 1939"
+  },
+  {
+   "stage": "proven cases",
+   "what": "n = 2",
+   "source": "Mahler 1939; M. Meyer, Convex bodies with minimal volume product in R^2, Monatsh. Math. 112 (1991) 297-301"
+  },
+  {
+   "stage": "reported",
+   "what": "every n, with equality exactly for simplices, with Lean code",
+   "source": "OpenAI, The Mahler Conjecture for General Convex Bodies, preprint 22 September 2026 (github.com/openai/math)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-fable-5-2)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "The Mahler volume product of an n-simplex (polar taken at the centroid) is (n+1)^{n+1}/(n!)^2: n=1 gives 4; n=2 gives 27/4. K. Mahler, Ein Minimalproblem für konvexe Polygone, Mathematica (Zutphen) B 7 (1939) 118–127; equality cases in the plane: M. Meyer, Monatsh. Math. 112 (1991) 297–301; R. Schneider, Convex Bodies: The Brunn–Minkowski Theory, 2nd ed., Cambridge Univ. Press, 2014, §10.7. Minimality for all n≥3 remains the Mahler conjecture; Stirling n!∼√(2πn)(n/e)^n yields the stated large-n form."
+ },
+ "published_values": [
+  {
+   "at": {
+    "n": 2
+   },
+   "value": 6.75,
+   "tolerance": 1e-09,
+   "source": "K. Mahler, Ein Minimalproblem fur konvexe Polygone, Mathematica (Zutphen) B7 (1939) 118-127: the minimum over plane convex bodies is 27/4, attained by triangles"
+  },
+  {
+   "at": {
+    "n": 1
+   },
+   "value": 4,
+   "tolerance": 1e-09,
+   "source": "an interval and its polar interval: (2a)(2/a) = 4 (elementary; see R. Schneider, Convex Bodies: The Brunn-Minkowski Theory, 2nd ed., Cambridge 2014, section 10.7)"
+  }
+ ],
+ "defined_for": "the conjectured least value (n+1)^(n+1)/(n!)^2 of the volume of a convex body in n dimensions times the smallest volume of its polar body about an interior point: attained by the simplex, proven to be the minimum for n = 1, 2; that it is the minimum in every dimension is reported by OpenAI and not independently confirmed",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "mahler-symmetric-volume-product-bound",
+   "to_title": "Mahler's bound 4^n/n! for symmetric convex bodies (proven for n up to 3; all n reported by OpenAI)",
+   "kind": "formula",
+   "note": "the bound for origin-symmetric bodies"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "mahler-symmetric-volume-product-bound",
+   "to_title": "Mahler's bound 4^n/n! for symmetric convex bodies (proven for n up to 3; all n reported by OpenAI)",
+   "kind": "formula",
+   "note": "the bound without the symmetry assumption"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/mahler-general-volume-product-bound.html",
+ "json": "https://stoodfast.com/formulas/mahler-general-volume-product-bound.json",
+ "provenance": {
+  "claim_status": "reported by the authors, not independently confirmed",
+  "lab": "OpenAI",
+  "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/087.md",
+  "note": "The value is the simplex's volume product and the proven minimum in the plane; that it is the minimum in every dimension is OpenAI's report.",
+  "lean": {
+   "present": true,
+   "covers": "the Lean statement says the volume product, minimised over interior centres, is at least (n+1)^(n+1)/(n!)^2 for every n >= 1, with equality exactly for simplices",
+   "statement_file": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/GeneralMahler.lean",
+   "compiled_by_stoodfast": ""
+  }
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:3245e799f084306ffd7783955cb108247c4c6bbdff107ef29a45b9d46dd5407c",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1 + n)^(1 + n)/gamma(1 + n)^2"
+   },
+   "latex": {
+    "target": "\\frac{{\\left(1 + n\\right)}^{1 + n}}{{\\Gamma\\left(1 + n\\right)}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>n</mi></mrow><mo>)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi>n</mi></mrow></msup></mrow><mrow><msup><mrow><mi mathvariant=\"normal\">&#x393;</mi><mrow><mo>(</mo><mrow><mrow><mn>1</mn><mo>+</mo><mi>n</mi></mrow></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(n):\n    return (mp.power(mp.gamma((mp.mpf(1) + n)), mp.mpf(-2)) * mp.power((mp.mpf(1) + n), (mp.mpf(1) + n)))\n"
+   },
+   "symbols": {
+    "n": {
+     "unit": "1",
+     "meaning": "dimension, a positive integer",
+     "range": [
+      1,
+      9
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "gamma": "gamma(x): the Euler gamma function"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.908422871418068e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "n": "1.0"
+     },
+     "value": "4.0"
+    },
+    {
+     "at": {
+      "n": "1.4210526315789473"
+     },
+     "value": "5.36160757966098122143265102005"
+    },
+    {
+     "at": {
+      "n": "1.8421052631578947"
+     },
+     "value": "6.44795894527203741394509364104"
+    },
+    {
+     "at": {
+      "n": "2.263157894736842"
+     },
+     "value": "7.10566870735214988707967641938"
+    },
+    {
+     "at": {
+      "n": "2.6842105263157894"
+     },
+     "value": "7.27943476663773184964067225389"
+    },
+    {
+     "at": {
+      "n": "3.1052631578947367"
+     },
+     "value": "7.00525390225270180800477074446"
+    },
+    {
+     "at": {
+      "n": "3.526315789473684"
+     },
+     "value": "6.38261807795177142269694385616"
+    },
+    {
+     "at": {
+      "n": "3.9473684210526314"
+     },
+     "value": "5.53972180324440286828224059963"
+    },
+    {
+     "at": {
+      "n": "4.368421052631579"
+     },
+     "value": "4.60284903485427499384170748682"
+    },
+    {
+     "at": {
+      "n": "4.789473684210526"
+     },
+     "value": "3.67589560150725704939354534289"
+    },
+    {
+     "at": {
+      "n": "5.2105263157894735"
+     },
+     "value": "2.83108898132727513794827305013"
+    },
+    {
+     "at": {
+      "n": "5.631578947368421"
+     },
+     "value": "2.10876965777315099657853715579"
+    },
+    {
+     "at": {
+      "n": "6.052631578947368"
+     },
+     "value": "1.52280572321182930073420926643"
+    },
+    {
+     "at": {
+      "n": "6.473684210526315"
+     },
+     "value": "1.06834730721281662954424949321"
+    },
+    {
+     "at": {
+      "n": "6.894736842105263"
+     },
+     "value": "0.729509338774119543485515400638"
+    },
+    {
+     "at": {
+      "n": "7.315789473684211"
+     },
+     "value": "0.485626992848692369413992428605"
+    },
+    {
+     "at": {
+      "n": "7.7368421052631575"
+     },
+     "value": "0.315611341680066132704433820914"
+    },
+    {
+     "at": {
+      "n": "8.157894736842104"
+     },
+     "value": "0.200510946253698160465044345234"
+    },
+    {
+     "at": {
+      "n": "8.578947368421051"
+     },
+     "value": "0.124669662820313236469782515816"
+    },
+    {
+     "at": {
+      "n": "9.0"
+     },
+     "value": "0.07594058428126623305929596347"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/mahler-general-volume-product-bound.json"
+ },
+ "accuracy": {
+  "status": "reported by a lab, not independently confirmed",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": null,
+  "range": "n from 1 to 9",
+  "method": "Reported by OpenAI. The formula is evaluated exactly as written; that it equals the quantity named is the lab's own report, which nobody outside the lab has confirmed.",
+  "evidence_url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/087.md",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "K. Mahler (1939)",
+  "M. Meyer, Monatsh. Math. 112 (1991)",
+  "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/087.md"
+ ],
+ "date_modified": "2026-12-14",
+ "identifier": {
+  "id": "mahler-general-volume-product-bound",
+  "permanent_url": "https://stoodfast.com/formulas/mahler-general-volume-product-bound.html",
+  "json": "https://stoodfast.com/formulas/mahler-general-volume-product-bound.json",
+  "fingerprint": "nff1:3245e799f084306ffd7783955cb108247c4c6bbdff107ef29a45b9d46dd5407c",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "62093a429c862372",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "P": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "n": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "gamma": {
+    "dlmf": "https://dlmf.nist.gov/5",
+    "dlmf_title": "Gamma Function"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Mahler's bound (n+1)^(n+1)/(n!)^2 for general convex bodies (proven for n up to 2; all n reported by OpenAI).\" Stoodfast formula library, formula mahler-general-volume-product-bound, record version 62093a429c862372, 2026-12-14. https://stoodfast.com/formulas/mahler-general-volume-product-bound.html",
+  "bibtex": "https://stoodfast.com/formulas/mahler-general-volume-product-bound.bib",
+  "csl_json": "https://stoodfast.com/formulas/mahler-general-volume-product-bound.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "P",
+  "unit": "1",
+  "meaning": "volume product of the simplex"
+ }
+}

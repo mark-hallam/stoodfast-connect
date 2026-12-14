@@ -1,0 +1,476 @@
+{
+ "id": "thermocouple-radiation-error",
+ "title": "True gas temperature from a thermocouple reading",
+ "computes": "the true temperature of a hot gas from the steady reading of a bare thermocouple bead that gains heat from the gas by convection and loses it by radiation to cooler surroundings; the steady bead energy balance h*(T_g - T_b) = eps*sigma*(T_b^4 - T_w^4) is linear in the gas temperature, so given the bead reading the gas temperature follows exactly; the same balance is a quartic in T_b when the bead reading is predicted from a known gas temperature",
+ "plain": "",
+ "fields": [
+  "thermodynamics",
+  "transport"
+ ],
+ "exact_definition": {
+  "text": "T_g = T_b + eps*sigma_SB*(T_b**4 - T_w**4)/h",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermodynamics/thermocouple-radiation-error.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "radiation correction of a bare thermocouple (textbook form)",
+  "expression": "T_b + eps*sigma_SB*(T_b**4 - T_w**4)/h",
+  "source": "F. P. Incropera, D. P. DeWitt et al., Fundamentals of Heat and Mass Transfer (Wiley), thermocouple radiation-error examples and problems (exact edition and example number: to trace)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "derived",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Thermodynamics/EnergyBalances.lean",
+    "theorems": [
+     "Stoodfast.Fields.Thermodynamics.EnergyBalances.thermocouple_gas_temperature",
+     "Stoodfast.Fields.Thermodynamics.EnergyBalances.tendsto_thermocouple_strong_convection"
+    ],
+    "kind": "derived",
+    "proved": "The steady bead balance h (T_g - T_b) = eps sigma (T_b^4 - T_w^4) gives T_g = T_b + eps sigma (T_b^4 - T_w^4)/h; the correction tends to zero as h -> infinity (a spec limit).",
+    "assumed": "Steady bead; grey emission to large surroundings at T_w; convection with a constant coefficient h; no lead-wire conduction.",
+    "not_proved": "The radiative exchange law; the cold-surroundings limit."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "radiation law",
+   "what": "emissive power proportional to T^4",
+   "source": "J. Stefan, 1879; L. Boltzmann, Ann. Phys. 258, 291 (1884)"
+  },
+  {
+   "stage": "probe energy balance",
+   "what": "steady balance of convective gain against radiative loss for a small bead in large surroundings (conduction along the leads and catalytic heating neglected)",
+   "source": "to trace (standard heat-transfer and flame-thermometry literature)"
+  },
+  {
+   "stage": "convective coefficient for a sphere",
+   "what": "h taken from a sphere Nusselt correlation, e.g. Nu = 2 + (0.4*Re^(1/2) + 0.06*Re^(2/3))*Pr^0.4*(mu/mu_s)^(1/4)",
+   "source": "S. Whitaker, AIChE J. 18, 361 (1972)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "minor issues",
+  "reference": "F. P. Incropera, D. P. DeWitt, T. L. Bergman, and A. S. Lavine, Fundamentals of Heat and Mass Transfer, 6th ed. (Wiley, 2007), Ch. 1 / Ch. 13 (thermocouple radiation error)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "T_b": 1000,
+    "T_w": 0,
+    "eps": 1,
+    "h": 1
+   },
+   "value": 57703.74419,
+   "tolerance": 1e-09,
+   "source": "CODATA 2018: Stefan-Boltzmann constant sigma = 5.670374419e-8 W m^-2 K^-4 (exact in the 2019 SI), so the radiation term is sigma*(1000 K)^4 / (1 W m^-2 K^-1) = 56703.74419 K, which added to T_b = 1000 K gives 57703.74419 K"
+  }
+ ],
+ "defined_for": "the true temperature of a hot gas from the steady reading of a bare thermocouple bead that gains heat from the gas by convection and loses it by radiation to cooler surroundings; the steady bead energy balance h*(T_g - T_b) = eps*sigma*(T_b^4 - T_w^4) is linear in the gas temperature, so given the bead reading the gas temperature follows exactly; the same balance is a quartic in T_b when the bead reading is predicted from a known gas temperature",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "blackbody",
+   "to_title": "Glow of a hot object",
+   "kind": "formula",
+   "note": "the radiative loss is the Stefan-Boltzmann law, the integral of the Planck spectrum"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "wet-bulb-temperature",
+   "to_title": "Thermodynamic wet-bulb temperature",
+   "kind": "formula",
+   "note": "a probe reading set by the steady balance between heat gained from the gas and a competing loss"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "concentric-cylinders-radiation-exchange",
+   "to_title": "Grey radiation exchange between long concentric cylinders",
+   "kind": "formula",
+   "note": "grey-body exchange eps*sigma*(T1^4 - T2^4) between a small body and large surroundings"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "radiative-cooling-time",
+   "to_title": "Time for a lumped body to cool by radiation",
+   "kind": "formula",
+   "note": "the same radiative loss term with no convection, in the transient case"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "type-k-thermocouple-inverse",
+   "to_title": "Type K thermocouple: temperature from measured voltage (ITS-90)",
+   "kind": "formula",
+   "note": "both turn a thermocouple reading into a true temperature"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/thermocouple-radiation-error.html",
+ "json": "https://stoodfast.com/formulas/thermocouple-radiation-error.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:7b6aa31c4d87fbe6d80187d2335b851db2a8b473c566038375dda783521ff9f9",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "T_b + eps*sigma_SB*(T_b^4 - T_w^4)/h"
+   },
+   "latex": {
+    "target": "T_{b} + \\frac{\\mathrm{eps} \\sigma_{SB} \\left({T_{b}}^{4} - {T_{w}}^{4}\\right)}{h}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>T</mi><mi>g</mi></msub><mo>=</mo><mrow><msub><mi>T</mi><mi>b</mi></msub><mo>+</mo><mfrac><mrow><mi>eps</mi><mo>&#x2062;</mo><msub><mi>&sigma;</mi><mi>SB</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><msup><msub><mi>T</mi><mi>b</mi></msub><mn>4</mn></msup><mo>&#x2212;</mo><msup><msub><mi>T</mi><mi>w</mi></msub><mn>4</mn></msup></mrow><mo>)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T_b, T_w, eps, h, sigma_SB):\n    return (T_b + (eps * sigma_SB * ((mp.mpf(-1) * mp.power(T_w, mp.mpf(4))) + mp.power(T_b, mp.mpf(4))) * mp.power(h, mp.mpf(-1))))\n"
+   },
+   "symbols": {
+    "T_b": {
+     "unit": "K",
+     "meaning": "bead (indicated) temperature",
+     "range": [
+      400,
+      1800
+     ]
+    },
+    "T_w": {
+     "unit": "K",
+     "meaning": "temperature of the surrounding walls (radiative sink)",
+     "range": [
+      250,
+      390
+     ]
+    },
+    "eps": {
+     "unit": "1",
+     "meaning": "total hemispherical emissivity of the bead",
+     "range": [
+      0.05,
+      0.95
+     ]
+    },
+    "h": {
+     "unit": "kg/(s**3*K)",
+     "meaning": "convective heat transfer coefficient from gas to bead",
+     "range": [
+      20,
+      2000
+     ]
+    }
+   },
+   "constants": [
+    "sigma_SB"
+   ],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.686481134523719e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "T_b": "400.0",
+      "T_w": "250.0",
+      "eps": "0.05",
+      "h": "20.0"
+     },
+     "value": "403.075292126404555582390089068"
+    },
+    {
+     "at": {
+      "T_b": "473.6842105263158",
+      "T_w": "296.6666666666667",
+      "eps": "0.35",
+      "h": "92.83177667225556"
+     },
+     "value": "482.791353071367141485955395076"
+    },
+    {
+     "at": {
+      "T_b": "547.3684210526316",
+      "T_w": "343.3333333333333",
+      "eps": "0.65",
+      "h": "430.8869380063765"
+     },
+     "value": "553.858425184352921682856043333"
+    },
+    {
+     "at": {
+      "T_b": "621.0526315789474",
+      "T_w": "390.0",
+      "eps": "0.95",
+      "h": "2000.0"
+     },
+     "value": "624.436519516513976789251366502"
+    },
+    {
+     "at": {
+      "T_b": "694.7368421052631",
+      "T_w": "250.0",
+      "eps": "0.05",
+      "h": "20.0"
+     },
+     "value": "727.207352436026859221987202192"
+    },
+    {
+     "at": {
+      "T_b": "768.421052631579",
+      "T_w": "296.6666666666667",
+      "eps": "0.35",
+      "h": "92.83177667225556"
+     },
+     "value": "841.303473365179340982050086079"
+    },
+    {
+     "at": {
+      "T_b": "842.1052631578948",
+      "T_w": "343.3333333333333",
+      "eps": "0.65",
+      "h": "430.8869380063765"
+     },
+     "value": "883.932420114488188888601819014"
+    },
+    {
+     "at": {
+      "T_b": "915.7894736842105",
+      "T_w": "390.0",
+      "eps": "0.95",
+      "h": "2000.0"
+     },
+     "value": "934.111073907134537905963035073"
+    },
+    {
+     "at": {
+      "T_b": "989.4736842105264",
+      "T_w": "250.0",
+      "eps": "0.05",
+      "h": "20.0"
+     },
+     "value": "1124.80406683622551315185091059"
+    },
+    {
+     "at": {
+      "T_b": "1063.157894736842",
+      "T_w": "296.6666666666667",
+      "eps": "0.35",
+      "h": "92.83177667225556"
+     },
+     "value": "1334.63491431283527408415226788"
+    },
+    {
+     "at": {
+      "T_b": "1136.842105263158",
+      "T_w": "343.3333333333333",
+      "eps": "0.65",
+      "h": "430.8869380063765"
+     },
+     "value": "1278.5305467884355470755223038"
+    },
+    {
+     "at": {
+      "T_b": "1210.5263157894738",
+      "T_w": "390.0",
+      "eps": "0.95",
+      "h": "2000.0"
+     },
+     "value": "1267.73974482964688488815086756"
+    },
+    {
+     "at": {
+      "T_b": "1284.2105263157896",
+      "T_w": "250.0",
+      "eps": "0.05",
+      "h": "20.0"
+     },
+     "value": "1669.22092945607505873363461906"
+    },
+    {
+     "at": {
+      "T_b": "1357.8947368421054",
+      "T_w": "296.6666666666667",
+      "eps": "0.35",
+      "h": "92.83177667225556"
+     },
+     "value": "2083.09333759554828282074102699"
+    },
+    {
+     "at": {
+      "T_b": "1431.578947368421",
+      "T_w": "343.3333333333333",
+      "eps": "0.65",
+      "h": "430.8869380063765"
+     },
+     "value": "1789.66204818793675672084679442"
+    },
+    {
+     "at": {
+      "T_b": "1505.2631578947369",
+      "T_w": "390.0",
+      "eps": "0.95",
+      "h": "2000.0"
+     },
+     "value": "1642.91868143826252820573073807"
+    },
+    {
+     "at": {
+      "T_b": "1578.9473684210527",
+      "T_w": "250.0",
+      "eps": "0.05",
+      "h": "20.0"
+     },
+     "value": "2459.48785736982592508938276167"
+    },
+    {
+     "at": {
+      "T_b": "1652.6315789473686",
+      "T_w": "296.6666666666667",
+      "eps": "0.35",
+      "h": "92.83177667225556"
+     },
+     "value": "3245.70611210227646382126984961"
+    },
+    {
+     "at": {
+      "T_b": "1726.3157894736844",
+      "T_w": "343.3333333333333",
+      "eps": "0.65",
+      "h": "430.8869380063765"
+     },
+     "value": "2484.82828222546563577142427319"
+    },
+    {
+     "at": {
+      "T_b": "1800.0",
+      "T_w": "390.0",
+      "eps": "0.95",
+      "h": "2000.0"
+     },
+     "value": "2082.12217324677681216400931043"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/thermocouple-radiation-error.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "T_b from 400 to 1800; T_w from 250 to 390; eps from 0.05 to 0.95; h from 20 to 2000",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermodynamics/thermocouple-radiation-error.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor, CODATA recommended values of the fundamental physical constants: 2018, Rev. Mod. Phys. 93, 025010 (2021)",
+  "F. P. Incropera, D. P. DeWitt, T. L. Bergman, A. S. Lavine, Fundamentals of Heat and Mass Transfer, Wiley",
+  "S. Whitaker, AIChE J. 18, 361 (1972)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "thermocouple-radiation-error",
+  "permanent_url": "https://stoodfast.com/formulas/thermocouple-radiation-error.html",
+  "json": "https://stoodfast.com/formulas/thermocouple-radiation-error.json",
+  "fingerprint": "nff1:7b6aa31c4d87fbe6d80187d2335b851db2a8b473c566038375dda783521ff9f9",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "734750e7b105ba94",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "T_g": {
+    "role": "output",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "T_b": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "T_w": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "eps": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "h": {
+    "role": "input",
+    "unit": "kg/(s**3*K)",
+    "ucum": "kg.s-3.K-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/W-PER-M2-K"
+   }
+  },
+  "constants": {
+   "sigma_SB": {
+    "name": "Stefan-Boltzmann constant",
+    "codata_name": "Stefan-Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?sigma",
+    "wikidata": "http://www.wikidata.org/entity/Q51374",
+    "wikipedia": "https://en.wikipedia.org/wiki/Stefan%E2%80%93Boltzmann_constant"
+   }
+  },
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"True gas temperature from a thermocouple reading.\" Stoodfast formula library, formula thermocouple-radiation-error, record version 734750e7b105ba94, 2026-12-10. https://stoodfast.com/formulas/thermocouple-radiation-error.html",
+  "bibtex": "https://stoodfast.com/formulas/thermocouple-radiation-error.bib",
+  "csl_json": "https://stoodfast.com/formulas/thermocouple-radiation-error.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "T_g",
+  "unit": "K",
+  "meaning": "true gas temperature"
+ }
+}
