@@ -29,6 +29,7 @@ stoodfast-mcp = "stoodfast.mcp_server:main"
 
 [project.urls]
 Homepage = "https://stoodfast.com"
+Repository = "https://github.com/mark-hallam/stoodfast-connect"
 "Agent guide" = "https://stoodfast.com/llms.txt"
 
 [tool.setuptools.packages.find]

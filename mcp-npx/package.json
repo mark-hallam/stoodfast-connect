@@ -5,6 +5,7 @@
   "license": "Apache-2.0",
   "author": "Mark Hallam",
   "homepage": "https://stoodfast.com",
+  "repository": {"type": "git", "url": "git+https://github.com/mark-hallam/stoodfast-connect.git", "directory": "mcp-npx"},
   "keywords": [
     "mcp",
     "modelcontextprotocol",

@@ -18,6 +18,7 @@ stoodfast-mcp = "stoodfast_mcp:main"
 
 [project.urls]
 Homepage = "https://stoodfast.com"
+Repository = "https://github.com/mark-hallam/stoodfast-connect"
 
 [tool.setuptools.packages.find]
 where = ["src"]

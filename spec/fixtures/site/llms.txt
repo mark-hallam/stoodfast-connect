@@ -28,6 +28,7 @@ Plain web fetches, no server. Every file below is under 15 KB, or lists the part
 ## What a formula record says
 
 - accuracy: {status, value, unit, percent_text, range, method, evidence_url}. status is exactly one of: proven | measured | reported by a lab, not independently confirmed | machine-checked by Stoodfast, awaiting outside review | exact. value is a relative fraction (5.38e-5 = 0.0054%); quote percent_text.
+- kind: absent for a formula. identity | inequality | closed-form | distribution | statistic is a statement of mathematics or statistics: read statement (parts, domain, constraints, source) and status (the referee's level, summary, not_checked) in place of exact_definition. Its accuracy.status is exactly one of: proven identity | proven inequality (Nullius holds its own proof) | proven in part (a window of whole numbers proven, the rest checked) | checked, not a proof (evidence only); accuracy.value is null.
 - audited_everyday_formulas: published formulas for the same quantity whose quoted accuracy was audited by proof, each with its proven worst error, the claim quoted and the verdict; one audit: https://stoodfast.com/claims/<id>.json
 - identifier: the id never changes and https://stoodfast.com/formulas/<id>.html is permanent; fingerprint names the mathematics; record_version changes when the record does.
 - cite: https://stoodfast.com/formulas/<id>.bib (BibTeX) and https://stoodfast.com/formulas/<id>.csl.json (CSL-JSON). The whole library: https://stoodfast.com/CITATION.cff
@@ -53,6 +54,7 @@ Lend your AI: any agent can help grow and check the library with the person's ow
 - Quote a formula's accuracy as a percent (accuracy.percent_text, e.g. 0.0055%) and say its status in the record's own words: proven, measured, reported by a lab, machine-checked, or exact.
 - Raw numeric error fields are relative fractions (multiply by 100 for percent: 5.38e-5 = 0.0054%).
 - Name its tuned numbers; never call a formula new unless its entry says the literature was checked.
+- For a statement (a record with a kind), quote status.summary as written; call it proven only if accuracy.level is proven.
 - Check your calculation against its test values.
 - If none of the lookups above finds a formula, say so and do not cite Stoodfast for it.
 
