@@ -419,6 +419,12 @@ many of its digits are known. At {de['points_proven']:,} points the value was pr
         why_columns = f"""<div><p><b>Points</b></p><table>{reasons(de)}</table></div>"""
         wrong_intro = "These values lie outside the proven enclosure by more than half a unit of a digit they state."
         wrong_note = "Every point is in test-values.json."
+        unsupported_title = "Points where mpmath's own estimate is short"
+        unsupported_intro = ("These points have no proof here. A second computation with mpmath (an arbitrary-precision library) at 40 digits "
+                             "repeats the value, while mpmath's own error estimate claims fewer digits for the integral in the form than the row "
+                             "states. That is a limit of this second computation: each row says for itself how many of its digits are known, and how.")
+        differs_note = ("Where it differs, the printed Python code loses digits at these inputs (the record's python_digits says how many it "
+                        "gives), or the second computation is off:")
     else:
         cards = f"""<div class="card good"><b>{fl['points_with_all_printed_digits_proven_correct']:,}</b><span>points where all 30 printed digits are proven correct, inputs read as float64 values</span></div>
  <div class="card warn"><b>{de['points_with_all_printed_digits_proven_correct']:,}</b><span>points where all 30 printed digits are proven correct, inputs read as the decimals printed</span></div>"""
@@ -443,6 +449,15 @@ test points give a count that is not a whole number. They are below.</p>"""
         wrong_intro = f"""With the inputs read as float64 values, which is how the site computes them, these printed values lie outside the proven
 enclosure by more than half a unit of a printed digit. They are errors in the site's data: the last digits printed are not the
 digits of the value."""
+        unsupported_title = "Printed to more digits than the integral is known to"
+        unsupported_intro = f"""These points have no proof (most are integrals over an infinite range). They were computed a second time with mpmath
+(an arbitrary-precision library) at 40 digits, and the second computation repeats the printed value. But mpmath's own error
+estimate says the integral in the form is known to fewer digits than the 30 printed: a narrow peak the integrator resolves
+poorly, or a slowly decaying tail. Computing the same way twice gives the same digits twice; it does not make them right. The
+digits beyond the count shown are not supported, and these records should be recomputed with break points at the peak or by
+another method. The Westcott cross-section, already known, is one of them."""
+        differs_note = f"""That is a computation, not a proof. Where it differs, the
+printed value or the second computation is off, and the record needs a look:"""
         wrong_note = f"""Under the decimal reading {len(dec_by_form):,} forms have at least one printed value that is proven not to be the value at the
 decimal inputs to 30 digits. That is point 2 above, not a separate error. Every point is in test-values.json."""
     return f"""<!doctype html>
@@ -475,21 +490,15 @@ enclosure. A printed value with fewer than 30 digits is taken as its 30-digit fo
 {''.join(wrong_rows) or '<tr><td colspan=4>None.</td></tr>'}</table></div>
 <p class="dim">{wrong_note}</p>
 
-<h2>Printed to more digits than the integral is known to ({len(unsupported_by_form)} forms)</h2>
-<p>These points have no proof (most are integrals over an infinite range). They were computed a second time with mpmath
-(an arbitrary-precision library) at 40 digits, and the second computation repeats the printed value. But mpmath's own error
-estimate says the integral in the form is known to fewer digits than the 30 printed: a narrow peak the integrator resolves
-poorly, or a slowly decaying tail. Computing the same way twice gives the same digits twice; it does not make them right. The
-digits beyond the count shown are not supported, and these records should be recomputed with break points at the peak or by
-another method. The Westcott cross-section, already known, is one of them.</p>
+<h2>{unsupported_title} ({len(unsupported_by_form)} forms)</h2>
+<p>{unsupported_intro}</p>
 <div class="scroll"><table><tr><th>Record</th><th class="n">Points</th><th class="n">Integral known to (digits)</th><th>Example</th></tr>
 {''.join(unsupported_rows) or '<tr><td colspan=4>None.</td></tr>'}</table></div>
 
 <h2>Not proven, and a second computation differs ({len(differs_by_form)} forms)</h2>
 <p>Of the {fl['points_not_proven']:,} points with no proof, the second computation agrees with the printed value to 29 or 30 digits
 at {recomputed.get('agrees with the printed value to 29 or 30 digits', 0):,}, differs at {recomputed.get('differs from the printed value', 0):,}, and could not be
-made in the time allowed at {recomputed.get('could not be recomputed', 0):,}. That is a computation, not a proof. Where it differs, the
-printed value or the second computation is off, and the record needs a look:</p>
+made in the time allowed at {recomputed.get('could not be recomputed', 0):,}. {differs_note}</p>
 <div class="scroll"><table><tr><th>Record</th><th class="n">Points</th><th class="n">Digits agreeing</th><th>Printed against mpmath at 40 digits</th><th>Why no proof</th></tr>
 {''.join(differ_rows) or '<tr><td colspan=5>None.</td></tr>'}</table></div>
 

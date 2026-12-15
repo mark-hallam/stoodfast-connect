@@ -104,9 +104,11 @@ def _updated_cache(folder: Path, overlay: Path = None) -> Path:
     root = folder / "site"
     # STOODFAST_TEST_SITE: a whole build of the site to serve in place of the fixture cut, to run the conformance
     # cases against it (python -m pytest python/tests/test_conformance.py)
-    shutil.copytree(os.environ.get("STOODFAST_TEST_SITE") or FIXTURES / "site", root)
-    whole = os.environ.get("STOODFAST_TEST_SITE") and overlay is not None and overlay.name == "exact-as-written"
-    if overlay is not None and not whole:                        # a whole build is served as it is
+    whole = os.environ.get("STOODFAST_TEST_SITE")
+    if overlay is not None and overlay.name in ("exact-inputs", "float-inputs"):
+        whole = None                                            # these records are laid over the cut: a whole site's manifest would refuse them
+    shutil.copytree(whole or FIXTURES / "site", root)
+    if overlay is not None and not whole:                       # a whole build is served as it is
         shutil.copytree(overlay, root, dirs_exist_ok=True)
     server = _Site(root)
     try:

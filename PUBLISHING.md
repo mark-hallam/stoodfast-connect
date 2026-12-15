@@ -70,7 +70,7 @@ it at mcp.stoodfast.com first; then the site switches. 0.1.5 works against both.
 python scripts/build_fixtures.py                      # the fixtures follow the live site; spec/fixtures/float-inputs keeps the old shape under test
 python scripts/build_snapshot.py
 python scripts/build_proven_reference.py              # needs python-flint
-python scripts/check_readme_samples.py --write        # two samples print how closely the test values agree
+python scripts/check_readme_samples.py                # if a sample reports other figures: --write
 ```
 
 ## 1a. The proving engine on its release page: `arb-wasm-1`

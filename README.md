@@ -301,10 +301,11 @@ same enclosure and the same digits as the Python package, and the same cases hol
   `self_check` says how many.
 
 At 30 digits, 21,516 of the library's 27,580 test points are proven within the hosted allowance (site release
-2026-12-15); the Python package, with a minute for each, proves 24,378. The npm packages do not contain the engine:
-it is LGPL software, published separately with its complete source ([`wasm/LICENSING.md`](wasm/LICENSING.md)). A
-program that uses `@stoodfast/formulas` can be given the engine and then proves its digits as well
-([`wasm/README.md`](wasm/README.md)).
+2026-12-15); the Python package, with a minute for each, proves 24,378. With the site's test values at exact decimal
+inputs the counts are 21,535 of 27,511 at 30 digits and 21,698 at 15 digits. The npm packages do not contain the
+engine: it is LGPL software, published separately with its complete source
+([`wasm/LICENSING.md`](wasm/LICENSING.md)). A program that uses `@stoodfast/formulas` can be given the engine and
+then proves its digits as well ([`wasm/README.md`](wasm/README.md)).
 
 ### Computed values: three checks
 
