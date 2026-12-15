@@ -17,6 +17,14 @@ from .errors import StoodfastError
 from .store import Store
 
 
+class _Version(argparse.Action):
+    """Print the version on one line (argparse's own version action wraps a long line at the terminal width)."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        print(version_line())
+        parser.exit()
+
+
 def version_line() -> str:
     """The package version and the site release its bundled snapshot was taken from."""
     from .store import snapshot_release
@@ -33,7 +41,7 @@ def _parser() -> argparse.ArgumentParser:
     net.add_argument("--offline", action="store_true", help="never use the network")
 
     ap = argparse.ArgumentParser(prog="stoodfast", description="Stoodfast: verified science formulas in exact form, with stated accuracy.")
-    ap.add_argument("--version", action="version", version=version_line())
+    ap.add_argument("--version", action=_Version, nargs=0, help="show the version and exit")
     sub = ap.add_subparsers(dest="command", metavar="command")
 
     p = sub.add_parser("search", parents=[common], help="find formulas by name, alias, symbol, quantity, field or free text")
