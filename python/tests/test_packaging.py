@@ -46,7 +46,7 @@ def test_versions_of_the_packages_are_in_step():
     assert f'__connector_version__ = "{js}"' in (ROOT / "python/src/stoodfast/__init__.py").read_text()
     mcp = (ROOT / "python/stoodfast-mcp/pyproject.toml").read_text()
     # stoodfast-mcp accepts only library releases that carry this connector code: the first is the one after 0.1.20261215
-    assert 'dependencies = ["stoodfast[mpmath]>=0.1.20261215.post1,<0.2"]' in mcp and f'version = "{js}"' in mcp
+    assert 'dependencies = ["stoodfast[mpmath]>=0.1.20261215.post2,<0.2"]' in mcp and f'version = "{js}"' in mcp
     registry = json.loads((ROOT / "listings/mcp-registry/server.json").read_text())
     assert registry["version"] == js and {p["version"] for p in registry["packages"]} == {js}
     sv = script("set_version")

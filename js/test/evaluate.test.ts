@@ -190,7 +190,7 @@ test("constant definitions are arithmetic only", () => {
 });
 
 test("a record whose Python form tries to import os is refused, and so is the rest of that record", async () => {
-  const { lib, site } = fixtureLibrary();
+  const { lib, site } = fixtureLibrary({ wide: false });
   const evil = await fixtureRecord("kepler");
   evil.pure.exact_definition.python.target = "def f(G, M, a, m):\n    import os\n    os.system('touch /tmp/stoodfast-js-pwned')\n    return a\n";
   site.overrides.set("formulas/kepler.json", JSON.stringify(evil));
@@ -199,7 +199,7 @@ test("a record whose Python form tries to import os is refused, and so is the re
   assert.equal(r.error.code, "refused");
   assert.match(r.error.message, /pure form refused/);
 
-  const { lib: lib2, site: site2 } = fixtureLibrary();
+  const { lib: lib2, site: site2 } = fixtureLibrary({ wide: false });
   const sneaky = await fixtureRecord("kepler");
   sneaky.pure.most_exact_formula = { ...sneaky.pure.exact_definition, python: { target: "def f(a):\n    return globalThis.process.exit(1)\n" } };
   site2.overrides.set("formulas/kepler.json", JSON.stringify(sneaky));
@@ -208,7 +208,7 @@ test("a record whose Python form tries to import os is refused, and so is the re
 });
 
 test("a record that lies about its test values gets no number", async () => {
-  const { lib, site } = fixtureLibrary();
+  const { lib, site } = fixtureLibrary({ wide: false });
   const wrong = await fixtureRecord("kepler");
   wrong.pure.exact_definition.python.target = "def f(G, M, a, m):\n    return (a * M * m * G)\n";
   site.overrides.set("formulas/kepler.json", JSON.stringify(wrong));
@@ -218,7 +218,7 @@ test("a record that lies about its test values gets no number", async () => {
 });
 
 test("forms that need mpmath say so; heavy forms never return an unchecked number", async () => {
-  const { lib } = fixtureLibrary();
+  const { lib } = fixtureLibrary({ wide: false });
   let r: any = await lib.run("evaluate_formula", { id: "hall-factor", inputs: { eta: 5 } });     // polylog
   assert.equal(r.error.code, "needs_mpmath");
   assert.match(r.error.hint, /pip install/);
@@ -233,7 +233,7 @@ test("forms that need mpmath say so; heavy forms never return an unchecked numbe
 });
 
 test("limits on inputs", async () => {
-  const { lib } = fixtureLibrary();
+  const { lib } = fixtureLibrary({ wide: false });
   const many = Object.fromEntries(Array.from({ length: 65 }, (_, i) => [`x${i}`, 1]));
   for (const args of [{ id: "kepler", inputs: many }, { id: "kepler", inputs: { "a b": 1 } }, { id: "kepler", inputs: "a=1" },
     { id: "kepler", inputs: { a: 1, M: 1, m: 1 }, digits: 100000 }, { id: "kepler", inputs: { a: [1], M: 1, m: 1 } }]) {
@@ -305,7 +305,7 @@ test("double precision never returns a number it cannot hold or cannot tell from
   assert.equal(meaningfulDigits(0, [1e-20, 0, 0]), 0);
   assert.equal(meaningfulDigits(1, [1 + 1e-9, 1, null]), 9);
 
-  const { lib, site } = fixtureLibrary();
+  const { lib, site } = fixtureLibrary({ wide: false });
   site.overrides.set("formulas/one-plus-x-minus-one.json", JSON.stringify(await cancellingRecord()));
   const fine: any = await lib.run("evaluate_formula", { id: "one-plus-x-minus-one", inputs: { x: "0.75" } });
   assert.ok(fine.ok && fine.data.value === "0.750000000000000" && fine.data.digits === 15 && fine.data.self_check.complete === true);
@@ -327,7 +327,7 @@ test("a test value outside double range is not a passed check", async () => {
   pure.python = { target: "def f(x):\n    return mp.exp(x)\n" };
   const tiny = { at: { x: "-1000000.0" }, value: "3.29683147808856236604778740137e-434295" };
   pure.test_values = [tiny, tiny, tiny, tiny, { at: { x: "0.0" }, value: "1.0" }];
-  const { lib, site } = fixtureLibrary();
+  const { lib, site } = fixtureLibrary({ wide: false });
   site.overrides.set("formulas/tiny-values.json", JSON.stringify(rec));
   const ok: any = await lib.run("evaluate_formula", { id: "tiny-values", inputs: { x: "1" } });
   assert.equal(ok.ok, true);
@@ -339,14 +339,14 @@ test("a test value outside double range is not a passed check", async () => {
   assert.ok(!over.ok && over.error.details.reason === "overflow" && !JSON.stringify(over).includes("Infinity"));
   // every test value outside the range: nothing can be checked, so nothing is returned
   pure.test_values = [tiny, tiny, tiny, tiny];
-  const none = fixtureLibrary();
+  const none = fixtureLibrary({ wide: false });
   none.site.overrides.set("formulas/tiny-values.json", JSON.stringify(rec));
   const refused: any = await none.lib.run("evaluate_formula", { id: "tiny-values", inputs: { x: "1" } });
   assert.ok(!refused.ok && refused.error.code === "needs_mpmath" && /could not be checked/.test(refused.error.message));
 });
 
 test("no evaluation result is ever zero by underflow, infinite or not a number, at any test point of the fixture records", async () => {
-  const { lib } = fixtureLibrary();
+  const { lib } = fixtureLibrary({ wide: false });
   let answered = 0, refused = 0;
   for (const id of ["faxen-lamm-sedimentation-boundary", "blackbody", "kepler", "hall-factor", "haaland-friction-factor", "ackeret-supersonic-airfoil-lift"]) {
     const record = await fixtureRecord(id);

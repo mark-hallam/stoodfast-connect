@@ -438,7 +438,8 @@ def main(argv=None) -> int:
         store = Store(mode="live", cache_dir=tempfile.mkdtemp(prefix="stoodfast-dataset-"), snapshot=None)
         summary = store.update(progress=lambda m: print(m, file=sys.stderr))
         if summary["failed_count"]:
-            print(f"{summary['failed_count']} files failed to download; no dataset written", file=sys.stderr)
+            from stoodfast.cli import failed_files_text
+            print(failed_files_text(summary, limit=200) + "\nno dataset written", file=sys.stderr)
             return 1
         store.mode = "offline"
     lib = Library(store)

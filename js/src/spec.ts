@@ -83,8 +83,10 @@ function checkValue(key: string, input: unknown, p: Dict): unknown {
   const types: string[] = Array.isArray(p.type) ? p.type : [p.type];
   let value = input;
   if (types.includes("integer") && typeof value === "string" && /^-?[0-9]{1,9}$/.test(value)) value = Number(value);
+  if (types.includes("boolean") && (value === "true" || value === "false")) value = value === "true";
   const ok = types.some((t) =>
     (t === "string" && typeof value === "string") ||
+    (t === "boolean" && typeof value === "boolean") ||
     (t === "integer" && typeof value === "number" && Number.isInteger(value)) ||
     (t === "number" && typeof value === "number" && Number.isFinite(value)) ||
     (t === "object" && value !== null && typeof value === "object" && !Array.isArray(value)) ||

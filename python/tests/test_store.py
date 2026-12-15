@@ -182,6 +182,36 @@ def test_a_file_that_does_not_match_the_manifest_is_never_used(site, tmp_path):
     assert Library(store).run("get_formula", {"id": "hall-factor"})["ok"]
 
 
+def test_a_failed_download_is_tried_three_times_more_and_then_named(site, tmp_path, capsys, monkeypatch):
+    store = Store(mode="live", base_url=site.url, cache_dir=tmp_path / "cache", snapshot=None)
+    store.retry_pause = 0.0
+    site.failures = {"/formulas/kepler.json": 3, "/formulas/hall-factor.json": 99}
+    summary = store.update()
+    # three failures, then the file: fetched on the fourth try
+    assert site.requests.count("/formulas/kepler.json") == 4 and "formulas/kepler.json" not in summary["failed"]
+    # a file that keeps failing is asked for four times, then counted, by name and with the reason
+    assert site.requests.count("/formulas/hall-factor.json") == 4
+    assert summary["failed"] == ["formulas/hall-factor.json"] and summary["failed_count"] == 1 and summary["retries"] >= 6
+    assert "503" in summary["failed_why"]["formulas/hall-factor.json"]
+    from stoodfast import cli
+    text = cli.failed_files_text(summary)
+    assert "1 file failed to download" in text and "formulas/hall-factor.json" in text
+    # the command line names it too
+    site.failures = {"/formulas/hall-factor.json": 99}
+    monkeypatch.setenv("STOODFAST_BASE_URL", site.url)
+    monkeypatch.setattr(Store, "retry_pause", 0.0, raising=False)
+    monkeypatch.setattr(Store, "__init__", _quick_retries(Store.__init__))
+    assert cli.main(["update", "--live"]) == 1
+    assert "formulas/hall-factor.json" in capsys.readouterr().err
+
+
+def _quick_retries(init):
+    def wrapped(self, *args, **kwargs):
+        init(self, *args, **kwargs)
+        self.retry_pause = 0.0
+    return wrapped
+
+
 def test_a_record_with_a_bare_infinity_is_read_and_results_stay_strict_json(lib):
     """The site has served a record with "largest_error": Infinity, which JSON forbids."""
     from stoodfast.store import parse_json

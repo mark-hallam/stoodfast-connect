@@ -18,3 +18,9 @@ Attribution to reproduce when you use the data:
 
 Where a record carries its own "license" field, that field governs that
 record.
+
+Third-party code shipped with the JavaScript package (js/src/vendor):
+
+    decimal.js 10.6.0, Copyright (c) 2025 Michael Mclaughlin, MIT Licence
+    (https://github.com/MikeMcl/decimal.js). The file decimal.mjs is the
+    published file, unchanged; its licence is in decimal.LICENCE.md beside it.

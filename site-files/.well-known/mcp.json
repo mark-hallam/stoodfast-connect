@@ -2,12 +2,12 @@
   "name": "stoodfast",
   "title": "Stoodfast formula library",
   "description": "Read-only access to the Stoodfast library of verified science and engineering formulas: search, exact forms, evaluation, accuracy status (proven, measured, exact as written, machine-checked, reported), audited claims and citations.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "websiteUrl": "https://stoodfast.com",
   "serverInfo": {
     "name": "stoodfast",
     "title": "Stoodfast formula library",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "websiteUrl": "https://stoodfast.com"
   },
   "protocolVersions": [
@@ -54,7 +54,7 @@
     {
       "name": "evaluate_formula",
       "title": "Evaluate a formula",
-      "description": "Computes a formula's value for given inputs (values keyed by the record's symbol names, in the units the record states) with a restricted evaluator that runs no code from the record. Returns the value, the number of meaningful digits, the form used, its accuracy status, the constants used, a self-check against the record's test values and range warnings, or a refusal when the value cannot be computed accurately (for example outside double-precision range)."
+      "description": "Computes a formula's value for given inputs (values keyed by the record's symbol names, in the units the record states) with a restricted evaluator that runs no code from the record. Returns the value with its certainty (\"proven digits\" with a rigorous enclosure, which the Python package gives with its arb extra, or \"computed, not proven\"), the digits shown, the form used, its accuracy status, the constants used, how each input was read, a self-check against the record's test values and range warnings, or a refusal when no trustworthy digits can be given."
     },
     {
       "name": "get_accuracy",

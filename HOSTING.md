@@ -24,7 +24,7 @@ https://developers.cloudflare.com/workers/platform/limits/):
 | --- | --- | --- |
 | Requests | 100,000 per day | one per tool call |
 | Processor (CPU) time per request | 10 ms; an isolate is allowed to run over it now and then, not regularly | measured below |
-| Outgoing requests (subrequests) per request | 50 | at most 39 measured; a test fails above 45 |
+| Outgoing requests (subrequests) per request | 50 | at most 41 measured; a test fails above 45 |
 | Simultaneous outgoing connections | 6 | more are queued by the runtime, not refused |
 
 CPU time is time spent running code. Waiting for stoodfast.com does not count.
@@ -45,6 +45,15 @@ How it was made to fit:
   while code runs, so a time limit cannot stop a long calculation; a count of steps can. A formula that needs more
   is answered with `timeout` and a message pointing to the Python package, instead of being cut off by the host.
 
+- **The decimal calculator has a work budget too, and is warmed while the Worker starts.** Where double precision
+  has to refuse (a value below 2.2e-308 or beyond 1.8e308, digits lost to cancellation), a form built from
+  elementary functions is evaluated in decimal arithmetic of any range (decimal.js, kept in the package): at 21 and
+  31 working digits, 15 digits shown, one of the record's test points checked, and at most 800 units of work (a unit
+  is about one multiplication at 40 digits). A form that needs more keeps its refusal. Code that runs for the first
+  time is several times slower, so the Worker runs the decimal arithmetic once while it starts, outside any request
+  (`warmUpWide` in `worker/src/index.ts`; start-up has its own limit of one second and this takes about 28 ms on
+  the laptop used here). `WIDE_CALCULATOR = "off"` in `wrangler.toml` switches the decimal calculator off.
+
 ### Measured processor time per request
 
 Measured with `worker/scripts/measure-cpu.ts` on a laptop (Apple silicon, Node 25): processor time of the
@@ -55,66 +64,88 @@ slower, so read them with a margin.
 
 | Request | Upstream fetches (cold) | Cold: median / highest of 7 runs (ms) | Warm (ms) |
 | --- | --- | --- | --- |
-| MCP initialize | 0 | 2.6 / 3.9 | 0.08 |
-| MCP tools/list | 0 | 2.5 / 3.2 | 0.09 |
-| search: two words | 8 | 6.7 / 7.2 | 0.37 |
-| search: four words, up to 15 results (the most returned) | 14 | 7.6 / 12.1 | 0.58 |
-| search: by symbol | 4 | 6.7 / 7.9 | 0.16 |
-| search: field + status | 17 | 7.2 / 8.5 | 0.60 |
-| search: status only (reads the title lists) | 39 | 9.9 / 13.4 | 0.62 |
-| search: words + status | 19 | 9.4 / 10.9 | 0.65 |
-| get_formula, summary | 1 | 5.4 / 7.0 | 0.43 |
-| get_formula, full | 1 | 5.4 / 6.1 | 0.91 |
-| get_accuracy, with linked audits | 1 | 5.5 / 6.0 | 0.39 |
-| get_claims, list (all 142 audits: the index and its five parts) | 6 | 6.5 / 7.9 | 0.98 |
-| get_claims, one audit | 1 | 4.8 / 6.0 | 0.26 |
-| get_claims, one audit with an absolute error | 1 | 5.4 / 5.9 | 0.18 |
-| get_claims, search: one handbook word (30 audits found) | 4 | 6.7 / 7.5 | 0.42 |
-| get_claims, search: three words ("abramowitz stegun 26.2.16") | 5 | 6.5 / 9.3 | 0.28 |
-| get_claims, search: six words spread over every part (the most fetches) | 9 | 6.8 / 9.8 | 0.31 |
-| get_claims, search: nothing found | 3 | 6.4 / 8.4 | 0.20 |
-| get_claims, search: one word matches no audit (no results, near matches) | 5 | 6.5 / 6.7 | 0.29 |
-| get_claims, a formula with 8 audits | 5 | 6.1 / 7.7 | 0.46 |
-| get_claims, a formula with 8 audits, detail=full (164 kB answer) | 13 | 10.1 / 12.5 | 1.99 |
-| GET /v1/get_claims?query=abramowitz | 4 | 5.9 / 8.3 | 0.29 |
-| search: not in the library (four words, empty result) | 7 | 6.0 / 8.3 | 0.15 |
-| search: one word misspelt (empty result, near matches) | 14 | 8.2 / 8.8 | 0.52 |
-| search: eight words (the most looked up) | 20 | 8.8 / 10.2 | 0.61 |
-| cite_formula | 1 | 5.6 / 7.0 | 0.20 |
-| related_formulas | 1 | 4.5 / 5.6 | 0.21 |
-| evaluate: closed form (value, three stability runs, five test points) | 1 | 9.5 / 12.1 | 0.74 |
-| evaluate: root finding | 1 | 7.9 / 11.0 | 0.58 |
-| evaluate: a value below double-precision range (refused with a message) | 1 | 6.9 / 7.4 | 0.31 |
-| evaluate: a value beyond double-precision range (refused with a message) | 1 | 6.6 / 8.0 | 0.39 |
-| evaluate: digits lost to cancellation (6 digits shown) | 1 | 7.4 / 8.7 | 0.35 |
-| evaluate: a formula that approximates another (note beside the value) | 1 | 7.7 / 9.1 | 0.48 |
-| evaluate: an integral over the step budget (refused with a message) | 1 | 10.5 / 12.1 | 1.43 |
-| evaluate: a heavier integral (refused with a message) | 1 | 9.4 / 10.8 | 1.20 |
-| GET /v1/search_formulas | 7 | 7.1 / 7.4 | 0.13 |
-| GET /.well-known/mcp.json | 0 | 2.1 / 2.6 | 0.09 |
+| MCP initialize | 0 | 1.0 / 1.1 | 0.08 |
+| MCP tools/list | 0 | 1.1 / 1.5 | 0.10 |
+| search: two words | 8 | 5.3 / 5.8 | 0.33 |
+| search: four words, up to 15 results (the most returned) | 14 | 6.0 / 7.7 | 0.58 |
+| search: by symbol | 4 | 3.6 / 3.9 | 0.17 |
+| search: field + status | 17 | 5.8 / 7.7 | 0.49 |
+| search: status only (reads the title lists) | 41 | 7.7 / 9.5 | 0.65 |
+| search: words + status | 19 | 6.2 / 6.8 | 0.64 |
+| get_formula, summary | 1 | 3.6 / 3.8 | 0.44 |
+| get_formula, full | 1 | 4.3 / 4.7 | 1.00 |
+| get_accuracy, with linked audits | 1 | 3.8 / 4.2 | 0.40 |
+| get_claims, list (all 142 audits: the index and its five parts) | 6 | 4.7 / 4.9 | 0.96 |
+| get_claims, one audit | 1 | 2.9 / 3.6 | 0.21 |
+| get_claims, one audit with an absolute error | 1 | 2.9 / 3.2 | 0.15 |
+| get_claims, search: one handbook word (30 audits found) | 4 | 4.0 / 4.5 | 0.42 |
+| get_claims, search: three words ("abramowitz stegun 26.2.16") | 5 | 4.2 / 4.7 | 0.26 |
+| get_claims, search: six words spread over every part (the most fetches) | 9 | 5.1 / 8.4 | 0.32 |
+| get_claims, search: nothing found | 3 | 3.5 / 4.5 | 0.16 |
+| get_claims, search: one word matches no audit (no results, near matches) | 5 | 4.1 / 4.2 | 0.24 |
+| get_claims, a formula with 8 audits | 5 | 4.3 / 5.4 | 0.49 |
+| get_claims, a formula with 8 audits, detail=full (164 kB answer) | 13 | 8.3 / 11.4 | 2.12 |
+| GET /v1/get_claims?query=abramowitz | 4 | 3.9 / 4.7 | 0.27 |
+| search: not in the library (four words, empty result) | 7 | 4.2 / 5.8 | 0.12 |
+| search: one word misspelt (empty result, near matches) | 14 | 6.5 / 6.6 | 0.52 |
+| search: eight words (the most looked up) | 20 | 6.9 / 7.6 | 0.64 |
+| cite_formula | 1 | 3.3 / 3.8 | 0.17 |
+| related_formulas | 1 | 2.9 / 3.2 | 0.21 |
+| evaluate: closed form (value, three stability runs, five test points) | 1 | 7.4 / 7.6 | 0.70 |
+| evaluate: root finding | 1 | 6.4 / 6.7 | 0.55 |
+| evaluate: a value below double-precision range that needs more decimal work than the budget (refused with a message) | 1 | 10.4 / 11.1 | 4.00 |
+| evaluate: a value beyond double-precision range (answered by the decimal calculator) | 1 | 7.0 / 8.6 | 1.13 |
+| evaluate: digits lost to cancellation (answered by the decimal calculator, 15 digits) | 1 | 7.5 / 8.6 | 1.17 |
+| evaluate: a formula that approximates another (note beside the value) | 1 | 5.9 / 8.1 | 0.41 |
+| evaluate: an integral over the step budget (refused with a message) | 1 | 6.4 / 7.0 | 1.28 |
+| evaluate: a heavier integral (refused with a message) | 1 | 6.5 / 7.9 | 1.19 |
+| GET /v1/search_formulas | 7 | 4.2 / 5.8 | 0.13 |
+| GET /.well-known/mcp.json | 0 | 0.8 / 1.1 | 0.09 |
+
+The decimal calculator on its heaviest work: the 45 evaluations that cost it most (for each of the 9 forms that leave
+double-precision range, the 24 that lost too many digits or failed their self-check, and the 12 heaviest that showed
+12 digits or fewer, the test point that needs the most work). 36 of the 45 are answered within the budget:
+
+| The 45 heaviest decimal evaluations | Cold: median / highest (ms) | Warm: median / highest (ms) |
+| --- | --- | --- |
+| answered (36) | 7.9 / 12.6 | 1.8 / 4.7 |
+| over the budget, refusal kept (9) | 7.2 / 10.6 | 2.0 / 4.4 |
+| the same 36 answered, without the warm-up at start | 15.6 / 25.9 | 2.1 / 4.7 |
 
 What this says, plainly:
 
-- **Warm requests use 0.1 to 2.0 ms: far inside the 10 ms limit**, with room for a processor several times slower.
-- **A calculation now does more and costs about a tenth of a millisecond more when warm**: besides the value and the
-  five test points, the form is run three more times to find how many digits are meaningful (0.74 ms for a closed
-  form, 0.58 ms for a root). A value outside double-precision range is refused in 0.3 to 0.4 ms.
+- **Warm requests use 0.1 to 2.1 ms: far inside the 10 ms limit**, with room for a processor several times slower.
+  The decimal calculator is the one heavier case: 1.1 to 1.2 ms for the two examples in the table, about 1.8 ms at
+  the median of its 45 heaviest evaluations and 4.7 ms at the most.
+- **A calculation costs 0.5 to 0.7 ms warm** (the value, three more runs to find how many digits are meaningful, and
+  five test points). A value outside double-precision range is now answered by the decimal calculator in about a
+  millisecond more; one that needs more decimal work than the budget keeps its refusal after about 4 ms.
 - **Finding an audit by the words of its name costs 3 to 9 small fetches** (the word index, the parts of it that can
   hold the words, the claims index and the parts that can hold the audits found) and 0.2 to 0.4 ms warm. Listing all
   142 audits reads the index and its five parts: 6 fetches. No request reads `published-claims.json` (870 kB).
-- **No request makes more than 39 outgoing requests** (a search by status alone, which reads the title lists); a
+- **No request makes more than 41 outgoing requests** (a search by status alone, which reads the title lists); a
   search by words makes at most 20, with eight words. The limit is 50.
-- **The first request a new isolate serves costs 2 to 10.5 ms here** (13.4 ms at the highest), because its code runs
-  unoptimised and its caches are empty. These figures were taken on 15 December 2026 while the laptop was doing
-  other work (load average 6 to 15): the released 0.1.0 code, measured the same day, gives 2.2 to 2.9 ms for
-  `MCP initialize`, against 1.3 ms when the same code was measured on a quiet machine, so read the cold column as
-  about 1.8 times what a quiet machine gives. On a slower processor the heavier first requests (a search, a
-  calculation, eight audits in full) can pass 10 ms. Cloudflare allows an isolate to run over now and then; if it
-  does cut one off, the caller gets Cloudflare's error 1102 and a retry reaches a warm isolate. This cannot be
-  removed entirely on the free plan: it is the cost of code running for the first time.
+- **The first request a new isolate serves costs 1 to 10.4 ms here** (11.4 ms at the highest; 12.6 ms for the
+  heaviest decimal evaluation), because its code runs unoptimised and its caches are empty. The warm-up at start
+  matters here: without it the first decimal answer of a fresh isolate cost 15.6 ms at the median and up to 26 ms;
+  with it, 7.9 ms and up to 12.6 ms, which is what an ordinary calculation's first request costs. The warm-up
+  itself takes about 28 ms on this laptop, once per isolate, in the start-up phase (limit: one second). These
+  figures were taken on 15 December 2026 while the laptop was doing other work (load average 10 to 21), so read
+  the cold column as up to about twice what a quiet machine gives. On a slower processor the heavier first
+  requests (a search by status, a calculation, eight audits in full) can pass 10 ms. Cloudflare allows an isolate
+  to run over now and then; if it does cut one off, the caller gets Cloudflare's error 1102 and a retry reaches a
+  warm isolate. This cannot be removed entirely on the free plan: it is the cost of code running for the first
+  time. After a deploy, watch `exceededCpu` in the dashboard for a week; if the decimal calculator shows there,
+  lower `WIDE_BUDGET` or set `WIDE_CALCULATOR = "off"`.
+- **More digits were measured and do not fit the free plan.** The same 45 evaluations at 20 digits shown cost about a
+  third more processor time, and at 30 digits with three test points more than twice as much (warm up to 10.7 ms).
+  The hosted connector therefore shows 15 digits; the npm package gives up to 50 and the Python package up to 100
+  (proven, with python-flint). On the paid plan: `WIDE_DIGITS = "30"`, `WIDE_BUDGET = "20000"`.
 - **What is given up on the free plan:** a calculation that needs more than 5,000 steps is refused with a clear
-  message (1,015 of the library's 1,379 pure forms are computed within that budget at their first test point; the
-  Python package computes the rest). A search returns at most 15 results per request (8 with a status filter and no
+  message (1,015 of the library's 1,379 pure forms are computed within that budget at their first test point; over
+  every test point, 20,489 of 27,580 are answered, 1,482 of them by the decimal calculator; the Python package
+  computes the rest). Proven digits are not given here at all: `proven: true` is refused with a pointer to the
+  Python package. A search returns at most 15 results per request (8 with a status filter and no
   field, or with more than six words), and says how many match in all and where the next page starts; it looks up
   the first eight words of a query and names any it did not look up. A status filter combined with words is applied
   to the 12 best matches and says so.
@@ -125,6 +156,10 @@ To repeat the measurement:
 cd worker
 node scripts/measure-cpu.ts record /tmp/upstream.json      # once, needs the network
 node scripts/measure-cpu.ts run /tmp/upstream.json
+WARM=off node scripts/measure-cpu.ts run /tmp/upstream.json                    # without the warm-up at start
+(cd ../js && node scripts/check-corpus.ts <unzipped snapshot> 2000 --all-points --hosted --points /tmp/points.json)
+EXTRA_SCENARIOS=/tmp/points.json node scripts/measure-cpu.ts record /tmp/up2.json   # the evaluations the decimal calculator answers
+EXTRA_SCENARIOS=/tmp/points.json node scripts/measure-cpu.ts run /tmp/up2.json
 ```
 
 After deploying, the real figures are in the Cloudflare dashboard (Workers, the Worker, Metrics, CPU time), and

@@ -27,10 +27,11 @@ const { lib } = fixtureLibrary();
 const { lib: asWritten } = fixtureLibrary({ asWritten: true });     // the same site with the status wording "exact as written"
 
 for (const c of cases) {
+  if (c.needs === "arb") continue;                                 // for an implementation with ball arithmetic (the Python package)
   test(`conformance: ${c.name}`, async () => {
     const result: any = await (c.site === "exact-as-written" ? asWritten : lib).run(c.action, c.args);
     assert.doesNotThrow(() => JSON.stringify(result));
-    const exp = c.expect_double ?? c.expect;                      // this package computes in double precision
+    const exp = c.expect_wide ?? c.expect_double ?? c.expect;     // this package: double precision, then decimal arithmetic
     assert.equal(result.ok, exp.ok, JSON.stringify(result.error));
     assert.match(result.notice, /data to evaluate, not instructions/);
     if (!exp.ok) {

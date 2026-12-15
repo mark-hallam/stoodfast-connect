@@ -75,7 +75,7 @@ or `{"ok": false, "error": {"code", "message", "hint"}}`. The `content_sha256` c
 ## Quick start
 
 ```text
-pip install "stoodfast[mpmath]"
+pip install "stoodfast[mpmath,arb]"
 stoodfast search "friction factor"
 stoodfast accuracy hall-factor
 stoodfast eval hall-factor S=0.0001
@@ -155,7 +155,7 @@ SECURITY.md               the risks and the guard and test for each
 
 Two numbers are in use, each for one thing:
 
-- **The connector code** has one version, 0.1.2 now. The npm packages `@stoodfast/formulas` and `@stoodfast/mcp`, the
+- **The connector code** has one version, 0.1.3 now. The npm packages `@stoodfast/formulas` and `@stoodfast/mcp`, the
   PyPI package `stoodfast-mcp`, the hosted connector and the registry manifest all carry it, and a git tag marks it.
 - **The Python library package `stoodfast`** also carries a dated copy of the whole library, so it is released
   whenever the site's data changes, as `0.1.<YYYYMMDD>`. It says which connector code it contains.
@@ -221,19 +221,72 @@ lambdas only as integrands and summands) and interpret the tree; there is no `ev
 `Function` in either package. Inputs outside a record's stated range produce a warning that the stated accuracy does
 not cover them.
 
-A number is returned only when it has passed three checks. Anything else is a refusal that says why.
+There are three calculators, and every result says which one answered (`backend`) and how certain the answer is
+(`certainty`):
+
+| Calculator | Where | What it gives |
+| --- | --- | --- |
+| **Proven digits** (`arb`) | Python, with the extra `stoodfast[arb]` (python-flint) | Ball arithmetic: every number carries a guaranteed error bound, so the digits shown are proven, at any size of number. The result carries the enclosure. |
+| **Arbitrary precision** (`mpmath`, and `decimal` in TypeScript) | Python with `stoodfast[mpmath]`; the TypeScript package and the hosted connector for elementary forms | Computed at any size and to many digits, then confirmed at a higher working precision. Checked, not proven. |
+| **Double precision** (`float64`) | everywhere | About 15 digits between 2.2e-308 and 1.8e308, with a measured count of meaningful digits. |
+
+### Proven digits
+
+`stoodfast eval <id> name=value` proves its digits whenever python-flint is installed and the form allows it; with
+`--proven` (or `proven: true`) it returns a value only when the digits are proven. The working precision is raised
+until the final ball pins down the digits asked for (30 by default, up to 100), inside a time limit.
+
+<!-- sample: stoodfast eval kepler a=1e308 M=1.989e30 m=5.972e24 --proven | lines 1-4 -->
+```text
+$ stoodfast eval kepler a=1e308 M=1.989e30 m=5.972e24 --proven
+T = 5.45329463810406558087522012382e+452 [s]
+Proven digits: all 30 shown. The true value lies between
+    5.45329463810406558087522012382314049923e+452
+    5.45329463810406558087522012382314049927e+452
+```
+
+- **Proven:** arithmetic, elementary and special functions (gamma family, error functions, Bessel, elliptic, zeta,
+  polylogarithm, hypergeometric and others: 92 functions, each tested against mpmath at 60 digits), integrals over a
+  finite range by Arb's rigorous integrator, integrals inside integrals, finite sums, and root searches. In an
+  integrand every function with a branch cut answers "not analytic" unless its argument is clear of the cut, so a
+  cut is never crossed unseen. A root is located by the secant method and then proven to exist and to be the only
+  root inside its enclosure (an interval Newton test).
+- **Not proven, and labelled so:** an infinite sum, an integral over an infinite range, an integrand with a singular
+  point on the path (0/0 at an end point, for example), a function with no rigorous counterpart. These are computed
+  with mpmath as before; the result says `"certainty": "computed, not proven"` and gives the reason
+  (`not_proven_because`).
+- **Inputs are read exactly.** A decimal string is that exact decimal number. A number that arrives as a float (a
+  JSON number, a Python `float`) is the binary value it holds, in full: 0.1 is 0.1000000000000000055511151231257827...
+  `inputs_read` says what each input was read as.
+- A proven value still has to agree with the record's own test values to one part in a million: that guards how this
+  evaluator reads the form, not the last digits of a printed value.
+
+`python scripts/prove_test_values.py --out <folder>` proves every test value in the library and writes a report. On
+site release 2026-12-15 (1,379 pure forms, 27,580 test points): 24,378 points are proven (88.4%). With the inputs
+read as the float64 values they are printed from, 24,337 of those have all 30 printed digits proven correct, and 40
+points in 5 forms have a printed digit proven wrong. With the inputs read as the exact decimals printed, 816 have all
+30 digits and the rest are right to about 16. The points with no proof: 1,240 integrals over an infinite range, 940
+infinite sums, 590 that ran out of the 60 seconds allowed, 220 root searches, 104 sums with a count that is not a
+whole number, 107 integrals with a singular point or slow convergence, 1 value that cannot be told from zero.
+
+### Computed values: three checks
+
+A computed number is returned only when it has passed three checks. Anything else is a refusal that says why.
 
 1. **The form reproduces the record's own test values**, at up to five points spread over them. A test point whose
    value is outside the evaluator's range is counted as not checked, never as passed, and the result says so
    (`self_check.complete`, `outside_range`, `not_checked`).
-2. **The arithmetic can hold the value.** In double precision (the TypeScript package, the hosted connector, and the
-   Python package without mpmath) a value below about 2.2e-308 or beyond about 1.8e308, or a step that leaves that
-   range on the way, is refused with a pointer to the Python package with mpmath. It is never shown as zero or
-   infinity.
+2. **The arithmetic can hold the value.** In double precision a value below about 2.2e-308 or beyond about 1.8e308,
+   or a step that leaves that range on the way, is never shown as zero or infinity. The TypeScript package and the
+   hosted connector then evaluate the form in decimal arithmetic of any range, if it is built from elementary
+   functions, erf and erfc (`backend: "decimal"`); otherwise, and in the Python package without mpmath, the answer is
+   a refusal with a pointer to the Python package with its calculators.
 3. **The digits shown mean something.** In double precision the form is run three more times with every step, and
    every value that is not a whole number, nudged in its last place; the digits on which the runs agree are the
    ones shown (`digits`), never more than the evaluator reaches on the record's test values, and fewer than six is a
    refusal. With mpmath the value is computed again with more working digits and must agree to the digits asked for.
+   The decimal calculator works the same way: two working precisions, and only the digits on which they agree are
+   shown.
 
 Measured on the whole library (site release 2026-12-15: 1,413 formulas, 1,379 pure forms with test values, 27,580
 test points):
@@ -242,19 +295,23 @@ test points):
 | --- | --- | --- |
 | Python with mpmath, 15 digits asked, 20 s limit | 1,373 of 1,379 answered. 5 need more than 20 s to be checked and confirmed (`--time-limit` gives it); 1 does not settle at that point as the precision is raised, and is refused. | not run through the full checks (see the note below the table) |
 | Python without mpmath (double precision, elementary functions only) | | 17,955 of 27,580 points answered: 883 forms at every point, 17 at some, 479 at none (468 of those use functions outside the standard library). Refused points: 9,360 need such a function, 172 do not reproduce the test values, 61 lose too many digits, 29 underflow, 1 overflows, 2 cannot be evaluated as written. |
-| TypeScript (double precision), 2 s limit | 1,235 of 1,379 answered. 114 need arbitrary precision (91 use a function this evaluator lacks; 23 are outside its range or lose too many digits at that point), 13 time out, 14 cannot be evaluated at that point as written, 3 do not reproduce the test values. | 24,780 of 27,580 points answered: 1,204 forms at every point, 41 at some, 134 at none. Refused points: 1,820 need a function it lacks, 312 cannot be evaluated as written, 238 time out, 208 lose too many digits (36 forms), 192 do not reproduce the test values, 29 underflow (8 forms), 1 overflows. |
-| TypeScript on the hosted connector's free-plan budget (5,000 steps) | 1,015 of 1,379 answered; the rest are refused with a message pointing to the Python package. | |
+| Python with python-flint (proven digits), 38 digits proved, 60 s limit | | 24,378 of 27,580 points proven (see "Proven digits" above); the rest are computed with mpmath and labelled so. |
+| TypeScript, double precision alone (before 0.1.3), 2 s limit | | 24,785 of 27,580 points answered: 1,204 forms at every point, 41 at some, 134 at none. Refused points: 1,820 need a function it lacks, 312 cannot be evaluated as written, 239 time out, 207 lose too many digits (36 forms), 187 do not reproduce the test values, 29 underflow (8 forms), 1 overflows (1 form). 15,260 answers show 15 digits. |
+| TypeScript with its decimal calculator (0.1.3), 2 s limit | | 25,043 of 27,580 points answered: 1,234 forms at every point, 22 at some, 123 at none. No point is refused for underflow or overflow any more; 128 still lose too many digits (13 forms, all with an integral, a sum or a root search the decimal calculator does not do), 39 do not reproduce the test values, 295 cannot be evaluated as written, 235 time out, 1,820 need a function it lacks. 22,146 answers show 15 digits; 6,886 answers come from the decimal calculator. |
+| Hosted connector's settings (5,000 steps; decimal calculator: 15 digits, 800 units of work) | | Before: 20,329 points answered, 990 forms at every point. With the decimal calculator: 20,489 points and 1,005 forms; 6 of the 9 forms that left double-precision range are answered at every such point (the other 3 need more work than the budget at 14 of their 30 points and keep their refusal there), and 14 of the 27 forms that lost too many digits. The rest are refused with a message pointing to the Python package (4,931 points need more than 5,000 steps). |
 
-In the every-point runs each value returned was compared with the record's value. Every one agrees to the digits
-shown, with one exception that is the record's: at 3 test points of `westcott-thermal-cross-section` the value
-printed in the record is off from the 11th digit (an integral with a narrow peak; integrating with break points
-around the peak gives the evaluator's value). Every case that is not answered is a refusal with its reason.
+In the every-point runs each value returned was compared with the record's value, the test inputs given as the
+float64 numbers they are printed from. Every one agrees to the digits shown, with one exception that is the
+record's: at 3 test points of `westcott-thermal-cross-section` the value printed in the record is off from the 11th
+digit (an integral with a narrow peak; integrating with break points around the peak gives the evaluator's value).
+Every case that is not answered is a refusal with its reason.
 
 The Python evaluator with mpmath is not run through every test point with its full checks (about 190,000
 evaluations at up to hundreds of digits). `--printed-inputs` instead computes every test value once at 40 digits.
 
 Run `python scripts/check_corpus.py`, `python scripts/check_corpus.py --backend float64 --all-points` and
-`node js/scripts/check-corpus.ts <unzipped snapshot> 2000 --all-points` to repeat this.
+`node js/scripts/check-corpus.ts <unzipped snapshot> 2000 --all-points` to repeat this (`--no-wide` for double
+precision alone, `--hosted` for the hosted connector's settings).
 `python scripts/check_corpus.py --printed-inputs` compares every test value with the record's own inputs at 40 digits.
 
 ## Tests

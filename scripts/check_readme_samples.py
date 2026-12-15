@@ -16,6 +16,9 @@ changes only when the code or the fixtures do, never with the day's data. `| lin
 of the output; `| pick a.b,c` keeps those paths of a JSON result. A block for the command line starts with
 the command itself on a `$ ` line.
 
+A sample shows the mpmath calculator unless its command says `--proven`: then it shows the proven-digits calculator,
+and is left as it is (and counted as skipped) where python-flint is not installed.
+
 Standard library only (and the repository's own packages).
 """
 from __future__ import annotations
@@ -24,6 +27,7 @@ import contextlib
 import http.server
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -75,9 +79,17 @@ def pick(value, paths: list):
     return out
 
 
+class Skipped(Exception):
+    pass
+
+
 def run_sample(kind: str, spec: str, library) -> str:
     command, *filters = [p.strip() for p in spec.split(" | ")]
     if kind == "sample":
+        from stoodfast import proven
+        if "--proven" in command.split() and not proven.available():
+            raise Skipped(command)
+        os.environ["STOODFAST_BACKEND"] = "auto" if "--proven" in command.split() else "mpmath"
         if not command.startswith("stoodfast "):
             raise SystemExit(f"sample: only the stoodfast command line is run here: {command!r}")
         import shlex
@@ -109,7 +121,7 @@ def run_sample(kind: str, spec: str, library) -> str:
 
 def main(argv) -> int:
     write = "--write" in argv
-    stale, count = [], 0
+    stale, skipped, count = [], [], 0
     with tempfile.TemporaryDirectory(prefix="stoodfast-samples-") as tmp:
         library = fixture_library(Path(tmp))
         for name in DOCUMENTS:
@@ -119,7 +131,11 @@ def main(argv) -> int:
             def replace(m):
                 nonlocal count
                 count += 1
-                fresh = run_sample(m.group(1), m.group(2), library)
+                try:
+                    fresh = run_sample(m.group(1), m.group(2), library)
+                except Skipped:
+                    skipped.append(f"{name}: {m.group(2)}")
+                    return m.group(0)
                 if fresh != m.group(4):
                     stale.append(f"{name}: {m.group(2)}")
                 return f"<!-- {m.group(1)}: {m.group(2)} -->\n```{m.group(3)}\n{fresh}```\n"
@@ -133,7 +149,8 @@ def main(argv) -> int:
         print("samples that no longer match what the product prints:\n  " + "\n  ".join(stale)
               + "\nrun: python scripts/check_readme_samples.py --write")
         return 1
-    print(f"{count} samples " + (f"checked; {len(stale)} rewritten" if write else "match what the product prints"))
+    print(f"{count} samples " + (f"checked; {len(stale)} rewritten" if write else "match what the product prints")
+          + (f" ({len(skipped)} not run: they show proven digits and python-flint is not installed)" if skipped else ""))
     return 0
 
 

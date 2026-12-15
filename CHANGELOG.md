@@ -8,6 +8,56 @@ registry manifest all carry it. The Python package `stoodfast` also holds a date
 released whenever the site's data changes under a dated number, `0.1.<YYYYMMDD>`, and says which connector code it
 contains (`stoodfast --version`).
 
+## 0.1.3 (December 2026)
+
+### Proven digits (Python, optional extra `stoodfast[arb]`)
+
+- **A calculator whose digits are proven.** With python-flint installed (`pip install "stoodfast[arb]"`), a pure
+  form is evaluated in Arb ball arithmetic: every number carries a guaranteed error bound, and the working precision
+  is raised until the final ball pins down the digits asked for (30 by default, up to 100). The result says
+  `certainty: "proven digits"` and gives the enclosure (`enclosure.lower`, `enclosure.upper`): the true value of the
+  form at the inputs as read lies between them, at any size of number (2.8e-65686175294 is a value like any other).
+- **What is proven:** arithmetic, elementary and special functions (gamma family, error functions, Bessel, elliptic,
+  zeta, polylogarithm, hypergeometric and others: 92 functions, each checked against mpmath at 60 digits), integrals
+  over a finite range through Arb's rigorous integrator (a function with a branch cut answers "not analytic" unless
+  its argument is clear of the cut, so a cut is never crossed unseen), integrals inside integrals, finite sums, and
+  root searches (the root is located by the secant method and then proven to exist and to be the only root in its
+  enclosure, by an interval Newton test).
+- **What is not, and says so:** an infinite sum, an integral over an infinite range, an integrand with a singular
+  point on the path, a function with no rigorous counterpart. Those are computed with mpmath as before and labelled
+  `certainty: "computed, not proven"`, with the reason under `not_proven_because`.
+- `stoodfast eval <id> name=value --proven` (and `proven: true` in the action and the MCP tool) returns a value only
+  when its digits are proven, and refuses otherwise. Without it, proving is used whenever the extra is installed.
+  The environment variable `STOODFAST_BACKEND` (`arb`, `mpmath`, `float64`) names one calculator for a process.
+- **Inputs are read exactly, and the result says how.** A decimal string is that exact decimal number. A number
+  given as a float is the binary value it holds (0.1 is 0.1000000000000000055...), in full; `inputs_read` gives what
+  each input was read as, and a warning names floats that are not short decimals. Before, a float was read as its
+  shortest decimal form.
+- Every evaluation result now carries `certainty`, `certainty_note` and `inputs_read`, in both languages.
+- `scripts/prove_test_values.py` proves every test value of the library and writes a report (see the README).
+  On site release 2026-12-15 (27,580 test points): 24,378 are proven; 24,337 have all 30 printed digits proven
+  correct when the inputs are read as float64 values, and 816 when they are read as the decimals printed.
+
+### The hosted calculator: any range, more digits (TypeScript)
+
+- **A decimal calculator beside double precision.** Where double precision had to refuse (a value below 2.2e-308 or
+  beyond 1.8e308, digits lost to cancellation, an input no float64 can hold), the TypeScript package and the hosted
+  connector now evaluate elementary forms in decimal arithmetic of any range (decimal.js 10.6.0, MIT, pinned and
+  vendored: no dependency is installed), at two working precisions, and show the digits on which the two agree.
+  `backend` is `"decimal"`, and the result says `computed, not proven`.
+- erf and erfc of a real argument are computed there too, each with a stated truncation bound (an alternating series
+  below 4, a continued fraction whose neighbouring convergents bracket the value above).
+- The npm package also gives more than 15 digits of an elementary form when asked (30 by default, 50 at most). The
+  hosted connector keeps to its processor-time budget: it uses the decimal calculator only where double precision
+  refuses or loses digits, and shows 30 digits at most.
+- `proven: true` is refused by the TypeScript package and the hosted connector, with a pointer to the Python package.
+- `mp.cbrt` of a negative number is refused (the record's arithmetic gives a complex number there).
+
+### Downloads
+
+- `stoodfast update` and the dataset builder try a file that fails to download three times more, with a short
+  pause, and then name every file that failed, with the reason.
+
 ## 0.1.2 (December 2026)
 
 ### Evaluation: a number is returned only when it means something

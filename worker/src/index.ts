@@ -10,6 +10,13 @@
  */
 import openapi from "../../openapi/openapi-connector.json" with { type: "json" };
 import { createHandler } from "./handler.ts";
+import { parse } from "../../js/src/evaluate.ts";
+import { warmUpWide } from "../../js/src/wide.ts";
+
+// While the Worker starts (outside any request; the limit there is one second, and this takes a few milliseconds),
+// run the decimal arithmetic once so that its code is compiled. The first decimal answer of a fresh isolate then
+// costs about what later ones do. Measured in HOSTING.md.
+try { warmUpWide(parse); } catch { /* the calculator still works, only slower the first time */ }
 
 interface Env {
   STOODFAST_BASE_URL?: string;
@@ -18,6 +25,12 @@ interface Env {
   EVAL_MAX_STEPS?: string;
   /** "false" only under `wrangler dev`, which hands the Worker an http address. */
   REQUIRE_HTTPS?: string;
+  /** "off" switches the decimal calculator off (double precision alone, as before 0.1.3). */
+  WIDE_CALCULATOR?: string;
+  /** Work the decimal calculator may spend on one request (default 800; see HOSTING.md). */
+  WIDE_BUDGET?: string;
+  /** Most digits the decimal calculator shows (default 15). */
+  WIDE_DIGITS?: string;
 }
 
 let handler: ((request: Request) => Promise<Response>) | undefined;
@@ -26,7 +39,7 @@ let handlerKey = "";
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const ttl = Math.max(60, Math.min(Number(env.CACHE_TTL_SECONDS ?? "600") || 600, 86_400));
-    const key = `${env.STOODFAST_BASE_URL ?? ""}|${ttl}|${env.EVAL_TIME_LIMIT_MS ?? ""}|${env.EVAL_MAX_STEPS ?? ""}|${env.REQUIRE_HTTPS ?? ""}`;
+    const key = `${env.STOODFAST_BASE_URL ?? ""}|${ttl}|${env.EVAL_TIME_LIMIT_MS ?? ""}|${env.EVAL_MAX_STEPS ?? ""}|${env.REQUIRE_HTTPS ?? ""}|${env.WIDE_CALCULATOR ?? ""}|${env.WIDE_BUDGET ?? ""}|${env.WIDE_DIGITS ?? ""}`;
     if (!handler || handlerKey !== key) {
       // One handler per isolate: its in-memory cache and search index are reused across requests.
       handler = createHandler({
@@ -36,6 +49,11 @@ export default {
         evalMaxSteps: Math.max(100, Math.min(Number(env.EVAL_MAX_STEPS ?? "5000") || 5000, 1_000_000_000)),
         openapi,
         requireHttps: env.REQUIRE_HTTPS !== "false",
+        wide: {
+          ...(env.WIDE_CALCULATOR === "off" ? { wide: false } : {}),
+          ...(Number(env.WIDE_BUDGET) > 0 ? { wideBudget: Math.min(Number(env.WIDE_BUDGET), 1_000_000) } : {}),
+          ...(Number(env.WIDE_DIGITS) >= 6 ? { wideDigitsMax: Math.min(Number(env.WIDE_DIGITS), 50), wideDigitsOnRefusal: Math.min(Number(env.WIDE_DIGITS), 50) } : {}),
+        },
         // Subrequests to the site go through Cloudflare's edge cache as well.
         fetch: (input, init) => fetch(input, { ...init, cf: { cacheTtl: ttl, cacheEverything: true } } as RequestInit),
       });

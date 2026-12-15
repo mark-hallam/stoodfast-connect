@@ -136,6 +136,8 @@ class Store:
             raise InvalidInput("base URL must be https (plain http is accepted for localhost only)")
         self.cache_dir = Path(cache_dir) if cache_dir else default_cache_dir()
         self.timeout = timeout
+        self.retries = 3                 # update: a file that fails to download is tried this many times more ...
+        self.retry_pause = 0.7           # ... after this many seconds, doubling each time
         self._snapshot_arg = snapshot
         self._zip: Optional[zipfile.ZipFile] = None
         self._zip_manifest: Optional[dict] = None
@@ -357,7 +359,8 @@ class Store:
         started = time.monotonic()
         changed, unchanged, absent, failed, mismatched = [], [], [], [], []
         site_hashes: dict = {}
-        state = {"manifest_reloads": 0, "release": None, "verified": 0}
+        state = {"manifest_reloads": 0, "release": None, "verified": 0, "retried": 0}
+        reasons: dict = {}               # why each failed file failed
 
         def load_site_manifest() -> None:
             try:
@@ -389,7 +392,9 @@ class Store:
                     state["verified"] += 1
                 unchanged.append(path)
                 return Doc(path, have.data, have.url, have.sha256, today(), "cache")
-            for attempt in (1, 2):
+            tries_left, attempt = self.retries, 0
+            while True:
+                attempt += 1
                 try:
                     etag = entry.get("etag", "") if have and not want else ""
                     got = self._from_live(path, etag, expect_sha256=site_hashes.get(path))
@@ -404,8 +409,18 @@ class Store:
                         continue
                     mismatched.append(path)
                     failed.append(path)
+                    with self._lock:
+                        reasons[path] = "its bytes do not match the site's manifest"
                     return None                                  # bytes that fail the check are never used
-                except Unavailable:
+                except Unavailable as e:
+                    if tries_left > 0:                           # a dropped connection or a busy server: wait, then again
+                        time.sleep(self.retry_pause * 2 ** (self.retries - tries_left))
+                        tries_left -= 1
+                        with self._lock:
+                            state["retried"] += 1
+                        continue
+                    with self._lock:
+                        reasons[path] = e.message[:200]
                     failed.append(path)
                     return have
             if got == "unchanged":
@@ -544,7 +559,8 @@ class Store:
         self._mem.clear()
         self._json.clear()
         return {"formulas": len(ids), "claims": len(claim_ids), "changed": len(changed), "unchanged": len(unchanged),
-                "absent": sorted(absent), "failed": sorted(failed)[:20], "failed_count": len(failed),
+                "absent": sorted(absent), "failed": sorted(set(failed)), "failed_count": len(set(failed)),
+                "failed_why": {p: reasons.get(p, "") for p in sorted(set(failed))}, "retries": state["retried"],
                 "integrity": {"manifest": bool(site_hashes), "site_release": state["release"],
                               "files_verified": state["verified"], "mismatched": sorted(mismatched)},
                 "site_indexes": present, "derived": derived, "seconds": round(time.monotonic() - started, 1),

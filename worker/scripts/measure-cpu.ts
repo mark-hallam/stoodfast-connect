@@ -4,6 +4,10 @@
 //                                                 upstream answers to <file> (so measuring needs no network)
 //   node scripts/measure-cpu.ts run <file>       measure: each scenario in fresh processes (cold code, empty
 //                                                 caches, as in a new isolate), then repeated on a warm one
+//   EXTRA_SCENARIOS=<json> ...                    measure these evaluations in place of the built-in list: a JSON
+//                                                 list of {name, id, form, inputs} (js/scripts/check-corpus.ts
+//                                                 --points writes one: the points double precision refuses)
+//   WIDE=off ...                                  the connector without its decimal calculator (to compare)
 //
 // What is measured, from the call of the handler to the end of reading its response, with upstream answers
 // served from memory (waiting for the network costs no CPU time on Workers, and none here):
@@ -16,6 +20,8 @@ import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createHandler } from "../src/handler.ts";
+import { parse } from "../../js/src/evaluate.ts";
+import { warmUpWide } from "../../js/src/wide.ts";
 
 const ORIGIN = "https://connector.example";
 const rpc = (method: string, params?: unknown) => ({ method: "POST", path: "/mcp", body: { jsonrpc: "2.0", id: 1, method, ...(params ? { params } : {}) } });
@@ -60,6 +66,12 @@ const SCENARIOS: { name: string; method: string; path: string; body?: unknown }[
   { name: "HTTP GET /.well-known/mcp.json", method: "GET", path: "/.well-known/mcp.json" },
 ];
 
+if (process.env.EXTRA_SCENARIOS) {
+  const extra: { name?: string; id: string; form: string; inputs: unknown; before?: string }[] = JSON.parse(readFileSync(process.env.EXTRA_SCENARIOS, "utf8"));
+  SCENARIOS.length = 0;
+  for (const e of extra) SCENARIOS.push({ name: e.name ?? `${e.id}/${e.form} (double precision: ${e.before})`, ...tool("evaluate_formula", { id: e.id, form: e.form, inputs: e.inputs }) });
+}
+const wide = process.env.WIDE === "off" ? { wide: false } : process.env.WIDE ? JSON.parse(process.env.WIDE) : undefined;   // WIDE='{"wideBudget":1000}' tries other settings
 const [mode, file, indexArg] = process.argv.slice(2);
 const largest = process.env.LARGEST_RECORD ?? "hall-factor";
 const request = (s: (typeof SCENARIOS)[number]) => new Request(ORIGIN + s.path, {
@@ -82,11 +94,11 @@ if (mode === "record") {
     saved[String(input)] = response.status === 200 ? Buffer.from(bytes).toString("base64") : null;
     return new Response(response.status === 200 ? bytes : null, { status: response.status });
   }) as typeof fetch;
-  const handle = createHandler({ fetch: recording, evalTimeLimitMs: 5000, evalMaxSteps: 5000 });
+  const handle = createHandler({ fetch: recording, evalTimeLimitMs: 5000, evalMaxSteps: 5000, wide });
   for (const s of SCENARIOS) {
     const r = await handle(request(s));
     const text = await r.text();
-    if (r.status !== 200 || text.includes('"ok":false')) console.error(`warning: ${s.name} -> ${r.status} ${text.slice(0, 200)}`);
+    if ((r.status !== 200 || text.includes('"ok":false')) && !process.env.EXTRA_SCENARIOS) console.error(`warning: ${s.name} -> ${r.status} ${text.slice(0, 200)}`);
   }
   writeFileSync(file, JSON.stringify(saved));
   console.log(`saved ${Object.keys(saved).length} upstream answers to ${file}`);
@@ -110,7 +122,9 @@ if (mode === "record") {
   const dummy = new AbortController(); clearTimeout(setTimeout(() => dummy.abort(), 1000)); new Headers({ a: "b" }).get("a"); new Date().toISOString();
   await Promise.all([1, 2, 3].map((x) => Promise.resolve(x)));
   await new Promise((resolve) => setTimeout(resolve, 300));
-  const handle = createHandler({ fetch: fromMemory, evalTimeLimitMs: 5000, evalMaxSteps: Number(process.env.EVAL_MAX_STEPS ?? "5000") });
+  // The Worker warms the decimal arithmetic while it starts (worker/src/index.ts, outside any request): so does this.
+  if (process.env.WARM !== "off") warmUpWide(parse);
+  const handle = createHandler({ fetch: fromMemory, evalTimeLimitMs: 5000, evalMaxSteps: Number(process.env.EVAL_MAX_STEPS ?? "5000"), wide });
   const since = process.cpuUsage(), sinceThread = threadUsage();
   const response = await handle(request(s));
   const text = await response.text();
@@ -127,7 +141,7 @@ if (mode === "record") {
   const self = fileURLToPath(import.meta.url);
   const rows = SCENARIOS.map((s, i) => {
     const runs = Array.from({ length: 7 }, () => JSON.parse(spawnSync(process.execPath, [self, "one", file, String(i)], { encoding: "utf8", env: process.env }).stdout.trim().split("\n").pop()!));
-    return { scenario: s.name, ok: runs.every((r) => r.status === 200 && (r.ok || s.name.includes("refus"))), upstream_fetches: runs[0].fetches, upstream_kB: runs[0].kB, response_kB: runs[0].response_kB,
+    return { scenario: s.name, ok: runs.every((r) => r.status === 200 && (r.ok || s.name.includes("refus"))), answered: runs.every((r) => r.ok), upstream_fetches: runs[0].fetches, upstream_kB: runs[0].kB, response_kB: runs[0].response_kB,
       cold_thread_ms_median: Number(median(runs.map((r) => r.coldThread)).toFixed(2)), cold_thread_ms_max: Number(Math.max(...runs.map((r) => r.coldThread)).toFixed(2)),
       cold_process_ms_median: Number(median(runs.map((r) => r.cold)).toFixed(2)), warm_thread_ms: Number(median(runs.map((r) => r.warm)).toFixed(2)) };
   });

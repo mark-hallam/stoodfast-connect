@@ -1,5 +1,5 @@
 {
- "about": "Answers every implementation of the action layer must give when it reads spec/fixtures/site (a byte-for-byte cut of stoodfast.com) as if it were the site. The Python tests (python/tests/test_conformance.py) and the TypeScript tests (js/test/conformance.test.ts) both run this file. Matchers: paths = exact values at dotted paths; contains = substrings at a path; approx = [number, relative tolerance]; first_result = id of results[0]; results_include = ids that must appear in data.results or data.related or data.claims. same = pairs of paths whose values must be identical; lacks = substrings that must not appear at a path. expect_double = the answer of an evaluator that works in double precision (the TypeScript package; the Python package without mpmath), where it differs from the answer at arbitrary precision. error_paths and error_contains = exact values and substrings in the error of a refusal. site = \"exact-as-written\": the case runs against the same cut with the files of spec/fixtures/exact-as-written laid over it (the status wording the site is moving to); the answers must be the same under both wordings.",
+ "about": "Answers every implementation of the action layer must give when it reads spec/fixtures/site (a byte-for-byte cut of stoodfast.com) as if it were the site. The Python tests (python/tests/test_conformance.py) and the TypeScript tests (js/test/conformance.test.ts) both run this file. Matchers: paths = exact values at dotted paths; contains = substrings at a path; approx = [number, relative tolerance]; first_result = id of results[0]; results_include = ids that must appear in data.results or data.related or data.claims. same = pairs of paths whose values must be identical; lacks = substrings that must not appear at a path. expect_double = the answer of an evaluator that works in double precision (the TypeScript package; the Python package without mpmath), where it differs from the answer at arbitrary precision. error_paths and error_contains = exact values and substrings in the error of a refusal. site = \"exact-as-written\": the case runs against the same cut with the files of spec/fixtures/exact-as-written laid over it (the status wording the site is moving to); the answers must be the same under both wordings. needs = \"arb\": the case is for an implementation with ball arithmetic (the Python package with its arb extra), which runs it with proving switched on; others skip it. needs = \"no-arb\": the case is for an implementation without ball arithmetic (the TypeScript package and the hosted connector; the Python package when python-flint is not installed). Cases without needs are run with proving switched off (STOODFAST_BACKEND=mpmath in Python), and the evaluate cases among them are run once more with it on, where the answers must still hold unless the case says computed_only. expect_wide = the answer of the TypeScript package where its decimal calculator changes it (a value outside double-precision range, digits lost to cancellation, more than 15 digits of an elementary form); the Python package in double precision alone still gives expect_double.",
  "cases": [
   {
    "name": "search by name",
@@ -473,6 +473,29 @@
      "too small for ordinary double-precision",
      "no value is returned"
     ]
+   },
+   "computed_only": true,
+   "expect_wide": {
+    "ok": true,
+    "paths": {
+     "data.backend": "decimal",
+     "data.digits": 30,
+     "data.certainty": "computed, not proven",
+     "data.self_check.passed": true,
+     "data.inputs_read.r.read_as": "exact decimal"
+    },
+    "contains": {
+     "data.value": [
+      "2.8131086292288469541647584",
+      "e-65686175294"
+     ],
+     "data.certainty_note": [
+      "two working precisions"
+     ]
+    },
+    "absent": [
+     "data.value_float"
+    ]
    }
   },
   {
@@ -524,6 +547,25 @@
       "5 of the record's 20 test values are outside double-precision range"
      ]
     }
+   },
+   "expect_wide": {
+    "ok": true,
+    "paths": {
+     "data.backend": "decimal",
+     "data.digits": 30,
+     "data.self_check.passed": true
+    },
+    "contains": {
+     "data.value": [
+      "0.99999988000000719999971"
+     ]
+    },
+    "approx": {
+     "data.value_float": [
+      0.9999998800000072,
+      1e-15
+     ]
+    }
    }
   },
   {
@@ -556,6 +598,21 @@
     },
     "error_contains": [
      "too large for ordinary double-precision"
+    ]
+   },
+   "expect_wide": {
+    "ok": true,
+    "paths": {
+     "data.backend": "decimal",
+     "data.inputs_read.a.read_as": "float64 value given"
+    },
+    "contains": {
+     "data.value": [
+      "e+452"
+     ]
+    },
+    "absent": [
+     "data.value_float"
     ]
    }
   },
@@ -590,6 +647,19 @@
     "contains": {
      "data.warnings.1": [
       "digits are meaningful in double precision"
+     ]
+    }
+   },
+   "expect_wide": {
+    "ok": true,
+    "paths": {
+     "data.backend": "decimal",
+     "data.digits": 30,
+     "data.self_check.passed": true
+    },
+    "contains": {
+     "data.value": [
+      "9.2170751227049836762147369"
      ]
     }
    }
@@ -1936,6 +2006,447 @@
       "exact as written"
      ]
     }
+   }
+  },
+  {
+   "name": "proven digits: a value near 1e-65686000000, the record's 30 digits (test point 3)",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "faxen-lamm-sedimentation-boundary",
+    "inputs": {
+     "r": 0.06357894736842105,
+     "r_m": 0.061,
+     "s": 1e-11,
+     "w": 7000.0,
+     "D": 1e-10,
+     "t": 20000.0
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.backend": "arb",
+     "data.digits": 30,
+     "data.value": "1.64801513134173885788212562819e-65686426726",
+     "data.inputs_read.r.read_as": "float64 value given",
+     "data.self_check.passed": true
+    },
+    "absent": [
+     "data.value_float",
+     "data.not_proven_because"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: a value near 1e-65686000000, the record's 30 digits (test point 7)",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "faxen-lamm-sedimentation-boundary",
+    "inputs": {
+     "r": 0.06568421052631579,
+     "r_m": 0.061,
+     "s": 1e-11,
+     "w": 7000.0,
+     "D": 1e-10,
+     "t": 20000.0
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.backend": "arb",
+     "data.digits": 30,
+     "data.value": "2.81364735384599909830000800979e-65686175294",
+     "data.inputs_read.r.read_as": "float64 value given",
+     "data.self_check.passed": true
+    },
+    "absent": [
+     "data.value_float",
+     "data.not_proven_because"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: a value near 1e-65686000000, the record's 30 digits (test point 11)",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "faxen-lamm-sedimentation-boundary",
+    "inputs": {
+     "r": 0.06778947368421052,
+     "r_m": 0.061,
+     "s": 1e-11,
+     "w": 7000.0,
+     "D": 1e-10,
+     "t": 20000.0
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.backend": "arb",
+     "data.digits": 30,
+     "data.value": "1.58622727019720344865273123868e-65685923862",
+     "data.inputs_read.r.read_as": "float64 value given",
+     "data.self_check.passed": true
+    },
+    "absent": [
+     "data.value_float",
+     "data.not_proven_because"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: a value near 1e-65686000000, the record's 30 digits (test point 15)",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "faxen-lamm-sedimentation-boundary",
+    "inputs": {
+     "r": 0.06989473684210526,
+     "r_m": 0.061,
+     "s": 1e-11,
+     "w": 7000.0,
+     "D": 1e-10,
+     "t": 20000.0
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.backend": "arb",
+     "data.digits": 30,
+     "data.value": "2.95289794080367640268503659399e-65685672431",
+     "data.inputs_read.r.read_as": "float64 value given",
+     "data.self_check.passed": true
+    },
+    "absent": [
+     "data.value_float",
+     "data.not_proven_because"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: a value near 1e-65686000000, the record's 30 digits (test point 19)",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "faxen-lamm-sedimentation-boundary",
+    "inputs": {
+     "r": 0.072,
+     "r_m": 0.061,
+     "s": 1e-11,
+     "w": 7000.0,
+     "D": 1e-10,
+     "t": 20000.0
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.backend": "arb",
+     "data.digits": 30,
+     "data.value": "1.81517599558287249880560172013e-65685421000",
+     "data.inputs_read.r.read_as": "float64 value given",
+     "data.self_check.passed": true
+    },
+    "absent": [
+     "data.value_float",
+     "data.not_proven_because"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: a value beyond double-precision range (kepler at a = 1e308)",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "kepler",
+    "inputs": {
+     "a": "1e308",
+     "M": "1.989e30",
+     "m": "5.972e24"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.digits": 30,
+     "data.inputs_read.a.read_as": "exact decimal",
+     "data.enclosure.lower": "5.45329463810406558087522012382314049923e+452"
+    },
+    "contains": {
+     "data.value": [
+      "5.4532946381040655808752201238",
+      "e+452"
+     ],
+     "data.certainty_note": [
+      "ball arithmetic"
+     ]
+    },
+    "absent": [
+     "data.value_float"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: a Bessel form",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "bcs-critical-field",
+    "form": "most_exact",
+    "inputs": {
+     "T": "6.55994615303100384938864649416",
+     "T_c": "6.56",
+     "H_c0": "21544.346900318822"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.form": "most_exact_formula"
+    },
+    "contains": {
+     "data.value": [
+      "0.3071176819593843158004255052"
+     ]
+    }
+   }
+  },
+  {
+   "name": "proven digits: an integral (Arb's rigorous integrator)",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "mahan-sofo-narrow-band-zt",
+    "inputs": {
+     "b": "1.2894736842105263",
+     "w": "1.0",
+     "lam": "0.1"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.self_check.passed": true
+    },
+    "contains": {
+     "data.value": [
+      "2.2991151554601198157091384082"
+     ]
+    }
+   }
+  },
+  {
+   "name": "proven digits: a root search, located and then proven the only root in its enclosure",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "kepler-equation-orbit-position",
+    "inputs": {
+     "M": "0.6621578947368421",
+     "ecc": "0.6603333333333333"
+    },
+    "proven": true
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits"
+    },
+    "contains": {
+     "data.value": [
+      "1.2980887149013704862037011885"
+     ],
+     "data.certainty_note": [
+      "root"
+     ]
+    }
+   }
+  },
+  {
+   "name": "proven digits: fifty of them",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "hall-factor",
+    "inputs": {
+     "S": "0.0001"
+    },
+    "digits": 50
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.digits": 50,
+     "data.value": "1.0664258606640422419533914284892453588087075926451"
+    }
+   }
+  },
+  {
+   "name": "proven digits: a number given as a float is the binary value it holds, and the output says so",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "hall-factor",
+    "inputs": {
+     "S": 0.0001
+    },
+    "digits": 20
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.value": "1.0664258606640422460",
+     "data.inputs_read.S.read_as": "float64 value given",
+     "data.inputs_read.S.value": "0.000100000000000000004792173602385929598312941379845142364501953125"
+    },
+    "contains": {
+     "data.warnings.0": [
+      "floating-point number",
+      "decimal string"
+     ]
+    }
+   }
+  },
+  {
+   "name": "proven digits: the same number given as a decimal string is that exact decimal",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "hall-factor",
+    "inputs": {
+     "S": "0.0001"
+    },
+    "digits": 20
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.value": "1.0664258606640422420",
+     "data.inputs_read.S.read_as": "exact decimal",
+     "data.warnings": []
+    }
+   }
+  },
+  {
+   "name": "not proven: an infinite sum is computed with mpmath and says so",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "bcs-gap",
+    "form": "exact",
+    "inputs": {
+     "y": "7.80420292010394e-06",
+     "T_c": "6.56"
+    },
+    "digits": 15
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "computed, not proven",
+     "data.backend": "mpmath",
+     "data.self_check.passed": true
+    },
+    "contains": {
+     "data.not_proven_because": [
+      "infinite sum"
+     ],
+     "data.value": [
+      "7.9487292896742"
+     ]
+    },
+    "absent": [
+     "data.enclosure"
+    ]
+   }
+  },
+  {
+   "name": "proven asked for, not provable: refused, with the reason",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "bcs-gap",
+    "form": "exact",
+    "inputs": {
+     "y": "7.80420292010394e-06",
+     "T_c": "6.56"
+    },
+    "proven": true
+   },
+   "expect": {
+    "ok": false,
+    "error_code": "refused",
+    "error_paths": {
+     "details.reason": "not provable"
+    },
+    "error_contains": [
+     "no proven value",
+     "infinite sum"
+    ]
+   }
+  },
+  {
+   "name": "proven asked for where there is no ball arithmetic: refused, pointing to the Python package",
+   "needs": "no-arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "hall-factor",
+    "inputs": {
+     "S": "0.0001"
+    },
+    "proven": true
+   },
+   "expect": {
+    "ok": false,
+    "error_code": "refused",
+    "error_paths": {
+     "details.reason": "no ball arithmetic here"
+    },
+    "error_contains": [
+     "proven digits need"
+    ]
+   }
+  },
+  {
+   "name": "evaluate: every result says how certain it is and how each input was read",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "hall-factor",
+    "inputs": {
+     "S": "0.0001"
+    },
+    "digits": 12
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "computed, not proven",
+     "data.inputs_read.S.given": "0.0001"
+    },
+    "contains": {
+     "data.certainty_note": [
+      "not a proof"
+     ]
+    },
+    "absent": [
+     "data.enclosure"
+    ]
    }
   }
  ]

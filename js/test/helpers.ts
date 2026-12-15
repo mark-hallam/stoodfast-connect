@@ -48,9 +48,9 @@ export function fakeSite(options: { overlay?: boolean; shards?: boolean; asWritt
   return site;
 }
 
-export function fixtureLibrary(options: { overlay?: boolean; shards?: boolean; asWritten?: boolean } = {}): { lib: Library; site: FakeSite } {
+export function fixtureLibrary(options: { overlay?: boolean; shards?: boolean; asWritten?: boolean; wide?: boolean } = {}): { lib: Library; site: FakeSite } {
   const site = fakeSite(options);
-  return { lib: new Library({ fetch: site.fetch }), site };
+  return { lib: new Library({ fetch: site.fetch, wide: options.wide ?? true }), site };   // wide: false = the double-precision calculator alone
 }
 
 export async function fixtureRecord(id: string): Promise<any> {

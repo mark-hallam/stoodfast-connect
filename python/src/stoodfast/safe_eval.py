@@ -29,7 +29,7 @@ import re
 import time
 from typing import Callable, Optional
 
-from .errors import EvaluationFailed, EvaluationTimeout, InvalidInput, NeedsMpmath, UnsafeFormula
+from .errors import EvaluationFailed, EvaluationTimeout, InvalidInput, NeedsMpmath, NotProvable, UnsafeFormula
 
 MAX_SOURCE_CHARS = 100_000
 MAX_NODES = 60_000
@@ -110,6 +110,9 @@ def parse(source: str) -> Parsed:
         _check(fn.body[0].value, set(args), 0, count, mp_names)
     except RecursionError:
         raise UnsafeFormula("pure form refused: nested too deeply") from None
+    for node in ast.walk(fn.body[0].value):                       # a float keeps 17 digits: keep the number as written
+        if isinstance(node, ast.Constant) and isinstance(node.value, float):
+            node.source_text = ast.get_source_segment(source, node)
     return Parsed(fn.name, args, fn.body[0].value, mp_names)
 
 
@@ -194,12 +197,17 @@ def _check(node, scope: set, lambda_depth: int, count: list, mp_names: set) -> N
 
 class Deadline:
     def __init__(self, seconds: Optional[float]):
-        self.at = time.monotonic() + seconds if seconds else None
+        self.seconds = seconds
+        self.start = time.monotonic()
+        self.at = self.start + seconds if seconds else None
 
     def check(self):
         if self.at is not None and time.monotonic() > self.at:
             raise EvaluationTimeout("the evaluation ran out of time and was stopped",
                                     hint="ask for fewer digits, or evaluate offline with a longer time limit")
+
+    def elapsed(self) -> float:
+        return time.monotonic() - self.start
 
     def remaining(self) -> Optional[float]:
         return None if self.at is None else self.at - time.monotonic()
@@ -517,7 +525,8 @@ def build(parsed: Parsed, backend) -> Callable:
     def comp(node) -> Callable:
         tracked = getattr(backend, "tracks", False)        # the float64 backend nudges outside values in a stability run
         if isinstance(node, ast.Constant):
-            value = backend.number(node.value)
+            literal = getattr(backend, "literal", None)        # exact arithmetic reads the number as it is written
+            value = literal(getattr(node, "source_text", None), node.value) if literal else backend.number(node.value)
             return (lambda env: backend.leaf(value)) if tracked else (lambda env: value)
         if isinstance(node, ast.Name):
             key = node.id
@@ -570,17 +579,21 @@ def build(parsed: Parsed, backend) -> Callable:
         env = {n: values[n] for n in names}
         try:
             return body(env)
-        except (EvaluationTimeout, NeedsMpmath, InvalidInput, EvaluationFailed):
+        except (EvaluationTimeout, NeedsMpmath, InvalidInput, EvaluationFailed, NotProvable):
             raise
-        except RecursionError:
-            raise EvaluationFailed("the expression is nested too deeply to evaluate") from None
-        except (ZeroDivisionError, OverflowError, ValueError, ArithmeticError, TypeError) as e:
-            raise EvaluationFailed(f"the formula cannot be evaluated at these inputs ({type(e).__name__}: {str(e)[:160]})",
-                                   hint="check the inputs against the record's stated ranges") from None
-        except Exception as e:                                   # mpmath's own errors, for example NoConvergence
-            raise EvaluationFailed(f"the formula cannot be evaluated at these inputs ({type(e).__name__})",
-                                   hint="check the inputs against the record's stated ranges") from None
+        except Exception as e:
+            return _evaluation_error(e)
     return run
+
+
+def _evaluation_error(e: BaseException):
+    if isinstance(e, RecursionError):
+        raise EvaluationFailed("the expression is nested too deeply to evaluate") from None
+    if isinstance(e, (ZeroDivisionError, OverflowError, ValueError, ArithmeticError, TypeError)):
+        raise EvaluationFailed(f"the formula cannot be evaluated at these inputs ({type(e).__name__}: {str(e)[:160]})",
+                               hint="check the inputs against the record's stated ranges") from None
+    raise EvaluationFailed(f"the formula cannot be evaluated at these inputs ({type(e).__name__})",   # mpmath's own errors
+                           hint="check the inputs against the record's stated ranges") from None
 
 
 _NUMBER = re.compile(r"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]{1,5})?$")     # ASCII digits only
@@ -589,13 +602,14 @@ _REFERENCE = re.compile(r"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9
 
 
 def read_number(name: str, value, backend, max_chars: int = 400):
-    """A user-supplied input: a finite int, float or decimal string."""
+    """A user-supplied input: a finite int, float or decimal string. A decimal string or a whole number is that
+    exact number; a float is the binary value it holds (0.1 as a float is 0.1000000000000000055...), exactly."""
     if isinstance(value, bool) or not isinstance(value, (int, float, str)):
         raise InvalidInput(f"input {name!r} must be a number or a decimal string")
     if isinstance(value, float):
         if not math.isfinite(value):
             raise InvalidInput(f"input {name!r} must be finite")
-        return backend.from_text(repr(value))
+        return backend.from_float(value)                         # the binary value given, exactly (the output says so)
     text = str(value).strip() if isinstance(value, str) else str(value)
     if len(text) > max_chars:
         raise InvalidInput(f"input {name!r} is too long (limit {max_chars} characters)")

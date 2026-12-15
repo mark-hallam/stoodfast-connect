@@ -1,7 +1,7 @@
 # @stoodfast/formulas
 
 The [Stoodfast](https://stoodfast.com) library of verified science and engineering formulas over `fetch`: search,
-exact forms, accuracy status, citations and float64 evaluation. Typed, no dependencies; Node 20+, browsers, Deno,
+exact forms, accuracy status, citations and evaluation. Typed, nothing to install besides the package; Node 20+, browsers, Deno,
 Bun and edge runtimes.
 
 ```text
@@ -43,11 +43,11 @@ What `accuracy("hall-factor")` and `evaluate(...)` return, cut to a few fields:
 ```json
 {
   "data": {
-    "value": "1.0664258606640",
-    "digits": 14,
+    "value": "1.06642586066404224604250019147",
+    "digits": 30,
     "self_check": {
       "passed": true,
-      "points": 5
+      "points": 2
     }
   }
 }
@@ -69,10 +69,27 @@ requests the first time and none when repeated.
 
 ## Evaluation
 
-`evaluate` works in float64 (about 15 digits) through a strict whitelist parser and interpreter: nothing from a
-record is ever executed. Each result is checked against the record's own test values first. Forms that need
-arbitrary precision (polylogarithms, Bessel functions and the like) are answered with the code `needs_mpmath`;
-the Python package `stoodfast` covers those.
+`evaluate` works through a strict whitelist parser and interpreter: nothing from a record is ever executed. There
+are two calculators, and every result says which one answered (`backend`) and that it is `computed, not proven`:
+
+- **Double precision** (`float64`): every function the package has, about 15 digits, with a measured count of
+  meaningful digits. A value it cannot hold (below 2.2e-308, beyond 1.8e308) or whose digits cancel is never shown
+  as a number by this calculator.
+- **Decimal arithmetic of any range** (`decimal`): for forms built from elementary functions, erf and erfc. It
+  answers where double precision has to refuse, and gives more than 15 digits when asked (`digits`, 30 by default,
+  50 at most). The form is evaluated at two working precisions and the digits shown are those on which the two
+  agree. A decimal string input is that exact decimal; a number is the float64 value it holds, and `inputs_read`
+  says which. The arithmetic is decimal.js 10.6.0 (MIT), pinned and kept in `src/vendor`: nothing is installed.
+
+Each result is checked against the record's own test values first. Forms that need what neither calculator has
+(polylogarithms, Bessel functions, integrals over an infinite range and the like) are answered with the code
+`needs_mpmath`; the Python package `stoodfast` covers those, and with its `arb` extra it proves the digits it
+shows. `proven: true` is refused here with a pointer to it.
+
+```ts
+new Library({ wide: false });                  // double precision alone
+new Library({ wideDigitsMax: 30, wideBudget: 2500, wideForMoreDigits: false });   // a fixed work budget (a serverless host)
+```
 
 ## MCP
 

@@ -7,6 +7,9 @@
 import { accuracyBrief, accuracyOf, asWritten, EXACT_AS_WRITTEN, normaliseStatus } from "./accuracy.ts";
 import { makeCitation } from "./cite.ts";
 import { build, constantValue, Deadline, judge, meaningfulDigits, MIN_NORMAL, NUMBER_RE, parse, RangeGuard, readNumber, STABILITY_RUNS } from "./evaluate.ts";
+import Decimal from "./vendor/decimal.mjs";
+import { Budget, buildWide, context, digitsAgreeing, readWide, showWide, WIDE_DIGITS_MAX, wideCapable, wideConstant, wideToFloat } from "./wide.ts";
+import type { Wide } from "./wide.ts";
 import type { Parsed } from "./evaluate.ts";
 import { claimWords, normalizeSiteIndex, SearchIndex, stem, symbolKey } from "./search.ts";
 import { recordCard, SiteShards, siteName } from "./shards.ts";
@@ -37,7 +40,43 @@ function referenceKind(text: unknown): "ok" | "out of range" | "unreadable" {
   return Math.abs(v) < MIN_NORMAL ? "out of range" : "ok";
 }
 
-const MPMATH_HINT = "use the Python package with mpmath (pip install 'stoodfast[mpmath]'; stoodfast eval <id> name=value), which computes at any size and precision";
+const MPMATH_HINT = "use the Python package with its calculators (pip install 'stoodfast[mpmath,arb]'; stoodfast eval <id> name=value): it computes at any size and precision, with proven digits where the form allows";
+const PROVEN_HINT = "the Python package gives proven digits: pip install 'stoodfast[arb]', then stoodfast eval <id> name=value --proven";
+export const COMPUTED = "computed, not proven";
+/**
+ * The decimal calculator on the hosted connector (Cloudflare's free plan: 10 ms of processor time a request).
+ * It answers only where double precision refuses or loses digits; shows 15 digits at most; works at 21 and 31
+ * digits; checks itself against one of the record's test points; and may spend the work of about 800
+ * multiplications at 40 digits. Measured in HOSTING.md.
+ */
+export const HOSTED_WIDE = { wideForMoreDigits: false, wideDigitsMax: 15, wideDigitsOnRefusal: 15, wideBudget: 800, wideCheckPoints: 1, wideGuardDigits: [6, 10] as [number, number] };
+
+/** The decimal expansion of the binary value a float64 holds, in full (0.1 is 0.1000000000000000055511151231257827...). */
+export function exactDecimal(x: number): string {
+  if (x === 0 || !Number.isFinite(x)) return x === 0 ? "0" : String(x);
+  const view = new DataView(new ArrayBuffer(8));
+  view.setFloat64(0, Math.abs(x));
+  const bits = view.getBigUint64(0);
+  const biased = Number((bits >> 52n) & 0x7ffn);
+  let mantissa = bits & ((1n << 52n) - 1n);
+  let exp2 = biased === 0 ? -1074 : biased - 1075;
+  if (biased !== 0) mantissa |= 1n << 52n;
+  while (mantissa % 2n === 0n && exp2 < 0) { mantissa /= 2n; exp2 += 1; }
+  // mantissa * 2^exp2 = digits * 10^exp10
+  let digits = exp2 >= 0 ? (mantissa << BigInt(exp2)).toString() : (mantissa * 5n ** BigInt(-exp2)).toString();
+  let exp10 = exp2 >= 0 ? 0 : exp2;
+  const stripped = digits.replace(/0+$/, "");
+  exp10 += digits.length - stripped.length;
+  digits = stripped;
+  const lead = digits.length - 1 + exp10;                           // the power of ten of the first digit
+  const sign = x < 0 ? "-" : "";
+  if (lead > -30 && lead < 40) {
+    if (exp10 >= 0) return sign + digits + "0".repeat(exp10);
+    if (lead >= 0) return sign + digits.slice(0, lead + 1) + "." + digits.slice(lead + 1);
+    return sign + "0." + "0".repeat(-lead - 1) + digits;
+  }
+  return sign + digits[0] + (digits.length > 1 ? "." + digits.slice(1) : "") + "e" + (lead < 0 ? "-" : "+") + Math.abs(lead);
+}
 
 /** The refusal for a value double precision cannot hold. No number is returned. */
 function outOfRange(id: string, why: "overflow" | "undefined" | "underflow"): StoodfastError {
@@ -70,6 +109,20 @@ export interface LibraryOptions extends StoreOptions {
   evalTimeLimitMs?: number;
   /** Most steps (calls of a function in the formula) allowed for one evaluation, its self-check included. Default: no limit. */
   evalMaxSteps?: number;
+  /** Use the wide (decimal) calculator where double precision refuses or holds too few digits. Default true. */
+  wide?: boolean;
+  /** Most digits the wide (decimal) calculator shows. Default 50. */
+  wideDigitsMax?: number;
+  /** Work the wide calculator may spend on one evaluation, in units of about one 40-digit multiplication. Default 400000. */
+  wideBudget?: number;
+  /** Use the wide calculator for more than 15 digits when double precision already answered. Default true. */
+  wideForMoreDigits?: boolean;
+  /** Digits asked of the wide calculator when it answers in place of a refusal. Default: as many as asked for. */
+  wideDigitsOnRefusal?: number;
+  /** Test points of the record the wide calculator checks itself against (1 to 5). Default 3 in place of a refusal, 2 for more digits. */
+  wideCheckPoints?: number;
+  /** Working digits beyond those asked for, at the two precisions: [first, second - first]. Default [10, 15]. */
+  wideGuardDigits?: [number, number];
 }
 
 export class Library {
@@ -77,6 +130,13 @@ export class Library {
   readonly shards: SiteShards;
   evalTimeLimitMs: number;
   evalMaxSteps: number;
+  wide: boolean;
+  wideDigitsMax: number;
+  wideBudget: number;
+  wideForMoreDigits: boolean;
+  wideDigitsOnRefusal: number;
+  wideCheckPoints: number | undefined;
+  wideGuardDigits: [number, number];
   private index?: { at: string; value: SearchIndex };
   private indexJob?: Promise<SearchIndex>;
 
@@ -85,6 +145,13 @@ export class Library {
     this.shards = new SiteShards(this.store);
     this.evalTimeLimitMs = options.evalTimeLimitMs ?? 5000;
     this.evalMaxSteps = options.evalMaxSteps ?? Infinity;
+    this.wide = options.wide ?? true;
+    this.wideDigitsMax = Math.max(6, Math.min(options.wideDigitsMax ?? 50, WIDE_DIGITS_MAX));
+    this.wideBudget = options.wideBudget ?? 400_000;
+    this.wideForMoreDigits = options.wideForMoreDigits ?? true;
+    this.wideDigitsOnRefusal = options.wideDigitsOnRefusal ?? WIDE_DIGITS_MAX;
+    this.wideCheckPoints = options.wideCheckPoints;
+    this.wideGuardDigits = [Math.max(4, options.wideGuardDigits?.[0] ?? 10), Math.max(6, options.wideGuardDigits?.[1] ?? 15)];
   }
 
   // ------------------------------------------------------------ plumbing
@@ -827,6 +894,10 @@ export class Library {
     const inputs: Dict = a.inputs;
     const digits: number = a.digits ?? 30;
     const form: string = a.form ?? "auto";
+    if (a.proven === true) {
+      throw new StoodfastError("refused", "proven digits need ball arithmetic (Arb), which this implementation does not have; no value is returned",
+        PROVEN_HINT, { reason: "no ball arithmetic here" });
+    }
     const [record, doc] = await this.record(id);
     if (!inputs || typeof inputs !== "object" || Array.isArray(inputs)) throw invalid("inputs must be an object of symbol name to value");
     if (Object.keys(inputs).length > limits.inputs_max) throw invalid(`too many inputs (limit ${limits.inputs_max})`);
@@ -900,6 +971,15 @@ export class Library {
     const plan = plans[key];
     const part = plan.part;
     const deadline = new Deadline(this.evalTimeLimitMs, this.evalMaxSteps);
+    type Outcome = {
+      text: string; float: number | null; digits: number; backend: string; note: string; check: Dict; warnings: string[];
+      users: string[]; constShown: Record<string, string>; computed: Record<string, string>; solved: Dict | null;
+      inputsRead: Dict; extra: Dict;
+    };
+    const showDouble = (x: number, d: number) => x.toPrecision(Math.max(1, Math.min(d, 17)));
+
+    // ---- the double-precision calculator: every function the package has, about 15 digits, float64 range ----
+    const viaDouble = (): Outcome => {
     const warnings: string[] = [];
 
     // Constants come from the shared table. The caller may override a constant the form itself
@@ -1038,7 +1118,200 @@ export class Library {
       shownDigits = reached;
       warnings.push(`this evaluator reproduces the record's test values to about ${reached} digits, so the value is shown to ${reached}`);
     }
-    if (digits > 15) warnings.push("this evaluator works in float64: about 15 digits; the Python package gives more");
+    const shownComputed: Record<string, string> = {};
+    for (const [n, v] of Object.entries(computed)) if (!(n in user)) shownComputed[n] = showDouble(v, shownDigits);
+    const inputsRead: Dict = {};
+    for (const n of Object.keys(inputs)) {
+      if (n in user || plan.consts.includes(n)) {
+        inputsRead[n] = { given: String(inputs[n]), read_as: "float64 value nearest to the number given", value: exactDecimal(Number(inputs[n])) };
+      }
+    }
+    return {
+      text: showDouble(value, shownDigits), float: value, digits: shownDigits, backend: "float64", check, warnings,
+      note: "computed in double precision with a measured count of meaningful digits; checked, but not a proof",
+      users: Object.keys(user), constShown, computed: shownComputed, inputsRead, extra: {},
+      solved: solved ? { name: unknown, value: showDouble(solved.value, shownDigits), method: solved.method } : null,
+    };
+    };
+
+    // ---- the wide calculator: decimal arithmetic of any range, elementary functions, two working precisions ----
+    const wideOk = this.wide && mode === "direct" && wideCapable(plan.target) && Object.values(plan.inputFns).every(wideCapable);
+    const viaWide = (wanted: number, checkPoints: number): Outcome => {
+      const budget = new Budget(this.wideBudget);
+      const warnings: string[] = [];
+      const constShown: Record<string, string> = {};
+      const at = (precision: number, point?: Dict) => {
+        const ctx = context(precision);
+        budget.precision(precision);
+        const table: Record<string, Wide> = {};
+        const fromTable = (name: string, trail: string[] = []): Wide => {
+          if (!(name in table)) {
+            if (trail.includes(name) || trail.length > 8) throw refused(`constant '${name}' is defined in terms of itself`);
+            const entry = Object.prototype.hasOwnProperty.call(CONSTANTS, name) ? CONSTANTS[name] : null;
+            if (!entry) throw refused(`the value of constant '${name}' is not known to this client`, "pass it as an input");
+            const names = NUMBER_RE.test(entry.value.trim()) ? [] : (entry.value.match(/(?<![0-9.A-Za-z_])[A-Za-z_][A-Za-z0-9_]*/g) ?? []);
+            const deps: Record<string, Wide> = {};
+            for (const d of names) if (d !== "pi" && Object.prototype.hasOwnProperty.call(CONSTANTS, d)) deps[d] = fromTable(d, [...trail, name]);
+            table[name] = wideConstant(entry.value, deps, ctx, budget, parse);
+          }
+          return table[name];
+        };
+        const env: Record<string, Wide> = {};
+        for (const c of plan.consts) {
+          if (given.has(c)) {
+            env[c] = readWide(c, inputs[c], ctx, exactDecimal, limits.input_value_chars);
+            constShown[c] = String(inputs[c]);
+          } else {
+            env[c] = fromTable(c);
+            constShown[c] = CONSTANTS[c].value;
+          }
+        }
+        const user: Record<string, Wide> = {};
+        if (point) {                                                 // a test point of the record: float64 values in their shortest form
+          for (const [n, v] of Object.entries(point)) {
+            const text = String(v).trim(), kind = referenceKind(text);
+            if (kind === "unreadable") throw invalid("test point is not a decimal number");
+            const significant = text.split(/[eE]/)[0].replace(/[+\-.]/g, "").replace(/^0+/, "").length;
+            user[n] = significant <= 17 && kind === "ok" ? new ctx(exactDecimal(Number(text))) : new ctx(text);
+          }
+        } else {
+          for (const [n, v] of Object.entries(inputs)) if (!plan.consts.includes(n)) user[n] = readWide(n, v, ctx, exactDecimal, limits.input_value_chars);
+        }
+        for (const [n, v] of Object.entries(user)) if (plan.params.includes(n)) env[n] = v;
+        const computed: Record<string, Wide> = {};
+        const pending = new Set(Object.keys(plan.inputFns));
+        for (let round = 0; round <= Object.keys(plan.inputFns).length; round++) {
+          for (const n of [...pending]) {
+            if (plan.inputFns[n].args.every((arg) => arg in env)) {
+              computed[n] = env[n] = buildWide(plan.inputFns[n], ctx, budget)(env);
+              pending.delete(n);
+            }
+          }
+        }
+        if (pending.size) throw refused("the record's input functions depend on each other in a way this client cannot order");
+        if (!point) for (const [n, v] of Object.entries(user)) if (n in plan.inputFns) env[n] = v;        // as given, not as recomputed
+        return { value: buildWide(plan.target, ctx, budget)(env), env, user, computed, ctx };
+      };
+      // Two working precisions; the digits on which they agree are the digits shown. One more pair if they agree on too few.
+      let low = Math.min(WIDE_DIGITS_MAX, wanted + this.wideGuardDigits[0]), high = Math.min(WIDE_DIGITS_MAX + 20, low + this.wideGuardDigits[1]);
+      let first = at(low);
+      // The second precision and the self-check cost about three times the first run more: if that cannot fit the
+      // budget, stop now and leave the caller its first answer, not after the whole budget is spent.
+      if (budget.spent * 4 > budget.limit) budget.add(budget.limit);
+      let second = at(high);
+      let agree = digitsAgreeing(first.value, second.value, low);
+      if (agree - 1 < wanted && !(first.value.isZero() && second.value.isZero())) {
+        low = high;
+        high = Math.min(WIDE_DIGITS_MAX + 60, high + Math.max(20, 2 * (wanted - agree) + 10));
+        first = second;
+        second = at(high);
+        agree = digitsAgreeing(first.value, second.value, low);
+      }
+      const exactZero = first.value.isZero() && second.value.isZero();
+      const shown = exactZero ? wanted : Math.min(wanted, agree - 1);
+      if (shown < 6) {
+        throw new StoodfastError("needs_mpmath",
+          `${id}: at these inputs the result does not settle in decimal arithmetic of ${low} and ${high} digits (terms cancel almost completely); no value is returned`,
+          MPMATH_HINT, { reason: "loss of precision", meaningful_digits: Math.max(0, shown) });
+      }
+      for (const [n, v] of Object.entries(second.user)) {
+        if (!plan.params.includes(n) && !(n in plan.inputFns)) warnings.push(`${n} given but not used: this form does not depend on it`);
+        void v;
+      }
+      for (const c of plan.consts) if (given.has(c)) warnings.push(`constant ${c} overridden by the caller`);
+      const numeric: Record<string, number> = {}, written: Record<string, string> = {};
+      for (const [n, v] of Object.entries(second.env)) { numeric[n] = v.toNumber(); written[n] = showWide(v, 8); }
+      this.rangeWarnings(plan, numeric, record, key, warnings, written);
+
+      // The record's own test values, in the same arithmetic (inputs read as the float64 values they are printed from).
+      const tests: Dict[] = (Array.isArray(part.test_values) ? part.test_values : []).filter((t: unknown) => !!t && typeof t === "object" && !!(t as Dict).at && typeof (t as Dict).at === "object");
+      let check: Dict;
+      if (!tests.length) {
+        check = { passed: null, points: 0, of: 0, note: "no test values on record" };
+        warnings.push("this record carries no test values, so the result is not self-checked");
+      } else {
+        const m = tests.length;
+        const picks = [...new Set((checkPoints >= 5 ? [0, Math.floor(m / 4), Math.floor(m / 2), Math.floor(3 * m / 4), m - 1]
+          : checkPoints >= 3 ? [0, Math.floor(m / 2), m - 1] : checkPoints === 2 ? [0, m - 1] : [Math.floor(m / 2)]))].sort((x, y) => x - y);
+        const tolerance = 1e-12;
+        let worst = 0, done = 0, notChecked = 0;
+        for (const i of picks) {
+          try {
+            const got = at(Math.min(30, low), tests[i].at).value;
+            const text = String(tests[i].value).trim();
+            if (referenceKind(text) === "unreadable") { notChecked++; continue; }
+            const want = new (context(40))(text);
+            const scale = Decimal.max(got.abs(), want.abs());
+            worst = Math.max(worst, scale.isZero() ? 0 : got.minus(want).abs().div(scale).toNumber());
+            done++;
+          } catch (e) {
+            if (e instanceof StoodfastError && e.code === "timeout") throw e;
+            notChecked++;
+          }
+        }
+        if (!done) {
+          throw refused(`${id} could not be checked against its test values in decimal arithmetic, so no value is returned`, MPMATH_HINT);
+        }
+        if (worst > tolerance) {
+          throw refused(`the decimal evaluator did not reproduce the test values on record for ${id} (largest relative difference ${Number(worst.toPrecision(3))}); no value is returned`,
+            MPMATH_HINT, { self_check: { passed: false, points: done, of: m, max_relative_difference: Number(worst.toPrecision(3)), tolerance } });
+        }
+        check = { passed: true, points: done, of: m, max_relative_difference: Number(worst.toPrecision(3)), tolerance,
+          ...(notChecked ? { complete: false, not_checked: notChecked, note: `${notChecked} of the ${picks.length} chosen test points could not be evaluated` } : { complete: true }) };
+      }
+      const inputsRead: Dict = {};
+      const floats: string[] = [];
+      for (const n of Object.keys(inputs)) {
+        if (!(n in second.user) && !plan.consts.includes(n)) continue;
+        const raw = inputs[n];
+        if (typeof raw === "number") {
+          inputsRead[n] = { given: String(raw), read_as: "float64 value given", value: exactDecimal(raw) };
+          if (exactDecimal(raw) !== new (context(400))(String(raw)).toFixed() && new (context(400))(exactDecimal(raw)).cmp(new (context(400))(String(raw))) !== 0) floats.push(n);
+        } else {
+          inputsRead[n] = { given: String(raw), read_as: "exact decimal", value: String(raw).trim() };
+        }
+      }
+      if (floats.length) {
+        const one = floats[0], value = String(inputsRead[one].value);
+        warnings.push(`${floats.join(", ")} came as ${floats.length > 1 ? "floating-point numbers" : "a floating-point number"} and ${floats.length > 1 ? "were" : "was"} read as the binary value held (${one} = ${value.slice(0, 40)}${value.length > 40 ? "..." : ""}); give a decimal string ("${inputsRead[one].given}") to have exactly that decimal`);
+      }
+      const computed: Record<string, string> = {};
+      for (const [n, v] of Object.entries(second.computed)) if (!(n in second.user)) computed[n] = showWide(v, Math.min(shown, 30));
+      if (shown < wanted) warnings.push(`the two working precisions (${low} and ${high} digits) agree on ${shown} digits at these inputs, so ${shown} are shown`);
+      return {
+        text: showWide(second.value, shown), float: wideToFloat(second.value), digits: shown, backend: "decimal", check, warnings,
+        note: `computed in decimal arithmetic of any range at two working precisions (${low} and ${high} digits); the digits shown are those on which the two agree. Checked, but not a proof`,
+        users: Object.keys(second.user), constShown, computed, inputsRead, solved: null,
+        extra: { working_precision_digits: [low, high], work_units: Math.round(budget.spent) },
+      };
+    };
+
+    // Double precision first: it is cheap and has every function. Where it has to refuse (a value outside its range,
+    // digits lost to cancellation) or more digits are wanted than it holds, the wide calculator answers if the form
+    // is one it can evaluate. What neither can give honestly stays a refusal.
+    const most = Math.min(digits, this.wideDigitsMax);
+    let outcome: Outcome | null = null;
+    let refusal: unknown = null;
+    try {
+      outcome = viaDouble();
+    } catch (e) {
+      const worth = e instanceof StoodfastError && (e.code === "needs_mpmath" || e.code === "evaluation_failed"
+        || (e.code === "refused" && /did not reproduce the test values/.test(e.message))
+        || (e.code === "invalid_input" && /outside the range of float64/.test(e.message)));
+      if (!wideOk || !worth) throw e;
+      refusal = e;
+    }
+    const short = !refusal && outcome!.digits < Math.min(13, digits);    // double precision lost digits on the way (it says so at 12 or fewer)
+    if (wideOk && (refusal || short || (most > outcome!.digits && this.wideForMoreDigits))) {
+      try {
+        outcome = viaWide(refusal || short ? Math.max(6, Math.min(most, this.wideDigitsOnRefusal)) : most, this.wideCheckPoints ?? (refusal ? 3 : 2));
+      } catch (e) {
+        if (refusal) throw (e instanceof StoodfastError && e.code === "timeout" ? refusal : e instanceof StoodfastError && e.code !== "evaluation_failed" ? e : refusal);
+      }
+    }
+    const done = outcome!;
+    const warnings = done.warnings;
+    if (digits > done.digits && done.backend === "float64") warnings.push("this evaluator works in float64: about 15 digits; the Python package gives more");
 
     const acc: Accuracy = await this.accuracyFor(record);
     let formAccuracy: Dict;
@@ -1054,7 +1327,6 @@ export class Library {
       if (!String(formAccuracy.quote).includes(acc.status_note as string)) formAccuracy.quote = `${formAccuracy.quote}. ${acc.status_note}`;
       if (acc.approximation_of) formAccuracy.approximation_of = acc.approximation_of;
     }
-    const show = (x: number, d: number) => x.toPrecision(Math.max(1, Math.min(d, 17)));
     const target: Dict = record.target ?? {};
     const data: Dict = {
       id, title: record.title,
@@ -1063,27 +1335,30 @@ export class Library {
       fingerprint: part.fingerprint ?? null,
       expression: part.text && typeof part.text === "object" ? (part.text.target ?? null) : null,
       target: Object.keys(target).length ? target : null,
-      value: show(value, shownDigits),
-      value_float: value,
+      value: done.text,
+      value_float: done.float,
       unit: target.unit ?? null,
-      inputs: Object.fromEntries(Object.keys(user).map((n) => [n, String(inputs[n])])),
-      solved_parameter: solved ? { name: unknown, value: show(solved.value, shownDigits), method: solved.method } : null,
-      computed_inputs: null as Dict | null,
+      certainty: COMPUTED,
+      certainty_note: done.note,
+      ...done.extra,
+      inputs: Object.fromEntries(done.users.map((n) => [n, String(inputs[n])])),
+      inputs_read: done.inputsRead,
+      solved_parameter: done.solved,
+      computed_inputs: Object.keys(done.computed).length ? done.computed : null,
       inputs_tied_by: Object.keys(plan.inputFns).length
         ? `${Object.keys(plan.inputFns).sort().join(", ")} depend on ${plan.params.join(", ")} through the record's exact definition` : null,
-      constants: Object.keys(constShown).length ? constShown : null,
-      digits: shownDigits, backend: "float64", steps: deadline.steps,
+      constants: Object.keys(done.constShown).length ? done.constShown : null,
+      digits: done.digits, backend: done.backend, steps: deadline.steps,
       accuracy: formAccuracy,
-      self_check: check,
+      self_check: done.check,
       warnings,
     };
-    const shownComputed = Object.fromEntries(Object.entries(computed).filter(([n]) => !(n in user)).map(([n, v]) => [n, show(v, shownDigits)]));
-    if (Object.keys(shownComputed).length) data.computed_inputs = shownComputed;
     for (const k of Object.keys(data)) if (data[k] === null || data[k] === undefined) delete data[k];
     return [data, this.citation(doc, record, part.fingerprint || this.fingerprint(record))];
   }
 
-  private rangeWarnings(plan: { symbols: Dict; consts: string[] }, env: Record<string, number>, record: Dict, key: string, warnings: string[]): void {
+  private rangeWarnings(plan: { symbols: Dict; consts: string[] }, env: Record<string, number>, record: Dict, key: string, warnings: string[],
+    shown: Record<string, string> = {}): void {
     const ranges: Dict = {};
     for (const [n, info] of Object.entries<Dict>(plan.symbols)) ranges[n] = info?.range ?? null;
     if (key === "most_exact") {
@@ -1093,7 +1368,7 @@ export class Library {
       if (!(n in env) || plan.consts.includes(n) || !Array.isArray(r) || r.length !== 2) continue;
       const v = env[n];
       if (!(Number(r[0]) <= v && v <= Number(r[1]))) {
-        warnings.push(`${n} = ${v.toPrecision(8)} is outside the record's stated range [${r[0]}, ${r[1]}]: the stated accuracy does not cover this point`);
+        warnings.push(`${n} = ${shown[n] ?? v.toPrecision(8)} is outside the record's stated range [${r[0]}, ${r[1]}]: the stated accuracy does not cover this point`);
       }
     }
   }

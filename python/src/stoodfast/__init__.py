@@ -20,7 +20,7 @@ from __future__ import annotations
 # sets it to 0.1.<YYYYMMDD> (scripts/set_version.py; never edited by hand). __connector_version__ is the version of
 # the connector code inside it: the same number as the JavaScript packages, stoodfast-mcp and the hosted connector.
 __version__ = "0.1.0"
-__connector_version__ = "0.1.2"
+__connector_version__ = "0.1.3"
 
 from .errors import (EvaluationFailed, EvaluationTimeout, InvalidInput, NeedsMpmath, NotFound, Refused,  # noqa: E402
                      StoodfastError, Unavailable, UnsafeFormula)
@@ -48,9 +48,13 @@ def get(id: str, detail: str = "summary", forms=None) -> Result:
     return library().call("get_formula", {"id": id, "detail": detail, "forms": forms})
 
 
-def evaluate(id: str, inputs: dict, form: str = "auto", digits: int = 30) -> Result:
-    """Compute a formula's value through the whitelist evaluator."""
-    return library().call("evaluate_formula", {"id": id, "inputs": inputs, "form": form, "digits": digits})
+def evaluate(id: str, inputs: dict, form: str = "auto", digits: int = 30, proven: bool = False) -> Result:
+    """Compute a formula's value through the whitelist evaluator. With the arb extra installed the digits are proven
+    in ball arithmetic where the form allows it, and the result says which it is (``certainty``); proven=True
+    returns a value only when its digits are proven. A decimal string input is that exact decimal; a float is the
+    binary value it holds."""
+    return library().call("evaluate_formula", {"id": id, "inputs": inputs, "form": form, "digits": digits,
+                                               "proven": proven})
 
 
 def accuracy(id: str) -> Result:

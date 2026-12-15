@@ -3,9 +3,15 @@
 //   unzip -q ../python/src/stoodfast/data/snapshot.zip -d /tmp/stoodfast-site
 //   node scripts/check-corpus.ts /tmp/stoodfast-site
 //   node scripts/check-corpus.ts /tmp/stoodfast-site 2000 --all-points     every test point of every form
+//   ... --no-wide     double precision alone (the package before the decimal calculator)
+//   ... --hosted      the hosted connector's settings: 5,000 steps, the decimal calculator only where double precision
+//                     refuses or loses digits, 30 digits at most, and its work budget
+//   ... --points FILE (with --all-points) also write every point double precision refused for range or precision
 // Prints a JSON summary: how many forms are reproduced, and why the others are not answered.
 import { readFile } from "node:fs/promises";
-import { Library } from "../src/actions.ts";
+import { writeFileSync } from "node:fs";
+import { HOSTED_WIDE, Library } from "../src/actions.ts";
+import Decimal from "../src/vendor/decimal.mjs";
 
 const dir = process.argv[2];
 if (!dir) { console.error("usage: node scripts/check-corpus.ts <unzipped snapshot directory>"); process.exit(2); }
@@ -14,7 +20,12 @@ const fetchFromDisk = (async (input: RequestInfo | URL) => {
   try { return new Response(await readFile(`${dir}/${path}`)); } catch { return new Response("", { status: 404 }); }
 }) as typeof fetch;
 
-const lib = new Library({ fetch: fetchFromDisk, maxEntries: 5000, evalTimeLimitMs: Number(process.argv[3] ?? 2000) });
+const flag = (name: string) => process.argv.includes(name);
+const hosted = flag("--hosted");
+const lib = new Library({ fetch: fetchFromDisk, maxEntries: 5000, evalTimeLimitMs: Number(process.argv[3] ?? 2000), wide: !flag("--no-wide"),
+  ...(hosted ? { evalMaxSteps: 5000, ...HOSTED_WIDE } : {}) });
+const alone = new Library({ fetch: fetchFromDisk, maxEntries: 5000, evalTimeLimitMs: Number(process.argv[3] ?? 2000), wide: false, ...(hosted ? { evalMaxSteps: 5000 } : {}) });
+const pointsFile = flag("--points") ? process.argv[process.argv.indexOf("--points") + 1] : null;
 const catalog = JSON.parse(await readFile(`${dir}/formulas/catalog.json`, "utf8"));
 const outcomes: Record<string, number> = {};
 const stepCounts: number[] = [];
@@ -42,7 +53,8 @@ for (const id of Object.keys(catalog.formulas).sort()) {
 // every point, and if not, why not; and does every value returned agree with the record's value to the digits shown.
 if (process.argv.includes("--all-points")) {
   const reasons: Record<string, number> = {}, formsByReason: Record<string, string[]> = {}, digitsShown: Record<string, number> = {};
-  const wrong: any[] = [];
+  const wrong: any[] = [], rescued: any[] = [], backends: Record<string, number> = {}, work: number[] = [];
+  const Wide = Decimal.clone({ precision: 60, minE: -9e15, maxE: 9e15 });
   let points = 0, answered = 0, formsAll = 0, formsSome = 0, formsNone = 0, partialChecks = 0;
   for (const id of Object.keys(catalog.formulas).sort()) {
     let record: any;
@@ -54,15 +66,35 @@ if (process.argv.includes("--all-points")) {
       let good = 0;
       for (const t of p.test_values) {
         points++;
-        const r: any = await lib.run("evaluate_formula", { id, form, inputs: t.at, digits: 15 });
+        // A test point is a float64 value printed in its shortest form: it is given as that number, which is what the
+        // record's value belongs to (a longer text, or one no float64 can hold, is given as the decimal written).
+        const at: Record<string, unknown> = {};
+        for (const [k, v] of Object.entries<string>(t.at)) {
+          const text = String(v), x = Number(text);
+          const significant = text.split(/[eE]/)[0].replace(/[+\-.]/g, "").replace(/^0+/, "").length;
+          at[k] = significant <= 17 && Number.isFinite(x) && (x !== 0 ? Math.abs(x) >= 2.2250738585072014e-308 : !/[1-9]/.test(text.split(/[eE]/)[0])) ? x : text;
+        }
+        const r: any = await lib.run("evaluate_formula", { id, form, inputs: at, digits: 15 });
         if (r.ok) {
           good++; answered++;
           digitsShown[r.data.digits] = (digitsShown[r.data.digits] ?? 0) + 1;
           if (r.data.self_check.complete === false) partialChecks++;
-          const want = Number(t.value), got = Number(r.data.value);
-          const diff = Math.abs(got - want) / Math.max(Math.abs(want), Math.abs(got), Number.MIN_VALUE);
+          backends[r.data.backend] = (backends[r.data.backend] ?? 0) + 1;
+          if (r.data.backend === "decimal") {
+            work.push(r.data.work_units);
+            if (pointsFile) {                                        // what double precision alone says at this point
+              const before: any = await alone.run("evaluate_formula", { id, form, inputs: at, digits: 15 });
+              rescued.push({ id, form, inputs: at, before: before.ok ? `${before.data.digits} digits` : (before.error.details?.reason ?? before.error.code), digits: r.data.digits, work_units: r.data.work_units });
+            }
+          }
           // agreement to the digits shown, less one for the rounding of the last digit
-          if (!Number.isFinite(want) || !(diff <= 10 ** -(r.data.digits - 1))) wrong.push({ id, form, at: t.at, shown: r.data.value, digits: r.data.digits, record: String(t.value).slice(0, 40) });
+          let agrees = false;
+          try {
+            const want = new Wide(String(t.value)), got = new Wide(String(r.data.value));
+            const scale = Wide.max(want.abs(), got.abs());
+            agrees = scale.isZero() || got.minus(want).abs().div(scale).lte(new Wide(10).pow(-(r.data.digits - 1)));
+          } catch { agrees = false; }
+          if (!agrees) wrong.push({ id, form, at: t.at, shown: r.data.value, digits: r.data.digits, backend: r.data.backend, record: String(t.value).slice(0, 40) });
         } else {
           const reason = r.error.code === "needs_mpmath" ? (r.error.details?.reason ?? (/mp\.(\w+)/.test(r.error.message) ? "a function double precision lacks here" : "self-check out of range"))
             : r.error.code === "refused" ? "does not reproduce the test values" : r.error.code;
@@ -78,8 +110,10 @@ if (process.argv.includes("--all-points")) {
     forms_refused_at_some_points: formsSome, forms_refused_at_every_point: formsNone,
     refused_points_by_reason: reasons, forms_refused_somewhere_by_reason: Object.fromEntries(Object.entries(formsByReason).map(([k, v]) => [k, v.length])),
     forms_refused_for_range_or_precision: Object.fromEntries(Object.entries(formsByReason).filter(([k]) => /flow|number|precision|range/.test(k)).map(([k, v]) => [k, v])),
+    answered_by: backends, decimal_work_units: work.length ? { median: work.sort((a, b) => a - b)[Math.floor(work.length / 2)], p90: work[Math.floor(work.length * 0.9)], max: work[work.length - 1] } : null,
     digits_shown: digitsShown, answers_with_a_partial_self_check: partialChecks,
     values_that_disagree_with_the_record_at_the_digits_shown: wrong.length, disagreements: wrong.slice(0, 40), seconds: (Date.now() - started) / 1000 }, null, 1));
+  if (pointsFile) writeFileSync(pointsFile, JSON.stringify(rescued));
   process.exit(0);
 }
 const ok = (outcomes.ok ?? 0) + (outcomes.ok_reduced_digits ?? 0);

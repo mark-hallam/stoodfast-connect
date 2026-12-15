@@ -54,3 +54,8 @@ class EvaluationTimeout(StoodfastError):
 
 class EvaluationFailed(StoodfastError):
     code = "evaluation_failed"
+
+
+class NotProvable(Exception):
+    """Internal: the ball-arithmetic evaluator has no rigorous evaluation of this form at these inputs. The message
+    says why. It never leaves the action layer: the caller falls back to mpmath, or refuses."""

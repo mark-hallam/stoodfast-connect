@@ -11,6 +11,7 @@ or ``{"ok": false, "action": ..., "error": {"code", "message", "hint"}}``.
 from __future__ import annotations
 
 import math
+import os
 import re
 from typing import Optional
 
@@ -18,7 +19,8 @@ from . import spec
 from .accuracy import EXACT_AS_WRITTEN, accuracy_of, as_written, brief as accuracy_brief
 from .cite import citation as make_citation
 from .derive import search_doc
-from .errors import (EvaluationTimeout, InvalidInput, NeedsMpmath, NotFound, Refused, StoodfastError)
+from . import proven as ball
+from .errors import (EvaluationTimeout, InvalidInput, NeedsMpmath, NotFound, NotProvable, Refused, StoodfastError)
 from .index import SearchIndex, claim_words, empty_search_note, normalize_site_index, site_name, stem, symbol_key, tokens
 from .safe_eval import (STABILITY_RUNS, Deadline, OutOfDoubleRange, build, constant_value, judge, make_backend,
                         meaningful_digits, parse, read_number, read_reference, read_test_point)
@@ -31,8 +33,13 @@ SITE_STOP = frozenset("and are for from its that the this with".split())   # fun
 SITE_MAX_WORDS = 8          # words of one query that are looked up in the site's word index
 NEAR_MATCHES = 5
 PAGE_MAX, PAGE_MAX_NARROW = 15, 8
-MPMATH_HINT = ("install mpmath (pip install 'stoodfast[mpmath]'), which computes at any size and precision; "
-               "stoodfast eval <id> name=value then uses it")
+MPMATH_HINT = ("install the Python package with its calculators (pip install 'stoodfast[mpmath,arb]'): it computes at any "
+               "size and precision, with proven digits where the form allows; stoodfast eval <id> name=value then uses it")
+ARB_HINT = "pip install 'stoodfast[arb]' adds Arb ball arithmetic, which gives proven digits"
+PROVEN, COMPUTED = "proven digits", "computed, not proven"
+# The proven path still compares with the record's test values, as a guard on how this evaluator reads the form: a
+# difference beyond this is a disagreement about the formula, not about the last digits of a printed value.
+PROVEN_CHECK_LIMIT = 1e-6
 
 
 def out_of_range(formula_id: str, why: str) -> NeedsMpmath:
@@ -742,14 +749,28 @@ class Library:
     # ---- evaluation -------------------------------------------------------
     eval_time_limit = 20.0          # seconds; adapters may change it (the command line's --time-limit)
 
-    def evaluate_formula(self, id: str, inputs: dict, form: str = "auto", digits: int = 30,
+    def evaluate_formula(self, id: str, inputs: dict, form: str = "auto", digits: int = 30, proven: bool = False,
                          time_limit: Optional[float] = None, backend: str = "auto",
                          _unchecked: bool = False, _as_test_point: bool = False):
-        """The last two arguments are for scripts/check_corpus.py only (they are not part of the action, and no adapter
-        can pass them): _unchecked returns the bare value with no self-check and no confirmation, to scan every test
-        point of the library in reasonable time; _as_test_point reads the inputs the way a record's test point is
-        read (a float64 value in its shortest form) and not as the decimal written."""
+        """backend: "auto" proves the digits in Arb ball arithmetic when the arb extra is installed and the form allows
+        it, and otherwise computes with mpmath (or in double precision without it); "arb", "mpmath" and "float64"
+        name one. proven=True (or backend="arb") returns a value only when its digits are proven.
+
+        The last two arguments are for scripts/check_corpus.py and scripts/prove_test_values.py only (they are not part
+        of the action, and no adapter can pass them): _unchecked returns the bare value with no self-check and no
+        confirmation, to scan every test point of the library in reasonable time; _as_test_point reads the inputs the
+        way a record's test point is read (a float64 value in its shortest form) and not as the decimal written."""
         time_limit = time_limit or self.eval_time_limit
+        if backend == "auto" and not proven:                    # STOODFAST_BACKEND names one for a whole process
+            backend = (os.environ.get("STOODFAST_BACKEND") or "auto").strip().lower()
+        if backend not in ("auto", "arb", "mpmath", "float64"):
+            raise InvalidInput("backend must be auto, arb, mpmath or float64")
+        must_prove = bool(proven) or backend == "arb"
+        if must_prove and backend in ("mpmath", "float64"):
+            raise InvalidInput(f"proven digits come from Arb ball arithmetic, not from the {backend} backend")
+        if must_prove and not ball.available():
+            raise Refused("proven digits need ball arithmetic (Arb), which is not installed here; no value is returned",
+                          hint=ARB_HINT, reason="no ball arithmetic here")
         limits = spec.load()["limits"]
         record, doc = self._record(id)
         if not isinstance(inputs, dict):
@@ -825,8 +846,10 @@ class Library:
         part = plan["part"]
         deadline = Deadline(time_limit)
 
-        def attempt(extra_dps: int, check: bool = True) -> dict:
-            be = make_backend(digits, deadline, backend, extra_dps)
+        def attempt(extra_dps: int, check: bool = True, be=None, at=None) -> dict:
+            """One evaluation. be: a ball backend made by the caller (the proven path); at: a test point of the record
+            to evaluate at, in place of the caller's inputs."""
+            be = be or make_backend(digits, deadline, backend, extra_dps)
             tracked = getattr(be, "tracks", False)              # float64: watch the range, and measure the meaningful digits
             warnings, const_values, const_shown = [], {}, {}
 
@@ -858,6 +881,11 @@ class Library:
                     const_values[c] = from_table(c)
                     const_shown[c] = table[c]["value"]
             shown = dict(const_shown)
+            if at is not None:                                  # a test point of the record: every parameter, nothing solved
+                env = dict(const_values)
+                env.update({k: read_test_point(k, v, be) for k, v in at.items()})
+                self._fill_inputs(plan, {n: build(fn, be) for n, fn in plan["input_fns"].items()}, env)
+                return {"be": be, "value": build(plan["target"], be)({n: env[n] for n in plan["target"].args})}
             user = {n: (read_test_point(n, v, be) if _as_test_point else read_number(n, v, be, limits["input_value_chars"]))
                     for n, v in inputs.items() if n not in plan["consts"]}
             ignored = sorted(n for n in user if n not in plan["params"] and n not in plan["input_fns"])
@@ -869,6 +897,9 @@ class Library:
             env = dict(const_values)
             env.update({n: v for n, v in user.items() if n in plan["params"]})
             solved = None
+            if mode == "solve" and be.name == "arb":
+                raise NotProvable(f"{unknown} has to be solved for from {', '.join(solve_from)} (a root search, which "
+                                  "has no rigorous enclosure here)")
             if mode == "solve":
                 solved = self._solve_parameter(unknown, solve_from, plan, input_runs, user, env, be, deadline)
                 env[unknown] = solved["value"]
@@ -883,6 +914,8 @@ class Library:
             if not tracked:
                 be.unsettled = 0.0
             value = run_target({n: env[n] for n in plan["target"].args})
+            if be.name == "arb":
+                check = False                                   # the proven path checks the test values its own way
             integral_error = 0.0 if tracked else be.unsettled
             meaningful = None
             if tracked:
@@ -914,9 +947,210 @@ class Library:
                     "warnings": warnings, "constants": shown, "user": user, "const_values": const_values,
                     "meaningful": meaningful, "integral_error": integral_error}
 
+        def proven_check(clock) -> dict:
+            """The record's test values against proven values at the same points (up to five, spread over them)."""
+            tests, usable, _outside, unreadable = self._test_points(plan, got["be"])
+            if not tests:
+                return {"passed": None, "points": 0, "of": 0, "note": "no test values on record"}
+            n = len(tests)
+            if not usable:
+                return {"passed": None, "points": 0, "of": n, "reason": "unusable", "note": "the record's test values could not be read"}
+            to_digits = min(digits, 24) + 2
+            worst, done, skipped, out_of_time = 0.0, 0, 0, False
+            picks = self._picks(usable)
+            for i in picks:
+                try:
+                    there, at_point = ball.prove(lambda b, t=tests[i]: attempt(0, check=False, be=b, at=t["at"]), to_digits, clock)
+                    want = read_reference("value", tests[i].get("value"), there)
+                except EvaluationTimeout:
+                    out_of_time = True
+                    break
+                except (NotProvable, InvalidInput, KeyError, StoodfastError):
+                    skipped += 1
+                    continue
+                worst = max(worst, there.rel_diff(at_point["value"], want))
+                done += 1
+                if worst > PROVEN_CHECK_LIMIT:
+                    break
+            shown = float(f"{worst:.3g}")
+            if done and worst > PROVEN_CHECK_LIMIT:
+                return {"passed": False, "points": done, "of": n, "max_relative_difference": shown, "tolerance": PROVEN_CHECK_LIMIT}
+            if out_of_time:
+                return {"passed": None, "points": done, "of": n, "reason": "timeout",
+                        "note": f"only {done} of {len(picks)} chosen test points could be checked in the time allowed"}
+            if done == 0:
+                return {"passed": None, "points": 0, "of": n, "reason": "unusable",
+                        "note": "no proven value could be had at the record's test points"}
+            out = {"passed": True, "points": done, "of": n, "max_relative_difference": shown, "tolerance": PROVEN_CHECK_LIMIT,
+                   "against": "proven values at the record's test points"}
+            if skipped or unreadable:
+                out.update(complete=False, not_checked=skipped,
+                           note="; ".join(x for x in (f"{skipped} of the {len(picks)} chosen test points have no proven value" if skipped else "",
+                                                      f"{unreadable} test values could not be read" if unreadable else "") if x))
+            else:
+                out["complete"] = True
+            if worst > 10.0 ** -min(digits + 4, 24):
+                out["record_values_agree_to_digits"] = max(0, math.floor(-math.log10(worst)))
+            return out
+
+        # Proven digits first, where Arb is installed and the form allows it. A form it cannot certify (an infinite
+        # sum, an integral over an infinite range, a root search) is computed below with mpmath and labelled so.
+        is_proven, not_proven, got = False, None, None
+        if backend in ("auto", "arb") and ball.available():
+            clock = Deadline(time_limit if must_prove else 0.6 * time_limit)
+            try:
+                with ball.session():
+                    _be, got = ball.prove(lambda b: attempt(0, check=False, be=b), digits, clock)
+                    if _unchecked:
+                        text, count = _be.certified(got["value"], digits)
+                        return {"value": text, "backend": "arb", "certainty": PROVEN, "bits": _be.bits,
+                                "enclosure": _be.enclosure(got["value"], digits),
+                                "real": bool(got["value"].imag.is_zero())}, None
+                    got["check"] = proven_check(clock)
+                is_proven = True
+            except NotProvable as e:
+                not_proven = str(e)
+            except EvaluationTimeout:
+                not_proven = (f"the proof did not finish in the {clock.seconds:g} s allowed for it")
+                if must_prove:
+                    raise EvaluationTimeout(f"{id}: {not_proven}, so no value is returned",
+                                            hint="allow more time (--time-limit on the command line)") from None
+            if not is_proven and (must_prove or (_unchecked and backend == "arb")):
+                raise Refused(f"{id}: no proven value at these inputs: {not_proven}; no value is returned",
+                              hint="without proven=true (--proven on the command line) the value is computed with mpmath "
+                                   "and labelled 'computed, not proven'", reason="not provable", not_proven_because=not_proven)
+            if not is_proven:
+                deadline = Deadline(max(time_limit - clock.elapsed(), 0.4 * time_limit))
+        if is_proven:
+            be, check, warnings, shown_digits = got["be"], got["check"], got["warnings"], digits
+            if check["passed"] is False:
+                raise Refused(f"{id}: the proven value of the form and the record's own test values disagree (largest relative "
+                              f"difference {check['max_relative_difference']}): either the record's test values are wrong or "
+                              "this evaluator reads the form differently from the record, so no value is returned",
+                              hint="report this to Stoodfast", self_check=check)
+            if check.get("record_values_agree_to_digits") is not None:
+                warnings.append(f"the record's printed test values agree with the proven values to about "
+                                f"{check['record_values_agree_to_digits']} digits (largest relative difference "
+                                f"{check['max_relative_difference']}); the value here is proven and does not rest on them")
+        else:
+            got, be, check, warnings, shown_digits = self._computed(id, digits, attempt, _unchecked, plan, deadline)
+            if _unchecked:
+                return got, None
+        if check["passed"] is None and check.get("reason") == "timeout":
+            raise EvaluationTimeout(f"{id} could not be checked against its test values in the time allowed "
+                                    f"({check['note']}), so no value is returned",
+                                    hint="allow more time (--time-limit on the command line)", self_check=check)
+        if check["passed"] is None and check["of"]:
+            raise Refused(f"{id} could not be checked against its test values ({check['note']}), so no value is returned",
+                          self_check=check)
+        if check["passed"] is None:
+            warnings.append("this record carries no test values, so the result is not self-checked")
+
+        entries, _f, _d = self._catalog_or_empty()
+        acc = accuracy_of(record, entries.get(id))
+        if key == "exact":
+            form_accuracy = (accuracy_brief(acc) if acc["status"] in ("reported", "machine-checked")
+                             else {"status": "exact", "status_label": EXACT_AS_WRITTEN, "value": None, "value_text": EXACT_AS_WRITTEN,
+                                   "quote": "the entry's exact definition, evaluated as written to the digits shown"})
+        else:
+            form_accuracy = accuracy_brief(acc)
+            form_accuracy["note"] = "the error of this formula against the exact definition, not of the arithmetic"
+        if acc.get("status_note"):                            # the site's sentence goes wherever the status goes
+            form_accuracy["status_note"] = acc["status_note"]
+            if acc.get("value_text"):
+                form_accuracy["value_text"] = acc["value_text"]        # the site's own line, never the bare word
+            if acc["status_note"] not in form_accuracy["quote"]:
+                form_accuracy["quote"] = f"{form_accuracy['quote']}. {acc['status_note']}"
+            if acc.get("approximation_of"):
+                form_accuracy["approximation_of"] = acc["approximation_of"]
+        value = got["value"]
+        real = be.is_real(value)
+        if not real:
+            warnings.append("the result is complex")
+        # What each input was read as. A decimal string or a whole number is that exact number; a float is the binary
+        # value it holds; double precision rounds either to the nearest float64.
+        inputs_read, floats = {}, []
+        for n in [n for n in inputs if n in got["user"] or n in plan["consts"]]:
+            raw = inputs[n]
+            if be.name == "float64":
+                x = raw if isinstance(raw, float) else float(str(raw).strip())
+                inputs_read[n] = {"given": str(raw), "read_as": "float64 value nearest to the number given", "value": ball.exact_decimal(x)}
+            elif isinstance(raw, float):
+                inputs_read[n] = {"given": repr(raw), "read_as": "float64 value given", "value": ball.exact_decimal(raw)}
+                if not ball.is_short_decimal(raw):
+                    floats.append(n)
+            else:
+                inputs_read[n] = {"given": str(raw), "read_as": "exact decimal", "value": str(raw).strip()}
+        if floats:
+            one = floats[0]
+            warnings.append(f"{', '.join(floats)} came as {'floating-point numbers' if len(floats) > 1 else 'a floating-point number'} "
+                            f"and {'were' if len(floats) > 1 else 'was'} read as the binary value held ({one} = "
+                            f"{inputs_read[one]['value'][:40]}{'...' if len(inputs_read[one]['value']) > 40 else ''}); "
+                            f"give a decimal string (\"{inputs_read[one]['given']}\") to have exactly that decimal")
+        if is_proven:
+            certainty = {"certainty": PROVEN,
+                         "certainty_note": "every step was ball arithmetic with a rigorous error bound (Arb): the true value of "
+                                           "this form at the inputs as read lies between enclosure.lower and enclosure.upper, "
+                                           "and the value shown is within one unit of its last digit of the true value",
+                         "enclosure": be.enclosure(value, shown_digits), "working_precision_bits": be.bits,
+                         "engine": ball.engine()}
+            if be.root_searches:
+                certainty["certainty_note"] += (
+                    ". The form holds a root search: the root was located from the record's starting value by the secant "
+                    "method and then proven to exist and to be the only root inside its enclosure (interval Newton test)")
+            if not value.imag.is_zero():
+                certainty["imaginary_part"] = be.enclosure(be.acb(value.imag), shown_digits)
+                if real:
+                    warnings.append("the imaginary part is not exactly zero in this arithmetic: its enclosure, which "
+                                    "contains zero, is given as imaginary_part")
+        else:
+            certainty = {"certainty": COMPUTED,
+                         "certainty_note": ("computed in double precision with a measured count of meaningful digits"
+                                            if be.name == "float64" else
+                                            "computed with mpmath and confirmed at a higher working precision")
+                                           + "; checked, but not a proof"}
+            if not_proven:
+                certainty["not_proven_because"] = not_proven
+            elif be.name == "mpmath" and backend == "auto" and not ball.available():
+                certainty["proven_digits_hint"] = ARB_HINT
+        target = record.get("target") or {}
+        mef = record.get("most_exact_formula") or {}
+        solved = got["solved"]
+        data = {
+            "id": id, "title": record.get("title"),
+            "form": "exact_definition" if key == "exact" else "most_exact_formula",
+            "form_name": None if key == "exact" else mef.get("name"),
+            "fingerprint": part.get("fingerprint"),
+            "expression": (part.get("text") or {}).get("target") if isinstance(part.get("text"), dict) else None,
+            "target": target or None,
+            "value": be.to_text(value, shown_digits),
+            "value_float": be.to_float(value) if real else None,
+            "unit": target.get("unit"),
+            **certainty,
+            "inputs": {n: str(inputs[n]) for n in got["user"]},
+            "inputs_read": inputs_read or None,
+            "solved_parameter": ({"name": unknown, "value": be.to_text(solved["value"], min(shown_digits, 30)),
+                                  "method": solved["method"]} if solved else None),
+            "computed_inputs": ({n: be.to_text(v, min(shown_digits, 30)) for n, v in got["computed"].items()
+                                 if n not in got["user"]} or None),
+            "inputs_tied_by": (f"{', '.join(sorted(plan['input_fns']))} depend on {', '.join(plan['params'])} "
+                               "through the record's exact definition") if plan["input_fns"] else None,
+            "constants": got["constants"] or None,
+            "digits": shown_digits, "backend": be.name,
+            "accuracy": form_accuracy,
+            "self_check": check,
+            "warnings": warnings,
+        }
+        return ({k: v for k, v in data.items() if v is not None},
+                self._citation(doc, record, part.get("fingerprint") or self._fingerprint(record)))
+
+    def _computed(self, id, digits, attempt, _unchecked, plan, deadline):
+        """The value by mpmath (or in double precision): computed, checked and confirmed, but not proven.
+        Returns (attempt, backend, self-check, warnings, digits shown)."""
         if _unchecked:
             bare = attempt(12, check=False)
-            return {"value": bare["be"].to_text(bare["value"], digits), "backend": bare["be"].name}, None
+            return {"value": bare["be"].to_text(bare["value"], digits), "backend": bare["be"].name,
+                    "certainty": COMPUTED, "integral_error": bare.get("integral_error") or 0.0}, None, None, None, None
         # Precision ladder: when the record's test values are not reproduced, the usual cause is
         # cancellation, so retry with more working digits before giving up.
         ladder = (12, digits + 40, 3 * digits + 120)
@@ -1009,65 +1243,7 @@ class Library:
                 shown_digits = known
                 warnings.append(f"an integral in this formula is known to about {known} digits at these inputs "
                                 f"(mpmath's own error estimate), so the value is shown to {known}")
-        if check["passed"] is None and check.get("reason") == "timeout":
-            raise EvaluationTimeout(f"{id} could not be checked against its test values in the time allowed "
-                                    f"({check['note']}), so no value is returned",
-                                    hint="allow more time (--time-limit on the command line)", self_check=check)
-        if check["passed"] is None and check["of"]:
-            raise Refused(f"{id} could not be checked against its test values ({check['note']}), so no value is returned",
-                          self_check=check)
-        if check["passed"] is None:
-            warnings.append("this record carries no test values, so the result is not self-checked")
-
-        entries, _f, _d = self._catalog_or_empty()
-        acc = accuracy_of(record, entries.get(id))
-        if key == "exact":
-            form_accuracy = (accuracy_brief(acc) if acc["status"] in ("reported", "machine-checked")
-                             else {"status": "exact", "status_label": EXACT_AS_WRITTEN, "value": None, "value_text": EXACT_AS_WRITTEN,
-                                   "quote": "the entry's exact definition, evaluated as written to the digits shown"})
-        else:
-            form_accuracy = accuracy_brief(acc)
-            form_accuracy["note"] = "the error of this formula against the exact definition, not of the arithmetic"
-        if acc.get("status_note"):                            # the site's sentence goes wherever the status goes
-            form_accuracy["status_note"] = acc["status_note"]
-            if acc.get("value_text"):
-                form_accuracy["value_text"] = acc["value_text"]        # the site's own line, never the bare word
-            if acc["status_note"] not in form_accuracy["quote"]:
-                form_accuracy["quote"] = f"{form_accuracy['quote']}. {acc['status_note']}"
-            if acc.get("approximation_of"):
-                form_accuracy["approximation_of"] = acc["approximation_of"]
-        value = got["value"]
-        real = be.is_real(value)
-        if not real:
-            warnings.append("the result is complex")
-        target = record.get("target") or {}
-        mef = record.get("most_exact_formula") or {}
-        solved = got["solved"]
-        data = {
-            "id": id, "title": record.get("title"),
-            "form": "exact_definition" if key == "exact" else "most_exact_formula",
-            "form_name": None if key == "exact" else mef.get("name"),
-            "fingerprint": part.get("fingerprint"),
-            "expression": (part.get("text") or {}).get("target") if isinstance(part.get("text"), dict) else None,
-            "target": target or None,
-            "value": be.to_text(value, shown_digits),
-            "value_float": be.to_float(value) if real else None,
-            "unit": target.get("unit"),
-            "inputs": {n: str(inputs[n]) for n in got["user"]},
-            "solved_parameter": ({"name": unknown, "value": be.to_text(solved["value"], min(shown_digits, 30)),
-                                  "method": solved["method"]} if solved else None),
-            "computed_inputs": ({n: be.to_text(v, min(shown_digits, 30)) for n, v in got["computed"].items()
-                                 if n not in got["user"]} or None),
-            "inputs_tied_by": (f"{', '.join(sorted(plan['input_fns']))} depend on {', '.join(plan['params'])} "
-                               "through the record's exact definition") if plan["input_fns"] else None,
-            "constants": got["constants"] or None,
-            "digits": shown_digits, "backend": be.name,
-            "accuracy": form_accuracy,
-            "self_check": check,
-            "warnings": warnings,
-        }
-        return ({k: v for k, v in data.items() if v is not None},
-                self._citation(doc, record, part.get("fingerprint") or self._fingerprint(record)))
+        return got, be, check, warnings, shown_digits
 
     @staticmethod
     def _fill_inputs(plan, input_runs, env) -> dict:
@@ -1090,7 +1266,7 @@ class Library:
         for n, r in ranges.items():
             if n in env and n not in plan["consts"] and isinstance(r, list) and len(r) == 2:
                 try:
-                    v = float(env[n])
+                    v = be.approx(env[n]) if hasattr(be, "approx") else float(env[n])
                     if not (float(r[0]) <= v <= float(r[1])):
                         warnings.append(f"{n} = {be.to_text(env[n], 8)} is outside the record's stated range [{r[0]}, {r[1]}]"
                                         ": the stated accuracy does not cover this point")

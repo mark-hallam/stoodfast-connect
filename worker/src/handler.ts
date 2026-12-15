@@ -14,7 +14,7 @@
  * it (CORS *): the data is public and no request carries credentials, so there is
  * nothing for a cross-site request to steal or change.
  */
-import { Library } from "../../js/src/actions.ts";
+import { HOSTED_WIDE, Library } from "../../js/src/actions.ts";
 import {
   capabilities, handleMessage, HEADER_MISMATCH, isModern, META_VERSION, MODERN_VERSIONS, PROTOCOL_VERSIONS, rpcError,
   SERVER_VERSION, serverInfo, toolDefinitions,
@@ -34,6 +34,8 @@ export interface HandlerOptions {
   evalTimeLimitMs?: number;
   /** Most evaluation steps per request (see Deadline in the package). Keeps a calculation inside a processor-time budget. */
   evalMaxSteps?: number;
+  /** The decimal calculator's settings (see HOSTED_WIDE in the package): where it answers, digits, work budget. */
+  wide?: { wide?: boolean; wideForMoreDigits?: boolean; wideDigitsMax?: number; wideDigitsOnRefusal?: number; wideBudget?: number; wideCheckPoints?: number; wideGuardDigits?: [number, number] };
   /** OpenAPI document served at /openapi.json. */
   openapi?: unknown;
   /** Send plain http on to https (308). Default true. Off only for `wrangler dev`, which hands the Worker an http address. */
@@ -120,6 +122,7 @@ export function createHandler(options: HandlerOptions = {}) {
   const lib = new Library({
     baseUrl: options.baseUrl, fetch: options.fetch, cacheTtlMs: options.cacheTtlMs ?? 600_000,
     evalTimeLimitMs: options.evalTimeLimitMs ?? 2000, evalMaxSteps: options.evalMaxSteps, maxEntries: 400,
+    ...HOSTED_WIDE, ...(options.wide ?? {}),
   });
 
   async function readBody(request: Request): Promise<{ ok: true; value: unknown } | { ok: false; response: Response }> {

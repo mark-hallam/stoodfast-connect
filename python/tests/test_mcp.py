@@ -145,6 +145,29 @@ def test_scripted_session_end_to_end(session):
     assert session.close() == 0
 
 
+@pytest.mark.arb
+def test_the_local_server_returns_the_proven_enclosure(session):
+    """The stdio server over the snapshot, with python-flint installed: evaluate_formula proves its digits where the
+    form allows, says so, and gives the enclosure; where it cannot it computes and says that instead."""
+    session.request("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "0"}})
+    session.notify("notifications/initialized")
+    value = tool(session, "evaluate_formula", {"id": "kepler", "inputs": {"a": "1e308", "M": "1.989e30", "m": "5.972e24"}})
+    data = value["data"]
+    assert data["certainty"] == "proven digits" and data["backend"] == "arb" and data["value"] == "5.45329463810406558087522012382e+452"
+    assert data["enclosure"]["lower"] == "5.45329463810406558087522012382314049923e+452"
+    assert data["enclosure"]["upper"] == "5.45329463810406558087522012382314049927e+452"
+    assert "value_float" not in data and data["inputs_read"]["a"]["read_as"] == "exact decimal"
+    # a JSON number is the float64 value it parses to, and the result says so
+    as_number = tool(session, "evaluate_formula", {"id": "kepler", "inputs": {"a": 0.1, "M": "1.989e30", "m": "5.972e24"}, "digits": 12})
+    assert as_number["data"]["inputs_read"]["a"]["value"] == "0.1000000000000000055511151231257827021181583404541015625"
+    # only a proven value will do: a form with an infinite sum is refused, with the reason
+    refused = tool(session, "evaluate_formula", {"id": "bcs-gap", "form": "exact", "proven": True,
+                                                 "inputs": {"y": "7.80420292010394e-06", "T_c": "6.56"}})
+    assert refused["ok"] is False and refused["error"]["code"] == "refused" and "infinite sum" in refused["error"]["message"]
+    listed = {t["name"]: t for t in session.request("tools/list")["result"]["tools"]}
+    assert listed["evaluate_formula"]["inputSchema"]["properties"]["proven"]["type"] == "boolean"
+
+
 def test_garbage_on_the_wire_does_not_kill_the_server(session):
     session.send_raw(b"this is not json\n")
     assert session.read()["error"]["code"] == -32700

@@ -63,6 +63,9 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("inputs", nargs="*", metavar="name=value")
     p.add_argument("--form", choices=["auto", "exact", "most_exact"], default="auto")
     p.add_argument("--digits", type=int, default=30)
+    p.add_argument("--proven", action="store_true",
+                   help="a value only when its digits are proven by ball arithmetic (pip install 'stoodfast[arb]'); "
+                        "without this flag the digits are proven where possible and computed otherwise, and the output says which")
     p.add_argument("--time-limit", type=float, default=None, help="seconds allowed (default 20)")
 
     p = sub.add_parser("accuracy", parents=[common], help="status (proven, measured, exact as written, ...), value, range, evidence")
@@ -90,6 +93,18 @@ def _parser() -> argparse.ArgumentParser:
     return ap
 
 
+def failed_files_text(summary: dict, limit: int = 40) -> str:
+    """The files an update could not download, by name, each with the reason (after three more tries each)."""
+    names = summary.get("failed") or []
+    why = summary.get("failed_why") or {}
+    lines = [f"{len(names)} file{'s' if len(names) != 1 else ''} failed to download (each was tried "
+             f"{1 + 3} times):"]
+    lines += [f"  {n}" + (f": {why[n]}" if why.get(n) else "") for n in names[:limit]]
+    if len(names) > limit:
+        lines.append(f"  ... and {len(names) - limit} more (stoodfast update --json lists them all)")
+    return "\n".join(lines)
+
+
 def _arguments(ns) -> tuple:
     c = ns.command
     if c == "search":
@@ -105,7 +120,8 @@ def _arguments(ns) -> tuple:
             if not sep or not name or not value:
                 raise SystemExit(f"stoodfast eval: expected name=value, got {item[:60]!r}")
             inputs[name] = value
-        return "evaluate_formula", {"id": ns.id, "inputs": inputs, "form": ns.form, "digits": ns.digits}
+        return "evaluate_formula", {"id": ns.id, "inputs": inputs, "form": ns.form, "digits": ns.digits,
+                                    "proven": bool(ns.proven)}
     if c == "accuracy":
         return "get_accuracy", {"id": ns.id}
     if c == "cite":
@@ -158,6 +174,16 @@ def _human(action: str, data: dict) -> str:
     elif action == "evaluate_formula":
         t = data.get("target") or {}
         out.append(f"{t.get('name') or 'value'} = {data['value']}" + (f" [{data['unit']}]" if data.get("unit") else ""))
+        if data.get("certainty") == "proven digits":
+            enc = data["enclosure"]
+            out.append(f"Proven digits: all {data['digits']} shown. The true value lies between\n    {enc['lower']}\n    {enc['upper']}")
+        elif data.get("certainty"):
+            out.append(f"Computed, not proven: {data['digits']} digits shown"
+                       + (f" (no proof here: {data['not_proven_because']})" if data.get("not_proven_because") else "")
+                       + (f" ({data['proven_digits_hint']})" if data.get("proven_digits_hint") else ""))
+        for name, read in (data.get("inputs_read") or {}).items():
+            if read["read_as"] != "exact decimal":
+                out.append(f"Input {name} = {read['given']} read as the {read['read_as']}: {read['value']}")
         out.append(f"Form: {data['form'].replace('_', ' ')}" + (f" ({data['form_name']})" if data.get("form_name") else ""))
         out.append(f"Accuracy of the form: {data['accuracy']['quote']}")
         if data.get("solved_parameter"):
@@ -167,7 +193,8 @@ def _human(action: str, data: dict) -> str:
             out.append("Constants: " + ", ".join(f"{k} = {v}" for k, v in data["constants"].items()))
         sc = data["self_check"]
         if sc.get("passed"):
-            out.append(f"Self-check: reproduces {sc['points']} of the record's {sc['of']} test values "
+            out.append(f"Self-check: {'agrees with' if data.get('certainty') == 'proven digits' else 'reproduces'} "
+                       f"{sc['points']} of the record's {sc['of']} test values "
                        f"(largest relative difference {sc['max_relative_difference']})")
         for w in data.get("warnings") or []:
             out.append(f"Warning: {w}")
@@ -257,6 +284,8 @@ def main(argv: Optional[list] = None) -> int:
                   f"Updated: {summary['formulas']} formulas, {summary['changed']} files changed, "
                   f"{summary['unchanged']} unchanged, {summary['failed_count']} failed, in {summary['seconds']} s "
                   f"({summary['cache_dir']})")
+            if summary["failed_count"] and not ns.json:
+                print(failed_files_text(summary), file=sys.stderr)
             return 1 if summary["failed_count"] else 0
         if ns.command == "info":
             state = lib.info()

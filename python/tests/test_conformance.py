@@ -30,8 +30,41 @@ def ids_in(result) -> list:
     return [r.get("id") for r in rows]
 
 
-@pytest.mark.parametrize("case", [c for c in CASES if "site" not in c], ids=[c["name"] for c in CASES if "site" not in c])
+PLAIN = [c for c in CASES if "site" not in c and "needs" not in c]
+
+
+@pytest.mark.parametrize("case", PLAIN, ids=[c["name"] for c in PLAIN])
 def test_conformance(case, fixture_lib):
+    check(fixture_lib.run(case["action"], case["args"]), case["expect"])
+
+
+PROVEN = [c for c in CASES if c.get("needs") == "arb"]
+ALSO_PROVEN = [c for c in PLAIN if c["action"] == "evaluate_formula" and not c.get("computed_only")]
+
+
+@pytest.mark.arb
+@pytest.mark.parametrize("case", PROVEN, ids=[c["name"] for c in PROVEN])
+def test_conformance_of_proven_results(case, fixture_lib):
+    check(fixture_lib.run(case["action"], case["args"]), case["expect"])
+
+
+@pytest.mark.arb
+@pytest.mark.parametrize("case", ALSO_PROVEN, ids=[c["name"] for c in ALSO_PROVEN])
+def test_conformance_holds_with_proving_switched_on(case, fixture_lib):
+    """The evaluate cases again with ball arithmetic in use: what they expect of a computed answer holds of a proven one."""
+    expect = dict(case["expect"])
+    if expect.get("paths", {}).get("data.certainty") == "computed, not proven":
+        expect["paths"] = {k: v for k, v in expect["paths"].items() if k != "data.certainty"}
+        expect = {k: v for k, v in expect.items() if k not in ("contains", "absent")}
+    check(fixture_lib.run(case["action"], case["args"]), expect)
+
+
+WITHOUT = [c for c in CASES if c.get("needs") == "no-arb"]
+
+
+@pytest.mark.parametrize("case", WITHOUT, ids=[c["name"] for c in WITHOUT])
+def test_conformance_without_ball_arithmetic(case, fixture_lib, monkeypatch):
+    monkeypatch.setattr("stoodfast.proven.available", lambda: False)
     check(fixture_lib.run(case["action"], case["args"]), case["expect"])
 
 

@@ -2,10 +2,11 @@
 
 The [Stoodfast](https://stoodfast.com) library of verified science and engineering formulas, from Python and the
 command line: search, exact forms, evaluation, accuracy status and citations. Works offline from a bundled
-snapshot. Standard library only; `mpmath` is optional and gives arbitrary-precision evaluation.
+snapshot. Standard library only. Two optional extras add calculators: `mpmath` computes at any size and precision,
+and `arb` (Arb ball arithmetic, through python-flint) gives proven digits.
 
 ```text
-pip install "stoodfast[mpmath]"
+pip install "stoodfast[mpmath,arb]"
 ```
 
 ## Command line
@@ -26,15 +27,40 @@ stoodfast info
 Add `--json` to any command for the full machine-readable result, `--live` to read the site first, `--offline`
 to never use the network.
 
-<!-- sample: stoodfast eval hall-factor S=0.0001 --digits 12 | lines 1-5 -->
+<!-- sample: stoodfast eval hall-factor S=0.0001 --digits 12 | lines 1-6 -->
 ```text
 $ stoodfast eval hall-factor S=0.0001 --digits 12
 r_H = 1.06642586066 [1]
+Computed, not proven: 12 digits shown
 Form: most exact formula (Two branches joined by one switch, precise form (Nullius, 2026))
 Accuracy of the form: proven <= 0.0055% (relative error) for |S| 1.89–1,206 µV/K
 Constants: e = 1.602176634e-19, k_B = 1.380649e-23
 Self-check: reproduces 5 of the record's 20 test values (largest relative difference 1.76e-25)
 ```
+
+### Proven digits
+
+With the `arb` extra the value is computed in ball arithmetic: every number carries a guaranteed error bound, so the
+digits it settles are proven, at any size of number. `stoodfast eval` uses it whenever the form allows, and says
+which kind of result it is; `--proven` returns a value only when its digits are proven.
+
+<!-- sample: stoodfast eval kepler a=1e308 M=1.989e30 m=5.972e24 --proven | lines 1-4 -->
+```text
+$ stoodfast eval kepler a=1e308 M=1.989e30 m=5.972e24 --proven
+T = 5.45329463810406558087522012382e+452 [s]
+Proven digits: all 30 shown. The true value lies between
+    5.45329463810406558087522012382314049923e+452
+    5.45329463810406558087522012382314049927e+452
+```
+
+What is proven: finite arithmetic, elementary and special functions (gamma, error, Bessel, elliptic, zeta,
+polylogarithm, hypergeometric and others), integrals over a finite range through Arb's rigorous integrator, finite
+sums, and root searches (the root is located by the secant method and then proven to be the only root in its
+enclosure). What is not: an infinite sum, an integral over an infinite range, an integrand with a singular point on
+the path. Those are computed with mpmath and labelled "computed, not proven", with the reason.
+
+A decimal string is that exact decimal number (`S=0.1` is one tenth). A Python `float` is the binary value it holds
+(`0.1` is 0.1000000000000000055...), and the result says what each input was read as (`inputs_read`).
 
 ## Library
 

@@ -25,9 +25,16 @@ test("search, get, accuracy, cite, claims, related and evaluate return the envel
   assert.equal((await sf.related("hall-factor", { limit: 2 })).data.related.length, 2);
   const value = await sf.evaluate({ id: "hall-factor", inputs: { S: 1e-4 } });
   assert.ok(Math.abs(value.data.value_float - 1.0664258606640422) < 1e-12);
-  assert.ok(value.data.digits >= 13 && value.data.digits <= 15);        // the digits double precision can vouch for here
-  assert.ok("1.06642586066404224".startsWith(value.data.value.slice(0, value.data.digits)), value.data.value);     // and every one shown is right
-  assert.ok(value.data.warnings.some((w: string) => w.includes("float64")));
+  // an elementary form: the decimal calculator gives the 30 digits asked for by default. The input came as a
+  // number, so it is the float64 value of 1e-4 (0.000100000000000000004792...), and the result says so.
+  assert.equal(value.data.digits, 30);
+  assert.equal(value.data.backend, "decimal");
+  assert.equal(value.data.certainty, "computed, not proven");
+  assert.ok(value.data.value.startsWith("1.0664258606640422460"), value.data.value);
+  assert.equal(value.data.inputs_read.S.read_as, "float64 value given");
+  assert.ok(value.data.warnings.some((w: string) => w.includes("floating-point number")));
+  const exact = await sf.evaluate({ id: "hall-factor", inputs: { S: "0.0001" }, digits: 50 });
+  assert.equal(exact.data.value, "1.0664258606640422419533914284892453588087075926451");      // the digits the Python package proves
 });
 
 test("failures reject with a coded error; run() never rejects", async () => {

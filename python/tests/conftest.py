@@ -19,8 +19,16 @@ FIXTURES = ROOT / "spec" / "fixtures"
 
 
 @pytest.fixture(autouse=True)
-def _isolated_home(tmp_path, monkeypatch):
+def _isolated_home(tmp_path, monkeypatch, request):
     monkeypatch.setenv("STOODFAST_HOME", str(tmp_path / "home"))
+    # The suite tests the mpmath calculator whether or not python-flint is installed; a test marked `arb` tests the
+    # proven-digits calculator (and is skipped without python-flint).
+    if request.node.get_closest_marker("arb"):
+        if not stoodfast.proven.available():
+            pytest.skip("python-flint is not installed")
+        monkeypatch.delenv("STOODFAST_BACKEND", raising=False)
+    else:
+        monkeypatch.setenv("STOODFAST_BACKEND", "mpmath")
     monkeypatch.delenv("STOODFAST_MODE", raising=False)
     monkeypatch.delenv("STOODFAST_BASE_URL", raising=False)
     stoodfast._default = None
@@ -33,6 +41,7 @@ class _Site:
         self.root = root
         self.requests = []
         self.not_modified = 0
+        self.failures = {}               # path -> how many more requests for it are answered 503
         site = self
 
         class Handler(http.server.BaseHTTPRequestHandler):
@@ -41,6 +50,11 @@ class _Site:
 
             def do_GET(self):
                 site.requests.append(self.path)
+                if site.failures.get(self.path, 0) > 0:
+                    site.failures[self.path] -= 1
+                    self.send_response(503)
+                    self.end_headers()
+                    return
                 if self.path.startswith("/redirect-out/"):
                     self.send_response(302)
                     self.send_header("Location", "http://example.invalid/steal")

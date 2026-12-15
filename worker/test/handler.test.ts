@@ -141,6 +141,41 @@ test("the same actions over plain HTTP + JSON", async () => {
   assert.equal(listing.body.license.data.spdx, "CC-BY-4.0");
 });
 
+test("a value outside double-precision range is answered by the decimal calculator, within its budget", async () => {
+  const evaluate = async (body: unknown): Promise<any> => {
+    const response = await post("/v1/evaluate_formula", body);
+    return { status: response.status, body: await response.json() };
+  };
+  // beyond 1.8e308: answered in decimal arithmetic, 15 digits, and labelled as computed
+  const big = await evaluate({ id: "kepler", inputs: { a: "1e308", M: "1.989e30", m: "5.972e24" } });
+  assert.equal(big.status, 200);
+  assert.equal(big.body.data.value, "5.45329463810407e+452");
+  assert.equal(big.body.data.backend, "decimal");
+  assert.equal(big.body.data.digits, 15);
+  assert.equal(big.body.data.certainty, "computed, not proven");
+  assert.deepEqual(big.body.data.working_precision_digits, [21, 31]);
+  assert.ok(!("value_float" in big.body.data) && big.body.data.self_check.passed === true && big.body.data.work_units < 800);
+  // digits lost to cancellation come back
+  const lost = await evaluate({ id: "blackbody", inputs: { nu: "1e4", T: "3000" } });
+  assert.ok(lost.body.data.value.startsWith("9.2170751227049") && lost.body.data.backend === "decimal", JSON.stringify(lost.body.data.value));
+  // an ordinary value is still double precision: no extra work for extra digits on this host
+  const plain = await evaluate({ id: "kepler", inputs: { a: "1.496e11", M: "1.989e30", m: "5.972e24" } });
+  assert.equal(plain.body.data.backend, "float64");
+  // more work than the budget allows: the refusal it had, pointing to the Python package
+  const heavy = await evaluate({ id: "faxen-lamm-sedimentation-boundary", inputs: { r: "0.06568421052631579", r_m: "0.061", s: "1e-11", w: "7000.0", D: "1e-10", t: "20000.0" } });
+  assert.equal(heavy.status, 422);
+  assert.equal(heavy.body.error.code, "needs_mpmath");
+  assert.equal(heavy.body.error.details.reason, "underflow");
+  assert.match(heavy.body.error.hint, /stoodfast\[mpmath,arb\]/);
+  // proven digits are the Python package's
+  const proven = await evaluate({ id: "kepler", inputs: { a: "1e308", M: "1.989e30", m: "5.972e24" }, proven: true });
+  assert.equal(proven.status, 422);
+  assert.equal(proven.body.error.details.reason, "no ball arithmetic here");
+  assert.match(proven.body.error.hint, /stoodfast\[arb\]/);
+  const viaQuery = await get("/v1/evaluate_formula?id=kepler&inputs.a=1e308&inputs.M=1.989e30&inputs.m=5.972e24&proven=true");
+  assert.equal(viaQuery.body.error.details.reason, "no ball arithmetic here");
+});
+
 test("discovery documents and the front page", async () => {
   for (const path of ["/.well-known/mcp.json", "/.well-known/mcp/server-card.json"]) {
     const card = (await get(path)).body;

@@ -97,9 +97,13 @@ def _check(key: str, value, p: dict):
     types = t if isinstance(t, list) else [t]
     if "integer" in types and isinstance(value, str) and re.fullmatch(r"-?\d{1,9}", value):
         value = int(value)                                    # command-line and query-string values arrive as text
+    if "boolean" in types and isinstance(value, str) and value in ("true", "false"):
+        value = value == "true"
     ok = False
     for one in types:
         if one == "string" and isinstance(value, str):
+            ok = True
+        elif one == "boolean" and isinstance(value, bool):
             ok = True
         elif one == "integer" and isinstance(value, int) and not isinstance(value, bool):
             ok = True
