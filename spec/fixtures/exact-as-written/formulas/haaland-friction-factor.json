@@ -1,0 +1,413 @@
+{
+ "id": "haaland-friction-factor",
+ "title": "Haaland equation for the Darcy friction factor",
+ "computes": "the Darcy friction factor for turbulent flow in a rough circular pipe",
+ "plain": "",
+ "fields": [
+  "fluids"
+ ],
+ "exact_definition": {
+  "text": "f = (18/10*log(1/((eps_D/(37/10))**(111/100)+(69/10)/Re))/log(10))**(-2)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/haaland-friction-factor.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Haaland 1983",
+  "expression": "(-1.8*log((eps_D/3.7)**1.11+6.9/Re)/log(10))**(-2)",
+  "source": "S. E. Haaland, J. Fluids Eng. 105, 89 (1983)",
+  "note": "audited by proof: see audits_of_this_formula"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "definition",
+   "what": "Darcy–Weisbach friction factor in the pipe pressure drop",
+   "source": "J. Weisbach, Lehrbuch der Ingenieur- und Maschinen-Mechanik (1845); H. Darcy, Recherches expérimentales relatives au mouvement de l'eau dans les tuyaux (1857)"
+  },
+  {
+   "stage": "implicit law",
+   "what": "Colebrook–White equation joining the smooth and rough logarithmic pipe laws",
+   "source": "C. F. Colebrook, J. Inst. Civ. Eng. 11, 133 (1939)"
+  },
+  {
+   "stage": "explicit fit",
+   "what": "one base-10 logarithm with roughness exponent 1.11, fitted to the Colebrook equation",
+   "source": "S. E. Haaland, J. Fluids Eng. 105, 89 (1983)"
+  }
+ ],
+ "checked": {
+  "author": "cursor-cli (grok-4.7-medium)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "minor issues",
+  "reference": "S. E. Haaland, \"Simple and Explicit Formulas for the Friction Factor in Turbulent Pipe Flow\", ASME Journal of Fluids Engineering, Vol. 105, No. 1, pp. 89-90 (1983)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "Re": 100000,
+    "eps_D": 0.0001
+   },
+   "value": 0.018265058,
+   "tolerance": 1e-06,
+   "source": "to trace"
+  },
+  {
+   "at": {
+    "Re": 1000000,
+    "eps_D": 0.001
+   },
+   "value": 0.019941204,
+   "tolerance": 1e-06,
+   "source": "to trace"
+  }
+ ],
+ "defined_for": "the Darcy friction factor for turbulent flow in a rough circular pipe",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "gnielinski-pipe-nusselt-number",
+   "to_title": "Gnielinski pipe Nusselt number",
+   "kind": "formula",
+   "note": "Explicit approximation for the Darcy friction factor f."
+  },
+  {
+   "type": "approximation of",
+   "direction": "out",
+   "to": "colebrook-friction-factor",
+   "to_title": "Colebrook–White friction factor for turbulent pipe flow",
+   "kind": "formula",
+   "note": "The same Darcy friction factor. Haaland replaces the Colebrook root by one logarithm; 1.8*1.11 = 1.998, so the fully rough end sits close to the von Karman rough-pipe law."
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/haaland-friction-factor.html",
+ "json": "https://stoodfast.com/formulas/haaland-friction-factor.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:b16ecd575759187456379dc103a5813e0e51f52b95ce7e3ae47146771bcd134e",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(25/81)*log(10)^2/log(1/((10/1369)*10^(11/100)*37^(89/100)*eps_D^(111/100) + (69/10)/Re))^2"
+   },
+   "latex": {
+    "target": "\\frac{25 {\\ln\\left(10\\right)}^{2}}{81 {\\ln\\left(\\frac{1}{\\left(\\frac{10 {10}^{\\frac{11}{100}} {37}^{\\frac{89}{100}} {\\mathrm{eps}_{D}}^{\\frac{111}{100}}}{1369} + \\frac{69}{10 \\mathrm{Re}}\\right)}\\right)}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>f</mi><mo>=</mo><mfrac><mrow><mn>25</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mn>10</mn></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mrow><mn>81</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mn>1</mn><mrow><mo>(</mo><mrow><mfrac><mrow><mn>10</mn><mo>&#x2062;</mo><msup><mn>10</mn><mfrac><mn>11</mn><mn>100</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>37</mn><mfrac><mn>89</mn><mn>100</mn></mfrac></msup><mo>&#x2062;</mo><msup><msub><mi>eps</mi><mi>D</mi></msub><mfrac><mn>111</mn><mn>100</mn></mfrac></msup></mrow><mrow><mn>1369</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>69</mn></mrow><mrow><mn>10</mn><mo>&#x2062;</mo><mi>Re</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(Re, eps_D):\n    return (mp.mpf(25)/81 * mp.power(mp.log(mp.power(((mp.mpf(10)/1369 * mp.power(mp.mpf(10), mp.mpf(11)/100) * mp.power(mp.mpf(37), mp.mpf(89)/100) * mp.power(eps_D, mp.mpf(111)/100)) + (mp.mpf(69)/10 * mp.power(Re, mp.mpf(-1)))), mp.mpf(-1))), mp.mpf(-2)) * mp.power(mp.log(mp.mpf(10)), mp.mpf(2)))\n"
+   },
+   "symbols": {
+    "Re": {
+     "unit": "1",
+     "meaning": "Reynolds number based on bulk speed and pipe diameter",
+     "range": [
+      4000,
+      100000000
+     ]
+    },
+    "eps_D": {
+     "unit": "1",
+     "meaning": "relative wall roughness, sand-grain roughness over diameter",
+     "range": [
+      1e-06,
+      0.05
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "log": "log(x): the natural logarithm"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 4.660006292019537e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "Re": "4000.0",
+      "eps_D": "1e-06"
+     },
+     "value": "0.0404232264935859535399115823228"
+    },
+    {
+     "at": {
+      "Re": "6816.014695353089",
+      "eps_D": "3.684031498640386e-05"
+     },
+     "value": "0.0344431080471997498227081089236"
+    },
+    {
+     "at": {
+      "Re": "11614.514081817315",
+      "eps_D": "0.0013572088082974532"
+     },
+     "value": "0.031579620023811202462493371734"
+    },
+    {
+     "at": {
+      "Re": "19791.174665263086",
+      "eps_D": "0.05"
+     },
+     "value": "0.0729278168975003342301726913362"
+    },
+    {
+     "at": {
+      "Re": "33724.23433918323",
+      "eps_D": "1e-06"
+     },
+     "value": "0.0226799121320980914053266277788"
+    },
+    {
+     "at": {
+      "Re": "57466.21921135103",
+      "eps_D": "3.684031498640386e-05"
+     },
+     "value": "0.0201828569754258398092335891073"
+    },
+    {
+     "at": {
+      "Re": "97922.64865773763",
+      "eps_D": "0.0013572088082974532"
+     },
+     "value": "0.0231729320171825175695793311398"
+    },
+    {
+     "at": {
+      "Re": "166860.55306475927",
+      "eps_D": "0.05"
+     },
+     "value": "0.0718413081037725497237943743884"
+    },
+    {
+     "at": {
+      "Re": "284330.9954410357",
+      "eps_D": "1e-06"
+     },
+     "value": "0.0144973479638270225783278647198"
+    },
+    {
+     "at": {
+      "Re": "484501.0608176178",
+      "eps_D": "3.684031498640386e-05"
+     },
+     "value": "0.0135742330774569282241786602223"
+    },
+    {
+     "at": {
+      "Re": "825591.5876117623",
+      "eps_D": "0.0013572088082974532"
+     },
+     "value": "0.0214817872745332395595573935957"
+    },
+    {
+     "at": {
+      "Re": "1406811.0983804117",
+      "eps_D": "0.05"
+     },
+     "value": "0.0717114768741696465733501039122"
+    },
+    {
+     "at": {
+      "Re": "2397211.2800366813",
+      "eps_D": "1e-06"
+     },
+     "value": "0.0100809704444588051003865580627"
+    },
+    {
+     "at": {
+      "Re": "4084856.828149051",
+      "eps_D": "3.684031498640386e-05"
+     },
+     "value": "0.0107938357737472218808000044616"
+    },
+    {
+     "at": {
+      "Re": "6960611.042269333",
+      "eps_D": "0.0013572088082974532"
+     },
+     "value": "0.02125453340457355909628096744"
+    },
+    {
+     "at": {
+      "Re": "11860906.788186211",
+      "eps_D": "0.05"
+     },
+     "value": "0.0716960638670930504047812856892"
+    },
+    {
+     "at": {
+      "Re": "20211028.74212256",
+      "eps_D": "1e-06"
+     },
+     "value": "0.00752098128771718920681972186233"
+    },
+    {
+     "at": {
+      "Re": "34439667.22862782",
+      "eps_D": "3.684031498640386e-05"
+     },
+     "value": "0.0101214576429503147494259666389"
+    },
+    {
+     "at": {
+      "Re": "58685319.483349346",
+      "eps_D": "0.0013572088082974532"
+     },
+     "value": "0.0212271102788046930130287704175"
+    },
+    {
+     "at": {
+      "Re": "100000000.0",
+      "eps_D": "0.05"
+     },
+     "value": "0.071694235549354873969332348723"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/haaland-friction-factor.json"
+ },
+ "accuracy": {
+  "status": "exact as written",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": "<= 1.425% against Colebrook–White friction factor for turbulent pipe flow (proven by audit); exact as written",
+  "range": "Re from 4000 to 1e+08; eps_D from 1e-06 to 0.05",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/haaland-friction-factor.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues",
+  "approximation_of": [
+   {
+    "id": "colebrook-friction-factor",
+    "title": "Colebrook–White friction factor for turbulent pipe flow",
+    "relation": "approximation of",
+    "audits": [
+     "colebrook-haaland"
+    ],
+    "note": "The same Darcy friction factor. Haaland replaces the Colebrook root by one logarithm; 1.8*1.11 = 1.998, so the fully rough end sits close to the von Karman rough-pipe law."
+   }
+  ],
+  "status_note": "Exact as written. This formula is itself an approximation of Colebrook–White friction factor for turbulent pipe flow (colebrook-friction-factor); an audit proves its error against that entry is at most 1.425% for Re 4,000-1e8, e/D 1e-6 to 0.05 (claims/colebrook-haaland)."
+ },
+ "audits_of_this_formula": [
+  {
+   "claim_id": "colebrook-haaland",
+   "name": "Haaland pipe friction",
+   "kind": "proven error bound",
+   "relation": "this formula itself, audited against the exact definition of Colebrook–White friction factor for turbulent pipe flow (colebrook-friction-factor)",
+   "formula": "1/sqrt(f) = -1.8 log10[(r/3.7)^1.11 + 6.9/Re]",
+   "citation": "S. E. Haaland, 'Simple and explicit formulas for the friction factor in turbulent pipe flow', J. Fluids Eng. 105(1), 89-90 (1983), doi:10.1115/1.3240948",
+   "range": "Re 4,000-1e8, e/D 1e-6 to 0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.01425,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.425%",
+    "error_kind": "relative",
+    "range": "Re 4,000-1e8, e/D 1e-6 to 0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.01423668561918497,
+   "worst_point": {
+    "Re": 87424.01503375999,
+    "r": 0.0002464818758652844
+   },
+   "claim_quoted": "relative error up to 1.5% (Praks and Brkic, citing Haaland 1983)",
+   "verdict": "holds",
+   "json": "https://stoodfast.com/claims/colebrook-haaland.json",
+   "page": "https://stoodfast.com/claims/colebrook-haaland.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+  }
+ ],
+ "sources": [
+  "S. E. Haaland, Simple and explicit formulas for the friction factor in turbulent pipe flow, J. Fluids Eng. 105, 89 (1983)",
+  "C. F. Colebrook, Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civ. Eng. 11, 133 (1939)"
+ ],
+ "date_modified": "2026-12-12",
+ "identifier": {
+  "id": "haaland-friction-factor",
+  "permanent_url": "https://stoodfast.com/formulas/haaland-friction-factor.html",
+  "json": "https://stoodfast.com/formulas/haaland-friction-factor.json",
+  "fingerprint": "nff1:b16ecd575759187456379dc103a5813e0e51f52b95ce7e3ae47146771bcd134e",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "16fd500465605b4c",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "f": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "Re": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "eps_D": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "log": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Haaland equation for the Darcy friction factor.\" Stoodfast formula library, formula haaland-friction-factor, record version 16fd500465605b4c, 2026-12-12. https://stoodfast.com/formulas/haaland-friction-factor.html",
+  "bibtex": "https://stoodfast.com/formulas/haaland-friction-factor.bib",
+  "csl_json": "https://stoodfast.com/formulas/haaland-friction-factor.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "f",
+  "unit": "1",
+  "meaning": "Darcy friction factor in the Weisbach pressure drop"
+ }
+}

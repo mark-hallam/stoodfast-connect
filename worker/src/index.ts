@@ -16,6 +16,8 @@ interface Env {
   CACHE_TTL_SECONDS?: string;
   EVAL_TIME_LIMIT_MS?: string;
   EVAL_MAX_STEPS?: string;
+  /** "false" only under `wrangler dev`, which hands the Worker an http address. */
+  REQUIRE_HTTPS?: string;
 }
 
 let handler: ((request: Request) => Promise<Response>) | undefined;
@@ -24,7 +26,7 @@ let handlerKey = "";
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const ttl = Math.max(60, Math.min(Number(env.CACHE_TTL_SECONDS ?? "600") || 600, 86_400));
-    const key = `${env.STOODFAST_BASE_URL ?? ""}|${ttl}|${env.EVAL_TIME_LIMIT_MS ?? ""}|${env.EVAL_MAX_STEPS ?? ""}`;
+    const key = `${env.STOODFAST_BASE_URL ?? ""}|${ttl}|${env.EVAL_TIME_LIMIT_MS ?? ""}|${env.EVAL_MAX_STEPS ?? ""}|${env.REQUIRE_HTTPS ?? ""}`;
     if (!handler || handlerKey !== key) {
       // One handler per isolate: its in-memory cache and search index are reused across requests.
       handler = createHandler({
@@ -33,6 +35,7 @@ export default {
         evalTimeLimitMs: Math.max(10, Math.min(Number(env.EVAL_TIME_LIMIT_MS ?? "2000") || 2000, 20_000)),
         evalMaxSteps: Math.max(100, Math.min(Number(env.EVAL_MAX_STEPS ?? "5000") || 5000, 1_000_000_000)),
         openapi,
+        requireHttps: env.REQUIRE_HTTPS !== "false",
         // Subrequests to the site go through Cloudflare's edge cache as well.
         fetch: (input, init) => fetch(input, { ...init, cf: { cacheTtl: ttl, cacheEverything: true } } as RequestInit),
       });

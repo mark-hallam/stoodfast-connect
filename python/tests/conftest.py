@@ -3,6 +3,7 @@ HTTP server that serves spec/fixtures/site as if it were stoodfast.com."""
 from __future__ import annotations
 
 import hashlib
+import os
 import http.server
 import shutil
 import threading
@@ -84,14 +85,50 @@ def site(tmp_path):
     s.close()
 
 
+def _updated_cache(folder: Path, overlay: Path = None) -> Path:
+    """A cache filled by one `update` from a served copy of the fixture site (with an overlay laid over it, if given)."""
+    root = folder / "site"
+    # STOODFAST_TEST_SITE: a whole build of the site to serve in place of the fixture cut, to run the conformance
+    # cases against it (python -m pytest python/tests/test_conformance.py)
+    shutil.copytree(os.environ.get("STOODFAST_TEST_SITE") or FIXTURES / "site", root)
+    if overlay is not None and not os.environ.get("STOODFAST_TEST_SITE"):     # a whole build is served as it is
+        shutil.copytree(overlay, root, dirs_exist_ok=True)
+    server = _Site(root)
+    try:
+        Store(mode="live", base_url=server.url, cache_dir=folder / "cache", snapshot=None).update()
+    finally:
+        server.close()
+    return folder / "cache"
+
+
+@pytest.fixture(scope="session")
+def _fixture_cache(tmp_path_factory):
+    return _updated_cache(tmp_path_factory.mktemp("fixture-site"))
+
+
+@pytest.fixture(scope="session")
+def _as_written_cache(tmp_path_factory):
+    return _updated_cache(tmp_path_factory.mktemp("fixture-site-as-written"), FIXTURES / "exact-as-written")
+
+
+def _library_over(cache: Path, tmp_path: Path) -> Library:
+    """A Library over its own copy of an updated cache: offline from here on, and citing the real site."""
+    own = tmp_path / "cache"
+    shutil.copytree(cache, own)
+    return Library(Store(mode="offline", base_url="https://stoodfast.com", cache_dir=own, snapshot=None))
+
+
 @pytest.fixture()
-def fixture_lib(site, tmp_path):
-    """A Library that has updated itself from the fixture site (so derived indexes exist)."""
-    store = Store(mode="live", base_url=site.url, cache_dir=tmp_path / "cache", snapshot=None)
-    store.update()
-    store.mode = "offline"                            # from here on: the cache only, never the network
-    store.base_url = "https://stoodfast.com"          # citations name the real site, as in production
-    return Library(store)
+def as_written_lib(_as_written_cache, tmp_path):
+    """The same, from the fixture site with the status wording "exact as written" (spec/fixtures/exact-as-written)."""
+    return _library_over(_as_written_cache, tmp_path)
+
+
+@pytest.fixture()
+def fixture_lib(_fixture_cache, tmp_path):
+    """A Library that has updated itself from the fixture site (so derived indexes exist). The update runs once per
+    session; each test gets its own copy of the result."""
+    return _library_over(_fixture_cache, tmp_path)
 
 
 @pytest.fixture(scope="session")

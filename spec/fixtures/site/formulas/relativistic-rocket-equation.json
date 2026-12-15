@@ -1,0 +1,397 @@
+{
+ "id": "relativistic-rocket-equation",
+ "title": "Relativistic rocket equation",
+ "computes": "the final speed of a rocket in free space, starting from rest, from its exhaust speed and its mass ratio, when special relativity is included",
+ "plain": "",
+ "fields": [
+  "mechanics",
+  "astrophysics"
+ ],
+ "exact_definition": {
+  "text": "v = c*tanh((u/c)*log(R))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/relativistic-rocket-equation.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Tsiolkovsky rocket equation (non-relativistic)",
+  "expression": "u*log(R)",
+  "source": "K. E. Tsiolkovsky, 'Exploration of Outer Space by Means of Reaction Devices' (Nauchnoe Obozrenie, 1903)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Mechanics/Rockets.lean",
+    "theorems": [
+     "Stoodfast.Fields.Mechanics.photon_rocket",
+     "Stoodfast.Fields.Mechanics.relativistic_rocket_tsiolkovsky",
+     "Stoodfast.Fields.Mechanics.tendsto_mul_tanh_div"
+    ],
+    "kind": "limits",
+    "proved": "Photon rocket (u = c): c*tanh(log R) = c*(R^2 - 1)/(R^2 + 1) exactly; Tsiolkovsky limit c*tanh((u/c) log R) -> u log R as c -> infinity.",
+    "assumed": "The spec formula c*tanh((u/c)*log(R)).",
+    "not_proved": "Its derivation from momentum-energy conservation."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "classical rocket equation",
+   "what": "delta v = u ln(m0/m1), from conservation of momentum",
+   "source": "Tsiolkovsky, 1903"
+  },
+  {
+   "stage": "relativistic generalisation",
+   "what": "the rapidity gained is (u/c) ln(m0/m1), so v = c tanh((u/c) ln(m0/m1)); also covers the photon rocket, where u = c",
+   "source": "J. Ackeret, 'Zur Theorie der Raketen', Helv. Phys. Acta 19, 103 (1946)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "correct",
+  "reference": "J. Ackeret, “Zur Theorie der Raketen,” Helvetica Physica Acta 19, 103 (1946). For constant exhaust speed u measured in the instantaneous rocket rest frame, rapidity changes by dφ = (u/c) dm/m; integrating from initial to final rest mass gives φ = (u/c) ln(m0/m1), hence v = c tanh(φ). This yields the Tsiolkovsky limit for u/c ≪ 1 and the photon-rocket mass-ratio relation at u = c."
+ },
+ "published_values": [
+  {
+   "at": {
+    "u": 299792458,
+    "R": 2
+   },
+   "value": 179875474.8,
+   "tolerance": 1e-09,
+   "source": "Photon-rocket result m0/m1 = sqrt((1+beta)/(1-beta)) (Ackeret 1946). A mass ratio of 2 gives beta = 3/5, so v = 0.6c = 179875474.8 m/s exactly. The page in Ackeret's paper for this exact case: to trace"
+  }
+ ],
+ "defined_for": "the final speed of a rocket in free space, starting from rest, from its exhaust speed and its mass ratio, when special relativity is included",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "tsiolkovsky-gravity-loss",
+   "to_title": "Rocket velocity change with gravity loss",
+   "kind": "formula",
+   "note": "when u is much less than c, tanh(x) is close to x, so v = u ln(m0/m1): this is the Tsiolkovsky equation, which tsiolkovsky-gravity-loss builds on"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "relativistic-velocity-addition",
+   "to_title": "Relativistic addition of collinear velocities",
+   "kind": "formula",
+   "note": "each small burn adds rapidity d(phi) = (u/c) dm/m, and rapidities add, so the velocities combine by relativistic velocity addition"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "relativistic-doppler-shift",
+   "to_title": "Relativistic Doppler shift of light at any angle",
+   "kind": "formula",
+   "note": "the longitudinal factor sqrt((1 + beta)/(1 - beta)) equals exp(rapidity), the quantity the rocket equation is linear in"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/relativistic-rocket-equation.html",
+ "json": "https://stoodfast.com/formulas/relativistic-rocket-equation.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:7a142fcc39222963f78a31621f078e28e8f8cba35f2e807bc978fe5dc2618f99",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "c*tanh(u*log(R)/c)"
+   },
+   "latex": {
+    "target": "c \\tanh\\left(\\frac{u \\ln\\left(R\\right)}{c}\\right)"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mrow><mi>c</mi><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">tanh</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>u</mi><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mi>R</mi></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mi>c</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(R, c, u):\n    return (c * mp.tanh((u * mp.power(c, mp.mpf(-1)) * mp.log(R))))\n"
+   },
+   "symbols": {
+    "u": {
+     "unit": "m/s",
+     "meaning": "exhaust speed relative to the rocket (u = c for a photon rocket)",
+     "range": [
+      1000.0,
+      299792458
+     ]
+    },
+    "R": {
+     "unit": "1",
+     "meaning": "mass ratio m0/m1: rest mass at the start over rest mass at burnout",
+     "range": [
+      1.01,
+      1000
+     ]
+    }
+   },
+   "constants": [
+    "c"
+   ],
+   "functions": {
+    "log": "log(x): the natural logarithm",
+    "tanh": "tanh"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.6546575070895623e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "u": "1000.0",
+      "R": "1.01"
+     },
+     "value": "9.95033085316808798821791698371"
+    },
+    {
+     "at": {
+      "u": "1942.0201028754223",
+      "R": "10.066556046521125"
+     },
+     "value": "4484.54903387262164324743889627"
+    },
+    {
+     "at": {
+      "u": "3771.4420799722657",
+      "R": "100.33222835420892"
+     },
+     "value": "17380.6416375592029470875607176"
+    },
+    {
+     "at": {
+      "u": "7324.216336136428",
+      "R": "1000.0"
+     },
+     "value": "50593.8935800325292140927285162"
+    },
+    {
+     "at": {
+      "u": "14223.775362585528",
+      "R": "1.01"
+     },
+     "value": "141.531270838856419704502774523"
+    },
+    {
+     "at": {
+      "u": "27622.857692925216",
+      "R": "10.066556046521125"
+     },
+     "value": "63787.2171024786030659332261239"
+    },
+    {
+     "at": {
+      "u": "53644.14493852772",
+      "R": "100.33222835420892"
+     },
+     "value": "247218.286549653274059761041047"
+    },
+    {
+     "at": {
+      "u": "104178.00787218376",
+      "R": "1000.0"
+     },
+     "value": "719634.801618835516141002172985"
+    },
+    {
+     "at": {
+      "u": "202315.78556529508",
+      "R": "1.01"
+     },
+     "value": "2013.10900316303736366499676212"
+    },
+    {
+     "at": {
+      "u": "392901.3226968358",
+      "R": "10.066556046521125"
+     },
+     "value": "907292.290751370798007095566437"
+    },
+    {
+     "at": {
+      "u": "763022.2671235978",
+      "R": "100.33222835420892"
+     },
+     "value": "3516216.92030691611870023863681"
+    },
+    {
+     "at": {
+      "u": "1481804.5816956088",
+      "R": "1000.0"
+     },
+     "value": "10231967.6768043114843350332394"
+    },
+    {
+     "at": {
+      "u": "2877694.286185775",
+      "R": "1.01"
+     },
+     "value": "28634.0101547467727994927272159"
+    },
+    {
+     "at": {
+      "u": "5588540.153702519",
+      "R": "10.066556046521125"
+     },
+     "value": "12897195.7637783052953050519316"
+    },
+    {
+     "at": {
+      "u": "10853057.324216783",
+      "R": "100.33222835420892"
+     },
+     "value": "49557228.0545780491120738675077"
+    },
+    {
+     "at": {
+      "u": "21076855.501288354",
+      "R": "1000.0"
+     },
+     "value": "135133216.209291708094855184305"
+    },
+    {
+     "at": {
+      "u": "40931677.08890238",
+      "R": "1.01"
+     },
+     "value": "407283.478840121817769303606375"
+    },
+    {
+     "at": {
+      "u": "79490139.75105368",
+      "R": "10.066556046521125"
+     },
+     "value": "163607993.171381823294365768153"
+    },
+    {
+     "at": {
+      "u": "154371449.37692308",
+      "R": "100.33222835420892"
+     },
+     "value": "294629477.90274963820426897224"
+    },
+    {
+     "at": {
+      "u": "299792458.0",
+      "R": "1000.0"
+     },
+     "value": "299791858.415683584316415683584"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/relativistic-rocket-equation.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "u from 1000 to 2.99792e+08; R from 1.01 to 1000",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/relativistic-rocket-equation.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "J. Ackeret, Zur Theorie der Raketen, Helvetica Physica Acta 19, 103 (1946)",
+  "K. E. Tsiolkovsky, Nauchnoe Obozrenie (1903)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "relativistic-rocket-equation",
+  "permanent_url": "https://stoodfast.com/formulas/relativistic-rocket-equation.html",
+  "json": "https://stoodfast.com/formulas/relativistic-rocket-equation.json",
+  "fingerprint": "nff1:7a142fcc39222963f78a31621f078e28e8f8cba35f2e807bc978fe5dc2618f99",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "6ada215c46e7eb8b",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "v": {
+    "role": "output",
+    "unit": "m/s",
+    "ucum": "m.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC"
+   },
+   "u": {
+    "role": "input",
+    "unit": "m/s",
+    "ucum": "m.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC"
+   },
+   "R": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {
+   "c": {
+    "name": "speed of light in vacuum",
+    "codata_name": "speed of light in vacuum",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+    "wikidata": "http://www.wikidata.org/entity/Q2111",
+    "wikipedia": "https://en.wikipedia.org/wiki/Speed_of_light"
+   }
+  },
+  "functions": {
+   "log": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   },
+   "tanh": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Relativistic rocket equation.\" Stoodfast formula library, formula relativistic-rocket-equation, record version 6ada215c46e7eb8b, 2026-12-10. https://stoodfast.com/formulas/relativistic-rocket-equation.html",
+  "bibtex": "https://stoodfast.com/formulas/relativistic-rocket-equation.bib",
+  "csl_json": "https://stoodfast.com/formulas/relativistic-rocket-equation.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "v",
+  "unit": "m/s",
+  "meaning": "final speed of the rocket in the frame where it started at rest"
+ }
+}

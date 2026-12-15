@@ -1,0 +1,385 @@
+{
+ "id": "capstan-belt-friction",
+ "title": "Capstan (belt friction) equation",
+ "computes": "the limiting ratio of the high-side to low-side tension for a flexible rope or belt sliding at impending motion around a rough drum",
+ "plain": "",
+ "fields": [
+  "mechanics"
+ ],
+ "exact_definition": {
+  "text": "ratio = exp(mu*theta)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/capstan-belt-friction.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Euler-Eytelwein capstan relation",
+  "expression": "exp(mu*theta)",
+  "source": "Shigley, Mechanical Engineering Design, section on belt friction",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "solves-model",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Mechanics/Drag.lean",
+    "theorems": [
+     "Stoodfast.Fields.Mechanics.capstan",
+     "Stoodfast.Fields.Mechanics.capstan_small",
+     "Stoodfast.Fields.Mechanics.capstan_frictionless"
+    ],
+    "kind": "solves-model",
+    "proved": "If dT/dtheta = mu T on [0, theta] then T(theta)/T(0) = exp(mu*theta) (unique solution, Gronwall). Limits: exp(x) = 1 + x + o(x) and exp(mu theta) -> 1 as mu -> 0.",
+    "assumed": "Euler-Eytelwein element balance at impending slip.",
+    "not_proved": "The element balance itself."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "differential force balance",
+   "what": "For an element of flexible belt subtending dtheta at impending slip, the tension change satisfies dT/T = mu*dtheta; integration over the wrap gives T2/T1 = exp(mu*theta).",
+   "source": "Eytelwein, 1808; Shigley, Mechanical Engineering Design, section on belt friction"
+  }
+ ],
+ "checked": {
+  "author": "codex-cli (gpt-6-luna)",
+  "reviewer": "claude-cli (claude-opus-5-5)",
+  "review": "minor issues",
+  "reference": "Euler–Eytelwein capstan equation: T_load/T_hold = exp(μθ) at impending slip, with μ the Coulomb friction coefficient and θ the wrap angle in radians. Valid for a flexible, inextensible rope with no bending stiffness and negligible centrifugal effects. See Hibbeler, Engineering Mechanics: Statics, §8.5 (Frictional forces on flat belts); Beer & Johnston, Vector Mechanics for Engineers: Statics, §8.10 (Belt friction); Budynas & Nisbett, Shigley's Mechanical Engineering Design, ch. 17 (flat belts, with the centrifugal term)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "mu": 0.3,
+    "theta": 6.283185307179586
+   },
+   "value": 6.586,
+   "tolerance": 0.001,
+   "source": "Machinery's Handbook, 31st ed., capstan equation example for a full turn with coefficient of friction 0.3"
+  }
+ ],
+ "defined_for": "the limiting ratio of the high-side to low-side tension for a flexible rope or belt sliding at impending motion around a rough drum",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "critical-taper-coulomb-wedge",
+   "to_title": "Critical taper of a Coulomb accretionary wedge",
+   "kind": "formula",
+   "note": "sliding on a frictional base resisted by internal strength; a weak link, kept only as a cross-reference"
+  },
+  {
+   "type": "related use",
+   "direction": "in",
+   "to": "archimedean-spiral-roll-length",
+   "to_title": "Length of material on a roll",
+   "kind": "formula",
+   "note": "both describe flexible strip wrapped around a cylinder"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "bolt-torque-preload",
+   "to_title": "Bolt tightening torque for a given preload",
+   "kind": "formula",
+   "note": "Coulomb friction on a curved contact sets how much input moment is needed to hold or move a load"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "elastic-catenary-cable",
+   "to_title": "Sag of a cable that stretches under its own weight",
+   "kind": "formula",
+   "note": "the tension of a flexible line, set by the balance of forces along its length"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/capstan-belt-friction.html",
+ "json": "https://stoodfast.com/formulas/capstan-belt-friction.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:3caebbd10a5994ecba475f711e63714ed135babe62587bde49d76c09ee5321d3",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "exp(mu*theta)"
+   },
+   "latex": {
+    "target": "\\mathrm{e}^{\\mu \\theta}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>ratio</mi><mo>=</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mi>&mu;</mi><mo>&#x2062;</mo><mi>&theta;</mi></mrow></msup></mrow></math>"
+   },
+   "python": {
+    "target": "def f(mu, theta):\n    return mp.exp((mu * theta))\n"
+   },
+   "symbols": {
+    "mu": {
+     "unit": "1",
+     "meaning": "coefficient of friction at the rope-drum contact",
+     "range": [
+      0.01,
+      2
+     ]
+    },
+    "theta": {
+     "unit": "1",
+     "meaning": "wrap angle in radians",
+     "range": [
+      0.01,
+      12.56
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "exp": "exp"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "mu": "0.01",
+      "theta": "0.01"
+     },
+     "value": "1.00010000500016667083758042075"
+    },
+    {
+     "at": {
+      "mu": "0.11473684210526315",
+      "theta": "4.193333333333333"
+     },
+     "value": "1.61790131459646056278056756364"
+    },
+    {
+     "at": {
+      "mu": "0.21947368421052632",
+      "theta": "8.376666666666667"
+     },
+     "value": "6.28683581925068941739839811085"
+    },
+    {
+     "at": {
+      "mu": "0.3242105263157895",
+      "theta": "12.56"
+     },
+     "value": "58.679134901897073079150105212"
+    },
+    {
+     "at": {
+      "mu": "0.42894736842105263",
+      "theta": "0.01"
+     },
+     "value": "1.00429868664466134337828900939"
+    },
+    {
+     "at": {
+      "mu": "0.5336842105263158",
+      "theta": "4.193333333333333"
+     },
+     "value": "9.37377399533299321815293341532"
+    },
+    {
+     "at": {
+      "mu": "0.638421052631579",
+      "theta": "8.376666666666667"
+     },
+     "value": "210.153948634984343548094759312"
+    },
+    {
+     "at": {
+      "mu": "0.7431578947368421",
+      "theta": "12.56"
+     },
+     "value": "11317.0210375167369905700576559"
+    },
+    {
+     "at": {
+      "mu": "0.8478947368421053",
+      "theta": "0.01"
+     },
+     "value": "1.00851499545390321883732113136"
+    },
+    {
+     "at": {
+      "mu": "0.9526315789473684",
+      "theta": "4.193333333333333"
+     },
+     "value": "54.3096405960317507238542103866"
+    },
+    {
+     "at": {
+      "mu": "1.0573684210526315",
+      "theta": "8.376666666666667"
+     },
+     "value": "7024.9459977371323499321604357"
+    },
+    {
+     "at": {
+      "mu": "1.1621052631578948",
+      "theta": "12.56"
+     },
+     "value": "2182632.12942247704303845137076"
+    },
+    {
+     "at": {
+      "mu": "1.266842105263158",
+      "theta": "0.01"
+     },
+     "value": "1.0127490054313446517257034819"
+    },
+    {
+     "at": {
+      "mu": "1.371578947368421",
+      "theta": "4.193333333333333"
+     },
+     "value": "314.658435667283319316528346602"
+    },
+    {
+     "at": {
+      "mu": "1.4763157894736842",
+      "theta": "8.376666666666667"
+     },
+     "value": "234827.214009852631303109402841"
+    },
+    {
+     "at": {
+      "mu": "1.5810526315789473",
+      "theta": "12.56"
+     },
+     "value": "420948498.425042759224574085407"
+    },
+    {
+     "at": {
+      "mu": "1.6857894736842105",
+      "theta": "0.01"
+     },
+     "value": "1.01700079089112385885507563062"
+    },
+    {
+     "at": {
+      "mu": "1.7905263157894737",
+      "theta": "4.193333333333333"
+     },
+     "value": "1823.06364118742285379231555346"
+    },
+    {
+     "at": {
+      "mu": "1.8952631578947368",
+      "theta": "8.376666666666667"
+     },
+     "value": "7849714.49707825374737477002912"
+    },
+    {
+     "at": {
+      "mu": "2.0",
+      "theta": "12.56"
+     },
+     "value": "81185297301.1925255061467565932"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/capstan-belt-friction.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "mu from 0.01 to 2; theta from 0.01 to 12.56",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/capstan-belt-friction.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "F. Eytelwein, Handbuch der Mechanik fester Körper und des Maschinenbaues, 1808",
+  "R. G. Budynas and J. K. Nisbett, Shigley's Mechanical Engineering Design, section on belt friction",
+  "Machinery's Handbook, 31st ed., Industrial Press, capstan equation"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "capstan-belt-friction",
+  "permanent_url": "https://stoodfast.com/formulas/capstan-belt-friction.html",
+  "json": "https://stoodfast.com/formulas/capstan-belt-friction.json",
+  "fingerprint": "nff1:3caebbd10a5994ecba475f711e63714ed135babe62587bde49d76c09ee5321d3",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "68d32a5a8f2a0164",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "ratio": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "mu": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "theta": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Capstan (belt friction) equation.\" Stoodfast formula library, formula capstan-belt-friction, record version 68d32a5a8f2a0164, 2026-12-10. https://stoodfast.com/formulas/capstan-belt-friction.html",
+  "bibtex": "https://stoodfast.com/formulas/capstan-belt-friction.bib",
+  "csl_json": "https://stoodfast.com/formulas/capstan-belt-friction.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "ratio",
+  "unit": "1",
+  "meaning": "high-side tension divided by low-side tension, T2/T1"
+ }
+}

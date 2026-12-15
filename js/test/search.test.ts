@@ -58,7 +58,7 @@ test("without any index files, search still works from the catalogue, and says w
   assert.deepEqual((await lib.run("search_formulas", { query: "of the" }) as any).data.results, []);
   await lib.run("search_formulas", { query: "kepler" });
   assert.equal(site.requests.filter((p) => p === "formulas/catalog.json").length, 1);        // the index is built once
-  const status: any = await lib.run("search_formulas", { status: "proven", limit: 50 });
+  const status: any = await lib.run("search_formulas", { status: "proven", limit: 15 });
   assert.ok(ids(status).includes("hall-factor") && status.data.results.every((h: any) => h.accuracy.status === "proven"));
 });
 
@@ -163,9 +163,14 @@ test("search through the site's index files: small fetches only, the record's ow
   assert.ok(cold.site.requests.length <= 40, `words + symbol + status, cold: ${cold.site.requests.length} fetches`);
   const fieldAndStatus = await run({ field: "fluids", status: "exact", limit: 3 });
   assert.ok(fieldAndStatus.r.data.results.every((h: any) => h.accuracy.status === "exact" && h.fields.includes("fluids")));
-  const big = await run({ query: "friction", limit: 50 });
-  assert.ok(big.r.data.results.length <= 15);
-  assert.match(big.r.data.limit_note, /at most 15/);
+  assert.equal((await run({ query: "friction", limit: 50 })).r.error.code, "invalid_input");     // the schema states the real maximum
+  const big = await run({ query: "friction", limit: 10 });
+  assert.equal(big.r.data.results.length, 10);
+  assert.ok(big.r.data.more === true && big.r.data.next_offset === 10 && big.r.data.total > 15);     // never a silent cut
+  const pageOne = await run({ query: "friction", limit: 5 }), pageTwo = await run({ query: "friction", limit: 5, offset: pageOne.r.data.next_offset });
+  assert.deepEqual([...pageOne.r.data.results, ...pageTwo.r.data.results].map((h: any) => h.id), big.r.data.results.slice(0, 10).map((h: any) => h.id));
+  const narrow = await run({ status: "exact" });
+  assert.ok(narrow.r.data.results.length <= 8 && narrow.r.data.more === true && /at most 8/.test(narrow.r.data.limit_note));
   assert.equal((await run({ field: "no such field" })).r.data.count, 0);
   const symbol = await run({ query: "r_H" });
   assert.equal(symbol.r.data.results[0].matched_symbol, "r_H");

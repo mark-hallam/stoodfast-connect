@@ -31,7 +31,7 @@ The formulas of science and engineering in exact form, each with a stated accura
 the same expression as text, LaTeX, MathML and Python, symbols with units and ranges, test values to 30 digits,
 the accuracy with its status and evidence, Lean proof links, provenance and licence.
 
-- **Version:** 2026.12.14 (site build 2026-12-14T20:07:37+00:00; retrieved 2026-12-15)
+- **Version:** 2026.12.15 (site build 2026-12-15T02:50:33+00:00; retrieved 2026-12-15)
 - **Formulas:** 1413
 - **Audited published claims:** 142
 - **Relationships:** 4676
@@ -47,7 +47,7 @@ Every row has `accuracy_status`, one of:
 | --- | --- |
 | `proven` | A worst-case error bound proved by interval (ball) arithmetic over the whole stated range. |
 | `measured` | The largest error observed on a test grid against the exact definition, or agreement with measurements within their uncertainty. An observation, not a proof. |
-| `exact` | An exact definition or exact closed form of the stated model: no approximation error inside the model's assumptions. |
+| `exact` | Shown as "exact as written": the entry's formula is evaluated exactly as it is written, with no approximation error inside its own stated model. It says nothing about how well the model matches nature or another entry (see `accuracy_status_note`). |
 | `machine-checked` | A result reported by a lab whose formal proof Stoodfast compiled and checked itself. |
 | `reported` | Reported by its authors or a lab and not independently confirmed by Stoodfast. |
 | `unknown` | The record states no accuracy. |
@@ -57,13 +57,13 @@ repeated as it stands. Never read a `measured` or `reported` figure as proven.
 
 Rows by status in this version:
 
-| Status | Rows |
-| --- | --- |
-| exact | 1383 |
-| measured | 10 |
-| proven | 7 |
-| reported | 7 |
-| machine-checked | 6 |
+| Code in `accuracy_status` | Shown as | Rows |
+| --- | --- | --- |
+| `exact` | exact as written | 1383 |
+| `measured` | measured | 10 |
+| `proven` | proven | 7 |
+| `reported` | reported by a lab | 7 |
+| `machine-checked` | machine-checked by Stoodfast | 6 |
 
 ## Files
 
@@ -89,6 +89,9 @@ definition, and has no error figure);
 `most_exact_fingerprint`, `tuned_numbers`; `formula_in_use_name`, `formula_in_use_expression`;
 `accuracy_status`, `accuracy_status_label`, `accuracy_kind`, `accuracy_value`, `accuracy_text`, `accuracy_quote`,
 `accuracy_range_json`, `accuracy_method`, `accuracy_evidence_url`;
+`accuracy_status_note` (on a record that is exact as written but approximates another entry: the sentence that goes with
+its status; read it with `accuracy_text`, never the bare word "exact"), `approximation_of_json` (what it approximates, and
+the audits that say by how much), `audits_of_this_formula` (ids of the audits of this formula itself);
 `lean_kind`, `lean_repository`, `lean_commit`, `lean_proved`; `review_author`, `review_reviewer`, `review_verdict`;
 `provenance_claim_status`, `provenance_lab`, `provenance_source`, `primary_reference`; `related_count`;
 `audited_claims` (ids of the audits the site links to this formula), `record_version`, `date_modified`;
@@ -97,7 +100,8 @@ definition, and has no error figure);
 ## Columns of `claims`
 
 `id`, `name`, `kind` (`proven error bound` or `certified constant`), `formula`, `exact_reference`, `citation`,
-`library_formula`, `area`;
+`library_formula` (the entry the formula was audited against), `audited_formula_record` (the library entry of the
+audited formula itself, when it has one), `area`;
 `label` (the site's label for the audit: `holds`, `holds only to rounding`, `too optimistic`, ...; empty for a
 certified constant, which quotes and bounds no error) and `label_rule` (where the one labelling rule is published);
 `error_kind`: `relative` (a fraction of the exact value, printed as a percent) or `absolute` (approximation minus
@@ -137,11 +141,11 @@ Where a row's `license` column differs, that value governs that row.
 ## Citation
 
 ```bibtex
-@misc{stoodfast_formulas_2026_12_14,
+@misc{stoodfast_formulas_2026_12_15,
   title        = {Stoodfast formulas},
   author       = {Hallam, Mark},
   year         = {2026},
-  version      = {2026.12.14},
+  version      = {2026.12.15},
   howpublished = {Dataset},
   url          = {https://stoodfast.com}
 }

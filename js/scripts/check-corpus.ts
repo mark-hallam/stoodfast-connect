@@ -2,6 +2,7 @@
 // record's own test values. Usage:
 //   unzip -q ../python/src/stoodfast/data/snapshot.zip -d /tmp/stoodfast-site
 //   node scripts/check-corpus.ts /tmp/stoodfast-site
+//   node scripts/check-corpus.ts /tmp/stoodfast-site 2000 --all-points     every test point of every form
 // Prints a JSON summary: how many forms are reproduced, and why the others are not answered.
 import { readFile } from "node:fs/promises";
 import { Library } from "../src/actions.ts";
@@ -36,6 +37,50 @@ for (const id of Object.keys(catalog.formulas).sort()) {
       needs[fn] = (needs[fn] ?? 0) + 1;
     }
   }
+}
+// With --all-points: every test point of every form, not only the first. For each form: was a value returned at
+// every point, and if not, why not; and does every value returned agree with the record's value to the digits shown.
+if (process.argv.includes("--all-points")) {
+  const reasons: Record<string, number> = {}, formsByReason: Record<string, string[]> = {}, digitsShown: Record<string, number> = {};
+  const wrong: any[] = [];
+  let points = 0, answered = 0, formsAll = 0, formsSome = 0, formsNone = 0, partialChecks = 0;
+  for (const id of Object.keys(catalog.formulas).sort()) {
+    let record: any;
+    try { record = JSON.parse(await readFile(`${dir}/formulas/${id}.json`, "utf8")); } catch { continue; }
+    for (const [form, part] of [["exact", "exact_definition"], ["most_exact", "most_exact_formula"]]) {
+      const p = record.pure?.[part];
+      if (!p?.python?.target || !p.test_values?.length) continue;
+      const why = new Set<string>();
+      let good = 0;
+      for (const t of p.test_values) {
+        points++;
+        const r: any = await lib.run("evaluate_formula", { id, form, inputs: t.at, digits: 15 });
+        if (r.ok) {
+          good++; answered++;
+          digitsShown[r.data.digits] = (digitsShown[r.data.digits] ?? 0) + 1;
+          if (r.data.self_check.complete === false) partialChecks++;
+          const want = Number(t.value), got = Number(r.data.value);
+          const diff = Math.abs(got - want) / Math.max(Math.abs(want), Math.abs(got), Number.MIN_VALUE);
+          // agreement to the digits shown, less one for the rounding of the last digit
+          if (!Number.isFinite(want) || !(diff <= 10 ** -(r.data.digits - 1))) wrong.push({ id, form, at: t.at, shown: r.data.value, digits: r.data.digits, record: String(t.value).slice(0, 40) });
+        } else {
+          const reason = r.error.code === "needs_mpmath" ? (r.error.details?.reason ?? (/mp\.(\w+)/.test(r.error.message) ? "a function double precision lacks here" : "self-check out of range"))
+            : r.error.code === "refused" ? "does not reproduce the test values" : r.error.code;
+          why.add(reason);
+          reasons[reason] = (reasons[reason] ?? 0) + 1;
+        }
+      }
+      if (good === p.test_values.length) formsAll++; else if (good) formsSome++; else formsNone++;
+      for (const reason of why) (formsByReason[reason] ??= []).push(`${id}/${form}`);
+    }
+  }
+  console.log(JSON.stringify({ mode: "every test point", forms, points, points_answered: answered, forms_answered_at_every_point: formsAll,
+    forms_refused_at_some_points: formsSome, forms_refused_at_every_point: formsNone,
+    refused_points_by_reason: reasons, forms_refused_somewhere_by_reason: Object.fromEntries(Object.entries(formsByReason).map(([k, v]) => [k, v.length])),
+    forms_refused_for_range_or_precision: Object.fromEntries(Object.entries(formsByReason).filter(([k]) => /flow|number|precision|range/.test(k)).map(([k, v]) => [k, v])),
+    digits_shown: digitsShown, answers_with_a_partial_self_check: partialChecks,
+    values_that_disagree_with_the_record_at_the_digits_shown: wrong.length, disagreements: wrong.slice(0, 40), seconds: (Date.now() - started) / 1000 }, null, 1));
+  process.exit(0);
 }
 const ok = (outcomes.ok ?? 0) + (outcomes.ok_reduced_digits ?? 0);
 stepCounts.sort((a, b) => a - b);

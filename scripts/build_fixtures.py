@@ -17,6 +17,7 @@ only); spec/fixtures/README.md says which.
 from __future__ import annotations
 
 import hashlib
+import argparse
 import json
 import shutil
 import subprocess
@@ -35,7 +36,47 @@ PURE = ("hall-factor", "kepler")                     # carry constant_values for
 KEEP_CLAIMS = ("colebrook-swamee-jain", "colebrook-haaland", "voigt-olivero-longbothum", "cooper-jacob")   # in the cut published-claims.json
 
 
+AS_WRITTEN = ROOT / "spec" / "fixtures" / "exact-as-written"
+# records and audits of the coming site release that the second set of tests reads
+NEXT_RECORDS = ("ackeret-supersonic-airfoil-lift", "kepler", "haaland-friction-factor", "blackbody", "cooper-jacob-drawdown",
+                "thomsen-weak-anisotropy-velocity")
+NEXT_OTHER = ("claims/cooper-jacob.json", "formulas/lookup.json")
+
+
+def write_as_written(site: Path, next_site: Path) -> int:
+    """The files of a build of the site that says "exact as written" (a formula's accuracy status, and every
+    accuracy text that was the bare word "exact"), as an overlay on the cut of the live site: the catalogue (cut to
+    the same formulas), the title and field lists, and a few records and audits. Taken byte for byte from that
+    build, so both wordings are tested against real files. Once the live site carries the wording, the cut itself
+    does, and this overlay is only the difference that is left."""
+    if AS_WRITTEN.exists():
+        shutil.rmtree(AS_WRITTEN)
+    written = 0
+
+    def put(path: str, data: bytes) -> None:
+        nonlocal written
+        target = AS_WRITTEN / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        written += 1
+    keep = set(json.loads((site / "formulas/catalog.json").read_text(encoding="utf-8"))["formulas"]) | set(NEXT_RECORDS)
+    catalog = json.loads((next_site / "formulas/catalog.json").read_text(encoding="utf-8"))
+    catalog["formulas"] = {k: v for k, v in catalog["formulas"].items() if k in keep}
+    put("formulas/catalog.json", (json.dumps(catalog, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
+    for folder in ("alpha", "fields"):
+        for file in sorted((site / "formulas" / folder).glob("*.json")):
+            fresh = next_site / "formulas" / folder / file.name
+            if fresh.is_file() and fresh.read_bytes() != file.read_bytes():
+                put(f"formulas/{folder}/{file.name}", fresh.read_bytes())
+    for path in [f"formulas/{fid}.json" for fid in NEXT_RECORDS] + list(NEXT_OTHER):
+        put(path, (next_site / path).read_bytes())
+    return written
+
+
 def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--next-site", help="a build folder of the site's coming release: rewrites spec/fixtures/exact-as-written from it")
+    next_site = ap.parse_args().next_site
     recorded = json.loads(subprocess.run(["node", str(ROOT / "js/scripts/record-fixture-paths.ts")], check=True,
                                          capture_output=True, text=True, cwd=ROOT / "js").stdout)
     store = Store(mode="live", cache_dir=tempfile.mkdtemp(prefix="stoodfast-fixtures-"), snapshot=None)
@@ -59,6 +100,10 @@ def main() -> int:
                 split.update(f"claims/{c}.json" for c in (holder.get("claims") or {}))
     wanted = sorted(set(recorded["found"]) | split
                     | {"formulas/aliases.json", "formulas/lookup.json", "llms.txt", "stoodfast.json"})
+    # Built beside the old cut and swapped in only when complete: a run that stops half way (the site mid-publish,
+    # a file that does not match the manifest) leaves the fixtures as they were.
+    global OUT
+    final, OUT = OUT, OUT.with_name("site.building")
     if OUT.exists():
         shutil.rmtree(OUT)
 
@@ -117,7 +162,16 @@ def main() -> int:
         "  `published-claims.json` (four claims, without the prover runs).\n"
         "- **Reduced:** `formulas/pure/*.json` hold only the constant values of the real files.\n\n"
         "`overlay/` holds older-style flat index files in three different shapes, to test the tolerant reader.\n\n"
+        "`exact-as-written/` is laid over `site/` for a second set of tests: files of a build of the site whose status\n"
+        "wording is \"exact as written\" instead of the bare word \"exact\" (the catalogue, the title and field lists,\n"
+        "a few records and one audit), taken byte for byte from that build (`build_fixtures.py --next-site <folder>`).\n\n"
         "The data is licensed CC BY 4.0: Stoodfast (stoodfast.com), by Mark Hallam.\n", encoding="utf-8")
+    if final.exists():
+        shutil.rmtree(final)
+    OUT.rename(final)
+    OUT = final
+    if next_site:
+        write_as_written(OUT, Path(next_site))
     total = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
     print(json.dumps({"files": sum(1 for p in OUT.rglob("*") if p.is_file()), "records": len(ids), "bytes": total,
                       "verbatim": len(verbatim), "not_in_manifest": unverified, "site_release": manifest.get("release")}, indent=1))

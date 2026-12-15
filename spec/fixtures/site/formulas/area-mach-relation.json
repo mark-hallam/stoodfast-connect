@@ -1,0 +1,491 @@
+{
+ "id": "area-mach-relation",
+ "title": "Supersonic Mach number at a given nozzle area ratio",
+ "computes": "the Mach number on the supersonic branch of steady, quasi-one-dimensional isentropic flow of a calorically perfect gas, at a given ratio of local area to throat area A/A* in a converging-diverging nozzle, found by solving the area-Mach relation A/A* = (1/M)*[(2/(gam+1))*(1+(gam-1)/2*M^2)]^((gam+1)/(2*(gam-1))) implicitly for M > 1. The subsonic branch (M < 1) is the other root of the same equation (see in_use).",
+ "plain": "",
+ "fields": [
+  "fluids",
+  "thermodynamics"
+ ],
+ "exact_definition": {
+  "text": "M = exp(root(((gam+1)/(2*(gam-1)))*log(2/(gam+1)*(1+(gam-1)/2*exp(2*x))) - x - log(AR), x, ((gam-1)/2)*(log(AR) + ((gam+1)/(2*(gam-1)))*log((gam+1)/(gam-1)))))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/area-mach-relation.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "area-Mach relation, forward form (area ratio from Mach number)",
+  "expression": "(1/M)*((2/(gam+1))*(1 + (gam-1)/2*M**2))**((gam+1)/(2*(gam-1)))",
+  "source": "J. D. Anderson, Modern Compressible Flow, McGraw-Hill (quasi-one-dimensional flow chapter); A. H. Shapiro, The Dynamics and Thermodynamics of Compressible Fluid Flow, Vol. 1 (1953)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "solves-model",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Fluids/AreaMach.lean",
+    "theorems": [
+     "Stoodfast.Fields.Fluids.AreaMach.areaRatio_derived",
+     "Stoodfast.Fields.Fluids.AreaMach.areaMachLog_eq",
+     "Stoodfast.Fields.Fluids.AreaMach.areaMach_existsUnique",
+     "Stoodfast.Physics.Continuum.isentrope_eq",
+     "Stoodfast.Physics.Continuum.stagnationTemperature_ratio"
+    ],
+    "kind": "solves-model",
+    "proved": "A/A* = (1/M)(2/(gam+1)(1 + (gam-1)/2 M^2))^((gam+1)/(2(gam-1))) is derived from mass conservation between a station and the sonic station on one isentrope with equal stagnation temperature; the spec's root function satisfies F(ln M) = ln(A/A*(M)) - ln AR, and for AR > 1 it has exactly one root x > 0 (the supersonic Mach number M = e^x is well defined).",
+    "assumed": "Steady quasi-one-dimensional isentropic flow of a perfect gas, gam > 1.",
+    "not_proved": "The two stated limits (hypersonic exit, near-throat); the subsonic branch."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "device",
+   "what": "convergent-divergent steam nozzle that accelerates flow to supersonic speed",
+   "source": "G. de Laval, steam turbine nozzle, 1888 (patent; exact citation to trace)"
+  },
+  {
+   "stage": "experiment",
+   "what": "measurements of pressure along convergent-divergent steam nozzles, including shocks in the diverging part",
+   "source": "A. Stodola, Die Dampfturbinen (Springer, 1903)"
+  },
+  {
+   "stage": "exact derivation",
+   "what": "quasi-one-dimensional isentropic flow: mass conservation rho*u*A = const combined with isentropic relations gives A/A* as a function of M and gamma, with two roots for every A/A* > 1",
+   "source": "A. H. Shapiro, The Dynamics and Thermodynamics of Compressible Fluid Flow, Vol. 1 (Ronald Press, 1953); first derivation to trace"
+  },
+  {
+   "stage": "tables",
+   "what": "tabulated A/A* against M for gamma = 1.4, used to invert the relation by hand",
+   "source": "NACA Report 1135, Equations, Tables, and Charts for Compressible Flow (Ames Research Staff, 1953)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "minor issues",
+  "reference": "NACA Report 1135, Equations, Tables, and Charts for Compressible Flow (Ames Research Staff, 1953), isentropic-flow tables; the area–Mach relation is the standard quasi-one-dimensional isentropic perfect-gas relation."
+ },
+ "published_values": [
+  {
+   "at": {
+    "AR": 1.6875,
+    "gam": 1.4
+   },
+   "value": 2.0,
+   "tolerance": 0.0001,
+   "source": "NACA Report 1135 (Ames Research Staff, 1953), isentropic flow table for gamma = 1.4: A/A* = 1.6875 at M = 2.00"
+  },
+  {
+   "at": {
+    "AR": 4.2346,
+    "gam": 1.4
+   },
+   "value": 3.0,
+   "tolerance": 0.0001,
+   "source": "NACA Report 1135 (Ames Research Staff, 1953), isentropic flow table for gamma = 1.4: A/A* = 4.2346 at M = 3.00"
+  }
+ ],
+ "defined_for": "the Mach number on the supersonic branch of steady, quasi-one-dimensional isentropic flow of a calorically perfect gas, at a given ratio of local area to throat area A/A* in a converging-diverging nozzle, found by solving the area-Mach relation A/A* = (1/M)*[(2/(gam+1))*(1+(gam-1)/2*M^2)]^((gam+1)/(2*(gam-1))) implicitly for M > 1. The subsonic branch (M < 1) is the other root of the same equation (see in_use).",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "used by",
+   "direction": "in",
+   "to": "ideal-gas-sound-speed",
+   "to_title": "Speed of sound in an ideal gas",
+   "kind": "formula",
+   "note": "the Mach number is flow speed divided by this sound speed"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "bondi-accretion-rate",
+   "to_title": "Bondi spherical accretion rate",
+   "kind": "formula",
+   "note": "the sonic point plays the role of a nozzle throat: the flow passes Mach 1 where the effective area term is extremal"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "parker-solar-wind",
+   "to_title": "Parker isothermal solar wind, subsonic branch (Lambert W solution)",
+   "kind": "formula",
+   "note": "the sonic point of a gravity-accelerated wind plays the role of a de Laval nozzle throat; both have a transcendental Mach relation with a subsonic and a supersonic branch"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "isentropic-stagnation-pressure",
+   "to_title": "Isentropic stagnation pressure of a compressible gas",
+   "kind": "formula",
+   "note": "same isentropic perfect-gas relations; the factor (1+(gam-1)/2*M^2) appears in both, and the exit Mach number found here gives the exit pressure through p0/p"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "prandtl-meyer-expansion-angle",
+   "to_title": "Prandtl–Meyer expansion function",
+   "kind": "formula",
+   "note": "the supersonic exit Mach number of a nozzle is the starting Mach number for the Prandtl-Meyer turning of an under-expanded jet"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "kepler-equation-orbit-position",
+   "to_title": "Kepler equation for orbital position",
+   "kind": "formula",
+   "note": "both are transcendental equations with no closed-form inverse, solved by root-finding"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "critical-pressure-coefficient",
+   "to_title": "Critical pressure coefficient",
+   "kind": "formula",
+   "note": "the same isentropic factor (2 + (gam-1)M^2)/(gam+1) appears raised to a power"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "gas-tank-choked-blowdown-time",
+   "to_title": "Blowdown time of a gas tank through a choked orifice",
+   "kind": "formula",
+   "note": "the sonic-throat mass flux (2/(gam+1))**((gam+1)/(2*(gam-1))) is its M = 1 value"
+  },
+  {
+   "type": "used with",
+   "direction": "in",
+   "to": "normal-shock-pressure-ratio",
+   "to_title": "Pressure jump across a normal shock",
+   "kind": "formula",
+   "note": "nozzle flow with a standing normal shock joins two isentropic area-Mach branches through these jump conditions"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "rayleigh-flow-choking-temperature",
+   "to_title": "Rayleigh flow: stagnation-temperature ratio for heat addition in a duct",
+   "kind": "formula",
+   "note": "area change, friction and heat addition are the three classic one-dimensional routes to choking at M = 1"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "rayleigh-pitot-supersonic",
+   "to_title": "Flight Mach number from a supersonic Pitot reading",
+   "kind": "formula",
+   "note": "an exact compressible-flow relation in M and gam with no closed-form inverse, solved by root"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "sedov-taylor-blast-radius",
+   "to_title": "Radius of a strong spherical blast wave",
+   "kind": "formula",
+   "note": "both are exact consequences of ideal-gas compressible flow with constant gamma"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "venturi-expansibility-factor",
+   "to_title": "Expansibility factor of a Venturi tube or nozzle",
+   "kind": "formula",
+   "note": "both come from isentropic quasi-one-dimensional flow through a change in area; epsilon is the mass-flow form expressed through the pressure ratio"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/area-mach-relation.html",
+ "json": "https://stoodfast.com/formulas/area-mach-relation.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:87e4935ed2fdc0c7bd802287a93309cf1ea05a020243e5a037bda710d19259f2",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "exp(root((1/2)*(1 + gam)*log(2*(1 + (1/2)*(gam - 1)*exp(2*_b1))/((1 + gam)))/((gam - 1)) - log(AR) - _b1, _b1, (1/2)*((1/2)*(1 + gam)*log((1 + gam)/((gam - 1)))/((gam - 1)) + log(AR))*(gam - 1)))"
+   },
+   "latex": {
+    "target": "\\mathrm{e}^{\\operatorname{root}_{u_{1} \\approx \\frac{\\left(\\frac{\\left(1 + \\mathrm{gam}\\right) \\ln\\left(\\frac{\\left(1 + \\mathrm{gam}\\right)}{\\left(\\mathrm{gam} - 1\\right)}\\right)}{2 \\left(\\mathrm{gam} - 1\\right)} + \\ln\\left(\\mathrm{AR}\\right)\\right) \\left(\\mathrm{gam} - 1\\right)}{2}}\\left[\\frac{\\left(1 + \\mathrm{gam}\\right) \\ln\\left(\\frac{2 \\left(1 + \\frac{\\left(\\mathrm{gam} - 1\\right) \\mathrm{e}^{2 u_{1}}}{2}\\right)}{\\left(1 + \\mathrm{gam}\\right)}\\right)}{2 \\left(\\mathrm{gam} - 1\\right)} - \\ln\\left(\\mathrm{AR}\\right) - u_{1} = 0\\right]}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>M</mi><mo>=</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mi mathvariant=\"normal\">root</mi><mrow><mo>(</mo><mrow><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>gam</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mi>gam</mi><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>gam</mi></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>gam</mi><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></mfrac><mo>&#x2212;</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mi>AR</mi></mrow><mo>)</mo></mrow></mrow><mo>&#x2212;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow><mo>,</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>gam</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mi>gam</mi></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mi>gam</mi><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>gam</mi><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow></mfrac><mo>+</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mi>AR</mi></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>gam</mi><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></msup></mrow></math>"
+   },
+   "python": {
+    "target": "def f(AR, gam):\n    return mp.exp(mp.findroot(lambda _b1: ((mp.mpf(-1) * mp.log(AR)) + (mp.mpf(-1) * _b1) + (mp.mpf(1)/2 * mp.power((mp.mpf(-1) + gam), mp.mpf(-1)) * (mp.mpf(1) + gam) * mp.log((mp.mpf(2) * mp.power((mp.mpf(1) + gam), mp.mpf(-1)) * (mp.mpf(1) + (mp.mpf(1)/2 * (mp.mpf(-1) + gam) * mp.exp((mp.mpf(2) * _b1)))))))), (mp.mpf(1)/2 * ((mp.mpf(1)/2 * mp.power((mp.mpf(-1) + gam), mp.mpf(-1)) * (mp.mpf(1) + gam) * mp.log((mp.power((mp.mpf(-1) + gam), mp.mpf(-1)) * (mp.mpf(1) + gam)))) + mp.log(AR)) * (mp.mpf(-1) + gam))))\n"
+   },
+   "symbols": {
+    "AR": {
+     "unit": "1",
+     "meaning": "area ratio A/A*: local cross-section area divided by the sonic throat area",
+     "range": [
+      1.1,
+      20
+     ]
+    },
+    "gam": {
+     "unit": "1",
+     "meaning": "ratio of specific heats cp/cv of the gas",
+     "range": [
+      1.1,
+      1.67
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "exp": "exp",
+    "log": "log(x): the natural logarithm",
+    "root": "root(f, x, x0): the root x of f = 0 nearest x0, found by Newton's method from x0"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "AR": "1.1",
+      "gam": "1.1"
+     },
+     "value": "1.33544070594076599768942346551"
+    },
+    {
+     "at": {
+      "AR": "1.2814137674219985",
+      "gam": "1.29"
+     },
+     "value": "1.60863122452332875411984920275"
+    },
+    {
+     "at": {
+      "AR": "1.4927465848533088",
+      "gam": "1.48"
+     },
+     "value": "1.88109768999643994882037077804"
+    },
+    {
+     "at": {
+      "AR": "1.7389327500938185",
+      "gam": "1.67"
+     },
+     "value": "2.1958088755092091573542682243"
+    },
+    {
+     "at": {
+      "AR": "2.025720333264742",
+      "gam": "1.1"
+     },
+     "value": "1.9975923990710712055558907902"
+    },
+    {
+     "at": {
+      "AR": "2.3598053854473813",
+      "gam": "1.29"
+     },
+     "value": "2.27939029813497476863371479665"
+    },
+    {
+     "at": {
+      "AR": "2.748988281226228",
+      "gam": "1.48"
+     },
+     "value": "2.63771314463868942555624712335"
+    },
+    {
+     "at": {
+      "AR": "3.202355845495477",
+      "gam": "1.67"
+     },
+     "value": "3.10361158377995636637054079102"
+    },
+    {
+     "at": {
+      "AR": "3.730493516911107",
+      "gam": "1.1"
+     },
+     "value": "2.43024377982358000989566292388"
+    },
+    {
+     "at": {
+      "AR": "4.3457325016803665",
+      "gam": "1.29"
+     },
+     "value": "2.83098432667058139298788326894"
+    },
+    {
+     "at": {
+      "AR": "5.062437688351331",
+      "gam": "1.48"
+     },
+     "value": "3.36364239370659797012512813776"
+    },
+    {
+     "at": {
+      "AR": "5.897343045972175",
+      "gam": "1.67"
+     },
+     "value": "4.08573452069003879247184904084"
+    },
+    {
+     "at": {
+      "AR": "6.869942336653753",
+      "gam": "1.1"
+     },
+     "value": "2.79788277619060283718117249476"
+    },
+    {
+     "at": {
+      "AR": "8.002944265075792",
+      "gam": "1.29"
+     },
+     "value": "3.35824647751704595463625061457"
+    },
+    {
+     "at": {
+      "AR": "9.322802691980954",
+      "gam": "1.48"
+     },
+     "value": "4.1310339939965889050555612547"
+    },
+    {
+     "at": {
+      "AR": "10.860334291330236",
+      "gam": "1.67"
+     },
+     "value": "5.21989814944784063739837927013"
+    },
+    {
+     "at": {
+      "AR": "12.651438072468913",
+      "gam": "1.1"
+     },
+     "value": "3.13267300189559307565545391633"
+    },
+    {
+     "at": {
+      "AR": "14.737933567044085",
+      "gam": "1.29"
+     },
+     "value": "3.88844158111001929022773257308"
+    },
+    {
+     "at": {
+      "AR": "17.168537251055543",
+      "gam": "1.48"
+     },
+     "value": "4.9727559765151655920500522434"
+    },
+    {
+     "at": {
+      "AR": "20.0",
+      "gam": "1.67"
+     },
+     "value": "6.56480801116756743127904150297"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/area-mach-relation.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "AR from 1.1 to 20; gam from 1.1 to 1.67",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/area-mach-relation.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "NACA Report 1135, Equations, Tables, and Charts for Compressible Flow, Ames Research Staff (1953)",
+  "A. H. Shapiro, The Dynamics and Thermodynamics of Compressible Fluid Flow, Vol. 1, Ronald Press (1953)",
+  "J. D. Anderson, Modern Compressible Flow: With Historical Perspective, McGraw-Hill (3rd ed. 2003)",
+  "A. Stodola, Die Dampfturbinen, Springer (1903)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "area-mach-relation",
+  "permanent_url": "https://stoodfast.com/formulas/area-mach-relation.html",
+  "json": "https://stoodfast.com/formulas/area-mach-relation.json",
+  "fingerprint": "nff1:87e4935ed2fdc0c7bd802287a93309cf1ea05a020243e5a037bda710d19259f2",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "119350a9a69af619",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "M": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "AR": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "gam": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   },
+   "log": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Supersonic Mach number at a given nozzle area ratio.\" Stoodfast formula library, formula area-mach-relation, record version 119350a9a69af619, 2026-12-10. https://stoodfast.com/formulas/area-mach-relation.html",
+  "bibtex": "https://stoodfast.com/formulas/area-mach-relation.bib",
+  "csl_json": "https://stoodfast.com/formulas/area-mach-relation.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "M",
+  "unit": "1",
+  "meaning": "Mach number, supersonic branch (M > 1)"
+ }
+}

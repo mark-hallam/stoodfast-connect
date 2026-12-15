@@ -4,9 +4,9 @@
  * are thin adapters over `Library.run`. Same actions, inputs, statuses and envelope as
  * the Python package (python/src/stoodfast/actions.py); both read spec/actions.json.
  */
-import { accuracyBrief, accuracyOf, normaliseStatus } from "./accuracy.ts";
+import { accuracyBrief, accuracyOf, asWritten, EXACT_AS_WRITTEN, normaliseStatus } from "./accuracy.ts";
 import { makeCitation } from "./cite.ts";
-import { build, constantValue, Deadline, NUMBER_RE, parse, readNumber } from "./evaluate.ts";
+import { build, constantValue, Deadline, judge, meaningfulDigits, MIN_NORMAL, NUMBER_RE, parse, RangeGuard, readNumber, STABILITY_RUNS } from "./evaluate.ts";
 import type { Parsed } from "./evaluate.ts";
 import { claimWords, normalizeSiteIndex, SearchIndex, stem, symbolKey } from "./search.ts";
 import { recordCard, SiteShards, siteName } from "./shards.ts";
@@ -26,6 +26,35 @@ const SHARD_STOP = new Set("and are for from its that the this with".split(" "))
 const SHARD_MAX_WORDS = 8;      // words of one query that are looked up in the site's word index
 const NEAR_MATCHES = 5;
 const SUMMARY_FORMS = ["text", "latex", "python"];
+
+/** A decimal text as double precision sees it: a value it can hold in full, one outside its range, or not a number at all. */
+function referenceKind(text: unknown): "ok" | "out of range" | "unreadable" {
+  if (typeof text === "number") return Number.isFinite(text) ? "ok" : "out of range";
+  if (typeof text !== "string" || !/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]{1,12})?$/.test(text.trim())) return "unreadable";
+  const v = Number(text);
+  if (!Number.isFinite(v)) return "out of range";
+  if (v === 0) return /[1-9]/.test(text.split(/[eE]/)[0]) ? "out of range" : "ok";       // a non-zero value that rounds to zero
+  return Math.abs(v) < MIN_NORMAL ? "out of range" : "ok";
+}
+
+const MPMATH_HINT = "use the Python package with mpmath (pip install 'stoodfast[mpmath]'; stoodfast eval <id> name=value), which computes at any size and precision";
+
+/** The refusal for a value double precision cannot hold. No number is returned. */
+function outOfRange(id: string, why: "overflow" | "undefined" | "underflow"): StoodfastError {
+  const what = {
+    overflow: "the value at these inputs is too large for ordinary double-precision arithmetic (beyond about 1.8e308), or a step on the way to it was",
+    underflow: "the value at these inputs is too small for ordinary double-precision arithmetic (below about 2.2e-308): it would be shown as zero, which it is not",
+    undefined: "the arithmetic ran outside ordinary double-precision range at these inputs and gave no number",
+  }[why];
+  return new StoodfastError("needs_mpmath", `${id}: ${what}; no value is returned`, MPMATH_HINT, { reason: why === "undefined" ? "not a number" : why });
+}
+
+function lostPrecision(id: string, digits: number, zero: boolean): StoodfastError {
+  return new StoodfastError("needs_mpmath",
+    zero ? `${id}: the result at these inputs cannot be told from zero in ordinary double-precision arithmetic (terms cancel completely); no value is returned`
+      : `${id}: at these inputs ordinary double-precision arithmetic keeps about ${digits} meaningful digits of the result (terms nearly cancel, or the result hangs on the last digits of the inputs); no value is returned`,
+    MPMATH_HINT, { reason: "loss of precision", meaningful_digits: digits });
+}
 
 /** What an empty search says. A fact about the library, in plain words. */
 export function emptySearchNote(hadQuery: boolean, near: boolean): string {
@@ -146,7 +175,7 @@ export class Library {
             fieldNames: Object.fromEntries((Array.isArray(e.fields) ? e.fields : []).map((f: string) => [f, fields[f] ?? f])),
             plain: "", aliases: [], symbols: [], quantity: "", extra: "", target: "",
             status: status as Status, statusBasis: "catalogue summary",
-            errorText: status === "proven" || status === "measured" || status === "exact" ? (e.error?.text ?? null) : null,
+            errorText: status === "proven" || status === "measured" || status === "exact" ? (asWritten(e.error?.text ?? null) as string | null) : null,
           });
         }
         const known = new Set(docs.keys());
@@ -180,7 +209,7 @@ export class Library {
 
   // ------------------------------------------------------------- actions
   async search_formulas(a: Dict): Promise<Out> {
-    if (!(a.query || a.field || a.symbol || a.quantity || a.status)) throw invalid("give a query, or at least one of field, symbol, quantity, status");
+    if (!(String(a.query ?? "").trim() || a.field || a.symbol || a.quantity || a.status)) throw invalid("give a query, or at least one of field, symbol, quantity, status");
     if (await this.shards.available()) return this.searchWithShards(a);
     return this.searchWithCatalog(a);
   }
@@ -308,7 +337,8 @@ export class Library {
       const record = recordCard(text, id) ?? (await this.store.json<Dict>(`formulas/${id}.json`));
       if (!record || record.id !== id) return null;                 // listed in an index but not served: not shown
       const own = record.accuracy && typeof record.accuracy === "object" ? normaliseStatus(record.accuracy.status ?? record.accuracy.kind) : null;
-      const acc = own ? { status: own, value_text: typeof record.accuracy.percent_text === "string" ? record.accuracy.percent_text : (own === "exact" ? "exact" : null) }
+      const note = own && typeof record.accuracy.status_note === "string" && record.accuracy.status_note.trim() ? record.accuracy.status_note.trim() : null;
+      const acc: Dict = own ? { status: own, value_text: typeof record.accuracy.percent_text === "string" ? asWritten(record.accuracy.percent_text) : (own === "exact" ? EXACT_AS_WRITTEN : null), status_note: note }
         : accuracyOf(record, null);
       return { record, acc };
     }));
@@ -340,11 +370,18 @@ export class Library {
         json: `${this.store.citeBaseUrl}/formulas/${id}.json`, page: record.page ?? `${this.store.citeBaseUrl}/formulas/${id}.html`,
       };
       if (symbolOf.has(id)) hit.matched_symbol = symbolOf.get(id);
+      if (acc.status === "exact") hit.accuracy.status_label = EXACT_AS_WRITTEN;     // the code stays "exact"; this is what to show
+      if (acc.status_note) {                                        // the site's sentence goes wherever the status goes
+        hit.accuracy.note = acc.status_note;
+        if (hit.accuracy.text === null || hit.accuracy.text === undefined || hit.accuracy.text === EXACT_AS_WRITTEN) hit.accuracy.text = acc.status_note;
+      }
       results.push(hit);
     });
     const filters: Dict = {};
     for (const k of ["field", "symbol", "quantity", "status"]) if (a[k]) filters[k] = a[k];
     const data: Dict = { query, filters, total, offset, count: results.length, results, index: "site index files" };
+    data.more = total > offset + results.length;
+    if (data.more) data.next_offset = offset + results.length;
     if (strict && !results.length && offset === 0) {
       const unmatched = words.filter((w) => !everMatched.has(w));
       if (unmatched.length) data.unmatched_words = unmatched;
@@ -374,12 +411,14 @@ export class Library {
     const index = await this.searchIndex();
     const { entries, doc } = await this.catalog();
     const query: string = a.query ?? "";
-    const found = index.search({ query, field: a.field, symbol: a.symbol, quantity: a.quantity, status: a.status, limit: a.limit, offset: a.offset });
+    const manyWords = new Set(siteName(query).split(" ").filter((t) => t.length >= 3 && !SHARD_STOP.has(t))).size > 6;
+    const pageMax = (a.status && !a.field) || manyWords ? SHARD_PAGE_MAX_WITH_STATUS : SHARD_PAGE_MAX;      // the same page sizes everywhere
+    const found = index.search({ query, field: a.field, symbol: a.symbol, quantity: a.quantity, status: a.status, limit: Math.min(a.limit ?? 10, pageMax), offset: a.offset });
     const results = found.ids.map((id) => {
       const e = entries[id], d = index.docs.get(id)!;
       const hit: Dict = {
         id, title: e.title, computes: e.computes, fields: e.fields,
-        accuracy: { status: d.status, text: d.errorText, basis: d.statusBasis },
+        accuracy: { status: d.status, text: d.errorText, basis: d.statusBasis, ...(d.status === "exact" ? { status_label: EXACT_AS_WRITTEN } : {}) },
         score: found.scores[id] ?? 0, coverage: found.coverage[id] ?? 0,
         json: e.json || `${this.store.citeBaseUrl}/formulas/${id}.json`,
         page: `${this.store.citeBaseUrl}/formulas/${id}.html`,
@@ -394,6 +433,9 @@ export class Library {
     const filters: Dict = {};
     for (const k of ["field", "symbol", "quantity", "status"]) if (a[k]) filters[k] = a[k];
     const data: Dict = { query, filters, total: found.total, offset: a.offset ?? 0, count: results.length, results, library_size: Object.keys(entries).length };
+    data.more = found.total > (a.offset ?? 0) + results.length;
+    if (data.more) data.next_offset = (a.offset ?? 0) + results.length;
+    if ((a.limit ?? 10) > pageMax) data.limit_note = `at most ${pageMax} results are returned per request here; use offset for more`;
     if (!results.length) {
       if (found.unmatched.length) data.unmatched_words = found.unmatched;
       const near = found.near.filter((n) => entries[n.id]).map((n) => ({ id: n.id, title: entries[n.id].title, computes: entries[n.id].computes,
@@ -458,11 +500,11 @@ export class Library {
     const [record, doc] = await this.record(a.id);
     const acc = await this.accuracyFor(record);
     const linked = await this.claimsForFormula(record);             // explicit links from the site only
-    if (linked.length) {
-      acc.audited_claims = linked.map((c) => Object.fromEntries(
-        ["id", "name", "kind", "formula", "range", "proven_worst_error", "claim_quoted", "verdict", "json"]
-          .filter((k) => c[k] !== null && c[k] !== undefined).map((k) => [k, c[k]])));
-    }
+    const short = (c: Dict) => Object.fromEntries(["id", "name", "kind", "relation", "stored_at", "formula", "range", "proven_worst_error", "claim_quoted", "verdict", "json"]
+      .filter((k) => c[k] !== null && c[k] !== undefined).map((k) => [k, c[k]]));
+    if (linked.length) acc.audited_claims = linked.map(short);
+    const own = this.auditsOfThisFormula(record);                   // audits of this very formula, kept apart from the others
+    if (own.length) acc.audits_of_this_formula = own.map(short);
     const applies = acc.applies_to as Dict | undefined;
     return [acc, this.citation(doc, record, applies?.fingerprint || this.fingerprint(record))];
   }
@@ -634,6 +676,20 @@ export class Library {
     return out;
   }
 
+  /** Audits of this very formula (against another entry's exact definition), as the record states them. */
+  private auditsOfThisFormula(record: Dict): Dict[] {
+    const out: Dict[] = [];
+    const seen = new Set<string>();
+    for (const a of Array.isArray(record.audits_of_this_formula) ? record.audits_of_this_formula : []) {
+      const cid = a && typeof a === "object" ? (a.claim_id ?? a.id) : null;
+      const key = `${cid}|${a?.stored_at ?? ""}`;                  // one audit may hold several stored results for this formula
+      if (typeof cid !== "string" || !ID_RE.test(cid) || seen.has(key)) continue;
+      seen.add(key);
+      out.push({ id: cid, match: "this formula", ...Object.fromEntries(Object.entries(a).filter(([k]) => k !== "claim_id" && k !== "id")) });
+    }
+    return out;
+  }
+
   private claimRow(cid: string, e: Dict): Dict {
     const row: Dict = { id: cid, name: e.name, kind: e.kind, label: e.label, error_kind: e.error_kind, library_formula: e.library_formula,
       results: e.results, json: `${this.store.citeBaseUrl}/claims/${cid}.json` };
@@ -641,22 +697,27 @@ export class Library {
     return row;
   }
 
-  /** Audit ids for a query, by the words of their names (the site's claims/words.json); null when the site has no such file. */
-  private async claimSearch(query: string): Promise<{ hits: Map<string, string[]>; used: string[]; ignored: string[] } | null> {
-    const asked = [...new Set(claimWords(query))];
-    const { containers, main } = await this.shards.splitFile("claims/words.json", "words", asked);
+  /**
+   * Audit ids for a query, by the words of their names (the site's claims/words.json); null when the site has no
+   * such file. Every word of three characters or more that is not a generic word ("formula", "equation", ...) must
+   * be carried by the audit's name.
+   */
+  private async claimSearch(query: string): Promise<{ hits: Map<string, string[]>; required: string[]; ignored: string[]; unmatched: string[] } | null> {
+    const generic = new Set<string>(SPEC.claims.generic_words.words);
+    const every = [...new Set(claimWords(query))];
+    const required = every.filter((w) => w.length >= 3 && !generic.has(w));
+    const { containers, main } = await this.shards.splitFile("claims/words.json", "words", required);
     if (!main) return null;
     const table: Dict = Object.assign(Object.create(null), ...containers);
-    const used = asked.filter((w) => Array.isArray(table[w]));
     const hits = new Map<string, string[]>();
-    for (const w of used) {
-      for (const cid of table[w]) {
+    for (const w of required) {
+      for (const cid of Array.isArray(table[w]) ? table[w] : []) {
         if (typeof cid !== "string" || !ID_RE.test(cid)) continue;
         const list = hits.get(cid);
         if (list) list.push(w); else hits.set(cid, [w]);
       }
     }
-    return { hits, used, ignored: asked.filter((w) => !used.includes(w)) };
+    return { hits, required, ignored: every.filter((w) => !required.includes(w)), unmatched: required.filter((w) => !Array.isArray(table[w])) };
   }
 
   async get_claims(a: Dict): Promise<Out> {
@@ -674,43 +735,75 @@ export class Library {
         const data: Dict = { kind: "claim", summary: this.claimReading(claim), claim: this.claimSummary(claim, full),
           error_kinds: reading.error_kinds, reading: reading.reading };
         if (linked) data.library_formula = { id: linked, match: "linked", json: `${this.store.citeBaseUrl}/formulas/${linked}.json` };
+        const same = claim.audited_formula_record;
+        if (same && typeof same === "object" && typeof same.id === "string" && ID_RE.test(same.id)) {
+          // the audited formula is itself a library entry: not the entry it was audited against
+          data.audited_formula_record = clean({ id: same.id, title: same.title, match: "the audited formula itself", json: `${this.store.citeBaseUrl}/formulas/${same.id}.json` });
+        }
+        const variant = claim.variant_formula_record;
+        if (variant && typeof variant === "object" && typeof variant.id === "string" && ID_RE.test(variant.id)) {
+          // a library entry that is a variant of the audited formula, with its own stored result in this audit
+          data.variant_formula_record = clean({ id: variant.id, title: variant.title, stored_as: variant.stored_as, what: variant.what,
+            match: "a variant of the audited formula", json: `${this.store.citeBaseUrl}/formulas/${variant.id}.json` });
+        }
         return [data, this.citation(doc, claim)];
       }
-      const [record, rdoc] = await this.record(a.id);               // not_found if it is neither an audit nor a formula
+      const [record, rdoc] = await this.record(a.id).catch((e) => {        // neither an audit nor a formula
+        if (e instanceof StoodfastError && e.code === "not_found") {
+          throw notFound(`no audit or formula with id '${a.id}' in Stoodfast`, "get_claims with a query finds audits; search_formulas finds formulas");
+        }
+        throw e;
+      });
       const linked = await this.claimsForFormula(record);
-      const listing = linked.length ? await this.claimsIndex(linked.map((c) => c.id)) : null;
-      const rows = await Promise.all(linked.map(async (c) => {
+      const own = this.auditsOfThisFormula(record);
+      const wanted = [...linked, ...own].map((c) => c.id);
+      const listing = wanted.length ? await this.claimsIndex(wanted) : null;
+      const withLabel = async (c: Dict) => {
         const entry: Dict = listing?.index[c.id] ?? {};
         let row: Dict = { ...c };
-        for (const k of ["label", "error_kind"]) {                  // the site's label, from its index, beside the record's own fields
+        // the site's label, from its index, beside the record's own fields; the label is of the audit's headline
+        // formula, so a row for another stored result of the audit (stored_at) does not take it
+        for (const k of c.stored_at ? ["error_kind"] : ["label", "error_kind"]) {
           if (entry[k] !== null && entry[k] !== undefined && !(k in row)) row[k] = entry[k];
         }
         if (full) row = { ...((await this.oneClaim(c.id))[0] ?? {}), ...row };
         return row;
-      }));
+      };
+      const rows = await Promise.all(linked.map(withLabel)), ownRows = await Promise.all(own.map(withLabel));
+      // Two different things, kept apart: audits of this very formula (how far it is from the exact definition of
+      // another entry), and audits of other published formulas for the same quantity.
       const data = clean({ kind: "claims_for_formula", formula: { id: a.id, title: record.title }, count: rows.length, claims: rows,
         label_rule: listing?.about.label_rule, label_rule_note: listing?.about.label_rule_note, error_kinds: reading.error_kinds,
-        note: rows.length ? null : "The site links no audited claim to this formula." });
-      const fromRecord = Array.isArray(record.audited_everyday_formulas) && record.audited_everyday_formulas.length > 0;
+        audits_of_this_formula: ownRows.length ? ownRows : null,
+        reading_of_lists: ownRows.length ? "audits_of_this_formula: audits of this formula itself, against the exact definition of another entry. claims: audits of other published formulas for the same quantity, against this entry's exact definition." : null,
+        note: rows.length ? null : ownRows.length ? "No other published formula for this quantity is audited against this entry; audits_of_this_formula lists the audits of this formula itself."
+          : "The site links no audited claim to this formula." });
+      const fromRecord = (Array.isArray(record.audited_everyday_formulas) && record.audited_everyday_formulas.length > 0) || own.length > 0;
       return [data, fromRecord || !listing ? this.citation(rdoc, record) : this.citation(listing.doc)];
     }
     if (a.query) {
       const found = await this.claimSearch(a.query);
       if (found) {
-        const { hits, used, ignored } = found;
+        // The same strict rule as the formula search: an audit is a result only when its name carries every word.
+        // A word that matches no audit means there is no such audit; partial matches are near matches.
+        const { hits, required, ignored, unmatched } = found;
         const { index, about, doc } = await this.claimsIndex([...hits.keys()]);
-        let order = [...hits.keys()].filter((c) => c in index)
+        const order = [...hits.keys()].filter((c) => c in index)
           .sort((x, y) => (hits.get(y)!.length - hits.get(x)!.length) || (x < y ? -1 : x > y ? 1 : 0));
-        // the site's rule: keep the ids every word lists; only when there is none are partial matches shown
-        if (order.some((c) => hits.get(c)!.length === used.length)) order = order.filter((c) => hits.get(c)!.length === used.length);
-        const rows = order.map((c) => ({ ...this.claimRow(c, index[c]), matched_words: hits.get(c)!,
-          coverage: Math.round(hits.get(c)!.length / used.length * 1000) / 1000 }));
-        let note: string | null = null;
-        if (!rows.length) note = "No audit carries these words in its name. Stoodfast may not have audited this formula: say so.";
-        else if (rows.every((r) => r.coverage < 1)) note = "No audit carries every word (coverage < 1): these are partial matches.";
-        return [clean({ kind: "claim_list", query: a.query, count: rows.length, claims: rows, words_used: used, words_ignored: ignored,
-          index: "site word index", label_rule: about.label_rule, label_rule_note: about.label_rule_note, about: about.about,
-          error_kinds: reading.error_kinds, note }), this.citation(doc)];
+        const full = order.filter((c) => required.length > 0 && hits.get(c)!.length === required.length);
+        const rows = full.map((c) => ({ ...this.claimRow(c, index[c]), matched_words: hits.get(c)!, coverage: 1 }));
+        const data: Dict = { kind: "claim_list", query: a.query, count: rows.length, claims: rows, words_used: required, words_ignored: ignored,
+          index: "site word index", label_rule: about.label_rule, label_rule_note: about.label_rule_note, about: about.about, error_kinds: reading.error_kinds };
+        if (!rows.length) {
+          if (unmatched.length) data.unmatched_words = unmatched;
+          const near = order.filter((c) => hits.get(c)!.length * 2 >= required.length).slice(0, NEAR_MATCHES).map((c) => clean({
+            id: c, name: index[c].name, label: index[c].label, coverage: Math.round(hits.get(c)!.length / required.length * 1000) / 1000,
+            matched_words: hits.get(c)!, missing_words: required.filter((w) => !hits.get(c)!.includes(w)), json: `${this.store.citeBaseUrl}/claims/${c}.json` }));
+          if (near.length) data.near_matches = near;
+          data.note = "No audit in the Stoodfast library carries every word of the query."
+            + (near.length ? " near_matches lists audits that carry some of the words; they are not results and may be of other formulas." : "");
+        }
+        return [clean(data), this.citation(doc)];
       }
     }
     const { index, about, doc } = await this.claimsIndex();
@@ -843,9 +936,10 @@ export class Library {
     const ignored = Object.keys(user).filter((n) => !plan.params.includes(n) && !(n in plan.inputFns)).sort();
     if (ignored.length) warnings.push(`${ignored.join(", ")} given but not used: this form does not depend on ${ignored.length === 1 ? "it" : "them"}`);
 
-    const runTarget = build(plan.target, deadline);
+    const guard = new RangeGuard();
+    const runTarget = build(plan.target, deadline, guard);
     const inputRuns: Record<string, (env: Record<string, number>) => number> = {};
-    for (const [n, fn] of Object.entries(plan.inputFns)) inputRuns[n] = build(fn, deadline);
+    for (const [n, fn] of Object.entries(plan.inputFns)) inputRuns[n] = build(fn, deadline, guard);
     const fillInputs = (env: Record<string, number>): Record<string, number> => {
       const computed: Record<string, number> = {};
       const pending = new Set(Object.keys(inputRuns));
@@ -868,13 +962,50 @@ export class Library {
       solved = this.solveParameter(unknown!, solveFrom!, plan.symbols, fillInputs, user, env, deadline, warnings);
       env[unknown!] = solved.value;
     }
+    guard.reset();
     const computed = fillInputs(env);
     for (const [n, v] of Object.entries(user)) if (n in plan.inputFns) env[n] = v;        // as given, not as recomputed
     this.rangeWarnings(plan, env, record, key, warnings);
+    if (Object.values(computed).some((v) => !Number.isFinite(v))) throw outOfRange(id, "overflow");
     const value = runTarget(env);
+    // A value that double precision cannot hold, or whose digits were lost on the way, is never shown as a number.
+    const verdict = judge(value, guard);
+    if (!verdict.ok) throw outOfRange(id, verdict.why!);
+    const unsettled = guard.unsettled;                              // an integral returned before it had settled
+    // How many digits mean anything: run the form three times more with every step, and every value that is not a
+    // whole number, nudged in its last place. Where the runs part company, the digits beyond are not meaningful.
+    const runs: (number | null)[] = [];
+    for (const run of STABILITY_RUNS) {
+      try {
+        guard.reset(run);
+        const nudged: Record<string, number> = {};
+        for (const [n, v] of Object.entries(env)) nudged[n] = n in computed && !(n in user) ? v : guard.leaf(v);
+        fillInputs(nudged);
+        for (const [n, v] of Object.entries(user)) if (n in plan.inputFns) nudged[n] = guard.leaf(v);
+        runs.push(runTarget(nudged));
+      } catch (e) {
+        if (e instanceof StoodfastError && e.code === "timeout") throw e;
+        runs.push(null);                                           // a nudge of one rounding error breaks the form here
+      }
+    }
+    guard.reset();
+    let meaningful = meaningfulDigits(value, runs);
+    if (unsettled > 0) meaningful = Math.min(meaningful, Math.max(0, Math.floor(-Math.log10(unsettled))));
+    if (meaningful < 6) throw lostPrecision(id, meaningful, value === 0);
 
-    const check = this.selfCheck(part, plan.target.args, runTarget, fillInputs, constValues, deadline);
-    let shownDigits = Math.min(digits, 15);
+    const check = this.selfCheck(part, plan.target.args, runTarget, fillInputs, constValues, deadline, guard);
+    let shownDigits = Math.min(digits, 15, meaningful);
+    if (meaningful <= 12) {                                          // a digit or two fewer is said by `digits`; more than that is said in words
+      warnings.push(`about ${meaningful} digits are meaningful in double precision at these inputs (the result is sensitive to the last digits of the inputs or of the steps on the way); the Python package with mpmath gives more`);
+    }
+    if (check.passed === null && check.reason === "out of range") {
+      throw new StoodfastError("needs_mpmath",
+        `${id} could not be checked here: every test value on record that was tried is outside ordinary double-precision range, so no value is returned`,
+        "use the Python package with mpmath (pip install 'stoodfast[mpmath]'), which has no such range", { self_check: check });
+    }
+    if (check.complete === false) {
+      warnings.push(`the self-check is partial: ${check.note}`);
+    }
     if (check.passed === false) {
       const worst = check.max_relative_difference as number;
       const reliable = worst > 0 && worst < 1 ? Math.floor(-Math.log10(worst)) - 1 : 0;
@@ -899,17 +1030,31 @@ export class Library {
       throw refused(`${id} could not be checked against its test values (${check.note}), so no value is returned`, "", { self_check: check });
     }
     if (check.passed === null) warnings.push("this record carries no test values, so the result is not self-checked");
+    // Never more digits than the evaluator has shown it can reach on this form's own test values (an integral, a
+    // series or a root is found to a tolerance, which the stability runs cannot see).
+    const reached = typeof check.max_relative_difference === "number" && check.max_relative_difference > 0 && check.passed === true && !check.reduced_to_digits
+      ? Math.floor(-Math.log10(check.max_relative_difference)) : 15;
+    if (reached < shownDigits) {
+      shownDigits = reached;
+      warnings.push(`this evaluator reproduces the record's test values to about ${reached} digits, so the value is shown to ${reached}`);
+    }
     if (digits > 15) warnings.push("this evaluator works in float64: about 15 digits; the Python package gives more");
 
     const acc: Accuracy = await this.accuracyFor(record);
     let formAccuracy: Dict;
     if (key === "exact") {
       formAccuracy = acc.status === "reported" || acc.status === "machine-checked" ? accuracyBrief(acc)
-        : { status: "exact", status_label: "exact", value: null, value_text: "exact", quote: "exact definition evaluated numerically to the digits shown" };
+        : { status: "exact", status_label: EXACT_AS_WRITTEN, value: null, value_text: EXACT_AS_WRITTEN, quote: "the entry's exact definition, evaluated as written to the digits shown" };
     } else {
       formAccuracy = { ...accuracyBrief(acc), note: "the error of this formula against the exact definition, not of the arithmetic" };
     }
-    const show = (x: number, d: number) => (Number.isFinite(x) ? x.toPrecision(Math.max(1, Math.min(d, 17))) : String(x));
+    if (acc.status_note) {                                          // the site's sentence goes wherever the status goes
+      formAccuracy.status_note = acc.status_note;
+      if (acc.value_text) formAccuracy.value_text = acc.value_text;  // the site's own line, never the bare word
+      if (!String(formAccuracy.quote).includes(acc.status_note as string)) formAccuracy.quote = `${formAccuracy.quote}. ${acc.status_note}`;
+      if (acc.approximation_of) formAccuracy.approximation_of = acc.approximation_of;
+    }
+    const show = (x: number, d: number) => x.toPrecision(Math.max(1, Math.min(d, 17)));
     const target: Dict = record.target ?? {};
     const data: Dict = {
       id, title: record.title,
@@ -919,7 +1064,7 @@ export class Library {
       expression: part.text && typeof part.text === "object" ? (part.text.target ?? null) : null,
       target: Object.keys(target).length ? target : null,
       value: show(value, shownDigits),
-      value_float: Number.isFinite(value) ? value : null,
+      value_float: value,
       unit: target.unit ?? null,
       inputs: Object.fromEntries(Object.keys(user).map((n) => [n, String(inputs[n])])),
       solved_parameter: solved ? { name: unknown, value: show(solved.value, shownDigits), method: solved.method } : null,
@@ -998,24 +1143,49 @@ export class Library {
     return { value: root, method: `solved ${name}(${param}) = ${name} on the record's range of ${param} (one crossing found on a 129-point scan)` };
   }
 
+  /**
+   * Check the form against the record's own test values, at up to five points spread over them.
+   * A point counts as checked only when its inputs, its reference value and the value computed there
+   * are all inside double-precision range. A point outside that range is "not checked": it is never
+   * a pass. Points whose reference value is outside the range are left out before choosing (and
+   * counted); a chosen point whose computed value runs out of range is counted as not checked too.
+   * `complete` is true only when every test point on record was within range and every chosen one
+   * was checked.
+   */
   private selfCheck(part: Dict, targetArgs: string[], runTarget: (env: Record<string, number>) => number,
-    fillInputs: (env: Record<string, number>) => Record<string, number>, constValues: Record<string, number>, deadline: Deadline): Dict {
+    fillInputs: (env: Record<string, number>) => Record<string, number>, constValues: Record<string, number>, deadline: Deadline, guard: RangeGuard): Dict {
     const tests: Dict[] = (Array.isArray(part.test_values) ? part.test_values : []).filter((t: unknown) => !!t && typeof t === "object" && !!(t as Dict).at && typeof (t as Dict).at === "object");
     if (!tests.length) return { passed: null, points: 0, of: 0, note: "no test values on record" };
     const n = tests.length;
-    const picks = [...new Set([0, Math.floor(n / 4), Math.floor(n / 2), Math.floor(3 * n / 4), n - 1])].sort((x, y) => x - y);
+    // which points double precision can represent at all: decided from the text, before anything is computed
+    const usable: number[] = [];
+    let unreadable = 0;
+    for (let i = 0; i < n; i++) {
+      const kinds = [referenceKind(tests[i].value), ...Object.values(tests[i].at).map(referenceKind)];
+      if (kinds.includes("unreadable")) unreadable++;
+      else if (!kinds.includes("out of range")) usable.push(i);
+    }
+    const outside = n - usable.length - unreadable;
+    if (!usable.length) {
+      if (outside) return { passed: null, points: 0, of: n, outside_range: outside, complete: false, reason: "out of range", note: `all ${outside} test values on record are outside double-precision range` };
+      return { passed: null, points: 0, of: n, reason: "unusable", note: "the record's test values could not be read" };
+    }
+    const m = usable.length;
+    const picks = [...new Set([0, Math.floor(m / 4), Math.floor(m / 2), Math.floor(3 * m / 4), m - 1])].sort((x, y) => x - y).map((k) => usable[k]);
     const tolerance = 1e-9;
     // Every chosen point must be reached: the worst difference over all of them decides, and a
     // check cut short by the time limit proves nothing, however well the points reached agreed.
-    let worst = 0, done = 0, outOfTime = false;
+    let worst = 0, done = 0, notChecked = 0, outOfTime = false;
     for (const i of picks) {
       const t = tests[i];
       try {
         const env: Record<string, number> = { ...constValues };
         for (const [k, v] of Object.entries(t.at)) env[k] = readNumber(k, v);
+        guard.reset();
         fillInputs(env);
         for (const arg of targetArgs) if (!(arg in env)) throw invalid("test point lacks a value");
         const got = runTarget(env);
+        if (!judge(got, guard).ok) { notChecked++; continue; }      // the computed value ran out of range: not a pass
         const want = readNumber("value", t.value);
         const scale = Math.max(Math.abs(got), Math.abs(want));
         const diff = scale === 0 ? 0 : Math.abs(got - want) / scale;
@@ -1023,16 +1193,23 @@ export class Library {
         done++;
       } catch (e) {
         if (e instanceof StoodfastError && e.code === "timeout") { outOfTime = true; break; }
-        if (e instanceof StoodfastError && (e.code === "invalid_input" || e.code === "refused")) continue;
+        if (e instanceof StoodfastError && (e.code === "invalid_input" || e.code === "refused")) { notChecked++; continue; }
         throw e;
       }
     }
     const shown = Number.isFinite(worst) ? Number(worst.toPrecision(3)) : 1;
+    const complete = outside === 0 && unreadable === 0 && notChecked === 0;
+    const partial: Dict = complete ? {} : {
+      complete: false, not_checked: notChecked, outside_range: outside,
+      note: [outside ? `${outside} of the record's ${n} test values are outside double-precision range and cannot be checked here` : "",
+        notChecked ? `${notChecked} of the ${picks.length} chosen test points ran out of double-precision range and were not checked` : "",
+        unreadable ? `${unreadable} test values could not be read` : ""].filter(Boolean).join("; "),
+    };
     if (outOfTime) {
       return { passed: null, points: done, of: n, reason: "timeout", note: `only ${done} of ${picks.length} chosen test points could be checked in the time allowed` };
     }
-    if (!done) return { passed: null, points: 0, of: n, reason: "unusable", note: "the record's test values could not be read" };
-    return { passed: worst <= tolerance, points: done, of: n, max_relative_difference: shown, tolerance };
+    if (!done) return { passed: null, points: 0, of: n, ...partial, reason: outside || notChecked ? "out of range" : "unusable", note: partial.note || "the record's test values could not be read" };
+    return { passed: worst <= tolerance, points: done, of: n, max_relative_difference: shown, tolerance, ...(complete ? { complete: true } : partial) };
   }
 
   // ---- one entry point for every adapter --------------------------------

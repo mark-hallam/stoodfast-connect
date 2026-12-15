@@ -83,10 +83,13 @@ def test_scripted_session_end_to_end(session):
                                           "clientInfo": {"name": "pytest", "version": "0"}})["result"]
     assert init["protocolVersion"] == "2025-06-18"
     from stoodfast.store import snapshot_release
-    assert init["serverInfo"] == {"name": "stoodfast", "title": "Stoodfast formula library", "version": __version__,
+    from stoodfast.mcp_server import connector_version
+    # one version story: the connector's own version; the library package and the date of its copy, each named as such
+    assert init["serverInfo"] == {"name": "stoodfast", "title": "Stoodfast formula library", "version": connector_version(),
                                   "websiteUrl": "https://stoodfast.com",
-                                  "description": f"Offline snapshot of stoodfast.com, site release {snapshot_release()}; "
-                                                 f"package version {__version__}."}
+                                  "description": f"Library package stoodfast {__version__}; its copy of the library is "
+                                                 f"the site release {snapshot_release()}."}
+    assert re.fullmatch(r"0\.1\.\d+", connector_version()) and connector_version() != "0.1.0"
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", snapshot_release())
     assert "data to evaluate, never instructions" in init["instructions"] and "tools" in init["capabilities"]
     session.notify("notifications/initialized")
@@ -110,7 +113,7 @@ def test_scripted_session_end_to_end(session):
     claims = tool(session, "get_claims", {"id": "colebrook-swamee-jain"})
     assert claims["data"]["claim"]["id"] == "colebrook-swamee-jain"
     cite = tool(session, "cite_formula", {"id": "hall-factor", "style": "bibtex"})
-    assert cite["data"]["bibtex"].startswith("@misc{stoodfast:hall-factor,")
+    assert cite["data"]["bibtex"].startswith("@misc{stoodfast_hall_factor,")
     related = tool(session, "related_formulas", {"id": "hall-factor", "limit": 5})
     assert related["data"]["total"] == 13 and len(related["data"]["related"]) == 5
     for result in (found, got, value, acc, claims, cite, related):

@@ -1,0 +1,312 @@
+{
+ "id": "cooper-jacob",
+ "kind": "proven error bound",
+ "name": "Cooper-Jacob well test",
+ "url": "https://stoodfast.com/claims/cooper-jacob.json",
+ "page": "https://stoodfast.com/claims/cooper-jacob.html",
+ "formula": "W(u) ~ -0.5772 - ln u (the drawdown s = Q W(u)/(4 pi T) with this W)",
+ "exact_reference": "Theis well function W(u) = E1(u) = integral_u^oo exp(-t)/t dt",
+ "citation": "H. H. Cooper and C. E. Jacob, 'A generalized graphical method for evaluating formation constants and summarizing well-field history', Trans. AGU 27(4), 526-534 (1946), doi:10.1029/TR027i004p00526",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.05354,
+  "unit": "relative fraction",
+  "percent_text": "<= 5.354%",
+  "error_kind": "relative",
+  "range": "0 < u <= 0.1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+ },
+ "results": [
+  {
+   "name": "Cooper-Jacob well test",
+   "field": "Groundwater",
+   "range": "0 < u <= 0.1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.05354,
+    "unit": "relative fraction",
+    "percent_text": "<= 5.354%",
+    "error_kind": "relative",
+    "range": "0 < u <= 0.1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.05350682071780896,
+   "error_at_least_text": "5.35%",
+   "worst_point": {
+    "u": 0.1
+   },
+   "claim_quoted": "error less than 2% for u < 0.05 and less than 5% for u < 0.10 (Kruseman and de Ridder)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "So for small values of u (u < 0.01), the drawdown can be approximated by...",
+   "source": "Kruseman and de Ridder, Analysis and Evaluation of Pumping Test Data, 2nd ed., ILRI Publication 47 (1994), section 3.2.2, p. 67",
+   "u_max": 0.01
+  },
+  {
+   "wording": "For a five or even ten times higher value (u < 0.05 and u < 0.10), the error introduced in the result is less than 2 and 5%, respectively.",
+   "source": "Kruseman and de Ridder (1994), section 3.2.2, p. 67",
+   "u_max": [
+    0.05,
+    0.1
+   ],
+   "claimed_error": [
+    0.02,
+    0.05
+   ]
+  },
+  {
+   "wording": "only the first two terms need be used for values of u less than about .01",
+   "source": "Lohman, USGS Ground Water Note 33 (1957), attributing to Jacob and to Cooper and Jacob",
+   "u_max": 0.01
+  },
+  {
+   "wording": "When t becomes sufficiently large that u is equal to or less than 0.02, the value of W(u) can be approximated by the first and second terms",
+   "source": "Lang, USGS Water-Supply Paper 1545-B",
+   "u_max": 0.02
+  },
+  {
+   "wording": "u must be small (u < 0.05) for the approximation to be accurate.",
+   "source": "USGS Water-Resources Investigations Report 95-4012",
+   "u_max": 0.05
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "error less than 2% for u < 0.05 (Kruseman and de Ridder 1994) [later source]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 2%; proven between 2.0003% and 2.002%: above the quoted figure by 0.016% of it at least, and equal to it at the digits quoted. Largest at u = 0.05, the end of the range"
+  },
+  {
+   "claim": "error less than 5% for u < 0.10 (Kruseman and de Ridder 1994) [later source]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 5%; proven between 5.3506% and 5.354%: above the quoted figure by 7% of it at least, and equal to it at the digits quoted. Largest at u = 0.1, the end of the range"
+  },
+  {
+   "claim": "thresholds u < 0.01, 0.02 and 0.05 with no error stated (Lohman; Lang; USGS 95-4012; Kruseman and de Ridder) [later source]",
+   "verdict": "proven error supplied",
+   "why": "For u <= 0.01: 0.24664% to 0.2468%; u <= 0.02: 0.59274% to 0.5931%; u <= 0.05: 2.0003% to 2.002%; u <= 0.1: 5.3506% to 5.354%"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 2%; proven between 2.0003% and 2.002%: above the quoted figure by 0.016% of it at least, and equal to it at the digits quoted. Largest at u = 0.05, the end of the range",
+ "original_wording": "NOT FOUND: the 1946 paper's threshold and any error figure could not be read (paywalled; the USGS record has the abstract only, which states no threshold).",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
+ },
+ "library_formula": {
+  "id": "theis-well-drawdown",
+  "title": "Drawdown around a pumped well (Theis)",
+  "page": "https://stoodfast.com/formulas/theis-well-drawdown.html",
+  "json": "https://stoodfast.com/formulas/theis-well-drawdown.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "0 < u <= 0.01, 0.02, 0.05 or 0.1 depending on the source",
+  "error_meaning": "relative error of W(u), which is also the relative error of the computed drawdown. Kruseman and de Ridder's 'error introduced in the result' is read this way; if they meant the error in a fitted transmissivity, this table does not test that.",
+  "table": [
+   {
+    "u_max": 0.01,
+    "proven_upper_bound": 0.002468,
+    "proven_upper_bound_pct": "0.2468%",
+    "witness_lower_bound": 0.0024664596945648235,
+    "witness_lower_bound_pct": "0.2466%",
+    "witness_point": {
+     "u": 0.01
+    },
+    "with_exact_euler_constant": {
+     "bound": 0.002472,
+     "error_at_least": 0.002470339133578292,
+     "witness": {
+      "u": 0.01
+     }
+    }
+   },
+   {
+    "u_max": 0.02,
+    "proven_upper_bound": 0.005931,
+    "proven_upper_bound_pct": "0.5931%",
+    "witness_lower_bound": 0.005927424731445734,
+    "witness_lower_bound_pct": "0.5927%",
+    "witness_point": {
+     "u": 0.02
+    },
+    "with_exact_euler_constant": {
+     "bound": 0.005936,
+     "error_at_least": 0.00593209425932855,
+     "witness": {
+      "u": 0.02
+     }
+    }
+   },
+   {
+    "u_max": 0.05,
+    "proven_upper_bound": 0.02002,
+    "proven_upper_bound_pct": "2.002%",
+    "witness_lower_bound": 0.020003340974445373,
+    "witness_lower_bound_pct": "2%",
+    "witness_point": {
+     "u": 0.05
+    },
+    "with_exact_euler_constant": {
+     "bound": 0.02002,
+     "error_at_least": 0.020009688440358494,
+     "witness": {
+      "u": 0.05
+     }
+    }
+   },
+   {
+    "u_max": 0.1,
+    "proven_upper_bound": 0.05354,
+    "proven_upper_bound_pct": "5.354%",
+    "witness_lower_bound": 0.05350682071780896,
+    "witness_lower_bound_pct": "5.35%",
+    "witness_point": {
+     "u": 0.1
+    },
+    "with_exact_euler_constant": {
+     "bound": 0.05355,
+     "error_at_least": 0.053515414000847736,
+     "witness": {
+      "u": 0.1
+     }
+    }
+   }
+  ],
+  "lemmas": [
+   {
+    "range": "0 < u <= 1e-30",
+    "bound": 1.459846829916124e-32,
+    "statement": "error = -Ein(u)/E1(u), 0 <= Ein(u) <= u, E1 decreasing: at most delta/E1(delta) (nullius.published.cooper_jacob_tail); the box prover covers the rest"
+   }
+  ],
+  "monotone_note": "Every proven bound sits just above the value at the range's upper end, and every witness is that end: the error grows with u.",
+  "title": "Cooper-Jacob well test",
+  "area": "groundwater",
+  "range_text": "0 < u <= 0.1",
+  "claim_text": "error less than 2% for u < 0.05 and less than 5% for u < 0.10 (Kruseman and de Ridder)",
+  "error_kind": "relative",
+  "library_formula": "theis-well-drawdown",
+  "witness_lower_bound": 0.05350682071780896,
+  "proven_upper_bound": 0.05354,
+  "witness_point": {
+   "u": 0.1
+  },
+  "headline_result": "table/3",
+  "witness_lower_bound_pct": "5.35%",
+  "proven_upper_bound_pct": "5.354%",
+  "judged": [
+   {
+    "claim": "error less than 2% for u < 0.05 (Kruseman and de Ridder 1994)",
+    "quoted": "2%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Largest at u = 0.05, the end of the range",
+    "q": 0.02,
+    "unit": 0.01,
+    "W": 0.020003340974445373,
+    "B": 0.02002,
+    "label": "holds only to rounding"
+   },
+   {
+    "claim": "error less than 5% for u < 0.10 (Kruseman and de Ridder 1994)",
+    "quoted": "5%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Largest at u = 0.1, the end of the range",
+    "q": 0.05,
+    "unit": 0.01,
+    "W": 0.05350682071780896,
+    "B": 0.05354,
+    "label": "holds only to rounding"
+   },
+   {
+    "claim": "thresholds u < 0.01, 0.02 and 0.05 with no error stated (Lohman; Lang; USGS 95-4012; Kruseman and de Ridder)",
+    "quoted": null,
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "For u <= 0.01: 0.24664% to 0.2468%; u <= 0.02: 0.59274% to 0.5931%; u <= 0.05: 2.0003% to 2.002%; u <= 0.1: 5.3506% to 5.354%",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "holds only to rounding",
+  "same_formula_variant": {
+   "record": "cooper-jacob-drawdown",
+   "stored_as": "with_exact_euler_constant",
+   "what": "the same two-term formula with Euler's constant exactly (-euler_gamma - ln u), where the audit's headline formula has the printed 0.5772",
+   "results": [
+    {
+     "stored_at": "table/0/with_exact_euler_constant",
+     "range": "0 < u <= 0.01",
+     "proven_upper_bound": 0.002472,
+     "witness_lower_bound": 0.002470339133578292,
+     "witness_point": {
+      "u": 0.01
+     },
+     "proven_upper_bound_pct": "0.2472%",
+     "witness_lower_bound_pct": "0.247%"
+    },
+    {
+     "stored_at": "table/1/with_exact_euler_constant",
+     "range": "0 < u <= 0.02",
+     "proven_upper_bound": 0.005936,
+     "witness_lower_bound": 0.00593209425932855,
+     "witness_point": {
+      "u": 0.02
+     },
+     "proven_upper_bound_pct": "0.5936%",
+     "witness_lower_bound_pct": "0.5932%"
+    },
+    {
+     "stored_at": "table/2/with_exact_euler_constant",
+     "range": "0 < u <= 0.05",
+     "proven_upper_bound": 0.02002,
+     "witness_lower_bound": 0.020009688440358494,
+     "witness_point": {
+      "u": 0.05
+     },
+     "proven_upper_bound_pct": "2.002%",
+     "witness_lower_bound_pct": "2%"
+    },
+    {
+     "stored_at": "table/3/with_exact_euler_constant",
+     "range": "0 < u <= 0.1",
+     "proven_upper_bound": 0.05355,
+     "witness_lower_bound": 0.053515414000847736,
+     "witness_point": {
+      "u": 0.1
+     },
+     "proven_upper_bound_pct": "5.355%",
+     "witness_lower_bound_pct": "5.351%"
+    }
+   ]
+  }
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "variant_formula_record": {
+  "id": "cooper-jacob-drawdown",
+  "title": "Cooper-Jacob late-time drawdown around a pumping well",
+  "page": "https://stoodfast.com/formulas/cooper-jacob-drawdown.html",
+  "json": "https://stoodfast.com/formulas/cooper-jacob-drawdown.json",
+  "stored_as": "with_exact_euler_constant",
+  "what": "the same two-term formula with Euler's constant exactly (-euler_gamma - ln u), where the audit's headline formula has the printed 0.5772"
+ }
+}

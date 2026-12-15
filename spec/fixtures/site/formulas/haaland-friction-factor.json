@@ -16,7 +16,7 @@
   "name": "Haaland 1983",
   "expression": "(-1.8*log((eps_D/3.7)**1.11+6.9/Re)/log(10))**(-2)",
   "source": "S. E. Haaland, J. Fluids Eng. 105, 89 (1983)",
-  "note": "not yet judged"
+  "note": "audited by proof: see audits_of_this_formula"
  },
  "times_more_accurate": null,
  "in_range": null,
@@ -300,15 +300,59 @@
  },
  "accuracy": {
   "status": "exact",
-  "value": 0,
+  "value": null,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "<= 1.425% against Colebrook–White friction factor for turbulent pipe flow (proven by audit); exact as written",
   "range": "Re from 4000 to 1e+08; eps_D from 1e-06 to 0.05",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/haaland-friction-factor.json",
   "applies_to": "exact_definition",
-  "independent_review": "minor issues"
+  "independent_review": "minor issues",
+  "approximation_of": [
+   {
+    "id": "colebrook-friction-factor",
+    "title": "Colebrook–White friction factor for turbulent pipe flow",
+    "relation": "approximation of",
+    "audits": [
+     "colebrook-haaland"
+    ],
+    "note": "The same Darcy friction factor. Haaland replaces the Colebrook root by one logarithm; 1.8*1.11 = 1.998, so the fully rough end sits close to the von Karman rough-pipe law."
+   }
+  ],
+  "status_note": "Exact as written. This formula is itself an approximation of Colebrook–White friction factor for turbulent pipe flow (colebrook-friction-factor); an audit proves its error against that entry is at most 1.425% for Re 4,000-1e8, e/D 1e-6 to 0.05 (claims/colebrook-haaland)."
  },
+ "audits_of_this_formula": [
+  {
+   "claim_id": "colebrook-haaland",
+   "name": "Haaland pipe friction",
+   "kind": "proven error bound",
+   "relation": "this formula itself, audited against the exact definition of Colebrook–White friction factor for turbulent pipe flow (colebrook-friction-factor)",
+   "formula": "1/sqrt(f) = -1.8 log10[(r/3.7)^1.11 + 6.9/Re]",
+   "citation": "S. E. Haaland, 'Simple and explicit formulas for the friction factor in turbulent pipe flow', J. Fluids Eng. 105(1), 89-90 (1983), doi:10.1115/1.3240948",
+   "range": "Re 4,000-1e8, e/D 1e-6 to 0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.01425,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.425%",
+    "error_kind": "relative",
+    "range": "Re 4,000-1e8, e/D 1e-6 to 0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.01423668561918497,
+   "worst_point": {
+    "Re": 87424.01503375999,
+    "r": 0.0002464818758652844
+   },
+   "claim_quoted": "relative error up to 1.5% (Praks and Brkic, citing Haaland 1983)",
+   "verdict": "holds",
+   "json": "https://stoodfast.com/claims/colebrook-haaland.json",
+   "page": "https://stoodfast.com/claims/colebrook-haaland.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+  }
+ ],
  "sources": [
   "S. E. Haaland, Simple and explicit formulas for the friction factor in turbulent pipe flow, J. Fluids Eng. 105, 89 (1983)",
   "C. F. Colebrook, Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civ. Eng. 11, 133 (1939)"

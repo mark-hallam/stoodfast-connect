@@ -335,7 +335,8 @@ class Store:
         return {
             "mode": self.mode,
             "base_url": self.base_url,
-            "snapshot": ({"version": man.get("snapshot_version"), "retrieved": man.get("retrieved"),
+            "snapshot": ({"version": man.get("snapshot_version"), "site_release": man.get("site_release"),
+                          "retrieved": man.get("retrieved"),
                           "site_generated": man.get("site_generated"), "files": len(man.get("files", {})),
                           "formulas": man.get("formulas")} if man else None),
             "cache": {"dir": str(self.cache_dir), "files": len(cached),

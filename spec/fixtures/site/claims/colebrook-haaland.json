@@ -160,7 +160,8 @@
     "label": "proven error supplied"
    }
   ],
-  "category": "holds"
+  "category": "holds",
+  "same_formula_as": "haaland-friction-factor"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
@@ -168,5 +169,11 @@
  "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
  "label": "holds",
  "label_rule": "https://stoodfast.com/claims/index.json",
- "error_kind": "relative"
+ "error_kind": "relative",
+ "audited_formula_record": {
+  "id": "haaland-friction-factor",
+  "title": "Haaland equation for the Darcy friction factor",
+  "page": "https://stoodfast.com/formulas/haaland-friction-factor.html",
+  "json": "https://stoodfast.com/formulas/haaland-friction-factor.json"
+ }
 }

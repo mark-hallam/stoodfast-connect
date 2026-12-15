@@ -15,12 +15,13 @@ import re
 from typing import Optional
 
 from . import spec
-from .accuracy import accuracy_of, brief as accuracy_brief
+from .accuracy import EXACT_AS_WRITTEN, accuracy_of, as_written, brief as accuracy_brief
 from .cite import citation as make_citation
 from .derive import search_doc
-from .errors import (EvaluationTimeout, InvalidInput, NotFound, Refused, StoodfastError)
+from .errors import (EvaluationTimeout, InvalidInput, NeedsMpmath, NotFound, Refused, StoodfastError)
 from .index import SearchIndex, claim_words, empty_search_note, normalize_site_index, site_name, stem, symbol_key, tokens
-from .safe_eval import Deadline, build, constant_value, make_backend, parse, read_number, read_test_point
+from .safe_eval import (STABILITY_RUNS, Deadline, OutOfDoubleRange, build, constant_value, judge, make_backend,
+                        meaningful_digits, parse, read_number, read_reference, read_test_point)
 from .safe_eval import _NUMBER as NUMBER_RE
 from .store import Doc, Store
 
@@ -29,6 +30,32 @@ SUMMARY_FORMS = ("text", "latex", "python")
 SITE_STOP = frozenset("and are for from its that the this with".split())   # function words the site's word index leaves out
 SITE_MAX_WORDS = 8          # words of one query that are looked up in the site's word index
 NEAR_MATCHES = 5
+PAGE_MAX, PAGE_MAX_NARROW = 15, 8
+MPMATH_HINT = ("install mpmath (pip install 'stoodfast[mpmath]'), which computes at any size and precision; "
+               "stoodfast eval <id> name=value then uses it")
+
+
+def out_of_range(formula_id: str, why: str) -> NeedsMpmath:
+    """The refusal for a value double precision cannot hold. No number is returned."""
+    what = {
+        "overflow": "the value at these inputs is too large for ordinary double-precision arithmetic (beyond about 1.8e308), "
+                    "or a step on the way to it was",
+        "underflow": "the value at these inputs is too small for ordinary double-precision arithmetic (below about 2.2e-308): "
+                     "it would be shown as zero, which it is not",
+        "undefined": "the arithmetic ran outside ordinary double-precision range at these inputs and gave no number",
+    }[why]
+    return NeedsMpmath(f"{formula_id}: {what}; no value is returned", hint=MPMATH_HINT,
+                       reason="not a number" if why == "undefined" else why)
+
+
+def lost_precision(formula_id: str, digits: int, zero: bool) -> NeedsMpmath:
+    if zero:
+        text = (f"{formula_id}: the result at these inputs cannot be told from zero in ordinary double-precision arithmetic "
+                "(terms cancel completely); no value is returned")
+    else:
+        text = (f"{formula_id}: at these inputs ordinary double-precision arithmetic keeps about {digits} meaningful digits of "
+                "the result (terms nearly cancel, or the result hangs on the last digits of the inputs); no value is returned")
+    return NeedsMpmath(text, hint=MPMATH_HINT, reason="loss of precision", meaningful_digits=digits)
 
 
 def inputs_text(value, be) -> str:
@@ -122,7 +149,7 @@ class Library:
                     "target": x.get("tn", ""),
                     "status": x.get("st") or (accuracy_of({"id": i}, e)["status"] if err else "unknown"),
                     "status_basis": "record" if x.get("st") else "catalogue summary",
-                    "error_text": err.get("text"),
+                    "error_text": err.get("text"), "status_note": x.get("sn"),
                 }
             known = set(docs)
             site = (self.store._cache_manifest().get("site_indexes") or {})
@@ -166,11 +193,16 @@ class Library:
         body" finds "blackbody"), or the whole query must be a name, the id or a symbol of the formula. Otherwise
         the result is empty. Formulas that match only some of the words are never results: when there is no
         result, those that match at least half the words are offered under near_matches."""
-        if not (query or field or symbol or quantity or status):
+        if not ((query or "").strip() or field or symbol or quantity or status):
             raise InvalidInput("give a query, or at least one of field, symbol, quantity, status")
         index = self._index()
         entries, field_names, doc = self._catalog()
         query = query or ""
+        # How many results one call returns, the same everywhere: 15, or 8 for a search by status without a field
+        # and for a query of more than six words (those read more of the site's index files on the hosted connector).
+        many_words = len({w for w in site_name(query).split(" ") if len(w) >= 3 and w not in SITE_STOP}) > 6
+        page_max = PAGE_MAX_NARROW if (status and not field) or many_words else PAGE_MAX
+        asked, limit = limit, min(limit, page_max)
         site_words = self._site_word_search(index, entries, query, symbol) if query.strip() else None
         if site_words is not None:                    # the site's word lists are at hand: its rule, its lists
             allowed = set(index.search("", field, symbol, quantity, status, limit=len(index.docs) + 1)["ids"])
@@ -197,7 +229,7 @@ class Library:
             hit = {"id": i, "title": e.get("title"), "computes": e.get("computes"), "fields": e.get("fields"),
                    "accuracy": {"status": d["status"], "basis": d["status_basis"],
                                 # the catalogue's text says "exact" for a lab's report: never repeat it beside that status
-                                "text": d.get("error_text") if d["status"] in ("proven", "measured", "exact") else None},
+                                "text": as_written(d.get("error_text")) if d["status"] in ("proven", "measured", "exact") else None},
                    "score": found["scores"].get(i, 0.0), "coverage": found["coverage"].get(i, 0.0),
                    "json": e.get("json") or f"{self.store.base_url}/formulas/{i}.json",
                    "page": f"{self.store.base_url}/formulas/{i}.html"}
@@ -206,6 +238,12 @@ class Library:
                 syms = [s for s in d.get("symbols") or [] if symbol_key(s) == want]
                 if syms:
                     hit["matched_symbol"] = syms[0]
+            if d["status"] == "exact":
+                hit["accuracy"]["status_label"] = EXACT_AS_WRITTEN        # the code stays "exact"; this is what to show
+            if d.get("status_note"):                          # the site's sentence goes wherever the status goes
+                hit["accuracy"]["note"] = d["status_note"]
+                if hit["accuracy"]["text"] in (None, EXACT_AS_WRITTEN):
+                    hit["accuracy"]["text"] = d["status_note"]
             results.append(hit)
         data = {"query": query, "filters": {k: v for k, v in (("field", field), ("symbol", symbol),
                                                                ("quantity", quantity), ("status", status)) if v},
@@ -213,6 +251,11 @@ class Library:
                 "library_size": len(entries)}
         if site_words is not None:
             data["index"] = "site index files"
+        data["more"] = found["total"] > offset + len(results)
+        if data["more"]:
+            data["next_offset"] = offset + len(results)
+        if asked > page_max:
+            data["limit_note"] = f"at most {page_max} results are returned per request here; use offset for more"
         if not results:
             if found["unmatched"]:
                 data["unmatched_words"] = found["unmatched"]
@@ -347,10 +390,12 @@ class Library:
         entries, _f, _d = self._catalog_or_empty()
         acc = accuracy_of(record, entries.get(id))
         linked = self._claims_for_formula(record)             # explicit links from the site only
+        short = ("id", "name", "kind", "relation", "stored_at", "formula", "range", "proven_worst_error", "claim_quoted", "verdict", "json")
         if linked:
-            acc["audited_claims"] = [{k: c[k] for k in ("id", "name", "kind", "formula", "range", "proven_worst_error",
-                                                         "claim_quoted", "verdict", "json") if c.get(k) is not None}
-                                     for c in linked]
+            acc["audited_claims"] = [{k: c[k] for k in short if c.get(k) is not None} for c in linked]
+        own = self._audits_of_this_formula(record)            # audits of this very formula, kept apart from the others
+        if own:
+            acc["audits_of_this_formula"] = [{k: c[k] for k in short if c.get(k) is not None} for c in own]
         return acc, self._citation(doc, record, (acc.get("applies_to") or {}).get("fingerprint") or self._fingerprint(record))
 
     def cite_formula(self, id: str, style: str = "all"):
@@ -510,6 +555,18 @@ class Library:
                "citation": c.get("citation"), "page": c.get("page")}
         return {k: v for k, v in out.items() if v is not None}
 
+    @staticmethod
+    def _audits_of_this_formula(record: dict) -> list:
+        """Audits of this very formula (against another entry's exact definition), as the record states them."""
+        out, seen = [], set()
+        for a in record.get("audits_of_this_formula") if isinstance(record.get("audits_of_this_formula"), list) else []:
+            cid = (a.get("claim_id") or a.get("id")) if isinstance(a, dict) else None
+            key = (cid, a.get("stored_at") if isinstance(a, dict) else None)       # one audit may hold several stored results
+            if isinstance(cid, str) and spec.ID_RE.match(cid) and key not in seen:
+                seen.add(key)
+                out.append({"id": cid, "match": "this formula", **{k: v for k, v in a.items() if k not in ("claim_id", "id")}})
+        return out
+
     def _claims_for_formula(self, record: dict) -> list:
         """Audits the site links to this formula. Explicit links only.
 
@@ -545,21 +602,26 @@ class Library:
 
     def _claim_search(self, query: str):
         """Audit ids for a query, by the words of their names (the site's claims/words.json).
-        Returns ({id: [words matched]}, words used, words ignored), or None when the site has no such file."""
-        asked = list(dict.fromkeys(claim_words(query)))
-        containers, main, _doc = self._split_file("claims/words.json", "words", asked)
+
+        Every word of three characters or more that is not a generic word ("formula", "equation", ...) must be
+        carried by the audit's name. Returns ({id: [words matched]}, words required, words left out, words that match
+        no audit), or None when the site has no such file."""
+        generic = frozenset(spec.load()["claims"]["generic_words"]["words"])
+        every = list(dict.fromkeys(claim_words(query)))
+        required = [w for w in every if len(w) >= 3 and w not in generic]
+        containers, main, _doc = self._split_file("claims/words.json", "words", required)
         if main is None:
             return None
         table = {}
         for c in containers:
             table.update(c)
-        used = [w for w in asked if isinstance(table.get(w), list)]
         hits: dict = {}
-        for w in used:
-            for cid in table[w]:
+        for w in required:
+            for cid in table.get(w) if isinstance(table.get(w), list) else []:
                 if isinstance(cid, str) and spec.ID_RE.match(cid):
                     hits.setdefault(cid, []).append(w)
-        return hits, used, [w for w in asked if w not in used]
+        unmatched = [w for w in required if not isinstance(table.get(w), list)]
+        return hits, required, [w for w in every if w not in required], unmatched
 
     def get_claims(self, id: Optional[str] = None, query: Optional[str] = None, detail: str = "summary"):
         full = detail == "full"
@@ -582,47 +644,87 @@ class Library:
                 if linked:
                     data["library_formula"] = {"id": linked, "match": "linked",
                                                "json": f"{self.store.base_url}/formulas/{linked}.json"}
+                same = claim.get("audited_formula_record")
+                if isinstance(same, dict) and isinstance(same.get("id"), str) and spec.ID_RE.match(same["id"]):
+                    # the audited formula is itself a library entry: not the entry it was audited against
+                    data["audited_formula_record"] = {"id": same["id"], "title": same.get("title"), "match": "the audited formula itself",
+                                                      "json": f"{self.store.base_url}/formulas/{same['id']}.json"}
+                variant = claim.get("variant_formula_record")
+                if isinstance(variant, dict) and isinstance(variant.get("id"), str) and spec.ID_RE.match(variant["id"]):
+                    # a library entry that is a variant of the audited formula, with its own stored result in this audit
+                    data["variant_formula_record"] = {k: v for k, v in {
+                        "id": variant["id"], "title": variant.get("title"), "stored_as": variant.get("stored_as"),
+                        "what": variant.get("what"), "match": "a variant of the audited formula",
+                        "json": f"{self.store.base_url}/formulas/{variant['id']}.json"}.items() if v is not None}
                 return data, self._citation(doc, claim)
-            record, rdoc = self._record(id)               # NotFound if it is neither an audit nor a formula
+            try:
+                record, rdoc = self._record(id)
+            except NotFound:                              # neither an audit nor a formula
+                raise NotFound(f"no audit or formula with id {id!r} in Stoodfast",
+                               hint="get_claims with a query finds audits; search_formulas finds formulas") from None
             linked = self._claims_for_formula(record)
-            index, about, index_doc = self._claims_index([c["id"] for c in linked]) if linked else ({}, {}, None)
-            rows = []
-            for c in linked:
+            own = self._audits_of_this_formula(record)
+            wanted = [c["id"] for c in linked + own]
+            index, about, index_doc = self._claims_index(wanted) if wanted else ({}, {}, None)
+
+            def with_label(c):
                 entry = index.get(c["id"]) or {}
                 row = dict(c)
-                for k in ("label", "error_kind"):             # the site's label, from its index, beside the record's own fields
+                # the site's label, from its index, beside the record's own fields; the label is of the audit's
+                # headline formula, so a row for another stored result of the audit (stored_at) does not take it
+                for k in (("error_kind",) if c.get("stored_at") else ("label", "error_kind")):
                     if entry.get(k) is not None:
                         row.setdefault(k, entry[k])
                 if full:
                     row = {**(self._one_claim(c["id"])[0] or {}), **row}
-                rows.append(row)
+                return row
+            rows, own_rows = [with_label(c) for c in linked], [with_label(c) for c in own]
             data = {"kind": "claims_for_formula", "formula": {"id": id, "title": record.get("title")},
                     "count": len(rows), "claims": rows, "label_rule": about.get("label_rule"),
                     "label_rule_note": about.get("label_rule_note"), "error_kinds": reading["error_kinds"]}
-            if not rows:
+            if own_rows:
+                # Two different things, kept apart: audits of this very formula (how far it is from the exact
+                # definition of another entry), and audits of other published formulas for the same quantity.
+                data["audits_of_this_formula"] = own_rows
+                data["reading_of_lists"] = ("audits_of_this_formula: audits of this formula itself, against the exact definition "
+                                            "of another entry. claims: audits of other published formulas for the same "
+                                            "quantity, against this entry's exact definition.")
+            if not rows and not own_rows:
                 data["note"] = "The site links no audited claim to this formula."
-            from_record = bool(record.get("audited_everyday_formulas"))
+            elif not rows:
+                data["note"] = ("No other published formula for this quantity is audited against this entry; "
+                                "audits_of_this_formula lists the audits of this formula itself.")
+            from_record = bool(record.get("audited_everyday_formulas") or record.get("audits_of_this_formula"))
             cite_doc = rdoc if from_record or index_doc is None else index_doc
             return ({k: v for k, v in data.items() if v is not None},
                     self._citation(cite_doc, record if cite_doc is rdoc else None))
         if query:
             found = self._claim_search(query)
             if found is not None:
-                hits, used, ignored = found
+                # The same strict rule as the formula search: an audit is a result only when its name carries every
+                # word. A word that matches no audit means there is no such audit; partial matches are near matches.
+                hits, required, ignored, unmatched = found
                 index, about, index_doc = self._claims_index(list(hits))
                 order = sorted((c for c in hits if c in index), key=lambda c: (-len(hits[c]), c))
-                if any(len(hits[c]) == len(used) for c in order):      # the site's rule: keep the ids every word lists
-                    order = [c for c in order if len(hits[c]) == len(used)]
-                rows = [{**self._claim_row(c, index[c]), "matched_words": hits[c],
-                         "coverage": round(len(hits[c]) / len(used), 3)} for c in order]
+                full = [c for c in order if required and len(hits[c]) == len(required)]
+                rows = [{**self._claim_row(c, index[c]), "matched_words": hits[c], "coverage": 1} for c in full]
                 data = {"kind": "claim_list", "query": query, "count": len(rows), "claims": rows,
-                        "words_used": used, "words_ignored": ignored, "index": "site word index",
+                        "words_used": required, "words_ignored": ignored, "index": "site word index",
                         "label_rule": about.get("label_rule"), "label_rule_note": about.get("label_rule_note"),
                         "about": about.get("about"), "error_kinds": reading["error_kinds"]}
                 if not rows:
-                    data["note"] = "No audit carries these words in its name. Stoodfast may not have audited this formula: say so."
-                elif all(r["coverage"] < 1 for r in rows):
-                    data["note"] = "No audit carries every word (coverage < 1): these are partial matches."
+                    if unmatched:
+                        data["unmatched_words"] = unmatched
+                    near = [{"id": c, "name": index[c].get("name"), "label": index[c].get("label"),
+                             "coverage": round(len(hits[c]) / len(required), 3), "matched_words": hits[c],
+                             "missing_words": [w for w in required if w not in hits[c]],
+                             "json": f"{self.store.base_url}/claims/{c}.json"}
+                            for c in order if len(hits[c]) * 2 >= len(required)][:NEAR_MATCHES]
+                    if near:
+                        data["near_matches"] = [{k: v for k, v in n.items() if v is not None} for n in near]
+                    data["note"] = ("No audit in the Stoodfast library carries every word of the query."
+                                    + (" near_matches lists audits that carry some of the words; they are not results and may be "
+                                       "of other formulas." if near else ""))
                 return {k: v for k, v in data.items() if v is not None}, self._citation(index_doc)
         index, about, index_doc = self._claims_index()
         rows = [self._claim_row(cid, e) for cid, e in sorted(index.items())]
@@ -641,7 +743,12 @@ class Library:
     eval_time_limit = 20.0          # seconds; adapters may change it (the command line's --time-limit)
 
     def evaluate_formula(self, id: str, inputs: dict, form: str = "auto", digits: int = 30,
-                         time_limit: Optional[float] = None, backend: str = "auto"):
+                         time_limit: Optional[float] = None, backend: str = "auto",
+                         _unchecked: bool = False, _as_test_point: bool = False):
+        """The last two arguments are for scripts/check_corpus.py only (they are not part of the action, and no adapter
+        can pass them): _unchecked returns the bare value with no self-check and no confirmation, to scan every test
+        point of the library in reasonable time; _as_test_point reads the inputs the way a record's test point is
+        read (a float64 value in its shortest form) and not as the decimal written."""
         time_limit = time_limit or self.eval_time_limit
         limits = spec.load()["limits"]
         record, doc = self._record(id)
@@ -718,8 +825,9 @@ class Library:
         part = plan["part"]
         deadline = Deadline(time_limit)
 
-        def attempt(extra_dps: int) -> dict:
+        def attempt(extra_dps: int, check: bool = True) -> dict:
             be = make_backend(digits, deadline, backend, extra_dps)
+            tracked = getattr(be, "tracks", False)              # float64: watch the range, and measure the meaningful digits
             warnings, const_values, const_shown = [], {}, {}
 
             # Constants come from the shared table. The caller may override a constant the form
@@ -750,8 +858,8 @@ class Library:
                     const_values[c] = from_table(c)
                     const_shown[c] = table[c]["value"]
             shown = dict(const_shown)
-            user = {n: read_number(n, v, be, limits["input_value_chars"]) for n, v in inputs.items()
-                    if n not in plan["consts"]}
+            user = {n: (read_test_point(n, v, be) if _as_test_point else read_number(n, v, be, limits["input_value_chars"]))
+                    for n, v in inputs.items() if n not in plan["consts"]}
             ignored = sorted(n for n in user if n not in plan["params"] and n not in plan["input_fns"])
             if ignored:
                 warnings.append(f"{', '.join(ignored)} given but not used: this form does not depend on "
@@ -765,14 +873,50 @@ class Library:
                 solved = self._solve_parameter(unknown, solve_from, plan, input_runs, user, env, be, deadline)
                 env[unknown] = solved["value"]
                 warnings.extend(solved.pop("warnings"))
+            if tracked:
+                be.reset()
             computed = self._fill_inputs(plan, input_runs, env)
             env.update({n: v for n, v in user.items() if n in plan["input_fns"]})     # as given, not as recomputed
             self._range_warnings(plan, env, record, key, be, warnings)
+            if tracked and any(not math.isfinite(v) for v in computed.values()):
+                raise out_of_range(id, "overflow")
+            if not tracked:
+                be.unsettled = 0.0
             value = run_target({n: env[n] for n in plan["target"].args})
-            check = self._self_check(plan, run_target, input_runs, const_values, be, deadline, digits)
-            return {"be": be, "value": value, "computed": computed, "solved": solved, "check": check,
-                    "warnings": warnings, "constants": shown, "user": user, "const_values": const_values}
+            integral_error = 0.0 if tracked else be.unsettled
+            meaningful = None
+            if tracked:
+                # A value that double precision cannot hold, or whose digits were lost on the way, is never shown as
+                # a number. How many digits mean anything: run the form three times more with every step, and every
+                # value that is not a whole number, nudged in its last place; where the runs part company, the
+                # digits beyond are not meaningful.
+                why = judge(value, be)
+                if why:
+                    raise out_of_range(id, why)
+                runs = []
+                for run in STABILITY_RUNS:
+                    try:
+                        be.reset(run)
+                        nudged = {n: (v if n in computed and n not in user else be.leaf(v)) for n, v in env.items()}
+                        self._fill_inputs(plan, input_runs, nudged)
+                        nudged.update({n: be.leaf(v) for n, v in user.items() if n in plan["input_fns"]})
+                        runs.append(run_target({n: nudged[n] for n in plan["target"].args}))
+                    except EvaluationTimeout:
+                        raise
+                    except StoodfastError:
+                        runs.append(None)                       # a nudge of one rounding error breaks the form here
+                be.reset()
+                meaningful = meaningful_digits(value, runs)
+                if meaningful < 6:
+                    raise lost_precision(id, meaningful, value == 0)
+            checked = (self._self_check(plan, run_target, input_runs, const_values, be, deadline, digits) if check else None)
+            return {"be": be, "value": value, "computed": computed, "solved": solved, "check": checked, "extra": extra_dps,
+                    "warnings": warnings, "constants": shown, "user": user, "const_values": const_values,
+                    "meaningful": meaningful, "integral_error": integral_error}
 
+        if _unchecked:
+            bare = attempt(12, check=False)
+            return {"value": bare["be"].to_text(bare["value"], digits), "backend": bare["be"].name}, None
         # Precision ladder: when the record's test values are not reproduced, the usual cause is
         # cancellation, so retry with more working digits before giving up.
         ladder = (12, digits + 40, 3 * digits + 120)
@@ -791,6 +935,45 @@ class Library:
                 break
         be, check, warnings = got["be"], got["check"], got["warnings"]
         shown_digits = min(digits, be.digits)
+        if check["passed"] is None and check.get("reason") == "out of range":
+            raise NeedsMpmath(f"{id} could not be checked here: every test value on record that was tried is outside "
+                              "ordinary double-precision range, so no value is returned", hint=MPMATH_HINT, self_check=check)
+        if got["meaningful"] is not None and got["meaningful"] < 15:
+            shown_digits = min(shown_digits, got["meaningful"])
+        if got["meaningful"] is not None and got["meaningful"] <= 12:      # a digit or two fewer is said by `digits`
+            warnings.append(f"about {got['meaningful']} digits are meaningful in double precision at these inputs (the result "
+                            "is sensitive to the last digits of the inputs or of the steps on the way); mpmath gives more")
+        if check.get("complete") is False:
+            warnings.append(f"the self-check is partial: {check['note']}")
+        if be.name == "mpmath" and check["passed"] is not None:
+            # Arbitrary precision can still lose digits to cancellation. The value is computed again with many more
+            # working digits and must agree to the digits asked for; if it does not, the more precise value takes
+            # its place and is itself confirmed the same way. A value that is never confirmed is not returned.
+            def as_seen_by(other, v):
+                def part(x):
+                    return other.from_text(be.to_text(x, digits + 8))
+                if be.is_real(v):                             # a complex number with no imaginary part counts as real
+                    return part(v.real if hasattr(v, "real") else v)
+                return other.ctx.mpc(part(v.real), part(v.imag))
+            confirmed = False
+            # ten more working digits show any loss beyond the guard digits; a larger step follows only if they disagree
+            for more in (10, digits + 40, 2 * digits + 80):
+                try:
+                    higher = attempt(got["extra"] + more, check=False)
+                except EvaluationTimeout:
+                    raise EvaluationTimeout(f"{id}: the value could not be confirmed at a higher precision in the time "
+                                            "allowed, so no value is returned",
+                                            hint="allow more time (--time-limit on the command line)") from None
+                diff = higher["be"].rel_diff(as_seen_by(higher["be"], got["value"]), higher["value"])
+                if diff == diff and diff <= 10.0 ** -(min(digits, be.digits) + 1):
+                    confirmed = True
+                    break
+                higher["check"], higher["warnings"] = check, warnings
+                got, be = higher, higher["be"]
+            if not confirmed:
+                raise Refused(f"{id}: the value at these inputs does not settle as the working precision is raised "
+                              f"(to {got['be'].ctx.dps} digits), so no value is returned",
+                              hint="check the inputs against the record's stated ranges")
         if check["passed"] is False:
             worst = check["max_relative_difference"]
             reliable = int(-math.log10(worst)) - 1 if 0 < worst < 1 else 0
@@ -806,6 +989,26 @@ class Library:
             check["reduced_to_digits"] = reliable
             warnings.append(f"the evaluator reproduces the record's test values to about {reliable} digits only, "
                             f"so the value is shown to {shown_digits} digits")
+        if be.name == "float64" and check["passed"] is True and not check.get("reduced_to_digits") \
+                and check.get("max_relative_difference", 0) > 0:
+            # Never more digits than the evaluator has shown it can reach on this form's own test values.
+            reached = math.floor(-math.log10(check["max_relative_difference"]))
+            if reached < shown_digits:
+                shown_digits = reached
+                warnings.append(f"this evaluator reproduces the record's test values to about {reached} digits, "
+                                f"so the value is shown to {reached}")
+        if got["integral_error"] > 10.0 ** -(shown_digits + 2):
+            # An integral that mpmath itself does not claim to know to the digits asked for. Its estimate tends to be
+            # a little kind, so one digit more is held back.
+            known = max(0, math.floor(-math.log10(got["integral_error"])) - 1)
+            if known < 6:
+                raise Refused(f"{id}: an integral in this formula is known to only about {known} digits at these inputs "
+                              "(mpmath's own error estimate), so no value is returned",
+                              hint="check the inputs against the record's stated ranges", self_check=check)
+            if known < shown_digits:
+                shown_digits = known
+                warnings.append(f"an integral in this formula is known to about {known} digits at these inputs "
+                                f"(mpmath's own error estimate), so the value is shown to {known}")
         if check["passed"] is None and check.get("reason") == "timeout":
             raise EvaluationTimeout(f"{id} could not be checked against its test values in the time allowed "
                                     f"({check['note']}), so no value is returned",
@@ -820,11 +1023,19 @@ class Library:
         acc = accuracy_of(record, entries.get(id))
         if key == "exact":
             form_accuracy = (accuracy_brief(acc) if acc["status"] in ("reported", "machine-checked")
-                             else {"status": "exact", "status_label": "exact", "value": None, "value_text": "exact",
-                                   "quote": "exact definition evaluated numerically to the digits shown"})
+                             else {"status": "exact", "status_label": EXACT_AS_WRITTEN, "value": None, "value_text": EXACT_AS_WRITTEN,
+                                   "quote": "the entry's exact definition, evaluated as written to the digits shown"})
         else:
             form_accuracy = accuracy_brief(acc)
             form_accuracy["note"] = "the error of this formula against the exact definition, not of the arithmetic"
+        if acc.get("status_note"):                            # the site's sentence goes wherever the status goes
+            form_accuracy["status_note"] = acc["status_note"]
+            if acc.get("value_text"):
+                form_accuracy["value_text"] = acc["value_text"]        # the site's own line, never the bare word
+            if acc["status_note"] not in form_accuracy["quote"]:
+                form_accuracy["quote"] = f"{form_accuracy['quote']}. {acc['status_note']}"
+            if acc.get("approximation_of"):
+                form_accuracy["approximation_of"] = acc["approximation_of"]
         value = got["value"]
         real = be.is_real(value)
         if not real:
@@ -929,22 +1140,50 @@ class Library:
                 "method": f"solved {name}({param}) = {name} on the record's range of {param} "
                           "(one crossing found on a 129-point scan)"}
 
+    @staticmethod
+    def _test_points(plan, be):
+        """The record's test points this backend can use, and how many it cannot: (tests, usable indices, outside, unreadable).
+        A point is outside when float64 cannot hold its inputs or its value in full; arbitrary precision has no outside."""
+        tests = [t for t in (plan["part"].get("test_values") or []) if isinstance(t, dict) and isinstance(t.get("at"), dict)]
+        usable, outside, unreadable = [], 0, 0
+        for i, t in enumerate(tests):
+            try:
+                for k, v in t["at"].items():
+                    read_test_point(k, v, be)
+                read_reference("value", t.get("value"), be)
+                usable.append(i)
+            except OutOfDoubleRange:
+                outside += 1
+            except InvalidInput:
+                unreadable += 1
+        return tests, usable, outside, unreadable
+
+    @staticmethod
+    def _picks(usable: list) -> list:
+        m = len(usable)
+        return [usable[k] for k in sorted({0, m // 4, m // 2, (3 * m) // 4, m - 1})]
+
     def _check_all_points(self, plan, got, deadline, tolerance: float) -> bool:
         """True when every chosen test point is reproduced to within ``tolerance`` (and none ran out of time)."""
         be = got["be"]
-        tests = [t for t in (plan["part"].get("test_values") or []) if isinstance(t, dict) and isinstance(t.get("at"), dict)]
-        n = len(tests)
+        tests, usable, _outside, _unreadable = self._test_points(plan, be)
+        if not usable:
+            return False
         run_target = build(plan["target"], be)
         input_runs = {name: build(fn, be) for name, fn in plan["input_fns"].items()}
-        for i in sorted({0, n // 4, n // 2, (3 * n) // 4, n - 1}):
+        for i in self._picks(usable):
             try:
                 env = dict(got["const_values"])
                 for k, v in tests[i]["at"].items():
                     env[k] = read_test_point(k, v, be)
+                if getattr(be, "tracks", False):
+                    be.reset()
                 self._fill_inputs(plan, input_runs, env)
                 value = run_target({a: env[a] for a in plan["target"].args})
-                want = read_number("value", tests[i].get("value"), be)
-            except StoodfastError:
+                want = read_reference("value", tests[i].get("value"), be)
+            except (StoodfastError, OutOfDoubleRange):
+                return False
+            if getattr(be, "tracks", False) and judge(value, be):
                 return False
             diff = be.rel_diff(value, want)
             if math.isnan(diff) or diff > tolerance:
@@ -952,26 +1191,45 @@ class Library:
         return True
 
     def _self_check(self, plan, run_target, input_runs, const_values, be, deadline, digits) -> dict:
-        tests = [t for t in (plan["part"].get("test_values") or []) if isinstance(t, dict) and isinstance(t.get("at"), dict)]
+        """Check the form against the record's own test values, at up to five points spread over them.
+
+        A point counts as checked only when its inputs, its value on record and the value computed there are all
+        within the backend's range. A point outside that range is "not checked": it is never a pass. Points whose
+        value on record is outside the range are left out before choosing (and counted); a chosen point whose computed
+        value runs out of range is counted as not checked too. ``complete`` is true only when every test point on
+        record was within range and every chosen one was checked."""
+        tests, usable, outside, unreadable = self._test_points(plan, be)
         if not tests:
             return {"passed": None, "points": 0, "of": 0, "note": "no test values on record"}
         n = len(tests)
-        picks = sorted({0, n // 4, n // 2, (3 * n) // 4, n - 1})
+        if not usable:
+            if outside:
+                return {"passed": None, "points": 0, "of": n, "outside_range": outside, "complete": False, "reason": "out of range",
+                        "note": f"all {outside} test values on record are outside double-precision range"}
+            return {"passed": None, "points": 0, "of": n, "reason": "unusable", "note": "the record's test values could not be read"}
+        picks = self._picks(usable)
+        tracked = getattr(be, "tracks", False)
         tolerance = 1e-9 if be.name == "float64" else 10.0 ** -min(digits + 4, 24)
-        worst, done, out_of_time = 0.0, 0, False
+        worst, done, not_checked, out_of_time = 0.0, 0, 0, False
         for i in picks:
             t = tests[i]
             try:
                 env = dict(const_values)
                 for k, v in t["at"].items():
                     env[k] = read_test_point(k, v, be)
+                if tracked:
+                    be.reset()
                 self._fill_inputs(plan, input_runs, env)
                 got = run_target({a: env[a] for a in plan["target"].args})
-                want = read_number("value", t.get("value"), be)
+                if tracked and judge(got, be):
+                    not_checked += 1                             # the computed value ran out of range: not a pass
+                    continue
+                want = read_reference("value", t.get("value"), be)
             except EvaluationTimeout:
                 out_of_time = True
                 break
-            except (InvalidInput, KeyError, Refused):
+            except (InvalidInput, KeyError, Refused, OutOfDoubleRange):
+                not_checked += 1
                 continue
             diff = be.rel_diff(got, want)
             worst = max(worst, diff) if not math.isnan(diff) else float("inf")
@@ -979,16 +1237,25 @@ class Library:
             if worst > tolerance:
                 break                                            # one miss settles it: no need to spend the rest of the time
         shown = float(f"{worst:.3g}")
+        complete = outside == 0 and unreadable == 0 and not_checked == 0
+        partial = {} if complete else {
+            "complete": False, "not_checked": not_checked, "outside_range": outside,
+            "note": "; ".join(x for x in (
+                f"{outside} of the record's {n} test values are outside double-precision range and cannot be checked here" if outside else "",
+                f"{not_checked} of the {len(picks)} chosen test points ran out of double-precision range and were not checked" if not_checked else "",
+                f"{unreadable} test values could not be read" if unreadable else "") if x)}
         if done and worst > tolerance:
-            return {"passed": False, "points": done, "of": n, "max_relative_difference": shown, "tolerance": tolerance}
+            return {"passed": False, "points": done, "of": n, "max_relative_difference": shown, "tolerance": tolerance, **partial}
         if out_of_time:
             # A check cut short proves nothing, however well the points reached agreed.
             return {"passed": None, "points": done, "of": n, "reason": "timeout",
                     "note": f"only {done} of {len(picks)} chosen test points could be checked in the time allowed"}
         if done == 0:
-            return {"passed": None, "points": 0, "of": n, "reason": "unusable",
-                    "note": "the record's test values could not be read"}
-        return {"passed": True, "points": done, "of": n, "max_relative_difference": shown, "tolerance": tolerance}
+            return {"passed": None, "points": 0, "of": n, **partial,
+                    "reason": "out of range" if outside or not_checked else "unusable",
+                    "note": partial.get("note") or "the record's test values could not be read"}
+        return {"passed": True, "points": done, "of": n, "max_relative_difference": shown, "tolerance": tolerance,
+                **({"complete": True} if complete else partial)}
 
     # ---- state ------------------------------------------------------------
     def info(self) -> dict:

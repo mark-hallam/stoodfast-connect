@@ -553,7 +553,8 @@
      "label": "proven error supplied"
     }
    ],
-   "category": "holds"
+   "category": "holds",
+   "same_formula_as": "haaland-friction-factor"
   }
  ]
 }

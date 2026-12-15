@@ -38,7 +38,7 @@ test("handshake era: initialize, list, call every tool, read resources", async (
   assert.match((await tool("evaluate_formula", { id: "hall-factor", inputs: { S: "0.0001" }, digits: 12 })).data.value, /^1\.06642586066/);
   assert.equal((await tool("get_accuracy", { id: "hall-factor" })).data.status, "proven");
   assert.equal((await tool("get_claims", { id: "colebrook-swamee-jain" })).data.claim.id, "colebrook-swamee-jain");
-  assert.match((await tool("cite_formula", { id: "hall-factor", style: "bibtex" })).data.bibtex, /^@misc\{stoodfast:hall-factor,/);
+  assert.match((await tool("cite_formula", { id: "hall-factor", style: "bibtex" })).data.bibtex, /^@misc\{stoodfast_hall_factor,/);
   assert.equal((await tool("related_formulas", { id: "hall-factor", limit: 5 })).data.related.length, 5);
   const every = await tool("get_accuracy", { id: "kepler" });
   assert.equal(every.citation.license, "CC-BY-4.0");

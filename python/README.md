@@ -26,14 +26,14 @@ stoodfast info
 Add `--json` to any command for the full machine-readable result, `--live` to read the site first, `--offline`
 to never use the network.
 
+<!-- sample: stoodfast eval hall-factor S=0.0001 --digits 12 | lines 1-5 -->
 ```text
 $ stoodfast eval hall-factor S=0.0001 --digits 12
 r_H = 1.06642586066 [1]
 Form: most exact formula (Two branches joined by one switch, precise form (Nullius, 2026))
-Accuracy of the form: proven <= 0.0055% (relative error) for eta in [-12, 150]
+Accuracy of the form: proven <= 0.0055% (relative error) for |S| 1.89–1,206 µV/K
 Constants: e = 1.602176634e-19, k_B = 1.380649e-23
 Self-check: reproduces 5 of the record's 20 test values (largest relative difference 1.76e-25)
-Source: https://stoodfast.com/formulas/hall-factor.json; retrieved ...; fingerprint nff1:...; CC-BY-4.0, Stoodfast (stoodfast.com), by Mark Hallam
 ```
 
 ## Library
@@ -46,7 +46,7 @@ record = stoodfast.get("hall-factor")
 value = stoodfast.evaluate("hall-factor", {"S": "0.0001"})
 acc = stoodfast.accuracy("hall-factor")
 
-print(value.data["value"], acc.data["quote"])       # 1.0664258606640422... proven <= 0.0055% ...
+print(value.data["value"], acc.data["quote"])
 print(stoodfast.cite("hall-factor").data["bibtex"])
 print(acc.citation)                                  # url, fingerprint, content_sha256, retrieved, license, attribution
 ```
@@ -70,7 +70,7 @@ Seven read-only tools over stdio for any MCP client: `search_formulas`, `get_for
 | --- | --- |
 | proven | A worst-case error bound proved over the whole stated range |
 | measured | The largest error observed on a test grid, or agreement with measurements: not a proof |
-| exact | No approximation error within the stated model |
+| exact as written (code `exact`) | The formula is evaluated exactly as it is written, with no approximation error inside its own stated model; says nothing about how well the model matches nature or another entry |
 | machine-checked | A lab's formal proof that Stoodfast compiled and checked |
 | reported | A lab's report, not independently confirmed |
 

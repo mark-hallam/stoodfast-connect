@@ -13,6 +13,9 @@ EVAL_TIME_LIMIT_MS = "2000"
 # room for the rest of the request. A formula that needs more is answered with a clear message, not cut off.
 # On the paid plan this can be raised (for example to 2000000).
 EVAL_MAX_STEPS = "5000"
+# Plain http is answered with a 308 redirect to https, and https answers carry Strict-Transport-Security.
+# For local runs only: npx wrangler dev --var REQUIRE_HTTPS:false
+REQUIRE_HTTPS = "true"
 
 # Served at https://mcp.stoodfast.com: an address the project owns, so the host can change without the address
 # changing. Cloudflare creates the DNS record and the certificate for a custom domain.

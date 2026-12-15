@@ -20,12 +20,13 @@ test("search, get, accuracy, cite, claims, related and evaluate return the envel
   const acc = await sf.accuracy("hall-factor");
   assert.equal(acc.data.status, "proven");
   assert.match(acc.data.quote, /^proven <= 0\.0055% \(relative error\) for /);
-  assert.match((await sf.cite("hall-factor", "bibtex")).data.bibtex, /@misc\{stoodfast:hall-factor,/);
+  assert.match((await sf.cite("hall-factor", "bibtex")).data.bibtex, /@misc\{stoodfast_hall_factor,/);
   assert.equal((await sf.claims({ id: "cooper-jacob" })).data.kind, "claim");
   assert.equal((await sf.related("hall-factor", { limit: 2 })).data.related.length, 2);
   const value = await sf.evaluate({ id: "hall-factor", inputs: { S: 1e-4 } });
   assert.ok(Math.abs(value.data.value_float - 1.0664258606640422) < 1e-12);
-  assert.equal(value.data.digits, 15);
+  assert.ok(value.data.digits >= 13 && value.data.digits <= 15);        // the digits double precision can vouch for here
+  assert.ok("1.06642586066404224".startsWith(value.data.value.slice(0, value.data.digits)), value.data.value);     // and every one shown is right
   assert.ok(value.data.warnings.some((w: string) => w.includes("float64")));
 });
 

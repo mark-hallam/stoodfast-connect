@@ -53,62 +53,71 @@ not yet optimised and every cache empty, as in a new isolate. The local Workers 
 elapsed time only, not processor time, so these are Node figures for the same code; Cloudflare's processors may be
 slower, so read them with a margin.
 
-| Request | Upstream fetches (cold) | Cold: median / highest of 14 runs (ms) | Warm (ms) |
+| Request | Upstream fetches (cold) | Cold: median / highest of 7 runs (ms) | Warm (ms) |
 | --- | --- | --- | --- |
-| MCP initialize | 0 | 2.3 / 3.4 | 0.08 |
-| MCP tools/list | 0 | 2.7 / 3.2 | 0.08 |
-| search: two words | 8 | 7.7 / 10.0 | 0.44 |
-| search: four words, up to 15 results (the most returned) | 14 | 7.8 / 9.3 | 0.64 |
-| search: by symbol | 4 | 5.7 / 8.3 | 0.14 |
-| search: field + status | 17 | 8.1 / 10.4 | 0.45 |
-| search: status only (reads the title lists) | 39 | 9.8 / 12.1 | 0.54 |
-| search: words + status | 19 | 9.7 / 11.0 | 0.72 |
-| get_formula, summary | 1 | 6.3 / 7.0 | 0.65 |
-| get_formula, full | 1 | 7.1 / 8.0 | 0.88 |
-| get_accuracy, with linked audits | 1 | 6.0 / 7.2 | 0.59 |
-| get_claims, list (all 142 audits: the index and its five parts) | 6 | 7.3 / 9.2 | 0.95 |
-| get_claims, one audit | 1 | 4.8 / 5.8 | 0.39 |
-| get_claims, one audit with an absolute error | 1 | 5.2 / 6.9 | 0.21 |
-| get_claims, search: one handbook word (30 audits found) | 4 | 7.2 / 8.4 | 0.48 |
-| get_claims, search: three words ("abramowitz stegun 26.2.16") | 5 | 6.2 / 9.2 | 0.27 |
-| get_claims, search: six words spread over every part (the most fetches) | 9 | 7.8 / 11.5 | 0.41 |
-| get_claims, search: nothing found | 3 | 6.0 / 8.0 | 0.22 |
-| get_claims, a formula with 8 audits | 5 | 7.7 / 8.0 | 0.45 |
-| get_claims, a formula with 8 audits, detail=full (164 kB answer) | 13 | 9.3 / 11.0 | 1.89 |
-| GET /v1/get_claims?query=abramowitz | 4 | 5.7 / 8.1 | 0.27 |
-| search: not in the library (four words, empty result) | 7 | 7.7 / 8.6 | 0.18 |
-| search: one word misspelt (empty result, near matches) | 14 | 7.6 / 11.0 | 0.49 |
-| search: eight words (the most looked up) | 20 | 8.6 / 11.0 | 0.63 |
-| cite_formula | 1 | 6.1 / 8.0 | 0.19 |
-| related_formulas | 1 | 5.5 / 5.9 | 0.21 |
-| evaluate: closed form | 1 | 9.0 / 10.4 | 0.69 |
-| evaluate: root finding | 1 | 8.8 / 11.0 | 0.43 |
-| evaluate: an integral over the step budget (refused with a message) | 1 | 9.4 / 10.4 | 1.32 |
-| evaluate: a heavier integral (refused with a message) | 1 | 8.7 / 12.1 | 1.29 |
-| GET /v1/search_formulas | 7 | 7.5 / 9.1 | 0.12 |
-| GET /.well-known/mcp.json | 0 | 2.3 / 2.6 | 0.08 |
+| MCP initialize | 0 | 2.6 / 3.9 | 0.08 |
+| MCP tools/list | 0 | 2.5 / 3.2 | 0.09 |
+| search: two words | 8 | 6.7 / 7.2 | 0.37 |
+| search: four words, up to 15 results (the most returned) | 14 | 7.6 / 12.1 | 0.58 |
+| search: by symbol | 4 | 6.7 / 7.9 | 0.16 |
+| search: field + status | 17 | 7.2 / 8.5 | 0.60 |
+| search: status only (reads the title lists) | 39 | 9.9 / 13.4 | 0.62 |
+| search: words + status | 19 | 9.4 / 10.9 | 0.65 |
+| get_formula, summary | 1 | 5.4 / 7.0 | 0.43 |
+| get_formula, full | 1 | 5.4 / 6.1 | 0.91 |
+| get_accuracy, with linked audits | 1 | 5.5 / 6.0 | 0.39 |
+| get_claims, list (all 142 audits: the index and its five parts) | 6 | 6.5 / 7.9 | 0.98 |
+| get_claims, one audit | 1 | 4.8 / 6.0 | 0.26 |
+| get_claims, one audit with an absolute error | 1 | 5.4 / 5.9 | 0.18 |
+| get_claims, search: one handbook word (30 audits found) | 4 | 6.7 / 7.5 | 0.42 |
+| get_claims, search: three words ("abramowitz stegun 26.2.16") | 5 | 6.5 / 9.3 | 0.28 |
+| get_claims, search: six words spread over every part (the most fetches) | 9 | 6.8 / 9.8 | 0.31 |
+| get_claims, search: nothing found | 3 | 6.4 / 8.4 | 0.20 |
+| get_claims, search: one word matches no audit (no results, near matches) | 5 | 6.5 / 6.7 | 0.29 |
+| get_claims, a formula with 8 audits | 5 | 6.1 / 7.7 | 0.46 |
+| get_claims, a formula with 8 audits, detail=full (164 kB answer) | 13 | 10.1 / 12.5 | 1.99 |
+| GET /v1/get_claims?query=abramowitz | 4 | 5.9 / 8.3 | 0.29 |
+| search: not in the library (four words, empty result) | 7 | 6.0 / 8.3 | 0.15 |
+| search: one word misspelt (empty result, near matches) | 14 | 8.2 / 8.8 | 0.52 |
+| search: eight words (the most looked up) | 20 | 8.8 / 10.2 | 0.61 |
+| cite_formula | 1 | 5.6 / 7.0 | 0.20 |
+| related_formulas | 1 | 4.5 / 5.6 | 0.21 |
+| evaluate: closed form (value, three stability runs, five test points) | 1 | 9.5 / 12.1 | 0.74 |
+| evaluate: root finding | 1 | 7.9 / 11.0 | 0.58 |
+| evaluate: a value below double-precision range (refused with a message) | 1 | 6.9 / 7.4 | 0.31 |
+| evaluate: a value beyond double-precision range (refused with a message) | 1 | 6.6 / 8.0 | 0.39 |
+| evaluate: digits lost to cancellation (6 digits shown) | 1 | 7.4 / 8.7 | 0.35 |
+| evaluate: a formula that approximates another (note beside the value) | 1 | 7.7 / 9.1 | 0.48 |
+| evaluate: an integral over the step budget (refused with a message) | 1 | 10.5 / 12.1 | 1.43 |
+| evaluate: a heavier integral (refused with a message) | 1 | 9.4 / 10.8 | 1.20 |
+| GET /v1/search_formulas | 7 | 7.1 / 7.4 | 0.13 |
+| GET /.well-known/mcp.json | 0 | 2.1 / 2.6 | 0.09 |
 
 What this says, plainly:
 
-- **Warm requests use 0.1 to 1.9 ms: far inside the 10 ms limit**, with room for a processor several times slower.
+- **Warm requests use 0.1 to 2.0 ms: far inside the 10 ms limit**, with room for a processor several times slower.
+- **A calculation now does more and costs about a tenth of a millisecond more when warm**: besides the value and the
+  five test points, the form is run three more times to find how many digits are meaningful (0.74 ms for a closed
+  form, 0.58 ms for a root). A value outside double-precision range is refused in 0.3 to 0.4 ms.
 - **Finding an audit by the words of its name costs 3 to 9 small fetches** (the word index, the parts of it that can
-  hold the words, the claims index and the parts that can hold the audits found) and 0.2 to 0.5 ms warm. Listing all
+  hold the words, the claims index and the parts that can hold the audits found) and 0.2 to 0.4 ms warm. Listing all
   142 audits reads the index and its five parts: 6 fetches. No request reads `published-claims.json` (870 kB).
 - **No request makes more than 39 outgoing requests** (a search by status alone, which reads the title lists); a
   search by words makes at most 20, with eight words. The limit is 50.
-- **The first request a new isolate serves costs 2 to 10 ms here** (12 ms at the highest), because its code runs
+- **The first request a new isolate serves costs 2 to 10.5 ms here** (13.4 ms at the highest), because its code runs
   unoptimised and its caches are empty. These figures were taken on 15 December 2026 while the laptop was doing
-  other work (load average about 4): the released 0.1.0 code, measured the same day, gives 2.2 to 2.9 ms for
+  other work (load average 6 to 15): the released 0.1.0 code, measured the same day, gives 2.2 to 2.9 ms for
   `MCP initialize`, against 1.3 ms when the same code was measured on a quiet machine, so read the cold column as
   about 1.8 times what a quiet machine gives. On a slower processor the heavier first requests (a search, a
   calculation, eight audits in full) can pass 10 ms. Cloudflare allows an isolate to run over now and then; if it
   does cut one off, the caller gets Cloudflare's error 1102 and a retry reaches a warm isolate. This cannot be
   removed entirely on the free plan: it is the cost of code running for the first time.
 - **What is given up on the free plan:** a calculation that needs more than 5,000 steps is refused with a clear
-  message (1,034 of the library's 1,377 pure forms are computed within that budget; the Python package computes
-  the rest). A search returns at most 15 results per request (8 with a status filter, or with more than six words),
-  with `offset` for more; it looks up the first eight words of a query and names any it did not look up. A status
-  filter combined with words is applied to the 12 best matches and says so.
+  message (1,015 of the library's 1,379 pure forms are computed within that budget at their first test point; the
+  Python package computes the rest). A search returns at most 15 results per request (8 with a status filter and no
+  field, or with more than six words), and says how many match in all and where the next page starts; it looks up
+  the first eight words of a query and names any it did not look up. A status filter combined with words is applied
+  to the 12 best matches and says so.
 
 To repeat the measurement:
 
@@ -145,10 +154,15 @@ python scripts/set_connector_url.py "$ADDRESS"            # writes the address i
 git commit -am "Connector address"
 ```
 
-`set_connector_url.py` rewrites the registry manifest, the listing texts, the OpenAPI document of the hosted API
-and the server cards (`listings/well-known/`, `site-files/.well-known/`). Until it is run those files carry the
-placeholder `https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev`, in capitals so it cannot be mistaken for a
-working address.
+`set_connector_url.py` rewrites the registry manifest, the listing texts, the plugin manifests, the OpenAPI document
+of the hosted API and the server cards (`listings/well-known/`, `site-files/.well-known/`). It is needed only if the
+address changes.
+
+Plain `http://` requests are answered with a 308 redirect to `https://` (no data is sent over plain http), and every
+`https://` answer carries `Strict-Transport-Security: max-age=31536000`. Cloudflare's "Always Use HTTPS" setting for
+the domain does the same at the edge and can be switched on as well. The redirect is the Worker setting
+`REQUIRE_HTTPS` (on in `wrangler.toml`); a local run switches it off, because `wrangler dev` hands the Worker an
+http address: `npx wrangler dev --var REQUIRE_HTTPS:false`.
 
 Settings are in `worker/wrangler.toml`: where the data is read from, how long files are cached, the step budget.
 There are no secrets. Request logging is off, to match the privacy statement.

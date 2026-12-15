@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stoodfast-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "MCP server for the Stoodfast formula library (stdio). Run it with: uvx stoodfast-mcp"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"
 authors = [{ name = "Mark Hallam" }]
 keywords = ["mcp", "formulas", "physics", "engineering", "science", "agents"]
-dependencies = ["stoodfast[mpmath]>=0.1.1,<0.2"]
+dependencies = ["stoodfast[mpmath]>=0.1.20261215.post1,<0.2"]
 
 [project.scripts]
 stoodfast-mcp = "stoodfast_mcp:main"

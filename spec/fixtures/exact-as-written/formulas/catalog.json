@@ -1,0 +1,1083 @@
+{
+ "about": "The Stoodfast formula catalogue: one short entry per formula. For a smaller lookup index, read formulas/compact.json or per-field shards at formulas/fields/<field>.json. Each entry's json link has the full entry (exact definition, most exact formula, tuned numbers, proven or measured error, pure form, lineage); every full entry at once is formulas/all.json. Errors are relative fractions (5.38e-5 = 0.0054%).",
+ "compact": "https://stoodfast.com/formulas/compact.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "full": "https://stoodfast.com/formulas/all.json",
+ "fields": {
+  "mechanics": "Classical mechanics",
+  "thermodynamics": "Thermodynamics and statistical physics",
+  "quantum": "Quantum and atomic physics",
+  "chemistry": "Chemistry",
+  "materials": "Materials science",
+  "thermoelectrics": "Thermoelectrics",
+  "superconductivity": "Superconductivity",
+  "transport": "Transport phenomena",
+  "fluids": "Fluids",
+  "acoustics": "Acoustics",
+  "optics": "Optics",
+  "electromagnetism": "Electromagnetism",
+  "geophysics": "Geophysics",
+  "mathematics": "Mathematics",
+  "biophysics": "Biophysics",
+  "astrophysics": "Astrophysics",
+  "nuclear": "Nuclear",
+  "electrochemistry": "Electrochemistry",
+  "circuits": "Circuits",
+  "control": "Control",
+  "chemical engineering": "Chemical engineering",
+  "engineering": "Engineering",
+  "condensed matter": "Condensed matter",
+  "atmospheric physics": "Atmospheric physics"
+ },
+ "formulas": {
+  "a-weighting-frequency-response": {
+   "id": "a-weighting-frequency-response",
+   "title": "A-weighting frequency response",
+   "computes": "the A-weighting gain in decibels at a given frequency, built from the pole frequencies that IEC 61672-1 derives exactly and normalised to 0 dB at the 1 kHz reference frequency",
+   "fields": [
+    "acoustics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written; approximates ISO 226 equal-loudness level"
+   },
+   "json": "https://stoodfast.com/formulas/a-weighting-frequency-response.json",
+   "accuracy_status": "exact as written"
+  },
+  "achromatic-doublet-powers": {
+   "id": "achromatic-doublet-powers",
+   "title": "Element powers of a thin achromatic doublet",
+   "computes": "the optical power of the first (crown) element of a thin cemented or contacted doublet that brings the C (656.3 nm) and F (486.1 nm) focal lengths together for a given total power",
+   "fields": [
+    "optics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/achromatic-doublet-powers.json",
+   "accuracy_status": "exact as written"
+  },
+  "ackeret-supersonic-airfoil-lift": {
+   "id": "ackeret-supersonic-airfoil-lift",
+   "title": "Ackeret supersonic airfoil lift",
+   "computes": "the section lift coefficient of a thin airfoil in linearized supersonic flow",
+   "fields": [
+    "fluids"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/ackeret-supersonic-airfoil-lift.json",
+   "accuracy_status": "exact as written"
+  },
+  "acoustic-mismatch-kapitza-conductance": {
+   "id": "acoustic-mismatch-kapitza-conductance",
+   "title": "Kapitza conductance of an interface in the acoustic mismatch model",
+   "computes": "the thermal boundary (Kapitza) conductance between two media. It is the phonon heat flux (heat carried by sound-wave quanta) crossing a flat interface per unit temperature difference. Each phonon is transmitted with the angle-dependent acoustic (Fresnel-type) transmission coefficient, integrated over the critical cone allowed by Snell's law, and weighted by the Debye-model phonon heat capacity of side 1.",
+   "fields": [
+    "transport",
+    "materials",
+    "acoustics"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/acoustic-mismatch-kapitza-conductance.json",
+   "accuracy_status": "exact as written"
+  },
+  "annular-poiseuille-flow": {
+   "id": "annular-poiseuille-flow",
+   "title": "Laminar flow through a concentric annulus",
+   "computes": "the volume flow rate of steady, fully developed laminar flow of a Newtonian fluid, driven by a constant pressure gradient, through the gap between two coaxial circular cylinders",
+   "fields": [
+    "fluids",
+    "transport"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/annular-poiseuille-flow.json",
+   "accuracy_status": "exact as written"
+  },
+  "area-mach-relation": {
+   "id": "area-mach-relation",
+   "title": "Supersonic Mach number at a given nozzle area ratio",
+   "computes": "the Mach number on the supersonic branch of steady, quasi-one-dimensional isentropic flow of a calorically perfect gas, at a given ratio of local area to throat area A/A* in a converging-diverging nozzle, found by solving the area-Mach relation A/A* = (1/M)*[(2/(gam+1))*(1+(gam-1)/2*M^2)]^((gam+1)/(2*(gam-1))) implicitly for M > 1. The subsonic branch (M < 1) is the other root of the same equation (see in_use).",
+   "fields": [
+    "fluids",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/area-mach-relation.json",
+   "accuracy_status": "exact as written"
+  },
+  "bcs-critical-field": {
+   "id": "bcs-critical-field",
+   "title": "Critical field of a superconductor",
+   "computes": "the thermodynamic critical field of a weak-coupling superconductor",
+   "fields": [
+    "superconductivity",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "proven",
+    "bound": 4.9e-06,
+    "text": "<= 0.00049%",
+    "measured_largest_error": 4.621190282438903e-06,
+    "measured_largest_error_text": "0.00046%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/bcs-critical-field.json",
+   "accuracy_status": "proven"
+  },
+  "bcs-gap": {
+   "id": "bcs-gap",
+   "title": "Energy gap of a superconductor",
+   "computes": "the energy gap of a weak-coupling superconductor against temperature",
+   "fields": [
+    "superconductivity",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "proven",
+    "bound": 0.00011,
+    "text": "<= 0.011%",
+    "measured_largest_error": 0.00010018877575812546,
+    "measured_largest_error_text": "0.01%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/bcs-gap.json",
+   "accuracy_status": "proven"
+  },
+  "berg-sorensen-trap-power-spectrum": {
+   "id": "berg-sorensen-trap-power-spectrum",
+   "title": "Optical-trap power spectrum with hydrodynamic and aliasing corrections",
+   "computes": "the expected power spectral density of the sampled position of a bead held in an optical trap. The bead's friction depends on frequency (the full unsteady-Stokes friction with the Basset term and the added fluid mass), and sampling at a finite rate folds higher frequencies back into the measured band (aliasing). The model is a sphere far from any surface, sampled instantly with no electronic filter.",
+   "fields": [
+    "biophysics",
+    "optics",
+    "fluids"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/berg-sorensen-trap-power-spectrum.json",
+   "accuracy_status": "exact as written"
+  },
+  "binary-mass-function-companion": {
+   "id": "binary-mass-function-companion",
+   "title": "Companion mass from the spectroscopic binary mass function",
+   "computes": "the mass M2 of the unseen companion in a single-lined spectroscopic binary, found by solving the cubic f(M) = (M2 sin i)^3/(M1+M2)^2 for given mass function, primary mass and inclination. At i = 90 degrees it gives the minimum companion mass.",
+   "fields": [
+    "astrophysics",
+    "mechanics"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/binary-mass-function-companion.json",
+   "accuracy_status": "exact as written"
+  },
+  "biot-fast-p-wave-velocity": {
+   "id": "biot-fast-p-wave-velocity",
+   "title": "Biot fast compressional wave velocity",
+   "computes": "the phase velocity of Biot's fast compressional wave in a fluid-saturated porous solid against angular frequency, from Biot's dispersion relation in the H, C, M notation with constant Darcy friction b = eta/k (Biot's low-frequency-range theory, without the high-frequency viscodynamic correction F(kappa))",
+   "fields": [
+    "geophysics",
+    "acoustics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/biot-fast-p-wave-velocity.json",
+   "accuracy_status": "exact as written"
+  },
+  "blackbody": {
+   "id": "blackbody",
+   "title": "Glow of a hot object",
+   "computes": "the spectrum of thermal radiation",
+   "fields": [
+    "thermodynamics",
+    "quantum"
+   ],
+   "error": {
+    "kind": "agrees with measurements",
+    "text": "within the measurements' uncertainty"
+   },
+   "json": "https://stoodfast.com/formulas/blackbody.json",
+   "accuracy_status": "measured"
+  },
+  "blackbody-band-emission-fraction": {
+   "id": "blackbody-band-emission-fraction",
+   "title": "Blackbody fractional emission in a wavelength band",
+   "computes": "the fraction of a blackbody's total emitted power that lies at wavelengths from 0 up to lam, at temperature T (a function of the product lam*T only)",
+   "fields": [
+    "thermodynamics",
+    "optics",
+    "astrophysics"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/blackbody-band-emission-fraction.json",
+   "accuracy_status": "exact as written"
+  },
+  "blasius-boundary-layer-friction": {
+   "id": "blasius-boundary-layer-friction",
+   "title": "Blasius laminar skin friction on a flat plate",
+   "computes": "the local skin-friction coefficient Cf = tau_w/(rho*U^2/2) of the steady, incompressible, zero-pressure-gradient laminar boundary layer on a flat plate, Cf = 2*f''(0)/sqrt(Re_x), where f''(0) is the wall curvature of the Blasius solution of f''' + (1/2)*f*f'' = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+   "fields": [
+    "fluids",
+    "mechanics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/blasius-boundary-layer-friction.json",
+   "accuracy_status": "exact as written"
+  },
+  "bloch-gruneisen": {
+   "id": "bloch-gruneisen",
+   "title": "Resistivity of a metal against temperature",
+   "computes": "the electron-phonon resistivity of a metal against temperature",
+   "fields": [
+    "materials",
+    "transport"
+   ],
+   "error": {
+    "kind": "proven",
+    "bound": 6.7e-05,
+    "text": "<= 0.0067%",
+    "measured_largest_error": 6.456614044059172e-05,
+    "measured_largest_error_text": "0.0065%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/bloch-gruneisen.json",
+   "accuracy_status": "proven"
+  },
+  "bolt-torque-preload": {
+   "id": "bolt-torque-preload",
+   "title": "Bolt tightening torque for a given preload",
+   "computes": "the torque needed to tighten a threaded fastener or power screw against an axial load F. The model treats the thread as a rigid helical inclined plane with Coulomb friction, using the exact normal flank angle alpha_n, where tan(alpha_n) = tan(alpha)*cos(lambda) and tan(lambda) = l/(pi*d_m). It adds Coulomb friction under the nut or head face, taken to act at the effective collar diameter d_c",
+   "fields": [
+    "mechanics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/bolt-torque-preload.json",
+   "accuracy_status": "exact as written"
+  },
+  "bradt-peters-reaction-cross-section": {
+   "id": "bradt-peters-reaction-cross-section",
+   "title": "Geometric nucleus-nucleus reaction cross section",
+   "computes": "the total reaction cross section of a projectile nucleus on a target nucleus from the geometric overlap of sharp-sphere radii",
+   "fields": [
+    "nuclear"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/bradt-peters-reaction-cross-section.json",
+   "accuracy_status": "exact as written"
+  },
+  "capstan-belt-friction": {
+   "id": "capstan-belt-friction",
+   "title": "Capstan (belt friction) equation",
+   "computes": "the limiting ratio of the high-side to low-side tension for a flexible rope or belt sliding at impending motion around a rough drum",
+   "fields": [
+    "mechanics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/capstan-belt-friction.json",
+   "accuracy_status": "exact as written"
+  },
+  "chandrasekhar-dynamical-friction": {
+   "id": "chandrasekhar-dynamical-friction",
+   "title": "Dynamical friction on a massive body in a Maxwellian background",
+   "computes": "the magnitude of the dynamical-friction deceleration of a massive body moving through an infinite, uniform sea of lighter field particles with an isotropic Maxwellian velocity distribution",
+   "fields": [
+    "astrophysics",
+    "mechanics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/chandrasekhar-dynamical-friction.json",
+   "accuracy_status": "exact as written"
+  },
+  "chapman-enskog-gas-viscosity": {
+   "id": "chapman-enskog-gas-viscosity",
+   "title": "Viscosity of a dilute gas from kinetic theory",
+   "computes": "the Chapman-Enskog first-approximation shear viscosity of a dilute monatomic (or nearly spherical) gas, eta = (5/16)*sqrt(pi*m*k_B*T)/(pi*sigma^2*Omega22), where Omega22 = Omega(2,2)*(T*) is the reduced Lennard-Jones collision integral at T* = k_B*T/epsilon. Omega22 is declared as an input, read from the published Lennard-Jones tables or a correlation. It is not computed from its defining triple integral (deflection angle, then cross-section, then thermal average, with orbiting at low energy), because that integral cannot be evaluated smoothly in under a second. Omega22 = 1 is the rigid-sphere gas, where the formula reduces to the sqrt(T) law.",
+   "fields": [
+    "transport",
+    "fluids",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/chapman-enskog-gas-viscosity.json",
+   "accuracy_status": "exact as written"
+  },
+  "colebrook-friction-factor": {
+   "id": "colebrook-friction-factor",
+   "title": "Colebrook–White friction factor for turbulent pipe flow",
+   "computes": "the Darcy friction factor of fully developed turbulent flow in a round pipe from the Reynolds number and the relative roughness, as the root of the implicit Colebrook–White equation 1/sqrt(f) = -2 log10(r/3.7 + 2.51/(Re sqrt(f)))",
+   "fields": [
+    "fluids",
+    "engineering"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/colebrook-friction-factor.json",
+   "accuracy_status": "exact as written"
+  },
+  "compressible-isothermal-pipe-flow": {
+   "id": "compressible-isothermal-pipe-flow",
+   "title": "Gas flow rate through a long pipe at constant temperature",
+   "computes": "the mass flow rate of an ideal gas (compressibility factor Z = 1) through a straight, horizontal pipe of constant diameter at constant temperature, with a constant Darcy friction factor. It uses the full isothermal momentum balance, including the acceleration (logarithmic) term. Limitation: real natural gas at 4-10 MPa and 270-320 K has Z of about 0.8-0.9. A real pipeline therefore carries roughly 5-10% more than this ideal-gas result. Practical pipeline formulas replace R*T/M with Z_avg*R*T/M. This spec is exact only for the ideal-gas model it states.",
+   "fields": [
+    "fluids",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/compressible-isothermal-pipe-flow.json",
+   "accuracy_status": "exact as written"
+  },
+  "cooper-jacob-drawdown": {
+   "id": "cooper-jacob-drawdown",
+   "title": "Cooper-Jacob late-time drawdown around a pumping well",
+   "computes": "the late-time (straight-line) drawdown at distance r from a well pumped at a constant rate in a confined aquifer, the relation used to read transmissivity from the slope and storativity from the zero-drawdown intercept of a semi-log drawdown plot",
+   "fields": [
+    "geophysics",
+    "fluids"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "<= 5.355% for 0 < u <= 0.1 against Drawdown around a pumped well (Theis) (proven by audit); exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/cooper-jacob-drawdown.json",
+   "accuracy_status": "exact as written"
+  },
+  "crossing-number-complete-bipartite-zarankiewicz": {
+   "id": "crossing-number-complete-bipartite-zarankiewicz",
+   "title": "Zarankiewicz's formula for the crossing number of the complete bipartite graph (equality reported by OpenAI)",
+   "computes": "Zarankiewicz's formula Z(m, n) = floor(m/2) floor((m-1)/2) floor(n/2) floor((n-1)/2): a proven upper bound on the fewest crossings in any drawing of the complete bipartite graph K_{m,n}, equal to that number in every case proven (the smaller side at most 6, and K_{7,7} to K_{7,10}, K_{8,8} to K_{8,10}); equality for all m, n is reported by OpenAI and not independently confirmed",
+   "fields": [
+    "mathematics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.json",
+   "accuracy_status": "machine-checked by Stoodfast, awaiting outside review",
+   "claim_status": "machine-checked by Stoodfast, awaiting outside review"
+  },
+  "cubic-three-torus-isoperimetric-profile": {
+   "id": "cubic-three-torus-isoperimetric-profile",
+   "title": "Least-area profile of the cubic three-torus: balls, tubes, slabs (equality reported by OpenAI)",
+   "computes": "the smallest of the areas of a ball, a tube and a slab enclosing volume V in the unit cubic flat three-torus, min((36 pi)^(1/3) v^(2/3), 2 sqrt(pi v), 2) with v = min(V, 1 - V): a proven upper bound on the least area enclosing V, known to be the least area for small V and near V = 1/2; that it is the least area for every V is reported by OpenAI and not independently confirmed",
+   "fields": [
+    "mathematics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/cubic-three-torus-isoperimetric-profile.json",
+   "accuracy_status": "reported by a lab, not independently confirmed",
+   "claim_status": "reported by the authors, not independently confirmed"
+  },
+  "cylindrical-cavity-tm010-frequency": {
+   "id": "cylindrical-cavity-tm010-frequency",
+   "title": "TM010 resonance frequency and wall-loss quality factor of a cylindrical cavity",
+   "computes": "the resonant frequency and conductor wall-loss quality factor of the TM010 mode in an ideal, closed, smooth, empty, perfectly cylindrical copper cavity",
+   "fields": [
+    "electromagnetism",
+    "acoustics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/cylindrical-cavity-tm010-frequency.json",
+   "accuracy_status": "exact as written"
+  },
+  "debye-heat-capacity": {
+   "id": "debye-heat-capacity",
+   "title": "Debye heat capacity of a solid",
+   "computes": "the molar heat capacity at constant volume that lattice vibrations (phonons) give a crystal at temperature T, from the Debye model",
+   "fields": [
+    "materials",
+    "thermodynamics",
+    "condensed matter"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/debye-heat-capacity.json",
+   "accuracy_status": "exact as written"
+  },
+  "einstein-relation": {
+   "id": "einstein-relation",
+   "title": "Einstein relation",
+   "computes": "diffusion over mobility of carriers, from the carrier density",
+   "fields": [
+    "transport",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "proven",
+    "bound": 0.00038,
+    "text": "<= 0.038%",
+    "measured_largest_error": 0.00036694637055911805,
+    "measured_largest_error_text": "0.037%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/einstein-relation.json",
+   "accuracy_status": "proven"
+  },
+  "entropy-photon-number-inequality-bound": {
+   "id": "entropy-photon-number-inequality-bound",
+   "title": "Entropy photon-number inequality: least output entropy of a beam splitter (general case reported by OpenAI)",
+   "computes": "the lower bound g(eta N_A + (1 - eta) N_B) on the entropy per mode at the output of a beam splitter of transmissivity eta, where N_A and N_B are the entropy photon numbers of the two independent inputs (the photon number of the thermal state with the same entropy per mode) and g(x) = (x+1) ln(x+1) - x ln x: an equality for thermal inputs and a proven bound for Gaussian inputs and for one mode mixed with vacuum; that it holds for all finite-energy inputs is the entropy photon-number conjecture, reported proven by OpenAI and not independently confirmed",
+   "fields": [
+    "quantum",
+    "optics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/entropy-photon-number-inequality-bound.json",
+   "accuracy_status": "reported by a lab, not independently confirmed",
+   "claim_status": "reported by the authors, not independently confirmed"
+  },
+  "falkner-skan-wedge-friction": {
+   "id": "falkner-skan-wedge-friction",
+   "title": "Falkner-Skan wedge flow skin friction",
+   "computes": "the wall shear stress under a laminar similarity boundary layer whose edge velocity follows U = C*x^m (wedge flow of half-angle beta*pi/2, beta = 2m/(m+1)), from the wall-shear eigenvalue f''(0) of the Falkner-Skan boundary-value problem f''' + f*f'' + beta*(1 - f'^2) = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+   "fields": [
+    "fluids"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/falkner-skan-wedge-friction.json",
+   "accuracy_status": "exact as written"
+  },
+  "faxen-lamm-sedimentation-boundary": {
+   "id": "faxen-lamm-sedimentation-boundary",
+   "title": "Sedimenting boundary in an analytical ultracentrifuge (Faxén)",
+   "computes": "the relative concentration c/c0 at radius r and time t in a sector-shaped ultracentrifuge cell, from Faxén's solution of the Lamm equation for a single solute with sedimentation coefficient s and diffusion coefficient D. Faxén's solution is the standard closed form, valid when the boundary width is small compared with the meniscus radius. It is not the exact solution of the full Lamm equation, which has no closed form.",
+   "fields": [
+    "biophysics",
+    "chemistry",
+    "transport"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/faxen-lamm-sedimentation-boundary.json",
+   "accuracy_status": "exact as written"
+  },
+  "free-ising-tree-factor-threshold": {
+   "id": "free-ising-tree-factor-threshold",
+   "title": "Kesten-Stigum coupling of the Ising model on a regular tree, reported by OpenAI as the exact factor-of-IID threshold",
+   "computes": "the inverse temperature beta_c = atanh(1/sqrt(d - 1)) at which (d - 1) tanh^2(beta) = 1 on the d-regular tree: the classical reconstruction (Kesten-Stigum) threshold of the free Ising model; that the free Ising state can be built from independent local randomness (is a 'factor of IID') exactly when beta <= beta_c is reported by OpenAI and not independently confirmed",
+   "fields": [
+    "mathematics",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/free-ising-tree-factor-threshold.json",
+   "accuracy_status": "reported by a lab, not independently confirmed",
+   "claim_status": "reported by the authors, not independently confirmed"
+  },
+  "haaland-friction-factor": {
+   "id": "haaland-friction-factor",
+   "title": "Haaland equation for the Darcy friction factor",
+   "computes": "the Darcy friction factor for turbulent flow in a rough circular pipe",
+   "fields": [
+    "fluids"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "<= 1.425% against Colebrook–White friction factor for turbulent pipe flow (proven by audit); exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/haaland-friction-factor.json",
+   "accuracy_status": "exact as written"
+  },
+  "hall-factor": {
+   "id": "hall-factor",
+   "title": "Hall factor",
+   "computes": "the Hall factor (true over measured carrier density) from the Seebeck coefficient",
+   "fields": [
+    "thermoelectrics",
+    "transport"
+   ],
+   "error": {
+    "kind": "proven",
+    "bound": 5.5e-05,
+    "text": "<= 0.0055%",
+    "measured_largest_error": 5.379599691646142e-05,
+    "measured_largest_error_text": "0.0054%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/hall-factor.json",
+   "accuracy_status": "proven"
+  },
+  "harman-method-zt": {
+   "id": "harman-method-zt",
+   "title": "Harman method: ZT from the voltage ratio with heat-loss corrections",
+   "computes": "the ratio V_dc/V_ac of the steady (dc) voltage to the instantaneous ohmic (ac) voltage across a thermoelectric bar carrying a small current. Its ends are held by leads that conduct heat, its side faces lose heat by linearised radiation, and its contacts have electrical resistance",
+   "fields": [
+    "thermoelectrics",
+    "materials"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/harman-method-zt.json",
+   "accuracy_status": "exact as written"
+  },
+  "henon-lane-emden-critical-hyperbola": {
+   "id": "henon-lane-emden-critical-hyperbola",
+   "title": "Critical hyperbola of the Henon-Lane-Emden system (nonexistence below it reported by OpenAI)",
+   "computes": "the critical exponent q on the hyperbola (n + A)/(p + 1) + (n + B)/(q + 1) = n - 2 for the system -Laplace u = |x|^A v^p, -Laplace v = |x|^B u^q in n dimensions: the classical dividing curve, with positive radial solutions known on and above it; that the system has no positive solution on all of space anywhere below it (q smaller) is proven in low dimensions and special cases, and reported for every n >= 2 by OpenAI, not independently confirmed",
+   "fields": [
+    "mathematics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/henon-lane-emden-critical-hyperbola.json",
+   "accuracy_status": "reported by a lab, not independently confirmed",
+   "claim_status": "reported by the authors, not independently confirmed"
+  },
+  "hicks-dresselhaus-quantum-well-zt": {
+   "id": "hicks-dresselhaus-quantum-well-zt",
+   "title": "Best thermoelectric figure of merit of a 2D quantum well",
+   "computes": "the maximum over reduced chemical potential of the dimensionless figure of merit Z_2D*T of a two-dimensional quantum well with one parabolic subband and a constant relaxation time, as a function of the Hicks-Dresselhaus parameter B_2D, which is inversely proportional to the well width a",
+   "fields": [
+    "thermoelectrics",
+    "materials",
+    "quantum"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-well-zt.json",
+   "accuracy_status": "exact as written"
+  },
+  "hicks-dresselhaus-quantum-wire-zt": {
+   "id": "hicks-dresselhaus-quantum-wire-zt",
+   "title": "Best figure of merit of a quantum wire (Hicks-Dresselhaus)",
+   "computes": "the thermoelectric figure of merit ZT of a one-dimensional quantum wire, with one parabolic subband and an energy-independent relaxation time, maximised over doping (the reduced chemical potential eta measured from the lowest subband edge), as a function of the wire parameter B_1D, which grows as 1/a^2 as the wire width a shrinks",
+   "fields": [
+    "thermoelectrics",
+    "transport",
+    "materials",
+    "quantum"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-wire-zt.json",
+   "accuracy_status": "exact as written"
+  },
+  "hydrogen": {
+   "id": "hydrogen",
+   "title": "Energy levels of hydrogen",
+   "computes": "the energy levels of a one-electron atom",
+   "fields": [
+    "quantum",
+    "chemistry"
+   ],
+   "error": {
+    "kind": "agrees with measurements",
+    "text": "within the measurements' uncertainty"
+   },
+   "json": "https://stoodfast.com/formulas/hydrogen.json",
+   "accuracy_status": "measured"
+  },
+  "kepler": {
+   "id": "kepler",
+   "title": "Planetary orbits",
+   "computes": "the period of an orbit",
+   "fields": [
+    "mechanics"
+   ],
+   "error": {
+    "kind": "agrees with measurements",
+    "text": "within the measurements' uncertainty"
+   },
+   "json": "https://stoodfast.com/formulas/kepler.json",
+   "accuracy_status": "measured"
+  },
+  "kepler-equation-orbit-position": {
+   "id": "kepler-equation-orbit-position",
+   "title": "Kepler equation for orbital position",
+   "computes": "the eccentric anomaly of a body on an elliptical orbit from its mean anomaly",
+   "fields": [
+    "mechanics",
+    "astrophysics"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/kepler-equation-orbit-position.json",
+   "accuracy_status": "exact as written"
+  },
+  "lorenz-impurity": {
+   "id": "lorenz-impurity",
+   "title": "Heat carried by electrons, ionised-impurity scattering",
+   "computes": "the Lorenz number from the Seebeck coefficient (ionised-impurity scattering)",
+   "fields": [
+    "thermoelectrics",
+    "transport"
+   ],
+   "error": {
+    "kind": "proven",
+    "bound": 0.00058,
+    "text": "<= 0.058%",
+    "measured_largest_error": 0.0005620462933926262,
+    "measured_largest_error_text": "0.056%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/lorenz-impurity.json",
+   "accuracy_status": "proven"
+  },
+  "lorenz-polar": {
+   "id": "lorenz-polar",
+   "title": "Heat carried by electrons, polar-optical scattering",
+   "computes": "the Lorenz number from the Seebeck coefficient (polar-optical-like scattering)",
+   "fields": [
+    "thermoelectrics",
+    "transport"
+   ],
+   "error": {
+    "kind": "proven",
+    "bound": 0.00014,
+    "text": "<= 0.014%",
+    "measured_largest_error": 0.00013556124731595176,
+    "measured_largest_error_text": "0.014%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/lorenz-polar.json",
+   "accuracy_status": "proven"
+  },
+  "lorenz-seebeck": {
+   "id": "lorenz-seebeck",
+   "title": "Heat carried by electrons (Lorenz number)",
+   "computes": "the Lorenz number from the Seebeck coefficient (acoustic-phonon scattering)",
+   "fields": [
+    "thermoelectrics",
+    "transport"
+   ],
+   "error": {
+    "kind": "measured",
+    "largest_error": 0.0004989745565282533,
+    "text": "0.05%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/lorenz-seebeck.json",
+   "accuracy_status": "measured"
+  },
+  "mahan-sofo-narrow-band-zt": {
+   "id": "mahan-sofo-narrow-band-zt",
+   "title": "Figure of merit of a narrow transport band (Mahan–Sofo)",
+   "computes": "the dimensionless thermoelectric figure of merit ZT of a box-shaped transport distribution of reduced width w centred at reduced energy b above the chemical potential. It is written as the ratio of Fermi-window energy integrals and tends to the Mahan–Sofo delta-function limit b^2 e^b/(1+e^b)^2/lam as w goes to 0",
+   "fields": [
+    "thermoelectrics",
+    "transport",
+    "materials"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/mahan-sofo-narrow-band-zt.json",
+   "accuracy_status": "exact as written"
+  },
+  "mahler-general-volume-product-bound": {
+   "id": "mahler-general-volume-product-bound",
+   "title": "Mahler's bound (n+1)^(n+1)/(n!)^2 for general convex bodies (proven for n up to 2; all n reported by OpenAI)",
+   "computes": "the conjectured least value (n+1)^(n+1)/(n!)^2 of the volume of a convex body in n dimensions times the smallest volume of its polar body about an interior point: attained by the simplex, proven to be the minimum for n = 1, 2; that it is the minimum in every dimension is reported by OpenAI and not independently confirmed",
+   "fields": [
+    "mathematics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/mahler-general-volume-product-bound.json",
+   "accuracy_status": "reported by a lab, not independently confirmed",
+   "claim_status": "reported by the authors, not independently confirmed"
+  },
+  "marko-siggia-wormlike-chain-force": {
+   "id": "marko-siggia-wormlike-chain-force",
+   "title": "Marko-Siggia wormlike-chain force",
+   "computes": "the tensile force, in the Marko-Siggia interpolation, that holds a long inextensible wormlike chain (contour length much larger than the persistence length) at a given end-to-end fraction of its contour length",
+   "fields": [
+    "biophysics",
+    "mechanics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "<= 16.67% against the exact answer of its audit (proven by audit); exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.json",
+   "accuracy_status": "exact as written"
+  },
+  "metals-lattice": {
+   "id": "metals-lattice",
+   "title": "Heat conduction in metals, with the lattice",
+   "computes": "the heat conduction of a metal, electrons plus lattice",
+   "fields": [
+    "materials",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/metals-lattice.json",
+   "accuracy_status": "measured"
+  },
+  "metals-magnetic": {
+   "id": "metals-magnetic",
+   "title": "Heat conduction in magnetic metals",
+   "computes": "the heat conduction of a metal with a magnetic 4f shell",
+   "fields": [
+    "materials",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "agrees with measurements",
+    "text": "within the measurements' uncertainty"
+   },
+   "json": "https://stoodfast.com/formulas/metals-magnetic.json",
+   "accuracy_status": "measured"
+  },
+  "normal-tail-probability": {
+   "id": "normal-tail-probability",
+   "title": "Gaussian tail probability (Q function)",
+   "computes": "the probability that a standard normal random variable exceeds x, Q(x) = (1/sqrt(2*pi)) * integral from x to oo of exp(-t^2/2) dt = erfc(x/sqrt(2))/2",
+   "fields": [
+    "mathematics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/normal-tail-probability.json",
+   "accuracy_status": "exact as written"
+  },
+  "one-seventh-power-skin-friction": {
+   "id": "one-seventh-power-skin-friction",
+   "title": "One-seventh-power turbulent skin friction on a smooth flat plate",
+   "computes": "the average skin-friction coefficient on a smooth flat plate with laminar-to-turbulent transition using Prandtl's one-seventh-power turbulent velocity profile",
+   "fields": [
+    "fluids",
+    "transport"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/one-seventh-power-skin-friction.json",
+   "accuracy_status": "exact as written"
+  },
+  "perrin-ellipsoid-friction-factor": {
+   "id": "perrin-ellipsoid-friction-factor",
+   "title": "Perrin friction factor of a prolate spheroid",
+   "computes": "the orientation-averaged translational friction coefficient of a prolate spheroid, divided by the friction of a sphere of equal volume (the Perrin shape factor F = f/f0)",
+   "fields": [
+    "biophysics",
+    "fluids",
+    "chemistry"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/perrin-ellipsoid-friction-factor.json",
+   "accuracy_status": "exact as written"
+  },
+  "peters-eccentric-inspiral-time": {
+   "id": "peters-eccentric-inspiral-time",
+   "title": "Gravitational-wave merger time of an eccentric binary",
+   "computes": "the time for two point masses on a Keplerian orbit of semi-major axis a0 and eccentricity e0 to coalesce under quadrupole gravitational-wave emission (Peters 1964 orbit-averaged equations)",
+   "fields": [
+    "astrophysics"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.json",
+   "accuracy_status": "exact as written"
+  },
+  "planck-brightness-temperature": {
+   "id": "planck-brightness-temperature",
+   "title": "Planck brightness temperature from specific intensity",
+   "computes": "the temperature a blackbody would need to emit a measured specific intensity at a given frequency, found by inverting the Planck function exactly",
+   "fields": [
+    "astrophysics",
+    "optics",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/planck-brightness-temperature.json",
+   "accuracy_status": "exact as written"
+  },
+  "rectangular-matrix-multiplication-exponent-reported": {
+   "id": "rectangular-matrix-multiplication-exponent-reported",
+   "title": "Rectangular matrix multiplication exponent: the closed form reported by OpenAI (not confirmed)",
+   "computes": "the closed form OpenAI reports for the exponent omega(x, y, z) of multiplying matrices whose three side lengths are N^x, N^y, N^z, sorted x >= y >= z > 0: x + y + max(0, (x+y) z - x y)^2/(4 x y z). What is proven independently is only that the exponent is at least x + y, that omega(1, 1, z) = 2 for z up to 0.3213, and that the square exponent omega(1, 1, 1) lies between 2 and 2.3714; the reported value 9/4 for the square case and the formula as a whole are OpenAI's claims, not independently confirmed",
+   "fields": [
+    "mathematics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/rectangular-matrix-multiplication-exponent-reported.json",
+   "accuracy_status": "reported by a lab, not independently confirmed",
+   "claim_status": "reported by the authors, not independently confirmed"
+  },
+  "relativistic-rocket-equation": {
+   "id": "relativistic-rocket-equation",
+   "title": "Relativistic rocket equation",
+   "computes": "the final speed of a rocket in free space, starting from rest, from its exhaust speed and its mass ratio, when special relativity is included",
+   "fields": [
+    "mechanics",
+    "astrophysics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/relativistic-rocket-equation.json",
+   "accuracy_status": "exact as written"
+  },
+  "seebeck-mass": {
+   "id": "seebeck-mass",
+   "title": "Seebeck effective mass",
+   "computes": "the Seebeck effective mass from the Seebeck coefficient and the Hall carrier density",
+   "fields": [
+    "thermoelectrics",
+    "materials"
+   ],
+   "error": {
+    "kind": "measured",
+    "largest_error": 0.0003910452599302783,
+    "text": "0.039%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/seebeck-mass.json",
+   "accuracy_status": "measured"
+  },
+  "shockley-read-hall-recombination": {
+   "id": "shockley-read-hall-recombination",
+   "title": "Shockley–Read–Hall recombination",
+   "computes": "the net electron-hole recombination rate through one defect level",
+   "fields": [
+    "materials"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/shockley-read-hall-recombination.json",
+   "accuracy_status": "exact as written"
+  },
+  "sutherland-einstein-slip-diffusivity": {
+   "id": "sutherland-einstein-slip-diffusivity",
+   "title": "Sutherland-Einstein slip diffusivity",
+   "computes": "the Brownian translational diffusivity of a sphere in a viscous fluid with a Navier slip boundary condition",
+   "fields": [
+    "transport",
+    "fluids",
+    "chemistry"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/sutherland-einstein-slip-diffusivity.json",
+   "accuracy_status": "exact as written"
+  },
+  "sutherland-gas-viscosity": {
+   "id": "sutherland-gas-viscosity",
+   "title": "Sutherland viscosity law",
+   "computes": "the dynamic viscosity of a dilute gas as a function of temperature",
+   "fields": [
+    "fluids",
+    "transport"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written; approximates Viscosity of a dilute gas from kinetic theory"
+   },
+   "json": "https://stoodfast.com/formulas/sutherland-gas-viscosity.json",
+   "accuracy_status": "exact as written"
+  },
+  "thermocouple-radiation-error": {
+   "id": "thermocouple-radiation-error",
+   "title": "True gas temperature from a thermocouple reading",
+   "computes": "the true temperature of a hot gas from the steady reading of a bare thermocouple bead that gains heat from the gas by convection and loses it by radiation to cooler surroundings; the steady bead energy balance h*(T_g - T_b) = eps*sigma*(T_b^4 - T_w^4) is linear in the gas temperature, so given the bead reading the gas temperature follows exactly; the same balance is a quartic in T_b when the bead reading is predicted from a known gas temperature",
+   "fields": [
+    "thermodynamics",
+    "transport"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/thermocouple-radiation-error.json",
+   "accuracy_status": "exact as written"
+  },
+  "thomsen-weak-anisotropy-velocity": {
+   "id": "thomsen-weak-anisotropy-velocity",
+   "title": "Thomsen weak-anisotropy P-wave phase velocity in a VTI medium",
+   "computes": "the P-wave phase velocity against the phase angle from the symmetry axis in a weakly anisotropic transversely isotropic medium with a vertical symmetry axis (VTI), to first order in the Thomsen parameters epsilon and delta",
+   "fields": [
+    "geophysics",
+    "acoustics",
+    "mechanics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written; first-order expansion of Exact P-wave phase velocity in a transversely isotropic (VTI) medium"
+   },
+   "json": "https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.json",
+   "accuracy_status": "exact as written"
+  },
+  "two-carrier-hall-coefficient": {
+   "id": "two-carrier-hall-coefficient",
+   "title": "Two-carrier Hall coefficient at any field",
+   "computes": "the Hall coefficient of a conductor with one electron band and one hole band at any magnetic field, from the exact two-band Drude expression; the low-field formula is its B -> 0 limit",
+   "fields": [
+    "materials",
+    "transport",
+    "electromagnetism"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/two-carrier-hall-coefficient.json",
+   "accuracy_status": "exact as written"
+  },
+  "weighted-mobility": {
+   "id": "weighted-mobility",
+   "title": "Weighted mobility",
+   "computes": "the weighted mobility from the Seebeck coefficient and the conductivity",
+   "fields": [
+    "thermoelectrics",
+    "transport"
+   ],
+   "error": {
+    "kind": "measured",
+    "largest_error": 0.0005700883531887246,
+    "text": "0.057%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/weighted-mobility.json",
+   "accuracy_status": "measured"
+  },
+  "wiedemann-franz": {
+   "id": "wiedemann-franz",
+   "title": "Heat and electricity in metals",
+   "computes": "the heat carried by electrons in a metal, from its electrical conductivity",
+   "fields": [
+    "materials",
+    "transport",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "agrees with measurements",
+    "text": "within the measurements' uncertainty"
+   },
+   "json": "https://stoodfast.com/formulas/wiedemann-franz.json",
+   "accuracy_status": "measured"
+  },
+  "zagier-multiple-zeta-dimension": {
+   "id": "zagier-multiple-zeta-dimension",
+   "title": "Zagier's dimension numbers d_n for multiple zeta values (equality reported by OpenAI)",
+   "computes": "Zagier's numbers d_n (d_0 = 1, d_1 = 0, d_2 = 1, d_n = d_(n-2) + d_(n-3); the coefficient of t^n in 1/(1 - t^2 - t^3)): a proven upper bound on the number of multiple zeta values of weight n that are linearly independent over the rational numbers; that the dimension equals d_n is Zagier's conjecture, reported proven by OpenAI and not independently confirmed",
+   "fields": [
+    "mathematics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.json",
+   "accuracy_status": "reported by a lab, not independently confirmed",
+   "claim_status": "reported by the authors, not independently confirmed"
+  },
+  "zt-seebeck": {
+   "id": "zt-seebeck",
+   "title": "Thermoelectric figure of merit",
+   "computes": "the thermoelectric figure of merit from the Seebeck coefficient and the quality factor",
+   "fields": [
+    "thermoelectrics",
+    "transport"
+   ],
+   "error": {
+    "kind": "measured",
+    "largest_error": 0.0005223871467929797,
+    "text": "0.052%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/zt-seebeck.json",
+   "accuracy_status": "measured"
+  }
+ }
+}

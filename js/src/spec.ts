@@ -6,6 +6,8 @@ export const SPEC: Dict = JSON.parse(SPEC_JSON);
 export const CONSTANTS: Record<string, { value: string; from: string }> = JSON.parse(CONSTANTS_JSON).constants;
 export const NOTICE: string = SPEC.notice;
 export const ID_RE = /^[a-z0-9][a-z0-9-]{0,127}$/;
+/** Names of the site's own files beside the records: none is a formula or an audit. */
+export const RESERVED_IDS: Set<string> = new Set(SPEC.reserved_ids.ids);
 
 export class StoodfastError extends Error {
   code: ErrorCode;
@@ -44,6 +46,8 @@ export function checkId(value: unknown, what = "id"): string {
     throw invalid(`${what} ${JSON.stringify(String(value).slice(0, 80))} is not a valid Stoodfast id`,
       "ids are lower-case letters, digits and hyphens, for example hall-factor");
   }
+  // the name of one of the site's own files (index, catalog, ...): never a record, so nothing is fetched
+  if (RESERVED_IDS.has(value)) throw notFound(`no formula or audit has the id ${JSON.stringify(value)}`, "search_formulas finds ids");
   return value;
 }
 

@@ -1,0 +1,168 @@
+{
+ "about": "Find a Stoodfast formula by the first letter or digit of its title or of its id: fetch https://stoodfast.com/formulas/alpha/<character>.json. Titles are filed under their first letter or digit after lower-casing and removing accents. If a file has 'parts', fetch the part whose from-to range holds your title. If a title or id is in none of them, the formula is not in the library.",
+ "formulas": 1413,
+ "shards": {
+  "1": {
+   "url": "https://stoodfast.com/formulas/alpha/1.json",
+   "titles": 2,
+   "ids": 0,
+   "parts": 0
+  },
+  "a": {
+   "url": "https://stoodfast.com/formulas/alpha/a.json",
+   "titles": 56,
+   "ids": 50,
+   "parts": 0
+  },
+  "b": {
+   "url": "https://stoodfast.com/formulas/alpha/b.json",
+   "titles": 84,
+   "ids": 107,
+   "parts": 0
+  },
+  "c": {
+   "url": "https://stoodfast.com/formulas/alpha/c.json",
+   "titles": 116,
+   "ids": 120,
+   "parts": 2
+  },
+  "d": {
+   "url": "https://stoodfast.com/formulas/alpha/d.json",
+   "titles": 80,
+   "ids": 66,
+   "parts": 0
+  },
+  "e": {
+   "url": "https://stoodfast.com/formulas/alpha/e.json",
+   "titles": 73,
+   "ids": 42,
+   "parts": 0
+  },
+  "f": {
+   "url": "https://stoodfast.com/formulas/alpha/f.json",
+   "titles": 77,
+   "ids": 85,
+   "parts": 0
+  },
+  "g": {
+   "url": "https://stoodfast.com/formulas/alpha/g.json",
+   "titles": 62,
+   "ids": 59,
+   "parts": 0
+  },
+  "h": {
+   "url": "https://stoodfast.com/formulas/alpha/h.json",
+   "titles": 64,
+   "ids": 81,
+   "parts": 0
+  },
+  "i": {
+   "url": "https://stoodfast.com/formulas/alpha/i.json",
+   "titles": 45,
+   "ids": 26,
+   "parts": 0
+  },
+  "j": {
+   "url": "https://stoodfast.com/formulas/alpha/j.json",
+   "titles": 10,
+   "ids": 16,
+   "parts": 0
+  },
+  "k": {
+   "url": "https://stoodfast.com/formulas/alpha/k.json",
+   "titles": 24,
+   "ids": 47,
+   "parts": 0
+  },
+  "l": {
+   "url": "https://stoodfast.com/formulas/alpha/l.json",
+   "titles": 73,
+   "ids": 72,
+   "parts": 0
+  },
+  "m": {
+   "url": "https://stoodfast.com/formulas/alpha/m.json",
+   "titles": 75,
+   "ids": 81,
+   "parts": 0
+  },
+  "n": {
+   "url": "https://stoodfast.com/formulas/alpha/n.json",
+   "titles": 31,
+   "ids": 29,
+   "parts": 0
+  },
+  "o": {
+   "url": "https://stoodfast.com/formulas/alpha/o.json",
+   "titles": 36,
+   "ids": 29,
+   "parts": 0
+  },
+  "p": {
+   "url": "https://stoodfast.com/formulas/alpha/p.json",
+   "titles": 89,
+   "ids": 75,
+   "parts": 0
+  },
+  "q": {
+   "url": "https://stoodfast.com/formulas/alpha/q.json",
+   "titles": 5,
+   "ids": 4,
+   "parts": 0
+  },
+  "r": {
+   "url": "https://stoodfast.com/formulas/alpha/r.json",
+   "titles": 75,
+   "ids": 88,
+   "parts": 0
+  },
+  "s": {
+   "url": "https://stoodfast.com/formulas/alpha/s.json",
+   "titles": 160,
+   "ids": 157,
+   "parts": 2
+  },
+  "t": {
+   "url": "https://stoodfast.com/formulas/alpha/t.json",
+   "titles": 92,
+   "ids": 92,
+   "parts": 1
+  },
+  "u": {
+   "url": "https://stoodfast.com/formulas/alpha/u.json",
+   "titles": 11,
+   "ids": 11,
+   "parts": 0
+  },
+  "v": {
+   "url": "https://stoodfast.com/formulas/alpha/v.json",
+   "titles": 27,
+   "ids": 24,
+   "parts": 0
+  },
+  "w": {
+   "url": "https://stoodfast.com/formulas/alpha/w.json",
+   "titles": 31,
+   "ids": 39,
+   "parts": 0
+  },
+  "x": {
+   "url": "https://stoodfast.com/formulas/alpha/x.json",
+   "titles": 1,
+   "ids": 1,
+   "parts": 0
+  },
+  "y": {
+   "url": "https://stoodfast.com/formulas/alpha/y.json",
+   "titles": 4,
+   "ids": 4,
+   "parts": 0
+  },
+  "z": {
+   "url": "https://stoodfast.com/formulas/alpha/z.json",
+   "titles": 10,
+   "ids": 8,
+   "parts": 0
+  }
+ }
+}

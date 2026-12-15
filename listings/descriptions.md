@@ -16,7 +16,7 @@ Verified science formulas in exact form with proven, measured or reported accura
 
 Stoodfast is a public library of science and engineering formulas in exact form. This connector lets an assistant
 find a formula by name, symbol or what it computes, read its exact definition, compute it, and say how accurate it
-is and on what evidence: proven, measured, exact, machine-checked or reported. Every answer comes with a citation.
+is and on what evidence: proven, measured, exact as written, machine-checked or reported. Every answer comes with a citation.
 
 ## Long description
 
@@ -37,7 +37,7 @@ assistant seven read-only tools over that library:
 - **Related formulas**: what a formula is built on, a limit of, an approximation of, or shares its structure with.
 
 The statuses are kept apart. *Proven* means a worst-case error bound proved over the whole stated range. *Measured*
-means the largest error observed on a test grid. *Exact* means no approximation error within the stated model.
+means the largest error observed on a test grid. *Exact as written* means the formula is evaluated exactly as it is written, with no approximation error inside its own stated model; it says nothing about how well the model matches nature or another entry.
 *Machine-checked* means a lab's formal proof that Stoodfast compiled and checked. *Reported* means a lab's report
 that has not been independently confirmed. The connector never presents a measured or reported figure as proven.
 

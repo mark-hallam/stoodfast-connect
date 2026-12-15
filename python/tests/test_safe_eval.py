@@ -235,7 +235,7 @@ def test_a_self_check_cut_short_never_counts_as_passed(lib, monkeypatch):
     full = lib.run("evaluate_formula", args)
     assert full["ok"] and full["data"]["self_check"]["points"] == 5
     total = calls["n"]
-    per_evaluation = total // 6                                   # the value itself, then five test points
+    per_evaluation = total // 7                                   # the value, five test points, then the value again at a higher precision
     for reached in (1, 2, 3, 4):                                  # time runs out after this many test points
         calls.update(n=0, limit=per_evaluation * (1 + reached) + per_evaluation // 2)
         cut = lib.run("evaluate_formula", args)
@@ -244,6 +244,9 @@ def test_a_self_check_cut_short_never_counts_as_passed(lib, monkeypatch):
         assert f"only {reached} of 5" in cut["error"]["message"]
     calls.update(n=0, limit=per_evaluation // 2)                  # not even the value: also a timeout
     assert lib.run("evaluate_formula", args)["error"]["code"] == "timeout"
+    calls.update(n=0, limit=per_evaluation * 6 + per_evaluation // 2)     # checked, but not confirmed at a higher precision
+    unconfirmed = lib.run("evaluate_formula", args)
+    assert unconfirmed["ok"] is False and unconfirmed["error"]["code"] == "timeout" and "confirmed" in unconfirmed["error"]["message"]
 
 
 def test_fewer_digits_are_shown_only_when_every_test_point_supports_them(lib, tmp_path):
@@ -262,3 +265,94 @@ def test_fewer_digits_are_shown_only_when_every_test_point_supports_them(lib, tm
     off["pure"]["exact_definition"]["test_values"][-1]["value"] = "1.0"
     put_record(local, off)
     assert local.run("evaluate_formula", {"id": "slightly-off", "inputs": {"a": 1e8, "M": 1e24, "m": 1e18}})["error"]["code"] == "refused"
+
+
+def _cancelling_record(lib):
+    """A record whose form is (1 + x) - 1: exact for ordinary x, and all cancellation for a tiny one."""
+    record, _ = lib._record("kepler")
+    rec = json.loads(json.dumps(record))
+    rec["id"] = "one-plus-x-minus-one"
+    pure = rec["pure"]["exact_definition"]
+    pure["python"] = {"target": "def f(x):\n    return ((mp.mpf(1) + x) + mp.mpf(-1))\n"}
+    pure["symbols"] = {"x": {"unit": "1", "meaning": "a number"}}
+    pure["constants"] = []
+    pure["test_values"] = [{"at": {"x": str(v)}, "value": str(v)} for v in (0.5, 1.0, 2.0, 4.0, 8.0)]
+    rec["pure"] = {"exact_definition": pure}
+    return rec
+
+
+def test_double_precision_never_returns_a_number_it_cannot_hold_or_cannot_tell_from_zero(lib, tmp_path):
+    from stoodfast.safe_eval import Deadline, FloatBackend, MIN_NORMAL, build, judge, meaningful_digits, parse
+    be = FloatBackend(15, Deadline(5))
+
+    def run(source, **values):
+        be.reset()
+        return build(parse(source), be)({k: float(v) for k, v in values.items()})
+    # underflow: zero (or a value below full precision) from non-zero terms is not a result
+    for source, values in (("def f(x):\n    return mp.exp(x)\n", {"x": -1000}), ("def f(x):\n    return x * x\n", {"x": 1e-200}),
+                           ("def f(x):\n    return mp.power(mp.exp(x), mp.mpf(-1))\n", {"x": 1000}), ("def f(x):\n    return mp.erfc(x)\n", {"x": 40}),
+                           ("def f(x):\n    return x / mp.exp(mp.mpf(700))\n", {"x": 1e-10})):
+        assert judge(run(source, **values), be) == "underflow", source
+    assert judge(run("def f(x):\n    return x * x * x\n", x=1e308), be) == "overflow"
+    assert judge(run("def f(x):\n    return mp.exp(x) * mp.exp(mp.mpf(-1) * x)\n", x=1000), be) == "undefined"
+    # an honest zero is still a zero: a zero input, the logarithm of one, a whole-number difference
+    for source, values in (("def f(x):\n    return x * mp.exp(mp.mpf(2))\n", {"x": 0}), ("def f(x):\n    return mp.log(x)\n", {"x": 1}),
+                           ("def f(x):\n    return x + mp.mpf(-3)\n", {"x": 3})):
+        value = run(source, **values)
+        assert value == 0 and judge(value, be) is None, source
+    assert MIN_NORMAL == 2.2250738585072014e-308
+    assert meaningful_digits(1.0, [1.0, 1.0, 1.0]) == 15 and meaningful_digits(1.0, [None, None, None]) == 0
+    assert meaningful_digits(0.0, [1e-20, 0.0, 0.0]) == 0 and meaningful_digits(1.0, [1.0 + 1e-9, 1.0, None]) == 9
+
+    local = stoodfast.Library(stoodfast.Store(mode="offline", cache_dir=tmp_path / "c"))
+    put_record(local, _cancelling_record(lib))
+    fine, _c = local.evaluate_formula("one-plus-x-minus-one", {"x": "0.75"}, backend="float64")
+    assert fine["value"] == "0.75" and fine["digits"] == 15 and fine["self_check"]["complete"] is True
+    some, _c = local.evaluate_formula("one-plus-x-minus-one", {"x": "1.1e-7"}, backend="float64")
+    assert 6 <= some["digits"] <= 10 and any("digits are meaningful" in w for w in some["warnings"])
+    assert abs(float(some["value"]) / 1.1e-7 - 1) < 10.0 ** -(some["digits"] - 1)          # the digits shown are right
+    for x in ("1.1e-12", "1e-17"):                                # too few digits left, or nothing left at all
+        with pytest.raises(stoodfast.NeedsMpmath) as lost:
+            local.evaluate_formula("one-plus-x-minus-one", {"x": x}, backend="float64")
+        assert lost.value.details["reason"] == "loss of precision" and "no value is returned" in lost.value.message
+
+
+def test_arbitrary_precision_confirms_a_value_at_a_higher_precision_before_returning_it(lib, tmp_path):
+    local = stoodfast.Library(stoodfast.Store(mode="offline", cache_dir=tmp_path / "c"))
+    put_record(local, _cancelling_record(lib))
+    # 1 + 1e-50 is 1 at the first working precision: the bare answer would be 0. The confirmation finds the value.
+    data, _c = local.evaluate_formula("one-plus-x-minus-one", {"x": "1e-50"}, digits=30, backend="mpmath")
+    assert data["value"].startswith("1.00000000000000000000000000000e-50") or data["value"].startswith("1.0e-50")
+    assert data["value_float"] == 1e-50
+    plain, _c = local.evaluate_formula("one-plus-x-minus-one", {"x": "0.75"}, digits=30, backend="mpmath")
+    assert plain["value"].startswith("0.75")
+
+
+def test_a_test_value_outside_double_range_is_not_a_passed_check(lib, tmp_path):
+    rec = _cancelling_record(lib)
+    rec["id"] = "tiny-values"
+    pure = rec["pure"]["exact_definition"]
+    pure["python"] = {"target": "def f(x):\n    return mp.exp(x)\n"}
+    import mpmath
+    with mpmath.workdps(45):
+        tiny_value = mpmath.nstr(mpmath.exp(-1000000), 30)       # about 3.3e-434295: far below anything float64 holds
+    assert tiny_value.endswith("e-434295")
+    pure["test_values"] = [{"at": {"x": "-1000000.0"}, "value": tiny_value} for _ in range(4)] + [{"at": {"x": "0.0"}, "value": "1.0"}]
+    local = stoodfast.Library(stoodfast.Store(mode="offline", cache_dir=tmp_path / "c"))
+    put_record(local, rec)
+    data, _c = local.evaluate_formula("tiny-values", {"x": "1"}, backend="float64")
+    check = data["self_check"]
+    assert check["passed"] is True and check["points"] == 1 and check["complete"] is False and check["outside_range"] == 4
+    assert any("self-check is partial" in w for w in data["warnings"])
+    with pytest.raises(stoodfast.NeedsMpmath) as tiny:
+        local.evaluate_formula("tiny-values", {"x": "-1000000"}, backend="float64")
+    assert tiny.value.details["reason"] == "underflow"
+    exact, _c = local.evaluate_formula("tiny-values", {"x": "-1000000"}, digits=30, backend="mpmath")
+    assert exact["value"] == tiny_value and exact["digits"] == 30 and "value_float" not in exact
+    assert exact["self_check"]["complete"] is True and exact["self_check"]["points"] == 5
+    # every test value outside the range: nothing can be checked, so nothing is returned
+    pure["test_values"] = pure["test_values"][:4]
+    put_record(local, rec)
+    with pytest.raises(stoodfast.NeedsMpmath) as none:
+        local.evaluate_formula("tiny-values", {"x": "1"}, backend="float64")
+    assert "could not be checked" in none.value.message

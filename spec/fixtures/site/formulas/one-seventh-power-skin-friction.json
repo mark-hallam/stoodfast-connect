@@ -1,0 +1,366 @@
+{
+ "id": "one-seventh-power-skin-friction",
+ "title": "One-seventh-power turbulent skin friction on a smooth flat plate",
+ "computes": "the average skin-friction coefficient on a smooth flat plate with laminar-to-turbulent transition using Prandtl's one-seventh-power turbulent velocity profile",
+ "plain": "",
+ "fields": [
+  "fluids",
+  "transport"
+ ],
+ "exact_definition": {
+  "text": "C_f = 0.074*Re_L**(-1/5) - (0.074*Re_cr**(4/5) - 1.328*Re_cr**(1/2))/Re_L",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/one-seventh-power-skin-friction.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Fully turbulent one-seventh-power law",
+  "expression": "0.074*Re_L**(-1/5)",
+  "source": "L. Prandtl, 1921; H. Schlichting, Boundary-Layer Theory",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "turbulent momentum-integral derivation",
+   "what": "combining the 1/7th-power velocity profile with Blasius's pipe friction law to obtain C_f = 0.074*Re_L**(-1/5) for a smooth flat plate",
+   "source": "L. Prandtl, Ergebnisse der Aerodynamischen Versuchsanstalt zu Gottingen (1921/1927)"
+  },
+  {
+   "stage": "laminar-turbulent transition correction",
+   "what": "subtracting the excess turbulent drag over the laminar leading-edge region up to Re_cr",
+   "source": "H. Schlichting, Boundary-Layer Theory"
+  }
+ ],
+ "checked": {
+  "author": "agy-cli (gemini-4-neon-low)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "Prandtl's one-seventh-power law for a smooth, zero-pressure-gradient plate that is turbulent from the nose is C_f = 0.074 Re_L^{-1/5} (Ergebnisse der AVA Göttingen, 1921; stated for roughly 5×10^5 to 10^7). With a laminar leading edge and transition at Re_cr, the standard drag substitution is C_f = 0.074 Re_L^{-1/5} − (0.074 Re_cr^{4/5} − 1.328 Re_cr^{1/2})/Re_L, i.e. C_f = 0.074 Re_L^{-1/5} − A/Re_L with A = 0.074 Re_cr^{4/5} − 1.328 Re_cr^{1/2} (A ≈ 1742 at Re_cr = 5×10^5). At Re_L = Re_cr this is exactly Blasius, C_f = 1.328 Re^{-1/2}. Same mixed formula in Schlichting, Boundary-Layer Theory, and F. M. White, Fluid Mechanics. Direct evaluation: Re_L = 10^6, Re_cr = 5×10^5 gives C_f = 0.002926; Re_L = 10^7 gives C_f = 0.002772."
+ },
+ "published_values": [
+  {
+   "at": {
+    "Re_L": 1000000.0,
+    "Re_cr": 500000.0
+   },
+   "value": 0.002926,
+   "tolerance": 0.001,
+   "source": "H. Schlichting, Boundary-Layer Theory (mixed laminar-turbulent flat plate with Re_cr = 5e5, A = 1742)"
+  },
+  {
+   "at": {
+    "Re_L": 10000000.0,
+    "Re_cr": 500000.0
+   },
+   "value": 0.002772,
+   "tolerance": 0.001,
+   "source": "H. Schlichting, Boundary-Layer Theory (mixed laminar-turbulent flat plate with Re_cr = 5e5, A = 1742)"
+  }
+ ],
+ "defined_for": "the average skin-friction coefficient on a smooth flat plate with laminar-to-turbulent transition using Prandtl's one-seventh-power turbulent velocity profile",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "blasius-boundary-layer-friction",
+   "to_title": "Blasius laminar skin friction on a flat plate",
+   "kind": "formula",
+   "note": "matches the Blasius laminar flat-plate friction law C_f = 1.328*Re_L**(-1/2) at Re_L = Re_cr"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "spalding-law-of-the-wall",
+   "to_title": "Spalding single-formula law of the wall",
+   "kind": "formula",
+   "note": "models the turbulent wall boundary layer on a smooth surface"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "turbulent-recovery-temperature",
+   "to_title": "Turbulent recovery temperature",
+   "kind": "formula",
+   "note": "Companion turbulent flat-plate boundary-layer correlation."
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/one-seventh-power-skin-friction.html",
+ "json": "https://stoodfast.com/formulas/one-seventh-power-skin-friction.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:3461762216ff237466c5c62042ab93087756170c6115a3b6821112d6549fc28a",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "0.074/Re_L^(1/5) - (0.074*Re_cr^(4/5) - 1.328*sqrt(Re_cr))/Re_L"
+   },
+   "latex": {
+    "target": "\\frac{0.074}{{\\mathrm{Re}_{L}}^{\\frac{1}{5}}} - \\frac{\\left(0.074 {\\mathrm{Re}_{cr}}^{\\frac{4}{5}} - 1.328 \\sqrt{\\mathrm{Re}_{cr}}\\right)}{\\mathrm{Re}_{L}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>C</mi><mi>f</mi></msub><mo>=</mo><mrow><mfrac><mrow><mn>0.074</mn></mrow><mrow><msup><msub><mi>Re</mi><mi>L</mi></msub><mfrac><mn>1</mn><mn>5</mn></mfrac></msup></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mrow><mn>0.074</mn><mo>&#x2062;</mo><msup><msub><mi>Re</mi><mi>cr</mi></msub><mfrac><mn>4</mn><mn>5</mn></mfrac></msup></mrow><mo>&#x2212;</mo><mrow><mn>1.328</mn><mo>&#x2062;</mo><msqrt><msub><mi>Re</mi><mi>cr</mi></msub></msqrt></mrow></mrow><mo>)</mo></mrow></mrow><mrow><msub><mi>Re</mi><mi>L</mi></msub></mrow></mfrac></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(Re_L, Re_cr):\n    return ((mp.mpf(-1) * ((mp.mpf(-1) * mp.mpf(166)/125 * mp.power(Re_cr, mp.mpf(1)/2)) + (mp.mpf(37)/500 * mp.power(Re_cr, mp.mpf(4)/5))) * mp.power(Re_L, mp.mpf(-1))) + (mp.mpf(37)/500 * mp.power(Re_L, mp.mpf(-1)/5)))\n"
+   },
+   "symbols": {
+    "Re_L": {
+     "unit": "1",
+     "meaning": "Reynolds number based on plate length L",
+     "range": [
+      1000000.0,
+      100000000.0
+     ]
+    },
+    "Re_cr": {
+     "unit": "1",
+     "meaning": "critical Reynolds number for laminar-to-turbulent transition",
+     "range": [
+      100000.0,
+      500000.0
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 4.344522725046028e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "Re_L": "1000000.0",
+      "Re_cr": "100000.0"
+     },
+     "value": "0.00434903482242379082110371807371"
+    },
+    {
+     "at": {
+      "Re_L": "1274274.9857031347",
+      "Re_cr": "170997.59466766982"
+     },
+     "value": "0.00398710838318197975320848473811"
+    },
+    {
+     "at": {
+      "Re_L": "1623776.739188721",
+      "Re_cr": "292401.7738212864"
+     },
+     "value": "0.00360470682611760099500091933779"
+    },
+    {
+     "at": {
+      "Re_L": "2069138.0811147902",
+      "Re_cr": "500000.0"
+     },
+     "value": "0.00319493102399105456421998684069"
+    },
+    {
+     "at": {
+      "Re_L": "2636650.8987303553",
+      "Re_cr": "100000.0"
+     },
+     "value": "0.00372472063438768732732723231683"
+    },
+    {
+     "at": {
+      "Re_L": "3359818.286283781",
+      "Re_cr": "170997.59466766982"
+     },
+     "value": "0.00348925299846194052993908204223"
+    },
+    {
+     "at": {
+      "Re_L": "4281332.3987193955",
+      "Re_cr": "292401.7738212864"
+     },
+     "value": "0.0032506665467731258987627970813"
+    },
+    {
+     "at": {
+      "Re_L": "5455594.781168515",
+      "Re_cr": "500000.0"
+     },
+     "value": "0.00300612477258479139620177895797"
+    },
+    {
+     "at": {
+      "Re_L": "6951927.961775606",
+      "Re_cr": "100000.0"
+     },
+     "value": "0.00312214845445527464495589259508"
+    },
+    {
+     "at": {
+      "Re_L": "8858667.904100832",
+      "Re_cr": "170997.59466766982"
+     },
+     "value": "0.0029519516102919402814710914596"
+    },
+    {
+     "at": {
+      "Re_L": "11288378.916846883",
+      "Re_cr": "292401.7738212864"
+     },
+     "value": "0.00278439961372813097449500637525"
+    },
+    {
+     "at": {
+      "Re_L": "14384498.882876629",
+      "Re_cr": "500000.0"
+     },
+     "value": "0.00261823554072078309417799720398"
+    },
+    {
+     "at": {
+      "Re_L": "18329807.108324375",
+      "Re_cr": "100000.0"
+     },
+     "value": "0.0025922968132118309983745758358"
+    },
+    {
+     "at": {
+      "Re_L": "23357214.690901212",
+      "Re_cr": "170997.59466766982"
+     },
+     "value": "0.00246111315715486239284072661586"
+    },
+    {
+     "at": {
+      "Re_L": "29763514.416313194",
+      "Re_cr": "292401.7738212864"
+     },
+     "value": "0.00233408564915932650725660489741"
+    },
+    {
+     "at": {
+      "Re_L": "37926901.90732254",
+      "Re_cr": "500000.0"
+     },
+     "value": "0.00221058837727264443242362862859"
+    },
+    {
+     "at": {
+      "Re_L": "48329302.38571752",
+      "Re_cr": "100000.0"
+     },
+     "value": "0.00214313593474204625578559554444"
+    },
+    {
+     "at": {
+      "Re_L": "61584821.10660254",
+      "Re_cr": "170997.59466766982"
+     },
+     "value": "0.00203849363788014244979071860095"
+    },
+    {
+     "at": {
+      "Re_L": "78475997.03514607",
+      "Re_cr": "292401.7738212864"
+     },
+     "value": "0.00193802491973815961957369016678"
+    },
+    {
+     "at": {
+      "Re_L": "100000000.0",
+      "Re_cr": "500000.0"
+     },
+     "value": "0.00184136948981517189866255422527"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/one-seventh-power-skin-friction.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "Re_L from 1e+06 to 1e+08; Re_cr from 100000 to 500000",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/one-seventh-power-skin-friction.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "H. Schlichting and K. Gersten, Boundary-Layer Theory, Springer",
+  "F. M. White, Fluid Mechanics, McGraw-Hill"
+ ],
+ "date_modified": "2026-12-12",
+ "identifier": {
+  "id": "one-seventh-power-skin-friction",
+  "permanent_url": "https://stoodfast.com/formulas/one-seventh-power-skin-friction.html",
+  "json": "https://stoodfast.com/formulas/one-seventh-power-skin-friction.json",
+  "fingerprint": "nff1:3461762216ff237466c5c62042ab93087756170c6115a3b6821112d6549fc28a",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "51ebc17593a4b702",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "C_f": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "Re_L": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "Re_cr": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"One-seventh-power turbulent skin friction on a smooth flat plate.\" Stoodfast formula library, formula one-seventh-power-skin-friction, record version 51ebc17593a4b702, 2026-12-12. https://stoodfast.com/formulas/one-seventh-power-skin-friction.html",
+  "bibtex": "https://stoodfast.com/formulas/one-seventh-power-skin-friction.bib",
+  "csl_json": "https://stoodfast.com/formulas/one-seventh-power-skin-friction.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "C_f",
+  "unit": "1",
+  "meaning": "average skin-friction coefficient over plate length L"
+ }
+}

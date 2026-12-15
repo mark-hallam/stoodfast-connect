@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import ast
 import math
+import struct
 import re
 import time
 from typing import Callable, Optional
@@ -218,6 +219,7 @@ class MpBackend:
         self.digits = digits
         self.ctx.dps = digits + extra
         self.deadline = deadline
+        self.unsettled = 0.0                         # the largest relative error mpmath estimates for an integral
 
     def number(self, v):
         if isinstance(v, float):
@@ -225,6 +227,9 @@ class MpBackend:
         return self.ctx.mpf(v)
 
     def from_text(self, text: str):
+        return self.ctx.mpf(text)
+
+    def from_reference(self, text: str):
         return self.ctx.mpf(text)
 
     def from_float(self, x: float):
@@ -236,6 +241,19 @@ class MpBackend:
     def function(self, name: str) -> Callable:
         if name == "mpf":
             return self.ctx.mpf
+        if name == "quad":
+            # mpmath estimates the error of each integral. Working digits do not help an integrand it resolves
+            # poorly (a narrow peak with no break point), so the largest relative estimate is kept: the value is
+            # never shown to more digits than its integrals are known to.
+            def quad(f, points):
+                value, error = self.ctx.quad(f, points, error=True)
+                try:
+                    if value != 0:
+                        self.unsettled = max(self.unsettled, float(abs(error) / abs(value)))
+                except (TypeError, ValueError, OverflowError):
+                    pass
+                return value
+            return quad
         return getattr(self.ctx, name)
 
     def binop(self, op: str, a, b):
@@ -256,10 +274,15 @@ class MpBackend:
         return self.ctx.nstr(v, digits or self.digits, strip_zeros=False, min_fixed=-5, max_fixed=12)
 
     def to_float(self, v):
+        """The value as a float64, or None when float64 cannot hold it (it would read as zero or infinity)."""
         try:
-            return float(v.real if hasattr(v, "real") else v)
+            real = v.real if hasattr(v, "real") else v
+            x = float(real)
         except (OverflowError, ValueError, TypeError):
             return None
+        if math.isinf(x) or x != x or (real != 0 and abs(x) < MIN_NORMAL):
+            return None
+        return x
 
     def rel_diff(self, a, b) -> float:
         d = abs(a - b)
@@ -283,20 +306,83 @@ _FLOAT_FUNCS = {
 }
 
 
+MIN_NORMAL = 2.2250738585072014e-308      # the smallest positive float64 that still carries full precision
+_NUDGES = tuple(1 + n * 2.0 ** -52 for n in (-3, -2, -1, 1, 2, 3))     # one to three units in the last place, either way
+STABILITY_RUNS = (1, 2, 3)
+_M32 = 0xFFFFFFFF
+# Functions whose value is rightly zero at some non-zero argument (log(1), floor(0.4), acos(1)).
+_ZERO_IS_A_VALUE = frozenset({"log", "log10", "log1p", "expm1", "floor", "ceil", "sign", "acos", "acosh", "asin", "atan", "atan2",
+                              "asinh", "atanh", "sin", "cos", "tan", "sinh", "tanh", "mpf", "re", "fabs", "sqrt", "cbrt",
+                              "findroot", "quad", "nsum", "lambertw", "loggamma"})
+# Functions whose result is not nudged in a stability run: they return whole numbers, or pass a value through.
+_NOT_NUDGED = frozenset({"floor", "ceil", "sign", "mpf", "re", "fabs"})
+
+
+class OutOfDoubleRange(Exception):
+    """A number on record that float64 cannot hold: too small, too large, or below full precision."""
+
+
 class FloatBackend:
-    """Standard library only: float64, elementary functions. Everything else needs mpmath."""
+    """Standard library only: float64, elementary functions. Everything else needs mpmath.
+
+    It keeps track of what the arithmetic did, so that a number that is not meaningful is never
+    passed off as one (the TypeScript evaluator does the same, step for step):
+
+    underflow   an operation on non-zero values gave zero, or a value too small for full precision.
+    jitter      0 for an ordinary run. 1, 2 or 3 for a stability run: every operation's result is nudged
+                by one to three units in its last place, up or down (a fixed pseudo-random pattern per
+                run), and every value that is not a whole number likewise, the same way for equal values.
+                The digits on which the runs agree are the digits that are meaningful. Several sizes and
+                three runs, because two terms nudged alike would hide their own cancellation.
+    """
 
     name = "float64"
+    tracks = True
 
     def __init__(self, digits: int, deadline: Deadline):
         self.digits = min(digits, 15)
         self.deadline = deadline
+        self.underflow = False
+        self.jitter = 0
+        self._state = 1
+
+    def reset(self, jitter: int = 0) -> None:
+        self.underflow = False
+        self.jitter = jitter
+        self._state = ((0x9E3779B9 * (jitter + 1)) & _M32) or 1
+
+    def nudge(self, v):
+        x = self._state
+        x ^= (x << 13) & _M32
+        x ^= x >> 17
+        x ^= (x << 5) & _M32
+        self._state = x
+        return v * _NUDGES[x % 6]
+
+    def leaf(self, v):
+        """The nudge of a value read from outside: decided by the value, so equal values move together."""
+        if not self.jitter or not isinstance(v, float) or v != v or v in (math.inf, -math.inf) or v == int(v):
+            return v
+        lo, hi = struct.unpack("<II", struct.pack("<d", v))
+        h = (lo ^ hi ^ ((self.jitter * 0x85EBCA6B) & _M32)) & _M32
+        h ^= h >> 16
+        h = (h * 0x45D9F3B) & _M32
+        h ^= h >> 15
+        return v * _NUDGES[h % 6]
 
     def number(self, v):
         return float(v)
 
     def from_text(self, text: str):
         return float(text)
+
+    def from_reference(self, text: str):
+        """A value on record. Raises OutOfDoubleRange when float64 cannot hold it in full."""
+        v = float(text)
+        mantissa = re.split(r"[eE]", text)[0]
+        if math.isinf(v) or (v == 0 and re.search(r"[1-9]", mantissa)) or (v != 0 and abs(v) < MIN_NORMAL):
+            raise OutOfDoubleRange(text[:40])
+        return v
 
     def from_float(self, x: float):
         return x
@@ -311,18 +397,39 @@ class FloatBackend:
         if name not in _FLOAT_FUNCS:
             raise NeedsMpmath(f"this formula uses mp.{name}, which needs mpmath",
                               hint="pip install 'stoodfast[mpmath]'")
-        return _FLOAT_FUNCS[name]
+        fn, zero_ok, still = _FLOAT_FUNCS[name], name in _ZERO_IS_A_VALUE, name in _NOT_NUDGED
+
+        def call(*args):
+            try:
+                v = fn(*args)
+            except OverflowError:
+                v = math.inf                                     # beyond float64: judged when the result is read
+            if not zero_ok and abs(v) < MIN_NORMAL and all(isinstance(x, (int, float)) and x != 0 for x in args):
+                self.underflow = True
+            return self.nudge(v) if self.jitter and not still else v
+        return call
 
     def binop(self, op: str, a, b):
         if op == "add":
-            return a + b
-        if op == "sub":
-            return a - b
-        if op == "mul":
-            return a * b
-        if op == "div":
-            return a / b
-        return math.pow(a, b)
+            v = a + b
+        elif op == "sub":
+            v = a - b
+        elif op == "mul":
+            v = a * b
+            if abs(v) < MIN_NORMAL and a != 0 and b != 0:
+                self.underflow = True
+        elif op == "div":
+            v = a / b
+            if abs(v) < MIN_NORMAL and a != 0:
+                self.underflow = True
+        else:
+            try:
+                v = math.pow(a, b)
+            except OverflowError:
+                v = math.inf
+            if abs(v) < MIN_NORMAL and a != 0 and b != 0:
+                self.underflow = True
+        return self.nudge(v) if self.jitter else v
 
     def is_real(self, v) -> bool:
         return True
@@ -350,6 +457,33 @@ class FloatBackend:
             else:
                 hi = mid
         return 0.5 * (lo + hi)
+
+
+def judge(value, backend):
+    """Why a float64 result may not be shown as a number: 'undefined', 'overflow', 'underflow', or None when it may."""
+    if value != value:
+        return "undefined"
+    if math.isinf(value):
+        return "overflow"
+    if value == 0 and backend.underflow:
+        return "underflow"
+    if value != 0 and abs(value) < MIN_NORMAL:
+        return "underflow"
+    return None
+
+
+def meaningful_digits(value, runs: list) -> int:
+    """How many digits of ``value`` are meaningful, given what the stability runs gave (None for a run
+    that broke down). 15 at most; 0 when the result cannot be told from zero, or no run survived."""
+    good = [r for r in runs if r is not None and math.isfinite(r)]
+    if not good:
+        return 0
+    spread = max(abs(r - value) for r in good)
+    if spread == 0:
+        return 15
+    if value == 0:
+        return 0
+    return max(0, min(15, math.floor(-math.log10(spread / abs(value)) + 0.8)))
 
 
 def make_backend(digits: int, deadline: Deadline, prefer: str = "auto", extra: int = 12):
@@ -381,15 +515,16 @@ def build(parsed: Parsed, backend) -> Callable:
         return call
 
     def comp(node) -> Callable:
+        tracked = getattr(backend, "tracks", False)        # the float64 backend nudges outside values in a stability run
         if isinstance(node, ast.Constant):
             value = backend.number(node.value)
-            return lambda env: value
+            return (lambda env: backend.leaf(value)) if tracked else (lambda env: value)
         if isinstance(node, ast.Name):
             key = node.id
             return lambda env: env[key]
         if isinstance(node, ast.Attribute):
             value = backend.constant(node.attr)
-            return lambda env: value
+            return (lambda env: backend.leaf(value)) if tracked else (lambda env: value)
         if isinstance(node, ast.BinOp):
             op, left, right = _BINOPS[type(node.op)], comp(node.left), comp(node.right)
             binop = backend.binop
@@ -449,6 +584,8 @@ def build(parsed: Parsed, backend) -> Callable:
 
 
 _NUMBER = re.compile(r"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]{1,5})?$")     # ASCII digits only
+# A value on record may be far outside float64 (2.8e-6568617): the exponent may be longer than a caller's may.
+_REFERENCE = re.compile(r"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]{1,12})?$")
 
 
 def read_number(name: str, value, backend, max_chars: int = 400):
@@ -473,12 +610,25 @@ def read_test_point(name: str, value, backend):
     in their shortest form, so a number of at most 17 significant digits is read as
     that binary value; longer ones (computed inputs, 30 digits) are exact decimals."""
     text = str(value).strip()
-    if isinstance(value, bool) or len(text) > 400 or not _NUMBER.match(text):
+    if isinstance(value, bool) or len(text) > 400 or not _REFERENCE.match(text):
         raise InvalidInput(f"test point {name!r} is not a decimal number")
     mantissa = re.split(r"[eE]", text)[0].lstrip("+-").replace(".", "").lstrip("0")
     if len(mantissa) <= 17:
-        return backend.from_float(float(text))
-    return backend.from_text(text)
+        x = float(text)
+        if math.isinf(x) or (x == 0 and mantissa) or (x != 0 and abs(x) < MIN_NORMAL):
+            if backend.name == "float64":
+                raise OutOfDoubleRange(text[:40])
+            return backend.from_text(text)                       # not a float64 value after all: the decimal as written
+        return backend.from_float(x)
+    return backend.from_reference(text)
+
+
+def read_reference(name: str, value, backend):
+    """The value a record gives at a test point. Raises OutOfDoubleRange when the float64 backend cannot hold it."""
+    text = str(value).strip()
+    if isinstance(value, bool) or len(text) > 400 or not _REFERENCE.match(text):
+        raise InvalidInput(f"test value {name!r} is not a decimal number")
+    return backend.from_reference(text)
 
 
 def constant_value(expr: str, known: dict, backend):

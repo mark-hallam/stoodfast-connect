@@ -104,7 +104,7 @@ export function accuracyOf(record: Dict, catalogEntry?: Dict | null): Accuracy {
     } else if (record.pure?.exact_definition || record.exact_definition?.closed_form_exists) {
       status = "exact";
       kind = record.exact_definition?.closed_form_exists ? "exact closed form" : "exact definition only";
-      text = "exact";
+      text = EXACT_AS_WRITTEN;
     }
   }
   if (!status) { status = "unknown"; basis = "nothing on record"; }
@@ -112,7 +112,7 @@ export function accuracyOf(record: Dict, catalogEntry?: Dict | null): Accuracy {
     || (status === "exact" && basis !== "record accuracy object")) {
     value = null;                        // the record's own object may state 0 for exact; nothing else may state a figure
   }
-  if (status === "exact") text = text ?? "exact";
+  if (status === "exact") text = (asWritten(text) as string | null) ?? EXACT_AS_WRITTEN;
   if (value !== null && !text) text = (status === "proven" ? "<= " : "") + pct(value);
 
   const info = statusInfo(status);
@@ -193,6 +193,20 @@ export function accuracyOf(record: Dict, catalogEntry?: Dict | null): Accuracy {
   out.evidence_url = evidence.length ? evidence[0].url : null;
   // A statement of mathematics or statistics (a record with a kind): the site's own status wording and the
   // referee's summary are passed on as written; there is no error figure.
+  // What the site says beside the status: a sentence to show wherever the status is shown, and the formulas this
+  // one approximates (with the audits that say by how much). An "exact" record that approximates another is exact
+  // only within its own model, so the note always goes with the word.
+  if (site && typeof site.status_note === "string" && site.status_note.trim()) out.status_note = site.status_note.trim();
+  if (site && Array.isArray(site.approximation_of)) {
+    const of = site.approximation_of.filter((x: Dict) => x && typeof x === "object" && typeof x.id === "string").map((x: Dict) => {
+      const item: Dict = {};
+      for (const k of ["id", "title", "relation", "audits", "note"]) {
+        if (x[k] !== null && x[k] !== undefined && x[k] !== "" && !(Array.isArray(x[k]) && !x[k].length)) item[k] = x[k];
+      }
+      return item;
+    });
+    if (of.length) out.approximation_of = of;
+  }
   if (record.status && typeof record.status === "object" && typeof record.kind === "string") {
     const level = site?.level ?? record.status.level ?? null;
     out.statement = { kind: record.kind, site_status: site?.status ?? null, level, summary: record.status.summary ?? null,
@@ -211,6 +225,10 @@ export function accuracyOf(record: Dict, catalogEntry?: Dict | null): Accuracy {
 }
 
 function quoteOf(a: Accuracy): string {
+  if (a.status_note && !a.statement) {                              // the site's sentence always goes with the status word
+    // the site's own line for the figure, then its sentence: never the bare status word
+    return `${a.value_text || quoteOf({ ...a, status_note: undefined })}. ${a.status_note}`;
+  }
   const text = a.value_text;
   const statement = a.statement as Dict | undefined;
   if (statement) {                                                  // quote the referee's summary as written
@@ -236,15 +254,29 @@ function quoteOf(a: Accuracy): string {
   }
   if (a.status === "exact") {
     if (String(a.kind ?? "").startsWith("exact definition")) {
-      return "exact definition only: exact within the stated model; no approximate formula with an error figure is on record";
+      return "exact as written: the exact definition only, with no approximation error inside its own stated model; no approximate formula with an error figure is on record";
     }
-    return "exact within the stated model (no approximation error; says nothing about the model's fit to nature)";
+    return "exact as written (no approximation error inside the entry's own stated model; says nothing about how well the model matches nature or another entry)";
   }
   if (a.status === "machine-checked") return `${a.kind || "machine-checked by Stoodfast"} (a lab's result whose formal proof Stoodfast compiled)`;
   if (a.status === "reported") return `${a.kind || "reported by a lab"} (a report, not an established result)`;
   return "no accuracy on record";
 }
 
+export const EXACT_AS_WRITTEN = "exact as written";
+
+/**
+ * The one place the bare word is replaced: an accuracy text that says only "exact" reads "exact as written". The
+ * site is moving to that wording; until every copy of it has, the connector says it for the site. Any other text is
+ * returned unchanged.
+ */
+export function asWritten<T>(text: T): T | string {
+  return typeof text === "string" && text.trim().toLowerCase() === "exact" ? EXACT_AS_WRITTEN : text;
+}
+
 export function accuracyBrief(a: Accuracy): Dict {
-  return { status: a.status, status_label: a.status_label, value: a.value, value_text: a.value_text, quote: a.quote };
+  const out: Dict = { status: a.status, status_label: a.status_label, value: a.value, value_text: a.value_text, quote: a.quote };
+  if (a.status_note) out.status_note = a.status_note;
+  if (a.approximation_of) out.approximation_of = a.approximation_of;
+  return out;
 }

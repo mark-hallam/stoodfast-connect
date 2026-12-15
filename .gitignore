@@ -16,3 +16,4 @@ mcp-npx/dist/
 # generated at release time by scripts/build_snapshot.py; ships inside the wheel, not in git
 python/src/stoodfast/data/snapshot.zip
 dist-py/
+spec/fixtures/site.building/

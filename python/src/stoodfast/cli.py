@@ -11,7 +11,7 @@ import json
 import sys
 from typing import Optional
 
-from . import __version__, spec
+from . import __connector_version__, __version__, spec
 from .actions import Library
 from .errors import StoodfastError
 from .store import Store
@@ -21,7 +21,8 @@ def version_line() -> str:
     """The package version and the site release its bundled snapshot was taken from."""
     from .store import snapshot_release
     release = snapshot_release()
-    return f"stoodfast {__version__}" + (f" (snapshot of the site release {release})" if release else " (no bundled snapshot)")
+    return (f"stoodfast {__version__} (connector code {__connector_version__}; "
+            + (f"library copy: site release {release})" if release else "no bundled copy of the library)"))
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -56,7 +57,7 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--digits", type=int, default=30)
     p.add_argument("--time-limit", type=float, default=None, help="seconds allowed (default 20)")
 
-    p = sub.add_parser("accuracy", parents=[common], help="status (proven, measured, exact, ...), value, range, evidence")
+    p = sub.add_parser("accuracy", parents=[common], help="status (proven, measured, exact as written, ...), value, range, evidence")
     p.add_argument("id")
 
     p = sub.add_parser("cite", parents=[common], help="BibTeX, plain text and CSL-JSON")
@@ -121,9 +122,11 @@ def _human(action: str, data: dict) -> str:
     if action == "search_formulas":
         for h in data["results"]:
             acc = h["accuracy"]
-            out.append(f"{h['id']}\n    {h['title']}  [{acc['status']}" + (f": {acc['text']}" if acc.get("text") else "") + "]"
+            label = acc.get("status_label") or acc["status"]
+            out.append(f"{h['id']}\n    {h['title']}  [{label}" + (f": {acc['text']}" if acc.get("text") and acc["text"] != label else "") + "]"
                        f"\n    {h.get('computes') or ''}")
-        out.append(f"{data['count']} of {data['total']} matches" + (f". {data['note']}" if data.get("note") else ""))
+        out.append(f"{data['count']} of {data['total']} matches" + (f". {data['note']}" if data.get("note") else "")
+                   + (f" (more: --offset {data['next_offset']})" if data.get("more") else ""))
         if data.get("unmatched_words"):
             out.append("Words that match nothing in the library: " + ", ".join(data["unmatched_words"]))
         for n in data.get("near_matches") or []:              # never results: each lacks at least one word of the query
@@ -216,8 +219,10 @@ def _human(action: str, data: dict) -> str:
             for c in data["claims"]:
                 out.append(one_line(c))
             out.append(f"{data['count']} audited claims" + (f". {data['note']}" if data.get("note") else ""))
-            if data.get("words_ignored"):
-                out.append("Words not in the audit word index, ignored: " + ", ".join(data["words_ignored"]))
+            if data.get("unmatched_words"):
+                out.append("Words that match no audit: " + ", ".join(data["unmatched_words"]))
+            for n in data.get("near_matches") or []:          # never results: each lacks at least one word of the query
+                out.append(f"  near match (not a result): {n['id']}: {n.get('name')}  [lacks: {', '.join(n['missing_words'])}]")
     elif action == "related_formulas":
         for r in data["related"]:
             arrow = "->" if r.get("direction") == "out" else "<-"
@@ -251,8 +256,10 @@ def main(argv: Optional[list] = None) -> int:
                 print(json.dumps(state, indent=1))
             else:
                 snap = state.get("snapshot") or {}
-                print(f"Stoodfast {__version__}: {state.get('formulas')} formulas, mode {state['mode']}\n"
-                      f"Bundled snapshot: {snap.get('version')} (retrieved {snap.get('retrieved')})\n"
+                print(f"Stoodfast {__version__} (connector code {__connector_version__}): {state.get('formulas')} formulas, "
+                      f"mode {state['mode']}\n"
+                      f"Bundled copy of the library: site release {snap.get('site_release')}, retrieved "
+                      f"{str(snap.get('retrieved') or '')[:10]}\n"
                       f"Cache: {state['cache']['files']} files, updated {state['cache'].get('updated')}\n"
                       f"Data licence: {state['license']['data']['spdx']}; attribution: {state['license']['data']['attribution']}")
             return 0

@@ -58,7 +58,7 @@ def citation(record: dict, cit: dict, accuracy_quote: str = "", site_author: str
     if lic:
         note_bits.append(f"data licence {lic}")
     note_bits.append(f"retrieved {retrieved}")
-    key = "stoodfast:" + re.sub(r"[^a-z0-9-]", "", rid)
+    key = "stoodfast_" + re.sub(r"[^a-z0-9]", "_", rid)          # the key of the site's own .bib file: stoodfast_hall_factor
     family, given = (site_author.split()[-1], " ".join(site_author.split()[:-1])) if " " in site_author else (site_author, "")
     bibtex = (
         f"@misc{{{key},\n"

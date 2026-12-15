@@ -1,9 +1,13 @@
 # Publishing
 
 The exact commands for each channel, in the order that works. Publishing is done by the coordinator after the owner
-confirms each channel: nothing here uploads or deploys by itself. The accounts exist (PyPI token, npm signed in with
-the `stoodfast` organisation, Hugging Face signed in with the `stoodfast` organisation, Cloudflare signed in through
-wrangler).
+confirms each channel: nothing here uploads or deploys by itself. Where a step needs the owner in person, it says so.
+
+**Versions.** The connector code has one version (0.1.2 now): the two npm packages, `stoodfast-mcp` on PyPI, the
+hosted connector and `listings/mcp-registry/server.json` all carry it, and a git tag `v0.1.2` marks the commit. The
+Python package `stoodfast` also holds a dated copy of the library, so it is released under `0.1.<YYYYMMDD>` (a second
+release on the same day is `0.1.<YYYYMMDD>.post1`); the weekly workflow (`.github/workflows/release.yml`) does that
+every Monday without anyone's help.
 
 Every command below was checked against the installed tool's own `--help` on the build machine (uv 0.6, twine 6 through
 `uvx`, npm 11, hf, gh, wrangler 4.173), except `mcp-publisher`, which is not installed there: its commands are taken
@@ -16,6 +20,7 @@ python scripts/sync_spec.py --check
 python scripts/check_contract.py https://stoodfast.com     # the live files against openapi/openapi.json; must say PASS
 python scripts/build_plugin_files.py --check               # plugin manifests match the listing texts and the version
 python scripts/build_icons.py --check                      # PNG icons match the SVG
+python scripts/check_readme_samples.py                     # every sample output in the READMEs is what the product prints
 python scripts/leak_scan.py --history
 (cd python && python -m pytest -q)
 (cd js && npm install && npm run build && npm test)
@@ -43,111 +48,136 @@ python scripts/check_corpus.py             # optional, about 5 minutes: every pu
 
 ## 1. Source repository on GitHub
 
-Decision for the owner: the name and that it is public. The files assume `github.com/mark-hallam/stoodfast-connect`
-(it is in `listings/mcp-registry/server.json`).
+The repository is `github.com/mark-hallam/stoodfast-connect` (public). A local guard checks every push for private
+data; if it refuses, fix the content, never the guard.
 
 ```text
-gh repo create mark-hallam/stoodfast-connect --public --source . --remote origin \
-  --description "Use the Stoodfast formula library from any AI agent or program: Python, command line, MCP, TypeScript, OpenAPI."
-git push -u origin main
-git tag -a v0.1.1 -m "stoodfast-connect 0.1.1"
-git push origin v0.1.1
+git push origin main
 ```
 
-Then add the repository address to `python/pyproject.toml` and `python/stoodfast-mcp/pyproject.toml`
-(`[project.urls]`: `Repository = "https://github.com/mark-hallam/stoodfast-connect"`) and to `js/package.json` and
-`mcp-npx/package.json` (`"repository": {"type": "git", "url": "git+https://github.com/mark-hallam/stoodfast-connect.git"}`),
-and commit, before building the packages.
+The tag is made last, when every channel carries the release (step 10).
 
 ## 2. Python packages on PyPI: `stoodfast`, then `stoodfast-mcp`
 
-`stoodfast` carries the data snapshot, so it is released whenever the site's data changes, under a dated version
-that the release sets and nobody edits by hand: `0.1.<YYYYMMDD>`. `stoodfast-mcp` is a thin entry point that accepts
-any of them (`stoodfast[mpmath]>=0.1.1,<0.2`), so it is released only when it changes itself (now: 0.1.1).
+`stoodfast` carries the offline copy of the library. That copy (`python/src/stoodfast/data/snapshot.zip`) is not kept
+in git: `scripts/build_snapshot.py` builds it from the live site, checking every file against the site's
+`manifest.json`, and `scripts/check_wheel.py` refuses a package without it. `stoodfast-mcp` is a thin entry point; it
+requires a `stoodfast` release that carries this connector code (`stoodfast[mpmath]>=0.1.20261215.post1,<0.2`), so
 `stoodfast` goes first.
 
+Two ways to release `stoodfast`:
+
+- **The weekly workflow** (no token anywhere: PyPI trusted publishing). It runs by itself on Mondays; to run it now,
+  on GitHub: Actions, "weekly release", Run workflow, tick "publish". It skips a version that is already on PyPI, so
+  on a day that already has a release use the manual way below.
+- **By hand, with twine** (the PyPI token is in `~/.pypirc`, which twine reads):
+
 ```text
-VERSION=0.1.$(date -u +%Y%m%d)
+VERSION=0.1.$(date -u +%Y%m%d)               # if PyPI already has today's: VERSION=0.1.$(date -u +%Y%m%d).post1
 python scripts/set_version.py "$VERSION"     # writes python/pyproject.toml and python/src/stoodfast/__init__.py, nothing else
-python scripts/build_snapshot.py             # the snapshot of that day (see step 0)
+python scripts/build_snapshot.py             # the copy of the library of that day
 
 rm -rf dist-py && uv build python --out-dir dist-py
-uv build python/stoodfast-mcp --out-dir dist-py
 uvx twine check dist-py/*
 python scripts/check_wheel.py dist-py        # refuses a wheel or source archive without the snapshot
-
-uv publish --token "$PYPI_TOKEN" dist-py/stoodfast-"$VERSION"*
-uv publish --token "$PYPI_TOKEN" dist-py/stoodfast_mcp-0.1.1*      # only when stoodfast-mcp itself has a new version
+uvx twine upload dist-py/stoodfast-"$VERSION"*
+python scripts/set_version.py 0.1.0          # the repository keeps its resting number; the release number is never committed
 ```
 
-A weekly job runs the first block and the `stoodfast` upload; it does not need to commit the version it set.
-
-`uv publish` reads the token from `--token` or from the environment variable `UV_PUBLISH_TOKEN`; it does not read
-`~/.pypirc`. If the token is stored in `~/.pypirc` instead, use twine, which does:
+Then `stoodfast-mcp`, only when the connector version changes (now: 0.1.2):
 
 ```text
-uvx twine upload dist-py/stoodfast-"$VERSION"*
-uvx twine upload dist-py/stoodfast_mcp-0.1.1*
+uv build python/stoodfast-mcp --out-dir dist-py
+uvx twine check dist-py/stoodfast_mcp-0.1.2*
+uvx twine upload dist-py/stoodfast_mcp-0.1.2*
 ```
 
 Check from a clean machine:
 
 ```text
-uvx stoodfast-mcp --version                  # names the stoodfast version and the site release of its snapshot
+uvx stoodfast-mcp --version                  # stoodfast-mcp 0.1.2 (library package stoodfast 0.1.<date>; library copy: site release <date>)
 uvx --from stoodfast stoodfast --version
 uvx --from stoodfast stoodfast search "hall factor"
 uvx --from stoodfast stoodfast claims --query "abramowitz stegun 26.2.16"
 uvx --from "stoodfast[mpmath]" stoodfast eval hall-factor S=0.0001
+uvx --from "stoodfast[mpmath]" stoodfast eval faxen-lamm-sedimentation-boundary r=0.06568421052631579 r_m=0.061 s=1e-11 w=7000 D=1e-10 t=20000
 ```
 
-Long term, better than a token: PyPI "trusted publishing" from a GitHub Actions release job (no secret stored
-anywhere; `uv publish --trusted-publishing always`). Set it up in the PyPI project settings after the first upload.
+The last one prints a value near 2.8131e-65686175294: a number no double-precision evaluator can hold.
 
 ## 3. JavaScript packages on npm: `@stoodfast/formulas`, then `@stoodfast/mcp`
 
-Both are at 0.1.1. `@stoodfast/mcp` depends on `@stoodfast/formulas` `^0.1.1`, so the library goes first.
+**Needs the owner in person**: the npm account is protected by a security key, so each `npm publish` opens a browser
+page that he confirms with the key. Both packages are at 0.1.2; `@stoodfast/mcp` depends on `@stoodfast/formulas`
+`^0.1.2`, so the library goes first.
 
 ```text
 cd js
-npm install
+npm ci
 npm run build
 npm test
 npm publish --access public --dry-run       # shows exactly what would be uploaded
-npm publish --access public
+npm publish --access public                 # the owner confirms with his security key
 
 cd ../mcp-npx
-npm install                                  # now resolves @stoodfast/formulas from npm
+npm install                                  # now resolves @stoodfast/formulas 0.1.2 from npm
 npm run build
 npm publish --access public --dry-run
-npm publish --access public
+npm publish --access public                 # the owner confirms again
 ```
 
-(Before `@stoodfast/formulas` is on npm, `mcp-npx` is tested against the local copy: `npm test` there runs
-`npm run link-local` first.)
+(`npm test` in `mcp-npx` links the local copy of the library first, so it can be run before the library is on npm.)
 
 Check:
 
 ```text
-npm view @stoodfast/formulas version
-npx -y @stoodfast/mcp --version
+npm view @stoodfast/formulas version         # 0.1.2
+npx -y @stoodfast/mcp@0.1.2 --version
 ```
+
+### Older versions on npm (the owner's decision; nothing here has been run)
+
+npm lists `0.0.0-stage` ("Temporary package placeholder for staged publishing") and `0.1.0` of both packages. 0.1.0
+answers searches and audit queries more loosely than 0.1.2 and can print a value outside double-precision range as
+zero. Two ways to deal with them, after 0.1.2 is published:
+
+```text
+# mark them, so that anyone installing them is told to move on (can be undone with an empty message):
+npm deprecate "@stoodfast/mcp@0.0.0-stage" "Not a release. Use @stoodfast/mcp@latest."
+npm deprecate "@stoodfast/formulas@0.0.0-stage" "Not a release. Use @stoodfast/formulas@latest."
+npm deprecate "@stoodfast/mcp@0.1.0" "Superseded by 0.1.2: stricter search, and values outside double-precision range are refused, not shown as zero."
+npm deprecate "@stoodfast/formulas@0.1.0" "Superseded by 0.1.2: stricter search, and values outside double-precision range are refused, not shown as zero."
+
+# or remove them. npm allows this only within 72 hours of publishing and when nothing depends on the version;
+# a removed version number can never be used again. The package that depends on the other goes first:
+npm unpublish "@stoodfast/mcp@0.0.0-stage"
+npm unpublish "@stoodfast/mcp@0.1.0"
+npm unpublish "@stoodfast/formulas@0.0.0-stage"
+npm unpublish "@stoodfast/formulas@0.1.0"
+```
+
+Both need the security key. npm shows the e-mail address of the account that publishes on every version's public
+record; if that address should not be public, change the account's address before publishing 0.1.2.
 
 ## 4. Hosted connector on Cloudflare Workers (free plan, `https://mcp.stoodfast.com`)
 
-Steps, limits and measured processor time are in [HOSTING.md](HOSTING.md).
+Steps, limits and measured processor time are in [HOSTING.md](HOSTING.md). The Worker is served on the custom domain
+named in `worker/wrangler.toml`; the account's `workers.dev` address is off.
 
 ```text
 cd worker
-npm install
+npm ci
 npx wrangler whoami
-npx wrangler deploy                          # serves https://mcp.stoodfast.com (custom domain in wrangler.toml)
+npx wrangler deploy                          # serves https://mcp.stoodfast.com
 
 ADDRESS=https://mcp.stoodfast.com
-curl "$ADDRESS/health"
-curl "$ADDRESS/v1/get_claims?query=abramowitz"                    # 30 audits
-curl "$ADDRESS/v1/search_formulas?query=Black-Scholes+option+price"   # an empty result with a plain note
+curl "$ADDRESS/health"                                             # {"ok":true,"name":"stoodfast","version":"0.1.2"}
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' "http://mcp.stoodfast.com/health"     # 308 https://mcp.stoodfast.com/health
+curl -sI "$ADDRESS/health" | grep -i strict-transport-security
+curl "$ADDRESS/v1/get_claims?query=abramowitz+stegun+7.1.26"        # no results, near_matches only
+curl "$ADDRESS/v1/get_formula?id=index"                             # not_found, at once
+curl "$ADDRESS/v1/evaluate_formula?id=faxen-lamm-sedimentation-boundary&inputs.r=0.06568421052631579&inputs.r_m=0.061&inputs.s=1e-11&inputs.w=7000&inputs.D=1e-10&inputs.t=20000"   # needs_mpmath, no number
 python test/live_mcp_client.py "$ADDRESS/mcp"
-cd .. && python scripts/set_connector_url.py "$ADDRESS" && git commit -am "Connector address"
 ```
 
 To take it down again: `npx wrangler delete` in `worker/`.
@@ -256,6 +286,15 @@ python scripts/build_plugin_files.py --chatgpt-zip stoodfast-chatgpt.zip \
 
 The command refuses to build until all three are given, so a package with a placeholder in it cannot be uploaded.
 The two addresses are examples of where those pages could live; they are the owner's to create.
+
+## 10. Tag the release
+
+When PyPI, npm and the hosted connector all carry the release, and the registry manifest names it:
+
+```text
+git tag -a v0.1.2 -m "stoodfast-connect 0.1.2"
+git push origin v0.1.2
+```
 
 ## What still needs the owner
 

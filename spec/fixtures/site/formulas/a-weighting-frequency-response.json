@@ -317,14 +317,24 @@
  },
  "accuracy": {
   "status": "exact",
-  "value": 0,
+  "value": null,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written; approximates ISO 226 equal-loudness level",
   "range": "f from 10 to 20000; f_r from 999 to 1001",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/acoustics/a-weighting-frequency-response.json",
   "applies_to": "exact_definition",
-  "independent_review": "correct"
+  "independent_review": "correct",
+  "approximation_of": [
+   {
+    "id": "iso-226-equal-loudness-level",
+    "title": "ISO 226 equal-loudness level",
+    "relation": "approximates",
+    "audits": [],
+    "note": "IEC 61672 A-weighting is a fixed filter approximating the inverse of a 40-phon equal-loudness contour"
+   }
+  ],
+  "status_note": "Exact as written. This formula is listed by the relationship map as approximating ISO 226 equal-loudness level (iso-226-equal-loudness-level), in that entry's words: IEC 61672 A-weighting is a fixed filter approximating the inverse of a 40-phon equal-loudness contour (see formulas/iso-226-equal-loudness-level.json)."
  },
  "sources": [
   "IEC 61672-1:2013, Electroacoustics - Sound level meters - Part 1: Specifications, Annex E and Table 3",

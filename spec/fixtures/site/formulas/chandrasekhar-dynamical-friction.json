@@ -1,0 +1,493 @@
+{
+ "id": "chandrasekhar-dynamical-friction",
+ "title": "Dynamical friction on a massive body in a Maxwellian background",
+ "computes": "the magnitude of the dynamical-friction deceleration of a massive body moving through an infinite, uniform sea of lighter field particles with an isotropic Maxwellian velocity distribution",
+ "plain": "",
+ "fields": [
+  "astrophysics",
+  "mechanics"
+ ],
+ "exact_definition": {
+  "text": "a_df = 4*pi*G**2*M*rho*lnLambda/v**2*(erf(v/(sqrt(2)*sigma)) - 2*(v/(sqrt(2)*sigma))/sqrt(pi)*exp(-(v/(sqrt(2)*sigma))**2))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/astrophysics/chandrasekhar-dynamical-friction.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "fast-mover (cold background) approximation",
+  "expression": "4*pi*G**2*M*rho*lnLambda/v**2",
+  "source": "Binney & Tremaine, Galactic Dynamics, 2nd ed. (2008), §8.1",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "exact derivation",
+   "what": "the dynamical-friction coefficient from the sum of two-body encounters with a Maxwellian field-star distribution, which gives the erf(X) - (2X/sqrt(pi))exp(-X^2) factor (the fraction of field particles slower than the body)",
+   "source": "S. Chandrasekhar, Astrophys. J. 97, 255 (1943)"
+  },
+  {
+   "stage": "textbook form",
+   "what": "the formula written with the field density rho, the Coulomb logarithm and X = v/(sqrt(2)*sigma), in the limit M >> field-particle mass",
+   "source": "Binney & Tremaine, Galactic Dynamics, 2nd ed., Princeton University Press (2008), §8.1"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-medium)",
+  "review": "wrong",
+  "reference": "J. Binney and S. Tremaine, Galactic Dynamics, 2nd ed., Princeton University Press (2008), §8.1, eq. (8.7); S. Chandrasekhar, Astrophys. J. 97, 255 (1943)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "M": 1e+36,
+    "rho": 1e-20,
+    "lnLambda": 10,
+    "v": 100000,
+    "sigma": 70710.67811865475
+   },
+   "value": 2.3936034e-13,
+   "tolerance": 0.0001,
+   "source": "X = 1: velocity factor erf(1) - (2/sqrt(pi))*exp(-1) = 0.8427007929 - 0.4151074974 = 0.4275932955, with erf(1) from Abramowitz & Stegun (1964), Handbook of Mathematical Functions, Table 7.1; G = 6.67430e-11 m^3 kg^-1 s^-2 (CODATA 2018). The prefactor arithmetic was done by hand, so the tolerance is loose."
+  }
+ ],
+ "defined_for": "the magnitude of the dynamical-friction deceleration of a massive body moving through an infinite, uniform sea of lighter field particles with an isotropic Maxwellian velocity distribution",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "maxwell-boltzmann-speed-fraction",
+   "to_title": "Fraction of gas molecules faster than a given speed",
+   "kind": "formula",
+   "note": "the velocity factor erf(X) - (2X/sqrt(pi))exp(-X^2) is exactly the fraction of Maxwellian field particles with speed below v; only those slower particles contribute to the drag"
+  },
+  {
+   "type": "used with",
+   "direction": "out",
+   "to": "exponential-disk-rotation-curve",
+   "to_title": "Rotation curve of a thin exponential disk (Freeman disk)",
+   "kind": "formula",
+   "note": "the circular speed of a galaxy sets v for a satellite whose orbit decays by dynamical friction"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "hernquist-velocity-dispersion",
+   "to_title": "Velocity dispersion in a Hernquist galaxy",
+   "kind": "formula",
+   "note": "dynamical friction needs the local velocity dispersion of the host"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "jacobi-tidal-radius-cluster",
+   "to_title": "Jacobi tidal radius of a star cluster in a galaxy",
+   "kind": "formula",
+   "note": "orbital decay of a cluster shrinks R, and with it r_J"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/chandrasekhar-dynamical-friction.html",
+ "json": "https://stoodfast.com/formulas/chandrasekhar-dynamical-friction.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:5a78a2d0d333f4fccfb4b64ad8b235a0420a2ef2812eca3f3ff2c8a1e8150abb",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "4*pi*M*lnLambda*rho*(erf((1/2)*v*sqrt(2)/sigma) - v*sqrt(2)*exp((-1/2)*v^2/sigma^2)/(sqrt(pi)*sigma))*G^2/v^2"
+   },
+   "latex": {
+    "target": "\\frac{4 \\pi M \\mathrm{lnLambda} \\rho \\left(\\operatorname{erf}\\left(\\frac{v \\sqrt{2}}{2 \\sigma}\\right) - \\frac{v \\sqrt{2} \\mathrm{e}^{-\\frac{{v}^{2}}{2 {\\sigma}^{2}}}}{\\sqrt{\\pi} \\sigma}\\right) {G}^{2}}{{v}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>a</mi><mi>df</mi></msub><mo>=</mo><mfrac><mrow><mn>4</mn><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><mi>M</mi><mo>&#x2062;</mo><mi>lnLambda</mi><mo>&#x2062;</mo><mi>&rho;</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi mathvariant=\"normal\">erf</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>v</mi><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><mi>&sigma;</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mo>&#x2212;</mo><mfrac><mrow><mi>v</mi><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><msup><mi>&sigma;</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></mrow><mrow><msqrt><mi>&#x3C0;</mi></msqrt><mo>&#x2062;</mo><mi>&sigma;</mi></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>G</mi><mn>2</mn></msup></mrow><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(G, M, lnLambda, rho, sigma, v):\n    return (mp.mpf(4) * mp.pi * M * lnLambda * rho * ((mp.mpf(-1) * v * mp.power(mp.pi, mp.mpf(-1)/2) * mp.power(mp.mpf(2), mp.mpf(1)/2) * mp.power(sigma, mp.mpf(-1)) * mp.exp((mp.mpf(-1)/2 * mp.power(sigma, mp.mpf(-2)) * mp.power(v, mp.mpf(2))))) + mp.erf((mp.mpf(1)/2 * v * mp.power(mp.mpf(2), mp.mpf(1)/2) * mp.power(sigma, mp.mpf(-1))))) * mp.power(G, mp.mpf(2)) * mp.power(v, mp.mpf(-2)))\n"
+   },
+   "symbols": {
+    "M": {
+     "unit": "kg",
+     "meaning": "mass of the moving body (much greater than the mass of a field particle)",
+     "range": [
+      1e+30,
+      1e+40
+     ]
+    },
+    "rho": {
+     "unit": "kg/m**3",
+     "meaning": "mass density of the background field particles",
+     "range": [
+      1e-22,
+      1e-18
+     ]
+    },
+    "lnLambda": {
+     "unit": "1",
+     "meaning": "Coulomb logarithm ln(b_max/b_min)",
+     "range": [
+      1,
+      20
+     ]
+    },
+    "v": {
+     "unit": "m/s",
+     "meaning": "speed of the body relative to the mean motion of the background",
+     "range": [
+      1000,
+      1000000
+     ]
+    },
+    "sigma": {
+     "unit": "m/s",
+     "meaning": "one-dimensional velocity dispersion of the Maxwellian background",
+     "range": [
+      10000,
+      300000
+     ]
+    }
+   },
+   "constants": [
+    "G"
+   ],
+   "functions": {
+    "erf": "erf(x): the error function",
+    "exp": "exp"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 3.138050282231499e-49
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "M": "1e+30",
+      "rho": "1e-22",
+      "lnLambda": "1.0",
+      "v": "1000.0",
+      "sigma": "10000.0"
+     },
+     "value": "1.48435440955168275320723912127e-21"
+    },
+    {
+     "at": {
+      "M": "3.3598182862837877e+30",
+      "rho": "2.154434690031878e-21",
+      "lnLambda": "7.333333333333333",
+      "v": "10000.0",
+      "sigma": "31072.325059538613"
+     },
+     "value": "2.55396456674701583964700562767e-19"
+    },
+    {
+     "at": {
+      "M": "1.128837891684693e+31",
+      "rho": "4.6415888336127913e-20",
+      "lnLambda": "13.666666666666666",
+      "v": "100000.0",
+      "sigma": "96548.93846056293"
+     },
+     "value": "8.67230639005708071800719627473e-18"
+    },
+    {
+     "at": {
+      "M": "3.7926901907322383e+31",
+      "rho": "1e-18",
+      "lnLambda": "20.0",
+      "v": "1000000.0",
+      "sigma": "300000.0"
+     },
+     "value": "4.19888029583562160411232669778e-17"
+    },
+    {
+     "at": {
+      "M": "1.2742749857031425e+32",
+      "rho": "1e-22",
+      "lnLambda": "1.0",
+      "v": "1000.0",
+      "sigma": "10000.0"
+     },
+     "value": "1.89147569400986706428424513302e-19"
+    },
+    {
+     "at": {
+      "M": "4.281332398719361e+32",
+      "rho": "2.154434690031878e-21",
+      "lnLambda": "7.333333333333333",
+      "v": "10000.0",
+      "sigma": "31072.325059538613"
+     },
+     "value": "3.2544531617778334256397716387e-17"
+    },
+    {
+     "at": {
+      "M": "1.4384498882876543e+33",
+      "rho": "4.6415888336127913e-20",
+      "lnLambda": "13.666666666666666",
+      "v": "100000.0",
+      "sigma": "96548.93846056293"
+     },
+     "value": "1.10509031012030776773773503457e-15"
+    },
+    {
+     "at": {
+      "M": "4.832930238571732e+33",
+      "rho": "1e-18",
+      "lnLambda": "20.0",
+      "v": "1000000.0",
+      "sigma": "300000.0"
+     },
+     "value": "5.35052812894509970699141418947e-15"
+    },
+    {
+     "at": {
+      "M": "1.6237767391887176e+34",
+      "rho": "1e-22",
+      "lnLambda": "1.0",
+      "v": "1000.0",
+      "sigma": "10000.0"
+     },
+     "value": "2.41026016294222569996422851799e-17"
+    },
+    {
+     "at": {
+      "M": "5.455594781168515e+34",
+      "rho": "2.154434690031878e-21",
+      "lnLambda": "7.333333333333333",
+      "v": "10000.0",
+      "sigma": "31072.325059538613"
+     },
+     "value": "4.14706825619599591535686891307e-15"
+    },
+    {
+     "at": {
+      "M": "1.8329807108324374e+35",
+      "rho": "4.6415888336127913e-20",
+      "lnLambda": "13.666666666666666",
+      "v": "100000.0",
+      "sigma": "96548.93846056293"
+     },
+     "value": "1.40818893912923633031977428871e-13"
+    },
+    {
+     "at": {
+      "M": "6.158482110660279e+35",
+      "rho": "1e-18",
+      "lnLambda": "20.0",
+      "v": "1000000.0",
+      "sigma": "300000.0"
+     },
+     "value": "6.81804415501577886498312164838e-13"
+    },
+    {
+     "at": {
+      "M": "2.0691380811147987e+36",
+      "rho": "1e-22",
+      "lnLambda": "1.0",
+      "v": "1000.0",
+      "sigma": "10000.0"
+     },
+     "value": "3.07133423467405881115234185425e-15"
+    },
+    {
+     "at": {
+      "M": "6.951927961775648e+36",
+      "rho": "2.154434690031878e-21",
+      "lnLambda": "7.333333333333333",
+      "v": "10000.0",
+      "sigma": "31072.325059538613"
+     },
+     "value": "5.28450534287410857556299832935e-13"
+    },
+    {
+     "at": {
+      "M": "2.3357214690901024e+37",
+      "rho": "4.6415888336127913e-20",
+      "lnLambda": "13.666666666666666",
+      "v": "100000.0",
+      "sigma": "96548.93846056293"
+     },
+     "value": "1.79441994027620204386161018022e-11"
+    },
+    {
+     "at": {
+      "M": "7.847599703514559e+37",
+      "rho": "1e-18",
+      "lnLambda": "20.0",
+      "v": "1000000.0",
+      "sigma": "300000.0"
+     },
+     "value": "8.68806311815598490181522976351e-11"
+    },
+    {
+     "at": {
+      "M": "2.6366508987303447e+38",
+      "rho": "1e-22",
+      "lnLambda": "1.0",
+      "v": "1000.0",
+      "sigma": "10000.0"
+     },
+     "value": "3.9137243879787944643913717109e-13"
+    },
+    {
+     "at": {
+      "M": "8.858667904100796e+38",
+      "rho": "2.154434690031878e-21",
+      "lnLambda": "7.333333333333333",
+      "v": "10000.0",
+      "sigma": "31072.325059538613"
+     },
+     "value": "6.7339129702389754223310730067e-11"
+    },
+    {
+     "at": {
+      "M": "2.976351441631313e+39",
+      "rho": "4.6415888336127913e-20",
+      "lnLambda": "13.666666666666666",
+      "v": "100000.0",
+      "sigma": "96548.93846056293"
+     },
+     "value": "0.0000000022865844437408910221611386635"
+    },
+    {
+     "at": {
+      "M": "1e+40",
+      "rho": "1e-18",
+      "lnLambda": "20.0",
+      "v": "1000000.0",
+      "sigma": "300000.0"
+     },
+     "value": "0.0000000110709815056762177095530185318"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/chandrasekhar-dynamical-friction.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "M from 1e+30 to 1e+40; rho from 1e-22 to 1e-18; lnLambda from 1 to 20; v from 1000 to 1e+06; sigma from 10000 to 300000",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/astrophysics/chandrasekhar-dynamical-friction.json",
+  "applies_to": "exact_definition",
+  "independent_review": "wrong"
+ },
+ "sources": [
+  "S. Chandrasekhar, 'Dynamical Friction. I. General Considerations: the Coefficient of Dynamical Friction', Astrophys. J. 97, 255 (1943)",
+  "J. Binney and S. Tremaine, Galactic Dynamics, 2nd ed., Princeton University Press (2008), §8.1",
+  "M. Abramowitz and I. A. Stegun, Handbook of Mathematical Functions, NBS (1964), Table 7.1"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "chandrasekhar-dynamical-friction",
+  "permanent_url": "https://stoodfast.com/formulas/chandrasekhar-dynamical-friction.html",
+  "json": "https://stoodfast.com/formulas/chandrasekhar-dynamical-friction.json",
+  "fingerprint": "nff1:5a78a2d0d333f4fccfb4b64ad8b235a0420a2ef2812eca3f3ff2c8a1e8150abb",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "835aa6d57d74c0c6",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "a_df": {
+    "role": "output",
+    "unit": "m/s**2",
+    "ucum": "m.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC2"
+   },
+   "M": {
+    "role": "input",
+    "unit": "kg",
+    "ucum": "kg",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM"
+   },
+   "rho": {
+    "role": "input",
+    "unit": "kg/m**3",
+    "ucum": "kg.m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M3"
+   },
+   "lnLambda": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "v": {
+    "role": "input",
+    "unit": "m/s",
+    "ucum": "m.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC"
+   },
+   "sigma": {
+    "role": "input",
+    "unit": "m/s",
+    "ucum": "m.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC"
+   }
+  },
+  "constants": {
+   "G": {
+    "name": "Newtonian constant of gravitation",
+    "codata_name": "Newtonian constant of gravitation",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?bg",
+    "wikidata": "http://www.wikidata.org/entity/Q18373",
+    "wikipedia": "https://en.wikipedia.org/wiki/Gravitational_constant"
+   }
+  },
+  "functions": {
+   "erf": {
+    "dlmf": "https://dlmf.nist.gov/7",
+    "dlmf_title": "Error Functions, Dawson's and Fresnel Integrals"
+   },
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Dynamical friction on a massive body in a Maxwellian background.\" Stoodfast formula library, formula chandrasekhar-dynamical-friction, record version 835aa6d57d74c0c6, 2026-12-10. https://stoodfast.com/formulas/chandrasekhar-dynamical-friction.html",
+  "bibtex": "https://stoodfast.com/formulas/chandrasekhar-dynamical-friction.bib",
+  "csl_json": "https://stoodfast.com/formulas/chandrasekhar-dynamical-friction.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "a_df",
+  "unit": "m/s**2",
+  "meaning": "magnitude of the dynamical-friction deceleration, directed opposite to the body's velocity"
+ }
+}

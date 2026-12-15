@@ -210,3 +210,33 @@ test("query strings map to arguments by the action's schema", () => {
   const getAction = (SPEC.actions as any[]).find((a) => a.name === "get_formula");
   assert.deepEqual(argsFromQuery(getAction, new URLSearchParams("id=x&forms=text,latex&forms=python")), { id: "x", forms: ["text", "latex", "python"] });
 });
+
+test("plain http is sent on to https, and https answers say so for next time", async () => {
+  for (const [method, path] of [["GET", "/v1/search_formulas?query=hall+factor"], ["POST", "/mcp"], ["GET", "/"]] as const) {
+    const plain = await handle(new Request(ORIGIN.replace("https:", "http:") + path, { method, ...(method === "POST" ? { body: "{}", headers: { "content-type": "application/json" } } : {}) }));
+    assert.equal(plain.status, 308, path);                           // 308 keeps the method and the body
+    assert.equal(plain.headers.get("location"), ORIGIN + path);
+    assert.equal(await plain.text(), "");                           // no data over plain http
+  }
+  const secure = await handle(new Request(ORIGIN + "/health"));
+  assert.equal(secure.status, 200);
+  assert.equal(secure.headers.get("strict-transport-security"), "max-age=31536000");
+  assert.equal((await handle(new Request(ORIGIN + "/v1/get_formula?id=no-such-formula"))).headers.get("strict-transport-security"), "max-age=31536000");
+  // a developer's own machine is exempt (wrangler dev serves plain http on localhost)
+  const local = await handle(new Request("http://127.0.0.1:8791/health"));
+  assert.equal(local.status, 200);
+  assert.equal(local.headers.get("strict-transport-security"), null);
+});
+
+test("names of the site's own files are not ids, and nothing is fetched for them", async () => {
+  const before = site.requests.length;
+  for (const id of ["index", "catalog", "all", "compact", "graph", "lookup"]) {
+    for (const action of ["get_formula", "get_accuracy", "get_claims", "cite_formula", "related_formulas"]) {
+      const r = await get(`/v1/${action}?id=${id}`);
+      assert.equal(r.status, 404, `${action} ${id}`);
+      assert.equal(r.body.error.code, "not_found");
+      assert.match(r.body.error.message, /no formula or audit has the id/);
+    }
+  }
+  assert.equal(site.requests.length, before);
+});

@@ -1,0 +1,970 @@
+{
+ "id": "weighted-mobility",
+ "title": "Weighted mobility",
+ "computes": "the weighted mobility from the Seebeck coefficient and the conductivity",
+ "plain": "A score used to rank materials that turn heat into electricity.",
+ "fields": [
+  "thermoelectrics",
+  "transport"
+ ],
+ "exact_definition": {
+  "text": "mu_w = 3*h^3*sigma / (8*pi*e*(2*m_e*k_B*T)^(3/2)) * g, g = 1/F_0(eta), with eta from S*e/k_B = 2*F_1(eta)/F_0(eta) - eta. F_j(eta) = integral from 0 to infinity of x^j / (1 + exp(x - eta)) dx (complete Fermi-Dirac integral); eta is the reduced chemical potential, fixed by the measured Seebeck coefficient S.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/weighted_mobility.py",
+  "python": "nullius.packs.weighted_mobility.g_exact(eta)",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": {
+  "id": "W5",
+  "fingerprint": "a60fc44e960f43c5e55b29462c3e83034f95f91cc4a066f9d9067891d8c7caf9",
+  "name": "Two exact branches joined by one switch (Nullius, 2026)",
+  "expression": "3*h**3*sigma/(8*pi*e*(2*m_e*k_B*T)**(3/2))*((exp((S*e/k_B) - 2) - exp(2 - (S*e/k_B))/72) + ((3*(S*e/k_B)/pi**2) - (exp((S*e/k_B) - 2) - exp(2 - (S*e/k_B))/72))/(1 + (2*sinh((S*e/k_B)/2)/0.72)**(15/2)))",
+  "largest_error": 0.0005700883531887246,
+  "data_hash": "479243a38c7a9c34fb4c9fdf06031e869227ed7e380b81f3b035905916717cb1",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "0.057%",
+  "tuned_numbers": [
+   "0.72",
+   "15/2"
+  ],
+  "label": "New formula: at least twice as accurate as the formula in use, with no more tuned numbers than it.",
+  "record": "https://stoodfast.com/records/weighted-mobility/W5-a60fc44e.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/weighted-mobility/a6.jsonl",
+  "judged": "2026-12-07",
+  "referee": "0.2.3 (commit fca64c4)"
+ },
+ "formula_in_use": {
+  "name": "Snyder et al. 2020, as published",
+  "id": "W1",
+  "fingerprint": "0dd72b9bf8c533d37bea10bd5c7c64b2b83c2c83f261c5d76cba2fb47265b19c",
+  "expression": "3*h**3*sigma/(8*pi*e*(2*m_e*k_B*T)**(3/2))*(exp((S*e/k_B) - 2)/(1 + exp(-5*((S*e/k_B) - 1))) + 3*(S*e/k_B)/pi**2/(1 + exp(5*((S*e/k_B) - 1))))",
+  "largest_error": 2.728444882866071,
+  "data_hash": "479243a38c7a9c34fb4c9fdf06031e869227ed7e380b81f3b035905916717cb1",
+  "survived": false,
+  "reason": "rejected by the data: chi2/dof = 296 (p < 0.001); worst point S = 2 µV/K off by +14%",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "273%",
+  "tuned_numbers": [
+   "5",
+   "1"
+  ],
+  "label": "",
+  "record": "https://stoodfast.com/records/weighted-mobility/W1-0dd72b9b.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/weighted-mobility/0d.jsonl",
+  "judged": "2026-12-07",
+  "referee": "0.2.3 (commit fca64c4)"
+ },
+ "times_more_accurate": 4786.0035512124105,
+ "in_range": {
+  "error": 0.03,
+  "range": "|S| > 20 µV/K",
+  "source": "as its authors state (Snyder et al., Adv. Mater. 32, 2001537, 2020)",
+  "times_more_accurate": 52.623422022566146
+ },
+ "every_formula_by_accuracy": [
+  {
+   "id": "W5",
+   "fingerprint": "a60fc44e960f43c5e55b29462c3e83034f95f91cc4a066f9d9067891d8c7caf9",
+   "name": "Two exact branches joined by one switch (Nullius, 2026)",
+   "expression": "3*h**3*sigma/(8*pi*e*(2*m_e*k_B*T)**(3/2))*((exp((S*e/k_B) - 2) - exp(2 - (S*e/k_B))/72) + ((3*(S*e/k_B)/pi**2) - (exp((S*e/k_B) - 2) - exp(2 - (S*e/k_B))/72))/(1 + (2*sinh((S*e/k_B)/2)/0.72)**(15/2)))",
+   "largest_error": 0.0005700883531887246,
+   "data_hash": "479243a38c7a9c34fb4c9fdf06031e869227ed7e380b81f3b035905916717cb1",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.057%",
+   "tuned_numbers": [
+    "0.72",
+    "15/2"
+   ],
+   "label": "New formula: at least twice as accurate as the formula in use, with no more tuned numbers than it.",
+   "record": "https://stoodfast.com/records/weighted-mobility/W5-a60fc44e.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/weighted-mobility/a6.jsonl",
+   "judged": "2026-12-07",
+   "referee": "0.2.3 (commit fca64c4)"
+  },
+  {
+   "id": "W6",
+   "fingerprint": "1ddb89a1e43e44ff4e6a2ee3b71aed9f9e6eb9085ff50e359c964f15ab2a1f9e",
+   "name": "The same with the crossover fitted",
+   "expression": "3*h**3*sigma/(8*pi*e*(2*m_e*k_B*T)**(3/2))*((exp((S*e/k_B) - 2) - exp(2 - (S*e/k_B))/72) + ((3*(S*e/k_B)/pi**2) - (exp((S*e/k_B) - 2) - exp(2 - (S*e/k_B))/72))/(1 + (2*sinh((S*e/k_B)/2)/a)**(15/2)))",
+   "largest_error": 0.0006423934402997045,
+   "data_hash": "479243a38c7a9c34fb4c9fdf06031e869227ed7e380b81f3b035905916717cb1",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.064%",
+   "tuned_numbers": [
+    "a",
+    "15/2"
+   ],
+   "label": "New formula: at least twice as accurate as the formula in use, with no more tuned numbers than it.",
+   "record": "https://stoodfast.com/records/weighted-mobility/W6-1ddb89a1.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/weighted-mobility/1d.jsonl",
+   "judged": "2026-12-07",
+   "referee": "0.2.3 (commit fca64c4)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "identity",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Transport/Thermoelectrics.lean",
+    "theorems": [
+     "Stoodfast.Transport.Thermoelectrics.spec_weighted_mobility_target"
+    ],
+    "kind": "identity",
+    "proved": "Inverting the defining relation sigma = [8 pi e (2 m_e k_B T)^{3/2}/(3h^3)] mu_w F_0(eta) gives the spec's expression.",
+    "assumed": "The defining relation of the weighted mobility (Snyder et al., Adv. Mater. 2020, to check), which itself rests on the acoustic-scattering Boltzmann model.",
+    "not_proved": "The spec's non-degenerate limit (contains exp(30), a scaling convention, not checked)."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "short form in use",
+   "what": "exp(s - 2) and 3*s/pi^2 joined by a logistic switch, good to 3% above 20 uV/K",
+   "source": "Snyder, Snyder, Wood, Witting, Hanus and Dunham, Advanced Materials 32, 2001537, 2020"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "wrong",
+  "status": "accepted over the reviewer's objections, each refuted by computation, by a published value, or without a test",
+  "cross_check": "agrees with nullius/packs/weighted_mobility.py to 4e-31 at 12 points (9 December 2026)",
+  "settled": null,
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/weighted-mobility.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "eta": 0,
+    "sigma": 10000.0,
+    "T": 300
+   },
+   "value": 0.004770109346856039,
+   "tolerance": 1e-12,
+   "source": "F_0(0) = ln 2 (Blakemore, Solid-State Electronics 25, 1067, 1982)"
+  },
+  {
+   "at": {
+    "eta": 0,
+    "sigma": 100000.0,
+    "T": 300
+   },
+   "value": 0.047753205853424685,
+   "tolerance": 0.002,
+   "source": "the constant 331 cm^2/(V s) at rho = 1 mOhm cm and T = 300 K in the weighted-mobility formula of Snyder, Snyder, Wood, Witting, Hanus and Dunham (Adv. Mater. 32, 2001537, 2020), divided by F_0(0) = ln 2"
+  }
+ ],
+ "defined_for": "the weighted mobility of a single parabolic band (acoustic-phonon scattering)",
+ "newness": "The two branches and a fitted join are in print; this series and switch were not found in the sources checked on 8 December 2026.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "zt-seebeck",
+   "to_title": "Thermoelectric figure of merit",
+   "kind": "formula",
+   "note": "zT needs the weighted-mobility factor g"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "fermi-dirac-integrals",
+   "to_title": "Fermi-Dirac integrals F_j(eta)",
+   "kind": "piece",
+   "note": ""
+  },
+  {
+   "type": "shared method",
+   "direction": "out",
+   "to": "lorenz-seebeck",
+   "to_title": "Heat carried by electrons (Lorenz number)",
+   "kind": "formula",
+   "note": "the same two exact branches joined by a switch perfected both"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "brooks-herring-ionized-impurity-mobility",
+   "to_title": "Ionized-impurity mobility in a semiconductor (Brooks-Herring)",
+   "kind": "formula",
+   "note": "the impurity-limited mobility enters the weighted mobility"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "conwell-weisskopf-impurity-mobility",
+   "to_title": "Ionized-impurity mobility with a cut-off Coulomb potential (Conwell–Weisskopf)",
+   "kind": "formula",
+   "note": "mobility input to thermoelectric weighted-mobility analysis"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "kane-band-seebeck",
+   "to_title": "Seebeck coefficient of a nonparabolic Kane band",
+   "kind": "formula",
+   "note": "the reduced chemical potential found from S is used to extract the weighted mobility"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "mott-formula-seebeck",
+   "to_title": "Mott formula for the diffusion Seebeck coefficient",
+   "kind": "formula",
+   "note": "the Seebeck coefficient sets the reduced chemical potential"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "nernst-coefficient-parabolic-band",
+   "to_title": "Nernst coefficient of a parabolic band",
+   "kind": "formula",
+   "note": "the same mobility prefactor and Fermi integrals"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "nondegenerate-seebeck-reduced-fermi-level",
+   "to_title": "Seebeck coefficient from the reduced Fermi level",
+   "kind": "formula",
+   "note": "the same eta and Fermi-integral ratios turn S and conductivity into the weighted mobility"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "optimal-carrier-concentration",
+   "to_title": "Optimal carrier concentration for peak zT",
+   "kind": "formula",
+   "note": "sigma_E0 in B is set by the weighted mobility"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "peltier-max-temperature-difference",
+   "to_title": "Maximum temperature difference of a single-stage Peltier cooler",
+   "kind": "formula",
+   "note": "the material's Z = S^2/(rho kappa), which sets dT_max, is governed by the weighted mobility"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "single-parabolic-band-conductivity",
+   "to_title": "Electrical conductivity of a single parabolic band with power-law scattering",
+   "kind": "formula",
+   "note": "weighted mobility is the prefactor of F_0(eta) in this conductivity for r = -1/2"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "thermoelectric-generator-max-efficiency",
+   "to_title": "Maximum efficiency of a thermoelectric generator",
+   "kind": "formula",
+   "note": "the material quality factor that sets the attainable zT"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "thermoelectric-quality-factor-optimal-zt",
+   "to_title": "Peak zT and its optimal Fermi level from the quality factor B",
+   "kind": "formula",
+   "note": "B is proportional to weighted mobility over lattice thermal conductivity, through sigma_E0"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "two-band-bipolar-seebeck",
+   "to_title": "Bipolar (two-band) Seebeck coefficient",
+   "kind": "formula",
+   "note": "w is the ratio of the holes' weighted mobility to the electrons'. Each band's sigma is its weighted mobility times ln(1 + e^eta)."
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "acoustic-phonon-mobility-fermi-dirac",
+   "to_title": "Acoustic-phonon deformation-potential mobility at any degeneracy",
+   "kind": "formula",
+   "note": "the same acoustic-phonon SPB mobility with the degeneracy ratio F_0/F_1/2"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "polar-optical-phonon-mobility",
+   "to_title": "Mobility limited by polar optical phonons",
+   "kind": "formula",
+   "note": "a scattering-limited mobility feeds the weighted mobility"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/weighted-mobility.html",
+ "json": "https://stoodfast.com/formulas/weighted-mobility.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:12dd0719d3c81755e2b8ebcaf25fac5f629368c9ce47d06b561d3ea0f96a0cbe",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(3/32)*sigma*sqrt(2)*h^3/(fermi(0, eta)*(T*k_B*m_e)^(3/2)*pi*e)",
+    "input:S": "k_B*(2*fermi(1, eta)/fermi(0, eta) - eta)/e"
+   },
+   "latex": {
+    "target": "\\frac{3 \\sigma \\sqrt{2} {h}^{3}}{32 \\mathcal{F}_{0}\\left(\\eta\\right) {\\left(T k_{B} m_{e}\\right)}^{\\frac{3}{2}} \\pi e}",
+    "input:S": "\\frac{k_{B} \\left(\\frac{2 \\mathcal{F}_{1}\\left(\\eta\\right)}{\\mathcal{F}_{0}\\left(\\eta\\right)} - \\eta\\right)}{e}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>&mu;</mi><mi>w</mi></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><mi>&sigma;</mi><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt><mo>&#x2062;</mo><msup><mi>h</mi><mn>3</mn></msup></mrow><mrow><mn>32</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><msub><mi>m</mi><mi>e</mi></msub></mrow><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><mi>e</mi></mrow></mfrac></mrow></math>",
+    "input:S": "<math display=\"block\"><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow></mrow><mrow><mi>e</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, e, eta, h, k_B, m_e, sigma):\n    return (mp.mpf(3)/32 * sigma * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.power((T * k_B * m_e), mp.mpf(-3)/2) * mp.power(mp.pi, mp.mpf(-1)) * mp.power(mp.mpf(2), mp.mpf(1)/2) * mp.power(e, mp.mpf(-1)) * mp.power(h, mp.mpf(3)))\n",
+    "input:S": "def f(e, eta, k_B):\n    return (k_B * ((mp.mpf(-1) * eta) + (mp.mpf(2) * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))))) * mp.power(e, mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "S": {
+     "unit": "kg*m**2/(s**3*A*K)",
+     "meaning": "Seebeck coefficient (magnitude)"
+    },
+    "sigma": {
+     "unit": "s**3*A**2/(kg*m**3)",
+     "meaning": "electrical conductivity",
+     "range": [
+      1000.0,
+      1000000.0
+     ]
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      300,
+      900
+     ]
+    },
+    "eta": {
+     "unit": "1",
+     "meaning": "parameter",
+     "range": [
+      -12,
+      150
+     ]
+    }
+   },
+   "constants": [
+    "h",
+    "e",
+    "m_e",
+    "k_B"
+   ],
+   "functions": {
+    "fermi": "fermi(j, eta) = integral from 0 to oo of x^j / (1 + exp(x - eta)) dx (the complete Fermi-Dirac integral, without the 1/Gamma(j+1) normalisation)"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 6.881454042959036e-48
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "eta": "-12.0",
+      "sigma": "1000.0",
+      "T": "300.0"
+     },
+     "inputs": {
+      "S": "0.00120642692143331969428358211541"
+     },
+     "value": "53.8132117212551809238996557376"
+    },
+    {
+     "at": {
+      "eta": "-3.473684210526315",
+      "sigma": "10000.0",
+      "T": "500.0"
+     },
+     "inputs": {
+      "S": "0.000473005583175004443867761380116"
+     },
+     "value": "0.0503302751138446183406818952286"
+    },
+    {
+     "at": {
+      "eta": "5.05263157894737",
+      "sigma": "100000.0",
+      "T": "700.0"
+     },
+     "inputs": {
+      "S": "0.0000552726392608251819779352967922"
+     },
+     "value": "0.0018336802981332342985355037262"
+    },
+    {
+     "at": {
+      "eta": "13.578947368421055",
+      "sigma": "1000000.0",
+      "T": "900.0"
+     },
+     "inputs": {
+      "S": "0.0000208776988408287479277542965396"
+     },
+     "value": "0.00468603759017582898635764320325"
+    },
+    {
+     "at": {
+      "eta": "22.10526315789474",
+      "sigma": "1000.0",
+      "T": "300.0"
+     },
+     "inputs": {
+      "S": "0.0000128249502580441127717447745696"
+     },
+     "value": "0.0000149574688212544460924598617494"
+    },
+    {
+     "at": {
+      "eta": "30.631578947368425",
+      "sigma": "10000.0",
+      "T": "500.0"
+     },
+     "inputs": {
+      "S": "0.00000925511876004532141310111848684"
+     },
+     "value": "0.0000501662095085630459346220085089"
+    },
+    {
+     "at": {
+      "eta": "39.15789473684211",
+      "sigma": "100000.0",
+      "T": "700.0"
+     },
+     "inputs": {
+      "S": "0.00000723989128810355336070826247123"
+     },
+     "value": "0.000236902303268844259058927400013"
+    },
+    {
+     "at": {
+      "eta": "47.684210526315795",
+      "sigma": "1000000.0",
+      "T": "900.0"
+     },
+     "inputs": {
+      "S": "0.00000594534119023073332450028341807"
+     },
+     "value": "0.00133443467004665401453733630962"
+    },
+    {
+     "at": {
+      "eta": "56.21052631578948",
+      "sigma": "1000.0",
+      "T": "300.0"
+     },
+     "inputs": {
+      "S": "0.00000504351977373506030916972889134"
+     },
+     "value": "0.00000588215066011069426041357642009"
+    },
+    {
+     "at": {
+      "eta": "64.73684210526316",
+      "sigma": "10000.0",
+      "T": "500.0"
+     },
+     "inputs": {
+      "S": "0.00000437925131573093042559266957682"
+     },
+     "value": "0.0000237371820601493826756258906491"
+    },
+    {
+     "at": {
+      "eta": "73.26315789473685",
+      "sigma": "100000.0",
+      "T": "700.0"
+     },
+     "inputs": {
+      "S": "0.00000386959706777948594373010352364"
+     },
+     "value": "0.00012662019657472710559620909502"
+    },
+    {
+     "at": {
+      "eta": "81.78947368421053",
+      "sigma": "1000000.0",
+      "T": "900.0"
+     },
+     "inputs": {
+      "S": "0.00000346620277886038895864889081648"
+     },
+     "value": "0.000777990869409439220270276348153"
+    },
+    {
+     "at": {
+      "eta": "90.31578947368422",
+      "sigma": "1000.0",
+      "T": "300.0"
+     },
+     "inputs": {
+      "S": "0.00000313897384519175084398898965309"
+     },
+     "value": "0.00000366091894230665589425836867776"
+    },
+    {
+     "at": {
+      "eta": "98.8421052631579",
+      "sigma": "10000.0",
+      "T": "500.0"
+     },
+     "inputs": {
+      "S": "0.0000028681997435298426271036812713"
+     },
+     "value": "0.0000155467166847623753220622676101"
+    },
+    {
+     "at": {
+      "eta": "107.36842105263159",
+      "sigma": "100000.0",
+      "T": "700.0"
+     },
+     "inputs": {
+      "S": "0.00000264043094036717865600793860962"
+     },
+     "value": "0.000086399663545107907742329563951"
+    },
+    {
+     "at": {
+      "eta": "115.89473684210527",
+      "sigma": "1000000.0",
+      "T": "900.0"
+     },
+     "inputs": {
+      "S": "0.00000244617580306496115446929486503"
+     },
+     "value": "0.000549045327457887626193926476297"
+    },
+    {
+     "at": {
+      "eta": "124.42105263157896",
+      "sigma": "1000.0",
+      "T": "300.0"
+     },
+     "inputs": {
+      "S": "0.00000227854446630670239657110469787"
+     },
+     "value": "0.00000265741831852716646980449955007"
+    },
+    {
+     "at": {
+      "eta": "132.94736842105266",
+      "sigma": "10000.0",
+      "T": "500.0"
+     },
+     "inputs": {
+      "S": "0.00000213241453616351698046378760673"
+     },
+     "value": "0.0000115584853262010046768552061759"
+    },
+    {
+     "at": {
+      "eta": "141.47368421052633",
+      "sigma": "100000.0",
+      "T": "700.0"
+     },
+     "inputs": {
+      "S": "0.00000200389848152866237759938174868"
+     },
+     "value": "0.0000655711732261979658522811546112"
+    },
+    {
+     "at": {
+      "eta": "150.0",
+      "sigma": "1000000.0",
+      "T": "900.0"
+     },
+     "inputs": {
+      "S": "0.00000188999267310492806441232332308"
+     },
+     "value": "0.000424209758267462691198272564657"
+    }
+   ]
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:53108416fe4b19e6680466a93881050d78a8cbf26ef8d720b5f2ca907aef0381",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(3/32)*sigma*((3*S*e/(pi^2*k_B) - (exp(S*e/k_B - 2) - (1/72)*exp(2 - S*e/k_B)))/((1 + 128*(sinh((1/2)*S*e/k_B)/0.72)^(15/2)*sqrt(2))) + exp(S*e/k_B - 2) - (1/72)*exp(2 - S*e/k_B))*sqrt(2)*h^3/((T*k_B*m_e)^(3/2)*pi*e)"
+   },
+   "latex": {
+    "target": "\\frac{3 \\sigma \\left(\\frac{\\left(\\frac{3 S e}{{\\pi}^{2} k_{B}} - \\left(\\mathrm{e}^{\\frac{S e}{k_{B}} - 2} - \\frac{\\mathrm{e}^{2 - \\frac{S e}{k_{B}}}}{72}\\right)\\right)}{\\left(1 + 128 {\\left(\\frac{\\sinh\\left(\\frac{S e}{2 k_{B}}\\right)}{0.72}\\right)}^{\\frac{15}{2}} \\sqrt{2}\\right)} + \\mathrm{e}^{\\frac{S e}{k_{B}} - 2} - \\frac{\\mathrm{e}^{2 - \\frac{S e}{k_{B}}}}{72}\\right) \\sqrt{2} {h}^{3}}{32 {\\left(T k_{B} m_{e}\\right)}^{\\frac{3}{2}} \\pi e}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>&mu;</mi><mi>w</mi></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><mi>&sigma;</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msup><mi>&#x3C0;</mi><mn>2</mn></msup><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac><mo>&#x2212;</mo><mrow><mo>(</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><mrow><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac><mo>&#x2212;</mo><mn>2</mn></mrow></msup><mo>&#x2212;</mo><mfrac><mrow><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow><mrow><mn>72</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mn>128</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">sinh</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mn>0.72</mn></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>15</mn><mn>2</mn></mfrac></msup><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow></mrow><mo>)</mo></mrow></mrow></mfrac><mo>+</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac><mo>&#x2212;</mo><mn>2</mn></mrow></msup><mo>&#x2212;</mo><mfrac><mrow><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow><mrow><mn>72</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt><mo>&#x2062;</mo><msup><mi>h</mi><mn>3</mn></msup></mrow><mrow><mn>32</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><msub><mi>m</mi><mi>e</mi></msub></mrow><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><mi>e</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(S, T, e, h, k_B, m_e, sigma):\n    return (mp.mpf(3)/32 * sigma * ((((mp.mpf(-1) * ((mp.mpf(-1)/72 * mp.exp((mp.mpf(2) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1)))))) + mp.exp((mp.mpf(-2) + (S * e * mp.power(k_B, mp.mpf(-1))))))) + (mp.mpf(3) * S * e * mp.power(mp.pi, mp.mpf(-2)) * mp.power(k_B, mp.mpf(-1)))) * mp.power((mp.mpf(1) + (mp.mpf(128) * mp.power((mp.power(mp.mpf(18)/25, mp.mpf(-1)) * mp.sinh((mp.mpf(1)/2 * S * e * mp.power(k_B, mp.mpf(-1))))), mp.mpf(15)/2) * mp.power(mp.mpf(2), mp.mpf(1)/2))), mp.mpf(-1))) + (mp.mpf(-1)/72 * mp.exp((mp.mpf(2) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1)))))) + mp.exp((mp.mpf(-2) + (S * e * mp.power(k_B, mp.mpf(-1)))))) * mp.power((T * k_B * m_e), mp.mpf(-3)/2) * mp.power(mp.pi, mp.mpf(-1)) * mp.power(mp.mpf(2), mp.mpf(1)/2) * mp.power(e, mp.mpf(-1)) * mp.power(h, mp.mpf(3)))\n"
+   },
+   "symbols": {
+    "S": {
+     "unit": "kg*m**2/(s**3*A*K)",
+     "meaning": "Seebeck coefficient (magnitude)"
+    },
+    "sigma": {
+     "unit": "s**3*A**2/(kg*m**3)",
+     "meaning": "electrical conductivity"
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "temperature"
+    }
+   },
+   "constants": [
+    "e",
+    "h",
+    "k_B",
+    "m_e"
+   ],
+   "functions": {
+    "exp": "exp",
+    "sinh": "sinh"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.67102113757682e-50
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "S": "0.00120642692143331969428358211541",
+      "sigma": "1000.0",
+      "T": "300.0"
+     },
+     "value": "53.8132117212551809238995894392",
+     "exact": "53.8132117212551809238996557376"
+    },
+    {
+     "at": {
+      "S": "0.000473005583175004443867761380116",
+      "sigma": "10000.0",
+      "T": "500.0"
+     },
+     "value": "0.0503302751125663017474645377893",
+     "exact": "0.0503302751138446183406818952286"
+    },
+    {
+     "at": {
+      "S": "0.0000552726392608251819779352967922",
+      "sigma": "100000.0",
+      "T": "700.0"
+     },
+     "value": "0.00183267276483711918253561222582",
+     "exact": "0.0018336802981332342985355037262"
+    },
+    {
+     "at": {
+      "S": "0.0000208776988408287479277542965396",
+      "sigma": "1000000.0",
+      "T": "900.0"
+     },
+     "value": "0.00468634450364927971379712106102",
+     "exact": "0.00468603759017582898635764320325"
+    },
+    {
+     "at": {
+      "S": "0.0000128249502580441127717447745696",
+      "sigma": "1000.0",
+      "T": "300.0"
+     },
+     "value": "0.0000149575258540366105775547645277",
+     "exact": "0.0000149574688212544460924598617494"
+    },
+    {
+     "at": {
+      "S": "0.00000925511876004532141310111848684",
+      "sigma": "10000.0",
+      "T": "500.0"
+     },
+     "value": "0.0000501662348206231582219117191305",
+     "exact": "0.0000501662095085630459346220085089"
+    },
+    {
+     "at": {
+      "S": "0.00000723989128810355336070826247123",
+      "sigma": "100000.0",
+      "T": "700.0"
+     },
+     "value": "0.000236902328811248952522352684761",
+     "exact": "0.000236902303268844259058927400013"
+    },
+    {
+     "at": {
+      "S": "0.00000594534119023073332450028341807",
+      "sigma": "1000000.0",
+      "T": "900.0"
+     },
+     "value": "0.00133443471138197380780208458683",
+     "exact": "0.00133443467004665401453733630962"
+    },
+    {
+     "at": {
+      "S": "0.00000504351977373506030916972889134",
+      "sigma": "1000.0",
+      "T": "300.0"
+     },
+     "value": "0.00000588215072409703245202690839507",
+     "exact": "0.00000588215066011069426041357642009"
+    },
+    {
+     "at": {
+      "S": "0.00000437925131573093042559266957682",
+      "sigma": "10000.0",
+      "T": "500.0"
+     },
+     "value": "0.0000237371821649896279165506830551",
+     "exact": "0.0000237371820601493826756258906491"
+    },
+    {
+     "at": {
+      "S": "0.00000386959706777948594373010352364",
+      "sigma": "100000.0",
+      "T": "700.0"
+     },
+     "value": "0.000126620196828136369905812050116",
+     "exact": "0.00012662019657472710559620909502"
+    },
+    {
+     "at": {
+      "S": "0.00000346620277886038895864889081648",
+      "sigma": "1000000.0",
+      "T": "900.0"
+     },
+     "value": "0.000777990870178280994411122018635",
+     "exact": "0.000777990869409439220270276348153"
+    },
+    {
+     "at": {
+      "S": "0.00000313897384519175084398898965309",
+      "sigma": "1000.0",
+      "T": "300.0"
+     },
+     "value": "0.00000366091894422094645342384108265",
+     "exact": "0.00000366091894230665589425836867776"
+    },
+    {
+     "at": {
+      "S": "0.0000028681997435298426271036812713",
+      "sigma": "10000.0",
+      "T": "500.0"
+     },
+     "value": "0.0000155467166893150849499922429237",
+     "exact": "0.0000155467166847623753220622676101"
+    },
+    {
+     "at": {
+      "S": "0.00000264043094036717865600793860962",
+      "sigma": "100000.0",
+      "T": "700.0"
+     },
+     "value": "0.0000863996635599664560058771565702",
+     "exact": "0.000086399663545107907742329563951"
+    },
+    {
+     "at": {
+      "S": "0.00000244617580306496115446929486503",
+      "sigma": "1000000.0",
+      "T": "900.0"
+     },
+     "value": "0.000549045327515617888095198085281",
+     "exact": "0.000549045327457887626193926476297"
+    },
+    {
+     "at": {
+      "S": "0.00000227854446630670239657110469787",
+      "sigma": "1000.0",
+      "T": "300.0"
+     },
+     "value": "0.00000265741831870402319429911171568",
+     "exact": "0.00000265741831852716646980449955007"
+    },
+    {
+     "at": {
+      "S": "0.00000213241453616351698046378760673",
+      "sigma": "10000.0",
+      "T": "500.0"
+     },
+     "value": "0.0000115584853267027545951626973443",
+     "exact": "0.0000115584853262010046768552061759"
+    },
+    {
+     "at": {
+      "S": "0.00000200389848152866237759938174868",
+      "sigma": "100000.0",
+      "T": "700.0"
+     },
+     "value": "0.0000655711732281041787785086251837",
+     "exact": "0.0000655711732261979658522811546112"
+    },
+    {
+     "at": {
+      "S": "0.00000188999267310492806441232332308",
+      "sigma": "1000000.0",
+      "T": "900.0"
+     },
+     "value": "0.00042420975827591603007700924132",
+     "exact": "0.000424209758267462691198272564657"
+    }
+   ]
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/weighted-mobility.json"
+ },
+ "accuracy": {
+  "status": "measured",
+  "value": 0.0005700883531887246,
+  "unit": "relative fraction",
+  "percent_text": "0.057%",
+  "range": "sigma from 1000 to 1e+06; T from 300 to 900; eta from -12 to 150",
+  "method": "Measured, not proven: the largest gap from the exact answer over the referee's 400-point test grid.",
+  "evidence_url": "https://stoodfast.com/records/weighted-mobility/W5-a60fc44e.html",
+  "applies_to": "most_exact_formula",
+  "independent_review": "wrong"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "weighted-mobility",
+  "permanent_url": "https://stoodfast.com/formulas/weighted-mobility.html",
+  "json": "https://stoodfast.com/formulas/weighted-mobility.json",
+  "fingerprint": "nff1:12dd0719d3c81755e2b8ebcaf25fac5f629368c9ce47d06b561d3ea0f96a0cbe",
+  "most_exact_formula_fingerprint": "a60fc44e960f43c5e55b29462c3e83034f95f91cc4a066f9d9067891d8c7caf9",
+  "record_version": "f7abec59d77d6e5d",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "mu_w": {
+    "role": "output",
+    "unit": "A*s**2/kg",
+    "ucum": "kg-1.s2.A",
+    "qudt_unit": "http://qudt.org/vocab/unit/M2-PER-V-SEC"
+   },
+   "S": {
+    "role": "input",
+    "unit": "kg*m**2/(s**3*A*K)",
+    "ucum": "kg.m2.s-3.A-1.K-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/V-PER-K"
+   },
+   "sigma": {
+    "role": "input",
+    "unit": "s**3*A**2/(kg*m**3)",
+    "ucum": "kg-1.m-3.s3.A2",
+    "qudt_unit": "http://qudt.org/vocab/unit/S-PER-M"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {
+   "h": {
+    "name": "Planck constant",
+    "codata_name": "Planck constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?h",
+    "wikidata": "http://www.wikidata.org/entity/Q122894",
+    "wikipedia": "https://en.wikipedia.org/wiki/Planck_constant"
+   },
+   "e": {
+    "name": "elementary charge",
+    "codata_name": "elementary charge",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?e",
+    "wikidata": "http://www.wikidata.org/entity/Q2101",
+    "wikipedia": "https://en.wikipedia.org/wiki/Elementary_charge"
+   },
+   "m_e": {
+    "name": "electron mass",
+    "codata_name": "electron mass",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?me",
+    "wikidata": "http://www.wikidata.org/entity/Q3814108",
+    "wikipedia": "https://en.wikipedia.org/wiki/Electron_mass"
+   },
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   }
+  },
+  "functions": {
+   "fermi": {
+    "dlmf": "https://dlmf.nist.gov/25.12",
+    "dlmf_title": "Polylogarithms (Fermi-Dirac integrals are in part iii; DLMF's F_s carries a 1/Gamma(s+1) factor that this library's fermi(j, eta) does not)"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Weighted mobility.\" Stoodfast formula library, formula weighted-mobility, record version f7abec59d77d6e5d, 2026-12-11. https://stoodfast.com/formulas/weighted-mobility.html",
+  "bibtex": "https://stoodfast.com/formulas/weighted-mobility.bib",
+  "csl_json": "https://stoodfast.com/formulas/weighted-mobility.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "mu_w",
+  "unit": "A*s**2/kg",
+  "meaning": "weighted mobility"
+ }
+}

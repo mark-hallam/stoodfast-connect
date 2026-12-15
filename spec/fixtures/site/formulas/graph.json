@@ -45,6 +45,13 @@
    "error": "within the measurements' uncertainty"
   },
   {
+   "id": "hydrogen",
+   "title": "Energy levels of hydrogen",
+   "kind": "formula",
+   "field": "quantum",
+   "error": "within the measurements' uncertainty"
+  },
+  {
    "id": "wiedemann-franz",
    "title": "Heat and electricity in metals",
    "kind": "formula",
@@ -59,6 +66,20 @@
    "error": null
   },
   {
+   "id": "metals-magnetic",
+   "title": "Heat conduction in magnetic metals",
+   "kind": "formula",
+   "field": "materials",
+   "error": "within the measurements' uncertainty"
+  },
+  {
+   "id": "lorenz-seebeck",
+   "title": "Heat carried by electrons (Lorenz number)",
+   "kind": "formula",
+   "field": "thermoelectrics",
+   "error": "0.05%"
+  },
+  {
    "id": "lorenz-polar",
    "title": "Heat carried by electrons, polar-optical scattering",
    "kind": "formula",
@@ -71,6 +92,13 @@
    "kind": "formula",
    "field": "thermoelectrics",
    "error": "0.056%"
+  },
+  {
+   "id": "weighted-mobility",
+   "title": "Weighted mobility",
+   "kind": "formula",
+   "field": "thermoelectrics",
+   "error": "0.057%"
   },
   {
    "id": "seebeck-mass",
@@ -136,6 +164,13 @@
    "error": null
   },
   {
+   "id": "chandrasekhar-dynamical-friction",
+   "title": "Dynamical friction on a massive body in a Maxwellian background",
+   "kind": "formula",
+   "field": "astrophysics",
+   "error": null
+  },
+  {
    "id": "peters-eccentric-inspiral-time",
    "title": "Gravitational-wave merger time of an eccentric binary",
    "kind": "formula",
@@ -147,6 +182,27 @@
    "title": "Planck brightness temperature from specific intensity",
    "kind": "formula",
    "field": "astrophysics",
+   "error": null
+  },
+  {
+   "id": "berg-sorensen-trap-power-spectrum",
+   "title": "Optical-trap power spectrum with hydrodynamic and aliasing corrections",
+   "kind": "formula",
+   "field": "biophysics",
+   "error": null
+  },
+  {
+   "id": "faxen-lamm-sedimentation-boundary",
+   "title": "Sedimenting boundary in an analytical ultracentrifuge (Faxén)",
+   "kind": "formula",
+   "field": "biophysics",
+   "error": null
+  },
+  {
+   "id": "marko-siggia-wormlike-chain-force",
+   "title": "Marko-Siggia wormlike-chain force",
+   "kind": "formula",
+   "field": "biophysics",
    "error": null
   },
   {
@@ -166,6 +222,20 @@
   {
    "id": "ackeret-supersonic-airfoil-lift",
    "title": "Ackeret supersonic airfoil lift",
+   "kind": "formula",
+   "field": "fluids",
+   "error": null
+  },
+  {
+   "id": "annular-poiseuille-flow",
+   "title": "Laminar flow through a concentric annulus",
+   "kind": "formula",
+   "field": "fluids",
+   "error": null
+  },
+  {
+   "id": "area-mach-relation",
+   "title": "Supersonic Mach number at a given nozzle area ratio",
    "kind": "formula",
    "field": "fluids",
    "error": null
@@ -203,6 +273,27 @@
    "title": "Haaland equation for the Darcy friction factor",
    "kind": "formula",
    "field": "fluids",
+   "error": null
+  },
+  {
+   "id": "one-seventh-power-skin-friction",
+   "title": "One-seventh-power turbulent skin friction on a smooth flat plate",
+   "kind": "formula",
+   "field": "fluids",
+   "error": null
+  },
+  {
+   "id": "sutherland-gas-viscosity",
+   "title": "Sutherland viscosity law",
+   "kind": "formula",
+   "field": "fluids",
+   "error": null
+  },
+  {
+   "id": "biot-fast-p-wave-velocity",
+   "title": "Biot fast compressional wave velocity",
+   "kind": "formula",
+   "field": "geophysics",
    "error": null
   },
   {
@@ -290,8 +381,22 @@
    "error": null
   },
   {
+   "id": "capstan-belt-friction",
+   "title": "Capstan (belt friction) equation",
+   "kind": "formula",
+   "field": "mechanics",
+   "error": null
+  },
+  {
    "id": "kepler-equation-orbit-position",
    "title": "Kepler equation for orbital position",
+   "kind": "formula",
+   "field": "mechanics",
+   "error": null
+  },
+  {
+   "id": "relativistic-rocket-equation",
+   "title": "Relativistic rocket equation",
    "kind": "formula",
    "field": "mechanics",
    "error": null
@@ -365,6 +470,20 @@
    "kind": "formula",
    "field": "transport",
    "error": null
+  },
+  {
+   "id": "chapman-enskog-gas-viscosity",
+   "title": "Viscosity of a dilute gas from kinetic theory",
+   "kind": "formula",
+   "field": "transport",
+   "error": null
+  },
+  {
+   "id": "sutherland-einstein-slip-diffusivity",
+   "title": "Sutherland-Einstein slip diffusivity",
+   "kind": "formula",
+   "field": "transport",
+   "error": null
   }
  ],
  "links": [
@@ -375,16 +494,63 @@
    "note": "the critical field is an integral over the gap"
   },
   {
+   "from": "wiedemann-franz",
+   "to": "lorenz-seebeck",
+   "type": "limit of",
+   "note": "Sommerfeld's Lorenz number is the metal limit (S -> 0) of the Lorenz-Seebeck relation"
+  },
+  {
    "from": "metals-lattice",
    "to": "wiedemann-franz",
    "type": "uses",
    "note": "the electron part of the heat conduction"
   },
   {
+   "from": "metals-magnetic",
+   "to": "metals-lattice",
+   "type": "extends"
+  },
+  {
+   "from": "lorenz-polar",
+   "to": "lorenz-seebeck",
+   "type": "same structure",
+   "note": "the same relation with a different scattering exponent (lam = 1 instead of 0)"
+  },
+  {
+   "from": "lorenz-impurity",
+   "to": "lorenz-seebeck",
+   "type": "same structure",
+   "note": "the same relation with lam = 2"
+  },
+  {
+   "from": "zt-seebeck",
+   "to": "lorenz-seebeck",
+   "type": "uses",
+   "note": "zT needs the Lorenz number"
+  },
+  {
+   "from": "zt-seebeck",
+   "to": "weighted-mobility",
+   "type": "uses",
+   "note": "zT needs the weighted-mobility factor g"
+  },
+  {
    "from": "seebeck-mass",
    "to": "hall-factor",
    "type": "uses",
    "note": "the Seebeck mass includes the Hall factor (n = r_H n_H)"
+  },
+  {
+   "from": "hall-factor",
+   "to": "lorenz-seebeck",
+   "type": "shared method",
+   "note": "the same two exact branches joined by a switch perfected both"
+  },
+  {
+   "from": "weighted-mobility",
+   "to": "lorenz-seebeck",
+   "type": "shared method",
+   "note": "the same two exact branches joined by a switch perfected both"
   },
   {
    "from": "binary-mass-function-companion",
@@ -423,10 +589,34 @@
    "note": "both come from the same Planck spectral law"
   },
   {
+   "from": "berg-sorensen-trap-power-spectrum",
+   "to": "einstein-relation",
+   "type": "uses",
+   "note": "D = k_B*T/gamma0 with gamma0 = 6*pi*eta*R sets the spectrum's prefactor"
+  },
+  {
+   "from": "faxen-lamm-sedimentation-boundary",
+   "to": "einstein-relation",
+   "type": "uses",
+   "note": "the ratio s/D gives the buoyant molar mass (Svedberg equation), through D = k_B*T/f"
+  },
+  {
    "from": "perrin-ellipsoid-friction-factor",
    "to": "einstein-relation",
    "type": "uses",
    "note": "D = k_B*T/f turns the friction factor into a diffusion coefficient"
+  },
+  {
+   "from": "annular-poiseuille-flow",
+   "to": "colebrook-friction-factor",
+   "type": "regime boundary",
+   "note": "the laminar exact result, used at low Reynolds number; Colebrook covers turbulent flow"
+  },
+  {
+   "from": "area-mach-relation",
+   "to": "kepler-equation-orbit-position",
+   "type": "same structure",
+   "note": "both are transcendental equations with no closed-form inverse, solved by root-finding"
   },
   {
    "from": "blasius-boundary-layer-friction",
@@ -453,6 +643,18 @@
    "note": "The same Darcy friction factor. Haaland replaces the Colebrook root by one logarithm; 1.8*1.11 = 1.998, so the fully rough end sits close to the von Karman rough-pipe law."
   },
   {
+   "from": "one-seventh-power-skin-friction",
+   "to": "blasius-boundary-layer-friction",
+   "type": "uses",
+   "note": "matches the Blasius laminar flat-plate friction law C_f = 1.328*Re_L**(-1/2) at Re_L = Re_cr"
+  },
+  {
+   "from": "sutherland-gas-viscosity",
+   "to": "chapman-enskog-gas-viscosity",
+   "type": "approximation of",
+   "note": "Chapman-Enskog viscosity with the collision integral replaced by 1 + S/T"
+  },
+  {
    "from": "debye-heat-capacity",
    "to": "bloch-gruneisen",
    "type": "same structure",
@@ -469,6 +671,12 @@
    "to": "einstein-relation",
    "type": "uses",
    "note": "mobilities link to the carrier diffusivities"
+  },
+  {
+   "from": "bolt-torque-preload",
+   "to": "capstan-belt-friction",
+   "type": "same structure",
+   "note": "Coulomb friction on a curved contact sets how much input moment is needed to hold or move a load"
   },
   {
    "from": "blackbody-band-emission-fraction",
@@ -489,10 +697,28 @@
    "note": "the radiative loss is the Stefan-Boltzmann law, the integral of the Planck spectrum"
   },
   {
+   "from": "hicks-dresselhaus-quantum-well-zt",
+   "to": "lorenz-seebeck",
+   "type": "uses",
+   "note": "2D Lorenz number (k_B/e)**2*(3*F2/F0 - 4*F1**2/F0**2) enters the electronic thermal conductivity"
+  },
+  {
+   "from": "hicks-dresselhaus-quantum-wire-zt",
+   "to": "lorenz-seebeck",
+   "type": "uses",
+   "note": "electronic thermal conductivity term 5*F_{3/2} - 9*F_{1/2}^2/F_{-1/2} is the 1D Lorenz number times F_{-1/2}"
+  },
+  {
    "from": "mahan-sofo-narrow-band-zt",
    "to": "wiedemann-franz",
    "type": "limit of",
    "note": "for a wide, flat distribution the Lorenz number (I2 - I1^2/I0)/I0 goes to pi^2/3; for a narrow band it goes to 0, which is why the band raises ZT"
+  },
+  {
+   "from": "mahan-sofo-narrow-band-zt",
+   "to": "lorenz-seebeck",
+   "type": "same structure",
+   "note": "Lorenz number and Seebeck coefficient from the same Fermi-window integrals"
   },
   {
    "from": "acoustic-mismatch-kapitza-conductance",
@@ -505,6 +731,24 @@
    "to": "blackbody",
    "type": "same structure",
    "note": "phonon-radiation analogue of the Stefan-Boltzmann law: flux = (1/4) * speed * energy density * transmission, giving a T^3 conductance (T^4 flux)"
+  },
+  {
+   "from": "chapman-enskog-gas-viscosity",
+   "to": "wiedemann-franz",
+   "type": "same structure",
+   "note": "for a monatomic gas, Chapman-Enskog gives thermal conductivity = (15/4)*(k_B/m)*eta (Eucken ratio 5/2), the analogue of a fixed transport ratio"
+  },
+  {
+   "from": "sutherland-einstein-slip-diffusivity",
+   "to": "einstein-relation",
+   "type": "built on",
+   "note": "relates diffusivity to hydrodynamic mobility via D = k_B*T/zeta"
+  },
+  {
+   "from": "sutherland-einstein-slip-diffusivity",
+   "to": "perrin-ellipsoid-friction-factor",
+   "type": "related",
+   "note": "generalizes Stokes-Einstein drag to non-spherical ellipsoids under no-slip"
   }
  ]
 }

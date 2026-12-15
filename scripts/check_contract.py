@@ -268,6 +268,13 @@ class Check:
             if not isinstance(claim, dict) or not isinstance(entry, dict):
                 continue
             own = claim.get("library_formula")
+            working = claim.get("entry") if isinstance(claim.get("entry"), dict) else {}
+            same, inner = claim.get("audited_formula_record"), working.get("same_formula_as")
+            if (same.get("id") if isinstance(same, dict) else None) != inner:
+                self.fail(path, f"audited_formula_record is {same!r} but entry.same_formula_as is {inner!r}")
+            variant, stored = claim.get("variant_formula_record"), working.get("same_formula_variant")
+            if (variant.get("id") if isinstance(variant, dict) else None) != (stored.get("record") if isinstance(stored, dict) else None):
+                self.fail(path, "variant_formula_record and entry.same_formula_variant name different records")
             pairs = (("id", cid, claim.get("id")), ("name", entry.get("name"), claim.get("name")), ("kind", entry.get("kind"), claim.get("kind")),
                      ("label", entry.get("label"), claim.get("label")), ("error_kind", entry.get("error_kind"), claim.get("error_kind")),
                      ("library_formula", entry.get("library_formula"), own.get("id") if isinstance(own, dict) else own))
@@ -289,6 +296,18 @@ class Check:
                 self.fail(path, f"an absolute error is written as a percent: {[t for t in shown if t]}")
             if claim.get("error_kind") and acc.get("error_kind") != claim.get("error_kind"):
                 self.fail(path, f"error_kind is {claim.get('error_kind')!r} but accuracy.error_kind is {acc.get('error_kind')!r}")
+        declared = set(self.contract["components"]["schemas"]["Claim"]["properties"])
+        extra: dict = {}
+        for cid in entries:
+            raw = self.source.read(f"claims/{cid}.json")
+            try:
+                for key in set(json.loads(raw)) - declared if raw else ():
+                    extra[key] = extra.get(key, 0) + 1
+            except ValueError:
+                pass
+        if extra:
+            text = "audit fields the contract does not declare: " + ", ".join(f"{k} ({n} audits)" for k, n in sorted(extra.items()))
+            (self.fail("claims/<id>.json", text) if self.strict else self.notes.append(text))
         named = {cid for ids in words.values() if isinstance(ids, list) for cid in ids}
         for cid in sorted(named - set(entries)):
             self.fail("claims/words.json", f"names the audit {cid!r}, which the claims index does not list")
@@ -358,10 +377,41 @@ class Check:
         step = max(1, len(ids) // sample) if sample else 1
         chosen = sorted(set(ids[::step]) | set(unusual))
         self.source.read_many([f"formulas/{i}.json" for i in chosen])
+        index = self.source.read("claims/index.json")
+        audits: set = set()
+        if index:
+            try:
+                main = json.loads(index)
+                audits.update(main.get("claims") or {})
+                for part in main.get("parts") or []:
+                    raw = self.source.read("claims/" + str(part.get("url", "")).rsplit("/", 1)[-1])
+                    audits.update(json.loads(raw).get("claims") or {} if raw else {})
+            except (ValueError, AttributeError):
+                audits = set()
         for i in chosen:
             record = self.json(f"formulas/{i}.json", "formula records", required=not self.partial)
-            if isinstance(record, dict) and record.get("id") != i:
-                self.fail(f"formulas/{i}.json", f"its id is {record.get('id')!r}")
+            if not isinstance(record, dict):
+                continue
+            path = f"formulas/{i}.json"
+            if record.get("id") != i:
+                self.fail(path, f"its id is {record.get('id')!r}")
+            # what a record says of audits and of the formulas it approximates must exist
+            for key in ("audited_everyday_formulas", "audits_of_this_formula"):
+                for row in record.get(key) if isinstance(record.get(key), list) else []:
+                    cid = row.get("claim_id") if isinstance(row, dict) else None
+                    if audits and cid not in audits:
+                        self.fail(path, f"{key} names the audit {cid!r}, which the claims index does not list")
+            acc = record.get("accuracy") if isinstance(record.get("accuracy"), dict) else {}
+            for of in acc.get("approximation_of") if isinstance(acc.get("approximation_of"), list) else []:
+                if isinstance(of, dict):
+                    if of.get("id") not in ids and not self.partial:
+                        self.fail(path, f"approximation_of names {of.get('id')!r}, which the catalogue does not list")
+                    for cid in of.get("audits") or []:
+                        if audits and cid not in audits:
+                            self.fail(path, f"approximation_of names the audit {cid!r}, which the claims index does not list")
+            line = (catalog or {}).get("formulas", {}).get(i, {}).get("error", {}).get("text")
+            if acc.get("status_note") and line is not None and line != acc.get("percent_text"):
+                self.fail(path, f"its accuracy line is {str(acc.get('percent_text'))[:60]!r} but the catalogue says {str(line)[:60]!r}")
         self.notes.append(f"formula records: {self.checked.get('formula records', 0)} of {len(ids)} checked "
                           f"({len(unusual)} with unusual fields: {', '.join(sorted(rare & set(counts))) or 'none'})")
         return ids
@@ -369,6 +419,7 @@ class Check:
     def summary_and_manifest(self, ids) -> None:
         site = self.json("stoodfast.json", "site summary")
         self.json("formulas/lookup.json", "site summary")
+        self.json("agents/index.json", "site summary", required=False)
         manifest = self.json("manifest.json", "manifest")
         if isinstance(site, dict) and isinstance(site.get("counts"), dict) and not self.partial:
             counts = site["counts"]

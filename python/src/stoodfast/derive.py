@@ -44,6 +44,8 @@ def search_doc(record: dict, catalog_entry: Optional[dict] = None) -> dict:
     doc = {"s": symbols[:40], "q": (target.get("meaning") or "")[:200], "m": meanings[:40], "a": aliases,
            "x": " | ".join(extra)[:1200], "p": (record.get("plain") or "")[:300],
            "st": acc["status"], "tn": target.get("name") or ""}
+    if acc.get("status_note"):
+        doc["sn"] = acc["status_note"][:400]             # shown wherever the status is shown
     return doc
 
 

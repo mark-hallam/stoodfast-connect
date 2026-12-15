@@ -220,7 +220,8 @@
     "label": "claim too optimistic"
    }
   ],
-  "category": "too optimistic (one claim or reading; another holds)"
+  "category": "too optimistic (one claim or reading; another holds)",
+  "same_formula_as": "marko-siggia-wormlike-chain-force"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
@@ -229,5 +230,11 @@
  "label": "too optimistic (one claim or reading; another holds)",
  "label_rule": "https://stoodfast.com/claims/index.json",
  "error_kind": "relative",
- "batch": "3"
+ "batch": "3",
+ "audited_formula_record": {
+  "id": "marko-siggia-wormlike-chain-force",
+  "title": "Marko-Siggia wormlike-chain force",
+  "page": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.html",
+  "json": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.json"
+ }
 }

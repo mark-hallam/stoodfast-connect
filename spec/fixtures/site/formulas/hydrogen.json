@@ -1,0 +1,944 @@
+{
+ "id": "hydrogen",
+ "title": "Energy levels of hydrogen",
+ "computes": "the energy levels of a one-electron atom",
+ "plain": "The energies an electron can have in a hydrogen atom (a test problem with a known answer).",
+ "fields": [
+  "quantum",
+  "chemistry"
+ ],
+ "exact_definition": {
+  "text": "Non-relativistic Schrodinger equation with the reduced mass mu = m*M/(m + M): E_n = -mu*Z^2*e^4 / (8*eps0^2*h^2*n^2). Fine structure and QED corrections are below 1e-4 for Z <= 2.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/hydrogen.py",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": {
+  "id": "H1",
+  "fingerprint": "8a2bd039d90fb8a5fb9fc4ef6ae4ff24cff6c70c7e81b64e1d42e3ca820b5d51",
+  "name": "Bohr with reduced mass",
+  "expression": "-(m*M/(m+M))*Z**2*e**4/(8*eps0**2*h**2*n**2)",
+  "largest_error": null,
+  "data_hash": "4a6895d2c10d05d847851408785436921d5e2eeef8cebb291b4a5fdd3e6f3453",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "agrees with measurements",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "agrees with measurements within their uncertainty",
+  "largest_error_text": "within the measurements' uncertainty",
+  "tuned_numbers": [],
+  "label": "",
+  "record": "https://stoodfast.com/records/hydrogen/H1-8a2bd039.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/hydrogen/8a.jsonl",
+  "judged": "2026-12-07",
+  "referee": "0.2.0 (commit 8f7d95c)"
+ },
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "H1",
+   "fingerprint": "8a2bd039d90fb8a5fb9fc4ef6ae4ff24cff6c70c7e81b64e1d42e3ca820b5d51",
+   "name": "Bohr with reduced mass",
+   "expression": "-(m*M/(m+M))*Z**2*e**4/(8*eps0**2*h**2*n**2)",
+   "largest_error": null,
+   "data_hash": "4a6895d2c10d05d847851408785436921d5e2eeef8cebb291b4a5fdd3e6f3453",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "agrees with measurements",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "agrees with measurements within their uncertainty",
+   "largest_error_text": "within the measurements' uncertainty",
+   "tuned_numbers": [],
+   "label": "",
+   "record": "https://stoodfast.com/records/hydrogen/H1-8a2bd039.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/hydrogen/8a.jsonl",
+   "judged": "2026-12-07",
+   "referee": "0.2.0 (commit 8f7d95c)"
+  },
+  {
+   "id": "H9",
+   "fingerprint": "7c06959567a72956ff44ca1c48c01735c2b655b01c2642d27652a3be7e7a1b66",
+   "name": "Quantum defect, fitted",
+   "expression": "-(m*M/(m+M))*Z**2*e**4/(8*eps0**2*h**2*(n-d)**2)",
+   "largest_error": null,
+   "data_hash": "4a6895d2c10d05d847851408785436921d5e2eeef8cebb291b4a5fdd3e6f3453",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "agrees with measurements",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "agrees with measurements within their uncertainty",
+   "largest_error_text": "within the measurements' uncertainty",
+   "tuned_numbers": [
+    "d"
+   ],
+   "label": "",
+   "record": "https://stoodfast.com/records/hydrogen/H9-7c069595.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/hydrogen/7c.jsonl",
+   "judged": "2026-12-07",
+   "referee": "0.2.0 (commit 8f7d95c)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "derived",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Quantum/Hydrogen.lean",
+    "theorems": [
+     "Stoodfast.Fields.Quantum.hydrogen_bohr",
+     "Stoodfast.Fields.Quantum.hydrogen_infinite_nuclear_mass",
+     "Stoodfast.Physics.Mechanics.circular_twoBody_iff",
+     "Stoodfast.Physics.Mechanics.balances_iff",
+     "Stoodfast.Physics.Mechanics.circular_energy",
+     "Stoodfast.Physics.Mechanics.circular_angular_momentum",
+     "Stoodfast.Physics.Mechanics.bohr_energy",
+     "Stoodfast.Fields.Quantum.dim_hydrogen_level"
+    ],
+    "kind": "derived",
+    "proved": "Electron and nucleus on circles about their centre of mass under the Coulomb force Z e^2/(4 pi eps0 d^2), each obeying Newton's second law, with total angular momentum n h/(2 pi): the energy is -(m*M/(m + M))*Z^2*e^4/(8*eps0^2*h^2*n^2) (reduced mass from the two-body motion). Infinite-nuclear-mass limit M -> infinity proved; units checked.",
+    "assumed": "Bohr model: circular orbits and the quantisation postulate L = n h/(2 pi).",
+    "not_proved": "The Schrodinger-equation derivation of the levels (out of reach here)."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "first derivation",
+   "what": "the Bohr levels",
+   "source": "Bohr, 1913"
+  },
+  {
+   "stage": "exact derivation",
+   "what": "the Schrodinger equation for the Coulomb potential",
+   "source": "Schrodinger, 1926"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "minor issues",
+  "status": null,
+  "cross_check": null,
+  "settled": null,
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/quantum/hydrogen.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "n": 1,
+    "Z": 1,
+    "m": 9.1093837139e-31,
+    "M": 1.67262192595e-27
+   },
+   "value": -2.178685e-18,
+   "tolerance": 0.0001,
+   "source": "ionisation energy of hydrogen, 13.598434 eV (NIST Atomic Spectra Database); fine structure and QED are below 1e-4"
+  }
+ ],
+ "defined_for": "the energy levels of a one-electron atom with a finite nuclear mass",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "inverse-square-law",
+   "to_title": "Inverse-square force",
+   "kind": "piece",
+   "note": "the Coulomb potential has the same form as gravity: Bohr's levels and Kepler's orbits share the 1/r^2 law"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "saha-ionization-fraction",
+   "to_title": "Saha ionisation fraction of a gas",
+   "kind": "formula",
+   "note": "chi for hydrogen is the ground-state binding energy of the hydrogen levels"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "rytova-keldysh-exciton-binding-energy",
+   "to_title": "Exciton binding energy in a 2D semiconductor (Rytova-Keldysh)",
+   "kind": "formula",
+   "note": "at r0 -> 0 this is the 2D hydrogen problem, whose ground state is bound 4 times as strongly as in 3D"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "wannier-mott-exciton-binding",
+   "to_title": "Wannier-Mott exciton binding energy",
+   "kind": "formula",
+   "note": "reduces to the hydrogen ground-state energy at mu_r = 1, eps_r = 1"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "elliott-exciton-absorption",
+   "to_title": "Elliott exciton absorption above a direct gap",
+   "kind": "formula",
+   "note": "discrete lines at Eg - Ry/n^2 with n^-3 oscillator strengths come from the hydrogenic spectrum"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "lewenstein-high-harmonic-dipole",
+   "to_title": "Cutoff of the Lewenstein high-harmonic dipole",
+   "kind": "formula",
+   "note": "For a Coulomb atom the recombination factor in the dipole integral is the hydrogenic bound-continuum dipole."
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "relativistic-doppler-shift",
+   "to_title": "Relativistic Doppler shift of light at any angle",
+   "kind": "formula",
+   "note": "Ives and Stilwell tested the transverse term using Doppler-shifted hydrogen Balmer lines"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "bethe-lamb-shift",
+   "to_title": "Bethe formula for the Lamb shift of an s level",
+   "kind": "formula",
+   "note": "applies to the hydrogenic s levels, with 1/n^3 from the squared wavefunction at the origin"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "breit-rabi-hyperfine-zeeman",
+   "to_title": "Breit-Rabi formula for a J = 1/2 hyperfine level in a magnetic field",
+   "kind": "formula",
+   "note": "the hydrogen 1S ground state (I = 1/2, 1420.405751768 MHz, the 21 cm line) is the textbook Breit-Rabi case; its zero-field levels are the hydrogen pack's fine structure plus the hyperfine splitting"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "dirac-coulomb-fine-structure-energy",
+   "to_title": "Exact Dirac energy levels of a hydrogen-like ion",
+   "kind": "formula",
+   "note": "For Z*alpha -> 0 this reduces to the Rydberg/Bohr levels used by the hydrogen pack, which are first-order in this expansion"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "fine-structure-zeeman-intermediate-field",
+   "to_title": "Zeeman effect of a p-state fine-structure doublet at any field strength",
+   "kind": "formula",
+   "note": "the 2p doublet of hydrogen is one case of this formula"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "finite-square-well-bound-states",
+   "to_title": "Bound-state energies of a particle in a finite square well",
+   "kind": "formula",
+   "note": "both give the discrete bound-state energies of a confining potential"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "helium-variational-ground-state-energy",
+   "to_title": "Ground-state energy of helium and helium-like ions, screened-charge variational estimate",
+   "kind": "formula",
+   "note": "the trial orbital is the hydrogen 1s state with Z replaced by zeta; at large Z each electron has the hydrogen-like energy -Z^2/2 Eh"
+  },
+  {
+   "type": "same system",
+   "direction": "in",
+   "to": "hydrogen-ground-state-radial-probability",
+   "to_title": "Hydrogen 1s probability within radius r",
+   "kind": "formula",
+   "note": "the same hydrogen atom: the energy levels there, the ground-state spatial distribution here"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "hydrogen-molecular-ion-lcao-bond-length",
+   "to_title": "H₂⁺ bond length and binding energy",
+   "kind": "formula",
+   "note": "the separated-atom limit is the hydrogen 1s level, -E_h/2"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "morse-oscillator-energy-levels",
+   "to_title": "Vibrational energy levels of a Morse oscillator",
+   "kind": "formula",
+   "note": "both have an exactly solvable spectrum in closed form; the Morse ladder has a finite number of bound levels, v_max = floor(2*D_e/(hbar*omega) - 1/2)"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "ortho-para-hydrogen-equilibrium-ratio",
+   "to_title": "Equilibrium ortho-to-para ratio of hydrogen",
+   "kind": "formula",
+   "note": "the same molecule's constituent atom; Theta is set by the H2 bond length through the moment of inertia"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "rydberg-ritz-quantum-defect",
+   "to_title": "Alkali-atom energy levels with a quantum defect (Rydberg–Ritz)",
+   "kind": "formula",
+   "note": "delta0 = delta2 = delta4 = 0 gives the hydrogen-like Bohr levels with the reduced-mass Rydberg constant"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "thomas-fermi-atom-total-energy",
+   "to_title": "Thomas–Fermi total energy of a neutral atom",
+   "kind": "formula",
+   "note": "the energy unit Eh = m_e e^4/((4 pi eps0)^2 hbar^2)"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "wkb-maslov-quantization",
+   "to_title": "WKB-Maslov energy of a harmonic well",
+   "kind": "formula",
+   "note": "Bohr's phase integral on the Coulomb problem is the mu = 0 ancestor; the radial Langer shift is a Maslov correction."
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/hydrogen.html",
+ "json": "https://stoodfast.com/formulas/hydrogen.json",
+ "proven_error_bound": {
+  "proven": true,
+  "bound": 0.0,
+  "range": null,
+  "covers": null,
+  "fixed": null,
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "certified": "2026-12-11",
+  "reason": null,
+  "pieces": null
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:634b8ba23b7783ee849713c28ccca7303379bcb7d8a731d0289c63221f2070fd",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(-1/8)*M*m*Z^2*e^4/((M + m)*eps0^2*h^2*n^2)"
+   },
+   "latex": {
+    "target": "-\\frac{M m {Z}^{2} {e}^{4}}{8 \\left(M + m\\right) {\\mathrm{eps0}}^{2} {h}^{2} {n}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>E</mi><mo>=</mo><mrow><mo>&#x2212;</mo><mfrac><mrow><mi>M</mi><mo>&#x2062;</mo><mi>m</mi><mo>&#x2062;</mo><msup><mi>Z</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>e</mi><mn>4</mn></msup></mrow><mrow><mn>8</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>M</mi><mo>+</mo><mi>m</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>eps0</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>h</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(M, Z, e, eps0, h, m, n):\n    return (mp.mpf(-1)/8 * M * m * mp.power((M + m), mp.mpf(-1)) * mp.power(Z, mp.mpf(2)) * mp.power(e, mp.mpf(4)) * mp.power(eps0, mp.mpf(-2)) * mp.power(h, mp.mpf(-2)) * mp.power(n, mp.mpf(-2)))\n"
+   },
+   "symbols": {
+    "n": {
+     "unit": "1",
+     "meaning": "principal quantum number",
+     "range": [
+      1,
+      20
+     ]
+    },
+    "Z": {
+     "unit": "1",
+     "meaning": "nuclear charge",
+     "range": [
+      1,
+      3
+     ]
+    },
+    "m": {
+     "unit": "kg",
+     "meaning": "orbiting particle mass",
+     "range": [
+      9.1e-31,
+      1.9e-28
+     ]
+    },
+    "M": {
+     "unit": "kg",
+     "meaning": "nuclear mass",
+     "range": [
+      1.6e-27,
+      1.2e-26
+     ]
+    }
+   },
+   "constants": [
+    "e",
+    "eps0",
+    "h"
+   ],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.4049847975640918e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "n": "1.0",
+      "Z": "1.0",
+      "m": "9.1e-31",
+      "M": "1.6e-27"
+     },
+     "value": "-2.17638902036442129099636867262e-18"
+    },
+    {
+     "at": {
+      "n": "2.0",
+      "Z": "1.6666666666666665",
+      "m": "5.398570723697566e-30",
+      "M": "3.131894112935084e-27"
+     },
+     "value": "-8.95592412543248935908699926365e-18"
+    },
+    {
+     "at": {
+      "n": "3.0",
+      "Z": "2.333333333333333",
+      "m": "3.2026995449191434e-29",
+      "M": "6.1304754591484454e-27"
+     },
+     "value": "-4.61218140950316534318013630864e-17"
+    },
+    {
+     "at": {
+      "n": "4.0",
+      "Z": "3.0",
+      "m": "1.9e-28",
+      "M": "1.2e-26"
+     },
+     "value": "-2.51765221391821253773638337411e-16"
+    },
+    {
+     "at": {
+      "n": "5.0",
+      "Z": "1.0",
+      "m": "9.1e-31",
+      "M": "1.6e-27"
+     },
+     "value": "-8.70555608145768516398547469049e-20"
+    },
+    {
+     "at": {
+      "n": "6.0",
+      "Z": "1.6666666666666665",
+      "m": "5.398570723697566e-30",
+      "M": "3.131894112935084e-27"
+     },
+     "value": "-9.95102680603609928787444362628e-19"
+    },
+    {
+     "at": {
+      "n": "7.0",
+      "Z": "2.333333333333333",
+      "m": "3.2026995449191434e-29",
+      "M": "6.1304754591484454e-27"
+     },
+     "value": "-8.47135360929152818135127077097e-18"
+    },
+    {
+     "at": {
+      "n": "8.0",
+      "Z": "3.0",
+      "m": "1.9e-28",
+      "M": "1.2e-26"
+     },
+     "value": "-6.29413053479553134434095843527e-17"
+    },
+    {
+     "at": {
+      "n": "9.0",
+      "Z": "1.0",
+      "m": "9.1e-31",
+      "M": "1.6e-27"
+     },
+     "value": "-2.68690002514126085308193663287e-20"
+    },
+    {
+     "at": {
+      "n": "10.0",
+      "Z": "1.6666666666666665",
+      "m": "5.398570723697566e-30",
+      "M": "3.131894112935084e-27"
+     },
+     "value": "-3.58236965017299574363479970546e-19"
+    },
+    {
+     "at": {
+      "n": "11.0",
+      "Z": "2.333333333333333",
+      "m": "3.2026995449191434e-29",
+      "M": "6.1304754591484454e-27"
+     },
+     "value": "-3.43054815582880066848109312213e-18"
+    },
+    {
+     "at": {
+      "n": "12.0",
+      "Z": "3.0",
+      "m": "1.9e-28",
+      "M": "1.2e-26"
+     },
+     "value": "-2.79739134879801393081820374901e-17"
+    },
+    {
+     "at": {
+      "n": "13.0",
+      "Z": "1.0",
+      "m": "9.1e-31",
+      "M": "1.6e-27"
+     },
+     "value": "-1.28780415406178774615169743942e-20"
+    },
+    {
+     "at": {
+      "n": "14.0",
+      "Z": "1.6666666666666665",
+      "m": "5.398570723697566e-30",
+      "M": "3.131894112935084e-27"
+     },
+     "value": "-1.82773961743520191001775495177e-19"
+    },
+    {
+     "at": {
+      "n": "15.0",
+      "Z": "2.333333333333333",
+      "m": "3.2026995449191434e-29",
+      "M": "6.1304754591484454e-27"
+     },
+     "value": "-1.84487256380126613727205452346e-18"
+    },
+    {
+     "at": {
+      "n": "16.0",
+      "Z": "3.0",
+      "m": "1.9e-28",
+      "M": "1.2e-26"
+     },
+     "value": "-1.57353263369888283608523960882e-17"
+    },
+    {
+     "at": {
+      "n": "17.0",
+      "Z": "1.0",
+      "m": "9.1e-31",
+      "M": "1.6e-27"
+     },
+     "value": "-7.53075785593225360206355942084e-21"
+    },
+    {
+     "at": {
+      "n": "18.0",
+      "Z": "1.6666666666666665",
+      "m": "5.398570723697566e-30",
+      "M": "3.131894112935084e-27"
+     },
+     "value": "-1.10566964511512214309716040292e-19"
+    },
+    {
+     "at": {
+      "n": "19.0",
+      "Z": "2.333333333333333",
+      "m": "3.2026995449191434e-29",
+      "M": "6.1304754591484454e-27"
+     },
+     "value": "-1.14985132092876698306429991074e-18"
+    },
+    {
+     "at": {
+      "n": "20.0",
+      "Z": "3.0",
+      "m": "1.9e-28",
+      "M": "1.2e-26"
+     },
+     "value": "-1.00706088556728501509455334964e-17"
+    }
+   ]
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:634b8ba23b7783ee849713c28ccca7303379bcb7d8a731d0289c63221f2070fd",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(-1/8)*M*m*Z^2*e^4/((M + m)*eps0^2*h^2*n^2)"
+   },
+   "latex": {
+    "target": "-\\frac{M m {Z}^{2} {e}^{4}}{8 \\left(M + m\\right) {\\mathrm{eps0}}^{2} {h}^{2} {n}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>E</mi><mo>=</mo><mrow><mo>&#x2212;</mo><mfrac><mrow><mi>M</mi><mo>&#x2062;</mo><mi>m</mi><mo>&#x2062;</mo><msup><mi>Z</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>e</mi><mn>4</mn></msup></mrow><mrow><mn>8</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>M</mi><mo>+</mo><mi>m</mi></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>eps0</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>h</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(M, Z, e, eps0, h, m, n):\n    return (mp.mpf(-1)/8 * M * m * mp.power((M + m), mp.mpf(-1)) * mp.power(Z, mp.mpf(2)) * mp.power(e, mp.mpf(4)) * mp.power(eps0, mp.mpf(-2)) * mp.power(h, mp.mpf(-2)) * mp.power(n, mp.mpf(-2)))\n"
+   },
+   "symbols": {
+    "n": {
+     "unit": "1",
+     "meaning": "principal quantum number"
+    },
+    "Z": {
+     "unit": "1",
+     "meaning": "nuclear charge"
+    },
+    "m": {
+     "unit": "kg",
+     "meaning": "orbiting particle mass"
+    },
+    "M": {
+     "unit": "kg",
+     "meaning": "nuclear mass"
+    }
+   },
+   "constants": [
+    "e",
+    "eps0",
+    "h"
+   ],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.4049847975640918e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "n": "1.0",
+      "Z": "1.0",
+      "m": "9.1e-31",
+      "M": "1.6e-27"
+     },
+     "value": "-2.17638902036442129099636867262e-18",
+     "exact": "-2.17638902036442129099636867262e-18"
+    },
+    {
+     "at": {
+      "n": "2.0",
+      "Z": "1.6666666666666665",
+      "m": "5.398570723697566e-30",
+      "M": "3.131894112935084e-27"
+     },
+     "value": "-8.95592412543248935908699926365e-18",
+     "exact": "-8.95592412543248935908699926365e-18"
+    },
+    {
+     "at": {
+      "n": "3.0",
+      "Z": "2.333333333333333",
+      "m": "3.2026995449191434e-29",
+      "M": "6.1304754591484454e-27"
+     },
+     "value": "-4.61218140950316534318013630864e-17",
+     "exact": "-4.61218140950316534318013630864e-17"
+    },
+    {
+     "at": {
+      "n": "4.0",
+      "Z": "3.0",
+      "m": "1.9e-28",
+      "M": "1.2e-26"
+     },
+     "value": "-2.51765221391821253773638337411e-16",
+     "exact": "-2.51765221391821253773638337411e-16"
+    },
+    {
+     "at": {
+      "n": "5.0",
+      "Z": "1.0",
+      "m": "9.1e-31",
+      "M": "1.6e-27"
+     },
+     "value": "-8.70555608145768516398547469049e-20",
+     "exact": "-8.70555608145768516398547469049e-20"
+    },
+    {
+     "at": {
+      "n": "6.0",
+      "Z": "1.6666666666666665",
+      "m": "5.398570723697566e-30",
+      "M": "3.131894112935084e-27"
+     },
+     "value": "-9.95102680603609928787444362628e-19",
+     "exact": "-9.95102680603609928787444362628e-19"
+    },
+    {
+     "at": {
+      "n": "7.0",
+      "Z": "2.333333333333333",
+      "m": "3.2026995449191434e-29",
+      "M": "6.1304754591484454e-27"
+     },
+     "value": "-8.47135360929152818135127077097e-18",
+     "exact": "-8.47135360929152818135127077097e-18"
+    },
+    {
+     "at": {
+      "n": "8.0",
+      "Z": "3.0",
+      "m": "1.9e-28",
+      "M": "1.2e-26"
+     },
+     "value": "-6.29413053479553134434095843527e-17",
+     "exact": "-6.29413053479553134434095843527e-17"
+    },
+    {
+     "at": {
+      "n": "9.0",
+      "Z": "1.0",
+      "m": "9.1e-31",
+      "M": "1.6e-27"
+     },
+     "value": "-2.68690002514126085308193663287e-20",
+     "exact": "-2.68690002514126085308193663287e-20"
+    },
+    {
+     "at": {
+      "n": "10.0",
+      "Z": "1.6666666666666665",
+      "m": "5.398570723697566e-30",
+      "M": "3.131894112935084e-27"
+     },
+     "value": "-3.58236965017299574363479970546e-19",
+     "exact": "-3.58236965017299574363479970546e-19"
+    },
+    {
+     "at": {
+      "n": "11.0",
+      "Z": "2.333333333333333",
+      "m": "3.2026995449191434e-29",
+      "M": "6.1304754591484454e-27"
+     },
+     "value": "-3.43054815582880066848109312213e-18",
+     "exact": "-3.43054815582880066848109312213e-18"
+    },
+    {
+     "at": {
+      "n": "12.0",
+      "Z": "3.0",
+      "m": "1.9e-28",
+      "M": "1.2e-26"
+     },
+     "value": "-2.79739134879801393081820374901e-17",
+     "exact": "-2.79739134879801393081820374901e-17"
+    },
+    {
+     "at": {
+      "n": "13.0",
+      "Z": "1.0",
+      "m": "9.1e-31",
+      "M": "1.6e-27"
+     },
+     "value": "-1.28780415406178774615169743942e-20",
+     "exact": "-1.28780415406178774615169743942e-20"
+    },
+    {
+     "at": {
+      "n": "14.0",
+      "Z": "1.6666666666666665",
+      "m": "5.398570723697566e-30",
+      "M": "3.131894112935084e-27"
+     },
+     "value": "-1.82773961743520191001775495177e-19",
+     "exact": "-1.82773961743520191001775495177e-19"
+    },
+    {
+     "at": {
+      "n": "15.0",
+      "Z": "2.333333333333333",
+      "m": "3.2026995449191434e-29",
+      "M": "6.1304754591484454e-27"
+     },
+     "value": "-1.84487256380126613727205452346e-18",
+     "exact": "-1.84487256380126613727205452346e-18"
+    },
+    {
+     "at": {
+      "n": "16.0",
+      "Z": "3.0",
+      "m": "1.9e-28",
+      "M": "1.2e-26"
+     },
+     "value": "-1.57353263369888283608523960882e-17",
+     "exact": "-1.57353263369888283608523960882e-17"
+    },
+    {
+     "at": {
+      "n": "17.0",
+      "Z": "1.0",
+      "m": "9.1e-31",
+      "M": "1.6e-27"
+     },
+     "value": "-7.53075785593225360206355942084e-21",
+     "exact": "-7.53075785593225360206355942084e-21"
+    },
+    {
+     "at": {
+      "n": "18.0",
+      "Z": "1.6666666666666665",
+      "m": "5.398570723697566e-30",
+      "M": "3.131894112935084e-27"
+     },
+     "value": "-1.10566964511512214309716040292e-19",
+     "exact": "-1.10566964511512214309716040292e-19"
+    },
+    {
+     "at": {
+      "n": "19.0",
+      "Z": "2.333333333333333",
+      "m": "3.2026995449191434e-29",
+      "M": "6.1304754591484454e-27"
+     },
+     "value": "-1.14985132092876698306429991074e-18",
+     "exact": "-1.14985132092876698306429991074e-18"
+    },
+    {
+     "at": {
+      "n": "20.0",
+      "Z": "3.0",
+      "m": "1.9e-28",
+      "M": "1.2e-26"
+     },
+     "value": "-1.00706088556728501509455334964e-17",
+     "exact": "-1.00706088556728501509455334964e-17"
+    }
+   ]
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/hydrogen.json"
+ },
+ "accuracy": {
+  "status": "measured",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": "within the measurements' uncertainty",
+  "range": "n from 1 to 20; Z from 1 to 3; m from 9.1e-31 to 1.9e-28; M from 1.6e-27 to 1.2e-26",
+  "method": "Measured, not proven: judged against measurements, and agrees with them within their uncertainty.",
+  "evidence_url": "https://stoodfast.com/records/hydrogen/H1-8a2bd039.html",
+  "applies_to": "most_exact_formula",
+  "independent_review": "minor issues"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "hydrogen",
+  "permanent_url": "https://stoodfast.com/formulas/hydrogen.html",
+  "json": "https://stoodfast.com/formulas/hydrogen.json",
+  "fingerprint": "nff1:634b8ba23b7783ee849713c28ccca7303379bcb7d8a731d0289c63221f2070fd",
+  "most_exact_formula_fingerprint": "8a2bd039d90fb8a5fb9fc4ef6ae4ff24cff6c70c7e81b64e1d42e3ca820b5d51",
+  "record_version": "84d59b039bfbe931",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "E": {
+    "role": "output",
+    "unit": "kg*m**2/s**2",
+    "ucum": "kg.m2.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/J"
+   },
+   "n": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "Z": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "m": {
+    "role": "input",
+    "unit": "kg",
+    "ucum": "kg",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM"
+   },
+   "M": {
+    "role": "input",
+    "unit": "kg",
+    "ucum": "kg",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM"
+   }
+  },
+  "constants": {
+   "e": {
+    "name": "elementary charge",
+    "codata_name": "elementary charge",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?e",
+    "wikidata": "http://www.wikidata.org/entity/Q2101",
+    "wikipedia": "https://en.wikipedia.org/wiki/Elementary_charge"
+   },
+   "eps0": {
+    "name": "vacuum electric permittivity",
+    "codata_name": "vacuum electric permittivity",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?ep0",
+    "wikidata": "http://www.wikidata.org/entity/Q6158",
+    "wikipedia": "https://en.wikipedia.org/wiki/Vacuum_permittivity"
+   },
+   "h": {
+    "name": "Planck constant",
+    "codata_name": "Planck constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?h",
+    "wikidata": "http://www.wikidata.org/entity/Q122894",
+    "wikipedia": "https://en.wikipedia.org/wiki/Planck_constant"
+   }
+  },
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Energy levels of hydrogen.\" Stoodfast formula library, formula hydrogen, record version 84d59b039bfbe931, 2026-12-11. https://stoodfast.com/formulas/hydrogen.html",
+  "bibtex": "https://stoodfast.com/formulas/hydrogen.bib",
+  "csl_json": "https://stoodfast.com/formulas/hydrogen.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "E",
+  "unit": "kg*m**2/s**2",
+  "meaning": "energy of level n"
+ }
+}

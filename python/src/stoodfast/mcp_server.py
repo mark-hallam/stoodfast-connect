@@ -14,7 +14,7 @@ import json
 import sys
 from typing import Optional
 
-from . import __version__, spec
+from . import __connector_version__, __version__, spec
 from .actions import Library
 from .store import snapshot_release
 
@@ -57,6 +57,16 @@ def resource_definitions() -> list:
     return out
 
 
+
+def connector_version() -> str:
+    """The version of the stoodfast-mcp package when it is installed, else the connector code version of this package."""
+    try:
+        from importlib import metadata
+        return metadata.version("stoodfast-mcp")
+    except Exception:                                 # not installed (the server was started as `stoodfast mcp`)
+        return __connector_version__
+
+
 class Server:
     def __init__(self, library: Optional[Library] = None):
         self.library = library or Library()
@@ -72,12 +82,13 @@ class Server:
     @staticmethod
     def server_info() -> dict:
         server = spec.load()["server"]
-        info = {"name": server["name"], "title": server["title"], "version": __version__,
-                "websiteUrl": server["website"]}
+        # version: the connector's own (the stoodfast-mcp package when it is what was installed). The library package
+        # and the date of its copy of the library are named beside it, each as what it is.
         release = snapshot_release()
-        if release:                                   # which state of the library the offline answers come from
-            info["description"] = f"Offline snapshot of stoodfast.com, site release {release}; package version {__version__}."
-        return info
+        return {"name": server["name"], "title": server["title"], "version": connector_version(),
+                "websiteUrl": server["website"],
+                "description": f"Library package stoodfast {__version__}"
+                               + (f"; its copy of the library is the site release {release}." if release else ".")}
 
     @staticmethod
     def capabilities() -> dict:
@@ -202,8 +213,8 @@ def main() -> int:
         return 0
     if len(sys.argv) > 1 and sys.argv[1] == "--version":
         release = snapshot_release()
-        # the server is part of the stoodfast package: that package's version is the one that says what it answers
-        print(f"stoodfast-mcp: stoodfast {__version__}" + (f" (snapshot of the site release {release})" if release else ""))
+        print(f"stoodfast-mcp {connector_version()} (library package stoodfast {__version__}"
+              + (f"; library copy: site release {release})" if release else ")"))
         return 0
     try:
         return Server().serve()

@@ -39,6 +39,7 @@ const SCENARIOS: { name: string; method: string; path: string; body?: unknown }[
   { name: "claim search: three words (abramowitz stegun 26.2.16)", ...tool("get_claims", { query: "abramowitz stegun 26.2.16" }) },
   { name: "claim search: words across all parts (the most fetches)", ...tool("get_claims", { query: "approximation formula error zwick wheeler elliptic" }) },
   { name: "claim search: nothing found", ...tool("get_claims", { query: "qqzzx flumph" }) },
+  { name: "claim search: one word matches no audit (near matches)", ...tool("get_claims", { query: "abramowitz stegun 7.1.26" }) },
   { name: "get_claims (a formula with 8 audits)", ...tool("get_claims", { id: "colebrook-friction-factor" }) },
   { name: "get_claims (a formula with 8 audits, full)", ...tool("get_claims", { id: "colebrook-friction-factor", detail: "full" }) },
   { name: "HTTP GET /v1/get_claims?query=abramowitz", method: "GET", path: "/v1/get_claims?query=abramowitz" },
@@ -49,6 +50,10 @@ const SCENARIOS: { name: string; method: string; path: string; body?: unknown }[
   { name: "related_formulas", ...tool("related_formulas", { id: "hall-factor" }) },
   { name: "evaluate: closed form", ...tool("evaluate_formula", { id: "hall-factor", inputs: { S: "0.0001" } }) },
   { name: "evaluate: root finding", ...tool("evaluate_formula", { id: "colebrook-friction-factor", inputs: { Re: 1e5, r: 1e-4 } }) },
+  { name: "evaluate: a value below double-precision range (refusal)", ...tool("evaluate_formula", { id: "faxen-lamm-sedimentation-boundary", inputs: { r: "0.06568421052631579", r_m: "0.061", s: "1e-11", w: "7000.0", D: "1e-10", t: "20000.0" } }) },
+  { name: "evaluate: a value beyond double-precision range (refusal)", ...tool("evaluate_formula", { id: "kepler", inputs: { a: 1e308, M: "1.989e30", m: "5.972e24" } }) },
+  { name: "evaluate: digits lost to cancellation (6 shown)", ...tool("evaluate_formula", { id: "blackbody", inputs: { nu: "1e4", T: "3000" } }) },
+  { name: "evaluate: an approximating formula (note beside the value)", ...tool("evaluate_formula", { id: "haaland-friction-factor", inputs: { Re: "1e5", eps_D: "1e-4" } }) },
   { name: "evaluate: an integral over the step budget (refusal)", ...tool("evaluate_formula", { id: "debye-heat-capacity", inputs: { T: 2, Theta: 100 } }) },
   { name: "evaluate: a heavier integral (refusal)", ...tool("evaluate_formula", { id: "REFUSED", inputs: {} }) },
   { name: "HTTP GET /v1/search_formulas", method: "GET", path: "/v1/search_formulas?query=colebrook" },
@@ -122,7 +127,7 @@ if (mode === "record") {
   const self = fileURLToPath(import.meta.url);
   const rows = SCENARIOS.map((s, i) => {
     const runs = Array.from({ length: 7 }, () => JSON.parse(spawnSync(process.execPath, [self, "one", file, String(i)], { encoding: "utf8", env: process.env }).stdout.trim().split("\n").pop()!));
-    return { scenario: s.name, ok: runs.every((r) => r.status === 200 && (r.ok || s.name.includes("refusal"))), upstream_fetches: runs[0].fetches, upstream_kB: runs[0].kB, response_kB: runs[0].response_kB,
+    return { scenario: s.name, ok: runs.every((r) => r.status === 200 && (r.ok || s.name.includes("refus"))), upstream_fetches: runs[0].fetches, upstream_kB: runs[0].kB, response_kB: runs[0].response_kB,
       cold_thread_ms_median: Number(median(runs.map((r) => r.coldThread)).toFixed(2)), cold_thread_ms_max: Number(Math.max(...runs.map((r) => r.coldThread)).toFixed(2)),
       cold_process_ms_median: Number(median(runs.map((r) => r.cold)).toFixed(2)), warm_thread_ms: Number(median(runs.map((r) => r.warm)).toFixed(2)) };
   });

@@ -15,7 +15,7 @@ const hits = await search("hall factor");
 console.log(hits.data.results[0].id);                 // "hall-factor"
 
 const acc = await accuracy("hall-factor");
-console.log(acc.data.status, acc.data.quote);         // "proven" "proven <= 0.0055% (relative error) for eta in [-12, 150]"
+console.log(acc.data.status, acc.data.quote);
 
 const ref = await cite("hall-factor", "bibtex");
 console.log(ref.data.bibtex);
@@ -24,6 +24,33 @@ const value = await evaluate({ id: "hall-factor", inputs: { S: 1e-4 } });
 console.log(value.data.value, value.data.self_check.passed);
 
 console.log(acc.citation);   // url, fingerprint, content_sha256, retrieved, license, attribution
+```
+
+What `accuracy("hall-factor")` and `evaluate(...)` return, cut to a few fields:
+
+<!-- sample-js: get_accuracy {"id":"hall-factor"} | pick data.status,data.value_text,data.quote -->
+```json
+{
+  "data": {
+    "status": "proven",
+    "value_text": "<= 0.0055%",
+    "quote": "proven <= 0.0055% (relative error) for |S| 1.89–1,206 µV/K"
+  }
+}
+```
+
+<!-- sample-js: evaluate_formula {"id":"hall-factor","inputs":{"S":0.0001}} | pick data.value,data.digits,data.self_check.passed,data.self_check.points -->
+```json
+{
+  "data": {
+    "value": "1.0664258606640",
+    "digits": 14,
+    "self_check": {
+      "passed": true,
+      "points": 5
+    }
+  }
+}
 ```
 
 Also: `claims({ id })` for audited accuracy claims of published formulas (`claims({ query: "abramowitz stegun

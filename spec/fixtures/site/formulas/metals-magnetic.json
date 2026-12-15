@@ -1,0 +1,166 @@
+{
+ "id": "metals-magnetic",
+ "title": "Heat conduction in magnetic metals",
+ "computes": "the heat conduction of a metal with a magnetic 4f shell",
+ "plain": "The same for rare-earth metals. An open problem.",
+ "fields": [
+  "materials",
+  "thermodynamics"
+ ],
+ "exact_definition": {
+  "text": "No exact closed relation: an open question. Adds the de Gennes factor and the 4f moment (Hund's rules) to the lattice problem.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/metals_magnetic.py",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": {
+  "id": "MM2",
+  "fingerprint": "ba521f7d5ae610a3a0439ed971970131132e6fac5b1ff7a62f855cd0da649de8",
+  "name": "4f factor on the electronic term, Dugdale-MacDonald lattice term, no fitted constant",
+  "expression": "pi**2/3*(k_B/e)**2*sigma*T*(1 + dG/(3 + dG)) + k_B*v_s/(8*pi**2*V_a**(2/3)*alpha*T)",
+  "largest_error": null,
+  "data_hash": "4792761113d360f77e3469208b1a8293567cd53d0fd6af0111f8dd3c4587330a",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "agrees with measurements",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "agrees with measurements within their uncertainty",
+  "largest_error_text": "within the measurements' uncertainty",
+  "tuned_numbers": [],
+  "label": "",
+  "record": "https://stoodfast.com/records/metals-magnetic/MM2-ba521f7d.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/metals-magnetic/ba.jsonl",
+  "judged": "2026-12-07",
+  "referee": "0.2.1 (commit 61c6fc2)"
+ },
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "MM2",
+   "fingerprint": "ba521f7d5ae610a3a0439ed971970131132e6fac5b1ff7a62f855cd0da649de8",
+   "name": "4f factor on the electronic term, Dugdale-MacDonald lattice term, no fitted constant",
+   "expression": "pi**2/3*(k_B/e)**2*sigma*T*(1 + dG/(3 + dG)) + k_B*v_s/(8*pi**2*V_a**(2/3)*alpha*T)",
+   "largest_error": null,
+   "data_hash": "4792761113d360f77e3469208b1a8293567cd53d0fd6af0111f8dd3c4587330a",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "agrees with measurements",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "agrees with measurements within their uncertainty",
+   "largest_error_text": "within the measurements' uncertainty",
+   "tuned_numbers": [],
+   "label": "",
+   "record": "https://stoodfast.com/records/metals-magnetic/MM2-ba521f7d.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/metals-magnetic/ba.jsonl",
+   "judged": "2026-12-07",
+   "referee": "0.2.1 (commit 61c6fc2)"
+  },
+  {
+   "id": "MM4",
+   "fingerprint": "e37eaec0cf07bcdf91a84dc6b556dd4f5f1daa5ec0e87bfd3b4bc1556e53ad17",
+   "name": "4f factor, Leibfried-Schloemann lattice term with (alpha T_m)^-2, one fitted constant",
+   "expression": "pi**2/3*(k_B/e)**2*sigma*T*(1 + dG/(3 + dG)) + c*M_a*v_s**3/(V_a**(2/3)*T*(alpha*T_m)**2)",
+   "largest_error": null,
+   "data_hash": "4792761113d360f77e3469208b1a8293567cd53d0fd6af0111f8dd3c4587330a",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "agrees with measurements",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "agrees with measurements within their uncertainty",
+   "largest_error_text": "within the measurements' uncertainty",
+   "tuned_numbers": [
+    "c"
+   ],
+   "label": "",
+   "record": "https://stoodfast.com/records/metals-magnetic/MM4-e37eaec0.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/metals-magnetic/e3.jsonl",
+   "judged": "2026-12-07",
+   "referee": "0.2.1 (commit 61c6fc2)"
+  },
+  {
+   "id": "MM7",
+   "fingerprint": "154dc807295017fe53f4218407cecd4d05202a75833176880a4c2d77fa4cd5f9",
+   "name": "effective moment in place of the de Gennes factor, fitted scale",
+   "expression": "pi**2/3*(k_B/e)**2*sigma*T*(1 + mu_eff/(m0 + mu_eff)) + c*M_a*v_s**3/(V_a**(2/3)*T*(alpha*T_m)**2)",
+   "largest_error": null,
+   "data_hash": "4792761113d360f77e3469208b1a8293567cd53d0fd6af0111f8dd3c4587330a",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "agrees with measurements",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "agrees with measurements within their uncertainty",
+   "largest_error_text": "within the measurements' uncertainty",
+   "tuned_numbers": [
+    "c",
+    "m0"
+   ],
+   "label": "",
+   "record": "https://stoodfast.com/records/metals-magnetic/MM7-154dc807.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/metals-magnetic/15.jsonl",
+   "judged": "2026-12-07",
+   "referee": "0.2.1 (commit 61c6fc2)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "magnetic inputs",
+   "what": "the 4f moment from Hund's rules",
+   "source": "Jensen and Mackintosh, Rare Earth Magnetism, ch. 1"
+  }
+ ],
+ "checked": null,
+ "published_values": [],
+ "defined_for": "",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "extends",
+   "direction": "out",
+   "to": "metals-lattice",
+   "to_title": "Heat conduction in metals, with the lattice",
+   "kind": "formula",
+   "note": ""
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/metals-magnetic.html",
+ "json": "https://stoodfast.com/formulas/metals-magnetic.json",
+ "pure": null,
+ "accuracy": {
+  "status": "measured",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": "within the measurements' uncertainty",
+  "range": null,
+  "method": "Measured, not proven: judged against measurements, and agrees with them within their uncertainty.",
+  "evidence_url": "https://stoodfast.com/records/metals-magnetic/MM2-ba521f7d.html",
+  "applies_to": "most_exact_formula"
+ },
+ "date_modified": "2026-12-07",
+ "identifier": {
+  "id": "metals-magnetic",
+  "permanent_url": "https://stoodfast.com/formulas/metals-magnetic.html",
+  "json": "https://stoodfast.com/formulas/metals-magnetic.json",
+  "fingerprint": null,
+  "most_exact_formula_fingerprint": "ba521f7d5ae610a3a0439ed971970131132e6fac5b1ff7a62f855cd0da649de8",
+  "record_version": "7d0e0270e1a84ca3",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {},
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Heat conduction in magnetic metals.\" Stoodfast formula library, formula metals-magnetic, record version 7d0e0270e1a84ca3, 2026-12-07. https://stoodfast.com/formulas/metals-magnetic.html",
+  "bibtex": "https://stoodfast.com/formulas/metals-magnetic.bib",
+  "csl_json": "https://stoodfast.com/formulas/metals-magnetic.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+}

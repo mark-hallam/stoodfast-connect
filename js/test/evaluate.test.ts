@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { build, constantValue, Deadline, erf, erfc, findroot, gamma, lambertw, loggamma, nsum, parse, quad, readNumber } from "../src/evaluate.ts";
+import { build, constantValue, Deadline, erf, erfc, findroot, gamma, judge, lambertw, loggamma, meaningfulDigits, MIN_NORMAL, nsum, parse, quad, RangeGuard, readNumber } from "../src/evaluate.ts";
 import { StoodfastError } from "../src/spec.ts";
 import { Library } from "../src/actions.ts";
 import { fakeSite, fixtureLibrary, fixtureRecord, ROOT } from "./helpers.ts";
@@ -267,4 +267,101 @@ test("a step budget stops a long calculation with a clear message (the brake on 
   const d = new Deadline(60_000, 10);
   assert.throws(() => { for (let i = 0; i < 11; i++) d.check(); }, /more computing/);
   assert.equal(d.expired(), true);
+});
+
+/** A record whose form is (1 + x) - 1: exact for ordinary x, and all cancellation for a tiny one. */
+async function cancellingRecord(): Promise<any> {
+  const rec = JSON.parse(JSON.stringify(await fixtureRecord("kepler")));
+  rec.id = "one-plus-x-minus-one";
+  const pure = rec.pure.exact_definition;
+  pure.python = { target: "def f(x):\n    return ((mp.mpf(1) + x) + mp.mpf(-1))\n" };
+  pure.symbols = { x: { unit: "1", meaning: "a number" } };
+  pure.constants = [];
+  pure.test_values = [0.5, 1, 2, 4, 8].map((v) => ({ at: { x: String(v) }, value: String(v) }));
+  rec.pure = { exact_definition: pure };
+  return rec;
+}
+
+test("double precision never returns a number it cannot hold or cannot tell from zero", async () => {
+  const guard = new RangeGuard();
+  const run = (source: string, values: Record<string, number>) => { guard.reset(); return build(parse(source), new Deadline(5000), guard)(values); };
+  // underflow: zero (or a value below full precision) from non-zero terms is not a result
+  for (const [source, values] of [["def f(x):\n    return mp.exp(x)\n", { x: -1000 }], ["def f(x):\n    return x * x\n", { x: 1e-200 }],
+    ["def f(x):\n    return mp.power(mp.exp(x), mp.mpf(-1))\n", { x: 1000 }], ["def f(x):\n    return mp.erfc(x)\n", { x: 40 }],
+    ["def f(x):\n    return x / mp.exp(mp.mpf(700))\n", { x: 1e-10 }]] as const) {
+    assert.equal(judge(run(source, values), guard).why, "underflow", source);
+  }
+  assert.equal(judge(run("def f(x):\n    return x * x * x\n", { x: 1e308 }), guard).why, "overflow");
+  assert.equal(judge(run("def f(x):\n    return mp.exp(x) * mp.exp(mp.mpf(-1) * x)\n", { x: 1000 }), guard).why, "undefined");
+  // an honest zero is still a zero: a zero input, the logarithm of one, a whole-number difference
+  for (const [source, values] of [["def f(x):\n    return x * mp.exp(mp.mpf(2))\n", { x: 0 }], ["def f(x):\n    return mp.log(x)\n", { x: 1 }],
+    ["def f(x):\n    return x + mp.mpf(-3)\n", { x: 3 }]] as const) {
+    const value = run(source, values);
+    assert.ok(value === 0 && judge(value, guard).ok, source);
+  }
+  assert.equal(MIN_NORMAL, 2.2250738585072014e-308);
+  assert.equal(meaningfulDigits(1, [1, 1, 1]), 15);
+  assert.equal(meaningfulDigits(1, [null, null, null]), 0);
+  assert.equal(meaningfulDigits(0, [1e-20, 0, 0]), 0);
+  assert.equal(meaningfulDigits(1, [1 + 1e-9, 1, null]), 9);
+
+  const { lib, site } = fixtureLibrary();
+  site.overrides.set("formulas/one-plus-x-minus-one.json", JSON.stringify(await cancellingRecord()));
+  const fine: any = await lib.run("evaluate_formula", { id: "one-plus-x-minus-one", inputs: { x: "0.75" } });
+  assert.ok(fine.ok && fine.data.value === "0.750000000000000" && fine.data.digits === 15 && fine.data.self_check.complete === true);
+  const some: any = await lib.run("evaluate_formula", { id: "one-plus-x-minus-one", inputs: { x: "1.1e-7" } });
+  assert.ok(some.ok && some.data.digits >= 6 && some.data.digits <= 10 && some.data.warnings.some((w: string) => w.includes("digits are meaningful")));
+  assert.ok(Math.abs(Number(some.data.value) / 1.1e-7 - 1) < 10 ** -(some.data.digits - 1));        // the digits shown are right
+  for (const x of ["1.1e-12", "1e-17"]) {                           // too few digits left, or nothing left at all
+    const lost: any = await lib.run("evaluate_formula", { id: "one-plus-x-minus-one", inputs: { x } });
+    assert.ok(!lost.ok && lost.error.code === "needs_mpmath" && lost.error.details.reason === "loss of precision", JSON.stringify(lost.error));
+    assert.match(lost.error.message, /no value is returned/);
+    assert.match(lost.error.hint, /mpmath/);
+  }
+});
+
+test("a test value outside double range is not a passed check", async () => {
+  const rec = await cancellingRecord();
+  rec.id = "tiny-values";
+  const pure = rec.pure.exact_definition;
+  pure.python = { target: "def f(x):\n    return mp.exp(x)\n" };
+  const tiny = { at: { x: "-1000000.0" }, value: "3.29683147808856236604778740137e-434295" };
+  pure.test_values = [tiny, tiny, tiny, tiny, { at: { x: "0.0" }, value: "1.0" }];
+  const { lib, site } = fixtureLibrary();
+  site.overrides.set("formulas/tiny-values.json", JSON.stringify(rec));
+  const ok: any = await lib.run("evaluate_formula", { id: "tiny-values", inputs: { x: "1" } });
+  assert.equal(ok.ok, true);
+  assert.deepEqual([ok.data.self_check.passed, ok.data.self_check.points, ok.data.self_check.complete, ok.data.self_check.outside_range], [true, 1, false, 4]);
+  assert.ok(ok.data.warnings.some((w: string) => w.includes("self-check is partial")));
+  const under: any = await lib.run("evaluate_formula", { id: "tiny-values", inputs: { x: "-1000000" } });
+  assert.ok(!under.ok && under.error.details.reason === "underflow" && !JSON.stringify(under).includes('"value"'));
+  const over: any = await lib.run("evaluate_formula", { id: "tiny-values", inputs: { x: "1000" } });
+  assert.ok(!over.ok && over.error.details.reason === "overflow" && !JSON.stringify(over).includes("Infinity"));
+  // every test value outside the range: nothing can be checked, so nothing is returned
+  pure.test_values = [tiny, tiny, tiny, tiny];
+  const none = fixtureLibrary();
+  none.site.overrides.set("formulas/tiny-values.json", JSON.stringify(rec));
+  const refused: any = await none.lib.run("evaluate_formula", { id: "tiny-values", inputs: { x: "1" } });
+  assert.ok(!refused.ok && refused.error.code === "needs_mpmath" && /could not be checked/.test(refused.error.message));
+});
+
+test("no evaluation result is ever zero by underflow, infinite or not a number, at any test point of the fixture records", async () => {
+  const { lib } = fixtureLibrary();
+  let answered = 0, refused = 0;
+  for (const id of ["faxen-lamm-sedimentation-boundary", "blackbody", "kepler", "hall-factor", "haaland-friction-factor", "ackeret-supersonic-airfoil-lift"]) {
+    const record = await fixtureRecord(id);
+    for (const [form, part] of [["exact", "exact_definition"], ["most_exact", "most_exact_formula"]]) {
+      const p = record.pure?.[part];
+      if (!p?.python?.target) continue;
+      for (const t of p.test_values ?? []) {
+        const r: any = await lib.run("evaluate_formula", { id, form, inputs: t.at, digits: 15 });
+        if (!r.ok) { refused++; assert.ok(["needs_mpmath", "timeout", "refused"].includes(r.error.code), JSON.stringify(r.error)); continue; }
+        answered++;
+        const got = Number(r.data.value), want = Number(t.value);
+        assert.ok(Number.isFinite(got) && Number.isFinite(r.data.value_float), `${id}: ${r.data.value}`);
+        assert.ok(Math.abs(got - want) <= 10 ** -(r.data.digits - 1) * Math.max(Math.abs(want), Math.abs(got)), `${id} ${JSON.stringify(t.at)}: ${r.data.value} against ${t.value}`);
+      }
+    }
+  }
+  assert.ok(answered > 100 && refused >= 5, `${answered} answered, ${refused} refused`);
 });

@@ -41,7 +41,7 @@
    ],
    "error": {
     "kind": "exact closed form",
-    "text": "exact"
+    "text": "exact as written; approximates ISO 226 equal-loudness level"
    },
    "json": "https://stoodfast.com/formulas/a-weighting-frequency-response.json",
    "accuracy_status": "exact"
@@ -90,6 +90,36 @@
    "json": "https://stoodfast.com/formulas/acoustic-mismatch-kapitza-conductance.json",
    "accuracy_status": "exact"
   },
+  "annular-poiseuille-flow": {
+   "id": "annular-poiseuille-flow",
+   "title": "Laminar flow through a concentric annulus",
+   "computes": "the volume flow rate of steady, fully developed laminar flow of a Newtonian fluid, driven by a constant pressure gradient, through the gap between two coaxial circular cylinders",
+   "fields": [
+    "fluids",
+    "transport"
+   ],
+   "error": {
+    "kind": "exact closed form",
+    "text": "exact"
+   },
+   "json": "https://stoodfast.com/formulas/annular-poiseuille-flow.json",
+   "accuracy_status": "exact"
+  },
+  "area-mach-relation": {
+   "id": "area-mach-relation",
+   "title": "Supersonic Mach number at a given nozzle area ratio",
+   "computes": "the Mach number on the supersonic branch of steady, quasi-one-dimensional isentropic flow of a calorically perfect gas, at a given ratio of local area to throat area A/A* in a converging-diverging nozzle, found by solving the area-Mach relation A/A* = (1/M)*[(2/(gam+1))*(1+(gam-1)/2*M^2)]^((gam+1)/(2*(gam-1))) implicitly for M > 1. The subsonic branch (M < 1) is the other root of the same equation (see in_use).",
+   "fields": [
+    "fluids",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/area-mach-relation.json",
+   "accuracy_status": "exact"
+  },
   "bcs-critical-field": {
    "id": "bcs-critical-field",
    "title": "Critical field of a superconductor",
@@ -128,6 +158,22 @@
    "json": "https://stoodfast.com/formulas/bcs-gap.json",
    "accuracy_status": "proven"
   },
+  "berg-sorensen-trap-power-spectrum": {
+   "id": "berg-sorensen-trap-power-spectrum",
+   "title": "Optical-trap power spectrum with hydrodynamic and aliasing corrections",
+   "computes": "the expected power spectral density of the sampled position of a bead held in an optical trap. The bead's friction depends on frequency (the full unsteady-Stokes friction with the Basset term and the added fluid mass), and sampling at a finite rate folds higher frequencies back into the measured band (aliasing). The model is a sphere far from any surface, sampled instantly with no electronic filter.",
+   "fields": [
+    "biophysics",
+    "optics",
+    "fluids"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/berg-sorensen-trap-power-spectrum.json",
+   "accuracy_status": "exact"
+  },
   "binary-mass-function-companion": {
    "id": "binary-mass-function-companion",
    "title": "Companion mass from the spectroscopic binary mass function",
@@ -141,6 +187,21 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/binary-mass-function-companion.json",
+   "accuracy_status": "exact"
+  },
+  "biot-fast-p-wave-velocity": {
+   "id": "biot-fast-p-wave-velocity",
+   "title": "Biot fast compressional wave velocity",
+   "computes": "the phase velocity of Biot's fast compressional wave in a fluid-saturated porous solid against angular frequency, from Biot's dispersion relation in the H, C, M notation with constant Darcy friction b = eta/k (Biot's low-frequency-range theory, without the high-frequency viscodynamic correction F(kappa))",
+   "fields": [
+    "geophysics",
+    "acoustics"
+   ],
+   "error": {
+    "kind": "exact closed form",
+    "text": "exact"
+   },
+   "json": "https://stoodfast.com/formulas/biot-fast-p-wave-velocity.json",
    "accuracy_status": "exact"
   },
   "blackbody": {
@@ -234,6 +295,51 @@
     "text": "exact"
    },
    "json": "https://stoodfast.com/formulas/bradt-peters-reaction-cross-section.json",
+   "accuracy_status": "exact"
+  },
+  "capstan-belt-friction": {
+   "id": "capstan-belt-friction",
+   "title": "Capstan (belt friction) equation",
+   "computes": "the limiting ratio of the high-side to low-side tension for a flexible rope or belt sliding at impending motion around a rough drum",
+   "fields": [
+    "mechanics"
+   ],
+   "error": {
+    "kind": "exact closed form",
+    "text": "exact"
+   },
+   "json": "https://stoodfast.com/formulas/capstan-belt-friction.json",
+   "accuracy_status": "exact"
+  },
+  "chandrasekhar-dynamical-friction": {
+   "id": "chandrasekhar-dynamical-friction",
+   "title": "Dynamical friction on a massive body in a Maxwellian background",
+   "computes": "the magnitude of the dynamical-friction deceleration of a massive body moving through an infinite, uniform sea of lighter field particles with an isotropic Maxwellian velocity distribution",
+   "fields": [
+    "astrophysics",
+    "mechanics"
+   ],
+   "error": {
+    "kind": "exact closed form",
+    "text": "exact"
+   },
+   "json": "https://stoodfast.com/formulas/chandrasekhar-dynamical-friction.json",
+   "accuracy_status": "exact"
+  },
+  "chapman-enskog-gas-viscosity": {
+   "id": "chapman-enskog-gas-viscosity",
+   "title": "Viscosity of a dilute gas from kinetic theory",
+   "computes": "the Chapman-Enskog first-approximation shear viscosity of a dilute monatomic (or nearly spherical) gas, eta = (5/16)*sqrt(pi*m*k_B*T)/(pi*sigma^2*Omega22), where Omega22 = Omega(2,2)*(T*) is the reduced Lennard-Jones collision integral at T* = k_B*T/epsilon. Omega22 is declared as an input, read from the published Lennard-Jones tables or a correlation. It is not computed from its defining triple integral (deflection angle, then cross-section, then thermal average, with orbiting at low energy), because that integral cannot be evaluated smoothly in under a second. Omega22 = 1 is the rigid-sphere gas, where the formula reduces to the sqrt(T) law.",
+   "fields": [
+    "transport",
+    "fluids",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "exact closed form",
+    "text": "exact"
+   },
+   "json": "https://stoodfast.com/formulas/chapman-enskog-gas-viscosity.json",
    "accuracy_status": "exact"
   },
   "colebrook-friction-factor": {
@@ -376,6 +482,22 @@
    "json": "https://stoodfast.com/formulas/falkner-skan-wedge-friction.json",
    "accuracy_status": "exact"
   },
+  "faxen-lamm-sedimentation-boundary": {
+   "id": "faxen-lamm-sedimentation-boundary",
+   "title": "Sedimenting boundary in an analytical ultracentrifuge (Faxén)",
+   "computes": "the relative concentration c/c0 at radius r and time t in a sector-shaped ultracentrifuge cell, from Faxén's solution of the Lamm equation for a single solute with sedimentation coefficient s and diffusion coefficient D. Faxén's solution is the standard closed form, valid when the boundary width is small compared with the meniscus radius. It is not the exact solution of the full Lamm equation, which has no closed form.",
+   "fields": [
+    "biophysics",
+    "chemistry",
+    "transport"
+   ],
+   "error": {
+    "kind": "exact closed form",
+    "text": "exact"
+   },
+   "json": "https://stoodfast.com/formulas/faxen-lamm-sedimentation-boundary.json",
+   "accuracy_status": "exact"
+  },
   "free-ising-tree-factor-threshold": {
    "id": "free-ising-tree-factor-threshold",
    "title": "Kesten-Stigum coupling of the Ising model on a regular tree, reported by OpenAI as the exact factor-of-IID threshold",
@@ -401,7 +523,7 @@
    ],
    "error": {
     "kind": "exact closed form",
-    "text": "exact"
+    "text": "<= 1.425% against Colebrook–White friction factor for turbulent pipe flow (proven by audit); exact as written"
    },
    "json": "https://stoodfast.com/formulas/haaland-friction-factor.json",
    "accuracy_status": "exact"
@@ -488,6 +610,21 @@
    "json": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-wire-zt.json",
    "accuracy_status": "exact"
   },
+  "hydrogen": {
+   "id": "hydrogen",
+   "title": "Energy levels of hydrogen",
+   "computes": "the energy levels of a one-electron atom",
+   "fields": [
+    "quantum",
+    "chemistry"
+   ],
+   "error": {
+    "kind": "agrees with measurements",
+    "text": "within the measurements' uncertainty"
+   },
+   "json": "https://stoodfast.com/formulas/hydrogen.json",
+   "accuracy_status": "measured"
+  },
   "kepler": {
    "id": "kepler",
    "title": "Planetary orbits",
@@ -555,6 +692,23 @@
    "json": "https://stoodfast.com/formulas/lorenz-polar.json",
    "accuracy_status": "proven"
   },
+  "lorenz-seebeck": {
+   "id": "lorenz-seebeck",
+   "title": "Heat carried by electrons (Lorenz number)",
+   "computes": "the Lorenz number from the Seebeck coefficient (acoustic-phonon scattering)",
+   "fields": [
+    "thermoelectrics",
+    "transport"
+   ],
+   "error": {
+    "kind": "measured",
+    "largest_error": 0.0004989745565282533,
+    "text": "0.05%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/lorenz-seebeck.json",
+   "accuracy_status": "measured"
+  },
   "mahan-sofo-narrow-band-zt": {
    "id": "mahan-sofo-narrow-band-zt",
    "title": "Figure of merit of a narrow transport band (Mahan–Sofo)",
@@ -586,6 +740,21 @@
    "accuracy_status": "reported by a lab, not independently confirmed",
    "claim_status": "reported by the authors, not independently confirmed"
   },
+  "marko-siggia-wormlike-chain-force": {
+   "id": "marko-siggia-wormlike-chain-force",
+   "title": "Marko-Siggia wormlike-chain force",
+   "computes": "the tensile force, in the Marko-Siggia interpolation, that holds a long inextensible wormlike chain (contour length much larger than the persistence length) at a given end-to-end fraction of its contour length",
+   "fields": [
+    "biophysics",
+    "mechanics"
+   ],
+   "error": {
+    "kind": "exact closed form",
+    "text": "<= 16.67% against the exact answer of its audit (proven by audit); exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.json",
+   "accuracy_status": "exact"
+  },
   "metals-lattice": {
    "id": "metals-lattice",
    "title": "Heat conduction in metals, with the lattice",
@@ -601,6 +770,21 @@
    "json": "https://stoodfast.com/formulas/metals-lattice.json",
    "accuracy_status": "measured"
   },
+  "metals-magnetic": {
+   "id": "metals-magnetic",
+   "title": "Heat conduction in magnetic metals",
+   "computes": "the heat conduction of a metal with a magnetic 4f shell",
+   "fields": [
+    "materials",
+    "thermodynamics"
+   ],
+   "error": {
+    "kind": "agrees with measurements",
+    "text": "within the measurements' uncertainty"
+   },
+   "json": "https://stoodfast.com/formulas/metals-magnetic.json",
+   "accuracy_status": "measured"
+  },
   "normal-tail-probability": {
    "id": "normal-tail-probability",
    "title": "Gaussian tail probability (Q function)",
@@ -613,6 +797,21 @@
     "text": "exact"
    },
    "json": "https://stoodfast.com/formulas/normal-tail-probability.json",
+   "accuracy_status": "exact"
+  },
+  "one-seventh-power-skin-friction": {
+   "id": "one-seventh-power-skin-friction",
+   "title": "One-seventh-power turbulent skin friction on a smooth flat plate",
+   "computes": "the average skin-friction coefficient on a smooth flat plate with laminar-to-turbulent transition using Prandtl's one-seventh-power turbulent velocity profile",
+   "fields": [
+    "fluids",
+    "transport"
+   ],
+   "error": {
+    "kind": "exact closed form",
+    "text": "exact"
+   },
+   "json": "https://stoodfast.com/formulas/one-seventh-power-skin-friction.json",
    "accuracy_status": "exact"
   },
   "perrin-ellipsoid-friction-factor": {
@@ -676,6 +875,21 @@
    "accuracy_status": "reported by a lab, not independently confirmed",
    "claim_status": "reported by the authors, not independently confirmed"
   },
+  "relativistic-rocket-equation": {
+   "id": "relativistic-rocket-equation",
+   "title": "Relativistic rocket equation",
+   "computes": "the final speed of a rocket in free space, starting from rest, from its exhaust speed and its mass ratio, when special relativity is included",
+   "fields": [
+    "mechanics",
+    "astrophysics"
+   ],
+   "error": {
+    "kind": "exact closed form",
+    "text": "exact"
+   },
+   "json": "https://stoodfast.com/formulas/relativistic-rocket-equation.json",
+   "accuracy_status": "exact"
+  },
   "seebeck-mass": {
    "id": "seebeck-mass",
    "title": "Seebeck effective mass",
@@ -705,6 +919,37 @@
     "text": "exact"
    },
    "json": "https://stoodfast.com/formulas/shockley-read-hall-recombination.json",
+   "accuracy_status": "exact"
+  },
+  "sutherland-einstein-slip-diffusivity": {
+   "id": "sutherland-einstein-slip-diffusivity",
+   "title": "Sutherland-Einstein slip diffusivity",
+   "computes": "the Brownian translational diffusivity of a sphere in a viscous fluid with a Navier slip boundary condition",
+   "fields": [
+    "transport",
+    "fluids",
+    "chemistry"
+   ],
+   "error": {
+    "kind": "exact closed form",
+    "text": "exact"
+   },
+   "json": "https://stoodfast.com/formulas/sutherland-einstein-slip-diffusivity.json",
+   "accuracy_status": "exact"
+  },
+  "sutherland-gas-viscosity": {
+   "id": "sutherland-gas-viscosity",
+   "title": "Sutherland viscosity law",
+   "computes": "the dynamic viscosity of a dilute gas as a function of temperature",
+   "fields": [
+    "fluids",
+    "transport"
+   ],
+   "error": {
+    "kind": "exact closed form",
+    "text": "exact as written; approximates Viscosity of a dilute gas from kinetic theory"
+   },
+   "json": "https://stoodfast.com/formulas/sutherland-gas-viscosity.json",
    "accuracy_status": "exact"
   },
   "thermocouple-radiation-error": {
@@ -737,6 +982,23 @@
    },
    "json": "https://stoodfast.com/formulas/two-carrier-hall-coefficient.json",
    "accuracy_status": "exact"
+  },
+  "weighted-mobility": {
+   "id": "weighted-mobility",
+   "title": "Weighted mobility",
+   "computes": "the weighted mobility from the Seebeck coefficient and the conductivity",
+   "fields": [
+    "thermoelectrics",
+    "transport"
+   ],
+   "error": {
+    "kind": "measured",
+    "largest_error": 0.0005700883531887246,
+    "text": "0.057%",
+    "error_unit": "relative fraction (multiply by 100 for percent)"
+   },
+   "json": "https://stoodfast.com/formulas/weighted-mobility.json",
+   "accuracy_status": "measured"
   },
   "wiedemann-franz": {
    "id": "wiedemann-franz",

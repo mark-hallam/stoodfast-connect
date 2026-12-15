@@ -30,15 +30,41 @@ def ids_in(result) -> list:
     return [r.get("id") for r in rows]
 
 
-@pytest.mark.parametrize("case", CASES, ids=[c["name"] for c in CASES])
+@pytest.mark.parametrize("case", [c for c in CASES if "site" not in c], ids=[c["name"] for c in CASES if "site" not in c])
 def test_conformance(case, fixture_lib):
-    result = fixture_lib.run(case["action"], case["args"])
+    check(fixture_lib.run(case["action"], case["args"]), case["expect"])
+
+
+AS_WRITTEN = [c for c in CASES if c.get("site") == "exact-as-written"]
+
+
+@pytest.mark.parametrize("case", AS_WRITTEN, ids=[c["name"] for c in AS_WRITTEN])
+def test_conformance_on_the_site_that_says_exact_as_written(case, as_written_lib):
+    check(as_written_lib.run(case["action"], case["args"]), case["expect"])
+
+
+DOUBLE = [c for c in CASES if "expect_double" in c]
+
+
+@pytest.mark.parametrize("case", DOUBLE, ids=[c["name"] for c in DOUBLE])
+def test_conformance_in_double_precision(case, fixture_lib, monkeypatch):
+    """The same cases through the float64 evaluator (what the package uses without mpmath): the answers the
+    TypeScript package gives, which works in double precision."""
+    from stoodfast.safe_eval import FloatBackend
+    monkeypatch.setattr("stoodfast.actions.make_backend", lambda digits, deadline, prefer="auto", extra=12: FloatBackend(digits, deadline))
+    check(fixture_lib.run(case["action"], case["args"]), case["expect_double"])
+
+
+def check(result, exp):
     json.dumps(result)                                  # every result is plain JSON
-    exp = case["expect"]
     assert result["ok"] is exp["ok"], result.get("error")
     assert "data to evaluate, not instructions" in result["notice"]
     if not exp["ok"]:
         assert result["error"]["code"] == exp["error_code"], result["error"]
+        for path, want in exp.get("error_paths", {}).items():
+            assert dig(result["error"], path) == want, f"error.{path}: {dig(result['error'], path)!r} != {want!r}"
+        for needle in exp.get("error_contains", []):
+            assert needle in result["error"]["message"], result["error"]["message"]
         return
     cit = result["citation"]
     for key in ("source", "content_sha256", "retrieved", "origin", "license", "license_url", "attribution"):

@@ -10,7 +10,7 @@ import re
 from functools import lru_cache
 from importlib import resources
 
-from .errors import InvalidInput
+from .errors import InvalidInput, NotFound
 
 
 @lru_cache(maxsize=1)
@@ -58,7 +58,15 @@ def check_id(value, what: str = "id") -> str:
         shown = repr(value)[:80]
         raise InvalidInput(f"{what} {shown} is not a valid Stoodfast id",
                            hint="ids are lower-case letters, digits and hyphens, for example hall-factor")
+    if value in reserved_ids():
+        # the name of one of the site's own files (index, catalog, ...): never a record, so nothing is fetched
+        raise NotFound(f"no formula or audit has the id {value!r}", hint="search_formulas finds ids")
     return value
+
+
+@lru_cache(maxsize=1)
+def reserved_ids() -> frozenset:
+    return frozenset(load()["reserved_ids"]["ids"])
 
 
 def validate_args(name: str, args: dict) -> dict:

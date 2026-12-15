@@ -96,7 +96,7 @@ test("a scripted MCP session over stdio: handshake, every tool, resources, error
   assert.equal((await s.tool("get_claims", { id: "peters-mandel" })).data.library_formula.id, "peters-eccentric-inspiral-time");
   assert.deepEqual((await s.tool("get_claims", { id: "bradt-peters-reaction-cross-section" })).data.claims, []);
   const cited = await s.tool("cite_formula", { id: "hall-factor", style: "bibtex" });
-  assert.match(cited.data.bibtex, /^@misc\{stoodfast:hall-factor,/);
+  assert.match(cited.data.bibtex, /^@misc\{stoodfast_hall_factor,/);
   assert.equal(cited.citation.license, "CC-BY-4.0");
   assert.equal(cited.citation.attribution, "Stoodfast (stoodfast.com), by Mark Hallam");
   assert.equal(cited.citation.url, "https://stoodfast.com/formulas/hall-factor.json".replace("https://stoodfast.com", baseUrl));
@@ -150,6 +150,6 @@ test("--version and --help print and exit", async () => {
     proc.stdout.on("data", (d) => { out += String(d); });
     const code = await new Promise((resolve) => proc.once("exit", resolve));
     assert.equal(code, 0);
-    assert.match(out, flag === "--version" ? /@stoodfast\/mcp 0\.1\.1/ : /npx -y @stoodfast\/mcp/);
+    assert.match(out, flag === "--version" ? /@stoodfast\/mcp 0\.1\.2/ : /npx -y @stoodfast\/mcp/);
   }
 });

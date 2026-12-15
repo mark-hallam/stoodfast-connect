@@ -53,8 +53,10 @@ def schemas() -> dict:
     s["FormulaId"] = {"type": "string", "pattern": ID_PATTERN, "description": "Permanent id of a formula: lower-case letters, digits and hyphens.", "examples": ["hall-factor"]}
     s["ErrorSummary"] = obj({
         "kind": {"type": "string", "description": "How the error is known.",
-                 "examples": ["proven", "measured", "agrees with measurements", "exact closed form", "exact definition only"]},
-        "text": {"type": "string", "description": "The figure as text to quote.", "examples": ["<= 0.0055%", "exact"]},
+                 "examples": ["proven", "measured", "agrees with measurements", "exact as written, closed form", "exact definition only", "exact closed form"]},
+        "text": {"type": "string", "description": "The figure as text to quote. A formula with no approximation error inside its own model reads "
+                 "'exact as written' (earlier: 'exact'), followed by what it approximates where it does.",
+                 "examples": ["<= 0.0055%", "exact as written", "exact as written; approximates ISO 226 equal-loudness level"]},
         "bound": {**FRACTION, "description": "Proven worst-case bound (kind = proven). " + FRACTION["description"]},
         "largest_error": {**FRACTION, "description": "Largest error measured on the referee's grid (kind = measured). " + FRACTION["description"]},
         "measured_largest_error": FRACTION, "measured_largest_error_text": STR, "error_unit": STR,
@@ -62,6 +64,8 @@ def schemas() -> dict:
     s["CatalogEntry"] = obj({
         "id": ref("FormulaId"), "title": STR, "computes": {"type": "string", "description": "What the formula computes, in words."},
         "fields": {"type": "array", "items": STR}, "error": ref("ErrorSummary"), "json": URL,
+        "accuracy_status": {"type": "string", "description": "The record's accuracy status, as in its accuracy object.",
+                            "examples": ["exact as written", "proven", "measured"]},
     }, ["id", "title", "computes", "fields", "error", "json"])
     s["Catalog"] = obj({
         "about": STR, "compact": URL, "full": URL,
@@ -124,21 +128,39 @@ def schemas() -> dict:
                      "kind": {"type": "string", "examples": ["formula", "piece"]}, "note": STR}, ["type", "to"])
     s["Accuracy"] = obj({
         "status": {"type": "string", "description": "How the accuracy is known. Starts with one of: proven, measured, exact, reported, machine-checked. "
+                                                     "A formula that carries no approximation error inside its own stated model reads 'exact' or 'exact as written' "
+                                                     "(the site is moving to the second; read any status that starts with 'exact' as that one, and show it as "
+                                                     "'exact as written': it says nothing about how well the model matches nature or another entry). "
                                                      "For a statement of mathematics or statistics (a record with a kind) it is exactly one of: proven identity, "
                                                      "proven inequality, proven in part, checked, not a proof.",
-                   "examples": ["proven", "measured", "exact", "reported by a lab, not independently confirmed",
+                   "examples": ["proven", "measured", "exact as written", "reported by a lab, not independently confirmed",
                                 "machine-checked by Stoodfast, awaiting outside review", "proven identity", "proven in part", "checked, not a proof"]},
         "value": {"type": ["number", "null"], "description": "The error figure; 0 for exact; null when no figure applies (a certified constant, a statement). "
                   "A relative fraction (multiply by 100 for percent) unless error_kind is 'absolute': then it is the approximation minus the exact value, "
                   "in the quantity's own unit, and is never a percent."},
         "unit": {"type": "string", "examples": ["relative fraction", "absolute error (approximation minus exact value)"]},
-        "percent_text": {"type": ["string", "null"], "description": "The figure as a percent, to quote. Null for an absolute error: read 'text'."},
+        "percent_text": {"type": ["string", "null"], "description": "The figure as a percent, to quote. Null for an absolute error: read 'text'. "
+                         "On a record with a status_note it is the full line to show, for example '<= 1.425% against <title> (proven by audit); exact as written'."},
         "text": {"type": ["string", "null"], "description": "For an absolute error: the figure as text, to quote as written.",
                  "examples": ["<= 1.572e-8 (absolute error)"]},
         "error_kind": {"type": "string", "enum": ["relative", "absolute"],
                        "description": "On an audit: whether the error is a fraction of the exact value or the difference from it."},
         "level": {"type": ["string", "null"], "description": "For a statement: the referee's level. Only 'proven' may be called proven.",
                   "examples": ["proven", "proven in part", "checked"]},
+        "status_note": {"type": "string", "minLength": 1,
+                        "description": "A sentence that goes wherever the status is shown. On a record that is exact within its own model but "
+                                       "approximates another formula, it says so: never show such a record as a bare 'exact'."},
+        "approximation_of": {"type": "array", "minItems": 1, "items": obj({
+            "id": ref("FormulaId"), "title": STR,
+            "relation": {"type": "string", "minLength": 3, "not": {"const": "audited against"},
+                         "description": "How this formula stands to the other, in the site's own words. Show it as written; do not reduce it to "
+                                        "'approximation'. 'audited against' is reserved and not used here.",
+                         "examples": ["approximation of", "first-order expansion of", "long-wavelength expansion of", "late-time limit of",
+                                      "fit in place of the range integral of", "empirical counterpart of"]},
+            "audits": {"type": "array", "items": {"type": "string", "pattern": ID_PATTERN},
+                       "description": "Ids of the audits (/claims/{id}.json) that say by how much; may be empty."},
+            "note": {"type": "string", "description": "A sentence on how the two relate; may be empty."},
+        }, ["id", "title", "relation", "audits"]), "description": "The formulas this one approximates, each with the audits that measure the difference."},
         "range": {"type": ["string", "null"], "description": "Where the figure holds, in words."},
         "method": STR_OR_NULL, "evidence_url": {"type": ["string", "null"]},
         "applies_to": {"type": ["string", "null"], "examples": ["most_exact_formula", "exact_definition"]},
@@ -150,6 +172,9 @@ def schemas() -> dict:
         "claim_id": STR, "name": STR_OR_NULL, "kind": STR_OR_NULL, "relation": STR_OR_NULL, "formula": STR_OR_NULL, "citation": STR_OR_NULL, "range": STR_OR_NULL,
         "proven_worst_error": nullable(ref("Accuracy")), "error_at_least": NUM_OR_NULL, "worst_point": {"type": ["object", "null"]},
         "claim_quoted": STR_OR_NULL, "verdict": STR_OR_NULL, "json": URL, "page": URL, "proof_script": STR,
+        "stored_at": {"type": "string", "description": "In audits_of_this_formula: which stored result of the audit this row is, when the audit holds "
+                      "a result for this formula beside its headline result. Such a row has no verdict of its own.",
+                      "examples": ["table/3/with_exact_euler_constant"]},
     }, ["claim_id"], "An everyday formula for this quantity whose quoted accuracy was audited against this entry's exact definition.")
     label = {"type": "string", "description": "The audit's label under the one labelling rule (label_rule): one of the rule's labels, optionally followed by a "
              "note in brackets. Derived by code from the quoted figure and the proven interval.",
@@ -189,6 +214,10 @@ def schemas() -> dict:
         "source_check": {"type": ["string", "null"], "description": "Here a plain string; at the top of the claim file it is an object with status and class."},
         "source_check_class": STR_OR_NULL, "headline_result": STR_OR_NULL,
         "library_formula": {"type": ["string", "null"]}, "batch": STR,
+        "same_formula_as": {"type": "string", "pattern": ID_PATTERN, "description": "Id of the library entry of the audited formula itself."},
+        "same_formula_variant": obj({"record": {"type": "string", "pattern": ID_PATTERN}, "stored_as": STR, "what": STR,
+                                     "results": {"type": "array", "items": {"type": "object"}}}, ["record", "stored_as"],
+                                    "The library entry that is a variant of the audited formula, and the results stored for it."),
     }, ["title", "area"], "The audit's working entry: the numbers and wording the audit was built from.")
     s["Claim"] = {**obj({
         "id": STR, "kind": claim_kind, "name": STR, "url": URL, "page": URL, "formula": STR, "exact_reference": STR, "citation": STR_OR_NULL,
@@ -205,6 +234,13 @@ def schemas() -> dict:
         "entry": ref("ClaimEntry"), "entry_note": STR, "batch": STR, "full_file": URL,
         "library_formula": obj({"id": ref("FormulaId"), "title": STR, "page": URL, "json": URL}, ["id"],
                                "The library formula the audit is against, when there is one."),
+        "audited_formula_record": obj({"id": ref("FormulaId"), "title": STR, "page": URL, "json": URL}, ["id"],
+                                      "The library entry of the audited formula itself, when it has one (not the entry it is audited against)."),
+        "variant_formula_record": obj({"id": ref("FormulaId"), "title": STR, "page": URL, "json": URL,
+                                       "stored_as": {"type": "string", "description": "The name of the stored result for the variant."},
+                                       "what": {"type": "string", "description": "How the variant differs from the audit's headline formula."}},
+                                      ["id", "stored_as", "what"],
+                                      "A library entry that is a variant of the audited formula, for which this audit stores a result of its own."),
         "relation": STR, "license": STR, "license_url": URL, "attribution": STR,
     }, ["id", "kind", "name", "url", "page", "formula", "exact_reference", "accuracy", "results", "claims_quoted", "verdicts", "verdict",
         "proof", "entry", "license", "attribution"],
@@ -283,7 +319,16 @@ def schemas() -> dict:
         "words": {"type": "integer", "description": "How many words the word index holds."},
         "shard_url": STR,
     }, ["about", "shards"], "The list of the small files of one index (names or words).")
+    s["AgentGuide"] = obj({
+        "about": STR, "page": URL, "llms_txt": URL,
+        "accuracy": obj({"field": STR, "on": STR, "statuses": {"type": "array", "items": STR, "minItems": 1},
+                         "exact_as_written": {"type": "string", "description": "What the status 'exact as written' means, in one sentence."},
+                         "unit": STR}, ["field", "statuses"]),
+        "kinds": {"type": "object"}, "lookup": {"type": "object"}, "endpoints": {}, "identifiers": {}, "license": {}, "cli": {},
+    }, ["about", "accuracy"], "The guide for agents as JSON: where things are and how to read them.")
     s["Lookup"] = obj({"about": STR, "normalise": STR, "questions": {"type": "array", "items": {"type": "object"}},
+                       "accuracy_statuses": {"type": "array", "items": STR, "description": "Every status a formula's accuracy can have, as written in the records."},
+                       "exact_as_written": {"type": "string", "description": "What the status 'exact as written' means, in one sentence."},
                        "indexes": {"type": "object", "additionalProperties": STR}}, ["questions"],
                       "The recipe: which small file to fetch for what you have (an id, a title, a name, a symbol, a unit, words, a field).")
     s["Manifest"] = obj({"base": URL, "release": {"type": ["string", "null"], "description": "The date of the site release; null only in a build made outside the site's repository history."}, "algorithm": STR, "license": STR, "count": {"type": "integer"},
@@ -329,7 +374,10 @@ def schemas() -> dict:
                               "all_checks_passed": BOOL, "file": URL})),
         "target": obj({"name": STR, "unit": STR, "meaning": STR}),
         "accuracy": ref("Accuracy"),
-        "audited_everyday_formulas": {"type": "array", "items": ref("AuditedEverydayFormula")},
+        "audited_everyday_formulas": {"type": "array", "items": ref("AuditedEverydayFormula"),
+                                      "description": "Audits of other published formulas for this quantity, against this entry's exact definition."},
+        "audits_of_this_formula": {"type": "array", "minItems": 1, "items": ref("AuditedEverydayFormula"),
+                                   "description": "Audits of this formula itself, against the exact definition of another entry. Not to be mixed with audited_everyday_formulas."},
         "identifier": obj({"id": STR, "permanent_url": URL, "json": URL, "fingerprint": STR_OR_NULL,
                            "most_exact_formula_fingerprint": STR_OR_NULL, "record_version": STR, "policy": STR},
                           description="Permanent identifiers of the record and the version of its content."),
@@ -347,7 +395,14 @@ def schemas() -> dict:
         "then": {"required": ["statement", "status"],
                  "properties": {"accuracy": {"properties": {"value": {"type": "null"},
                                                             "status": {"enum": ["proven identity", "proven inequality", "proven in part", "checked, not a proof"]}}}}},
-        "else": {"required": ["exact_definition", "computes"], "not": {"anyOf": [{"required": ["statement"]}, {"required": ["status"]}]}}}
+        "else": {"required": ["exact_definition", "computes"], "not": {"anyOf": [{"required": ["statement"]}, {"required": ["status"]}]}},
+        # a record with a status note gives no bare number but a full line to show; one that names what it
+        # approximates always carries the note
+        "allOf": [{"if": {"properties": {"accuracy": {"required": ["status_note"]}}, "required": ["accuracy"]},
+                   "then": {"properties": {"accuracy": {"required": ["percent_text"],
+                                                        "properties": {"value": {"type": "null"}, "percent_text": {"type": "string", "minLength": 6}}}}}},
+                  {"if": {"properties": {"accuracy": {"required": ["approximation_of"]}}, "required": ["accuracy"]},
+                   "then": {"properties": {"accuracy": {"required": ["status_note"]}}}}]}
     s["PureFile"] = obj({
         "id": ref("FormulaId"),
         "exact_definition": obj({"definition": {"type": "object", "description": "The master expression tree."},
@@ -428,6 +483,8 @@ def static_api() -> dict:
                                ref("SiteSummary"), tag="Guide", op="getSiteSummary"),
         "/formulas/lookup.json": get("How to find a formula with small fetches", "The recipe: which small index file to fetch for what you have. Every file it names is under 15 kB or split into parts under 15 kB.",
                                      ref("Lookup"), tag="Guide", op="getLookup"),
+        "/agents/index.json": get("Guide for AI agents, as JSON", "The inventory of endpoints, the accuracy statuses and how to read them.",
+                                  ref("AgentGuide"), tag="Guide", op="getAgentGuide"),
         "/formulas/aliases.json": get("The name index: which files exist", "The two-letter files of the name index, and how to use them.",
                                       ref("ShardListing"), tag="Find", op="getAliasListing"),
         "/formulas/keywords/index.json": get("The word index: which files exist", "The two-letter files of the word index, and the rule: for several words, keep the ids every word lists.",
@@ -494,7 +551,7 @@ def static_api() -> dict:
         "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
         "info": {
             "title": "Stoodfast static JSON API",
-            "version": "1.1.0",
+            "version": "1.2.0",
             "summary": "The formulas of science in exact form, with stated accuracy, as static JSON.",
             "description": ("Read-only JSON files served at https://stoodfast.com. There is no server logic, no key and no rate plan: "
                             "every path is a file. Find an id with the small index files (start at /formulas/lookup.json), then read /formulas/{id}.json. "
@@ -569,7 +626,7 @@ def connector_api() -> dict:
             "contact": {"name": "Stoodfast", "url": "https://stoodfast.com"},
             "license": {"name": LICENSE["name"], "identifier": LICENSE["spdx"]},
         },
-        "servers": [{"url": "https://mcp.stoodfast.com", "description": "Hosted connector (set to the deployed address)"}],
+        "servers": [{"url": "https://mcp.stoodfast.com", "description": "Hosted connector"}],
         "tags": [{"name": "Actions", "description": "One endpoint per action"}],
         "paths": paths,
         "components": {"schemas": {"Envelope": envelope}},

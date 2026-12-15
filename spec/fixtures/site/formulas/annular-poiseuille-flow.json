@@ -1,0 +1,561 @@
+{
+ "id": "annular-poiseuille-flow",
+ "title": "Laminar flow through a concentric annulus",
+ "computes": "the volume flow rate of steady, fully developed laminar flow of a Newtonian fluid, driven by a constant pressure gradient, through the gap between two coaxial circular cylinders",
+ "plain": "",
+ "fields": [
+  "fluids",
+  "transport"
+ ],
+ "exact_definition": {
+  "text": "Q = pi*G/(8*mu)*(Ro**4 - Ri**4 - (Ro**2 - Ri**2)**2/log(Ro/Ri))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/annular-poiseuille-flow.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "narrow-gap (slot) approximation",
+  "expression": "G*pi*(Ro + Ri)*(Ro - Ri)**3/(12*mu)",
+  "source": "standard plane-Poiseuille result applied to the mean circumference; e.g. R. B. Bird, W. E. Stewart and E. N. Lightfoot, Transport Phenomena, 2nd ed. (Wiley, 2002), Section 2.4 (thin-annulus remark: to trace exact problem number)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "solves-model",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Feasibility/Fluids.lean",
+    "theorems": [
+     "Stoodfast.Feasibility.Fluids.annulus_flowRate_eq",
+     "Stoodfast.Feasibility.Fluids.solution_unique",
+     "Stoodfast.Feasibility.Fluids.narrowGap_limit"
+    ],
+    "kind": "solves-model",
+    "proved": "Every no-slip solution of the axial momentum equation carries the spec's flow rate; the narrow-gap limit.",
+    "assumed": "The reduction of Navier-Stokes to the 1-D axial equation (stated as the definition).",
+    "not_proved": "The reduction from Navier-Stokes."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "exact derivation",
+   "what": "integration of the axial Stokes equation (1/r) d/dr(r du/dr) = -G/mu with no slip on both cylinders, which gives a velocity profile with a log(r) term and the closed-form flow rate",
+   "source": "classical; given in H. Lamb, Hydrodynamics, 6th ed. (Cambridge, 1932), article on flow through pipes (to trace article number)"
+  },
+  {
+   "stage": "textbook form",
+   "what": "Q = (pi*(P0-PL)*R**4/(8*mu*L))*[(1-kappa**4) - (1-kappa**2)**2/ln(1/kappa)], with kappa = Ri/Ro",
+   "source": "R. B. Bird, W. E. Stewart and E. N. Lightfoot, Transport Phenomena, 2nd ed. (Wiley, 2002), Section 2.4, Eq. 2.4-17 (to trace equation number)"
+  },
+  {
+   "stage": "tabulation for heat-exchanger design",
+   "what": "friction factors and Nusselt numbers for concentric annuli across all radius ratios",
+   "source": "R. K. Shah and A. L. London, Laminar Flow Forced Convection in Ducts (Academic Press, 1978)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "Bird, Stewart & Lightfoot, Transport Phenomena, 2nd ed. (Wiley, 2002), §2.4: Q=π G Ro^4/(8μ)[(1−κ^4)−(1−κ^2)^2/ln(1/κ)], κ=Ri/Ro, G=−dp/dz=(P0−PL)/L. Same closed form as the axial Stokes integral with no-slip on both walls. Narrow-gap limit is plane Poiseuille on the mean circumference, Q→G π(Ro+Ri)(Ro−Ri)^3/(12μ). Shah & London (Academic Press, 1978) Fanning fRe=16(1−κ)^2(1−κ^2)/[(1−κ^4)−(1−κ^2)^2/ln(1/κ)] equals 23.813 at κ=0.5; with Dh=2(Ro−Ri) that converts to Q=0.049473 m^3/s at G=μ=1, Ri=0.5, Ro=1."
+ },
+ "published_values": [
+  {
+   "at": {
+    "G": 1,
+    "mu": 1,
+    "Ri": 0.5,
+    "Ro": 1
+   },
+   "value": 0.049473,
+   "tolerance": 0.001,
+   "source": "to trace: equivalent to the Fanning friction factor-Reynolds product fRe = G*Dh**2/(2*mu*u_mean) ≈ 23.81 for radius ratio 0.5 (Dh = 2*(Ro-Ri)). The 23.81 is recalled from the concentric-annulus table in R. K. Shah and A. L. London, Laminar Flow Forced Convection in Ducts (Academic Press, 1978) and still has to be checked against that table."
+  }
+ ],
+ "defined_for": "the volume flow rate of steady, fully developed laminar flow of a Newtonian fluid, driven by a constant pressure gradient, through the gap between two coaxial circular cylinders",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "casson-blood-tube-flow-rate",
+   "to_title": "Flow rate of blood (Casson fluid) through a tube",
+   "kind": "formula",
+   "note": "steady laminar pressure-driven duct flow; the Casson plug core acts like an inner moving boundary"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "distensible-vessel-pressure-flow",
+   "to_title": "Pressure-flow relation in a distensible vessel",
+   "kind": "formula",
+   "note": "Poiseuille flow in another cross-section"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "fahraeus-lindqvist-marginal-zone-viscosity",
+   "to_title": "Apparent viscosity of blood in a narrow tube (marginal-zone model)",
+   "kind": "formula",
+   "note": "the plasma layer is an annular Poiseuille flow whose inner boundary moves with the core"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "james-martin-compressibility-correction",
+   "to_title": "Average carrier-gas velocity in a gas chromatography column",
+   "kind": "formula",
+   "note": "local velocity proportional to the local pressure gradient in laminar flow"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "rectangular-duct-poiseuille-flow",
+   "to_title": "Laminar flow rate in a rectangular duct",
+   "kind": "formula",
+   "note": "Poiseuille flow in another non-circular cross-section; both reduce to the parallel-plate law when the gap is thin"
+  },
+  {
+   "type": "same geometry",
+   "direction": "out",
+   "to": "taylor-couette-torque",
+   "to_title": "Viscous torque between rotating coaxial cylinders (circular Couette flow)",
+   "kind": "formula",
+   "note": "the same concentric-cylinder gap, driven by rotation instead of an axial pressure gradient"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "womersley-pulsatile-flow",
+   "to_title": "Oscillatory flow rate in a rigid tube (Womersley)",
+   "kind": "formula",
+   "note": "the steady Hagen-Poiseuille pipe flow that Womersley's solution extends is the Ri -> 0 end of this formula, reached only logarithmically slowly"
+  },
+  {
+   "type": "regime boundary",
+   "direction": "out",
+   "to": "colebrook-friction-factor",
+   "to_title": "Colebrook–White friction factor for turbulent pipe flow",
+   "kind": "formula",
+   "note": "the laminar exact result, used at low Reynolds number; Colebrook covers turbulent flow"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "elliptical-duct-poiseuille-flow",
+   "to_title": "Laminar flow rate in an elliptical duct",
+   "kind": "formula",
+   "note": "the same Poisson problem on an annulus"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "hagen-poiseuille-volume-flow",
+   "to_title": "Hagen-Poiseuille flow through a circular pipe",
+   "kind": "formula",
+   "note": "vanishing inner radius leaves the circular-pipe discharge"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "slip-flow-microchannel-poiseuille",
+   "to_title": "Slip-flow Poiseuille rate between parallel plates",
+   "kind": "formula",
+   "note": "the same pressure-driven Stokes problem in another cross-section; Maxwell slip adds a wall velocity in the same way"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "sommerfeld-long-journal-bearing-load",
+   "to_title": "Load capacity of a long hydrodynamic journal bearing",
+   "kind": "formula",
+   "note": "pressure-driven flow in a thin annular gap"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "squeeze-film-disk-approach-time",
+   "to_title": "Squeeze-film approach time of two parallel disks",
+   "kind": "formula",
+   "note": "both are viscous pressure-driven flows in the lubrication (thin-gap) limit"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "startup-pipe-poiseuille-flow",
+   "to_title": "Start-up of pipe Poiseuille flow (Szymanski)",
+   "kind": "formula",
+   "note": "steady pipe and annulus Poiseuille flows"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "taylor-aris-dispersion",
+   "to_title": "Taylor-Aris dispersion in a tube",
+   "kind": "formula",
+   "note": "Taylor-Aris dispersion in an annulus uses the annular velocity profile"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "nusselt-film-condensation",
+   "to_title": "Nusselt laminar film condensation on a vertical plate",
+   "kind": "formula",
+   "note": "the condensate film is a half-Poiseuille gravity-driven layer with a free, shear-free surface"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/annular-poiseuille-flow.html",
+ "json": "https://stoodfast.com/formulas/annular-poiseuille-flow.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:38ccf03f1358e85c99cc45ecfa74ebf2b44507143530fdd4200394ddff6ec4cb",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/8)*pi*G*(Ro^4 - (Ro^2 - Ri^2)^2/log(Ro/Ri) - Ri^4)/mu"
+   },
+   "latex": {
+    "target": "\\frac{\\pi G \\left({\\mathrm{Ro}}^{4} - \\frac{{\\left({\\mathrm{Ro}}^{2} - {\\mathrm{Ri}}^{2}\\right)}^{2}}{\\ln\\left(\\frac{\\mathrm{Ro}}{\\mathrm{Ri}}\\right)} - {\\mathrm{Ri}}^{4}\\right)}{8 \\mu}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><mi>G</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><msup><mi>Ro</mi><mn>4</mn></msup><mo>&#x2212;</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><msup><mi>Ro</mi><mn>2</mn></msup><mo>&#x2212;</mo><msup><mi>Ri</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>Ro</mi></mrow><mrow><mi>Ri</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow></mfrac><mo>&#x2212;</mo><msup><mi>Ri</mi><mn>4</mn></msup></mrow><mo>)</mo></mrow></mrow><mrow><mn>8</mn><mo>&#x2062;</mo><mi>&mu;</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(G, Ri, Ro, mu):\n    return (mp.mpf(1)/8 * mp.pi * G * ((mp.mpf(-1) * mp.power(((mp.mpf(-1) * mp.power(Ri, mp.mpf(2))) + mp.power(Ro, mp.mpf(2))), mp.mpf(2)) * mp.power(mp.log((Ro * mp.power(Ri, mp.mpf(-1)))), mp.mpf(-1))) + (mp.mpf(-1) * mp.power(Ri, mp.mpf(4))) + mp.power(Ro, mp.mpf(4))) * mp.power(mu, mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "G": {
+     "unit": "kg/(m**2*s**2)",
+     "meaning": "driving pressure gradient, -dp/dz (pressure drop per unit length)",
+     "range": [
+      1,
+      10000
+     ]
+    },
+    "mu": {
+     "unit": "kg/(m*s)",
+     "meaning": "dynamic viscosity",
+     "range": [
+      0.0001,
+      1
+     ]
+    },
+    "Ri": {
+     "unit": "m",
+     "meaning": "inner cylinder radius",
+     "range": [
+      0.001,
+      0.05
+     ]
+    },
+    "Ro": {
+     "unit": "m",
+     "meaning": "outer cylinder radius",
+     "range": [
+      0.06,
+      0.2
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "log": "log(x): the natural logarithm"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 3.775617307490512e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "G": "1.0",
+      "mu": "0.0001",
+      "Ri": "0.001",
+      "Ro": "0.06"
+     },
+     "value": "0.0384704336123247288199213706258"
+    },
+    {
+     "at": {
+      "G": "1.6237767391887217",
+      "mu": "0.002154434690031882",
+      "Ri": "0.0036840314986403863",
+      "Ro": "0.10666666666666666"
+     },
+     "value": "0.0269580637322146169842613460327"
+    },
+    {
+     "at": {
+      "G": "2.636650898730358",
+      "mu": "0.046415888336127774",
+      "Ri": "0.013572088082974531",
+      "Ro": "0.15333333333333332"
+     },
+     "value": "0.00732372853644329631663006557968"
+    },
+    {
+     "at": {
+      "G": "4.281332398719393",
+      "mu": "1.0",
+      "Ri": "0.05",
+      "Ro": "0.2"
+     },
+     "value": "0.000974055335269440592192094839751"
+    },
+    {
+     "at": {
+      "G": "6.951927961775605",
+      "mu": "0.0001",
+      "Ri": "0.001",
+      "Ro": "0.06"
+     },
+     "value": "0.267443683131152390501174709847"
+    },
+    {
+     "at": {
+      "G": "11.28837891684689",
+      "mu": "0.002154434690031882",
+      "Ri": "0.0036840314986403863",
+      "Ro": "0.10666666666666666"
+     },
+     "value": "0.187410517055311650293371218646"
+    },
+    {
+     "at": {
+      "G": "18.329807108324356",
+      "mu": "0.046415888336127774",
+      "Ri": "0.013572088082974531",
+      "Ro": "0.15333333333333332"
+     },
+     "value": "0.0509140331969540824909865440724"
+    },
+    {
+     "at": {
+      "G": "29.76351441631318",
+      "mu": "1.0",
+      "Ri": "0.05",
+      "Ro": "0.2"
+     },
+     "value": "0.00677156252157633659632676047384"
+    },
+    {
+     "at": {
+      "G": "48.32930238571752",
+      "mu": "0.0001",
+      "Ri": "0.001",
+      "Ro": "0.06"
+     },
+     "value": "1.85924921895971293266962533065"
+    },
+    {
+     "at": {
+      "G": "78.47599703514611",
+      "mu": "0.002154434690031882",
+      "Ri": "0.0036840314986403863",
+      "Ro": "0.10666666666666666"
+     },
+     "value": "1.30286441384764494209558364456"
+    },
+    {
+     "at": {
+      "G": "127.42749857031335",
+      "mu": "0.046415888336127774",
+      "Ri": "0.013572088082974531",
+      "Ro": "0.15333333333333332"
+     },
+     "value": "0.353950691028676507037913305283"
+    },
+    {
+     "at": {
+      "G": "206.913808111479",
+      "mu": "1.0",
+      "Ri": "0.05",
+      "Ro": "0.2"
+     },
+     "value": "0.0470754148386582783382168615733"
+    },
+    {
+     "at": {
+      "G": "335.9818286283781",
+      "mu": "0.0001",
+      "Ri": "0.001",
+      "Ro": "0.06"
+     },
+     "value": "12.9253666331954830116101140328"
+    },
+    {
+     "at": {
+      "G": "545.5594781168514",
+      "mu": "0.002154434690031882",
+      "Ri": "0.0036840314986403863",
+      "Ro": "0.10666666666666666"
+     },
+     "value": "9.05741954902982222247470623818"
+    },
+    {
+     "at": {
+      "G": "885.8667904100823",
+      "mu": "0.046415888336127774",
+      "Ri": "0.013572088082974531",
+      "Ro": "0.15333333333333332"
+     },
+     "value": "2.4606397060520541161347111245"
+    },
+    {
+     "at": {
+      "G": "1438.449888287663",
+      "mu": "1.0",
+      "Ri": "0.05",
+      "Ro": "0.2"
+     },
+     "value": "0.327264892729054760524947297253"
+    },
+    {
+     "at": {
+      "G": "2335.7214690901214",
+      "mu": "0.0001",
+      "Ri": "0.001",
+      "Ro": "0.06"
+     },
+     "value": "89.8562177135131031840368626386"
+    },
+    {
+     "at": {
+      "G": "3792.690190732246",
+      "mu": "0.002154434690031882",
+      "Ri": "0.0036840314986403863",
+      "Ro": "0.10666666666666666"
+     },
+     "value": "62.9665282244334117286083005412"
+    },
+    {
+     "at": {
+      "G": "6158.48211066026",
+      "mu": "0.046415888336127774",
+      "Ri": "0.013572088082974531",
+      "Ro": "0.15333333333333332"
+     },
+     "value": "17.1061899763585793048121892107"
+    },
+    {
+     "at": {
+      "G": "10000.0",
+      "mu": "1.0",
+      "Ri": "0.05",
+      "Ro": "0.2"
+     },
+     "value": "2.2751219586706096631852731204"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/annular-poiseuille-flow.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "G from 1 to 10000; mu from 0.0001 to 1; Ri from 0.001 to 0.05; Ro from 0.06 to 0.2",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/annular-poiseuille-flow.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "R. B. Bird, W. E. Stewart and E. N. Lightfoot, Transport Phenomena, 2nd ed., Wiley (2002), Section 2.4",
+  "H. Lamb, Hydrodynamics, 6th ed., Cambridge University Press (1932)",
+  "R. K. Shah and A. L. London, Laminar Flow Forced Convection in Ducts, Academic Press (1978)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "annular-poiseuille-flow",
+  "permanent_url": "https://stoodfast.com/formulas/annular-poiseuille-flow.html",
+  "json": "https://stoodfast.com/formulas/annular-poiseuille-flow.json",
+  "fingerprint": "nff1:38ccf03f1358e85c99cc45ecfa74ebf2b44507143530fdd4200394ddff6ec4cb",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "e29fa5a54ba15b92",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "Q": {
+    "role": "output",
+    "unit": "m**3/s",
+    "ucum": "m3.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M3-PER-SEC"
+   },
+   "G": {
+    "role": "input",
+    "unit": "kg/(m**2*s**2)",
+    "ucum": "kg.m-2.s-2"
+   },
+   "mu": {
+    "role": "input",
+    "unit": "kg/(m*s)",
+    "ucum": "kg.m-1.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M-SEC"
+   },
+   "Ri": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "Ro": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "log": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Laminar flow through a concentric annulus.\" Stoodfast formula library, formula annular-poiseuille-flow, record version e29fa5a54ba15b92, 2026-12-10. https://stoodfast.com/formulas/annular-poiseuille-flow.html",
+  "bibtex": "https://stoodfast.com/formulas/annular-poiseuille-flow.bib",
+  "csl_json": "https://stoodfast.com/formulas/annular-poiseuille-flow.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "Q",
+  "unit": "m**3/s",
+  "meaning": "volume flow rate through the annulus"
+ }
+}

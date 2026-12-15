@@ -8,7 +8,7 @@ import sys
 
 import pytest
 
-from stoodfast import __version__
+from stoodfast import __connector_version__, __version__
 from stoodfast.cli import main
 
 
@@ -70,8 +70,8 @@ def test_installed_entry_points():
     for cmd in (["stoodfast", "--version"], ["stoodfast-mcp", "--version"]):
         exe = [sys.executable, "-m", "stoodfast.cli" if cmd[0] == "stoodfast" else "stoodfast.mcp_server", cmd[1]]
         done = subprocess.run(exe, capture_output=True, text=True, timeout=60)
-        assert done.returncode == 0 and __version__ in done.stdout
-        assert re.search(r"snapshot of the site release \d{4}-\d{2}-\d{2}", done.stdout), done.stdout
+        assert done.returncode == 0 and __version__ in done.stdout and __connector_version__ in done.stdout
+        assert re.search(r"library copy: site release \d{4}-\d{2}-\d{2}", done.stdout), done.stdout
 
 
 def test_claims_on_the_command_line_never_show_an_absolute_error_as_a_percent(fixture_lib, capsys, monkeypatch):

@@ -20,16 +20,13 @@ cp -R site-files/openapi.json site-files/.well-known site-files/icons site-files
 
 ## Before copying
 
-1. **The server card carries a placeholder address**:
-   `https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev`. It is in capitals so it cannot be mistaken for a
-   working address. After the Worker is deployed, set the real one everywhere with one command, then copy:
+1. **The server card names the connector's address**, `https://mcp.stoodfast.com`. If that address ever changes,
+   set the new one everywhere with one command, then copy again:
 
    ```text
-   python scripts/set_connector_url.py https://stoodfast-connector.<the subdomain wrangler printed>.workers.dev
+   python scripts/set_connector_url.py https://<the new address>
    ```
 
-   Do not publish `.well-known/mcp.json` with the placeholder in it: leave that folder out until the address is set.
-   `openapi.json`, the icons and the privacy page do not depend on the address and can go up at once.
 2. **Folders that start with a dot.** GitHub Pages publishes `.well-known/` only when the site output has a
    `.nojekyll` file at its root (or the folder is listed under `include` in the Jekyll settings). Check that
    `https://stoodfast.com/.well-known/mcp.json` answers after the first publish.

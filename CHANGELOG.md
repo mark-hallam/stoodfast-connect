@@ -1,13 +1,85 @@
 # Changelog
 
-What changed in each release of the Stoodfast connector packages, newest first. Versions: the JavaScript packages
-(`@stoodfast/formulas`, `@stoodfast/mcp`), `stoodfast-mcp` and the hosted connector share a number. The Python
-package `stoodfast` carries the data snapshot and is released under a dated number, `0.1.<YYYYMMDD>`, whenever the
-site's data changes.
+What changed in each release of the Stoodfast connector, newest first.
+
+Two numbers are in use, on purpose. The **connector code** has one version (this file's headings): the JavaScript
+packages `@stoodfast/formulas` and `@stoodfast/mcp`, the Python package `stoodfast-mcp`, the hosted connector and the
+registry manifest all carry it. The Python package `stoodfast` also holds a dated copy of the library, so it is
+released whenever the site's data changes under a dated number, `0.1.<YYYYMMDD>`, and says which connector code it
+contains (`stoodfast --version`).
+
+## 0.1.2 (December 2026)
+
+### Evaluation: a number is returned only when it means something
+
+- **Outside double-precision range.** A value too small or too large for ordinary double-precision arithmetic (below
+  about 2.2e-308, beyond about 1.8e308), or one whose computation leaves that range on the way, is no longer shown
+  as `0.00000000000000` or `Infinity`. The answer is a refusal (`needs_mpmath`) that says so and points to the Python
+  package with mpmath, which computes such values: for example the Faxen-Lamm sedimentation boundary at
+  r = 0.0657 m, which is 2.8131e-65686175294.
+- **Meaningful digits.** The double-precision evaluators (the TypeScript package, the hosted connector, and the
+  Python package without mpmath) now measure how many digits of a result mean anything: the form is run three more
+  times with every step, and every value that is not a whole number, nudged in its last place; the digits on which
+  the runs agree are the ones shown, and `digits` in the result says how many. Fewer than six, or a result that
+  cannot be told from zero, is a refusal. A value is also never shown to more digits than the evaluator reaches on
+  the record's own test values.
+- **The self-check counts only what it checked.** A test point whose value on record, or whose computed value, is
+  outside double-precision range is "not checked", never a pass. `self_check` reports `complete: false`, how many
+  of the record's test values are outside the range (`outside_range`) and how many chosen points were not checked
+  (`not_checked`); the result carries a warning. When no test value can be checked, no value is returned.
+- **Arbitrary precision confirms itself.** With mpmath, a value is computed again with more working digits and must
+  agree to the digits asked for; if it does not, the more precise value takes its place and is confirmed in turn. A
+  value that never settles is refused. `value_float` is omitted when double precision cannot hold the value.
+- Test values on record with long exponents (such as e-65686175294) are read, in both languages.
+
+### Search and audits
+
+- **An audit search is as strict as the formula search.** `get_claims` with a query returns only audits whose name
+  carries every word; a word that matches no audit (as in "abramowitz stegun 7.1.26") gives no results, with the
+  word under `unmatched_words` and the audits that carry some of the words under `near_matches`. Generic words
+  ("formula", "equation", ...) are left out and named in `words_ignored`.
+- **The search limit is the real one.** `limit` is 15 at most (8 for a search by status without a field, or a query
+  of more than six words), in the tool schema and everywhere. Every result says how many formulas match (`total`),
+  whether more remain (`more`) and where the next page starts (`next_offset`).
+- **Names of the site's own files are not ids.** `index`, `catalog`, `all`, `compact`, `graph`, `lookup` and the
+  like are answered "no formula or audit has the id" at once, and nothing is fetched.
+
+### What the site says about accuracy
+
+- **"Exact as written".** A formula with no approximation error inside its own stated model is shown as "exact as
+  written", never the bare word "exact". The short code `exact` stays for filters (`--status exact`, the tool
+  schema, the dataset's `accuracy_status`). The connector reads both wordings of the site's status ("exact" and
+  "exact as written").
+- **Formulas that approximate another entry.** A record's `accuracy.status_note`, its full accuracy line and
+  `approximation_of` (what it approximates, with the audits that say by how much) are shown wherever the status is:
+  search results, `get_formula`, `get_accuracy`, citations and beside evaluated values.
+- **Audits of a formula itself** (`audits_of_this_formula`) are returned by `get_accuracy` and `get_claims`, apart
+  from the audits of other published formulas for the same quantity. An audit names the library entry of the
+  audited formula (`audited_formula_record`) apart from the entry it is audited against.
+- The BibTeX key of a citation is the key of the site's own `.bib` file (`stoodfast_hall_factor`).
+
+### Hosted connector
+
+- Plain `http://` is answered with a 308 redirect to `https://`; `https://` answers carry
+  `Strict-Transport-Security`.
+
+### Versions, contract, documents
+
+- `stoodfast-mcp --version` and the MCP `serverInfo` give the connector version, and beside it the library package
+  version and the site release of its copy of the library. `stoodfast-mcp` requires a `stoodfast` release that
+  carries this connector code.
+- `openapi.json` 1.2.0 declares `status_note`, `approximation_of`, `audits_of_this_formula`,
+  `audited_formula_record` and the status wording; `scripts/check_contract.py` also checks that the audits and
+  formulas a record names exist.
+- The sample outputs in the READMEs are produced by the real commands and checked by
+  `scripts/check_readme_samples.py`.
+- `scripts/check_corpus.py` and `js/scripts/check-corpus.ts` can evaluate every test point of every form
+  (`--all-points`), and the first can compare every test value with the record's own inputs (`--printed-inputs`).
 
 ## 0.1.1 (15 December 2026)
 
-Follows the site release of 14 December 2026: 1,413 formulas and 142 audited claims.
+Released as the hosted connector and as `stoodfast-mcp` 0.1.1 with `stoodfast` 0.1.20261215 on PyPI. Follows the site
+release of 14 December 2026: 1,413 formulas and 142 audited claims.
 
 ### Audited claims
 
@@ -72,7 +144,7 @@ Follows the site release of 14 December 2026: 1,413 formulas and 142 audited cla
 - `stoodfast --version`, `stoodfast-mcp --version` and the MCP server's `serverInfo` report the package version and
   the site release date of the bundled snapshot.
 - New: `scripts/set_version.py <version>` sets the version of the `stoodfast` Python package at release time.
-  `stoodfast-mcp` now accepts any `stoodfast` release from 0.1.1 up to, not including, 0.2.
+  `stoodfast-mcp` accepts the dated `stoodfast` releases of the 0.1 series.
 - New: manifests for plugin directories, written from the listing texts by `scripts/build_plugin_files.py`:
   `gemini-extension.json` (Gemini CLI extensions gallery), `plugin.json` and `mcp.json` (Agent Plugins 1.0.0, read by
   Cursor's marketplace and the base of ChatGPT's package) and `listings/antigravity/plugin/` (Antigravity

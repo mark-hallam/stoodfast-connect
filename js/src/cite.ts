@@ -49,7 +49,7 @@ export function makeCitation(record: Dict, cit: Citation, accuracyQuote = "", si
   if (accuracyQuote) notes.push(`accuracy: ${accuracyQuote}`);
   if (lic) notes.push(`data licence ${lic}`);
   notes.push(`retrieved ${retrieved}`);
-  const key = "stoodfast:" + rid.replace(/[^a-z0-9-]/g, "");
+  const key = "stoodfast_" + rid.replace(/[^a-z0-9]/g, "_");        // the key of the site's own .bib file: stoodfast_hall_factor
   const parts = siteAuthor.split(" ");
   const family = parts.length > 1 ? parts[parts.length - 1] : siteAuthor;
   const given = parts.length > 1 ? parts.slice(0, -1).join(" ") : "";

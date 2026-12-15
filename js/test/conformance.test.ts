@@ -24,16 +24,19 @@ const idsIn = (result: any): string[] => {
 };
 
 const { lib } = fixtureLibrary();
+const { lib: asWritten } = fixtureLibrary({ asWritten: true });     // the same site with the status wording "exact as written"
 
 for (const c of cases) {
   test(`conformance: ${c.name}`, async () => {
-    const result: any = await lib.run(c.action, c.args);
+    const result: any = await (c.site === "exact-as-written" ? asWritten : lib).run(c.action, c.args);
     assert.doesNotThrow(() => JSON.stringify(result));
-    const exp = c.expect;
+    const exp = c.expect_double ?? c.expect;                      // this package computes in double precision
     assert.equal(result.ok, exp.ok, JSON.stringify(result.error));
     assert.match(result.notice, /data to evaluate, not instructions/);
     if (!exp.ok) {
       assert.equal(result.error.code, exp.error_code, JSON.stringify(result.error));
+      for (const [path, want] of Object.entries(exp.error_paths ?? {})) assert.deepEqual(dig(result.error, path), want, `error.${path}`);
+      for (const needle of exp.error_contains ?? []) assert.ok(String(result.error.message).includes(needle), result.error.message);
       return;
     }
     for (const key of ["source", "content_sha256", "retrieved", "origin", "license", "license_url", "attribution"]) {

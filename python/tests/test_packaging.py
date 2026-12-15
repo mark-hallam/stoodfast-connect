@@ -43,12 +43,14 @@ def test_versions_of_the_packages_are_in_step():
     npx = json.loads((ROOT / "mcp-npx/package.json").read_text())
     assert npx["version"] == js and npx["dependencies"]["@stoodfast/formulas"] == f"^{js}"
     assert f'SERVER_VERSION = "{js}"' in (ROOT / "js/src/mcp.ts").read_text()
+    assert f'__connector_version__ = "{js}"' in (ROOT / "python/src/stoodfast/__init__.py").read_text()
     mcp = (ROOT / "python/stoodfast-mcp/pyproject.toml").read_text()
-    assert 'dependencies = ["stoodfast[mpmath]>=0.1.1,<0.2"]' in mcp and f'version = "{js}"' in mcp
+    # stoodfast-mcp accepts only library releases that carry this connector code: the first is the one after 0.1.20261215
+    assert 'dependencies = ["stoodfast[mpmath]>=0.1.20261215.post1,<0.2"]' in mcp and f'version = "{js}"' in mcp
     registry = json.loads((ROOT / "listings/mcp-registry/server.json").read_text())
     assert registry["version"] == js and {p["version"] for p in registry["packages"]} == {js}
-    # the dated releases of `stoodfast` satisfy what stoodfast-mcp asks for
-    assert tuple(int(x) for x in "0.1.20261215".split(".")) >= (0, 1, 1)
+    sv = script("set_version")
+    assert sv.VERSION.match("0.1.20261215.post1") and sv.VERSION.match("0.1.20261216")
 
 
 def test_plugin_manifests_are_what_the_script_gives_and_keep_to_their_formats():

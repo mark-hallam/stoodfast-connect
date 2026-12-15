@@ -416,7 +416,7 @@ export function lambertw(x: number): number {
 
 // tanh-sinh (double exponential) quadrature: handles end-point singularities and, through the
 // usual substitutions, infinite ranges. Levels are doubled until two agree.
-function tanhSinh(f: (x: number) => number, a: number, b: number, deadline: Deadline): number {
+function tanhSinh(f: (x: number) => number, a: number, b: number, deadline: Deadline, guard?: RangeGuard): number {
   const half = (b - a) / 2;
   const at = (t: number): number => {
     const u = Math.PI / 2 * Math.sinh(t);
@@ -442,31 +442,33 @@ function tanhSinh(f: (x: number) => number, a: number, b: number, deadline: Dead
       sum += at(k * h) + at(-k * h);
     }
     const current = sum * h * half;
-    if (level >= 3 && Math.abs(current - previous) <= 1e-14 * Math.max(1e-300, Math.abs(current))) return current;
+    const change = Math.abs(current - previous) / Math.max(1e-300, Math.abs(current));
+    if (level >= 3 && change <= 1e-14) return current;
+    if (level === 12 && guard) guard.unsettled = Math.max(guard.unsettled, change);     // the best there is, and how far from settled
     previous = current;
   }
   return previous;
 }
 
-export function quad(f: (x: number) => number, limits: number[], deadline: Deadline): number {
+export function quad(f: (x: number) => number, limits: number[], deadline: Deadline, guard?: RangeGuard): number {
   if (!Array.isArray(limits) || limits.length < 2) throw failed("quad needs a list of limits");
   let total = 0;
   for (let i = 0; i + 1 < limits.length; i++) {
     const a = limits[i], b = limits[i + 1];
     if (Number.isNaN(a) || Number.isNaN(b)) throw failed("an integration limit is not a number");
     if (a === b) continue;
-    if (a > b) { total -= quad(f, [b, a], deadline); continue; }
+    if (a > b) { total -= quad(f, [b, a], deadline, guard); continue; }
     if (a === -Infinity && b === Infinity) {
-      total += tanhSinh((t) => { const d = 1 - t * t; return f(t / d) * (1 + t * t) / (d * d); }, -1, 1, deadline);
+      total += tanhSinh((t) => { const d = 1 - t * t; return f(t / d) * (1 + t * t) / (d * d); }, -1, 1, deadline, guard);
     } else if (b === Infinity) {
       // split at a + 1 so a peak near the lower limit and a slow tail are both resolved
-      total += tanhSinh(f, a, a + 1, deadline);
-      total += tanhSinh((t) => f(a + 1 + t / (1 - t)) / ((1 - t) * (1 - t)), 0, 1, deadline);
+      total += tanhSinh(f, a, a + 1, deadline, guard);
+      total += tanhSinh((t) => f(a + 1 + t / (1 - t)) / ((1 - t) * (1 - t)), 0, 1, deadline, guard);
     } else if (a === -Infinity) {
-      total += tanhSinh((t) => f(b - 1 - t / (1 - t)) / ((1 - t) * (1 - t)), 0, 1, deadline);
-      total += tanhSinh(f, b - 1, b, deadline);
+      total += tanhSinh((t) => f(b - 1 - t / (1 - t)) / ((1 - t) * (1 - t)), 0, 1, deadline, guard);
+      total += tanhSinh(f, b - 1, b, deadline, guard);
     } else {
-      total += tanhSinh(f, a, b, deadline);
+      total += tanhSinh(f, a, b, deadline, guard);
     }
   }
   return total;
@@ -516,7 +518,82 @@ export function nsum(f: (n: number) => number, limits: number[], deadline: Deadl
 
 type Fn = (...args: any[]) => number;
 
-function functionTable(deadline: Deadline): Record<string, Fn> {
+/** The smallest positive float64 that still carries full precision (2^-1022). Below it digits are lost; below 5e-324 there is only zero. */
+export const MIN_NORMAL = 2.2250738585072014e-308;
+
+/**
+ * What float64 arithmetic did on the way to a result, and a way to find out how many of the result's
+ * digits mean anything, so that a number that is not meaningful is never passed off as one.
+ *
+ *   underflow  an operation on non-zero values gave zero, or a value too small to carry full precision.
+ *
+ *   jitter     0 for an ordinary run. 1, 2 or 3 for a stability run: every operation's result is nudged by
+ *              one to three units in its last place, up or down (a fixed pseudo-random pattern per run),
+ *              and every value that is not a whole number (inputs, constants, written numbers) likewise,
+ *              the same way for equal values. Rounding errors of about that size are what double precision
+ *              makes anyway, so the digits on which the runs agree are the digits that are meaningful:
+ *              where terms nearly cancel, or the result hangs on the last digit of an input, the runs
+ *              differ early and the lost digits show. Several sizes and three runs, because two terms
+ *              nudged alike would hide their own cancellation.
+ */
+export class RangeGuard {
+  underflow = false;
+  jitter = 0;
+  /** The largest relative change between the last two refinements of an integral that had not settled when it was returned. */
+  unsettled = 0;
+  private state = 1;
+  reset(jitter = 0): void { this.underflow = false; this.unsettled = 0; this.jitter = jitter; this.state = 0x9e3779b9 * (jitter + 1) >>> 0 || 1; }
+  /** The next nudge of an operation's result: one rounding error down or up. */
+  nudge(v: number): number {
+    let x = this.state;
+    x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0;
+    this.state = x;
+    return v * NUDGES[x % 6];
+  }
+  /** The nudge of a value read from outside (an input, a constant): decided by the value, so equal values move together. */
+  leaf(v: number): number {
+    if (Number.isInteger(v) || !Number.isFinite(v)) return v;       // whole numbers are exact
+    BITS_F[0] = v;
+    let h = (BITS_U[0] ^ BITS_U[1] ^ Math.imul(this.jitter, 0x85ebca6b)) >>> 0;
+    h ^= h >>> 16; h = Math.imul(h, 0x45d9f3b) >>> 0; h ^= h >>> 15;
+    return v * NUDGES[(h >>> 0) % 6];
+  }
+}
+/** The stability runs: how many, and the factors a value is nudged by (one to three units in the last place, either way). */
+export const STABILITY_RUNS = [1, 2, 3];
+const NUDGES = [-3, -2, -1, 1, 2, 3].map((n) => 1 + n * 2 ** -52);
+const BITS_F = new Float64Array(1), BITS_U = new Uint32Array(BITS_F.buffer);
+
+/** Functions whose value is rightly zero at some non-zero argument (log(1), floor(0.4), acos(1), a root, an integral of an odd function). */
+const ZERO_IS_A_VALUE = new Set(["log", "log10", "log1p", "expm1", "floor", "ceil", "sign", "acos", "acosh", "asin", "atan", "atan2", "asinh", "atanh",
+  "sin", "cos", "tan", "sinh", "tanh", "mpf", "re", "fabs", "sqrt", "cbrt", "findroot", "quad", "nsum", "lambertw", "loggamma"]);
+/** Functions whose result is not nudged in a stability run: they return whole numbers, or pass a value through. */
+const NOT_NUDGED = new Set(["floor", "ceil", "sign", "mpf", "re", "fabs"]);
+
+/** Why a float64 result may not be shown as a number, or ok. */
+export function judge(value: number, guard: RangeGuard): { ok: boolean; why?: "overflow" | "undefined" | "underflow" } {
+  if (Number.isNaN(value)) return { ok: false, why: "undefined" };
+  if (!Number.isFinite(value)) return { ok: false, why: "overflow" };
+  if (value === 0 && guard.underflow) return { ok: false, why: "underflow" };
+  if (value !== 0 && Math.abs(value) < MIN_NORMAL) return { ok: false, why: "underflow" };
+  return { ok: true };
+}
+
+/**
+ * How many digits of `value` are meaningful, given the values the stability runs gave (null for a
+ * run that broke down). 15 at most. 0 when the result cannot be told from zero, or no run survived.
+ */
+export function meaningfulDigits(value: number, runs: (number | null)[]): number {
+  const good = runs.filter((r): r is number => r !== null && Number.isFinite(r));
+  if (!good.length) return 0;
+  const spread = Math.max(...good.map((r) => Math.abs(r - value)));
+  if (spread === 0) return 15;
+  if (value === 0) return 0;
+  // the nudges are several times larger than the rounding errors they stand for: 0.8 of a digit is given back
+  return Math.max(0, Math.min(15, Math.floor(-Math.log10(spread / Math.abs(value)) + 0.8)));
+}
+
+function functionTable(deadline: Deadline, guard: RangeGuard): Record<string, Fn> {
   const num = (x: unknown): number => {
     if (typeof x !== "number") throw failed("a function was given something that is not a number");
     return x;
@@ -525,7 +602,17 @@ function functionTable(deadline: Deadline): Record<string, Fn> {
     if (!arity.includes(args.length)) throw failed("a function was called with the wrong number of values");
     return g(...args.map(num));
   };
-  return {
+  // A function of non-zero arguments that returns zero, or a value too small for full precision, has run out of range
+  // (exp(-800), erfc(40), a power), unless zero is one of its ordinary values.
+  const watched = (name: string, fn: Fn): Fn => {
+    const zeroOk = ZERO_IS_A_VALUE.has(name), still = NOT_NUDGED.has(name);
+    return (...args) => {
+      const v = fn(...args);
+      if (!zeroOk && Math.abs(v) < MIN_NORMAL && args.every((x) => typeof x === "number" && x !== 0)) guard.underflow = true;
+      return guard.jitter && !still ? guard.nudge(v) : v;
+    };
+  };
+  const table: Record<string, Fn> = {
     mpf: wrap((x) => x, [1]),
     power: wrap((a, b) => {
       const v = Math.pow(a, b);
@@ -542,37 +629,45 @@ function functionTable(deadline: Deadline): Record<string, Fn> {
     atan2: wrap(Math.atan2, [2]), floor: wrap(Math.floor, [1]), ceil: wrap(Math.ceil, [1]), sign: wrap(Math.sign, [1]),
     erf: wrap(erf, [1]), erfc: wrap(erfc, [1]), gamma: wrap(gamma, [1]), loggamma: wrap(loggamma, [1]),
     lambertw: wrap(lambertw, [1]),
-    quad: (f: any, limits: any) => quad(f, limits, deadline),
+    quad: (f: any, limits: any) => quad(f, limits, deadline, guard),
     findroot: (f: any, x0: any) => findroot(f, x0, deadline),
     nsum: (f: any, limits: any) => nsum(f, limits, deadline),
   };
+  for (const name of Object.keys(table)) table[name] = watched(name, table[name]);
+  return table;
 }
 
 const CONSTANT_VALUES: Record<string, number> = { pi: Math.PI, euler: 0.5772156649015329, inf: Infinity, e: Math.E };
 
 /** Turn a checked tree into a function of a name -> number environment. The tree is interpreted; nothing is executed. */
-export function build(parsed: Parsed, deadline: Deadline): (env: Record<string, number>) => number {
+export function build(parsed: Parsed, deadline: Deadline, guard: RangeGuard = new RangeGuard()): (env: Record<string, number>) => number {
   for (const name of parsed.mpNames) {
     if (!CONSTANT_NAMES.has(name) && !FLOAT_FUNCTIONS.has(name)) throw needsMp(name);
   }
-  const table = functionTable(deadline);
+  const table = functionTable(deadline, guard);
   type Env = Record<string, number>;
   const comp = (node: Node): ((env: Env) => any) => {
     switch (node.t) {
-      case "num": { const v = node.v; return () => v; }
+      case "num": { const v = node.v; return () => (guard.jitter ? guard.leaf(v) : v); }
       case "name": { const id = node.id; return (env) => env[id]; }
-      case "const": { const v = CONSTANT_VALUES[node.name]; return () => v; }
+      case "const": { const v = CONSTANT_VALUES[node.name]; return () => (guard.jitter ? guard.leaf(v) : v); }
       case "neg": { const x = comp(node.x); return (env) => -x(env); }
       case "bin": {
         const l = comp(node.l), r = comp(node.r);
         switch (node.op) {
-          case "+": return (env) => l(env) + r(env);
-          case "-": return (env) => l(env) - r(env);
-          case "*": return (env) => l(env) * r(env);
+          case "+": return (env) => { const s = l(env) + r(env); return guard.jitter ? guard.nudge(s) : s; };
+          case "-": return (env) => { const s = l(env) - r(env); return guard.jitter ? guard.nudge(s) : s; };
+          case "*": return (env) => {
+            const a = l(env), b = r(env), p = a * b;
+            if (Math.abs(p) < MIN_NORMAL && a !== 0 && b !== 0) guard.underflow = true;
+            return guard.jitter ? guard.nudge(p) : p;
+          };
           case "/": return (env) => {
             const d = r(env);
             if (d === 0) throw failed("division by zero");
-            return l(env) / d;
+            const a = l(env), q = a / d;
+            if (Math.abs(q) < MIN_NORMAL && a !== 0) guard.underflow = true;
+            return guard.jitter ? guard.nudge(q) : q;
           };
           default: return (env) => table.power(l(env), r(env));
         }

@@ -1,0 +1,480 @@
+{
+ "id": "sutherland-einstein-slip-diffusivity",
+ "title": "Sutherland-Einstein slip diffusivity",
+ "computes": "the Brownian translational diffusivity of a sphere in a viscous fluid with a Navier slip boundary condition",
+ "plain": "",
+ "fields": [
+  "transport",
+  "fluids",
+  "chemistry"
+ ],
+ "exact_definition": {
+  "text": "D = k_B*T/(6*pi*eta*a)*(1 + 3*b/a)/(1 + 2*b/a)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/transport/sutherland-einstein-slip-diffusivity.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Stokes-Einstein no-slip diffusivity",
+  "expression": "k_B*T/(6*pi*eta*a)",
+  "source": "A. Einstein, Ann. Phys. 17, 549 (1905)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Transport/ClosedForms.lean",
+    "theorems": [
+     "Stoodfast.Fields.Transport.ClosedForms.sutherland_tendsto_perfect_slip",
+     "Stoodfast.Fields.Transport.ClosedForms.sutherland_no_slip"
+    ],
+    "kind": "limits",
+    "proved": "At b = 0 the value is k_B T/(6 pi eta a); as b -> oo it tends to k_B T/(4 pi eta a).",
+    "assumed": "The slip-corrected Stokes-Einstein formula as a definition; a > 0.",
+    "not_proved": "The Stokes flow with Navier slip that gives the friction coefficient."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "hydrodynamic drag",
+   "what": "creeping-flow drag on a sphere with Navier slip boundary condition",
+   "source": "A. B. Basset, A Treatise on Hydrodynamics, Vol. 2 (1888)"
+  },
+  {
+   "stage": "exact derivation",
+   "what": "combined slip drag with osmotic driving force to obtain the slip diffusivity",
+   "source": "W. Sutherland, Philos. Mag. 9, 781 (1905)"
+  },
+  {
+   "stage": "no-slip special case",
+   "what": "independent derivation of Brownian diffusivity for no-slip Stokes drag",
+   "source": "A. Einstein, Ann. Phys. 17, 549 (1905)"
+  }
+ ],
+ "checked": {
+  "author": "agy-cli (gemini-4-neon-low)",
+  "reviewer": "claude-cli (claude-sonnet-5-5)",
+  "review": "minor issues",
+  "reference": "Navier-slip Stokes drag on a sphere (Basset 1888): F = 6*pi*eta*a*U*(1 + 2b/a)/(1 + 3b/a), so D = k_B*T/F*U = k_B*T/(6*pi*eta*a)*(1 + 3b/a)/(1 + 2b/a). It reduces to k_B*T/(6*pi*eta*a) as b→0 and to k_B*T/(4*pi*eta*a) as b→∞ (Sutherland 1905). The exact expression and both limits are correct."
+ },
+ "published_values": [
+  {
+   "at": {
+    "T": 298.15,
+    "eta": 0.00089,
+    "a": 1e-09,
+    "b": 1e-15
+   },
+   "value": 2.4537e-10,
+   "tolerance": 0.001,
+   "source": "to trace"
+  },
+  {
+   "at": {
+    "T": 298.15,
+    "eta": 0.00089,
+    "a": 1e-09,
+    "b": 1e-09
+   },
+   "value": 3.2716e-10,
+   "tolerance": 0.001,
+   "source": "to trace"
+  }
+ ],
+ "defined_for": "the Brownian translational diffusivity of a sphere in a viscous fluid with a Navier slip boundary condition",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "einstein-relation",
+   "to_title": "Einstein relation",
+   "kind": "formula",
+   "note": "relates diffusivity to hydrodynamic mobility via D = k_B*T/zeta"
+  },
+  {
+   "type": "related",
+   "direction": "out",
+   "to": "hadamard-rybczynski-drop-velocity",
+   "to_title": "Terminal velocity of a slow drop or bubble",
+   "kind": "formula",
+   "note": "inviscid fluid sphere recovers the same 4*pi*eta*a drag as the perfect-slip limit"
+  },
+  {
+   "type": "related",
+   "direction": "out",
+   "to": "slip-flow-microchannel-poiseuille",
+   "to_title": "Slip-flow Poiseuille rate between parallel plates",
+   "kind": "formula",
+   "note": "applies the same Navier slip boundary condition to pressure-driven channel flow"
+  },
+  {
+   "type": "related",
+   "direction": "out",
+   "to": "perrin-ellipsoid-friction-factor",
+   "to_title": "Perrin friction factor of a prolate spheroid",
+   "kind": "formula",
+   "note": "generalizes Stokes-Einstein drag to non-spherical ellipsoids under no-slip"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/sutherland-einstein-slip-diffusivity.html",
+ "json": "https://stoodfast.com/formulas/sutherland-einstein-slip-diffusivity.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:8bffec020677e81177b5d84236a9926470da82dc847c632dfec5374574a283a7",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/6)*T*k_B*(1 + 3*b/a)/((1 + 2*b/a)*pi*a*eta)"
+   },
+   "latex": {
+    "target": "\\frac{T k_{B} \\left(1 + \\frac{3 b}{a}\\right)}{6 \\left(1 + \\frac{2 b}{a}\\right) \\pi a \\eta}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>D</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mn>6</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><mi>a</mi><mo>&#x2062;</mo><mi>&eta;</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, a, b, eta, k_B):\n    return (mp.mpf(1)/6 * T * k_B * mp.power((mp.mpf(1) + (mp.mpf(2) * b * mp.power(a, mp.mpf(-1)))), mp.mpf(-1)) * mp.power(mp.pi, mp.mpf(-1)) * (mp.mpf(1) + (mp.mpf(3) * b * mp.power(a, mp.mpf(-1)))) * mp.power(a, mp.mpf(-1)) * mp.power(eta, mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      200,
+      500
+     ]
+    },
+    "eta": {
+     "unit": "kg/(m*s)",
+     "meaning": "dynamic viscosity of the fluid",
+     "range": [
+      0.0001,
+      0.1
+     ]
+    },
+    "a": {
+     "unit": "m",
+     "meaning": "sphere radius",
+     "range": [
+      1e-10,
+      1e-05
+     ]
+    },
+    "b": {
+     "unit": "m",
+     "meaning": "Navier hydrodynamic slip length",
+     "range": [
+      1e-12,
+      1e-05
+     ]
+    }
+   },
+   "constants": [
+    "k_B"
+   ],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 7.00075180382541e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "T": "200.0",
+      "eta": "0.0001",
+      "a": "1e-10",
+      "b": "1e-12"
+     },
+     "value": "0.000000014792759896446317014602423256"
+    },
+    {
+     "at": {
+      "T": "215.78947368421052",
+      "eta": "0.001",
+      "a": "4.641588833612773e-09",
+      "b": "2.1544346900318867e-10"
+     },
+     "value": "3.54985473242301465132644397649e-11"
+    },
+    {
+     "at": {
+      "T": "231.57894736842104",
+      "eta": "0.01",
+      "a": "2.1544346900318867e-07",
+      "b": "4.641588833612782e-08"
+     },
+     "value": "9.05856869454557852854733281897e-14"
+    },
+    {
+     "at": {
+      "T": "247.36842105263156",
+      "eta": "0.1",
+      "a": "1e-05",
+      "b": "1e-05"
+     },
+     "value": "2.41582323091683307457964072718e-16"
+    },
+    {
+     "at": {
+      "T": "263.1578947368421",
+      "eta": "0.0001",
+      "a": "1e-10",
+      "b": "1e-12"
+     },
+     "value": "0.0000000194641577584819943015904581768"
+    },
+    {
+     "at": {
+      "T": "278.9473684210526",
+      "eta": "0.001",
+      "a": "4.641588833612773e-09",
+      "b": "2.1544346900318867e-10"
+     },
+     "value": "4.58883660532731125752723928166e-11"
+    },
+    {
+     "at": {
+      "T": "294.7368421052631",
+      "eta": "0.01",
+      "a": "2.1544346900318867e-07",
+      "b": "4.641588833612782e-08"
+     },
+     "value": "1.15290874294216445914172436633e-13"
+    },
+    {
+     "at": {
+      "T": "310.5263157894737",
+      "eta": "0.1",
+      "a": "1e-05",
+      "b": "1e-05"
+     },
+     "value": "3.03262916221474826828685056114e-16"
+    },
+    {
+     "at": {
+      "T": "326.3157894736842",
+      "eta": "0.0001",
+      "a": "1e-10",
+      "b": "1e-12"
+     },
+     "value": "0.0000000241355556205176757929337276028"
+    },
+    {
+     "at": {
+      "T": "342.10526315789474",
+      "eta": "0.001",
+      "a": "4.641588833612773e-09",
+      "b": "2.1544346900318867e-10"
+     },
+     "value": "5.6278184782316087988333295997e-11"
+    },
+    {
+     "at": {
+      "T": "357.89473684210526",
+      "eta": "0.01",
+      "a": "2.1544346900318867e-07",
+      "b": "4.641588833612782e-08"
+     },
+     "value": "1.39996061642977128778053992999e-13"
+    },
+    {
+     "at": {
+      "T": "373.6842105263158",
+      "eta": "0.1",
+      "a": "1e-05",
+      "b": "1e-05"
+     },
+     "value": "3.64943509351266290685589350897e-16"
+    },
+    {
+     "at": {
+      "T": "389.4736842105263",
+      "eta": "0.0001",
+      "a": "1e-10",
+      "b": "1e-12"
+     },
+     "value": "0.0000000288069534825533530799217625235"
+    },
+    {
+     "at": {
+      "T": "405.2631578947368",
+      "eta": "0.001",
+      "a": "4.641588833612773e-09",
+      "b": "2.1544346900318867e-10"
+     },
+     "value": "6.66680035113590540503412490487e-11"
+    },
+    {
+     "at": {
+      "T": "421.0526315789474",
+      "eta": "0.01",
+      "a": "2.1544346900318867e-07",
+      "b": "4.641588833612782e-08"
+     },
+     "value": "1.64701248991737811641935549365e-13"
+    },
+    {
+     "at": {
+      "T": "436.8421052631579",
+      "eta": "0.1",
+      "a": "1e-05",
+      "b": "1e-05"
+     },
+     "value": "4.26624102481057810056310334293e-16"
+    },
+    {
+     "at": {
+      "T": "452.63157894736844",
+      "eta": "0.0001",
+      "a": "1e-10",
+      "b": "1e-12"
+     },
+     "value": "0.0000000334783513445890345712650319495"
+    },
+    {
+     "at": {
+      "T": "468.42105263157896",
+      "eta": "0.001",
+      "a": "4.641588833612773e-09",
+      "b": "2.1544346900318867e-10"
+     },
+     "value": "7.7057822240402029463402152229e-11"
+    },
+    {
+     "at": {
+      "T": "484.2105263157895",
+      "eta": "0.01",
+      "a": "2.1544346900318867e-07",
+      "b": "4.641588833612782e-08"
+     },
+     "value": "1.89406436340498472270634657809e-13"
+    },
+    {
+     "at": {
+      "T": "500.0",
+      "eta": "0.1",
+      "a": "1e-05",
+      "b": "1e-05"
+     },
+     "value": "4.88304695610849273913214629076e-16"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/sutherland-einstein-slip-diffusivity.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "T from 200 to 500; eta from 0.0001 to 0.1; a from 1e-10 to 1e-05; b from 1e-12 to 1e-05",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/transport/sutherland-einstein-slip-diffusivity.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "W. Sutherland, Philos. Mag. 9, 781 (1905)",
+  "A. Einstein, Ann. Phys. 17, 549 (1905)",
+  "A. B. Basset, A Treatise on Hydrodynamics, Vol. 2 (1888)"
+ ],
+ "date_modified": "2026-12-12",
+ "identifier": {
+  "id": "sutherland-einstein-slip-diffusivity",
+  "permanent_url": "https://stoodfast.com/formulas/sutherland-einstein-slip-diffusivity.html",
+  "json": "https://stoodfast.com/formulas/sutherland-einstein-slip-diffusivity.json",
+  "fingerprint": "nff1:8bffec020677e81177b5d84236a9926470da82dc847c632dfec5374574a283a7",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "6c3cd98be4b12653",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "D": {
+    "role": "output",
+    "unit": "m**2/s",
+    "ucum": "m2.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M2-PER-SEC"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "eta": {
+    "role": "input",
+    "unit": "kg/(m*s)",
+    "ucum": "kg.m-1.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M-SEC"
+   },
+   "a": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "b": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   }
+  },
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Sutherland-Einstein slip diffusivity.\" Stoodfast formula library, formula sutherland-einstein-slip-diffusivity, record version 6c3cd98be4b12653, 2026-12-12. https://stoodfast.com/formulas/sutherland-einstein-slip-diffusivity.html",
+  "bibtex": "https://stoodfast.com/formulas/sutherland-einstein-slip-diffusivity.bib",
+  "csl_json": "https://stoodfast.com/formulas/sutherland-einstein-slip-diffusivity.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "D",
+  "unit": "m**2/s",
+  "meaning": "translational diffusion coefficient"
+ }
+}

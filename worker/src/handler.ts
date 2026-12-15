@@ -36,6 +36,8 @@ export interface HandlerOptions {
   evalMaxSteps?: number;
   /** OpenAPI document served at /openapi.json. */
   openapi?: unknown;
+  /** Send plain http on to https (308). Default true. Off only for `wrangler dev`, which hands the Worker an http address. */
+  requireHttps?: boolean;
 }
 
 const CORS: Record<string, string> = {
@@ -73,7 +75,7 @@ export function serverCard(origin: string): Dict {
   return {
     name: SPEC.server.name,
     title: SPEC.server.title,
-    description: "Read-only access to the Stoodfast library of verified science and engineering formulas: search, exact forms, evaluation, accuracy status (proven, measured, exact, machine-checked, reported), audited claims and citations.",
+    description: "Read-only access to the Stoodfast library of verified science and engineering formulas: search, exact forms, evaluation, accuracy status (proven, measured, exact as written, machine-checked, reported), audited claims and citations.",
     version: SERVER_VERSION,
     websiteUrl: SPEC.server.website,
     serverInfo: serverInfo(),
@@ -192,7 +194,21 @@ export function createHandler(options: HandlerOptions = {}) {
     return json(envelope, status, { "Cache-Control": cache });
   }
 
+  // Plain http is never answered with data: it is sent on to https (308 keeps the method and the body), and every
+  // https answer tells the client to use https from then on. A local address (a developer's own machine) is exempt.
+  const local = (host: string) => host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host.endsWith(".localhost");
   return async function handle(request: Request): Promise<Response> {
+    const at = new URL(request.url);
+    if (options.requireHttps !== false && at.protocol === "http:" && !local(at.hostname)) {
+      at.protocol = "https:";
+      return new Response(null, { status: 308, headers: { Location: at.toString(), "Cache-Control": "public, max-age=3600", "Access-Control-Allow-Origin": "*" } });
+    }
+    const response = await answer(request);
+    if (at.protocol === "https:") response.headers.set("Strict-Transport-Security", "max-age=31536000");
+    return response;
+  };
+
+  async function answer(request: Request): Promise<Response> {
     let url: URL;
     try { url = new URL(request.url); } catch { return json({ error: "bad URL" }, 400); }
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: BASE_HEADERS });
@@ -235,5 +251,5 @@ export function createHandler(options: HandlerOptions = {}) {
     } catch {
       return json({ error: "internal error" }, 500);
     }
-  };
+  }
 }

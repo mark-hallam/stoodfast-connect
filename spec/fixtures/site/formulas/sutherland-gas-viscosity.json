@@ -1,0 +1,454 @@
+{
+ "id": "sutherland-gas-viscosity",
+ "title": "Sutherland viscosity law",
+ "computes": "the dynamic viscosity of a dilute gas as a function of temperature",
+ "plain": "",
+ "fields": [
+  "fluids",
+  "transport"
+ ],
+ "exact_definition": {
+  "text": "mu = mu_ref*(T/T_ref)**(3/2)*(T_ref+S)/(T+S)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/sutherland-gas-viscosity.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "U.S. Standard Atmosphere 1976, air",
+  "expression": "1.458e-6*T**(3/2)/(T + 110.4)",
+  "source": "U.S. Standard Atmosphere, 1976: beta = 1.458e-6 kg/(m*s*K**(1/2)), S = 110.4 K",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "derivation",
+   "what": "Hard spheres with a weak attraction have an effective cross section increased by the factor (1 + S/T), so the viscosity is mu_ref*(T/T_ref)**(3/2)*(T_ref + S)/(T + S)",
+   "source": "W. Sutherland, The viscosity of gases and molecular force, Phil. Mag. 36, 507 (1893)"
+  },
+  {
+   "stage": "kinetic theory",
+   "what": "The same factor is the Chapman-Enskog dilute-gas viscosity when the reduced collision integral is taken as Omega^(2,2)* = 1 + S/T",
+   "source": "S. Chapman and T. G. Cowling, The Mathematical Theory of Non-Uniform Gases, Cambridge University Press"
+  },
+  {
+   "stage": "standard air",
+   "what": "For air the constants are fixed at S = 110.4 K and beta = 1.458e-6 kg/(m*s*K**(1/2)), giving mu = beta*T**(3/2)/(T + S)",
+   "source": "U.S. Standard Atmosphere, 1976"
+  }
+ ],
+ "checked": {
+  "author": "cursor-cli (grok-4.7-medium)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "correct",
+  "reference": "W. Sutherland, The viscosity of gases and molecular force, Phil. Mag. 36, 507 (1893); U.S. Standard Atmosphere, 1976, NOAA-S/T 76-1562"
+ },
+ "published_values": [
+  {
+   "at": {
+    "T": 273.15,
+    "T_ref": 288.15,
+    "mu_ref": 1.7894e-05,
+    "S": 110.4
+   },
+   "value": 1.716e-05,
+   "tolerance": 0.001,
+   "source": "Air with the U.S. Standard Atmosphere, 1976 constants S = 110.4 K and 1.7894e-5 Pa*s at 288.15 K; the paired reference viscosity at 273.15 K is 1.716e-5 Pa*s"
+  },
+  {
+   "at": {
+    "T": 300,
+    "T_ref": 288.15,
+    "mu_ref": 1.7894e-05,
+    "S": 110.4
+   },
+   "value": 1.846e-05,
+   "tolerance": 0.001,
+   "source": "Dry air at 300 K, 1.846e-5 Pa*s, the value tabulated from the same Sutherland constants (S = 110.4 K)"
+  }
+ ],
+ "defined_for": "the dynamic viscosity of a dilute gas as a function of temperature",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "approximation of",
+   "direction": "out",
+   "to": "chapman-enskog-gas-viscosity",
+   "to_title": "Viscosity of a dilute gas from kinetic theory",
+   "kind": "formula",
+   "note": "Chapman-Enskog viscosity with the collision integral replaced by 1 + S/T"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "chapman-enskog-gas-thermal-conductivity",
+   "to_title": "Thermal conductivity of a dilute monatomic gas (Chapman-Enskog)",
+   "kind": "formula",
+   "note": "The same (1 + S/T) collision integral gives the Sutherland temperature factor for dilute-gas thermal conductivity"
+  },
+  {
+   "type": "used by",
+   "direction": "out",
+   "to": "wilke-gas-mixture-viscosity",
+   "to_title": "Viscosity of a gas mixture (Wilke rule)",
+   "kind": "formula",
+   "note": "Wilke's mixture rule takes one pure-gas viscosity, often a Sutherland value, for each component"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/sutherland-gas-viscosity.html",
+ "json": "https://stoodfast.com/formulas/sutherland-gas-viscosity.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:86b0460be33acfc2f1c413fc51fd157f763b6614a141f9ad6902d73b5ef5e7f4",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "mu_ref*(T/T_ref)^(3/2)*(S + T_ref)/((S + T))"
+   },
+   "latex": {
+    "target": "\\frac{\\mu_{ref} {\\left(\\frac{T}{T_{ref}}\\right)}^{\\frac{3}{2}} \\left(S + T_{ref}\\right)}{\\left(S + T\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>&mu;</mi><mo>=</mo><mfrac><mrow><msub><mi>&mu;</mi><mi>ref</mi></msub><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>T</mi></mrow><mrow><msub><mi>T</mi><mi>ref</mi></msub></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>S</mi><mo>+</mo><msub><mi>T</mi><mi>ref</mi></msub></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mi>S</mi><mo>+</mo><mi>T</mi></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(S, T, T_ref, mu_ref):\n    return (mu_ref * mp.power((S + T), mp.mpf(-1)) * mp.power((T * mp.power(T_ref, mp.mpf(-1))), mp.mpf(3)/2) * (S + T_ref))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      150,
+      2000
+     ]
+    },
+    "T_ref": {
+     "unit": "K",
+     "meaning": "reference temperature",
+     "range": [
+      250,
+      350
+     ]
+    },
+    "mu_ref": {
+     "unit": "kg/(m*s)",
+     "meaning": "dynamic viscosity at the reference temperature",
+     "range": [
+      5e-06,
+      4e-05
+     ]
+    },
+    "S": {
+     "unit": "K",
+     "meaning": "Sutherland temperature",
+     "range": [
+      50,
+      1100
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 5.850091558678502e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "T": "150.0",
+      "T_ref": "250.0",
+      "mu_ref": "5e-06",
+      "S": "50.0"
+     },
+     "value": "0.00000348568501158667548180101778996"
+    },
+    {
+     "at": {
+      "T": "171.9089790047512",
+      "T_ref": "283.3333333333333",
+      "mu_ref": "1e-05",
+      "S": "140.1019665327693"
+     },
+     "value": "0.00000641384655601766583408715003884"
+    },
+    {
+     "at": {
+      "T": "197.01798041637315",
+      "T_ref": "316.6666666666667",
+      "mu_ref": "2e-05",
+      "S": "392.5712205269845"
+     },
+     "value": "0.0000118066767019704859969034706652"
+    },
+    {
+     "at": {
+      "T": "225.7943990597115",
+      "T_ref": "350.0",
+      "mu_ref": "4e-05",
+      "S": "1100.0"
+     },
+     "value": "0.0000226683283273738095933351602723"
+    },
+    {
+     "at": {
+      "T": "258.773897382309",
+      "T_ref": "250.0",
+      "mu_ref": "5e-06",
+      "S": "50.0"
+     },
+     "value": "0.00000511589198819298437748118457539"
+    },
+    {
+     "at": {
+      "T": "296.57037661381986",
+      "T_ref": "283.3333333333333",
+      "mu_ref": "1e-05",
+      "S": "140.1019665327693"
+     },
+     "value": "0.0000103842831198903503731165122598"
+    },
+    {
+     "at": {
+      "T": "339.88740431157527",
+      "T_ref": "316.6666666666667",
+      "mu_ref": "2e-05",
+      "S": "392.5712205269845"
+     },
+     "value": "0.0000215346543745767225526161184985"
+    },
+    {
+     "at": {
+      "T": "389.531311011853",
+      "T_ref": "350.0",
+      "mu_ref": "4e-05",
+      "S": "1100.0"
+     },
+     "value": "0.0000457182764099140526274992426447"
+    },
+    {
+     "at": {
+      "T": "446.42619977619836",
+      "T_ref": "250.0",
+      "mu_ref": "5e-06",
+      "S": "50.0"
+     },
+     "value": "0.00000721026229301172577188164580837"
+    },
+    {
+     "at": {
+      "T": "511.63114802998217",
+      "T_ref": "283.3333333333333",
+      "mu_ref": "1e-05",
+      "S": "140.1019665327693"
+     },
+     "value": "0.0000157654448766683037239687267261"
+    },
+    {
+     "at": {
+      "T": "586.3599218990861",
+      "T_ref": "316.6666666666667",
+      "mu_ref": "2e-05",
+      "S": "392.5712205269845"
+     },
+     "value": "0.0000365100703581534066721641020235"
+    },
+    {
+     "at": {
+      "T": "672.00357001985",
+      "T_ref": "350.0",
+      "mu_ref": "4e-05",
+      "S": "1100.0"
+     },
+     "value": "0.0000870800570503066099388635979896"
+    },
+    {
+     "at": {
+      "T": "770.1563173977348",
+      "T_ref": "250.0",
+      "mu_ref": "5e-06",
+      "S": "50.0"
+     },
+     "value": "0.00000988901270463371189655375939978"
+    },
+    {
+     "at": {
+      "T": "882.6452413193566",
+      "T_ref": "283.3333333333333",
+      "mu_ref": "1e-05",
+      "S": "140.1019665327693"
+     },
+     "value": "0.0000227641546560821986246088388617"
+    },
+    {
+     "at": {
+      "T": "1011.5642817240852",
+      "T_ref": "316.6666666666667",
+      "mu_ref": "2e-05",
+      "S": "392.5712205269845"
+     },
+     "value": "0.0000576765940165063632999411193383"
+    },
+    {
+     "at": {
+      "T": "1159.3132191257462",
+      "T_ref": "350.0",
+      "mu_ref": "4e-05",
+      "S": "1100.0"
+     },
+     "value": "0.000154757129486345931856640194601"
+    },
+    {
+     "at": {
+      "T": "1328.6423456441223",
+      "T_ref": "250.0",
+      "mu_ref": "5e-06",
+      "S": "50.0"
+     },
+     "value": "0.0000133303565872076884308052553997"
+    },
+    {
+     "at": {
+      "T": "1522.7036606810566",
+      "T_ref": "283.3333333333333",
+      "mu_ref": "1e-05",
+      "S": "140.1019665327693"
+     },
+     "value": "0.0000317264993937534278763499847619"
+    },
+    {
+     "at": {
+      "T": "1745.1095442298497",
+      "T_ref": "316.6666666666667",
+      "mu_ref": "2e-05",
+      "S": "392.5712205269845"
+     },
+     "value": "0.0000858439293391071118882119507909"
+    },
+    {
+     "at": {
+      "T": "2000.0",
+      "T_ref": "350.0",
+      "mu_ref": "4e-05",
+      "S": "1100.0"
+     },
+     "value": "0.000255569619691778200143947346812"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/sutherland-gas-viscosity.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": "exact as written; approximates Viscosity of a dilute gas from kinetic theory",
+  "range": "T from 150 to 2000; T_ref from 250 to 350; mu_ref from 5e-06 to 4e-05; S from 50 to 1100",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/sutherland-gas-viscosity.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct",
+  "approximation_of": [
+   {
+    "id": "chapman-enskog-gas-viscosity",
+    "title": "Viscosity of a dilute gas from kinetic theory",
+    "relation": "approximation of",
+    "audits": [],
+    "note": "Chapman-Enskog viscosity with the collision integral replaced by 1 + S/T"
+   }
+  ],
+  "status_note": "Exact as written. This formula is itself an approximation of Viscosity of a dilute gas from kinetic theory (chapman-enskog-gas-viscosity): see formulas/chapman-enskog-gas-viscosity.json."
+ },
+ "sources": [
+  "W. Sutherland, The viscosity of gases and molecular force, Phil. Mag. 36, 507 (1893)",
+  "S. Chapman and T. G. Cowling, The Mathematical Theory of Non-Uniform Gases, Cambridge University Press",
+  "U.S. Standard Atmosphere, 1976, NOAA-S/T 76-1562"
+ ],
+ "date_modified": "2026-12-12",
+ "identifier": {
+  "id": "sutherland-gas-viscosity",
+  "permanent_url": "https://stoodfast.com/formulas/sutherland-gas-viscosity.html",
+  "json": "https://stoodfast.com/formulas/sutherland-gas-viscosity.json",
+  "fingerprint": "nff1:86b0460be33acfc2f1c413fc51fd157f763b6614a141f9ad6902d73b5ef5e7f4",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "afaec269b7c7752a",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "mu": {
+    "role": "output",
+    "unit": "kg/(m*s)",
+    "ucum": "kg.m-1.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M-SEC"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "T_ref": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "mu_ref": {
+    "role": "input",
+    "unit": "kg/(m*s)",
+    "ucum": "kg.m-1.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M-SEC"
+   },
+   "S": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Sutherland viscosity law.\" Stoodfast formula library, formula sutherland-gas-viscosity, record version afaec269b7c7752a, 2026-12-12. https://stoodfast.com/formulas/sutherland-gas-viscosity.html",
+  "bibtex": "https://stoodfast.com/formulas/sutherland-gas-viscosity.bib",
+  "csl_json": "https://stoodfast.com/formulas/sutherland-gas-viscosity.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "mu",
+  "unit": "kg/(m*s)",
+  "meaning": "dynamic viscosity"
+ }
+}

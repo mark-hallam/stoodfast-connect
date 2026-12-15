@@ -1,0 +1,554 @@
+{
+ "id": "chapman-enskog-gas-viscosity",
+ "title": "Viscosity of a dilute gas from kinetic theory",
+ "computes": "the Chapman-Enskog first-approximation shear viscosity of a dilute monatomic (or nearly spherical) gas, eta = (5/16)*sqrt(pi*m*k_B*T)/(pi*sigma^2*Omega22), where Omega22 = Omega(2,2)*(T*) is the reduced Lennard-Jones collision integral at T* = k_B*T/epsilon. Omega22 is declared as an input, read from the published Lennard-Jones tables or a correlation. It is not computed from its defining triple integral (deflection angle, then cross-section, then thermal average, with orbiting at low energy), because that integral cannot be evaluated smoothly in under a second. Omega22 = 1 is the rigid-sphere gas, where the formula reduces to the sqrt(T) law.",
+ "plain": "",
+ "fields": [
+  "transport",
+  "fluids",
+  "thermodynamics"
+ ],
+ "exact_definition": {
+  "text": "eta = 5/16*sqrt(pi*(M/N_A)*k_B*T)/(pi*sigma**2*Omega22)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/transport/chapman-enskog-gas-viscosity.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Neufeld-Janzen-Aziz correlation for Omega(2,2)* (Lennard-Jones 12-6, valid for 0.3 <= T* <= 100)",
+  "expression": "1.16145*Tstar**(-0.14874) + 0.52487*exp(-0.77320*Tstar) + 2.16178*exp(-2.43787*Tstar)",
+  "source": "P. D. Neufeld, A. R. Janzen and R. A. Aziz, J. Chem. Phys. 57, 1100 (1972); reproduced in Poling, Prausnitz & O'Connell, The Properties of Gases and Liquids, 5th ed. (2001), ch. 9",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Transport/MassTransfer.lean",
+    "theorems": [
+     "Stoodfast.Transport.MassTransfer.viscosity_hard_sphere"
+    ],
+    "kind": "limits",
+    "proved": "The hard-sphere form is the general expression at Omega22* = 1 (a substitution).",
+    "assumed": "None beyond the spec's expression.",
+    "not_proved": "The Chapman-Enskog solution of the Boltzmann equation itself (needs the linearised collision operator)."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "elementary kinetic theory",
+   "what": "the viscosity of a gas does not depend on its pressure and scales as sqrt(T) for rigid spheres (mean-free-path argument)",
+   "source": "J. C. Maxwell, Phil. Mag. 19, 19 (1860)"
+  },
+  {
+   "stage": "exact solution of the Boltzmann equation (first approximation)",
+   "what": "systematic solution giving eta = (5/16)*sqrt(pi*m*k_B*T)/(pi*sigma^2) for rigid spheres, and collision integrals for general potentials",
+   "source": "S. Chapman, Phil. Trans. R. Soc. A 216, 279 (1916); D. Enskog, dissertation, Uppsala (1917); S. Chapman and T. G. Cowling, The Mathematical Theory of Non-Uniform Gases (Cambridge, 1939)"
+  },
+  {
+   "stage": "Lennard-Jones collision integrals",
+   "what": "Omega(l,s)*(T*) tabulated for the 12-6 potential and applied to non-polar gases",
+   "source": "J. O. Hirschfelder, R. B. Bird and E. L. Spotz, J. Chem. Phys. 16, 968 (1948); Hirschfelder, Curtiss & Bird, Molecular Theory of Gases and Liquids (Wiley, 1954)"
+  },
+  {
+   "stage": "correlation",
+   "what": "a closed-form fit to the tabulated Omega(2,2)*",
+   "source": "Neufeld, Janzen & Aziz, J. Chem. Phys. 57, 1100 (1972)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "minor issues",
+  "reference": "Chapman and Cowling, The Mathematical Theory of Non-Uniform Gases, 3rd ed. (Cambridge University Press, 1970); Hirschfelder, Curtiss, and Bird, Molecular Theory of Gases and Liquids (Wiley, 1954)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "T": 100,
+    "M": 0.004,
+    "sigma": 1e-10,
+    "Omega22": 1
+   },
+   "value": 5.3386e-05,
+   "tolerance": 0.0003,
+   "source": "Bird, Stewart & Lightfoot, Transport Phenomena, 2nd ed. (Wiley, 2002), Eq. 1.4-14: mu = 2.6693e-5*sqrt(M*T)/(sigma^2*Omega_mu) in g/(cm s), with M in g/mol, T in K and sigma in Angstrom. Here M = 4 g/mol, T = 100 K, sigma = 1 Angstrom and Omega = 1, so mu = 2.6693e-5*20 g/(cm s) = 5.3386e-5 Pa s. The book's prefactor uses older constants, so the tolerance is 3e-4."
+  }
+ ],
+ "defined_for": "the Chapman-Enskog first-approximation shear viscosity of a dilute monatomic (or nearly spherical) gas, eta = (5/16)*sqrt(pi*m*k_B*T)/(pi*sigma^2*Omega22), where Omega22 = Omega(2,2)*(T*) is the reduced Lennard-Jones collision integral at T* = k_B*T/epsilon. Omega22 is declared as an input, read from the published Lennard-Jones tables or a correlation. It is not computed from its defining triple integral (deflection angle, then cross-section, then thermal average, with orbiting at low energy), because that integral cannot be evaluated smoothly in under a second. Omega22 = 1 is the rigid-sphere gas, where the formula reduces to the sqrt(T) law.",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "stokes-kirchhoff-classical-absorption",
+   "to_title": "Classical (viscous and thermal) absorption of a plane sound wave",
+   "kind": "formula",
+   "note": "supplies mu for a dilute gas"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "slip-flow-microchannel-poiseuille",
+   "to_title": "Slip-flow Poiseuille rate between parallel plates",
+   "kind": "formula",
+   "note": "mu and the mean free path lam of a dilute gas are tied together by kinetic theory (for hard spheres, lam = (mu/p)*sqrt(pi*k_B*T/(2*m)))"
+  },
+  {
+   "type": "approximation of",
+   "direction": "in",
+   "to": "sutherland-gas-viscosity",
+   "to_title": "Sutherland viscosity law",
+   "kind": "formula",
+   "note": "Chapman-Enskog viscosity with the collision integral replaced by 1 + S/T"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "lennard-jones-second-virial-coefficient",
+   "to_title": "Second virial coefficient of a Lennard-Jones gas",
+   "kind": "formula",
+   "note": "the same Lennard-Jones sigma and eps/k_B parameters; values fitted to B2 data are commonly compared with those fitted to viscosity"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "temperature-jump-gas-gap-conductance",
+   "to_title": "Heat flux across a rarefied gas gap with temperature jump",
+   "kind": "formula",
+   "note": "the mean free path lam is defined from the viscosity mu"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "chapman-enskog-gas-thermal-conductivity",
+   "to_title": "Thermal conductivity of a dilute monatomic gas (Chapman-Enskog)",
+   "kind": "formula",
+   "note": "same collision integral Omega^(2,2)*; lambda = (15/4)(k_B/m) eta, so the Eucken factor is 5/2"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "chapman-enskog-gas-diffusivity",
+   "to_title": "Chapman–Enskog binary gas diffusivity",
+   "kind": "formula",
+   "note": "the same Chapman-Enskog theory, using Omega(1,1)* in place of Omega(2,2)*"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "maxwell-boltzmann-speed-fraction",
+   "to_title": "Fraction of gas molecules faster than a given speed",
+   "kind": "formula",
+   "note": "the collision integrals are thermal averages over the Maxwell-Boltzmann distribution of relative speeds"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "lennard-jones-fcc-lattice-constant",
+   "to_title": "Lennard-Jones fcc lattice constant and cohesive energy",
+   "kind": "formula",
+   "note": "the same Lennard-Jones 12-6 potential, with parameters sigma and epsilon"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "wiedemann-franz",
+   "to_title": "Heat and electricity in metals",
+   "kind": "formula",
+   "note": "for a monatomic gas, Chapman-Enskog gives thermal conductivity = (15/4)*(k_B/m)*eta (Eucken ratio 5/2), the analogue of a fixed transport ratio"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "enskog-dense-hard-sphere-viscosity",
+   "to_title": "Viscosity of a dense hard-sphere fluid (Enskog theory with the Carnahan-Starling contact value)",
+   "kind": "formula",
+   "note": "as phi -> 0 the Enskog viscosity tends to the dilute Chapman-Enskog value eta0"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "milne-extrapolation-distance",
+   "to_title": "Milne problem extrapolation distance",
+   "kind": "formula",
+   "note": "The kinetic-theory velocity-slip and temperature-jump lengths at a wall are also extrapolation distances of about one mean free path"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "wilke-gas-mixture-viscosity",
+   "to_title": "Viscosity of a gas mixture (Wilke rule)",
+   "kind": "formula",
+   "note": "the pure-gas viscosities mu_i that the Wilke sum combines are often computed this way"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/chapman-enskog-gas-viscosity.html",
+ "json": "https://stoodfast.com/formulas/chapman-enskog-gas-viscosity.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:9e7a9dfed9733147cbc72cff7e843d469360e73290c5411e9689365f4da4b3a6",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(5/16)*sqrt(M*T*k_B/N_A)/(sqrt(pi)*Omega22*sigma^2)"
+   },
+   "latex": {
+    "target": "\\frac{5 \\sqrt{\\frac{M T k_{B}}{N_{A}}}}{16 \\sqrt{\\pi} \\mathrm{Omega22} {\\sigma}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>&eta;</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mo>&#x2062;</mo><msqrt><mfrac><mrow><mi>M</mi><mo>&#x2062;</mo><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub></mrow><mrow><msub><mi>N</mi><mi>A</mi></msub></mrow></mfrac></msqrt></mrow><mrow><mn>16</mn><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt><mo>&#x2062;</mo><mi>Omega22</mi><mo>&#x2062;</mo><msup><mi>&sigma;</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(M, N_A, Omega22, T, k_B, sigma):\n    return (mp.mpf(5)/16 * mp.power((M * T * k_B * mp.power(N_A, mp.mpf(-1))), mp.mpf(1)/2) * mp.power(mp.pi, mp.mpf(-1)/2) * mp.power(Omega22, mp.mpf(-1)) * mp.power(sigma, mp.mpf(-2)))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      50,
+      3000
+     ]
+    },
+    "M": {
+     "unit": "kg/mol",
+     "meaning": "molar mass of the gas",
+     "range": [
+      0.002,
+      0.3
+     ]
+    },
+    "sigma": {
+     "unit": "m",
+     "meaning": "Lennard-Jones collision diameter (the hard-sphere diameter when Omega22 = 1)",
+     "range": [
+      2.5e-10,
+      7e-10
+     ]
+    },
+    "Omega22": {
+     "unit": "1",
+     "meaning": "reduced collision integral Omega(2,2)*(T*) for the Lennard-Jones 12-6 potential, at T* = k_B*T/epsilon (tabulated; 1 for rigid spheres)",
+     "range": [
+      0.55,
+      2.9
+     ]
+    }
+   },
+   "constants": [
+    "k_B",
+    "N_A"
+   ],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 4.435724792386408e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "T": "50.0",
+      "M": "0.002",
+      "sigma": "2.5e-10",
+      "Omega22": "0.55"
+     },
+     "value": "0.00000776602114411736545798946713026"
+    },
+    {
+     "at": {
+      "T": "62.0235917330657",
+      "M": "0.010626585691826116",
+      "sigma": "3.9999999999999996e-10",
+      "Omega22": "1.3333333333333333"
+     },
+     "value": "0.00000321260911094380220780545393606"
+    },
+    {
+     "at": {
+      "T": "76.93851862940028",
+      "M": "0.05646216173286173",
+      "sigma": "5.5e-10",
+      "Omega22": "2.1166666666666663"
+     },
+     "value": "0.000002747983285726478701532322375"
+    },
+    {
+     "at": {
+      "T": "95.44006536033581",
+      "M": "0.3",
+      "sigma": "7e-10",
+      "Omega22": "2.9"
+     },
+     "value": "0.00000317887308275024110435912569966"
+    },
+    {
+     "at": {
+      "T": "118.3907129777315",
+      "M": "0.002",
+      "sigma": "2.5e-10",
+      "Omega22": "0.55"
+     },
+     "value": "0.0000119501232494598088670556939448"
+    },
+    {
+     "at": {
+      "T": "146.86034493434764",
+      "M": "0.010626585691826116",
+      "sigma": "3.9999999999999996e-10",
+      "Omega22": "1.3333333333333333"
+     },
+     "value": "0.00000494346771862661647638157751737"
+    },
+    {
+     "at": {
+      "T": "182.17612151970346",
+      "M": "0.05646216173286173",
+      "sigma": "5.5e-10",
+      "Omega22": "2.1166666666666663"
+     },
+     "value": "0.00000422851526444294507456961590131"
+    },
+    {
+     "at": {
+      "T": "225.98434769302906",
+      "M": "0.3",
+      "sigma": "7e-10",
+      "Omega22": "2.9"
+     },
+     "value": "0.00000489155571795357135625017374691"
+    },
+    {
+     "at": {
+      "T": "280.32721838751206",
+      "M": "0.002",
+      "sigma": "2.5e-10",
+      "Omega22": "0.55"
+     },
+     "value": "0.0000183884956050438610434428212382"
+    },
+    {
+     "at": {
+      "T": "347.73801889865996",
+      "M": "0.010626585691826116",
+      "sigma": "3.9999999999999996e-10",
+      "Omega22": "1.3333333333333333"
+     },
+     "value": "0.0000076068616632678579187030455572"
+    },
+    {
+     "at": {
+      "T": "431.35921828471146",
+      "M": "0.05646216173286173",
+      "sigma": "5.5e-10",
+      "Omega22": "2.1166666666666663"
+     },
+     "value": "0.00000650671400896094413947957932078"
+    },
+    {
+     "at": {
+      "T": "535.0889609037058",
+      "M": "0.3",
+      "sigma": "7e-10",
+      "Omega22": "2.9"
+     },
+     "value": "0.00000752698101465040786885489191717"
+    },
+    {
+     "at": {
+      "T": "663.7627850392361",
+      "M": "0.002",
+      "sigma": "2.5e-10",
+      "Omega22": "0.55"
+     },
+     "value": "0.0000282956722335062508650617269626"
+    },
+    {
+     "at": {
+      "T": "823.3790397375246",
+      "M": "0.010626585691826116",
+      "sigma": "3.9999999999999996e-10",
+      "Omega22": "1.3333333333333333"
+     },
+     "value": "0.0000117052133558120999847070912327"
+    },
+    {
+     "at": {
+      "T": "1021.3785080448772",
+      "M": "0.05646216173286173",
+      "sigma": "5.5e-10",
+      "Omega22": "2.1166666666666663"
+     },
+     "value": "0.0000100123387398924242435312840134"
+    },
+    {
+     "at": {
+      "T": "1266.9912717580646",
+      "M": "0.3",
+      "sigma": "7e-10",
+      "Omega22": "2.9"
+     },
+     "value": "0.0000115822953803764539474655230059"
+    },
+    {
+     "at": {
+      "T": "1571.666987377598",
+      "M": "0.002",
+      "sigma": "2.5e-10",
+      "Omega22": "0.55"
+     },
+     "value": "0.0000435405421053805042574635752873"
+    },
+    {
+     "at": {
+      "T": "1949.6086313089095",
+      "M": "0.010626585691826116",
+      "sigma": "3.9999999999999996e-10",
+      "Omega22": "1.3333333333333333"
+     },
+     "value": "0.0000180116355167450875187436435096"
+    },
+    {
+     "at": {
+      "T": "2418.4345957512965",
+      "M": "0.05646216173286173",
+      "sigma": "5.5e-10",
+      "Omega22": "2.1166666666666663"
+     },
+     "value": "0.0000154066902132615985335292931915"
+    },
+    {
+     "at": {
+      "T": "3000.0",
+      "M": "0.3",
+      "sigma": "7e-10",
+      "Omega22": "2.9"
+     },
+     "value": "0.0000178224929778862114287176529231"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/chapman-enskog-gas-viscosity.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "T from 50 to 3000; M from 0.002 to 0.3; sigma from 2.5e-10 to 7e-10; Omega22 from 0.55 to 2.9",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/transport/chapman-enskog-gas-viscosity.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "S. Chapman and T. G. Cowling, The Mathematical Theory of Non-Uniform Gases, 3rd ed. (Cambridge University Press, 1970)",
+  "J. O. Hirschfelder, C. F. Curtiss and R. B. Bird, Molecular Theory of Gases and Liquids (Wiley, 1954)",
+  "R. B. Bird, W. E. Stewart and E. N. Lightfoot, Transport Phenomena, 2nd ed. (Wiley, 2002), section 1.4",
+  "P. D. Neufeld, A. R. Janzen and R. A. Aziz, J. Chem. Phys. 57, 1100 (1972)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "chapman-enskog-gas-viscosity",
+  "permanent_url": "https://stoodfast.com/formulas/chapman-enskog-gas-viscosity.html",
+  "json": "https://stoodfast.com/formulas/chapman-enskog-gas-viscosity.json",
+  "fingerprint": "nff1:9e7a9dfed9733147cbc72cff7e843d469360e73290c5411e9689365f4da4b3a6",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "31905d4169ed1fc6",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "eta": {
+    "role": "output",
+    "unit": "kg/(m*s)",
+    "ucum": "kg.m-1.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M-SEC"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "M": {
+    "role": "input",
+    "unit": "kg/mol",
+    "ucum": "kg.mol-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-MOL"
+   },
+   "sigma": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "Omega22": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   },
+   "N_A": {
+    "name": "Avogadro constant",
+    "codata_name": "Avogadro constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?na",
+    "wikidata": "http://www.wikidata.org/entity/Q6203",
+    "wikipedia": "https://en.wikipedia.org/wiki/Avogadro_constant"
+   }
+  },
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Viscosity of a dilute gas from kinetic theory.\" Stoodfast formula library, formula chapman-enskog-gas-viscosity, record version 31905d4169ed1fc6, 2026-12-10. https://stoodfast.com/formulas/chapman-enskog-gas-viscosity.html",
+  "bibtex": "https://stoodfast.com/formulas/chapman-enskog-gas-viscosity.bib",
+  "csl_json": "https://stoodfast.com/formulas/chapman-enskog-gas-viscosity.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "eta",
+  "unit": "kg/(m*s)",
+  "meaning": "dynamic (shear) viscosity of the dilute gas"
+ }
+}

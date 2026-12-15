@@ -39,7 +39,7 @@ export function createClient(options: LibraryOptions = {}) {
     /** One formula record (a compact summary, or the whole record with detail: "full"). */
     get: (id: string, options: { detail?: "summary" | "full"; forms?: ("text" | "latex" | "mathml" | "python")[] } = {}) =>
       lib.call("get_formula", { id, ...options }) as Promise<OkEnvelope>,
-    /** Status (proven, measured, exact, machine-checked, reported), value, range and evidence. */
+    /** Status (proven, measured, exact as written, machine-checked, reported), value, range and evidence. */
     accuracy: (id: string) => lib.call("get_accuracy", { id }) as Promise<OkEnvelope<Accuracy>>,
     /** BibTeX, plain text and CSL-JSON, with licence and attribution. */
     cite: (id: string, style: "all" | "bibtex" | "plain" | "csl" = "all") => lib.call("cite_formula", { id, style }) as Promise<OkEnvelope>,

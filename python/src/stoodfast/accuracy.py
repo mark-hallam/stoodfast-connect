@@ -42,6 +42,16 @@ def normalise_status(text) -> Optional[str]:
     return None
 
 
+EXACT_AS_WRITTEN = "exact as written"
+
+
+def as_written(text):
+    """The one place the bare word is replaced: an accuracy text that says only "exact" reads "exact as written".
+    The site is moving to that wording; until every copy of it has, the connector says it for the site. Any other
+    text is returned unchanged."""
+    return EXACT_AS_WRITTEN if isinstance(text, str) and text.strip().lower() == "exact" else text
+
+
 def _pct(x) -> Optional[str]:
     if not isinstance(x, (int, float)) or isinstance(x, bool):
         return None
@@ -126,13 +136,13 @@ def accuracy_of(record: dict, catalog_entry: Optional[dict] = None) -> dict:
         elif (record.get("pure") or {}).get("exact_definition") or (record.get("exact_definition") or {}).get("closed_form_exists"):
             status = "exact"
             kind = "exact closed form" if (record.get("exact_definition") or {}).get("closed_form_exists") else "exact definition only"
-            text = "exact"
+            text = EXACT_AS_WRITTEN
     if not status:
         status, basis = "unknown", "nothing on record"
     if status in ("reported", "machine-checked", "proven-in-part", "checked") or (status == "exact" and basis != "record accuracy object"):
         value = None                       # the record's own object may state 0 for exact; nothing else may state a figure
     if status == "exact":
-        text = text or "exact"
+        text = as_written(text) or EXACT_AS_WRITTEN
     if value is not None and not text:
         text = ("<= " if status == "proven" else "") + (_pct(value) or "")
 
@@ -209,6 +219,16 @@ def accuracy_of(record: dict, catalog_entry: Optional[dict] = None) -> dict:
     out["evidence_url"] = evidence[0]["url"] if evidence else None
     # A statement of mathematics or statistics (a record with a kind): the site's own status wording and the
     # referee's summary are passed on as written; there is no error figure.
+    # What the site says beside the status: a sentence to show wherever the status is shown, and the formulas this
+    # one approximates (with the audits that say by how much). An "exact" record that approximates another is exact
+    # only within its own model, so the note always goes with the word.
+    if site and isinstance(site.get("status_note"), str) and site["status_note"].strip():
+        out["status_note"] = site["status_note"].strip()
+    if site and isinstance(site.get("approximation_of"), list):
+        of = [{k: x[k] for k in ("id", "title", "relation", "audits", "note") if x.get(k) not in (None, "", [])}
+              for x in site["approximation_of"] if isinstance(x, dict) and isinstance(x.get("id"), str)]
+        if of:
+            out["approximation_of"] = of
     statement = record.get("status") if isinstance(record.get("status"), dict) and isinstance(record.get("kind"), str) else None
     if statement is not None:
         out["statement"] = {"kind": record["kind"], "site_status": (site or {}).get("status"),
@@ -225,6 +245,10 @@ def accuracy_of(record: dict, catalog_entry: Optional[dict] = None) -> dict:
 
 def _quote(a: dict) -> str:
     """A sentence an agent can repeat without changing the meaning."""
+    if a.get("status_note") and not a.get("statement"):
+        # the site's own line for the figure, then its sentence: never the bare status word
+        line = a.get("value_text") or _quote({k: v for k, v in a.items() if k != "status_note"})
+        return f"{line}. {a['status_note']}"
     s, text = a["status"], a.get("value_text")
     statement = a.get("statement")
     if statement:                                    # quote the referee's summary as written
@@ -248,9 +272,10 @@ def _quote(a: dict) -> str:
         return f"measured: {text}" if text else "measured"
     if s == "exact":
         if str(a.get("kind") or "").startswith("exact definition"):
-            return ("exact definition only: exact within the stated model; no approximate formula with an error "
-                    "figure is on record")
-        return "exact within the stated model (no approximation error; says nothing about the model's fit to nature)"
+            return ("exact as written: the exact definition only, with no approximation error inside its own stated model; "
+                    "no approximate formula with an error figure is on record")
+        return ("exact as written (no approximation error inside the entry's own stated model; says nothing about how well "
+                "the model matches nature or another entry)")
     if s == "machine-checked":
         return str(a.get("kind") or "machine-checked by Stoodfast") + " (a lab's result whose formal proof Stoodfast compiled)"
     if s == "reported":
@@ -259,5 +284,9 @@ def _quote(a: dict) -> str:
 
 
 def brief(a: dict) -> dict:
-    return {"status": a["status"], "status_label": a["status_label"], "value": a.get("value"),
-            "value_text": a.get("value_text"), "quote": a["quote"]}
+    out = {"status": a["status"], "status_label": a["status_label"], "value": a.get("value"),
+           "value_text": a.get("value_text"), "quote": a["quote"]}
+    for k in ("status_note", "approximation_of"):
+        if a.get(k):
+            out[k] = a[k]
+    return out

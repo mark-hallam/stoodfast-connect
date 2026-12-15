@@ -1,0 +1,487 @@
+{
+ "id": "marko-siggia-wormlike-chain-force",
+ "title": "Marko-Siggia wormlike-chain force",
+ "computes": "the tensile force, in the Marko-Siggia interpolation, that holds a long inextensible wormlike chain (contour length much larger than the persistence length) at a given end-to-end fraction of its contour length",
+ "plain": "",
+ "fields": [
+  "biophysics",
+  "mechanics"
+ ],
+ "exact_definition": {
+  "text": "F = (k_B*T/lp)*(1/(4*(1-z)**2) - 1/4 + z)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/marko-siggia-wormlike-chain-force.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Marko-Siggia interpolation",
+  "expression": "(k_B*T/lp)*(1/(4*(1-z)**2) - 1/4 + z)",
+  "source": "J. F. Marko and E. D. Siggia, Macromolecules 28, 8759 (1995)",
+  "note": "audited by proof: see audited_everyday_formulas"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "chain model",
+   "what": "inextensible wormlike chain with bending energy (lp/2)|dt/ds|^2 and tangent correlation exp(-s/lp)",
+   "source": "O. Kratky and G. Porod, Recl. Trav. Chim. Pays-Bas 68, 1106 (1949)"
+  },
+  {
+   "stage": "exact force law",
+   "what": "for a long chain the fractional extension is z = d(mu)/d(alpha), where alpha = F*lp/(k_B*T) and mu is the largest eigenvalue of (1/2)*nabla^2 + alpha*cos(theta) on the unit sphere; no elementary closed form",
+   "source": "J. F. Marko and E. D. Siggia, Macromolecules 28, 8759 (1995)"
+  },
+  {
+   "stage": "strong stretching",
+   "what": "1 - z = (1/2)*(k_B*T/(F*lp))**(1/2), so F = k_B*T/(4*lp*(1-z)**2)",
+   "source": "T. Odijk, Macromolecules 28, 7016 (1995)"
+  },
+  {
+   "stage": "interpolation",
+   "what": "the algebraic bridge 1/(4*(1-z)**2) - 1/4 + z matches that strong-stretching law and the long-chain Gaussian law F = 3*k_B*T*z/(2*lp) that follows from <R^2> = 2*lp*L",
+   "source": "C. Bustamante, J. F. Marko, E. D. Siggia and S. Smith, Science 265, 1599 (1994); J. F. Marko and E. D. Siggia, Macromolecules 28, 8759 (1995)"
+  }
+ ],
+ "checked": {
+  "author": "cursor-cli (grok-4.7-medium)",
+  "reviewer": "claude-cli (claude-fable-5-2)",
+  "review": "minor issues",
+  "reference": "J. F. Marko and E. D. Siggia, 'Stretching DNA', Macromolecules 28, 8759 (1995), eq. 7: F*lp/(k_B*T) = z + 1/(4*(1-z)**2) - 1/4; first used in C. Bustamante, J. F. Marko, E. D. Siggia and S. Smith, Science 265, 1599 (1994). Accuracy against the exact solution: C. Bouchiat et al., Biophys. J. 76, 409 (1999)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "z": 0.5,
+    "lp": 1,
+    "T": 1
+   },
+   "value": 1.72581125e-23,
+   "tolerance": 1e-08,
+   "source": "to trace"
+  }
+ ],
+ "defined_for": "the tensile force, in the Marko-Siggia interpolation, that holds a long inextensible wormlike chain (contour length much larger than the persistence length) at a given end-to-end fraction of its contour length",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "kratky-porod-end-to-end-distance",
+   "to_title": "Mean-square end-to-end distance of a worm-like chain",
+   "kind": "formula",
+   "note": "long-chain <R^2> = 2*lp*L fixes the linear modulus 3*k_B*T/(2*lp)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "freely-jointed-chain-extension",
+   "to_title": "Force to extend a freely jointed polymer chain",
+   "kind": "formula",
+   "note": "entropic force-extension of a flexible chain; a Kuhn length of 2*lp matches the low-force modulus, while the high-force divergence is 1/(1-z) rather than 1/(1-z)**2"
+  },
+  {
+   "type": "same model",
+   "direction": "out",
+   "to": "benoit-doty-wormlike-radius-of-gyration",
+   "to_title": "Radius of gyration of a worm-like chain",
+   "kind": "formula",
+   "note": "size of the same wormlike chain at zero force"
+  },
+  {
+   "type": "combined with",
+   "direction": "out",
+   "to": "odijk-skolnick-fixman-persistence-length",
+   "to_title": "Electrostatic persistence length of a charged chain (Odijk–Skolnick–Fixman)",
+   "kind": "formula",
+   "note": "for a charged chain the persistence length in this force law is the bare length plus the Odijk-Skolnick-Fixman electrostatic length"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.html",
+ "json": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:589650bbb0af30efd39eb925d4e23951659cef1ea8812d083f62c70f3c5b7672",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "T*k_B*(z + (1/4)/(1 - z)^2 - (1/4))/lp"
+   },
+   "latex": {
+    "target": "\\frac{T k_{B} \\left(z + \\frac{1}{4 {\\left(1 - z\\right)}^{2}} - \\frac{1}{4}\\right)}{\\mathrm{lp}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>z</mi><mo>+</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mi>z</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mi>lp</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, k_B, lp, z):\n    return (T * k_B * (mp.mpf(-1)/4 + z + (mp.mpf(1)/4 * mp.power((mp.mpf(1) + (mp.mpf(-1) * z)), mp.mpf(-2)))) * mp.power(lp, mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "z": {
+     "unit": "1",
+     "meaning": "end-to-end distance as a fraction of contour length",
+     "range": [
+      0.05,
+      0.9
+     ]
+    },
+    "lp": {
+     "unit": "m",
+     "meaning": "persistence length",
+     "range": [
+      5e-10,
+      2e-05
+     ]
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      273,
+      373
+     ]
+    }
+   },
+   "constants": [
+    "k_B"
+   ],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.468962922731059e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "z": "0.05",
+      "lp": "5e-10",
+      "T": "273.0"
+     },
+     "value": "5.80515098094182822454307525494e-13"
+    },
+    {
+     "at": {
+      "z": "0.09473684210526316",
+      "lp": "1.7099759466766982e-08",
+      "T": "306.3333333333333"
+     },
+     "value": "3.7051046737867140404962812998e-14"
+    },
+    {
+     "at": {
+      "z": "0.1394736842105263",
+      "lp": "5.848035476425741e-07",
+      "T": "339.6666666666667"
+     },
+     "value": "1.82098674623770921248526957437e-15"
+    },
+    {
+     "at": {
+      "z": "0.1842105263157895",
+      "lp": "2e-05",
+      "T": "373.0"
+     },
+     "value": "7.97864024904636091322978798178e-17"
+    },
+    {
+     "at": {
+      "z": "0.22894736842105262",
+      "lp": "5e-10",
+      "T": "273.0"
+     },
+     "value": "3.01121499883198556015617972409e-12"
+    },
+    {
+     "at": {
+      "z": "0.2736842105263158",
+      "lp": "1.7099759466766982e-08",
+      "T": "306.3333333333333"
+     },
+     "value": "1.23071174972607087510582262611e-13"
+    },
+    {
+     "at": {
+      "z": "0.31842105263157894",
+      "lp": "5.848035476425741e-07",
+      "T": "339.6666666666667"
+     },
+     "value": "4.86420348851071875097124788059e-15"
+    },
+    {
+     "at": {
+      "z": "0.36315789473684207",
+      "lp": "2e-05",
+      "T": "373.0"
+     },
+     "value": "1.87859677978374582494315152199e-16"
+    },
+    {
+     "at": {
+      "z": "0.40789473684210525",
+      "lp": "5e-10",
+      "T": "273.0"
+     },
+     "value": "6.56575517528109098378858834329e-12"
+    },
+    {
+     "at": {
+      "z": "0.45263157894736844",
+      "lp": "1.7099759466766982e-08",
+      "T": "306.3333333333333"
+     },
+     "value": "2.56498327294283918270425783042e-13"
+    },
+    {
+     "at": {
+      "z": "0.49736842105263157",
+      "lp": "5.848035476425741e-07",
+      "T": "339.6666666666667"
+     },
+     "value": "9.91903562917757942931047792424e-15"
+    },
+    {
+     "at": {
+      "z": "0.5421052631578948",
+      "lp": "2e-05",
+      "T": "373.0"
+     },
+     "value": "3.82237426188146769512894531507e-16"
+    },
+    {
+     "at": {
+      "z": "0.5868421052631579",
+      "lp": "5e-10",
+      "T": "273.0"
+     },
+     "value": "1.35796064440699953074786548625e-11"
+    },
+    {
+     "at": {
+      "z": "0.6315789473684211",
+      "lp": "1.7099759466766982e-08",
+      "T": "306.3333333333333"
+     },
+     "value": "5.49931000652665588410443383399e-13"
+    },
+    {
+     "at": {
+      "z": "0.6763157894736842",
+      "lp": "5.848035476425741e-07",
+      "T": "339.6666666666667"
+     },
+     "value": "2.25534411693833835840413586875e-14"
+    },
+    {
+     "at": {
+      "z": "0.7210526315789474",
+      "lp": "2e-05",
+      "T": "373.0"
+     },
+     "value": "9.4858147973147735300035736111e-16"
+    },
+    {
+     "at": {
+      "z": "0.7657894736842106",
+      "lp": "5e-10",
+      "T": "273.0"
+     },
+     "value": "3.82442393773602074724533064798e-11"
+    },
+    {
+     "at": {
+      "z": "0.8105263157894738",
+      "lp": "1.7099759466766982e-08",
+      "T": "306.3333333333333"
+     },
+     "value": "1.86102146815019342993050990792e-12"
+    },
+    {
+     "at": {
+      "z": "0.855263157894737",
+      "lp": "5.848035476425741e-07",
+      "T": "339.6666666666667"
+     },
+     "value": "1.00552812608575114550609618952e-13"
+    },
+    {
+     "at": {
+      "z": "0.9",
+      "lp": "2e-05",
+      "T": "373.0"
+     },
+     "value": "6.60464513752500232416210309697e-15"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/marko-siggia-wormlike-chain-force.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": "<= 16.67% against the exact answer of its audit (proven by audit); exact as written",
+  "range": "z from 0.05 to 0.9; lp from 5e-10 to 2e-05; T from 273 to 373",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/marko-siggia-wormlike-chain-force.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues",
+  "status_note": "Exact as written. This formula is audited against the exact answer named in its audit; the audit proves its error is at most 16.67% for force 0-100 kT/Lp (claims/wlc-marko-siggia)."
+ },
+ "audited_everyday_formulas": [
+  {
+   "claim_id": "wlc-marko-siggia",
+   "name": "Marko-Siggia DNA stretching",
+   "kind": "proven error bound",
+   "relation": "this formula itself, audited against the exact worm-like chain model",
+   "formula": "f Lp/kT = 1/(4 (1 - x)^2) - 1/4 + x",
+   "citation": "J. F. Marko and E. D. Siggia, Macromolecules 28, 8759 (1995)",
+   "range": "force 0-100 kT/Lp",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.1667,
+    "unit": "relative fraction",
+    "percent_text": "<= 16.67%",
+    "error_kind": "relative",
+    "range": "force 0-100 kT/Lp",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+   },
+   "error_at_least": 0.16659509489361812,
+   "worst_point": {
+    "f_kT_per_Lp": 1.380114689891789,
+    "x": 0.5612636224069606
+   },
+   "claim_quoted": "accurate to 17% at its worst (Flyvbjerg; Petrosyan); also quoted as about 15% (Wikipedia)",
+   "verdict": "too optimistic (one claim or reading; another holds)",
+   "json": "https://stoodfast.com/claims/wlc-marko-siggia.json",
+   "page": "https://stoodfast.com/claims/wlc-marko-siggia.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+  }
+ ],
+ "audits_of_this_formula": [
+  {
+   "claim_id": "wlc-marko-siggia",
+   "name": "Marko-Siggia DNA stretching",
+   "kind": "proven error bound",
+   "relation": "this formula itself, audited against the exact worm-like chain model",
+   "formula": "f Lp/kT = 1/(4 (1 - x)^2) - 1/4 + x",
+   "citation": "J. F. Marko and E. D. Siggia, Macromolecules 28, 8759 (1995)",
+   "range": "force 0-100 kT/Lp",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.1667,
+    "unit": "relative fraction",
+    "percent_text": "<= 16.67%",
+    "error_kind": "relative",
+    "range": "force 0-100 kT/Lp",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+   },
+   "error_at_least": 0.16659509489361812,
+   "worst_point": {
+    "f_kT_per_Lp": 1.380114689891789,
+    "x": 0.5612636224069606
+   },
+   "claim_quoted": "accurate to 17% at its worst (Flyvbjerg; Petrosyan); also quoted as about 15% (Wikipedia)",
+   "verdict": "too optimistic (one claim or reading; another holds)",
+   "json": "https://stoodfast.com/claims/wlc-marko-siggia.json",
+   "page": "https://stoodfast.com/claims/wlc-marko-siggia.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
+  }
+ ],
+ "sources": [
+  "O. Kratky and G. Porod, Recl. Trav. Chim. Pays-Bas 68, 1106 (1949)",
+  "C. Bustamante, J. F. Marko, E. D. Siggia and S. Smith, Science 265, 1599 (1994)",
+  "J. F. Marko and E. D. Siggia, Macromolecules 28, 8759 (1995)",
+  "T. Odijk, Macromolecules 28, 7016 (1995)"
+ ],
+ "date_modified": "2026-12-14",
+ "identifier": {
+  "id": "marko-siggia-wormlike-chain-force",
+  "permanent_url": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.html",
+  "json": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.json",
+  "fingerprint": "nff1:589650bbb0af30efd39eb925d4e23951659cef1ea8812d083f62c70f3c5b7672",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "5f40d9ebdda3c84e",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "F": {
+    "role": "output",
+    "unit": "kg*m/s**2",
+    "ucum": "kg.m.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/N"
+   },
+   "z": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "lp": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   }
+  },
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Marko-Siggia wormlike-chain force.\" Stoodfast formula library, formula marko-siggia-wormlike-chain-force, record version 5f40d9ebdda3c84e, 2026-12-14. https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.html",
+  "bibtex": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.bib",
+  "csl_json": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "F",
+  "unit": "kg*m/s**2",
+  "meaning": "tensile force"
+ }
+}

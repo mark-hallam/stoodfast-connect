@@ -1,0 +1,613 @@
+{
+ "id": "biot-fast-p-wave-velocity",
+ "title": "Biot fast compressional wave velocity",
+ "computes": "the phase velocity of Biot's fast compressional wave in a fluid-saturated porous solid against angular frequency, from Biot's dispersion relation in the H, C, M notation with constant Darcy friction b = eta/k (Biot's low-frequency-range theory, without the high-frequency viscodynamic correction F(kappa))",
+ "plain": "",
+ "fields": [
+  "geophysics",
+  "acoustics"
+ ],
+ "exact_definition": {
+  "text": "V = sqrt(4*(H*M-C**2)/(sqrt((H*m+M*rho-2*C*rho_f-sqrt((sqrt(((H*m+M*rho-2*C*rho_f)**2-(b/w*H)**2-4*(H*M-C**2)*(rho*m-rho_f**2))**2+(2*b/w*(H*(H*m+M*rho-2*C*rho_f)-2*(H*M-C**2)*rho))**2)+(H*m+M*rho-2*C*rho_f)**2-(b/w*H)**2-4*(H*M-C**2)*(rho*m-rho_f**2))/2))**2+(b/w)**2*(H-(H*(H*m+M*rho-2*C*rho_f)-2*(H*M-C**2)*rho)/sqrt((sqrt(((H*m+M*rho-2*C*rho_f)**2-(b/w*H)**2-4*(H*M-C**2)*(rho*m-rho_f**2))**2+(2*b/w*(H*(H*m+M*rho-2*C*rho_f)-2*(H*M-C**2)*rho))**2)+(H*m+M*rho-2*C*rho_f)**2-(b/w*H)**2-4*(H*M-C**2)*(rho*m-rho_f**2))/2))**2)+H*m+M*rho-2*C*rho_f-sqrt((sqrt(((H*m+M*rho-2*C*rho_f)**2-(b/w*H)**2-4*(H*M-C**2)*(rho*m-rho_f**2))**2+(2*b/w*(H*(H*m+M*rho-2*C*rho_f)-2*(H*M-C**2)*rho))**2)+(H*m+M*rho-2*C*rho_f)**2-(b/w*H)**2-4*(H*M-C**2)*(rho*m-rho_f**2))/2)))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/geophysics/biot-fast-p-wave-velocity.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Gassmann low-frequency velocity",
+  "expression": "sqrt(H/rho)",
+  "source": "F. Gassmann, Vierteljahrsschr. Naturforsch. Ges. Zurich 96, 1 (1951)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "static limit",
+   "what": "Gassmann's fluid-substituted moduli",
+   "source": "Gassmann, 1951"
+  },
+  {
+   "stage": "exact derivation",
+   "what": "Biot's coupled solid-fluid wave equations and the fast and slow P waves, low-frequency range with Darcy friction",
+   "source": "M. A. Biot, J. Acoust. Soc. Am. 28, 168 (1956)"
+  },
+  {
+   "stage": "extension",
+   "what": "higher-frequency range with the viscodynamic correction F(kappa)",
+   "source": "M. A. Biot, J. Acoust. Soc. Am. 28, 179 (1956)"
+  },
+  {
+   "stage": "notation",
+   "what": "the H, C, M, m formulation used here",
+   "source": "M. A. Biot, J. Appl. Phys. 33, 1482 (1962)"
+  },
+  {
+   "stage": "confirmation",
+   "what": "observation of the slow compressional wave",
+   "source": "T. J. Plona, Appl. Phys. Lett. 36, 259 (1980)"
+  },
+  {
+   "stage": "refinement",
+   "what": "dynamic permeability and tortuosity",
+   "source": "D. L. Johnson, J. Koplik and R. Dashen, J. Fluid Mech. 176, 379 (1987)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "Biot, J. Acoust. Soc. Am. 28, 168 (1956): low-frequency dilatational waves with Darcy friction b=η/k. In the H, C, M, m form (Biot, J. Appl. Phys. 33, 1482 (1962); w=φ(U−u)), (HM−C²)q² − [P + i H b/ω] q + [R + i ρ b/ω] = 0 with q=k²/ω², P=Hm+Mρ−2Cρ_f, R=ρm−ρ_f². Fast wave is the smaller-wavenumber root; phase velocity ω/Re(k). Low-frequency limit √(H/ρ) (Gassmann, Vierteljahrsschr. Naturforsch. Ges. Zürich 96, 1 (1951)); inviscid limit √([P+√(P²−4(HM−C²)R)]/(2R)). Equality H/ρ=C/ρ_f kills relative motion, so V=√(H/ρ) with no attenuation at every frequency."
+ },
+ "published_values": [
+  {
+   "at": {
+    "H": 25000000000.0,
+    "C": 10000000000.0,
+    "M": 12000000000.0,
+    "rho": 2500,
+    "rho_f": 1000,
+    "m": 5000,
+    "b": 1000000000.0,
+    "w": 100000.0
+   },
+   "value": 3162.2776601683795,
+   "tolerance": 1e-08,
+   "source": "Biot 1956a, dynamic compatibility: when H/rho = C/rho_f there is no relative fluid motion, so the fast wave is free of dispersion and attenuation and travels at sqrt(H/rho) = sqrt(1e7) m/s at every frequency"
+  }
+ ],
+ "defined_for": "the phase velocity of Biot's fast compressional wave in a fluid-saturated porous solid against angular frequency, from Biot's dispersion relation in the H, C, M notation with constant Darcy friction b = eta/k (Biot's low-frequency-range theory, without the high-frequency viscodynamic correction F(kappa))",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "gassmann-fluid-substitution",
+   "to_title": "Bulk modulus of a fluid-saturated rock (Gassmann)",
+   "kind": "formula",
+   "note": "at low frequency V tends to sqrt(H/rho), where H is Gassmann's saturated P modulus"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "constant-q-velocity-dispersion",
+   "to_title": "Phase velocity against frequency in a constant-Q medium",
+   "kind": "formula",
+   "note": "velocity dispersion with attenuation, from a mechanism rather than a constant-Q model"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "wood-bubbly-liquid-sound-speed",
+   "to_title": "Sound speed in a bubbly liquid (Wood's equation)",
+   "kind": "formula",
+   "note": "a two-phase sound speed in the suspension limit with no frame"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "hertz-mindlin-effective-moduli",
+   "to_title": "Hertz-Mindlin moduli of a random sphere pack",
+   "kind": "formula",
+   "note": "a source of the dry-frame moduli inside H"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "gardner-density-velocity",
+   "to_title": "Gardner density-velocity relation",
+   "kind": "formula",
+   "note": "both connect bulk density and compressional velocity; Biot's fast wave is mechanistic, Gardner is an empirical power law"
+  },
+  {
+   "type": "alternative",
+   "direction": "in",
+   "to": "wyllie-time-average-porosity",
+   "to_title": "Wyllie time-average porosity from sonic slowness",
+   "kind": "formula",
+   "note": "Poroelastic theory for the compressional velocity of a saturated porous rock."
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/biot-fast-p-wave-velocity.html",
+ "json": "https://stoodfast.com/formulas/biot-fast-p-wave-velocity.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:0a31431e10ebabc38a5aa5f0658e09254de32ca0d6a4420e0f72c3aecfe8e25b",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "2*sqrt((H*M - C^2)/((sqrt((H*m + M*rho - (1/2)*sqrt(sqrt(((H*m + M*rho - 2*C*rho_f)^2 - H^2*b^2/w^2 - 4*(H*M - C^2)*(m*rho - rho_f^2))^2 + 4*(H*(H*m + M*rho - 2*C*rho_f) - 2*rho*(H*M - C^2))^2*b^2/w^2) + (H*m + M*rho - 2*C*rho_f)^2 - H^2*b^2/w^2 - 4*(H*M - C^2)*(m*rho - rho_f^2))*sqrt(2) - 2*C*rho_f)^2 + (H - (H*(H*m + M*rho - 2*C*rho_f) - 2*rho*(H*M - C^2))*sqrt(2)/sqrt(sqrt(((H*m + M*rho - 2*C*rho_f)^2 - H^2*b^2/w^2 - 4*(H*M - C^2)*(m*rho - rho_f^2))^2 + 4*(H*(H*m + M*rho - 2*C*rho_f) - 2*rho*(H*M - C^2))^2*b^2/w^2) + (H*m + M*rho - 2*C*rho_f)^2 - H^2*b^2/w^2 - 4*(H*M - C^2)*(m*rho - rho_f^2)))^2*b^2/w^2) + H*m + M*rho - (1/2)*sqrt(sqrt(((H*m + M*rho - 2*C*rho_f)^2 - H^2*b^2/w^2 - 4*(H*M - C^2)*(m*rho - rho_f^2))^2 + 4*(H*(H*m + M*rho - 2*C*rho_f) - 2*rho*(H*M - C^2))^2*b^2/w^2) + (H*m + M*rho - 2*C*rho_f)^2 - H^2*b^2/w^2 - 4*(H*M - C^2)*(m*rho - rho_f^2))*sqrt(2) - 2*C*rho_f)))"
+   },
+   "latex": {
+    "target": "2 \\sqrt{\\frac{\\left(H M - {C}^{2}\\right)}{\\left(\\sqrt{{\\left(H m + M \\rho - \\frac{\\sqrt{\\sqrt{{\\left({\\left(H m + M \\rho - 2 C \\rho_{f}\\right)}^{2} - \\frac{{H}^{2} {b}^{2}}{{w}^{2}} - 4 \\left(H M - {C}^{2}\\right) \\left(m \\rho - {\\rho_{f}}^{2}\\right)\\right)}^{2} + \\frac{4 {\\left(H \\left(H m + M \\rho - 2 C \\rho_{f}\\right) - 2 \\rho \\left(H M - {C}^{2}\\right)\\right)}^{2} {b}^{2}}{{w}^{2}}} + {\\left(H m + M \\rho - 2 C \\rho_{f}\\right)}^{2} - \\frac{{H}^{2} {b}^{2}}{{w}^{2}} - 4 \\left(H M - {C}^{2}\\right) \\left(m \\rho - {\\rho_{f}}^{2}\\right)} \\sqrt{2}}{2} - 2 C \\rho_{f}\\right)}^{2} + \\frac{{\\left(H - \\frac{\\left(H \\left(H m + M \\rho - 2 C \\rho_{f}\\right) - 2 \\rho \\left(H M - {C}^{2}\\right)\\right) \\sqrt{2}}{\\sqrt{\\sqrt{{\\left({\\left(H m + M \\rho - 2 C \\rho_{f}\\right)}^{2} - \\frac{{H}^{2} {b}^{2}}{{w}^{2}} - 4 \\left(H M - {C}^{2}\\right) \\left(m \\rho - {\\rho_{f}}^{2}\\right)\\right)}^{2} + \\frac{4 {\\left(H \\left(H m + M \\rho - 2 C \\rho_{f}\\right) - 2 \\rho \\left(H M - {C}^{2}\\right)\\right)}^{2} {b}^{2}}{{w}^{2}}} + {\\left(H m + M \\rho - 2 C \\rho_{f}\\right)}^{2} - \\frac{{H}^{2} {b}^{2}}{{w}^{2}} - 4 \\left(H M - {C}^{2}\\right) \\left(m \\rho - {\\rho_{f}}^{2}\\right)}}\\right)}^{2} {b}^{2}}{{w}^{2}}} + H m + M \\rho - \\frac{\\sqrt{\\sqrt{{\\left({\\left(H m + M \\rho - 2 C \\rho_{f}\\right)}^{2} - \\frac{{H}^{2} {b}^{2}}{{w}^{2}} - 4 \\left(H M - {C}^{2}\\right) \\left(m \\rho - {\\rho_{f}}^{2}\\right)\\right)}^{2} + \\frac{4 {\\left(H \\left(H m + M \\rho - 2 C \\rho_{f}\\right) - 2 \\rho \\left(H M - {C}^{2}\\right)\\right)}^{2} {b}^{2}}{{w}^{2}}} + {\\left(H m + M \\rho - 2 C \\rho_{f}\\right)}^{2} - \\frac{{H}^{2} {b}^{2}}{{w}^{2}} - 4 \\left(H M - {C}^{2}\\right) \\left(m \\rho - {\\rho_{f}}^{2}\\right)} \\sqrt{2}}{2} - 2 C \\rho_{f}\\right)}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msqrt><mfrac><mrow><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>M</mi></mrow><mo>&#x2212;</mo><msup><mi>C</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><msqrt><mrow><msup><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>m</mi></mrow><mo>+</mo><mrow><mi>M</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><mfrac><mrow><msqrt><mrow><msqrt><mrow><msup><mrow><mo>(</mo><mrow><msup><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>m</mi></mrow><mo>+</mo><mrow><mi>M</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>C</mi><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>f</mi></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><msup><mi>H</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>4</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>M</mi></mrow><mo>&#x2212;</mo><msup><mi>C</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>m</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><msup><msub><mi>&rho;</mi><mi>f</mi></msub><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>m</mi></mrow><mo>+</mo><mrow><mi>M</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>C</mi><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>f</mi></msub></mrow></mrow><mo>)</mo></mrow></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>&rho;</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>M</mi></mrow><mo>&#x2212;</mo><msup><mi>C</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow></mfrac></mrow></msqrt><mo>+</mo><msup><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>m</mi></mrow><mo>+</mo><mrow><mi>M</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>C</mi><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>f</mi></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><msup><mi>H</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>4</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>M</mi></mrow><mo>&#x2212;</mo><msup><mi>C</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>m</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><msup><msub><mi>&rho;</mi><mi>f</mi></msub><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow></msqrt><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>C</mi><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>f</mi></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mrow><mi>H</mi><mo>&#x2212;</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>m</mi></mrow><mo>+</mo><mrow><mi>M</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>C</mi><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>f</mi></msub></mrow></mrow><mo>)</mo></mrow></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>&rho;</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>M</mi></mrow><mo>&#x2212;</mo><msup><mi>C</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><msqrt><mrow><msqrt><mrow><msup><mrow><mo>(</mo><mrow><msup><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>m</mi></mrow><mo>+</mo><mrow><mi>M</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>C</mi><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>f</mi></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><msup><mi>H</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>4</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>M</mi></mrow><mo>&#x2212;</mo><msup><mi>C</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>m</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><msup><msub><mi>&rho;</mi><mi>f</mi></msub><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>m</mi></mrow><mo>+</mo><mrow><mi>M</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>C</mi><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>f</mi></msub></mrow></mrow><mo>)</mo></mrow></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>&rho;</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>M</mi></mrow><mo>&#x2212;</mo><msup><mi>C</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow></mfrac></mrow></msqrt><mo>+</mo><msup><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>m</mi></mrow><mo>+</mo><mrow><mi>M</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>C</mi><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>f</mi></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><msup><mi>H</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>4</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>M</mi></mrow><mo>&#x2212;</mo><msup><mi>C</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>m</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><msup><msub><mi>&rho;</mi><mi>f</mi></msub><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow></msqrt></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow></mfrac></mrow></msqrt><mo>+</mo><mrow><mi>H</mi><mo>&#x2062;</mo><mi>m</mi></mrow><mo>+</mo><mrow><mi>M</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><mfrac><mrow><msqrt><mrow><msqrt><mrow><msup><mrow><mo>(</mo><mrow><msup><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>m</mi></mrow><mo>+</mo><mrow><mi>M</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>C</mi><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>f</mi></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><msup><mi>H</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>4</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>M</mi></mrow><mo>&#x2212;</mo><msup><mi>C</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>m</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><msup><msub><mi>&rho;</mi><mi>f</mi></msub><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>m</mi></mrow><mo>+</mo><mrow><mi>M</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>C</mi><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>f</mi></msub></mrow></mrow><mo>)</mo></mrow></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>&rho;</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>M</mi></mrow><mo>&#x2212;</mo><msup><mi>C</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow></mfrac></mrow></msqrt><mo>+</mo><msup><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>m</mi></mrow><mo>+</mo><mrow><mi>M</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>C</mi><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>f</mi></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2212;</mo><mfrac><mrow><msup><mi>H</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>4</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>H</mi><mo>&#x2062;</mo><mi>M</mi></mrow><mo>&#x2212;</mo><msup><mi>C</mi><mn>2</mn></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi>m</mi><mo>&#x2062;</mo><mi>&rho;</mi></mrow><mo>&#x2212;</mo><msup><msub><mi>&rho;</mi><mi>f</mi></msub><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow></msqrt><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>C</mi><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>f</mi></msub></mrow></mrow><mo>)</mo></mrow></mrow></mfrac></msqrt></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(C, H, M, b, m, rho, rho_f, w):\n    return (mp.mpf(2) * mp.power((mp.power((mp.power((mp.power(((mp.mpf(-1)/2 * mp.power((mp.power((mp.power((mp.power(((mp.mpf(-2) * C * rho_f) + (H * m) + (M * rho)), mp.mpf(2)) + (mp.mpf(-1) * mp.power(H, mp.mpf(2)) * mp.power(b, mp.mpf(2)) * mp.power(w, mp.mpf(-2))) + (mp.mpf(-4) * ((mp.mpf(-1) * mp.power(C, mp.mpf(2))) + (H * M)) * ((mp.mpf(-1) * mp.power(rho_f, mp.mpf(2))) + (m * rho)))), mp.mpf(2)) + (mp.mpf(4) * mp.power(((mp.mpf(-2) * rho * ((mp.mpf(-1) * mp.power(C, mp.mpf(2))) + (H * M))) + (H * ((mp.mpf(-2) * C * rho_f) + (H * m) + (M * rho)))), mp.mpf(2)) * mp.power(b, mp.mpf(2)) * mp.power(w, mp.mpf(-2)))), mp.mpf(1)/2) + mp.power(((mp.mpf(-2) * C * rho_f) + (H * m) + (M * rho)), mp.mpf(2)) + (mp.mpf(-1) * mp.power(H, mp.mpf(2)) * mp.power(b, mp.mpf(2)) * mp.power(w, mp.mpf(-2))) + (mp.mpf(-4) * ((mp.mpf(-1) * mp.power(C, mp.mpf(2))) + (H * M)) * ((mp.mpf(-1) * mp.power(rho_f, mp.mpf(2))) + (m * rho)))), mp.mpf(1)/2) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + (mp.mpf(-2) * C * rho_f) + (H * m) + (M * rho)), mp.mpf(2)) + (mp.power((H + (mp.mpf(-1) * mp.power((mp.power((mp.power((mp.power(((mp.mpf(-2) * C * rho_f) + (H * m) + (M * rho)), mp.mpf(2)) + (mp.mpf(-1) * mp.power(H, mp.mpf(2)) * mp.power(b, mp.mpf(2)) * mp.power(w, mp.mpf(-2))) + (mp.mpf(-4) * ((mp.mpf(-1) * mp.power(C, mp.mpf(2))) + (H * M)) * ((mp.mpf(-1) * mp.power(rho_f, mp.mpf(2))) + (m * rho)))), mp.mpf(2)) + (mp.mpf(4) * mp.power(((mp.mpf(-2) * rho * ((mp.mpf(-1) * mp.power(C, mp.mpf(2))) + (H * M))) + (H * ((mp.mpf(-2) * C * rho_f) + (H * m) + (M * rho)))), mp.mpf(2)) * mp.power(b, mp.mpf(2)) * mp.power(w, mp.mpf(-2)))), mp.mpf(1)/2) + mp.power(((mp.mpf(-2) * C * rho_f) + (H * m) + (M * rho)), mp.mpf(2)) + (mp.mpf(-1) * mp.power(H, mp.mpf(2)) * mp.power(b, mp.mpf(2)) * mp.power(w, mp.mpf(-2))) + (mp.mpf(-4) * ((mp.mpf(-1) * mp.power(C, mp.mpf(2))) + (H * M)) * ((mp.mpf(-1) * mp.power(rho_f, mp.mpf(2))) + (m * rho)))), mp.mpf(-1)/2) * ((mp.mpf(-2) * rho * ((mp.mpf(-1) * mp.power(C, mp.mpf(2))) + (H * M))) + (H * ((mp.mpf(-2) * C * rho_f) + (H * m) + (M * rho)))) * mp.power(mp.mpf(2), mp.mpf(1)/2))), mp.mpf(2)) * mp.power(b, mp.mpf(2)) * mp.power(w, mp.mpf(-2)))), mp.mpf(1)/2) + (mp.mpf(-1)/2 * mp.power((mp.power((mp.power((mp.power(((mp.mpf(-2) * C * rho_f) + (H * m) + (M * rho)), mp.mpf(2)) + (mp.mpf(-1) * mp.power(H, mp.mpf(2)) * mp.power(b, mp.mpf(2)) * mp.power(w, mp.mpf(-2))) + (mp.mpf(-4) * ((mp.mpf(-1) * mp.power(C, mp.mpf(2))) + (H * M)) * ((mp.mpf(-1) * mp.power(rho_f, mp.mpf(2))) + (m * rho)))), mp.mpf(2)) + (mp.mpf(4) * mp.power(((mp.mpf(-2) * rho * ((mp.mpf(-1) * mp.power(C, mp.mpf(2))) + (H * M))) + (H * ((mp.mpf(-2) * C * rho_f) + (H * m) + (M * rho)))), mp.mpf(2)) * mp.power(b, mp.mpf(2)) * mp.power(w, mp.mpf(-2)))), mp.mpf(1)/2) + mp.power(((mp.mpf(-2) * C * rho_f) + (H * m) + (M * rho)), mp.mpf(2)) + (mp.mpf(-1) * mp.power(H, mp.mpf(2)) * mp.power(b, mp.mpf(2)) * mp.power(w, mp.mpf(-2))) + (mp.mpf(-4) * ((mp.mpf(-1) * mp.power(C, mp.mpf(2))) + (H * M)) * ((mp.mpf(-1) * mp.power(rho_f, mp.mpf(2))) + (m * rho)))), mp.mpf(1)/2) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + (mp.mpf(-2) * C * rho_f) + (H * m) + (M * rho)), mp.mpf(-1)) * ((mp.mpf(-1) * mp.power(C, mp.mpf(2))) + (H * M))), mp.mpf(1)/2))\n"
+   },
+   "symbols": {
+    "H": {
+     "unit": "kg/(m*s**2)",
+     "meaning": "Biot H: saturated P-wave modulus at low frequency, K_d + 4/3 mu + alpha^2 M",
+     "range": [
+      20000000000.0,
+      40000000000.0
+     ]
+    },
+    "C": {
+     "unit": "kg/(m*s**2)",
+     "meaning": "Biot C = alpha_B*M, solid-fluid coupling modulus",
+     "range": [
+      3000000000.0,
+      7000000000.0
+     ]
+    },
+    "M": {
+     "unit": "kg/(m*s**2)",
+     "meaning": "Biot modulus M",
+     "range": [
+      5000000000.0,
+      10000000000.0
+     ]
+    },
+    "rho": {
+     "unit": "kg/m**3",
+     "meaning": "bulk density of the saturated rock",
+     "range": [
+      2000,
+      2600
+     ]
+    },
+    "rho_f": {
+     "unit": "kg/m**3",
+     "meaning": "pore-fluid density",
+     "range": [
+      900,
+      1100
+     ]
+    },
+    "m": {
+     "unit": "kg/m**3",
+     "meaning": "Biot m = tortuosity*rho_f/porosity",
+     "range": [
+      3000,
+      10000
+     ]
+    },
+    "b": {
+     "unit": "kg/(m**3*s)",
+     "meaning": "Darcy friction coefficient eta/k (viscosity over permeability)",
+     "range": [
+      100000000.0,
+      10000000000.0
+     ]
+    },
+    "w": {
+     "unit": "1/s",
+     "meaning": "angular frequency",
+     "range": [
+      100,
+      100000000.0
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 7.319995024331223e-47
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "H": "20000000000.0",
+      "C": "3000000000.0",
+      "M": "5000000000.0",
+      "rho": "2000.0",
+      "rho_f": "900.0",
+      "m": "3000.0",
+      "b": "100000000.0",
+      "w": "100.0"
+     },
+     "value": "3162.27830764166796720782960565"
+    },
+    {
+     "at": {
+      "H": "21052631578.94737",
+      "C": "4333333333.333333",
+      "M": "6666666666.666667",
+      "rho": "2200.0",
+      "rho_f": "966.6666666666666",
+      "m": "5333.333333333334",
+      "b": "464158883.3612773",
+      "w": "10000.0"
+     },
+     "value": "3093.81652180045205609900442072"
+    },
+    {
+     "at": {
+      "H": "22105263157.894737",
+      "C": "5666666666.666666",
+      "M": "8333333333.333334",
+      "rho": "2400.0",
+      "rho_f": "1033.3333333333333",
+      "m": "7666.666666666667",
+      "b": "2154434690.0318866",
+      "w": "1000000.0"
+     },
+     "value": "3050.21646298191224387669681988"
+    },
+    {
+     "at": {
+      "H": "23157894736.842106",
+      "C": "7000000000.0",
+      "M": "10000000000.0",
+      "rho": "2600.0",
+      "rho_f": "1100.0",
+      "m": "10000.0",
+      "b": "10000000000.0",
+      "w": "100000000.0"
+     },
+     "value": "2990.97522093180508862975692964"
+    },
+    {
+     "at": {
+      "H": "24210526315.789474",
+      "C": "3000000000.0",
+      "M": "5000000000.0",
+      "rho": "2000.0",
+      "rho_f": "900.0",
+      "m": "3000.0",
+      "b": "100000000.0",
+      "w": "100.0"
+     },
+     "value": "3479.26274729213862008873979693"
+    },
+    {
+     "at": {
+      "H": "25263157894.736843",
+      "C": "4333333333.333333",
+      "M": "6666666666.666667",
+      "rho": "2200.0",
+      "rho_f": "966.6666666666666",
+      "m": "5333.333333333334",
+      "b": "464158883.3612773",
+      "w": "10000.0"
+     },
+     "value": "3389.24991372074925946599447537"
+    },
+    {
+     "at": {
+      "H": "26315789473.68421",
+      "C": "5666666666.666666",
+      "M": "8333333333.333334",
+      "rho": "2400.0",
+      "rho_f": "1033.3333333333333",
+      "m": "7666.666666666667",
+      "b": "2154434690.0318866",
+      "w": "1000000.0"
+     },
+     "value": "3336.52797817605456259061420462"
+    },
+    {
+     "at": {
+      "H": "27368421052.631577",
+      "C": "7000000000.0",
+      "M": "10000000000.0",
+      "rho": "2600.0",
+      "rho_f": "1100.0",
+      "m": "10000.0",
+      "b": "10000000000.0",
+      "w": "100000000.0"
+     },
+     "value": "3257.87458221002561487724562809"
+    },
+    {
+     "at": {
+      "H": "28421052631.57895",
+      "C": "3000000000.0",
+      "M": "5000000000.0",
+      "rho": "2000.0",
+      "rho_f": "900.0",
+      "m": "3000.0",
+      "b": "100000000.0",
+      "w": "100.0"
+     },
+     "value": "3769.68626741038136959943907745"
+    },
+    {
+     "at": {
+      "H": "29473684210.526314",
+      "C": "4333333333.333333",
+      "M": "6666666666.666667",
+      "rho": "2200.0",
+      "rho_f": "966.6666666666666",
+      "m": "5333.333333333334",
+      "b": "464158883.3612773",
+      "w": "10000.0"
+     },
+     "value": "3660.93674501696869988109068533"
+    },
+    {
+     "at": {
+      "H": "30526315789.473686",
+      "C": "5666666666.666666",
+      "M": "8333333333.333334",
+      "rho": "2400.0",
+      "rho_f": "1033.3333333333333",
+      "m": "7666.666666666667",
+      "b": "2154434690.0318866",
+      "w": "1000000.0"
+     },
+     "value": "3601.2007210129824510345941639"
+    },
+    {
+     "at": {
+      "H": "31578947368.42105",
+      "C": "7000000000.0",
+      "M": "10000000000.0",
+      "rho": "2600.0",
+      "rho_f": "1100.0",
+      "m": "10000.0",
+      "b": "10000000000.0",
+      "w": "100000000.0"
+     },
+     "value": "3505.78460162827383485225318967"
+    },
+    {
+     "at": {
+      "H": "32631578947.36842",
+      "C": "3000000000.0",
+      "M": "5000000000.0",
+      "rho": "2000.0",
+      "rho_f": "900.0",
+      "m": "3000.0",
+      "b": "100000000.0",
+      "w": "100.0"
+     },
+     "value": "4039.28210497125285027806580072"
+    },
+    {
+     "at": {
+      "H": "33684210526.31579",
+      "C": "4333333333.333333",
+      "M": "6666666666.666667",
+      "rho": "2200.0",
+      "rho_f": "966.6666666666666",
+      "m": "5333.333333333334",
+      "b": "464158883.3612773",
+      "w": "10000.0"
+     },
+     "value": "3913.81991310262742741095848557"
+    },
+    {
+     "at": {
+      "H": "34736842105.26315",
+      "C": "5666666666.666666",
+      "M": "8333333333.333334",
+      "rho": "2400.0",
+      "rho_f": "1033.3333333333333",
+      "m": "7666.666666666667",
+      "b": "2154434690.0318866",
+      "w": "1000000.0"
+     },
+     "value": "3848.31565352618023910879549583"
+    },
+    {
+     "at": {
+      "H": "35789473684.210526",
+      "C": "7000000000.0",
+      "M": "10000000000.0",
+      "rho": "2600.0",
+      "rho_f": "1100.0",
+      "m": "10000.0",
+      "b": "10000000000.0",
+      "w": "100000000.0"
+     },
+     "value": "3738.02989828908735890952576286"
+    },
+    {
+     "at": {
+      "H": "36842105263.1579",
+      "C": "3000000000.0",
+      "M": "5000000000.0",
+      "rho": "2000.0",
+      "rho_f": "900.0",
+      "m": "3000.0",
+      "b": "100000000.0",
+      "w": "100.0"
+     },
+     "value": "4291.97685766494181978911123373"
+    },
+    {
+     "at": {
+      "H": "37894736842.10526",
+      "C": "4333333333.333333",
+      "M": "6666666666.666667",
+      "rho": "2200.0",
+      "rho_f": "966.6666666666666",
+      "m": "5333.333333333334",
+      "b": "464158883.3612773",
+      "w": "10000.0"
+     },
+     "value": "4151.33407091044186863035931071"
+    },
+    {
+     "at": {
+      "H": "38947368421.05263",
+      "C": "5666666666.666666",
+      "M": "8333333333.333334",
+      "rho": "2400.0",
+      "rho_f": "1033.3333333333333",
+      "m": "7666.666666666667",
+      "b": "2154434690.0318866",
+      "w": "1000000.0"
+     },
+     "value": "4080.86593728675106454287993024"
+    },
+    {
+     "at": {
+      "H": "40000000000.0",
+      "C": "7000000000.0",
+      "M": "10000000000.0",
+      "rho": "2600.0",
+      "rho_f": "1100.0",
+      "m": "10000.0",
+      "b": "10000000000.0",
+      "w": "100000000.0"
+     },
+     "value": "3957.13127989962635131002890801"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/biot-fast-p-wave-velocity.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "H from 2e+10 to 4e+10; C from 3e+09 to 7e+09; M from 5e+09 to 1e+10; rho from 2000 to 2600; rho_f from 900 to 1100; m from 3000 to 10000; b from 1e+08 to 1e+10; w from 100 to 1e+08",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/geophysics/biot-fast-p-wave-velocity.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "sources": [
+  "M. A. Biot, J. Acoust. Soc. Am. 28, 168 (1956)",
+  "M. A. Biot, J. Acoust. Soc. Am. 28, 179 (1956)",
+  "M. A. Biot, J. Appl. Phys. 33, 1482 (1962)",
+  "F. Gassmann, Vierteljahrsschr. Naturforsch. Ges. Zurich 96, 1 (1951)",
+  "J. Geertsma and D. C. Smit, Geophysics 26, 169 (1961)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "biot-fast-p-wave-velocity",
+  "permanent_url": "https://stoodfast.com/formulas/biot-fast-p-wave-velocity.html",
+  "json": "https://stoodfast.com/formulas/biot-fast-p-wave-velocity.json",
+  "fingerprint": "nff1:0a31431e10ebabc38a5aa5f0658e09254de32ca0d6a4420e0f72c3aecfe8e25b",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "fe0d4df45a75fd85",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "V": {
+    "role": "output",
+    "unit": "m/s",
+    "ucum": "m.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC"
+   },
+   "H": {
+    "role": "input",
+    "unit": "kg/(m*s**2)",
+    "ucum": "kg.m-1.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/PA"
+   },
+   "C": {
+    "role": "input",
+    "unit": "kg/(m*s**2)",
+    "ucum": "kg.m-1.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/PA"
+   },
+   "M": {
+    "role": "input",
+    "unit": "kg/(m*s**2)",
+    "ucum": "kg.m-1.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/PA"
+   },
+   "rho": {
+    "role": "input",
+    "unit": "kg/m**3",
+    "ucum": "kg.m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M3"
+   },
+   "rho_f": {
+    "role": "input",
+    "unit": "kg/m**3",
+    "ucum": "kg.m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M3"
+   },
+   "m": {
+    "role": "input",
+    "unit": "kg/m**3",
+    "ucum": "kg.m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M3"
+   },
+   "b": {
+    "role": "input",
+    "unit": "kg/(m**3*s)",
+    "ucum": "kg.m-3.s-1"
+   },
+   "w": {
+    "role": "input",
+    "unit": "1/s",
+    "ucum": "s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-SEC"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Biot fast compressional wave velocity.\" Stoodfast formula library, formula biot-fast-p-wave-velocity, record version fe0d4df45a75fd85, 2026-12-10. https://stoodfast.com/formulas/biot-fast-p-wave-velocity.html",
+  "bibtex": "https://stoodfast.com/formulas/biot-fast-p-wave-velocity.bib",
+  "csl_json": "https://stoodfast.com/formulas/biot-fast-p-wave-velocity.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "V",
+  "unit": "m/s",
+  "meaning": "phase velocity of the fast P wave, omega/Re(k)"
+ }
+}

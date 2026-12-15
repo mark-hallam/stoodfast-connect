@@ -46,8 +46,5 @@ of the hosted API. If the address ever changes, one command sets it in all of th
 python scripts/set_connector_url.py https://<the new address>
 ```
 
-(Before an address exists, the files carry the placeholder `https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev`,
-in capitals so that it cannot be mistaken for a working address.)
-
 The files that go onto stoodfast.com itself (OpenAPI file, server card, icon, privacy page) are in `../site-files/`,
 ready to copy, with a note of where each goes.

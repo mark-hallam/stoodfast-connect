@@ -50,6 +50,7 @@ FORMULA_COLUMNS = [
     ("accuracy_status", "string"), ("accuracy_status_label", "string"), ("accuracy_kind", "string"),
     ("accuracy_value", "double"), ("accuracy_text", "string"), ("accuracy_quote", "string"), ("accuracy_range_json", "string"),
     ("accuracy_method", "string"), ("accuracy_evidence_url", "string"),
+    ("accuracy_status_note", "string"), ("approximation_of_json", "string"), ("audits_of_this_formula", "list<string>"),
     ("lean_kind", "string"), ("lean_repository", "string"), ("lean_commit", "string"), ("lean_proved", "string"),
     ("review_author", "string"), ("review_reviewer", "string"), ("review_verdict", "string"),
     ("provenance_claim_status", "string"), ("provenance_lab", "string"), ("provenance_source", "string"),
@@ -60,7 +61,7 @@ FORMULA_COLUMNS = [
 ]
 CLAIM_COLUMNS = [
     ("id", "string"), ("name", "string"), ("kind", "string"), ("formula", "string"), ("exact_reference", "string"),
-    ("citation", "string"), ("library_formula", "string"), ("area", "string"),
+    ("citation", "string"), ("library_formula", "string"), ("audited_formula_record", "string"), ("area", "string"),
     ("label", "string"), ("label_rule", "string"), ("error_kind", "string"),
     ("accuracy_status", "string"), ("proven_worst_error", "double"), ("proven_worst_error_unit", "string"),
     ("proven_worst_error_text", "string"), ("proven_upper_bound_text", "string"), ("witness_lower_bound_text", "string"),
@@ -128,6 +129,12 @@ def formula_row(record: dict, catalog_entry, doc, version: str, default_license:
         "accuracy_text": acc.get("value_text"), "accuracy_quote": acc["quote"],
         "accuracy_range_json": dumps(acc["range"]) if acc.get("range") else None,
         "accuracy_method": acc.get("method"), "accuracy_evidence_url": acc.get("evidence_url"),
+        # a record that is exact as written but approximates another entry: the site's sentence, what it approximates
+        # (with the audits that say by how much), and the audits of this formula itself
+        "accuracy_status_note": acc.get("status_note"),
+        "approximation_of_json": dumps(acc["approximation_of"]) if acc.get("approximation_of") else None,
+        "audits_of_this_formula": [a["claim_id"] for a in (record.get("audits_of_this_formula") or [])
+                                   if isinstance(a, dict) and isinstance(a.get("claim_id"), str)],
         "lean_kind": lean.get("best_kind"), "lean_repository": lean.get("repository"), "lean_commit": lean.get("commit"),
         "lean_proved": ((lean.get("links") or [{}])[0]).get("proved"),
         "review_author": checked.get("author"), "review_reviewer": checked.get("reviewer"),
@@ -167,6 +174,8 @@ def claim_row(claim: dict, entry: dict, doc, version: str, default_license: dict
         "kind": claim.get("kind") or entry.get("kind"),
         "formula": claim.get("formula"), "exact_reference": claim.get("exact_reference") or claim.get("exact"),
         "citation": claim.get("citation"), "library_formula": library if isinstance(library, str) else None,
+        "audited_formula_record": (claim["audited_formula_record"].get("id") if isinstance(claim.get("audited_formula_record"), dict)
+                                   else detail.get("same_formula_as")),
         "area": detail.get("area"),
         "label": claim.get("label") or detail.get("category"), "label_rule": rule if isinstance(rule, str) else None,
         "error_kind": error_kind,
@@ -235,7 +244,9 @@ def write_parquet(path: Path, rows: list, columns: list) -> bool:
 
 
 def card(version: str, counts: dict, lic: dict, parquet: bool, site_generated: str, retrieved: str) -> str:
-    by_status = "\n".join(f"| {k} | {v} |" for k, v in sorted(counts["by_status"].items(), key=lambda kv: -kv[1]))
+    # the column holds short codes; the table also gives each code's label as shown to readers ("exact as written")
+    by_status = "\n".join(f"| `{k}` | {sf_spec.status_info(k)['label']} | {v} |"
+                          for k, v in sorted(counts["by_status"].items(), key=lambda kv: -kv[1]))
     fmt = "Parquet and JSON Lines" if parquet else "JSON Lines"
     configs = ""
     if parquet:
@@ -285,7 +296,7 @@ Every row has `accuracy_status`, one of:
 | --- | --- |
 | `proven` | A worst-case error bound proved by interval (ball) arithmetic over the whole stated range. |
 | `measured` | The largest error observed on a test grid against the exact definition, or agreement with measurements within their uncertainty. An observation, not a proof. |
-| `exact` | An exact definition or exact closed form of the stated model: no approximation error inside the model's assumptions. |
+| `exact` | Shown as "exact as written": the entry's formula is evaluated exactly as it is written, with no approximation error inside its own stated model. It says nothing about how well the model matches nature or another entry (see `accuracy_status_note`). |
 | `machine-checked` | A result reported by a lab whose formal proof Stoodfast compiled and checked itself. |
 | `reported` | Reported by its authors or a lab and not independently confirmed by Stoodfast. |
 | `unknown` | The record states no accuracy. |
@@ -295,8 +306,8 @@ repeated as it stands. Never read a `measured` or `reported` figure as proven.
 
 Rows by status in this version:
 
-| Status | Rows |
-| --- | --- |
+| Code in `accuracy_status` | Shown as | Rows |
+| --- | --- | --- |
 {by_status}
 
 ## Files
@@ -323,6 +334,9 @@ definition, and has no error figure);
 `most_exact_fingerprint`, `tuned_numbers`; `formula_in_use_name`, `formula_in_use_expression`;
 `accuracy_status`, `accuracy_status_label`, `accuracy_kind`, `accuracy_value`, `accuracy_text`, `accuracy_quote`,
 `accuracy_range_json`, `accuracy_method`, `accuracy_evidence_url`;
+`accuracy_status_note` (on a record that is exact as written but approximates another entry: the sentence that goes with
+its status; read it with `accuracy_text`, never the bare word "exact"), `approximation_of_json` (what it approximates, and
+the audits that say by how much), `audits_of_this_formula` (ids of the audits of this formula itself);
 `lean_kind`, `lean_repository`, `lean_commit`, `lean_proved`; `review_author`, `review_reviewer`, `review_verdict`;
 `provenance_claim_status`, `provenance_lab`, `provenance_source`, `primary_reference`; `related_count`;
 `audited_claims` (ids of the audits the site links to this formula), `record_version`, `date_modified`;
@@ -331,7 +345,8 @@ definition, and has no error figure);
 ## Columns of `claims`
 
 `id`, `name`, `kind` (`proven error bound` or `certified constant`), `formula`, `exact_reference`, `citation`,
-`library_formula`, `area`;
+`library_formula` (the entry the formula was audited against), `audited_formula_record` (the library entry of the
+audited formula itself, when it has one), `area`;
 `label` (the site's label for the audit: `holds`, `holds only to rounding`, `too optimistic`, ...; empty for a
 certified constant, which quotes and bounds no error) and `label_rule` (where the one labelling rule is published);
 `error_kind`: `relative` (a fraction of the exact value, printed as a percent) or `absolute` (approximation minus

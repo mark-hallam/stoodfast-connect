@@ -1,5 +1,5 @@
 {
- "about": "Answers every implementation of the action layer must give when it reads spec/fixtures/site (a byte-for-byte cut of stoodfast.com) as if it were the site. The Python tests (python/tests/test_conformance.py) and the TypeScript tests (js/test/conformance.test.ts) both run this file. Matchers: paths = exact values at dotted paths; contains = substrings at a path; approx = [number, relative tolerance]; first_result = id of results[0]; results_include = ids that must appear in data.results or data.related or data.claims. same = pairs of paths whose values must be identical; lacks = substrings that must not appear at a path.",
+ "about": "Answers every implementation of the action layer must give when it reads spec/fixtures/site (a byte-for-byte cut of stoodfast.com) as if it were the site. The Python tests (python/tests/test_conformance.py) and the TypeScript tests (js/test/conformance.test.ts) both run this file. Matchers: paths = exact values at dotted paths; contains = substrings at a path; approx = [number, relative tolerance]; first_result = id of results[0]; results_include = ids that must appear in data.results or data.related or data.claims. same = pairs of paths whose values must be identical; lacks = substrings that must not appear at a path. expect_double = the answer of an evaluator that works in double precision (the TypeScript package; the Python package without mpmath), where it differs from the answer at arbitrary precision. error_paths and error_contains = exact values and substrings in the error of a refusal. site = \"exact-as-written\": the case runs against the same cut with the files of spec/fixtures/exact-as-written laid over it (the status wording the site is moving to); the answers must be the same under both wordings.",
  "cases": [
   {
    "name": "search by name",
@@ -221,14 +221,14 @@
    "name": "accuracy: exact",
    "action": "get_accuracy",
    "args": {
-    "id": "a-weighting-frequency-response"
+    "id": "ackeret-supersonic-airfoil-lift"
    },
    "expect": {
     "ok": true,
     "paths": {
      "data.status": "exact",
      "data.value": 0,
-     "data.value_text": "exact"
+     "data.value_text": "exact as written"
     }
    }
   },
@@ -432,6 +432,169 @@
    }
   },
   {
+   "name": "evaluate: a value far below double-precision range is never shown as zero",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "faxen-lamm-sedimentation-boundary",
+    "inputs": {
+     "r": "0.06568421052631579",
+     "r_m": "0.061",
+     "s": "1e-11",
+     "w": "7000.0",
+     "D": "1e-10",
+     "t": "20000.0"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.backend": "mpmath",
+     "data.digits": 30,
+     "data.self_check.passed": true,
+     "data.self_check.complete": true
+    },
+    "contains": {
+     "data.value": [
+      "2.8131086292288469541647584",
+      "e-65686175294"
+     ]
+    },
+    "absent": [
+     "data.value_float"
+    ]
+   },
+   "expect_double": {
+    "ok": false,
+    "error_code": "needs_mpmath",
+    "error_paths": {
+     "details.reason": "underflow"
+    },
+    "error_contains": [
+     "too small for ordinary double-precision",
+     "no value is returned"
+    ]
+   }
+  },
+  {
+   "name": "evaluate: where some of the record's test values are outside double-precision range, the self-check says it is partial",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "faxen-lamm-sedimentation-boundary",
+    "inputs": {
+     "r": "0.062",
+     "r_m": "0.058",
+     "s": "1e-13",
+     "w": "100.0",
+     "D": "1e-12",
+     "t": "60.0"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.self_check.passed": true,
+     "data.self_check.complete": true
+    },
+    "contains": {
+     "data.value": [
+      "0.99999988000000719999971"
+     ]
+    },
+    "approx": {
+     "data.value_float": [
+      0.9999998800000072,
+      1e-15
+     ]
+    }
+   },
+   "expect_double": {
+    "ok": true,
+    "paths": {
+     "data.backend": "float64",
+     "data.value": "0.999999880000007",
+     "data.digits": 15,
+     "data.self_check.passed": true,
+     "data.self_check.complete": false,
+     "data.self_check.outside_range": 5,
+     "data.self_check.not_checked": 0,
+     "data.self_check.points": 5
+    },
+    "contains": {
+     "data.self_check.note": [
+      "5 of the record's 20 test values are outside double-precision range"
+     ]
+    }
+   }
+  },
+  {
+   "name": "evaluate: a value beyond double-precision range is never shown as Infinity",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "kepler",
+    "inputs": {
+     "a": 1e+308,
+     "M": "1.989e30",
+     "m": "5.972e24"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "contains": {
+     "data.value": [
+      "e+452"
+     ]
+    },
+    "absent": [
+     "data.value_float"
+    ]
+   },
+   "expect_double": {
+    "ok": false,
+    "error_code": "needs_mpmath",
+    "error_paths": {
+     "details.reason": "overflow"
+    },
+    "error_contains": [
+     "too large for ordinary double-precision"
+    ]
+   }
+  },
+  {
+   "name": "evaluate: digits lost to cancellation are not shown",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "blackbody",
+    "inputs": {
+     "nu": "1e4",
+     "T": "3000"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.digits": 30,
+     "data.self_check.passed": true
+    },
+    "contains": {
+     "data.value": [
+      "9.2170751227049836762147369"
+     ]
+    }
+   },
+   "expect_double": {
+    "ok": true,
+    "paths": {
+     "data.digits": 6,
+     "data.self_check.passed": true
+    },
+    "contains": {
+     "data.warnings.1": [
+      "digits are meaningful in double precision"
+     ]
+    }
+   }
+  },
+  {
    "name": "cite",
    "action": "cite_formula",
    "args": {
@@ -446,7 +609,7 @@
     },
     "contains": {
      "data.bibtex": [
-      "@misc{stoodfast:hall-factor,",
+      "@misc{stoodfast_hall_factor,",
       "author       = {Hallam, Mark}",
       "url          = {https://stoodfast.com/formulas/hall-factor.html}",
       "nff1:ee395b039957cf9a78dc90395d5985d6e5c8d713315cf4f1395363184cfcd5c9",
@@ -570,7 +733,7 @@
    }
   },
   {
-   "name": "claims: words the audit word index does not hold are ignored and named",
+   "name": "claims: a word that matches no audit gives no results, only near matches",
    "action": "get_claims",
    "args": {
     "query": "the Swamee Jain formula qqzzx"
@@ -578,15 +741,23 @@
    "expect": {
     "ok": true,
     "paths": {
-     "data.count": 1,
-     "data.claims.0.id": "colebrook-swamee-jain",
-     "data.words_used": [
-      "swamee",
-      "jain"
+     "data.count": 0,
+     "data.claims": [],
+     "data.unmatched_words": [
+      "qqzzx"
      ],
      "data.words_ignored": [
-      "formula",
+      "formula"
+     ],
+     "data.near_matches.0.id": "colebrook-swamee-jain",
+     "data.near_matches.0.missing_words": [
       "qqzzx"
+     ]
+    },
+    "contains": {
+     "data.note": [
+      "No audit in the Stoodfast library carries every word",
+      "not results"
      ]
     }
    }
@@ -601,13 +772,20 @@
     "ok": true,
     "paths": {
      "data.count": 0,
-     "data.claims": []
+     "data.claims": [],
+     "data.unmatched_words": [
+      "qqzzx",
+      "flumph"
+     ]
     },
     "contains": {
      "data.note": [
-      "may not have audited"
+      "No audit in the Stoodfast library carries every word"
      ]
-    }
+    },
+    "absent": [
+     "data.near_matches"
+    ]
    }
   },
   {
@@ -1072,6 +1250,692 @@
      "peters-zwick",
      "peters-lu"
     ]
+   }
+  },
+  {
+   "name": "claims: a handbook number that was not audited is not suggested as audited",
+   "action": "get_claims",
+   "args": {
+    "query": "abramowitz stegun 7.1.26"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 0,
+     "data.claims": [],
+     "data.unmatched_words": [
+      "7.1.26"
+     ],
+     "data.near_matches.0.missing_words": [
+      "7.1.26"
+     ],
+     "data.near_matches.0.coverage": 0.667
+    },
+    "contains": {
+     "data.note": [
+      "No audit in the Stoodfast library carries every word"
+     ]
+    }
+   }
+  },
+  {
+   "name": "claims: a generic word in the query is left out and named",
+   "action": "get_claims",
+   "args": {
+    "query": "Swamee Jain formula"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 1,
+     "data.claims.0.id": "colebrook-swamee-jain",
+     "data.words_used": [
+      "swamee",
+      "jain"
+     ],
+     "data.words_ignored": [
+      "formula"
+     ]
+    },
+    "absent": [
+     "data.near_matches",
+     "data.unmatched_words"
+    ]
+   }
+  },
+  {
+   "name": "ids: the name of a site file is not a formula",
+   "action": "get_formula",
+   "args": {
+    "id": "index"
+   },
+   "expect": {
+    "ok": false,
+    "error_code": "not_found",
+    "error_contains": [
+     "no formula or audit has the id"
+    ]
+   }
+  },
+  {
+   "name": "ids: the name of a site file is not an audit",
+   "action": "get_claims",
+   "args": {
+    "id": "catalog"
+   },
+   "expect": {
+    "ok": false,
+    "error_code": "not_found"
+   }
+  },
+  {
+   "name": "ids: the name of a site file has no relations",
+   "action": "related_formulas",
+   "args": {
+    "id": "graph"
+   },
+   "expect": {
+    "ok": false,
+    "error_code": "not_found"
+   }
+  },
+  {
+   "name": "search: a page says whether more remain and where the next one starts",
+   "action": "search_formulas",
+   "args": {
+    "query": "friction",
+    "limit": 5
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 5,
+     "data.more": true,
+     "data.next_offset": 5
+    }
+   }
+  },
+  {
+   "name": "search: more than 15 results cannot be asked for in one call",
+   "action": "search_formulas",
+   "args": {
+    "query": "friction",
+    "limit": 16
+   },
+   "expect": {
+    "ok": false,
+    "error_code": "invalid_input"
+   }
+  },
+  {
+   "name": "search: a search by status alone returns 8 at most and says so",
+   "action": "search_formulas",
+   "args": {
+    "status": "measured"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 8,
+     "data.more": true,
+     "data.next_offset": 8
+    },
+    "contains": {
+     "data.limit_note": [
+      "at most 8 results"
+     ]
+    }
+   }
+  },
+  {
+   "name": "cite: the BibTeX key is the one in the site's own .bib file",
+   "action": "cite_formula",
+   "args": {
+    "id": "hall-factor",
+    "style": "bibtex"
+   },
+   "expect": {
+    "ok": true,
+    "contains": {
+     "data.bibtex": [
+      "@misc{stoodfast_hall_factor,"
+     ]
+    }
+   }
+  },
+  {
+   "name": "accuracy: a formula that is exact as written but approximates another is never shown as a bare exact",
+   "action": "get_accuracy",
+   "args": {
+    "id": "haaland-friction-factor"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.status": "exact",
+     "data.value": null,
+     "data.approximation_of.0.id": "colebrook-friction-factor",
+     "data.approximation_of.0.relation": "approximation of",
+     "data.approximation_of.0.audits": [
+      "colebrook-haaland"
+     ],
+     "data.audits_of_this_formula.0.id": "colebrook-haaland"
+    },
+    "contains": {
+     "data.value_text": [
+      "<= 1.425% against",
+      "exact as written"
+     ],
+     "data.status_note": [
+      "itself an approximation of"
+     ],
+     "data.quote": [
+      "<= 1.425% against",
+      "itself an approximation of"
+     ]
+    },
+    "absent": [
+     "data.audited_claims"
+    ]
+   }
+  },
+  {
+   "name": "search: the line and the note of an approximating formula go with its status",
+   "action": "search_formulas",
+   "args": {
+    "query": "Haaland"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.results.0.id": "haaland-friction-factor",
+     "data.results.0.accuracy.status": "exact"
+    },
+    "contains": {
+     "data.results.0.accuracy.text": [
+      "<= 1.425% against"
+     ],
+     "data.results.0.accuracy.note": [
+      "itself an approximation of"
+     ]
+    }
+   }
+  },
+  {
+   "name": "get: the summary of an approximating formula carries the note",
+   "action": "get_formula",
+   "args": {
+    "id": "haaland-friction-factor"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.accuracy.status": "exact"
+    },
+    "contains": {
+     "data.accuracy.status_note": [
+      "itself an approximation of"
+     ],
+     "data.accuracy.quote": [
+      "<= 1.425% against"
+     ]
+    }
+   }
+  },
+  {
+   "name": "cite: the citation of an approximating formula carries its line, not a bare exact",
+   "action": "cite_formula",
+   "args": {
+    "id": "haaland-friction-factor",
+    "style": "plain"
+   },
+   "expect": {
+    "ok": true,
+    "contains": {
+     "data.plain": [
+      "<= 1.425% against",
+      "itself an approximation of"
+     ]
+    }
+   }
+  },
+  {
+   "name": "evaluate: the accuracy beside a value of an approximating formula carries the note",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "haaland-friction-factor",
+    "inputs": {
+     "Re": "1e5",
+     "eps_D": "1e-4"
+    },
+    "digits": 12
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.self_check.passed": true
+    },
+    "contains": {
+     "data.accuracy.value_text": [
+      "<= 1.425% against"
+     ],
+     "data.accuracy.quote": [
+      "itself an approximation of"
+     ]
+    },
+    "approx": {
+     "data.value_float": [
+      0.01826505301479386,
+      1e-11
+     ]
+    }
+   }
+  },
+  {
+   "name": "claims: audits of a formula itself are kept apart from audits of other formulas for its quantity",
+   "action": "get_claims",
+   "args": {
+    "id": "haaland-friction-factor"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.kind": "claims_for_formula",
+     "data.count": 0,
+     "data.claims": [],
+     "data.audits_of_this_formula.0.id": "colebrook-haaland",
+     "data.audits_of_this_formula.0.match": "this formula",
+     "data.audits_of_this_formula.0.label": "holds",
+     "data.audits_of_this_formula.0.error_kind": "relative"
+    },
+    "contains": {
+     "data.note": [
+      "audits_of_this_formula"
+     ],
+     "data.reading_of_lists": [
+      "audits of this formula itself",
+      "other published formulas"
+     ]
+    }
+   }
+  },
+  {
+   "name": "claims: an audit names the library entry of the audited formula, apart from the entry it is audited against",
+   "action": "get_claims",
+   "args": {
+    "id": "colebrook-haaland"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.audited_formula_record.id": "haaland-friction-factor",
+     "data.audited_formula_record.match": "the audited formula itself",
+     "data.library_formula.id": "colebrook-friction-factor",
+     "data.summary.label": "holds"
+    }
+   }
+  },
+  {
+   "name": "claims: a formula with audits of other formulas only has no list of its own audits",
+   "action": "get_claims",
+   "args": {
+    "id": "colebrook-friction-factor"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 8
+    },
+    "absent": [
+     "data.audits_of_this_formula",
+     "data.reading_of_lists"
+    ]
+   }
+  },
+  {
+   "name": "accuracy: an exact formula is shown as exact as written (site wording: exact)",
+   "action": "get_accuracy",
+   "args": {
+    "id": "ackeret-supersonic-airfoil-lift"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.status": "exact",
+     "data.status_label": "exact as written",
+     "data.value_text": "exact as written"
+    },
+    "contains": {
+     "data.quote": [
+      "exact as written"
+     ],
+     "data.status_meaning": [
+      "Exact as written: the entry's formula is evaluated exactly as it is written",
+      "It says nothing about how well the model matches nature or another entry."
+     ]
+    }
+   }
+  },
+  {
+   "name": "accuracy: an exact formula is shown as exact as written (site wording: exact as written)",
+   "site": "exact-as-written",
+   "action": "get_accuracy",
+   "args": {
+    "id": "ackeret-supersonic-airfoil-lift"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.status": "exact",
+     "data.status_label": "exact as written",
+     "data.value_text": "exact as written"
+    },
+    "contains": {
+     "data.quote": [
+      "exact as written"
+     ],
+     "data.status_meaning": [
+      "Exact as written: the entry's formula is evaluated exactly as it is written",
+      "It says nothing about how well the model matches nature or another entry."
+     ]
+    }
+   }
+  },
+  {
+   "name": "search: an exact formula is listed as exact as written, under the code exact (site wording: exact)",
+   "action": "search_formulas",
+   "args": {
+    "query": "Ackeret"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.results.0.id": "ackeret-supersonic-airfoil-lift",
+     "data.results.0.accuracy.status": "exact",
+     "data.results.0.accuracy.status_label": "exact as written",
+     "data.results.0.accuracy.text": "exact as written"
+    }
+   }
+  },
+  {
+   "name": "search: an exact formula is listed as exact as written, under the code exact (site wording: exact as written)",
+   "site": "exact-as-written",
+   "action": "search_formulas",
+   "args": {
+    "query": "Ackeret"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.results.0.id": "ackeret-supersonic-airfoil-lift",
+     "data.results.0.accuracy.status": "exact",
+     "data.results.0.accuracy.status_label": "exact as written",
+     "data.results.0.accuracy.text": "exact as written"
+    }
+   }
+  },
+  {
+   "name": "search: the status code exact still filters (site wording: exact)",
+   "action": "search_formulas",
+   "args": {
+    "field": "fluids",
+    "status": "exact",
+    "limit": 3
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 3,
+     "data.results.0.accuracy.status": "exact",
+     "data.results.0.accuracy.status_label": "exact as written",
+     "data.results.2.accuracy.status": "exact"
+    }
+   }
+  },
+  {
+   "name": "search: the status code exact still filters (site wording: exact as written)",
+   "site": "exact-as-written",
+   "action": "search_formulas",
+   "args": {
+    "field": "fluids",
+    "status": "exact",
+    "limit": 3
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 3,
+     "data.results.0.accuracy.status": "exact",
+     "data.results.0.accuracy.status_label": "exact as written",
+     "data.results.2.accuracy.status": "exact"
+    }
+   }
+  },
+  {
+   "name": "evaluate: the accuracy of an exact definition reads exact as written (site wording: exact)",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "kepler",
+    "inputs": {
+     "a": "1.496e11",
+     "M": "1.989e30",
+     "m": "5.972e24"
+    },
+    "digits": 12
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.accuracy.status": "exact",
+     "data.accuracy.status_label": "exact as written",
+     "data.accuracy.value_text": "exact as written",
+     "data.self_check.passed": true
+    }
+   }
+  },
+  {
+   "name": "evaluate: the accuracy of an exact definition reads exact as written (site wording: exact as written)",
+   "site": "exact-as-written",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "kepler",
+    "inputs": {
+     "a": "1.496e11",
+     "M": "1.989e30",
+     "m": "5.972e24"
+    },
+    "digits": 12
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.accuracy.status": "exact",
+     "data.accuracy.status_label": "exact as written",
+     "data.accuracy.value_text": "exact as written",
+     "data.self_check.passed": true
+    }
+   }
+  },
+  {
+   "name": "cite: an exact formula is cited as exact as written (site wording: exact)",
+   "action": "cite_formula",
+   "args": {
+    "id": "ackeret-supersonic-airfoil-lift",
+    "style": "plain"
+   },
+   "expect": {
+    "ok": true,
+    "contains": {
+     "data.plain": [
+      "Accuracy: exact as written"
+     ]
+    }
+   }
+  },
+  {
+   "name": "cite: an exact formula is cited as exact as written (site wording: exact as written)",
+   "site": "exact-as-written",
+   "action": "cite_formula",
+   "args": {
+    "id": "ackeret-supersonic-airfoil-lift",
+    "style": "plain"
+   },
+   "expect": {
+    "ok": true,
+    "contains": {
+     "data.plain": [
+      "Accuracy: exact as written"
+     ]
+    }
+   }
+  },
+  {
+   "name": "accuracy: an approximating formula keeps the site's line (site wording: exact)",
+   "action": "get_accuracy",
+   "args": {
+    "id": "haaland-friction-factor"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.status": "exact",
+     "data.status_label": "exact as written"
+    },
+    "contains": {
+     "data.value_text": [
+      "<= 1.425% against",
+      "exact as written"
+     ]
+    }
+   }
+  },
+  {
+   "name": "accuracy: an approximating formula keeps the site's line (site wording: exact as written)",
+   "site": "exact-as-written",
+   "action": "get_accuracy",
+   "args": {
+    "id": "haaland-friction-factor"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.status": "exact",
+     "data.status_label": "exact as written"
+    },
+    "contains": {
+     "data.value_text": [
+      "<= 1.425% against",
+      "exact as written"
+     ]
+    }
+   }
+  },
+  {
+   "name": "search: the second page follows the first",
+   "action": "search_formulas",
+   "args": {
+    "query": "friction",
+    "limit": 5,
+    "offset": 5
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 5,
+     "data.offset": 5,
+     "data.more": true,
+     "data.next_offset": 10
+    }
+   }
+  },
+  {
+   "name": "accuracy: the relation to the formula approximated is shown in the site's own words",
+   "site": "exact-as-written",
+   "action": "get_accuracy",
+   "args": {
+    "id": "thomsen-weak-anisotropy-velocity"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.status": "exact",
+     "data.status_label": "exact as written",
+     "data.value": null,
+     "data.approximation_of.0.relation": "first-order expansion of",
+     "data.approximation_of.0.id": "vti-exact-phase-velocity"
+    },
+    "contains": {
+     "data.value_text": [
+      "exact as written; first-order expansion of"
+     ],
+     "data.quote": [
+      "first-order expansion of"
+     ]
+    }
+   }
+  },
+  {
+   "name": "claims: an audit may hold several stored results for a formula; each is listed, without a label of its own",
+   "site": "exact-as-written",
+   "action": "get_claims",
+   "args": {
+    "id": "cooper-jacob-drawdown"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.audits_of_this_formula.0.id": "cooper-jacob",
+     "data.audits_of_this_formula.0.stored_at": "table/0/with_exact_euler_constant",
+     "data.audits_of_this_formula.3.id": "cooper-jacob",
+     "data.audits_of_this_formula.3.stored_at": "table/3/with_exact_euler_constant",
+     "data.audits_of_this_formula.0.match": "this formula"
+    },
+    "absent": [
+     "data.audits_of_this_formula.4",
+     "data.audits_of_this_formula.0.label",
+     "data.audits_of_this_formula.0.verdict"
+    ]
+   }
+  },
+  {
+   "name": "claims: an audit names the library entry that is a variant of the audited formula",
+   "site": "exact-as-written",
+   "action": "get_claims",
+   "args": {
+    "id": "cooper-jacob"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.variant_formula_record.id": "cooper-jacob-drawdown",
+     "data.variant_formula_record.stored_as": "with_exact_euler_constant",
+     "data.variant_formula_record.match": "a variant of the audited formula",
+     "data.library_formula.id": "theis-well-drawdown"
+    },
+    "absent": [
+     "data.audited_formula_record"
+    ]
+   }
+  },
+  {
+   "name": "accuracy: the audits of a formula itself keep which stored result each one is",
+   "site": "exact-as-written",
+   "action": "get_accuracy",
+   "args": {
+    "id": "cooper-jacob-drawdown"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.audits_of_this_formula.1.stored_at": "table/1/with_exact_euler_constant",
+     "data.approximation_of.0.relation": "late-time limit of"
+    },
+    "contains": {
+     "data.value_text": [
+      "<= 5.355% for 0 < u <= 0.1 against",
+      "exact as written"
+     ]
+    }
    }
   }
  ]

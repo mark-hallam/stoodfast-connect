@@ -106,7 +106,7 @@ def test_the_sites_small_index_files_and_claims_match_their_schemas(lib):
         claim, _ = lib._one_claim(cid)
         errors = list(validator(STATIC, "Claim").iter_errors(claim))
         assert not errors, (cid, [e.message[:160] for e in errors[:3]])
-    assert len(index) == 142
+    assert len(index) >= 142                                       # the bundled copy grows with the site
     for n in range(1, 6):
         validator(STATIC, "ClaimsIndexPart").validate(json.loads((site / f"claims/index.{n}.json").read_text()))
     validator(STATIC, "ClaimWords").validate(json.loads((site / "claims/words.json").read_text()))

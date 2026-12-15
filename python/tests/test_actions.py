@@ -50,13 +50,14 @@ def test_search_filters(lib):
     by_symbol = lib.run("search_formulas", {"symbol": "r_H"})
     assert "hall-factor" in ids(by_symbol) and by_symbol["data"]["results"][0]["matched_symbol"] == "r_H"
     assert "hall-factor" not in ids(lib.run("search_formulas", {"symbol": "zz_not_a_symbol", "query": "hall"}))
-    acoustics = lib.run("search_formulas", {"field": "Acoustics", "query": "piston", "limit": 50})
+    acoustics = lib.run("search_formulas", {"field": "Acoustics", "query": "piston", "limit": 15})
     assert acoustics["data"]["count"] >= 2 and all("acoustics" in r["fields"] for r in acoustics["data"]["results"])
-    proven = lib.run("search_formulas", {"status": "proven", "limit": 50})
-    assert proven["data"]["total"] == 7 and "hall-factor" in ids(proven)
-    reported = lib.run("search_formulas", {"status": "reported", "limit": 50})
+    proven = lib.run("search_formulas", {"status": "proven", "limit": 15})
+    assert proven["data"]["total"] >= 7 and all(h["accuracy"]["status"] == "proven" for h in proven["data"]["results"])
+    assert "hall-factor" in ids(lib.run("search_formulas", {"query": "hall factor", "status": "proven"}))
+    reported = lib.run("search_formulas", {"status": "reported", "limit": 15})
     assert all(r["accuracy"]["status"] == "reported" for r in reported["data"]["results"]) and reported["data"]["total"] >= 1
-    quantity = lib.run("search_formulas", {"quantity": "friction factor", "limit": 50})
+    quantity = lib.run("search_formulas", {"quantity": "friction factor", "limit": 15})
     assert "colebrook-friction-factor" in ids(quantity)
     page2 = lib.run("search_formulas", {"query": "temperature", "limit": 5, "offset": 5})
     page1 = lib.run("search_formulas", {"query": "temperature", "limit": 5})
@@ -79,7 +80,7 @@ def test_search_returns_only_formulas_that_match_every_word(lib):
     assert lib.run("search_formulas", {"query": "Colebrook zzqxv", "field": "fluids"})["data"]["results"] == []
     # every result of a several-word query is listed under every one of its words
     for query in ("friction factor", "black body radiation", "thermal conductivity", "Seebeck coefficient"):
-        d = lib.run("search_formulas", {"query": query, "limit": 50})["data"]
+        d = lib.run("search_formulas", {"query": query, "limit": 15})["data"]
         assert d["count"] >= 1, query
         words = [w for w in query.lower().split()]
         for h in d["results"]:
@@ -162,7 +163,7 @@ def test_statuses_across_the_library(lib):
     for d in index.docs.values():
         counts[d["status"]] = counts.get(d["status"], 0) + 1
     assert set(counts) <= {"proven", "measured", "exact", "machine-checked", "reported", "unknown"}
-    assert counts["proven"] == sum(1 for e in entries.values() if e["error"].get("kind") == "proven") == 7
+    assert counts["proven"] == sum(1 for e in entries.values() if e["error"].get("kind") == "proven") >= 7
     # no record with a lab-report provenance is listed as exact
     for fid in ("rectangular-matrix-multiplication-exponent-reported", "entropy-photon-number-inequality-bound"):
         assert index.docs[fid]["status"] == "reported"
@@ -212,14 +213,14 @@ def test_site_accuracy_object_and_license_field_win_when_present(lib, tmp_path):
 def test_claims_are_linked_to_formulas_only_where_the_site_says_so(lib, tmp_path):
     acc = lib.run("get_accuracy", {"id": "colebrook-friction-factor"})["data"]
     assert [c["id"] for c in acc["audited_claims"]][:2] == ["colebrook-swamee-jain", "colebrook-haaland"]
-    assert len(acc["audited_claims"]) == 8
+    assert len(acc["audited_claims"]) >= 8
     assert "possibly_related_claims" not in acc
     # Two formulas carry the name Peters; the audits belong to one of them, and the site says which.
     wrong = lib.run("get_claims", {"id": "bradt-peters-reaction-cross-section"})["data"]
     assert wrong["claims"] == [] and "links no audited claim" in wrong["note"]
     assert "audited_claims" not in lib.run("get_accuracy", {"id": "bradt-peters-reaction-cross-section"})["data"]
     right = lib.run("get_claims", {"id": "peters-eccentric-inspiral-time"})["data"]
-    assert right["count"] == 7 and all(c["match"] == "linked" and c["id"].startswith("peters-") for c in right["claims"])
+    assert right["count"] >= 7 and all(c["match"] == "linked" and c["id"].startswith("peters-") for c in right["claims"])
     for cid in ("peters-mandel", "peters-zwick", "peters-high-e", "peters-bare-rule"):
         assert lib.run("get_claims", {"id": cid})["data"]["library_formula"]["id"] == "peters-eccentric-inspiral-time"
     # Every link in the whole library is one the site states: each audit's formula lists that audit, and nothing else does.
@@ -279,7 +280,7 @@ def test_cite_escapes_and_lists_sources(lib):
 
 def test_claims_and_related(lib):
     everything = lib.run("get_claims", {})
-    assert everything["data"]["count"] == 142 and "proven" in everything["data"]["about"]
+    assert everything["data"]["count"] >= 142 and "proven" in everything["data"]["about"]
     assert everything["citation"]["url"] == "https://stoodfast.com/claims/index.json"
     one = lib.run("get_claims", {"id": "voigt-olivero-longbothum"})
     assert one["data"]["claim"]["accuracy"]["status"] == "proven" and "entry" not in one["data"]["claim"]
