@@ -619,15 +619,31 @@ def read_number(name: str, value, backend, max_chars: int = 400):
     return backend.from_text(text)
 
 
-def read_test_point(name: str, value, backend):
-    """A test point from a record. The site's test points are float64 values printed
-    in their shortest form, so a number of at most 17 significant digits is read as
-    that binary value; longer ones (computed inputs, 30 digits) are exact decimals."""
+def exact_points(part: dict) -> bool:
+    """True when the test values of a pure form belong to the exact decimals printed as their inputs
+    (``test_values_version`` 2: each row also states how many digits are known, and how). Without it they belong to
+    the float64 numbers nearest to the inputs printed, as every file had it before."""
+    if part.get("test_values_version") == 2:
+        return True
+    rows = part.get("test_values")
+    return isinstance(rows, list) and any(isinstance(t, dict) and "certainty" in t for t in rows)
+
+
+def row_tolerance(row: dict) -> float:
+    """The relative difference a right answer can show against a row that states ``digits`` digits; 0 when it states none."""
+    n = row.get("digits")
+    return 10.0 ** -(n - 1) if isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= 300 else 0.0
+
+
+def read_test_point(name: str, value, backend, exact: bool = False):
+    """A test point from a record. With ``exact`` it is the decimal printed, at any length. Without it the record's
+    test points are float64 values printed in their shortest form, so a number of at most 17 significant digits is
+    read as that binary value; longer ones (computed inputs, 30 digits) are exact decimals."""
     text = str(value).strip()
     if isinstance(value, bool) or len(text) > 400 or not _REFERENCE.match(text):
         raise InvalidInput(f"test point {name!r} is not a decimal number")
     mantissa = re.split(r"[eE]", text)[0].lstrip("+-").replace(".", "").lstrip("0")
-    if len(mantissa) <= 17:
+    if len(mantissa) <= 17 and not exact:
         x = float(text)
         if math.isinf(x) or (x == 0 and mantissa) or (x != 0 and abs(x) < MIN_NORMAL):
             if backend.name == "float64":

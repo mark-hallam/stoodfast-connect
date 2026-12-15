@@ -151,3 +151,25 @@ test("a budget too small for the wide calculator leaves the first answer in plac
   const stillWide: any = await lib.run("evaluate_formula", { id: "kepler", inputs: { a: "1e308", M: "1.989e30", m: "5.972e24" } });
   assert.ok(stillWide.ok && stillWide.data.backend === "decimal");
 });
+
+test("test values of version 2: inputs are decimals, and a row is held to the digits it states", async () => {
+  const plant = (row: any, version = 2) => {
+    const { lib, site } = fixtureLibrary();
+    site.overrides.set("formulas/made-up.json", JSON.stringify({ id: "made-up", title: "x", accuracy: { status: "exact" }, pure: { exact_definition: {
+      python: { target: "def f(x):\n    return mp.exp(x)" }, symbols: { x: {} }, test_values: [{ at: { x: "0.1" }, ...row }], ...(version ? { test_values_version: version } : {}) } } }));
+    return (x: string, digits: number): Promise<any> => lib.run("evaluate_formula", { id: "made-up", inputs: { x }, digits }) as Promise<any>;
+  };
+  const right = { value: "1.10517091807564762481170782649", digits: 30, certainty: "proven" };
+  for (const [x, backend] of [["2", "float64"], ["2000", "decimal"]]) {
+    const digits = backend === "decimal" ? 20 : 14;
+    const r = await plant(right)(x, digits);
+    assert.ok(r.ok && r.data.backend === backend && r.data.self_check.passed === true && r.data.digits === digits, JSON.stringify(r));
+    const short = await plant({ value: "1.1051709", digits: 8, certainty: "computed" })(x, digits);       // right to all it states: no refusal, no digit held back
+    assert.ok(short.ok && short.data.digits === digits && !("beyond_stated" in short.data.self_check), JSON.stringify(short));
+    assert.ok(!(await plant({ value: "1.1052709", digits: 8, certainty: "computed" })(x, digits)).ok);    // wrong in a digit it states
+  }
+  // in decimal arithmetic the value at the float64 number nearest to 0.1 (the old shape's value) is not the value at 0.1
+  const float = { value: "1.10517091807564763094663882346" };
+  const oldShape = await plant(float, 0)("2000", 20), newShape = await plant({ ...float, digits: 30, certainty: "proven" })("2000", 20);
+  assert.ok(oldShape.ok && newShape.ok && oldShape.data.self_check.max_relative_difference < newShape.data.self_check.max_relative_difference, JSON.stringify([oldShape, newShape]));
+});

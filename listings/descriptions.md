@@ -21,7 +21,7 @@ is and on what evidence: proven, measured, exact as written, machine-checked or 
 ## Long description
 
 Stoodfast (stoodfast.com) is a public library of the formulas of science and engineering in their exact form, each
-with the most exact everyday version, test values to 30 digits and a stated accuracy. The connector gives an
+with the most exact everyday version, test values to check any copy against and a stated accuracy. The connector gives an
 assistant seven read-only tools over that library:
 
 - **Search formulas** by name, eponym, symbol, the quantity computed, field or free text.

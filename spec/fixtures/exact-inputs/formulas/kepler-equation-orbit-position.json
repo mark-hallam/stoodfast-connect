@@ -1,0 +1,660 @@
+{
+ "id": "kepler-equation-orbit-position",
+ "title": "Kepler equation for orbital position",
+ "computes": "the eccentric anomaly of a body on an elliptical orbit from its mean anomaly",
+ "plain": "",
+ "fields": [
+  "mechanics",
+  "astrophysics"
+ ],
+ "exact_definition": {
+  "text": "E = root(x-ecc*sin(x)-M, x, M)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/kepler-equation-orbit-position.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Mechanics/Orbits.lean",
+    "theorems": [
+     "Stoodfast.Fields.Mechanics.kepler_eq_existsUnique",
+     "Stoodfast.Fields.Mechanics.keplerAnomaly_spec",
+     "Stoodfast.Fields.Mechanics.keplerAnomaly_circular_limit",
+     "Stoodfast.Fields.Mechanics.keplerAnomaly_small_ecc"
+    ],
+    "kind": "limits",
+    "proved": "For 0 <= ecc < 1, x - ecc*sin(x) - M = 0 has exactly one real root (strict monotonicity + intermediate values), so root(...) is well defined; E -> M as ecc -> 0 (circular orbit) and (E - (M + ecc*sin(M)))/ecc -> 0 (small eccentricity).",
+    "assumed": "Kepler's equation as the definition of the eccentric anomaly.",
+    "not_proved": "The derivation of Kepler's equation from the elliptic orbit."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "classical celestial mechanics",
+   "what": "Kepler's equation relates mean anomaly M, eccentric anomaly E, and orbital eccentricity e by M = E − e sin(E).",
+   "source": "Johannes Kepler, Astronomia nova (1609); exact historical attribution of the equation's modern form to trace"
+  }
+ ],
+ "checked": {
+  "author": "codex-cli (gpt-6-luna)",
+  "reviewer": "claude-cli (claude-opus-5-5)",
+  "review": "minor issues",
+  "reference": "M = E − e·sin E for 0 ≤ e < 1, with angles in radians. See Murray & Dermott, Solar System Dynamics (Cambridge University Press, 1999), eq. 2.52; Danby, Fundamentals of Celestial Mechanics (2nd ed., Willmann-Bell, 1988), §6.3; Colwell, Solving Kepler's Equation over Three Centuries (Willmann-Bell, 1993); Kepler, Astronomia nova (1609), chapter 60."
+ },
+ "published_values": [
+  {
+   "at": {
+    "M": 1,
+    "ecc": 0.1
+   },
+   "value": 1.0885977523978936,
+   "tolerance": 1e-10,
+   "source": "to trace"
+  },
+  {
+   "at": {
+    "M": 2,
+    "ecc": 0.5
+   },
+   "value": 2.3542427582227807,
+   "tolerance": 1e-10,
+   "source": "to trace"
+  }
+ ],
+ "defined_for": "the eccentric anomaly of a body on an elliptical orbit from its mean anomaly",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "fubini-harmonic-amplitudes",
+   "to_title": "Harmonic amplitudes of a finite-amplitude plane wave before shock formation (Fubini solution)",
+   "kind": "formula",
+   "note": "the Fubini waveform sin(phi + sigma*P) = P is Kepler's equation in disguise; both invert by a Kapteyn series with Bessel coefficients J_n(n*e) and J_n(n*sigma)"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "binary-mass-function-companion",
+   "to_title": "Companion mass from the spectroscopic binary mass function",
+   "kind": "formula",
+   "note": "both recover an orbital quantity as the root of a transcendental or polynomial equation with no closed form in general use"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "equation-of-time",
+   "to_title": "Equation of time",
+   "kind": "formula",
+   "note": "The eccentric and true anomalies come from Kepler's equation"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "gravity-assist-turning-angle",
+   "to_title": "Gravity-assist turning angle and velocity gain",
+   "kind": "formula",
+   "note": "both formulas are built on the Keplerian two-body conic"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "hohmann-transfer-delta-v",
+   "to_title": "Hohmann transfer delta-v",
+   "kind": "formula",
+   "note": "both describe motion on a Keplerian ellipse; Kepler's equation gives position along the transfer arc in time"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "kozai-lidov-maximum-eccentricity",
+   "to_title": "Peak eccentricity of a Kozai-Lidov cycle",
+   "kind": "formula",
+   "note": "uses the Keplerian orbital elements e, i, omega that the secular theory averages over"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "lambert-time-of-flight",
+   "to_title": "Lambert's time of flight between two orbit points",
+   "kind": "formula",
+   "note": "Lagrange's equation is the difference of two Kepler-equation terms, E - e*sin(E), written in alpha and beta"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "peters-eccentric-inspiral-time",
+   "to_title": "Gravitational-wave merger time of an eccentric binary",
+   "kind": "formula",
+   "note": "the same Keplerian ellipse, parametrised by a and e"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "schwarzschild-perihelion-precession",
+   "to_title": "Exact perihelion advance of a Schwarzschild orbit",
+   "kind": "formula",
+   "note": "the same a and ecc describe the Newtonian orbit whose periapsis this formula moves"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "sun-synchronous-orbit-inclination",
+   "to_title": "Inclination of a Sun-synchronous orbit",
+   "kind": "formula",
+   "note": "Keplerian elements a, e, i underlie the mean motion n = sqrt(mu/a^3)"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "top-hat-spherical-collapse",
+   "to_title": "Spherical top-hat collapse through the cycloid parameter",
+   "kind": "formula",
+   "note": "t = B(theta - sin theta) is Kepler's equation for a radial (eccentricity 1) orbit"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "area-mach-relation",
+   "to_title": "Supersonic Mach number at a given nozzle area ratio",
+   "kind": "formula",
+   "note": "both are transcendental equations with no closed-form inverse, solved by root-finding"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "ecef-to-geodetic-latitude",
+   "to_title": "Earth-centred (ECEF) to geodetic latitude and height",
+   "kind": "formula",
+   "note": "a transcendental equation in one angle solved by root-finding from a closed-form start"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "u-pb-concordia-age",
+   "to_title": "U–Pb concordia age of a zircon",
+   "kind": "formula",
+   "note": "Both give a time as the root of a transcendental equation with no closed form."
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "vincenty-ellipsoid-geodesic-distance",
+   "to_title": "Geodesic distance on the reference ellipsoid",
+   "kind": "formula",
+   "note": "an auxiliary circle or sphere turns an ellipse problem into a circular one"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "circular-segment-area",
+   "to_title": "Area of a circular segment from chord and height",
+   "kind": "formula",
+   "note": "the segment area R^2(theta - sin theta)/2 has the same theta - sin theta form as Kepler's equation M = E - e sin E at e = 1; Kepler's own derivation uses the area of a circular sector minus a triangle"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "ellipse-perimeter-ramanujan",
+   "to_title": "Perimeter of an ellipse",
+   "kind": "formula",
+   "note": "the orbit is an ellipse with semi-axes a and b = a·sqrt(1 - e²)"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "lambert-w-function",
+   "to_title": "Lambert W function",
+   "kind": "formula",
+   "note": "both are transcendental equations solved by inverting a function that mixes a polynomial with an exponential or trigonometric term"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "brachistochrone-descent-time",
+   "to_title": "Brachistochrone descent time",
+   "kind": "formula",
+   "note": "both solve a transcendental equation in th - sin th for an angle with root()"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "cantilever-beam-natural-frequency",
+   "to_title": "Natural frequencies of a cantilever beam",
+   "kind": "formula",
+   "note": "both are defined by the root of a transcendental equation with no closed-form solution"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "catenary-cable-sag",
+   "to_title": "Sag of a hanging cable (catenary)",
+   "kind": "formula",
+   "note": "both need a transcendental equation solved by root-finding before the answer can be written down"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "gravity-with-altitude",
+   "to_title": "Gravitational acceleration at altitude",
+   "kind": "formula",
+   "note": "both come from Newton's inverse-square gravity; Kepler orbits are motion in the same 1/r**2 field"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "linear-drag-projectile-range",
+   "to_title": "Projectile range with linear air drag",
+   "kind": "formula",
+   "note": "a transcendental equation for time, solved here in closed form by a special function (Lambert W)"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "physical-pendulum-large-amplitude",
+   "to_title": "Period of a physical pendulum at any amplitude",
+   "kind": "formula",
+   "note": "both are exact mechanics results with no elementary closed form, defined by an integral or a transcendental equation"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "spherical-earth-ballistic-range",
+   "to_title": "Ballistic range on a spherical Earth",
+   "kind": "formula",
+   "note": "the time of flight along the same ellipse follows from Kepler's equation between the launch and impact anomalies"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "spring-effective-mass",
+   "to_title": "Massive spring oscillation frequency",
+   "kind": "formula",
+   "note": "the answer is the root of a transcendental equation, solved by root()"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/kepler-equation-orbit-position.html",
+ "json": "https://stoodfast.com/formulas/kepler-equation-orbit-position.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:0f2a13042fb63d34785028ccd9dfed05c9da206aa720afece356301efb3edde0",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "root(_b1 - M - ecc*sin(_b1), _b1, M)"
+   },
+   "latex": {
+    "target": "\\operatorname{root}_{u_{1} \\approx M}\\left[u_{1} - M - \\mathrm{ecc} \\sin\\left(u_{1}\\right) = 0\\right]"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>E</mi><mo>=</mo><mrow><mi mathvariant=\"normal\">root</mi><mrow><mo>(</mo><mrow><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>&#x2212;</mo><mi>M</mi><mo>&#x2212;</mo><mrow><mi>ecc</mi><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">sin</mi><mrow><mo>(</mo><mrow><msub><mi>u</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>,</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mi>M</mi></mrow><mo>)</mo></mrow></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(M, ecc):\n    return mp.findroot(lambda _b1: (_b1 + (mp.mpf(-1) * M) + (mp.mpf(-1) * ecc * mp.sin(_b1))), M)\n"
+   },
+   "symbols": {
+    "M": {
+     "unit": "1",
+     "meaning": "mean anomaly in radians",
+     "range": [
+      0.001,
+      6.282
+     ]
+    },
+    "ecc": {
+     "unit": "1",
+     "meaning": "orbital eccentricity",
+     "range": [
+      0.001,
+      0.99
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "root": "root(f, x, x0): the root x of f = 0 nearest x0, found by Newton's method from x0",
+    "sin": "sin"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.051698938369167e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "M": "0.001",
+      "ecc": "0.001"
+     },
+     "value": "0.00100100100083366600612925258378",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.001001001000833666006129252583775725518634369",
+     "upper": "0.001001001000833666006129252583775725518634373"
+    },
+    {
+     "at": {
+      "M": "0.33",
+      "ecc": "0.33"
+     },
+     "value": "0.483373797352477633899380623091",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.4833737973524776338993806230911798592732203",
+     "upper": "0.4833737973524776338993806230911798592732207"
+    },
+    {
+     "at": {
+      "M": "0.66",
+      "ecc": "0.66"
+     },
+     "value": "1.29507035339600041107594620388",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.295070353396000411075946203875814179007005",
+     "upper": "1.295070353396000411075946203875814179007009"
+    },
+    {
+     "at": {
+      "M": "0.99",
+      "ecc": "0.99"
+     },
+     "value": "1.92018599956727540942892546497",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.920185999567275409428925464966290210100329",
+     "upper": "1.920185999567275409428925464966290210100333"
+    },
+    {
+     "at": {
+      "M": "1.32",
+      "ecc": "0.001"
+     },
+     "value": "1.32096895511620354810110887787",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.320968955116203548101108877871863568968541",
+     "upper": "1.320968955116203548101108877871863568968545"
+    },
+    {
+     "at": {
+      "M": "1.65",
+      "ecc": "0.33"
+     },
+     "value": "1.9558382827250981137475472175",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.955838282725098113747547217503614067952103",
+     "upper": "1.955838282725098113747547217503614067952107"
+    },
+    {
+     "at": {
+      "M": "1.98",
+      "ecc": "0.66"
+     },
+     "value": "2.41731328145166143661833314263",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.417313281451661436618333142634932055498554",
+     "upper": "2.417313281451661436618333142634932055498558"
+    },
+    {
+     "at": {
+      "M": "2.32",
+      "ecc": "0.99"
+     },
+     "value": "2.72269034160603428722889269637",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.722690341606034287228892696367635993283358",
+     "upper": "2.722690341606034287228892696367635993283362"
+    },
+    {
+     "at": {
+      "M": "2.65",
+      "ecc": "0.001"
+     },
+     "value": "2.65047161472166873712375037812",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.650471614721668737123750378115261609623402",
+     "upper": "2.650471614721668737123750378115261609623406"
+    },
+    {
+     "at": {
+      "M": "2.98",
+      "ecc": "0.33"
+     },
+     "value": "3.02002016788773939685956432626",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3.02002016788773939685956432625614711213717",
+     "upper": "3.020020167887739396859564326256147112137174"
+    },
+    {
+     "at": {
+      "M": "3.31",
+      "ecc": "0.66"
+     },
+     "value": "3.24311215844682400242870336705",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3.243112158446824002428703367045410754604395",
+     "upper": "3.243112158446824002428703367045410754604399"
+    },
+    {
+     "at": {
+      "M": "3.64",
+      "ecc": "0.99"
+     },
+     "value": "3.39336775167615580481233341275",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3.393367751676155804812333412747941603940857",
+     "upper": "3.393367751676155804812333412747941603940861"
+    },
+    {
+     "at": {
+      "M": "3.97",
+      "ecc": "0.001"
+     },
+     "value": "3.96926364242202820771030535886",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3.969263642422028207710305358862935982107719",
+     "upper": "3.969263642422028207710305358862935982107723"
+    },
+    {
+     "at": {
+      "M": "4.3",
+      "ecc": "0.33"
+     },
+     "value": "4.04151753062331431243266333641",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.041517530623314312432663336410180275935872",
+     "upper": "4.041517530623314312432663336410180275935876"
+    },
+    {
+     "at": {
+      "M": "4.63",
+      "ecc": "0.66"
+     },
+     "value": "4.09271516200635545160381902205",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.092715162006355451603819022045809213876509",
+     "upper": "4.092715162006355451603819022045809213876513"
+    },
+    {
+     "at": {
+      "M": "4.96",
+      "ecc": "0.99"
+     },
+     "value": "4.13207329238135621996652717165",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.132073292381356219966527171646408718484095",
+     "upper": "4.132073292381356219966527171646408718484099"
+    },
+    {
+     "at": {
+      "M": "5.29",
+      "ecc": "0.001"
+     },
+     "value": "5.28916177312214560652761586893",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5.289161773122145606527615868930191064476577",
+     "upper": "5.289161773122145606527615868930191064476581"
+    },
+    {
+     "at": {
+      "M": "5.62",
+      "ecc": "0.33"
+     },
+     "value": "5.35602713818199107760158236469",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5.356027138181991077601582364688141720155055",
+     "upper": "5.356027138181991077601582364688141720155059"
+    },
+    {
+     "at": {
+      "M": "5.95",
+      "ecc": "0.66"
+     },
+     "value": "5.4709581338951849696957982965",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5.470958133895184969695798296504874530727533",
+     "upper": "5.470958133895184969695798296504874530727537"
+    },
+    {
+     "at": {
+      "M": "6.282",
+      "ecc": "0.99"
+     },
+     "value": "6.18182720011542291250690483161",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6.181827200115422912506904831614619705290471",
+     "upper": "6.181827200115422912506904831614619705290475"
+    }
+   ],
+   "test_values_version": 2,
+   "test_value_checks": [
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 9.567736910219207e-52
+    }
+   ],
+   "python_digits": 30
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/kepler-equation-orbit-position.json"
+ },
+ "accuracy": {
+  "status": "exact as written",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact as written",
+  "range": "M from 0.001 to 6.282; ecc from 0.001 to 0.99",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/kepler-equation-orbit-position.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "to trace"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "kepler-equation-orbit-position",
+  "permanent_url": "https://stoodfast.com/formulas/kepler-equation-orbit-position.html",
+  "json": "https://stoodfast.com/formulas/kepler-equation-orbit-position.json",
+  "fingerprint": "nff1:0f2a13042fb63d34785028ccd9dfed05c9da206aa720afece356301efb3edde0",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "fb617eb619ee018e",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "E": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "M": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "ecc": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "sin": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Kepler equation for orbital position.\" Stoodfast formula library, formula kepler-equation-orbit-position, record version fb617eb619ee018e, 2026-12-10. https://stoodfast.com/formulas/kepler-equation-orbit-position.html",
+  "bibtex": "https://stoodfast.com/formulas/kepler-equation-orbit-position.bib",
+  "csl_json": "https://stoodfast.com/formulas/kepler-equation-orbit-position.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "E",
+  "unit": "1",
+  "meaning": "eccentric anomaly"
+ }
+}

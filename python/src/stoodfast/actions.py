@@ -23,7 +23,7 @@ from . import proven as ball
 from .errors import (EvaluationTimeout, InvalidInput, NeedsMpmath, NotFound, NotProvable, Refused, StoodfastError)
 from .index import SearchIndex, claim_words, empty_search_note, normalize_site_index, site_name, stem, symbol_key, tokens
 from .safe_eval import (STABILITY_RUNS, Deadline, OutOfDoubleRange, build, constant_value, judge, make_backend,
-                        meaningful_digits, parse, read_number, read_reference, read_test_point)
+                        meaningful_digits, parse, read_number, read_reference, read_test_point, exact_points, row_tolerance)
 from .safe_eval import _NUMBER as NUMBER_RE
 from .store import Doc, Store
 
@@ -40,6 +40,7 @@ PROVEN, COMPUTED = "proven digits", "computed, not proven"
 # The proven path still compares with the record's test values, as a guard on how this evaluator reads the form: a
 # difference beyond this is a disagreement about the formula, not about the last digits of a printed value.
 PROVEN_CHECK_LIMIT = 1e-6
+ENCLOSURES_MEET = "each value's enclosure against the record's own proven enclosure: they meet"
 
 
 def out_of_range(formula_id: str, why: str) -> NeedsMpmath:
@@ -67,6 +68,17 @@ def lost_precision(formula_id: str, digits: int, zero: bool) -> NeedsMpmath:
 
 def inputs_text(value, be) -> str:
     return be.to_text(value, 12)
+
+
+EXACT_INPUTS = "each input is the exact decimal shown"
+
+
+def python_digits(part: dict) -> dict:
+    """How many digits the Python text of a form gives, where the record states it: {} when it does not."""
+    n = part.get("python_digits")
+    if not isinstance(n, int) or isinstance(n, bool):
+        return {}
+    return {"python_digits": n, **({"python_note": f"This code gives {n} digits here; the test values give more."} if n < 30 else {})}
 
 
 class Result(dict):
@@ -358,7 +370,9 @@ class Library:
                 return None
             return {"fingerprint": p.get("fingerprint"), "forms": {f: p.get(f) for f in wanted if p.get(f)},
                     "symbols": p.get("symbols"), "constants": p.get("constants"), "functions": p.get("functions"),
-                    "test_values": {"count": len(p.get("test_values") or []), "sample": (p.get("test_values") or [])[:3]}}
+                    "test_values": {"count": len(p.get("test_values") or []), "sample": (p.get("test_values") or [])[:3],
+                                    **({"inputs_are": EXACT_INPUTS} if exact_points(p) else {})},
+                    **(python_digits(p) if "python" in wanted else {})}
         exact = record.get("exact_definition") or {}
         mef = record.get("most_exact_formula")
         lean = record.get("lean") or {}
@@ -844,6 +858,7 @@ class Library:
         mode, unknown, solve_from = ways[key]
         plan = plans[key]
         part = plan["part"]
+        exact = exact_points(part)                             # its test values belong to the exact decimals printed
         deadline = Deadline(time_limit)
 
         def attempt(extra_dps: int, check: bool = True, be=None, at=None) -> dict:
@@ -883,10 +898,10 @@ class Library:
             shown = dict(const_shown)
             if at is not None:                                  # a test point of the record: every parameter, nothing solved
                 env = dict(const_values)
-                env.update({k: read_test_point(k, v, be) for k, v in at.items()})
+                env.update({k: read_test_point(k, v, be, exact) for k, v in at.items()})
                 self._fill_inputs(plan, {n: build(fn, be) for n, fn in plan["input_fns"].items()}, env)
                 return {"be": be, "value": build(plan["target"], be)({n: env[n] for n in plan["target"].args})}
-            user = {n: (read_test_point(n, v, be) if _as_test_point else read_number(n, v, be, limits["input_value_chars"]))
+            user = {n: (read_test_point(n, v, be, exact) if _as_test_point else read_number(n, v, be, limits["input_value_chars"]))
                     for n, v in inputs.items() if n not in plan["consts"]}
             ignored = sorted(n for n in user if n not in plan["params"] and n not in plan["input_fns"])
             if ignored:
@@ -957,6 +972,7 @@ class Library:
                 return {"passed": None, "points": 0, "of": n, "reason": "unusable", "note": "the record's test values could not be read"}
             to_digits = min(digits, 24) + 2
             worst, done, skipped, out_of_time = 0.0, 0, 0, False
+            enclosed, gap = 0, False                           # rows with a proven enclosure of their own; one that does not meet ours
             picks = self._picks(usable)
             for i in picks:
                 try:
@@ -968,20 +984,29 @@ class Library:
                 except (NotProvable, InvalidInput, KeyError, StoodfastError):
                     skipped += 1
                     continue
-                worst = max(worst, there.rel_diff(at_point["value"], want))
+                diff = there.rel_diff(at_point["value"], want)
+                worst = max(worst, diff)
                 done += 1
-                if worst > PROVEN_CHECK_LIMIT:
+                row = tests[i]
+                if isinstance(row.get("lower"), str) and isinstance(row.get("upper"), str):
+                    enclosed += 1
+                    gap = there.apart(at_point["value"], row["lower"], row["upper"])
+                else:
+                    gap = diff > max(PROVEN_CHECK_LIMIT, row_tolerance(row))
+                if gap:
                     break
             shown = float(f"{worst:.3g}")
-            if done and worst > PROVEN_CHECK_LIMIT:
-                return {"passed": False, "points": done, "of": n, "max_relative_difference": shown, "tolerance": PROVEN_CHECK_LIMIT}
+            # Two proven enclosures of one value meet; a record's value with no enclosure is held to the limit.
+            how = {"compared": ENCLOSURES_MEET} if enclosed and enclosed == done else {"tolerance": PROVEN_CHECK_LIMIT}
+            if gap:
+                return {"passed": False, "points": done, "of": n, "max_relative_difference": shown, **how}
             if out_of_time:
                 return {"passed": None, "points": done, "of": n, "reason": "timeout",
                         "note": f"only {done} of {len(picks)} chosen test points could be checked in the time allowed"}
             if done == 0:
                 return {"passed": None, "points": 0, "of": n, "reason": "unusable",
                         "note": "no proven value could be had at the record's test points"}
-            out = {"passed": True, "points": done, "of": n, "max_relative_difference": shown, "tolerance": PROVEN_CHECK_LIMIT,
+            out = {"passed": True, "points": done, "of": n, "max_relative_difference": shown, **how,
                    "against": "proven values at the record's test points"}
             if skipped or unreadable:
                 out.update(complete=False, not_checked=skipped,
@@ -989,7 +1014,7 @@ class Library:
                                                       f"{unreadable} test values could not be read" if unreadable else "") if x))
             else:
                 out["complete"] = True
-            if worst > 10.0 ** -min(digits + 4, 24):
+            if worst > 10.0 ** -min(digits + 4, 24) and not exact:
                 out["record_values_agree_to_digits"] = max(0, math.floor(-math.log10(worst)))
             return out
 
@@ -1168,6 +1193,7 @@ class Library:
             if got["check"]["passed"] is not False or got["be"].name == "float64":
                 break
         be, check, warnings = got["be"], got["check"], got["warnings"]
+        beyond_stated = check.pop("beyond_stated", 0.0)          # the largest difference at a row that states enough digits to show it
         shown_digits = min(digits, be.digits)
         if check["passed"] is None and check.get("reason") == "out of range":
             raise NeedsMpmath(f"{id} could not be checked here: every test value on record that was tried is outside "
@@ -1224,9 +1250,9 @@ class Library:
             warnings.append(f"the evaluator reproduces the record's test values to about {reliable} digits only, "
                             f"so the value is shown to {shown_digits} digits")
         if be.name == "float64" and check["passed"] is True and not check.get("reduced_to_digits") \
-                and check.get("max_relative_difference", 0) > 0:
+                and beyond_stated > 0:
             # Never more digits than the evaluator has shown it can reach on this form's own test values.
-            reached = math.floor(-math.log10(check["max_relative_difference"]))
+            reached = math.floor(-math.log10(beyond_stated))
             if reached < shown_digits:
                 shown_digits = reached
                 warnings.append(f"this evaluator reproduces the record's test values to about {reached} digits, "
@@ -1321,11 +1347,11 @@ class Library:
         """The record's test points this backend can use, and how many it cannot: (tests, usable indices, outside, unreadable).
         A point is outside when float64 cannot hold its inputs or its value in full; arbitrary precision has no outside."""
         tests = [t for t in (plan["part"].get("test_values") or []) if isinstance(t, dict) and isinstance(t.get("at"), dict)]
-        usable, outside, unreadable = [], 0, 0
+        usable, outside, unreadable, exact = [], 0, 0, exact_points(plan["part"])
         for i, t in enumerate(tests):
             try:
                 for k, v in t["at"].items():
-                    read_test_point(k, v, be)
+                    read_test_point(k, v, be, exact)
                 read_reference("value", t.get("value"), be)
                 usable.append(i)
             except OutOfDoubleRange:
@@ -1351,7 +1377,7 @@ class Library:
             try:
                 env = dict(got["const_values"])
                 for k, v in tests[i]["at"].items():
-                    env[k] = read_test_point(k, v, be)
+                    env[k] = read_test_point(k, v, be, exact_points(plan["part"]))
                 if getattr(be, "tracks", False):
                     be.reset()
                 self._fill_inputs(plan, input_runs, env)
@@ -1362,7 +1388,7 @@ class Library:
             if getattr(be, "tracks", False) and judge(value, be):
                 return False
             diff = be.rel_diff(value, want)
-            if math.isnan(diff) or diff > tolerance:
+            if math.isnan(diff) or diff > max(tolerance, row_tolerance(tests[i])):
                 return False
         return True
 
@@ -1387,12 +1413,13 @@ class Library:
         tracked = getattr(be, "tracks", False)
         tolerance = 1e-9 if be.name == "float64" else 10.0 ** -min(digits + 4, 24)
         worst, done, not_checked, out_of_time = 0.0, 0, 0, False
+        exact, missed, beyond = exact_points(plan["part"]), False, 0.0
         for i in picks:
             t = tests[i]
             try:
                 env = dict(const_values)
                 for k, v in t["at"].items():
-                    env[k] = read_test_point(k, v, be)
+                    env[k] = read_test_point(k, v, be, exact)
                 if tracked:
                     be.reset()
                 self._fill_inputs(plan, input_runs, env)
@@ -1410,7 +1437,11 @@ class Library:
             diff = be.rel_diff(got, want)
             worst = max(worst, diff) if not math.isnan(diff) else float("inf")
             done += 1
-            if worst > tolerance:
+            stated = row_tolerance(t)                            # a row that states 12 digits cannot fault the 13th
+            if not diff <= stated:
+                beyond = worst
+            if not diff <= max(tolerance, stated):
+                missed = True
                 break                                            # one miss settles it: no need to spend the rest of the time
         shown = float(f"{worst:.3g}")
         complete = outside == 0 and unreadable == 0 and not_checked == 0
@@ -1420,7 +1451,7 @@ class Library:
                 f"{outside} of the record's {n} test values are outside double-precision range and cannot be checked here" if outside else "",
                 f"{not_checked} of the {len(picks)} chosen test points ran out of double-precision range and were not checked" if not_checked else "",
                 f"{unreadable} test values could not be read" if unreadable else "") if x)}
-        if done and worst > tolerance:
+        if missed:
             return {"passed": False, "points": done, "of": n, "max_relative_difference": shown, "tolerance": tolerance, **partial}
         if out_of_time:
             # A check cut short proves nothing, however well the points reached agreed.
@@ -1431,7 +1462,8 @@ class Library:
                     "reason": "out of range" if outside or not_checked else "unusable",
                     "note": partial.get("note") or "the record's test values could not be read"}
         return {"passed": True, "points": done, "of": n, "max_relative_difference": shown, "tolerance": tolerance,
-                **({"complete": True} if complete else partial)}
+                **({"complete": True} if complete else partial),
+                "beyond_stated": float(f"{beyond:.3g}")}             # for _computed, which takes it out again
 
     # ---- state ------------------------------------------------------------
     def info(self) -> dict:

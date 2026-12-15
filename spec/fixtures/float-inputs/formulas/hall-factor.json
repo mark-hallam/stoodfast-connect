@@ -1,0 +1,819 @@
+{
+ "id": "hall-factor",
+ "title": "Hall factor",
+ "computes": "the Hall factor (true over measured carrier density) from the Seebeck coefficient",
+ "plain": "A correction needed to count the charge carriers in a material from a Hall measurement.",
+ "fields": [
+  "thermoelectrics",
+  "transport"
+ ],
+ "exact_definition": {
+  "text": "r_H = (3/4)*F_{1/2}(eta)*F_{-1/2}(eta) / F_0(eta)^2, with eta from S*e/k_B = 2*F_1(eta)/F_0(eta) - eta; from 1 in a metal to 3*pi/8 in a non-degenerate semiconductor. F_j(eta) = integral from 0 to infinity of x^j / (1 + exp(x - eta)) dx (complete Fermi-Dirac integral); eta is the reduced chemical potential, fixed by the measured Seebeck coefficient S.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/hall_factor.py",
+  "python": "nullius.packs.hall_factor.r_exact(eta)",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": {
+  "id": "R8",
+  "fingerprint": "848f05e3410daf9731a3a243a9deb4543ff28f3963b0f20fa35abcbb261a6234",
+  "name": "Two branches joined by one switch, precise form (Nullius, 2026)",
+  "expression": "(3*pi/8*(1 + ((-35/6 - 19*sqrt(2)/4 + 32*sqrt(3)/9 + 8*sqrt(6)/3))*exp(2 - (S*e/k_B)))/(1 + ((-41/6 - 4*sqrt(2) + 32*sqrt(3)/9 + 8*sqrt(6)/3))*exp(2 - (S*e/k_B)))) + ((1 + 3*(S*e/k_B)**2/(4*pi**2)) - (3*pi/8*(1 + ((-35/6 - 19*sqrt(2)/4 + 32*sqrt(3)/9 + 8*sqrt(6)/3))*exp(2 - (S*e/k_B)))/(1 + ((-41/6 - 4*sqrt(2) + 32*sqrt(3)/9 + 8*sqrt(6)/3))*exp(2 - (S*e/k_B)))))/(1 + (2*sinh((S*e/k_B)/2)/0.7)**(29/5))",
+  "largest_error": 5.379599691646142e-05,
+  "data_hash": "375f3a0ac738c91483c06fb155915c2718fa9307a1d3b08c15d7a2bb04696add",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "0.0054%",
+  "tuned_numbers": [
+   "0.7",
+   "29/5"
+  ],
+  "label": "New formula: at least twice as accurate as the formula in use, with no more tuned numbers than it.",
+  "record": "https://stoodfast.com/records/hall-factor/R8-848f05e3.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/hall-factor/84.jsonl",
+  "judged": "2026-12-09",
+  "referee": "0.4.2 (commit 38488d9)"
+ },
+ "formula_in_use": {
+  "name": "Lim et al. 2022 (fitted sigmoid)",
+  "id": "R1",
+  "fingerprint": "320f25b5a7d036d1754b5623625b2db47e9bf82b54493f40e5966cc1df393e3c",
+  "expression": "1.17 - 0.216/(1 + exp(((S*e/k_B) - 101e-6/8.617333262e-05)/(67.1e-6/8.617333262e-05)))",
+  "largest_error": 0.0068731551065315255,
+  "data_hash": "375f3a0ac738c91483c06fb155915c2718fa9307a1d3b08c15d7a2bb04696add",
+  "survived": false,
+  "reason": "rejected by the data: chi2/dof = 33.4 (p < 0.001); worst point S = 1200 µV/K off by -0.687%",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "0.687%",
+  "tuned_numbers": [
+   "1.17",
+   "0.216",
+   "101e-6",
+   "67.1e-6"
+  ],
+  "label": "",
+  "record": "https://stoodfast.com/records/hall-factor/R1-320f25b5.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/hall-factor/32.jsonl",
+  "judged": "2026-12-08",
+  "referee": "0.3.1 (commit ddaba76)"
+ },
+ "times_more_accurate": 127.76331884330895,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "R8",
+   "fingerprint": "848f05e3410daf9731a3a243a9deb4543ff28f3963b0f20fa35abcbb261a6234",
+   "name": "Two branches joined by one switch, precise form (Nullius, 2026)",
+   "expression": "(3*pi/8*(1 + ((-35/6 - 19*sqrt(2)/4 + 32*sqrt(3)/9 + 8*sqrt(6)/3))*exp(2 - (S*e/k_B)))/(1 + ((-41/6 - 4*sqrt(2) + 32*sqrt(3)/9 + 8*sqrt(6)/3))*exp(2 - (S*e/k_B)))) + ((1 + 3*(S*e/k_B)**2/(4*pi**2)) - (3*pi/8*(1 + ((-35/6 - 19*sqrt(2)/4 + 32*sqrt(3)/9 + 8*sqrt(6)/3))*exp(2 - (S*e/k_B)))/(1 + ((-41/6 - 4*sqrt(2) + 32*sqrt(3)/9 + 8*sqrt(6)/3))*exp(2 - (S*e/k_B)))))/(1 + (2*sinh((S*e/k_B)/2)/0.7)**(29/5))",
+   "largest_error": 5.379599691646142e-05,
+   "data_hash": "375f3a0ac738c91483c06fb155915c2718fa9307a1d3b08c15d7a2bb04696add",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.0054%",
+   "tuned_numbers": [
+    "0.7",
+    "29/5"
+   ],
+   "label": "New formula: at least twice as accurate as the formula in use, with no more tuned numbers than it.",
+   "record": "https://stoodfast.com/records/hall-factor/R8-848f05e3.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/hall-factor/84.jsonl",
+   "judged": "2026-12-09",
+   "referee": "0.4.2 (commit 38488d9)"
+  },
+  {
+   "id": "R7",
+   "fingerprint": "1a1888309a18faa373660446aff7839777cb8beb04cfe32fdd2f362bdcd52913",
+   "name": "Two branches joined by one switch, short form (Nullius, 2026)",
+   "expression": "(3*pi/8*(1 - (3*sqrt(2)/4 - 1)*exp(2 - (S*e/k_B)))) + ((1 + 3*(S*e/k_B)**2/(4*pi**2)) - (3*pi/8*(1 - (3*sqrt(2)/4 - 1)*exp(2 - (S*e/k_B)))))/(1 + (3*sinh((S*e/k_B)/2)/2)**(24/5))",
+   "largest_error": 0.0003132486462342765,
+   "data_hash": "375f3a0ac738c91483c06fb155915c2718fa9307a1d3b08c15d7a2bb04696add",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.031%",
+   "tuned_numbers": [
+    "24/5",
+    "3/2"
+   ],
+   "label": "New formula: at least twice as accurate as the formula in use, with no more tuned numbers than it.",
+   "record": "https://stoodfast.com/records/hall-factor/R7-1a188830.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/hall-factor/1a.jsonl",
+   "judged": "2026-12-08",
+   "referee": "0.3.1 (commit ddaba76)"
+  }
+ ],
+ "comparison_note": "Where the formula in use is furthest off: its largest error, 0.687%, is at the far edge of the range (S = 1200 µV/K), where its published plateau, 1.17, meets the exact 3π/8 = 1.1781. Away from that edge it is still 0.53% off (at S = 123 µV/K, within 20 to 400 µV/K), about 100 times this formula's largest error, so the gain does not depend on the edge.",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "derived",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Transport/Thermoelectrics.lean",
+    "theorems": [
+     "Stoodfast.Transport.Thermoelectrics.spec_hall_factor_target",
+     "Stoodfast.Transport.hallFactor_eq",
+     "Stoodfast.Physics.FermiDirac.hall_factor_tendsto_atBot",
+     "Stoodfast.Physics.FermiDirac.hall_factor_tendsto_atTop",
+     "Stoodfast.Transport.ThermoelectricLimits.hall_factor_limits"
+    ],
+    "kind": "derived",
+    "proved": "r_H = <tau^2><1>/<tau>^2 for acoustic scattering equals 3F_{1/2}F_{-1/2}/(4F_0^2); limits 3pi/8 (non-degenerate) and 1 (metal) both proved. Both limits stated on the derived Hall factor itself.",
+    "assumed": "Boltzmann transport equation in the relaxation-time approximation; single parabolic band; power-law scattering time tau ~ E^r (Ashcroft & Mermin ch. 13; Lundstrom ch. 3-4).",
+    "not_proved": "That S is strictly monotone in eta (S is the spec's input)."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "short forms in use",
+   "what": "r_H set to 1 or 1.18, or a fitted sigmoid in S",
+   "source": "Lim and co-authors, ACS Applied Energy Materials 5, 4036, 2022"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "correct",
+  "status": "reviewed: correct",
+  "cross_check": "agrees with nullius/packs/hall_factor.py to 1e-31, except at eta >= 60 (4e-20), where the hand-coded code switches to a truncated Sommerfeld series; direct integration at 70 digits confirms this spec (1e-32) (9 December 2026)",
+  "settled": null,
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermoelectrics/hall-factor.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "eta": -40
+   },
+   "value": 1.1780972,
+   "tolerance": 1e-07,
+   "source": "3*pi/8, the Hall factor of a non-degenerate band with acoustic-phonon scattering (Seeger, Semiconductor Physics, ch. on the Hall effect)"
+  }
+ ],
+ "defined_for": "the Hall factor of a single parabolic band (acoustic-phonon scattering)",
+ "newness": "The limits and the integral are in print; the two series and the closed form were not found in the sources checked on 8 December 2026.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "seebeck-mass",
+   "to_title": "Seebeck effective mass",
+   "kind": "formula",
+   "note": "the Seebeck mass includes the Hall factor (n = r_H n_H)"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "fermi-dirac-integrals",
+   "to_title": "Fermi-Dirac integrals F_j(eta)",
+   "kind": "piece",
+   "note": ""
+  },
+  {
+   "type": "shared method",
+   "direction": "out",
+   "to": "lorenz-seebeck",
+   "to_title": "Heat carried by electrons (Lorenz number)",
+   "kind": "formula",
+   "note": "the same two exact branches joined by a switch perfected both"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "brooks-herring-ionized-impurity-mobility",
+   "to_title": "Ionized-impurity mobility in a semiconductor (Brooks-Herring)",
+   "kind": "formula",
+   "note": "the same energy-averaged relaxation time; the Hall factor <tau^2>/<tau>^2 for this tau(E)"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "conwell-weisskopf-impurity-mobility",
+   "to_title": "Ionized-impurity mobility with a cut-off Coulomb potential (Conwell–Weisskopf)",
+   "kind": "formula",
+   "note": "the E^(3/2) energy dependence of tau sets the Hall factor for ionized-impurity scattering"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "two-carrier-hall-coefficient",
+   "to_title": "Two-carrier Hall coefficient at any field",
+   "kind": "formula",
+   "note": "the Hall factor corrects each band's 1/(ne) for energy-dependent scattering; this spec takes each band's factor as 1"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "drude-reflectivity",
+   "to_title": "Reflectivity of a Drude metal at normal incidence",
+   "kind": "formula",
+   "note": "both are free-carrier transport quantities set by a relaxation rate"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "kane-band-seebeck",
+   "to_title": "Seebeck coefficient of a nonparabolic Kane band",
+   "kind": "formula",
+   "note": "the Hall factor of a Kane band uses the same generalized Fermi integrals"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "nernst-coefficient-parabolic-band",
+   "to_title": "Nernst coefficient of a parabolic band",
+   "kind": "formula",
+   "note": "uses the same <tau^2>/<tau>^2 Fermi-integral averages; nondegenerate N = r(k_B/e)r_H*mu"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "nondegenerate-seebeck-reduced-fermi-level",
+   "to_title": "Seebeck coefficient from the reduced Fermi level",
+   "kind": "formula",
+   "note": "same parabolic-band, power-law-scattering Fermi-integral framework"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "single-parabolic-band-conductivity",
+   "to_title": "Electrical conductivity of a single parabolic band with power-law scattering",
+   "kind": "formula",
+   "note": "ratio of Fermi-window averages of tau^2 and tau for the same band"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "acoustic-phonon-mobility-fermi-dirac",
+   "to_title": "Acoustic-phonon deformation-potential mobility at any degeneracy",
+   "kind": "formula",
+   "note": "the Hall mobility is this drift mobility times the acoustic-phonon Hall factor"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "polar-optical-phonon-mobility",
+   "to_title": "Mobility limited by polar optical phonons",
+   "kind": "formula",
+   "note": "the Hall factor uses <<tau^2>>/<<tau>>^2 with the same tau(E)"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/hall-factor.html",
+ "json": "https://stoodfast.com/formulas/hall-factor.json",
+ "proven_error_bound": {
+  "proven": true,
+  "bound": 5.5e-05,
+  "range": {
+   "eta": [
+    -12,
+    150
+   ]
+  },
+  "covers": {
+   "S": [
+    1.889992673104928e-06,
+    0.0012064269214333196
+   ]
+  },
+  "fixed": {},
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "certified": "2026-12-11",
+  "reason": null,
+  "pieces": 134,
+  "bound_text": "<= 0.0055%",
+  "error_status": "proven",
+  "error_unit": "relative fraction (multiply by 100 for percent)"
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:ee395b039957cf9a78dc90395d5985d6e5c8d713315cf4f1395363184cfcd5c9",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(3/4)*fermi(-1/2, eta)*fermi(1/2, eta)/fermi(0, eta)^2",
+    "input:S": "k_B*(2*fermi(1, eta)/fermi(0, eta) - eta)/e"
+   },
+   "latex": {
+    "target": "\\frac{3 \\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right) \\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right)}{4 {\\mathcal{F}_{0}\\left(\\eta\\right)}^{2}}",
+    "input:S": "\\frac{k_{B} \\left(\\frac{2 \\mathcal{F}_{1}\\left(\\eta\\right)}{\\mathcal{F}_{0}\\left(\\eta\\right)} - \\eta\\right)}{e}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>r</mi><mi>H</mi></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>",
+    "input:S": "<math display=\"block\"><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mn>1</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow></mfrac><mo>&#x2212;</mo><mi>&eta;</mi></mrow><mo>)</mo></mrow></mrow><mrow><mi>e</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(eta):\n    return (mp.mpf(3)/4 * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-2)) * mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta))) * mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))))\n",
+    "input:S": "def f(e, eta, k_B):\n    return (k_B * ((mp.mpf(-1) * eta) + (mp.mpf(2) * mp.power(mp.re(-mp.gamma(mp.mpf(0) + 1) * mp.polylog(mp.mpf(0) + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.re(-mp.gamma(mp.mpf(1) + 1) * mp.polylog(mp.mpf(1) + 1, -mp.exp(eta))))) * mp.power(e, mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "S": {
+     "unit": "kg*m**2/(s**3*A*K)",
+     "meaning": "Seebeck coefficient (magnitude)"
+    },
+    "eta": {
+     "unit": "1",
+     "meaning": "parameter",
+     "range": [
+      -12,
+      150
+     ]
+    }
+   },
+   "constants": [
+    "k_B",
+    "e"
+   ],
+   "functions": {
+    "fermi": "fermi(j, eta) = integral from 0 to oo of x^j / (1 + exp(x - eta)) dx (the complete Fermi-Dirac integral, without the 1/Gamma(j+1) normalisation)"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 6.881454042959036e-48
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "eta": "-12.0"
+     },
+     "inputs": {
+      "S": "0.00120642692143331969428358211541"
+     },
+     "value": "1.17809680601064265855113059522"
+    },
+    {
+     "at": {
+      "eta": "-3.473684210526315"
+     },
+     "inputs": {
+      "S": "0.000473005583175004443867761380116"
+     },
+     "value": "1.17592862666074049579296082057"
+    },
+    {
+     "at": {
+      "eta": "5.05263157894737"
+     },
+     "inputs": {
+      "S": "0.0000552726392608251819779352967922"
+     },
+     "value": "1.02746010949671605352929672653"
+    },
+    {
+     "at": {
+      "eta": "13.578947368421055"
+     },
+     "inputs": {
+      "S": "0.0000208776988408287479277542965396"
+     },
+     "value": "1.00441979380575762457758162817"
+    },
+    {
+     "at": {
+      "eta": "22.10526315789474"
+     },
+     "inputs": {
+      "S": "0.0000128249502580441127717447745696"
+     },
+     "value": "1.00167786068255935403828260096"
+    },
+    {
+     "at": {
+      "eta": "30.631578947368425"
+     },
+     "inputs": {
+      "S": "0.00000925511876004532141310111848684"
+     },
+     "value": "1.00087514524340099312365463541"
+    },
+    {
+     "at": {
+      "eta": "39.15789473684211"
+     },
+     "inputs": {
+      "S": "0.00000723989128810355336070826247123"
+     },
+     "value": "1.00053586480341898341227844147"
+    },
+    {
+     "at": {
+      "eta": "47.684210526315795"
+     },
+     "inputs": {
+      "S": "0.00000594534119023073332450028341807"
+     },
+     "value": "1.00036147990328934776351239365"
+    },
+    {
+     "at": {
+      "eta": "56.21052631578948"
+     },
+     "inputs": {
+      "S": "0.00000504351977373506030916972889134"
+     },
+     "value": "1.00026018273773449394091912847"
+    },
+    {
+     "at": {
+      "eta": "64.73684210526316"
+     },
+     "inputs": {
+      "S": "0.00000437925131573093042559266957682"
+     },
+     "value": "1.00019618299749131450614254493"
+    },
+    {
+     "at": {
+      "eta": "73.26315789473685"
+     },
+     "inputs": {
+      "S": "0.00000386959706777948594373010352364"
+     },
+     "value": "1.00015318880272353990227749331"
+    },
+    {
+     "at": {
+      "eta": "81.78947368421053"
+     },
+     "inputs": {
+      "S": "0.00000346620277886038895864889081648"
+     },
+     "value": "1.00012292134043061463154058004"
+    },
+    {
+     "at": {
+      "eta": "90.31578947368422"
+     },
+     "inputs": {
+      "S": "0.00000313897384519175084398898965309"
+     },
+     "value": "1.00010081197644015453196738968"
+    },
+    {
+     "at": {
+      "eta": "98.8421052631579"
+     },
+     "inputs": {
+      "S": "0.0000028681997435298426271036812713"
+     },
+     "value": "1.00008417218249100457007157545"
+    },
+    {
+     "at": {
+      "eta": "107.36842105263159"
+     },
+     "inputs": {
+      "S": "0.00000264043094036717865600793860962"
+     },
+     "value": "1.00007133612295751071608385881"
+    },
+    {
+     "at": {
+      "eta": "115.89473684210527"
+     },
+     "inputs": {
+      "S": "0.00000244617580306496115446929486503"
+     },
+     "value": "1.00006122702198879287447580864"
+    },
+    {
+     "at": {
+      "eta": "124.42105263157896"
+     },
+     "inputs": {
+      "S": "0.00000227854446630670239657110469787"
+     },
+     "value": "1.00005312380498060828598362519"
+    },
+    {
+     "at": {
+      "eta": "132.94736842105266"
+     },
+     "inputs": {
+      "S": "0.00000213241453616351698046378760673"
+     },
+     "value": "1.00004652887948154876337575641"
+    },
+    {
+     "at": {
+      "eta": "141.47368421052633"
+     },
+     "inputs": {
+      "S": "0.00000200389848152866237759938174868"
+     },
+     "value": "1.00004108989378256033531610856"
+    },
+    {
+     "at": {
+      "eta": "150.0"
+     },
+     "inputs": {
+      "S": "0.00000188999267310492806441232332308"
+     },
+     "value": "1.00003655168327412591924222359"
+    }
+   ]
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:3827996519ff8c491485802c810083285cb29b9ba1c499b785dda201a581d75e",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1 + (3/4)*S^2*e^2/(pi^2*k_B^2) - (3/8)*pi*(1 + ((32/9)*sqrt(3) + (8/3)*sqrt(6) - (35/6) - (19/4)*sqrt(2))*exp(2 - S*e/k_B))/((1 + ((32/9)*sqrt(3) + (8/3)*sqrt(6) - (41/6) - 4*sqrt(2))*exp(2 - S*e/k_B))))/((1 + 32*(sinh((1/2)*S*e/k_B)/0.7)^(29/5)*2^(4/5))) + (3/8)*pi*(1 + ((32/9)*sqrt(3) + (8/3)*sqrt(6) - (35/6) - (19/4)*sqrt(2))*exp(2 - S*e/k_B))/((1 + ((32/9)*sqrt(3) + (8/3)*sqrt(6) - (41/6) - 4*sqrt(2))*exp(2 - S*e/k_B)))"
+   },
+   "latex": {
+    "target": "\\frac{\\left(1 + \\frac{3 {S}^{2} {e}^{2}}{4 {\\pi}^{2} {k_{B}}^{2}} - \\frac{3 \\pi \\left(1 + \\left(\\frac{32 \\sqrt{3}}{9} + \\frac{8 \\sqrt{6}}{3} - \\frac{35}{6} - \\frac{19 \\sqrt{2}}{4}\\right) \\mathrm{e}^{2 - \\frac{S e}{k_{B}}}\\right)}{8 \\left(1 + \\left(\\frac{32 \\sqrt{3}}{9} + \\frac{8 \\sqrt{6}}{3} - \\frac{41}{6} - 4 \\sqrt{2}\\right) \\mathrm{e}^{2 - \\frac{S e}{k_{B}}}\\right)}\\right)}{\\left(1 + 32 {\\left(\\frac{\\sinh\\left(\\frac{S e}{2 k_{B}}\\right)}{0.7}\\right)}^{\\frac{29}{5}} {2}^{\\frac{4}{5}}\\right)} + \\frac{3 \\pi \\left(1 + \\left(\\frac{32 \\sqrt{3}}{9} + \\frac{8 \\sqrt{6}}{3} - \\frac{35}{6} - \\frac{19 \\sqrt{2}}{4}\\right) \\mathrm{e}^{2 - \\frac{S e}{k_{B}}}\\right)}{8 \\left(1 + \\left(\\frac{32 \\sqrt{3}}{9} + \\frac{8 \\sqrt{6}}{3} - \\frac{41}{6} - 4 \\sqrt{2}\\right) \\mathrm{e}^{2 - \\frac{S e}{k_{B}}}\\right)}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>r</mi><mi>H</mi></msub><mo>=</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><msup><mi>S</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>e</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><msub><mi>k</mi><mi>B</mi></msub><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mn>32</mn><mo>&#x2062;</mo><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>9</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>8</mn><mo>&#x2062;</mo><msqrt><mn>6</mn></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac><mo>&#x2212;</mo><mfrac><mn>35</mn><mn>6</mn></mfrac><mo>&#x2212;</mo><mfrac><mrow><mn>19</mn><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>4</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>8</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mn>32</mn><mo>&#x2062;</mo><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>9</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>8</mn><mo>&#x2062;</mo><msqrt><mn>6</mn></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac><mo>&#x2212;</mo><mfrac><mn>41</mn><mn>6</mn></mfrac><mo>&#x2212;</mo><mrow><mn>4</mn><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mn>32</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">sinh</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mn>0.7</mn></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>29</mn><mn>5</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>2</mn><mfrac><mn>4</mn><mn>5</mn></mfrac></msup></mrow></mrow><mo>)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mn>32</mn><mo>&#x2062;</mo><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>9</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>8</mn><mo>&#x2062;</mo><msqrt><mn>6</mn></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac><mo>&#x2212;</mo><mfrac><mn>35</mn><mn>6</mn></mfrac><mo>&#x2212;</mo><mfrac><mrow><mn>19</mn><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>4</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>8</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mrow><mo>(</mo><mrow><mfrac><mrow><mn>32</mn><mo>&#x2062;</mo><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>9</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>8</mn><mo>&#x2062;</mo><msqrt><mn>6</mn></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac><mo>&#x2212;</mo><mfrac><mn>41</mn><mn>6</mn></mfrac><mo>&#x2212;</mo><mrow><mn>4</mn><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2212;</mo><mfrac><mrow><mi>S</mi><mo>&#x2062;</mo><mi>e</mi></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></mrow></msup></mrow></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(S, e, k_B):\n    return ((mp.power((mp.mpf(1) + (mp.mpf(32) * mp.power((mp.power(mp.mpf(7)/10, mp.mpf(-1)) * mp.sinh((mp.mpf(1)/2 * S * e * mp.power(k_B, mp.mpf(-1))))), mp.mpf(29)/5) * mp.power(mp.mpf(2), mp.mpf(4)/5))), mp.mpf(-1)) * (mp.mpf(1) + (mp.mpf(-3)/8 * mp.pi * mp.power((mp.mpf(1) + ((mp.mpf(-41)/6 + (mp.mpf(-4) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + (mp.mpf(32)/9 * mp.power(mp.mpf(3), mp.mpf(1)/2)) + (mp.mpf(8)/3 * mp.power(mp.mpf(6), mp.mpf(1)/2))) * mp.exp((mp.mpf(2) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1))))))), mp.mpf(-1)) * (mp.mpf(1) + ((mp.mpf(-35)/6 + (mp.mpf(-19)/4 * mp.power(mp.mpf(2), mp.mpf(1)/2)) + (mp.mpf(32)/9 * mp.power(mp.mpf(3), mp.mpf(1)/2)) + (mp.mpf(8)/3 * mp.power(mp.mpf(6), mp.mpf(1)/2))) * mp.exp((mp.mpf(2) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1)))))))) + (mp.mpf(3)/4 * mp.power(mp.pi, mp.mpf(-2)) * mp.power(S, mp.mpf(2)) * mp.power(e, mp.mpf(2)) * mp.power(k_B, mp.mpf(-2))))) + (mp.mpf(3)/8 * mp.pi * mp.power((mp.mpf(1) + ((mp.mpf(-41)/6 + (mp.mpf(-4) * mp.power(mp.mpf(2), mp.mpf(1)/2)) + (mp.mpf(32)/9 * mp.power(mp.mpf(3), mp.mpf(1)/2)) + (mp.mpf(8)/3 * mp.power(mp.mpf(6), mp.mpf(1)/2))) * mp.exp((mp.mpf(2) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1))))))), mp.mpf(-1)) * (mp.mpf(1) + ((mp.mpf(-35)/6 + (mp.mpf(-19)/4 * mp.power(mp.mpf(2), mp.mpf(1)/2)) + (mp.mpf(32)/9 * mp.power(mp.mpf(3), mp.mpf(1)/2)) + (mp.mpf(8)/3 * mp.power(mp.mpf(6), mp.mpf(1)/2))) * mp.exp((mp.mpf(2) + (mp.mpf(-1) * S * e * mp.power(k_B, mp.mpf(-1)))))))))\n"
+   },
+   "symbols": {
+    "S": {
+     "unit": "kg*m**2/(s**3*A*K)",
+     "meaning": "Seebeck coefficient (magnitude)"
+    }
+   },
+   "constants": [
+    "e",
+    "k_B"
+   ],
+   "functions": {
+    "exp": "exp",
+    "sinh": "sinh"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.5607671178340378e-50
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "S": "0.00120642692143331969428358211541"
+     },
+     "value": "1.17809680601064266284336412079",
+     "exact": "1.17809680601064265855113059522"
+    },
+    {
+     "at": {
+      "S": "0.000473005583175004443867761380116"
+     },
+     "value": "1.17592865485618302427680572227",
+     "exact": "1.17592862666074049579296082057"
+    },
+    {
+     "at": {
+      "S": "0.0000552726392608251819779352967922"
+     },
+     "value": "1.02748117110565653167822152203",
+     "exact": "1.02746010949671605352929672653"
+    },
+    {
+     "at": {
+      "S": "0.0000208776988408287479277542965396"
+     },
+     "value": "1.0044214376137366206977594886",
+     "exact": "1.00441979380575762457758162817"
+    },
+    {
+     "at": {
+      "S": "0.0000128249502580441127717447745696"
+     },
+     "value": "1.00168017640443545387822393071",
+     "exact": "1.00167786068255935403828260096"
+    },
+    {
+     "at": {
+      "S": "0.00000925511876004532141310111848684"
+     },
+     "value": "1.00087605261738670843176026656",
+     "exact": "1.00087514524340099312365463541"
+    },
+    {
+     "at": {
+      "S": "0.00000723989128810355336070826247123"
+     },
+     "value": "1.000536260118396637748892321",
+     "exact": "1.00053586480341898341227844147"
+    },
+    {
+     "at": {
+      "S": "0.00000594534119023073332450028341807"
+     },
+     "value": "1.00036167459139115521223957335",
+     "exact": "1.00036147990328934776351239365"
+    },
+    {
+     "at": {
+      "S": "0.00000504351977373506030916972889134"
+     },
+     "value": "1.00026028850505900620387964606",
+     "exact": "1.00026018273773449394091912847"
+    },
+    {
+     "at": {
+      "S": "0.00000437925131573093042559266957682"
+     },
+     "value": "1.0001962450261011376877873972",
+     "exact": "1.00019618299749131450614254493"
+    },
+    {
+     "at": {
+      "S": "0.00000386959706777948594373010352364"
+     },
+     "value": "1.00015322744521681788359611051",
+     "exact": "1.00015318880272353990227749331"
+    },
+    {
+     "at": {
+      "S": "0.00000346620277886038895864889081648"
+     },
+     "value": "1.00012294661218232780872126664",
+     "exact": "1.00012292134043061463154058004"
+    },
+    {
+     "at": {
+      "S": "0.00000313897384519175084398898965309"
+     },
+     "value": "1.00010082917462948195337891991",
+     "exact": "1.00010081197644015453196738968"
+    },
+    {
+     "at": {
+      "S": "0.0000028681997435298426271036812713"
+     },
+     "value": "1.00008418428041716993860474651",
+     "exact": "1.00008417218249100457007157545"
+    },
+    {
+     "at": {
+      "S": "0.00000264043094036717865600793860962"
+     },
+     "value": "1.00007134487442726194892865964",
+     "exact": "1.00007133612295751071608385881"
+    },
+    {
+     "at": {
+      "S": "0.00000244617580306496115446929486503"
+     },
+     "value": "1.00006123350580681257636536754",
+     "exact": "1.00006122702198879287447580864"
+    },
+    {
+     "at": {
+      "S": "0.00000227854446630670239657110469787"
+     },
+     "value": "1.00005312870898645082498218098",
+     "exact": "1.00005312380498060828598362519"
+    },
+    {
+     "at": {
+      "S": "0.00000213241453616351698046378760673"
+     },
+     "value": "1.00004653265605363181477716978",
+     "exact": "1.00004652887948154876337575641"
+    },
+    {
+     "at": {
+      "S": "0.00000200389848152866237759938174868"
+     },
+     "value": "1.00004109284860310857437381189",
+     "exact": "1.00004108989378256033531610856"
+    },
+    {
+     "at": {
+      "S": "0.00000188999267310492806441232332308"
+     },
+     "value": "1.00003655402787700022629474201",
+     "exact": "1.00003655168327412591924222359"
+    }
+   ]
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/hall-factor.json"
+ },
+ "accuracy": {
+  "status": "proven",
+  "value": 5.5e-05,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.0055%",
+  "range": "|S| 1.89–1,206 µV/K",
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/certified/hall-factor.json",
+  "applies_to": "most_exact_formula",
+  "measured_value": 5.379599691646142e-05,
+  "measured_percent_text": "0.0054%",
+  "independent_review": "correct"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "hall-factor",
+  "permanent_url": "https://stoodfast.com/formulas/hall-factor.html",
+  "json": "https://stoodfast.com/formulas/hall-factor.json",
+  "fingerprint": "nff1:ee395b039957cf9a78dc90395d5985d6e5c8d713315cf4f1395363184cfcd5c9",
+  "most_exact_formula_fingerprint": "848f05e3410daf9731a3a243a9deb4543ff28f3963b0f20fa35abcbb261a6234",
+  "record_version": "dc9555f732596599",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "r_H": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "S": {
+    "role": "input",
+    "unit": "kg*m**2/(s**3*A*K)",
+    "ucum": "kg.m2.s-3.A-1.K-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/V-PER-K"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   },
+   "e": {
+    "name": "elementary charge",
+    "codata_name": "elementary charge",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?e",
+    "wikidata": "http://www.wikidata.org/entity/Q2101",
+    "wikipedia": "https://en.wikipedia.org/wiki/Elementary_charge"
+   }
+  },
+  "functions": {
+   "fermi": {
+    "dlmf": "https://dlmf.nist.gov/25.12",
+    "dlmf_title": "Polylogarithms (Fermi-Dirac integrals are in part iii; DLMF's F_s carries a 1/Gamma(s+1) factor that this library's fermi(j, eta) does not)"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Hall factor.\" Stoodfast formula library, formula hall-factor, record version dc9555f732596599, 2026-12-11. https://stoodfast.com/formulas/hall-factor.html",
+  "bibtex": "https://stoodfast.com/formulas/hall-factor.bib",
+  "csl_json": "https://stoodfast.com/formulas/hall-factor.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "r_H",
+  "unit": "1",
+  "meaning": "Hall factor"
+ }
+}

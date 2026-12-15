@@ -38,7 +38,8 @@ def test_conformance(case, fixture_lib):
     check(fixture_lib.run(case["action"], case["args"]), case["expect"])
 
 
-PROVEN = [c for c in CASES if c.get("needs") == "arb"]
+SHAPES = ("exact-inputs", "float-inputs")
+PROVEN = [c for c in CASES if c.get("needs") == "arb" and c.get("site") not in SHAPES]
 ALSO_PROVEN = [c for c in PLAIN if c["action"] == "evaluate_formula" and not c.get("computed_only")]
 
 
@@ -74,6 +75,20 @@ AS_WRITTEN = [c for c in CASES if c.get("site") == "exact-as-written"]
 @pytest.mark.parametrize("case", AS_WRITTEN, ids=[c["name"] for c in AS_WRITTEN])
 def test_conformance_on_the_site_that_says_exact_as_written(case, as_written_lib):
     check(as_written_lib.run(case["action"], case["args"]), case["expect"])
+
+
+SHAPED = [c for c in CASES if c.get("site") in SHAPES]
+
+
+@pytest.mark.parametrize("case", [c for c in SHAPED if "needs" not in c], ids=[f"{c['site']}: {c['name']}" for c in SHAPED if "needs" not in c])
+def test_conformance_on_both_shapes_of_test_values(case, shape_libs):
+    check(shape_libs[case["site"]].run(case["action"], case["args"]), case["expect"])
+
+
+@pytest.mark.arb
+@pytest.mark.parametrize("case", [c for c in SHAPED if c.get("needs") == "arb"], ids=[f"{c['site']}: {c['name']}" for c in SHAPED if c.get("needs") == "arb"])
+def test_conformance_of_proven_results_on_both_shapes(case, shape_libs):
+    check(shape_libs[case["site"]].run(case["action"], case["args"]), case["expect"])
 
 
 DOUBLE = [c for c in CASES if "expect_double" in c]

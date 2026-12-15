@@ -622,6 +622,14 @@ class ArbBackend:
             return None
         return x
 
+    def apart(self, v, lower: str, upper: str) -> bool:
+        """True when the ball certainly does not meet the interval [lower, upper] of real numbers: two proven
+        enclosures of one value always meet, so a gap between them means they enclose different values."""
+        v = self._ball(v)
+        if not v.imag.contains(0):
+            return True
+        return bool(v.real < self.from_text(lower).real) or bool(v.real > self.from_text(upper).real)
+
     def rel_diff(self, a, b) -> float:
         """An upper bound of |a - b| / max(|a|, |b|)."""
         a, b = self._ball(a), self._ball(b)

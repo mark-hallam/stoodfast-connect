@@ -8,6 +8,25 @@ registry manifest all carry it. The Python package `stoodfast` also holds a date
 released whenever the site's data changes under a dated number, `0.1.<YYYYMMDD>`, and says which connector code it
 contains (`stoodfast --version`).
 
+## 0.1.5 (December 2026)
+
+### Both shapes of test values are read
+
+- **Test values at exact decimal inputs.** The site is moving to test values whose inputs are exact decimals ("77.4" is
+  774/10), each value with the number of digits known and how: proven, with a lower and an upper bound, or computed by two
+  methods that agree (`test_values_version` 2). The Python package, the JavaScript package and the hosted connector
+  read such inputs as the decimals they are, at every precision. Files without the version keep their meaning (an input
+  of up to 17 digits is the float64 number nearest to it) and give the answers they gave.
+- **The self-check follows.** A test value is held to the digits it states. Where it carries a proven enclosure, a proven
+  result must meet it: a gap between the two is a refusal at any size (`self_check.compared`). Elsewhere the limits are
+  the ones there were. The warning that a record's printed values agree to so many digits is for the older shape only.
+- **What the printed Python code gives.** `get_formula` passes on `python_digits`, with a sentence where the code gives fewer
+  digits than the test values (seven forms), and says that each test input is the exact decimal shown.
+- The OpenAPI document describes the new fields, all optional. The dataset has three more columns (`test_values_version`,
+  `exact_python_digits`, `most_exact_python_digits`), and its card describes the test values it holds.
+- Every conformance question about test values is asked of the same records in both shapes.
+- `stoodfast-mcp` 0.1.5 asks for a `stoodfast` release that has this code.
+
 ## 0.1.4 (December 2026)
 
 ### The hosted calculator proves its digits

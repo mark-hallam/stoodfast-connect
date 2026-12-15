@@ -1,0 +1,717 @@
+{
+ "id": "berg-sorensen-trap-power-spectrum",
+ "title": "Optical-trap power spectrum with hydrodynamic and aliasing corrections",
+ "computes": "the expected power spectral density of the sampled position of a bead held in an optical trap. The bead's friction depends on frequency (the full unsteady-Stokes friction with the Basset term and the added fluid mass), and sampling at a finite rate folds higher frequencies back into the measured band (aliasing). The model is a sphere far from any surface, sampled instantly with no electronic filter.",
+ "plain": "",
+ "fields": [
+  "biophysics",
+  "optics",
+  "fluids"
+ ],
+ "exact_definition": {
+  "text": "P = k_B*T/(12*pi**3*eta*R)*(nsum((1 + R*sqrt(pi*rho_f*(f + n*f_s)/eta))/((kappa/(12*pi**2*eta*R) - (f + n*f_s)*sqrt(f + n*f_s)*R*sqrt(pi*rho_f/eta) - (f + n*f_s)**2*2*pi*R**2*(2*rho_p + rho_f)/(9*eta))**2 + ((f + n*f_s) + (f + n*f_s)*sqrt(f + n*f_s)*R*sqrt(pi*rho_f/eta))**2), n, 0, oo) + nsum((1 + R*sqrt(pi*rho_f*(n*f_s - f)/eta))/((kappa/(12*pi**2*eta*R) - (n*f_s - f)*sqrt(n*f_s - f)*R*sqrt(pi*rho_f/eta) - (n*f_s - f)**2*2*pi*R**2*(2*rho_p + rho_f)/(9*eta))**2 + ((n*f_s - f) + (n*f_s - f)*sqrt(n*f_s - f)*R*sqrt(pi*rho_f/eta))**2), n, 1, oo))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/berg-sorensen-trap-power-spectrum.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "plain Lorentzian (no hydrodynamics, no aliasing)",
+  "expression": "k_B*T/(6*pi*eta*R)/(2*pi**2*((kappa/(12*pi**2*eta*R))**2 + f**2))",
+  "source": "Gittes & Schmidt, Methods Cell Biol. 55, 129 (1998); Berg-Sorensen & Flyvbjerg, Rev. Sci. Instrum. 75, 594 (2004)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "frequency-dependent friction of an oscillating sphere",
+   "what": "Stokes's unsteady drag on an oscillating sphere: the friction gains the factor 1 + (1 - i)*sqrt(f/f_nu) plus an added mass of half the displaced fluid",
+   "source": "G. G. Stokes, Trans. Camb. Phil. Soc. 9, 8 (1851)"
+  },
+  {
+   "stage": "Brownian motion in a harmonic well",
+   "what": "the Ornstein-Uhlenbeck process, whose position spectrum is a Lorentzian with corner frequency kappa/(2*pi*gamma0)",
+   "source": "Uhlenbeck & Ornstein, Phys. Rev. 36, 823 (1930)"
+  },
+  {
+   "stage": "Lorentzian calibration of optical traps",
+   "what": "power-spectrum calibration of trap stiffness from the corner frequency",
+   "source": "Gittes & Schmidt, Methods Cell Biol. 55, 129 (1998)"
+  },
+  {
+   "stage": "exact sampled spectrum",
+   "what": "the hydrodynamically correct spectrum, including inertia, summed over aliases; the exact discrete-time result for the Lorentzian case",
+   "source": "K. Berg-Sorensen & H. Flyvbjerg, Rev. Sci. Instrum. 75, 594 (2004)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-medium)",
+  "review": "minor issues",
+  "reference": "K. Berg-Sorensen and H. Flyvbjerg, 'Power spectrum analysis for optical tweezers', Rev. Sci. Instrum. 75, 594-612 (2004), Eqs. (21), (32)-(34)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "f": 400,
+    "f_s": 1000,
+    "T": 300,
+    "eta": 0.001,
+    "R": 1e-07,
+    "rho_f": 1000,
+    "rho_p": 1050,
+    "kappa": 1e-05
+   },
+   "value": 4.1087e-19,
+   "tolerance": 0.02,
+   "source": "Value of the published closed form for the aliased Lorentzian, P = (dx)^2*dt/(1 + c^2 - 2*c*cos(2*pi*f*dt)) with c = exp(-2*pi*f_c*dt) and (dx)^2 = (1 - c^2)*k_B*T/kappa (Berg-Sorensen & Flyvbjerg, Rev. Sci. Instrum. 75, 594 (2004); equation number to trace). Here f_c = 844.34 Hz, so aliasing raises P about 3.4 times above the plain Lorentzian. That closed form leaves out hydrodynamics, which for this 100 nm bead changes P by less than 1%, hence the 2% tolerance."
+  }
+ ],
+ "defined_for": "the expected power spectral density of the sampled position of a bead held in an optical trap. The bead's friction depends on frequency (the full unsteady-Stokes friction with the Basset term and the added fluid mass), and sampling at a finite rate folds higher frequencies back into the measured band (aliasing). The model is a sphere far from any surface, sampled instantly with no electronic filter.",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "einstein-relation",
+   "to_title": "Einstein relation",
+   "kind": "formula",
+   "note": "D = k_B*T/gamma0 with gamma0 = 6*pi*eta*R sets the spectrum's prefactor"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "stokes-second-problem",
+   "to_title": "Flow above a plate oscillating in its own plane (Stokes' second problem)",
+   "kind": "formula",
+   "note": "f_nu = eta/(pi*rho_f*R**2) is the frequency at which the viscous penetration depth equals the bead radius"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "womersley-pulsatile-flow",
+   "to_title": "Oscillatory flow rate in a rigid tube (Womersley)",
+   "kind": "formula",
+   "note": "friction set by an oscillatory boundary layer, scaling as sqrt(frequency)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "oseen-sphere-drag",
+   "to_title": "Oseen-corrected drag on a sphere",
+   "kind": "formula",
+   "note": "correction to Stokes drag on a sphere (inertia in steady flow there; unsteady inertia here)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "driven-oscillator-resonance-peak",
+   "to_title": "Resonance peak of a driven damped oscillator",
+   "kind": "formula",
+   "note": "the denominator is a damped oscillator's response, with mass m* and frequency-dependent damping"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "quantum-johnson-noise",
+   "to_title": "Thermal noise voltage of a resistor with the quantum correction",
+   "kind": "formula",
+   "note": "fluctuation-dissipation: the spectrum follows from the real part of the friction"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "fcs-3d-gaussian-autocorrelation",
+   "to_title": "Fluorescence correlation autocorrelation for 3-D diffusion",
+   "kind": "formula",
+   "note": "both fit a Brownian-motion fluctuation spectrum or correlation to calibrate a diffusion coefficient"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "brenner-sphere-wall-drag",
+   "to_title": "Drag on a sphere moving towards a wall",
+   "kind": "formula",
+   "note": "optical-trap calibration near a surface uses this drag factor"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/berg-sorensen-trap-power-spectrum.html",
+ "json": "https://stoodfast.com/formulas/berg-sorensen-trap-power-spectrum.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:5efa1cfdc5959c077d1aef6d8ff0281754d42e5a4797fca5c8503e5083fa64c3",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/12)*T*k_B*(nsum((1 + R*sqrt(rho_f*(_b2*f_s - f)/eta)*sqrt(pi))/((((1/12)*kappa/(pi^2*R*eta) - R*(_b2*f_s - f)^(3/2)*sqrt(rho_f/eta)*sqrt(pi) - (2/9)*pi*(_b2*f_s - f)^2*R^2*(rho_f + 2*rho_p)/eta)^2 + (R*(_b2*f_s - f)^(3/2)*sqrt(rho_f/eta)*sqrt(pi) + _b2*f_s - f)^2)), _b2, 1, oo) + nsum((1 + R*sqrt(rho_f*(f + _b1*f_s)/eta)*sqrt(pi))/((((1/12)*kappa/(pi^2*R*eta) - R*(f + _b1*f_s)^(3/2)*sqrt(rho_f/eta)*sqrt(pi) - (2/9)*pi*(f + _b1*f_s)^2*R^2*(rho_f + 2*rho_p)/eta)^2 + (f + R*(f + _b1*f_s)^(3/2)*sqrt(rho_f/eta)*sqrt(pi) + _b1*f_s)^2)), _b1, 0, oo))/(pi^3*R*eta)"
+   },
+   "latex": {
+    "target": "\\frac{T k_{B} \\left(\\sum_{u_{2}=1}^{\\infty} \\left[\\frac{\\left(1 + R \\sqrt{\\frac{\\rho_{f} \\left(u_{2} f_{s} - f\\right)}{\\eta}} \\sqrt{\\pi}\\right)}{\\left({\\left(\\frac{\\kappa}{12 {\\pi}^{2} R \\eta} - R {\\left(u_{2} f_{s} - f\\right)}^{\\frac{3}{2}} \\sqrt{\\frac{\\rho_{f}}{\\eta}} \\sqrt{\\pi} - \\frac{2 \\pi {\\left(u_{2} f_{s} - f\\right)}^{2} {R}^{2} \\left(\\rho_{f} + 2 \\rho_{p}\\right)}{9 \\eta}\\right)}^{2} + {\\left(R {\\left(u_{2} f_{s} - f\\right)}^{\\frac{3}{2}} \\sqrt{\\frac{\\rho_{f}}{\\eta}} \\sqrt{\\pi} + u_{2} f_{s} - f\\right)}^{2}\\right)}\\right] + \\sum_{u_{1}=0}^{\\infty} \\left[\\frac{\\left(1 + R \\sqrt{\\frac{\\rho_{f} \\left(f + u_{1} f_{s}\\right)}{\\eta}} \\sqrt{\\pi}\\right)}{\\left({\\left(\\frac{\\kappa}{12 {\\pi}^{2} R \\eta} - R {\\left(f + u_{1} f_{s}\\right)}^{\\frac{3}{2}} \\sqrt{\\frac{\\rho_{f}}{\\eta}} \\sqrt{\\pi} - \\frac{2 \\pi {\\left(f + u_{1} f_{s}\\right)}^{2} {R}^{2} \\left(\\rho_{f} + 2 \\rho_{p}\\right)}{9 \\eta}\\right)}^{2} + {\\left(f + R {\\left(f + u_{1} f_{s}\\right)}^{\\frac{3}{2}} \\sqrt{\\frac{\\rho_{f}}{\\eta}} \\sqrt{\\pi} + u_{1} f_{s}\\right)}^{2}\\right)}\\right]\\right)}{12 {\\pi}^{3} R \\eta}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><munderover><mo>&#x2211;</mo><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><mi>&#x221E;</mi></munderover><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi>R</mi><mo>&#x2062;</mo><msqrt><mfrac><mrow><msub><mi>&rho;</mi><mi>f</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>&#x2062;</mo><msub><mi>f</mi><mi>s</mi></msub></mrow><mo>&#x2212;</mo><mi>f</mi></mrow><mo>)</mo></mrow></mrow><mrow><mi>&eta;</mi></mrow></mfrac></msqrt><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><msup><mrow><mo>(</mo><mrow><mfrac><mrow><mi>&kappa;</mi></mrow><mrow><mn>12</mn><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mn>2</mn></msup><mo>&#x2062;</mo><mi>R</mi><mo>&#x2062;</mo><mi>&eta;</mi></mrow></mfrac><mo>&#x2212;</mo><mrow><mi>R</mi><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>&#x2062;</mo><msub><mi>f</mi><mi>s</mi></msub></mrow><mo>&#x2212;</mo><mi>f</mi></mrow><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup><mo>&#x2062;</mo><msqrt><mfrac><mrow><msub><mi>&rho;</mi><mi>f</mi></msub></mrow><mrow><mi>&eta;</mi></mrow></mfrac></msqrt><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt></mrow><mo>&#x2212;</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>&#x2062;</mo><msub><mi>f</mi><mi>s</mi></msub></mrow><mo>&#x2212;</mo><mi>f</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>R</mi><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><msub><mi>&rho;</mi><mi>f</mi></msub><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>p</mi></msub></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>9</mn><mo>&#x2062;</mo><mi>&eta;</mi></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mrow><mrow><mi>R</mi><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>&#x2062;</mo><msub><mi>f</mi><mi>s</mi></msub></mrow><mo>&#x2212;</mo><mi>f</mi></mrow><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup><mo>&#x2062;</mo><msqrt><mfrac><mrow><msub><mi>&rho;</mi><mi>f</mi></msub></mrow><mrow><mi>&eta;</mi></mrow></mfrac></msqrt><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt></mrow><mo>+</mo><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>&#x2062;</mo><msub><mi>f</mi><mi>s</mi></msub></mrow><mo>&#x2212;</mo><mi>f</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mfrac></mrow><mo>+</mo><mrow><munderover><mo>&#x2211;</mo><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><mi>&#x221E;</mi></munderover><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi>R</mi><mo>&#x2062;</mo><msqrt><mfrac><mrow><msub><mi>&rho;</mi><mi>f</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mi>f</mi><mo>+</mo><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>&#x2062;</mo><msub><mi>f</mi><mi>s</mi></msub></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mi>&eta;</mi></mrow></mfrac></msqrt><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><msup><mrow><mo>(</mo><mrow><mfrac><mrow><mi>&kappa;</mi></mrow><mrow><mn>12</mn><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mn>2</mn></msup><mo>&#x2062;</mo><mi>R</mi><mo>&#x2062;</mo><mi>&eta;</mi></mrow></mfrac><mo>&#x2212;</mo><mrow><mi>R</mi><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mi>f</mi><mo>+</mo><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>&#x2062;</mo><msub><mi>f</mi><mi>s</mi></msub></mrow></mrow><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup><mo>&#x2062;</mo><msqrt><mfrac><mrow><msub><mi>&rho;</mi><mi>f</mi></msub></mrow><mrow><mi>&eta;</mi></mrow></mfrac></msqrt><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt></mrow><mo>&#x2212;</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mi>f</mi><mo>+</mo><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>&#x2062;</mo><msub><mi>f</mi><mi>s</mi></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>R</mi><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><msub><mi>&rho;</mi><mi>f</mi></msub><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>&rho;</mi><mi>p</mi></msub></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>9</mn><mo>&#x2062;</mo><mi>&eta;</mi></mrow></mfrac></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mrow><mi>f</mi><mo>+</mo><mrow><mi>R</mi><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mrow><mi>f</mi><mo>+</mo><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>&#x2062;</mo><msub><mi>f</mi><mi>s</mi></msub></mrow></mrow><mo>)</mo></mrow><mfrac><mn>3</mn><mn>2</mn></mfrac></msup><mo>&#x2062;</mo><msqrt><mfrac><mrow><msub><mi>&rho;</mi><mi>f</mi></msub></mrow><mrow><mi>&eta;</mi></mrow></mfrac></msqrt><mo>&#x2062;</mo><msqrt><mi>&#x3C0;</mi></msqrt></mrow><mo>+</mo><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>&#x2062;</mo><msub><mi>f</mi><mi>s</mi></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mfrac></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>12</mn><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mn>3</mn></msup><mo>&#x2062;</mo><mi>R</mi><mo>&#x2062;</mo><mi>&eta;</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(R, T, eta, f, f_s, k_B, kappa, rho_f, rho_p):\n    return (mp.mpf(1)/12 * T * k_B * (mp.nsum(lambda _b2: (mp.power((mp.power(((mp.mpf(-1) * R * mp.power(((mp.mpf(-1) * f) + (_b2 * f_s)), mp.mpf(3)/2) * mp.power((rho_f * mp.power(eta, mp.mpf(-1))), mp.mpf(1)/2) * mp.power(mp.pi, mp.mpf(1)/2)) + (mp.mpf(-2)/9 * mp.pi * mp.power(((mp.mpf(-1) * f) + (_b2 * f_s)), mp.mpf(2)) * mp.power(R, mp.mpf(2)) * mp.power(eta, mp.mpf(-1)) * (rho_f + (mp.mpf(2) * rho_p))) + (mp.mpf(1)/12 * kappa * mp.power(mp.pi, mp.mpf(-2)) * mp.power(R, mp.mpf(-1)) * mp.power(eta, mp.mpf(-1)))), mp.mpf(2)) + mp.power(((mp.mpf(-1) * f) + (R * mp.power(((mp.mpf(-1) * f) + (_b2 * f_s)), mp.mpf(3)/2) * mp.power((rho_f * mp.power(eta, mp.mpf(-1))), mp.mpf(1)/2) * mp.power(mp.pi, mp.mpf(1)/2)) + (_b2 * f_s)), mp.mpf(2))), mp.mpf(-1)) * (mp.mpf(1) + (R * mp.power((rho_f * ((mp.mpf(-1) * f) + (_b2 * f_s)) * mp.power(eta, mp.mpf(-1))), mp.mpf(1)/2) * mp.power(mp.pi, mp.mpf(1)/2)))), [mp.mpf(1), mp.inf]) + mp.nsum(lambda _b1: (mp.power((mp.power(((mp.mpf(-1) * R * mp.power((f + (_b1 * f_s)), mp.mpf(3)/2) * mp.power((rho_f * mp.power(eta, mp.mpf(-1))), mp.mpf(1)/2) * mp.power(mp.pi, mp.mpf(1)/2)) + (mp.mpf(-2)/9 * mp.pi * mp.power((f + (_b1 * f_s)), mp.mpf(2)) * mp.power(R, mp.mpf(2)) * mp.power(eta, mp.mpf(-1)) * (rho_f + (mp.mpf(2) * rho_p))) + (mp.mpf(1)/12 * kappa * mp.power(mp.pi, mp.mpf(-2)) * mp.power(R, mp.mpf(-1)) * mp.power(eta, mp.mpf(-1)))), mp.mpf(2)) + mp.power((f + (R * mp.power((f + (_b1 * f_s)), mp.mpf(3)/2) * mp.power((rho_f * mp.power(eta, mp.mpf(-1))), mp.mpf(1)/2) * mp.power(mp.pi, mp.mpf(1)/2)) + (_b1 * f_s)), mp.mpf(2))), mp.mpf(-1)) * (mp.mpf(1) + (R * mp.power((rho_f * mp.power(eta, mp.mpf(-1)) * (f + (_b1 * f_s))), mp.mpf(1)/2) * mp.power(mp.pi, mp.mpf(1)/2)))), [mp.mpf(0), mp.inf])) * mp.power(mp.pi, mp.mpf(-3)) * mp.power(R, mp.mpf(-1)) * mp.power(eta, mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "f": {
+     "unit": "1/s",
+     "meaning": "frequency at which the spectrum is read (below the Nyquist frequency f_s/2)",
+     "range": [
+      1,
+      400
+     ]
+    },
+    "f_s": {
+     "unit": "1/s",
+     "meaning": "sampling frequency",
+     "range": [
+      1000,
+      100000
+     ]
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      278,
+      318
+     ]
+    },
+    "eta": {
+     "unit": "kg/(m*s)",
+     "meaning": "dynamic viscosity of the fluid",
+     "range": [
+      0.0007,
+      0.0015
+     ]
+    },
+    "R": {
+     "unit": "m",
+     "meaning": "bead radius",
+     "range": [
+      1e-07,
+      2e-06
+     ]
+    },
+    "rho_f": {
+     "unit": "kg/m**3",
+     "meaning": "fluid density",
+     "range": [
+      900,
+      1100
+     ]
+    },
+    "rho_p": {
+     "unit": "kg/m**3",
+     "meaning": "bead density",
+     "range": [
+      1000,
+      2200
+     ]
+    },
+    "kappa": {
+     "unit": "kg/s**2",
+     "meaning": "trap stiffness",
+     "range": [
+      1e-07,
+      0.001
+     ]
+    }
+   },
+   "constants": [
+    "k_B"
+   ],
+   "functions": {
+    "nsum": "nsum(f, n, a, b): the sum of f over the integers n from a to b"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": false,
+     "largest_difference": 1.3976618532160773e-07
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "f": "1",
+      "f_s": "1000",
+      "T": "278",
+      "eta": "0.0007",
+      "R": "1e-7",
+      "rho_f": "900",
+      "rho_p": "1000",
+      "kappa": "1e-7"
+     },
+     "value": "1.00667673693865750693355956948e-15",
+     "digits": 30,
+     "certainty": "computed"
+    },
+    {
+     "at": {
+      "f": "1.37",
+      "f_s": "4600",
+      "T": "291.3",
+      "eta": "0.00097",
+      "R": "2.7e-7",
+      "rho_f": "967",
+      "rho_p": "1400",
+      "kappa": "2.15e-6"
+     },
+     "value": "8.59813333485289545541985264934e-18",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "8.59813333485289545541985264934036876402502e-18",
+     "upper": "8.59813333485289545541985264934036876406474e-18"
+    },
+    {
+     "at": {
+      "f": "1.88",
+      "f_s": "21500",
+      "T": "304.7",
+      "eta": "0.00123",
+      "R": "7.4e-7",
+      "rho_f": "1033",
+      "rho_p": "1800",
+      "kappa": "0.000046"
+     },
+     "value": "6.8398088176482326853313654983e-20",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6.83980881764823268533136549829631209566955e-20",
+     "upper": "6.83980881764823268533136549829631209566977e-20"
+    },
+    {
+     "at": {
+      "f": "2.58",
+      "f_s": "100000",
+      "T": "318",
+      "eta": "0.0015",
+      "R": "2e-6",
+      "rho_f": "1100",
+      "rho_p": "2200",
+      "kappa": "0.001"
+     },
+     "value": "4.9921878992899877849324650044e-22",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.992187899289987784932465004403079138105006e-22",
+     "upper": "4.99218789928998778493246500440307913810501e-22"
+    },
+    {
+     "at": {
+      "f": "3.53",
+      "f_s": "1000",
+      "T": "278",
+      "eta": "0.0007",
+      "R": "1e-7",
+      "rho_f": "900",
+      "rho_p": "1000",
+      "kappa": "1e-7"
+     },
+     "value": "9.33939487710020778111784353847e-16",
+     "digits": 30,
+     "certainty": "computed"
+    },
+    {
+     "at": {
+      "f": "4.84",
+      "f_s": "4600",
+      "T": "291.3",
+      "eta": "0.00097",
+      "R": "2.7e-7",
+      "rho_f": "967",
+      "rho_p": "1400",
+      "kappa": "2.15e-6"
+     },
+     "value": "8.56496787859554587229642262735e-18",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "8.56496787859554587229642262735059642119096e-18",
+     "upper": "8.56496787859554587229642262735059642123068e-18"
+    },
+    {
+     "at": {
+      "f": "6.6",
+      "f_s": "21500",
+      "T": "304.7",
+      "eta": "0.00123",
+      "R": "7.4e-7",
+      "rho_f": "1033",
+      "rho_p": "1800",
+      "kappa": "0.000046"
+     },
+     "value": "6.84867402719890182284103865929e-20",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6.84867402719890182284103865928634078314584e-20",
+     "upper": "6.84867402719890182284103865928634078314606e-20"
+    },
+    {
+     "at": {
+      "f": "9.1",
+      "f_s": "100000",
+      "T": "318",
+      "eta": "0.0015",
+      "R": "2e-6",
+      "rho_f": "1100",
+      "rho_p": "2200",
+      "kappa": "0.001"
+     },
+     "value": "5.0136533165079927194364395853e-22",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5.013653316507992719436439585300757928486059e-22",
+     "upper": "5.013653316507992719436439585300757928486063e-22"
+    },
+    {
+     "at": {
+      "f": "12.5",
+      "f_s": "1000",
+      "T": "278",
+      "eta": "0.0007",
+      "R": "1e-7",
+      "rho_f": "900",
+      "rho_p": "1000",
+      "kappa": "1e-7"
+     },
+     "value": "4.89199156718978723601799889249e-16",
+     "digits": 30,
+     "certainty": "computed"
+    },
+    {
+     "at": {
+      "f": "17",
+      "f_s": "4600",
+      "T": "291.3",
+      "eta": "0.00097",
+      "R": "2.7e-7",
+      "rho_f": "967",
+      "rho_p": "1400",
+      "kappa": "2.15e-6"
+     },
+     "value": "8.13064657637997767239746790661e-18",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "8.1306465763799776723974679066081754209187e-18",
+     "upper": "8.13064657637997767239746790660817542095842e-18"
+    },
+    {
+     "at": {
+      "f": "23.4",
+      "f_s": "21500",
+      "T": "304.7",
+      "eta": "0.00123",
+      "R": "7.4e-7",
+      "rho_f": "1033",
+      "rho_p": "1800",
+      "kappa": "0.000046"
+     },
+     "value": "6.85183084800819403358554284903e-20",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6.85183084800819403358554284902699538954868e-20",
+     "upper": "6.8518308480081940335855428490269953895489e-20"
+    },
+    {
+     "at": {
+      "f": "32",
+      "f_s": "100000",
+      "T": "318",
+      "eta": "0.0015",
+      "R": "2e-6",
+      "rho_f": "1100",
+      "rho_p": "2200",
+      "kappa": "0.001"
+     },
+     "value": "5.05453939195670272318453659505e-22",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5.054539391956702723184536595049120090685293e-22",
+     "upper": "5.054539391956702723184536595049120090685297e-22"
+    },
+    {
+     "at": {
+      "f": "44",
+      "f_s": "1000",
+      "T": "278",
+      "eta": "0.0007",
+      "R": "1e-7",
+      "rho_f": "900",
+      "rho_p": "1000",
+      "kappa": "1e-7"
+     },
+     "value": "7.12471534594505313443577962218e-17",
+     "digits": 30,
+     "certainty": "computed"
+    },
+    {
+     "at": {
+      "f": "60",
+      "f_s": "4600",
+      "T": "291.3",
+      "eta": "0.00097",
+      "R": "2.7e-7",
+      "rho_f": "967",
+      "rho_p": "1400",
+      "kappa": "2.15e-6"
+     },
+     "value": "4.93745400090073724446730400407e-18",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.93745400090073724446730400407314996289352e-18",
+     "upper": "4.937454000900737244467304004073149962933208e-18"
+    },
+    {
+     "at": {
+      "f": "83",
+      "f_s": "21500",
+      "T": "304.7",
+      "eta": "0.00123",
+      "R": "7.4e-7",
+      "rho_f": "1033",
+      "rho_p": "1800",
+      "kappa": "0.000046"
+     },
+     "value": "6.67417720453298054684481101637e-20",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6.67417720453298054684481101636730372129608e-20",
+     "upper": "6.6741772045329805468448110163673037212963e-20"
+    },
+    {
+     "at": {
+      "f": "113",
+      "f_s": "100000",
+      "T": "318",
+      "eta": "0.0015",
+      "R": "2e-6",
+      "rho_f": "1100",
+      "rho_p": "2200",
+      "kappa": "0.001"
+     },
+     "value": "5.13311975671251552921653116261e-22",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5.133119756712515529216531162613795375546554e-22",
+     "upper": "5.133119756712515529216531162613795375546558e-22"
+    },
+    {
+     "at": {
+      "f": "155",
+      "f_s": "1000",
+      "T": "278",
+      "eta": "0.0007",
+      "R": "1e-7",
+      "rho_f": "900",
+      "rho_p": "1000",
+      "kappa": "1e-7"
+     },
+     "value": "6.58798360733486050159077408883e-18",
+     "digits": 30,
+     "certainty": "computed"
+    },
+    {
+     "at": {
+      "f": "213",
+      "f_s": "4600",
+      "T": "291.3",
+      "eta": "0.00097",
+      "R": "2.7e-7",
+      "rho_f": "967",
+      "rho_p": "1400",
+      "kappa": "2.15e-6"
+     },
+     "value": "8.27411240152233746091874982528e-19",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "8.274112401522337460918749825280777858504338e-19",
+     "upper": "8.274112401522337460918749825280777858565278e-19"
+    },
+    {
+     "at": {
+      "f": "292",
+      "f_s": "21500",
+      "T": "304.7",
+      "eta": "0.00123",
+      "R": "7.4e-7",
+      "rho_f": "1033",
+      "rho_p": "1800",
+      "kappa": "0.000046"
+     },
+     "value": "4.77777267325001646044101293744e-20",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.777772673250016460441012937438608730772063e-20",
+     "upper": "4.777772673250016460441012937438608730772259e-20"
+    },
+    {
+     "at": {
+      "f": "400",
+      "f_s": "100000",
+      "T": "318",
+      "eta": "0.0015",
+      "R": "2e-6",
+      "rho_f": "1100",
+      "rho_p": "2200",
+      "kappa": "0.001"
+     },
+     "value": "5.24639267210934910677693356898e-22",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5.246392672109349106776933568977225413248654e-22",
+     "upper": "5.246392672109349106776933568977225413248658e-22"
+    }
+   ],
+   "test_values_version": 2,
+   "test_value_checks": [
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": false,
+     "largest_difference": 4.0200461978381745e-08
+    }
+   ],
+   "python_digits": 7
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": false,
+  "file": "https://stoodfast.com/formulas/pure/berg-sorensen-trap-power-spectrum.json"
+ },
+ "accuracy": {
+  "status": "exact as written",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact as written",
+  "range": "f from 1 to 400; f_s from 1000 to 100000; T from 278 to 318; eta from 0.0007 to 0.0015; R from 1e-07 to 2e-06; rho_f from 900 to 1100; rho_p from 1000 to 2200; kappa from 1e-07 to 0.001",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/berg-sorensen-trap-power-spectrum.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "K. Berg-Sorensen and H. Flyvbjerg, Power spectrum analysis for optical tweezers, Rev. Sci. Instrum. 75, 594 (2004)",
+  "G. G. Stokes, On the effect of the internal friction of fluids on the motion of pendulums, Trans. Camb. Phil. Soc. 9, 8 (1851)",
+  "G. E. Uhlenbeck and L. S. Ornstein, On the theory of the Brownian motion, Phys. Rev. 36, 823 (1930)",
+  "F. Gittes and C. F. Schmidt, Signals and noise in micromechanical measurements, Methods Cell Biol. 55, 129 (1998)",
+  "I. M. Tolic-Norrelykke et al., MatLab program for precision calibration of optical tweezers, Comput. Phys. Commun. 159, 225 (2004)",
+  "Faxen wall corrections and the photodiode low-pass filter are left out of this definition (to trace if added later)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "berg-sorensen-trap-power-spectrum",
+  "permanent_url": "https://stoodfast.com/formulas/berg-sorensen-trap-power-spectrum.html",
+  "json": "https://stoodfast.com/formulas/berg-sorensen-trap-power-spectrum.json",
+  "fingerprint": "nff1:5efa1cfdc5959c077d1aef6d8ff0281754d42e5a4797fca5c8503e5083fa64c3",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "3495215469305020",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "P": {
+    "role": "output",
+    "unit": "m**2*s",
+    "ucum": "m2.s"
+   },
+   "f": {
+    "role": "input",
+    "unit": "1/s",
+    "ucum": "s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-SEC"
+   },
+   "f_s": {
+    "role": "input",
+    "unit": "1/s",
+    "ucum": "s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-SEC"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "eta": {
+    "role": "input",
+    "unit": "kg/(m*s)",
+    "ucum": "kg.m-1.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M-SEC"
+   },
+   "R": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "rho_f": {
+    "role": "input",
+    "unit": "kg/m**3",
+    "ucum": "kg.m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M3"
+   },
+   "rho_p": {
+    "role": "input",
+    "unit": "kg/m**3",
+    "ucum": "kg.m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/KiloGM-PER-M3"
+   },
+   "kappa": {
+    "role": "input",
+    "unit": "kg/s**2",
+    "ucum": "kg.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/N-PER-M"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   }
+  },
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Optical-trap power spectrum with hydrodynamic and aliasing corrections.\" Stoodfast formula library, formula berg-sorensen-trap-power-spectrum, record version 3495215469305020, 2026-12-10. https://stoodfast.com/formulas/berg-sorensen-trap-power-spectrum.html",
+  "bibtex": "https://stoodfast.com/formulas/berg-sorensen-trap-power-spectrum.bib",
+  "csl_json": "https://stoodfast.com/formulas/berg-sorensen-trap-power-spectrum.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "P",
+  "unit": "m**2*s",
+  "meaning": "two-sided power spectral density of bead position (m^2/Hz); its integral over -f_s/2..f_s/2 is <x^2> = k_B*T/kappa"
+ }
+}

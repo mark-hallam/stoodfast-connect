@@ -44,6 +44,7 @@ FORMULA_COLUMNS = [
     ("exact_definition", "string"), ("closed_form_exists", "bool"),
     ("exact_text", "string"), ("exact_latex", "string"), ("exact_mathml", "string"), ("exact_python", "string"),
     ("exact_fingerprint", "string"), ("symbols_json", "string"), ("constants", "list<string>"), ("test_values_json", "string"),
+    ("test_values_version", "int64"), ("exact_python_digits", "int64"), ("most_exact_python_digits", "int64"),
     ("most_exact_name", "string"), ("most_exact_expression", "string"), ("most_exact_text", "string"),
     ("most_exact_latex", "string"), ("most_exact_python", "string"), ("most_exact_fingerprint", "string"),
     ("tuned_numbers", "list<string>"), ("formula_in_use_name", "string"), ("formula_in_use_expression", "string"),
@@ -94,6 +95,10 @@ def record_license(record: dict, default: dict):
     return default["spdx"], default["attribution"]
 
 
+def whole(x):
+    return x if isinstance(x, int) and not isinstance(x, bool) else None
+
+
 def formula_row(record: dict, catalog_entry, doc, version: str, default_license: dict) -> dict:
     pure = record.get("pure") or {}
     exact, most = pure.get("exact_definition") or {}, pure.get("most_exact_formula") or {}
@@ -119,6 +124,10 @@ def formula_row(record: dict, catalog_entry, doc, version: str, default_license:
         "symbols_json": dumps(exact.get("symbols")) if exact.get("symbols") else None,
         "constants": list(exact.get("constants") or []),
         "test_values_json": dumps(exact.get("test_values")) if exact.get("test_values") else None,
+        # 2: the inputs of the test values are exact decimals, and each value says how many digits are known and how;
+        # empty: they are the float64 numbers nearest to the inputs printed, and the values have 30 digits
+        "test_values_version": whole(exact.get("test_values_version")),
+        "exact_python_digits": whole(exact.get("python_digits")), "most_exact_python_digits": whole(most.get("python_digits")),
         "most_exact_name": mef.get("name"), "most_exact_expression": mef.get("expression"),
         "most_exact_text": text_of(most, "text"), "most_exact_latex": text_of(most, "latex"),
         "most_exact_python": text_of(most, "python"), "most_exact_fingerprint": most.get("fingerprint"),
@@ -248,6 +257,17 @@ def card(version: str, counts: dict, lic: dict, parquet: bool, site_generated: s
     by_status = "\n".join(f"| `{k}` | {sf_spec.status_info(k)['label']} | {v} |"
                           for k, v in sorted(counts["by_status"].items(), key=lambda kv: -kv[1]))
     fmt = "Parquet and JSON Lines" if parquet else "JSON Lines"
+    if counts.get("exact_inputs"):
+        test_values_words = "test values at exact decimal inputs, each with the digits known and how"
+        test_values_note = ("""
+Each input in `test_values_json` is the exact decimal shown. A value says how many of its digits are known (`digits`) and
+how (`certainty`). `proven`: every step was done in ball arithmetic, which carries a guaranteed error bound; the true
+value lies between `lower` and `upper`. `computed`: two separate computations, by different methods, agree on every
+digit shown. `exact_python_digits` and `most_exact_python_digits` say to how many digits the Python text, run with 50
+working digits, gives the test values.
+""")
+    else:
+        test_values_words, test_values_note = "test values to 30 digits", ""
     configs = ""
     if parquet:
         configs = ("configs:\n- config_name: formulas\n  default: true\n  data_files: formulas.parquet\n"
@@ -277,7 +297,7 @@ size_categories:
 
 The formulas of science and engineering in exact form, each with a stated accuracy status, from
 [Stoodfast](https://stoodfast.com). One row per formula: the exact definition, the most exact everyday formula,
-the same expression as text, LaTeX, MathML and Python, symbols with units and ranges, test values to 30 digits,
+the same expression as text, LaTeX, MathML and Python, symbols with units and ranges, {test_values_words},
 the accuracy with its status and evidence, Lean proof links, provenance and licence.
 
 - **Version:** {version} (site build {site_generated}; retrieved {retrieved})
@@ -329,7 +349,8 @@ mathematics or statistics, which then carries `statement_json` and `statement_st
 definition, and has no error figure);
 `target_name`, `target_unit`, `target_meaning`;
 `exact_definition`, `closed_form_exists`, `exact_text`, `exact_latex`, `exact_mathml`, `exact_python`, `exact_fingerprint`;
-`symbols_json` (symbol to unit, meaning and range), `constants`, `test_values_json`;
+`symbols_json` (symbol to unit, meaning and range), `constants`, `test_values_json`, `test_values_version`,
+`exact_python_digits`, `most_exact_python_digits`;
 `most_exact_name`, `most_exact_expression`, `most_exact_text`, `most_exact_latex`, `most_exact_python`,
 `most_exact_fingerprint`, `tuned_numbers`; `formula_in_use_name`, `formula_in_use_expression`;
 `accuracy_status`, `accuracy_status_label`, `accuracy_kind`, `accuracy_value`, `accuracy_text`, `accuracy_quote`,
@@ -341,7 +362,7 @@ the audits that say by how much), `audits_of_this_formula` (ids of the audits of
 `provenance_claim_status`, `provenance_lab`, `provenance_source`, `primary_reference`; `related_count`;
 `audited_claims` (ids of the audits the site links to this formula), `record_version`, `date_modified`;
 `license`, `attribution`, `source_url`, `page_url`, `content_sha256`, `retrieved`, `dataset_version`.
-
+{test_values_note}
 ## Columns of `claims`
 
 `id`, `name`, `kind` (`proven error bound` or `certified constant`), `formula`, `exact_reference`, `citation`,
@@ -493,7 +514,9 @@ def main(argv=None) -> int:
     for row in formulas:
         by_status[row["accuracy_status"]] = by_status.get(row["accuracy_status"], 0) + 1
     counts = {"formulas": len(formulas), "claims": len(claims), "edges": len(edges), "by_status": by_status}
-    (out / "README.md").write_text(card(version, counts, default_license, parquet, site_generated, retrieved), encoding="utf-8")
+    with_values = [row for row in formulas if row["test_values_json"]]
+    exact_inputs = bool(with_values) and all(row["test_values_version"] == 2 for row in with_values)
+    (out / "README.md").write_text(card(version, {**counts, "exact_inputs": exact_inputs}, default_license, parquet, site_generated, retrieved), encoding="utf-8")
     (out / ".zenodo.json").write_text(json.dumps(zenodo(version, counts, default_license), indent=2) + "\n", encoding="utf-8")
     (out / "LICENSE-DATA.txt").write_text(
         f"Stoodfast formulas, version {version}\n\nLicensed under {default_license['name']} ({default_license['spdx']}).\n"

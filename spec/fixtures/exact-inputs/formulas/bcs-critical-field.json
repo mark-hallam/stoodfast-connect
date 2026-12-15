@@ -1,0 +1,1466 @@
+{
+ "id": "bcs-critical-field",
+ "title": "Critical field of a superconductor",
+ "computes": "the thermodynamic critical field of a weak-coupling superconductor",
+ "plain": "How strong a magnet a superconductor can take before it stops working, as it warms up.",
+ "fields": [
+  "superconductivity",
+  "thermodynamics"
+ ],
+ "exact_definition": {
+  "text": "(H_c/H_c0)^2 = 4*exp(2*euler_gamma)*t^2 * sum over odd m > 0 of (sqrt(m^2 + y) - m)^2 / sqrt(m^2 + y), t = T/T_c, y = (Delta/(pi*k_B*T))^2 from the gap equation.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/bcs_critical_field.py",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": {
+  "id": "C9",
+  "fingerprint": "b5318a4afe60d391273ad53142018eb04345a35a42a8c9dc79d377ab11544841",
+  "name": "Two exact branches joined by one switch (Nullius, 2026)",
+  "expression": "H_c0*sqrt(exp(-(0.705*(T_c/T - 1))**(51/5))*(8*exp(2*euler_gamma)/(7*zeta3))*(T/T_c)**2*log(T_c/T)**2*exp((31*zeta5/(49*zeta3**2))*log(T_c/T) + ((961*zeta5**2 - 635*zeta3*zeta7)/(1372*zeta3**4))*log(T_c/T)**2 + ((525819*zeta3**2*zeta9 - 2066925*zeta3*zeta5*zeta7 + 1727878*zeta5**3)/(1411788*zeta3**6))*log(T_c/T)**3 + ((483001483*zeta5**4 - 828699130*zeta3*zeta5**2*zeta7 + 138306175*zeta3**2*zeta7**2 + 282540076*zeta3**2*zeta5*zeta9 - 58978164*zeta3**3*zeta11)/(184473632*zeta3**8))*log(T_c/T)**4) + (1 - exp(-(0.705*(T_c/T - 1))**(51/5)))*(1 - (2*exp(2*euler_gamma)/3)*(T/T_c)**2 + (8*exp(euler_gamma)/pi)*(T/T_c)*besselk1((pi*exp(-euler_gamma))*T_c/T) + 8*besselk0((pi*exp(-euler_gamma))*T_c/T)**2 - (4*exp(euler_gamma)/pi)*(T/T_c)*besselk1((2*pi*exp(-euler_gamma))*T_c/T)))",
+  "largest_error": 4.621190282438903e-06,
+  "data_hash": "84c5c0040186fae935e7fb7ba57460cd9948578ca67e81192f4fa59c835a136d",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "0.00046%",
+  "tuned_numbers": [
+   "0.705",
+   "51/5"
+  ],
+  "label": "Better fit: 2 more tuned numbers than the formula in use. More accurate, but tuning is not a discovery.",
+  "record": "https://stoodfast.com/records/bcs-critical-field/C9-b5318a4a.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/bcs-critical-field/b5.jsonl",
+  "judged": "2026-12-09",
+  "referee": "0.4.2 (commit 38488d9)"
+ },
+ "formula_in_use": {
+  "name": "The parabola in general use (Tuyn's law)",
+  "id": "C1",
+  "fingerprint": "646857688b70607cbb75f2642dcf25b3803e046f302c164616a09ee61a6b0bc1",
+  "expression": "H_c0*(1 - (T/T_c)**2)",
+  "largest_error": 0.15163248494997283,
+  "data_hash": "84c5c0040186fae935e7fb7ba57460cd9948578ca67e81192f4fa59c835a136d",
+  "survived": false,
+  "reason": "rejected by the data: chi2/dof = 8.12e+03 (p < 0.001); worst point T/T_c = 0.998 off by +15.1%",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "15.16%",
+  "tuned_numbers": [],
+  "label": "",
+  "record": "https://stoodfast.com/records/bcs-critical-field/C1-64685768.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/bcs-critical-field/64.jsonl",
+  "judged": "2026-12-08",
+  "referee": "0.4.0 (commit 6903dd0)"
+ },
+ "times_more_accurate": 32812.43049570911,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "C9",
+   "fingerprint": "b5318a4afe60d391273ad53142018eb04345a35a42a8c9dc79d377ab11544841",
+   "name": "Two exact branches joined by one switch (Nullius, 2026)",
+   "expression": "H_c0*sqrt(exp(-(0.705*(T_c/T - 1))**(51/5))*(8*exp(2*euler_gamma)/(7*zeta3))*(T/T_c)**2*log(T_c/T)**2*exp((31*zeta5/(49*zeta3**2))*log(T_c/T) + ((961*zeta5**2 - 635*zeta3*zeta7)/(1372*zeta3**4))*log(T_c/T)**2 + ((525819*zeta3**2*zeta9 - 2066925*zeta3*zeta5*zeta7 + 1727878*zeta5**3)/(1411788*zeta3**6))*log(T_c/T)**3 + ((483001483*zeta5**4 - 828699130*zeta3*zeta5**2*zeta7 + 138306175*zeta3**2*zeta7**2 + 282540076*zeta3**2*zeta5*zeta9 - 58978164*zeta3**3*zeta11)/(184473632*zeta3**8))*log(T_c/T)**4) + (1 - exp(-(0.705*(T_c/T - 1))**(51/5)))*(1 - (2*exp(2*euler_gamma)/3)*(T/T_c)**2 + (8*exp(euler_gamma)/pi)*(T/T_c)*besselk1((pi*exp(-euler_gamma))*T_c/T) + 8*besselk0((pi*exp(-euler_gamma))*T_c/T)**2 - (4*exp(euler_gamma)/pi)*(T/T_c)*besselk1((2*pi*exp(-euler_gamma))*T_c/T)))",
+   "largest_error": 4.621190282438903e-06,
+   "data_hash": "84c5c0040186fae935e7fb7ba57460cd9948578ca67e81192f4fa59c835a136d",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.00046%",
+   "tuned_numbers": [
+    "0.705",
+    "51/5"
+   ],
+   "label": "Better fit: 2 more tuned numbers than the formula in use. More accurate, but tuning is not a discovery.",
+   "record": "https://stoodfast.com/records/bcs-critical-field/C9-b5318a4a.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/bcs-critical-field/b5.jsonl",
+   "judged": "2026-12-09",
+   "referee": "0.4.2 (commit 38488d9)"
+  },
+  {
+   "id": "C8",
+   "fingerprint": "a239db358300c13a4c94b47052fd255cb69bbd03d78afe68e26bd55720c68921",
+   "name": "Two exact branches joined by one switch, short form (Nullius, 2026)",
+   "expression": "H_c0*sqrt(exp(-(0.56*(T_c/T - 1))**(87/10))*(8*exp(2*euler_gamma)/(7*zeta3))*(T/T_c)**2*log(T_c/T)**2*exp((31*zeta5/(49*zeta3**2))*log(T_c/T) + ((961*zeta5**2 - 635*zeta3*zeta7)/(1372*zeta3**4))*log(T_c/T)**2 + ((525819*zeta3**2*zeta9 - 2066925*zeta3*zeta5*zeta7 + 1727878*zeta5**3)/(1411788*zeta3**6))*log(T_c/T)**3 + ((483001483*zeta5**4 - 828699130*zeta3*zeta5**2*zeta7 + 138306175*zeta3**2*zeta7**2 + 282540076*zeta3**2*zeta5*zeta9 - 58978164*zeta3**3*zeta11)/(184473632*zeta3**8))*log(T_c/T)**4) + (1 - exp(-(0.56*(T_c/T - 1))**(87/10)))*(1 - (2*exp(2*euler_gamma)/3)*(T/T_c)**2 + (8*exp(euler_gamma)/pi)*(T/T_c)*besselk1((pi*exp(-euler_gamma))*T_c/T)))",
+   "largest_error": 1.583587054843072e-05,
+   "data_hash": "84c5c0040186fae935e7fb7ba57460cd9948578ca67e81192f4fa59c835a136d",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.0016%",
+   "tuned_numbers": [
+    "0.56",
+    "87/10"
+   ],
+   "label": "Better fit: 2 more tuned numbers than the formula in use. More accurate, but tuning is not a discovery.",
+   "record": "https://stoodfast.com/records/bcs-critical-field/C8-a239db35.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/bcs-critical-field/a2.jsonl",
+   "judged": "2026-12-09",
+   "referee": "0.4.2 (commit 38488d9)"
+  },
+  {
+   "id": "C5",
+   "fingerprint": "a8e59e423661d91e38418f5456b3db046f163338dea9e8a05830de587cd5814d",
+   "name": "Bessel low-temperature form joined to a four-term series (first candidate, 8 December 2026)",
+   "expression": "H_c0*sqrt((1/(1 + (T/(0.492*T_c))**(157/10)))*((1 - (2*exp(2*euler_gamma)/3)*(T/T_c)**2 + (8*exp(euler_gamma)/pi)*(T/T_c)*besselk1((pi*exp(-euler_gamma))*T_c/T)) + sqrt((1 - (2*exp(2*euler_gamma)/3)*(T/T_c)**2 + (8*exp(euler_gamma)/pi)*(T/T_c)*besselk1((pi*exp(-euler_gamma))*T_c/T))**2))/2 + (1 - 1/(1 + (T/(0.492*T_c))**(157/10)))*((exp(euler_gamma)*sqrt(8/(7*zeta3)))*(1 - T/T_c)*(1 - ((49*zeta3**2 - 31*zeta5)/(98*zeta3**2))*(1 - T/T_c) - ((9604*zeta3**4 + 13335*zeta3*zeta7 - 23064*zeta5**2)/(57624*zeta3**4))*(1 - T/T_c)**2 - ((470596*zeta3**6 + 148862*zeta3**4*zeta5 + 653415*zeta3**3*zeta7 - 1130136*zeta3**2*zeta5**2 - 1051638*zeta3**2*zeta9 + 4547235*zeta3*zeta5*zeta7 - 4111158*zeta5**3)/(5647152*zeta3**6))*(1 - T/T_c)**3))**2)",
+   "largest_error": 0.00013269522465630956,
+   "data_hash": "84c5c0040186fae935e7fb7ba57460cd9948578ca67e81192f4fa59c835a136d",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.013%",
+   "tuned_numbers": [
+    "0.492",
+    "157/10"
+   ],
+   "label": "Better fit: 2 more tuned numbers than the formula in use. More accurate, but tuning is not a discovery.",
+   "record": "https://stoodfast.com/records/bcs-critical-field/C5-a8e59e42.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/bcs-critical-field/a8.jsonl",
+   "judged": "2026-12-09",
+   "referee": "0.4.2 (commit 38488d9)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Physics/Superconductivity/BCS.lean",
+    "theorems": [
+     "Stoodfast.Physics.BCS.sqrt_sub_eq_div",
+     "Stoodfast.Physics.BCS.cfTerm_eq_sub",
+     "Stoodfast.Physics.BCS.summable_cfTerm",
+     "Stoodfast.Physics.BCS.cfSum_pos",
+     "Stoodfast.Physics.BCS.criticalField_zero",
+     "Stoodfast.Physics.BCS.criticalField_pos",
+     "Stoodfast.Physics.BCS.criticalField_sq",
+     "Stoodfast.Physics.BCS.criticalField_nearTc",
+     "Stoodfast.Physics.BCS.cfSum_asymptotic",
+     "Stoodfast.Physics.BCS.criticalField_zeroTemperature"
+    ],
+    "kind": "limits",
+    "proved": "The spec's summand equals (sqrt(m^2+y) - m)^2/sqrt(m^2+y) and the target squares to 4 e^(2 gamma) t^2 sum[...] (the notes' form); the series converges and is positive for y > 0, H_c = 0 at T = T_c; both stated limits hold as ratios tending to 1: H_c / (H_c0 e^gamma sqrt(8/(7 zeta(3))) (1 - T/T_c)) -> 1 as y -> 0+, and H_c / H_c0 -> 1 as y -> oo (via |Q(s^2) - s^2/4| <= s), which confirms the normalisation 2 e^gamma.",
+    "assumed": "The condensation-energy series for (H_c/H_c0)^2 and the gap equation are cited definitions (Bardeen, Cooper and Schrieffer, Phys. Rev. 108, 1175 (1957); Tinkham 2nd ed., section 3.6, to check).",
+    "not_proved": "The condensation-energy series is not derived from the BCS free energy; the numerical slope 1.74; the H versus B (mu0) convention of the absolute field (only the ratio to H_c0 is used)."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "exact derivation",
+   "what": "the condensation energy over the BCS gap",
+   "source": "Bardeen, Cooper and Schrieffer, 1957"
+  },
+  {
+   "stage": "short form in use",
+   "what": "the parabola H_c0*(1 - t^2), up to 15% off near T_c",
+   "source": "Tuyn's law (to trace)"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "correct",
+  "status": "reviewed: correct",
+  "cross_check": "agrees with nullius/packs/bcs_critical_field.py to 8e-32 at 6 points, y 1e-4 to 300 (9 December 2026)",
+  "settled": null,
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/superconductivity/bcs-critical-field.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "y": 1e-08,
+    "T_c": 7.2,
+    "H_c0": 10000.0
+   },
+   "value": 0.00018301316182522953,
+   "tolerance": 0.005,
+   "source": "H_c/H_c0 = 1.74 (1 - T/T_c) near T_c (Bardeen, Cooper and Schrieffer, Phys. Rev. 108, 1175, 1957)"
+  }
+ ],
+ "defined_for": "the critical field against temperature",
+ "newness": "No closed form at 0.1% was found in the sources checked on 8 December 2026. Not opened: Sheahen 1966 beyond its abstract, Mühlschlegel 1959, the standard textbooks. Swenson's 1962 report is not digitised; its abstract describes a numerical table.",
+ "links": [
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "bcs-gap",
+   "to_title": "Energy gap of a superconductor",
+   "kind": "formula",
+   "note": "the critical field is an integral over the gap"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "zeta-values",
+   "to_title": "The Riemann zeta values zeta(3), zeta(5), ...",
+   "kind": "piece",
+   "note": ""
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "abrikosov-gorkov-pair-breaking",
+   "to_title": "Critical temperature of a superconductor with a pair breaker",
+   "kind": "formula",
+   "note": "both reduce to clean BCS theory when alpha = 0"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "abrikosov-lattice-magnetization",
+   "to_title": "Magnetization of the Abrikosov vortex lattice just below Hc2",
+   "kind": "formula",
+   "note": "Hc2 = sqrt(2)*kappa*Hc relates the upper critical field to the thermodynamic critical field"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "ambegaokar-baratoff-critical-current",
+   "to_title": "Josephson critical current of a tunnel junction against temperature",
+   "kind": "formula",
+   "note": "another observable built on the BCS gap Delta(T) and the ratio Delta0/(k_B*T_c) = pi*exp(-euler_gamma)"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "bcs-electronic-heat-capacity",
+   "to_title": "Electronic heat capacity of a BCS superconductor",
+   "kind": "formula",
+   "note": "the same BCS free energy; the condensation energy and H_c(T) are thermodynamically tied to C_es - C_en"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "bcs-penetration-depth-temperature",
+   "to_title": "BCS London penetration depth against temperature",
+   "kind": "formula",
+   "note": "another BCS thermodynamic quantity built on the same gap equation"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "bean-critical-state-magnetization",
+   "to_title": "Bean critical-state magnetization of a superconducting slab",
+   "kind": "formula",
+   "note": "the thermodynamic field scale against which the irreversible loop width Jc*a is compared"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "clogston-chandrasekhar-pauli-limit",
+   "to_title": "Pauli paramagnetic limiting field of a superconductor",
+   "kind": "formula",
+   "note": "both set a critical field by balancing an energy against the BCS condensation energy (orbital diamagnetic for Hc, Pauli spin for Hp)"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "cooper-limit-proximity-bilayer-tc",
+   "to_title": "Transition temperature of a thin superconductor–normal metal bilayer (Cooper limit)",
+   "kind": "formula",
+   "note": "the bilayer T_c sets the scale of the BCS thermodynamics of the film"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "ginzburg-landau-depairing-current",
+   "to_title": "Ginzburg-Landau depairing current",
+   "kind": "formula",
+   "note": "equivalent writing j_d = (2/3)**(3/2)*H_c/lam with H_c the thermodynamic critical field"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "little-parks-oscillation",
+   "to_title": "Little-Parks oscillation of the critical temperature of a superconducting cylinder",
+   "kind": "formula",
+   "note": "field suppression of superconductivity, here periodic in flux because of fluxoid quantization"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "lower-critical-field-ginzburg-landau",
+   "to_title": "Lower critical field of a type-II superconductor",
+   "kind": "formula",
+   "note": "thermodynamic Hc gives Hc1 = Hc (ln kappa + 0.497)/(sqrt(2) kappa) at large kappa"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "mcmillan-allen-dynes-tc",
+   "to_title": "McMillan / Allen–Dynes superconducting critical temperature",
+   "kind": "formula",
+   "note": "Weak-coupling BCS thermodynamics of the same superconducting state"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "saint-james-de-gennes-hc3",
+   "to_title": "Surface nucleation field Hc3 of a superconductor",
+   "kind": "formula",
+   "note": "the thermodynamic critical field Hc; with Hc2 = sqrt(2)*kappa*Hc, Hc3 = 2.397*kappa*Hc"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "thin-film-parallel-critical-field",
+   "to_title": "Critical field of a thin superconducting film in a parallel field",
+   "kind": "formula",
+   "note": "Hc(T), the bulk thermodynamic critical field that sets the scale"
+  },
+  {
+   "type": "approximates",
+   "direction": "in",
+   "to": "two-fluid-parabolic-critical-field",
+   "to_title": "Two-fluid parabolic critical field",
+   "kind": "formula",
+   "note": "Approximates the exact weak-coupling BCS thermodynamic critical field within about 4% across 0 <= T <= T_c."
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "whh-upper-critical-field",
+   "to_title": "Werthamer–Helfand–Hohenberg upper critical field",
+   "kind": "formula",
+   "note": "the thermodynamic critical field of BCS theory; for a type-II superconductor B_c2 = sqrt(2)*kappa*B_c"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "yosida-function-spin-susceptibility",
+   "to_title": "Yosida function: spin susceptibility and normal-fluid fraction of a superconductor",
+   "kind": "formula",
+   "note": "built from the same BCS quasiparticle thermodynamics"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/bcs-critical-field.html",
+ "json": "https://stoodfast.com/formulas/bcs-critical-field.json",
+ "proven_error_bound": {
+  "proven": true,
+  "bound": 4.9e-06,
+  "range": {
+   "y": [
+    1e-06,
+    300
+   ]
+  },
+  "covers": {
+   "T": [
+    0.03825073650921631,
+    1.1799987588777892
+   ]
+  },
+  "fixed": {
+   "T_c": 1.18,
+   "H_c0": 1000.0
+  },
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "certified": "2026-12-11",
+  "reason": null,
+  "pieces": 187,
+  "bound_text": "<= 0.00049%",
+  "error_status": "proven",
+  "error_unit": "relative fraction (multiply by 100 for percent)"
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:b541c0d6e7e14c4d37e581f5eb083877fbc7adb95b7aa0876e404fb17a4767d4",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "2*H_c0*T*sqrt(nsum(y^2/((1 + sqrt(y + (1 + 2*_b1)^2) + 2*_b1)^2*sqrt(y + (1 + 2*_b1)^2)), _b1, 0, oo))*exp(euler_gamma)/T_c",
+    "input:T": "T_c*exp((-2)*nsum(y/((1 + sqrt(y + (1 + 2*_b1)^2) + 2*_b1)*(1 + 2*_b1)*sqrt(y + (1 + 2*_b1)^2)), _b1, 0, oo))"
+   },
+   "latex": {
+    "target": "\\frac{2 H_{c0} T \\sqrt{\\sum_{u_{1}=0}^{\\infty} \\left[\\frac{{y}^{2}}{{\\left(1 + \\sqrt{y + {\\left(1 + 2 u_{1}\\right)}^{2}} + 2 u_{1}\\right)}^{2} \\sqrt{y + {\\left(1 + 2 u_{1}\\right)}^{2}}}\\right]} \\mathrm{e}^{\\gamma}}{T_{c}}",
+    "input:T": "T_{c} \\mathrm{e}^{-2 \\sum_{u_{1}=0}^{\\infty} \\left[\\frac{y}{\\left(1 + \\sqrt{y + {\\left(1 + 2 u_{1}\\right)}^{2}} + 2 u_{1}\\right) \\left(1 + 2 u_{1}\\right) \\sqrt{y + {\\left(1 + 2 u_{1}\\right)}^{2}}}\\right]}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>H</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>H</mi><mi>c0</mi></msub><mo>&#x2062;</mo><mi>T</mi><mo>&#x2062;</mo><msqrt><mrow><munderover><mo>&#x2211;</mo><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><mi>&#x221E;</mi></munderover><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msqrt><mrow><mi>y</mi><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msqrt><mrow><mi>y</mi><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></msqrt><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mi>&#x3B3;</mi></msup></mrow><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow></mfrac></mrow></math>",
+    "input:T": "<math display=\"block\"><mrow><mi>T</mi><mo>=</mo><mrow><msub><mi>T</mi><mi>c</mi></msub><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><munderover><mo>&#x2211;</mo><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><mi>&#x221E;</mi></munderover><mfrac><mrow><mi>y</mi></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msqrt><mrow><mi>y</mi><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msqrt><mrow><mi>y</mi><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></mrow></mrow></msup></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(H_c0, T, T_c, y):\n    return (mp.mpf(2) * H_c0 * T * mp.power(mp.nsum(lambda _b1: (mp.power((mp.mpf(1) + mp.power((y + mp.power((mp.mpf(1) + (mp.mpf(2) * _b1)), mp.mpf(2))), mp.mpf(1)/2) + (mp.mpf(2) * _b1)), mp.mpf(-2)) * mp.power((y + mp.power((mp.mpf(1) + (mp.mpf(2) * _b1)), mp.mpf(2))), mp.mpf(-1)/2) * mp.power(y, mp.mpf(2))), [mp.mpf(0), mp.inf]), mp.mpf(1)/2) * mp.power(T_c, mp.mpf(-1)) * mp.exp(mp.euler))\n",
+    "input:T": "def f(T_c, y):\n    return (T_c * mp.exp((mp.mpf(-2) * mp.nsum(lambda _b1: (y * mp.power((mp.mpf(1) + mp.power((y + mp.power((mp.mpf(1) + (mp.mpf(2) * _b1)), mp.mpf(2))), mp.mpf(1)/2) + (mp.mpf(2) * _b1)), mp.mpf(-1)) * mp.power((mp.mpf(1) + (mp.mpf(2) * _b1)), mp.mpf(-1)) * mp.power((y + mp.power((mp.mpf(1) + (mp.mpf(2) * _b1)), mp.mpf(2))), mp.mpf(-1)/2)), [mp.mpf(0), mp.inf]))))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature"
+    },
+    "T_c": {
+     "unit": "K",
+     "meaning": "critical temperature",
+     "range": [
+      1.18,
+      9.25
+     ]
+    },
+    "H_c0": {
+     "unit": "A/m",
+     "meaning": "critical field at zero temperature",
+     "range": [
+      1000.0,
+      100000.0
+     ]
+    },
+    "y": {
+     "unit": "1",
+     "meaning": "parameter",
+     "range": [
+      1e-06,
+      300
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "exp": "exp",
+    "nsum": "nsum(f, n, a, b): the sum of f over the integers n from a to b"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 3.8132712363265876e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "y": "1e-6",
+      "T_c": "1.18",
+      "H_c0": "1000"
+     },
+     "inputs": {
+      "T": "1.17999875887778919619852830472"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "1.179998758877789196198528304719616948999812",
+       "upper": "1.179998758877789196198528304719616948999816"
+      }
+     },
+     "value": "0.00182661682614064103944656307334",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.00182661682614064103944656307334421736088308",
+     "upper": "0.001826616826140641039446563073344217360883084"
+    },
+    {
+     "at": {
+      "y": "2.8e-6",
+      "T_c": "3.9",
+      "H_c0": "4600"
+     },
+     "inputs": {
+      "T": "3.89998851438623876245616059168"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "3.899988514386238762456160591676988469593254",
+       "upper": "3.899988514386238762456160591676988469593258"
+      }
+     },
+     "value": "0.0235267599566078110754128011032",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.02352675995660781107541280110324610358707308",
+     "upper": "0.02352675995660781107541280110324610358707312"
+    },
+    {
+     "at": {
+      "y": "7.8e-6",
+      "T_c": "6.6",
+      "H_c0": "21500"
+     },
+     "inputs": {
+      "T": "6.59994585387142310581979360155"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "6.599945853871423105819793601546627624499463",
+       "upper": "6.599945853871423105819793601546627624499467"
+      }
+     },
+     "value": "0.306320456191096258312348931734",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.3063204561910962583123489317344304356783529",
+     "upper": "0.3063204561910962583123489317344304356783533"
+    },
+    {
+     "at": {
+      "y": "0.000022",
+      "T_c": "9.25",
+      "H_c0": "100000"
+     },
+     "inputs": {
+      "T": "9.24978596459187612131190232565"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "9.2497859645918761213119023256492171747547",
+       "upper": "9.24978596459187612131190232564921717475474"
+      }
+     },
+     "value": "4.01842796211542539818576499262",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.018427962115425398185764992623729471226001",
+     "upper": "4.018427962115425398185764992623729471226005"
+    },
+    {
+     "at": {
+      "y": "0.000061",
+      "T_c": "1.18",
+      "H_c0": "1000"
+     },
+     "inputs": {
+      "T": "1.17992429718736945291956437354"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "1.179924297187369452919564373536670850012386",
+       "upper": "1.17992429718736945291956437353667085001239"
+      }
+     },
+     "value": "0.111413403083779401999047722471",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.1114134030837794019990477224713411367629751",
+     "upper": "0.1114134030837794019990477224713411367629755"
+    },
+    {
+     "at": {
+      "y": "0.00017",
+      "T_c": "3.9",
+      "H_c0": "4600"
+     },
+     "inputs": {
+      "T": "3.89930280396765277953557880388"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "3.899302803967652779535578803878685855317659",
+       "upper": "3.899302803967652779535578803878685855317663"
+      }
+     },
+     "value": "1.42804526344739433178085816255",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.428045263447394331780858162550047530012627",
+     "upper": "1.428045263447394331780858162550047530012631"
+    },
+    {
+     "at": {
+      "y": "0.00048",
+      "T_c": "6.6",
+      "H_c0": "21500"
+     },
+     "inputs": {
+      "T": "6.59666988385697422417473123783"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "6.596669883856974224174731237833067195934387",
+       "upper": "6.596669883856974224174731237833067195934391"
+      }
+     },
+     "value": "18.8368859006114624295177930373",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "18.83688590061146242951779303726906846428319",
+     "upper": "18.83688590061146242951779303726906846428323"
+    },
+    {
+     "at": {
+      "y": "0.00133",
+      "T_c": "9.25",
+      "H_c0": "100000"
+     },
+     "inputs": {
+      "T": "9.23708157600191827808783575413"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "9.23708157600191827808783575413031131446868",
+       "upper": "9.23708157600191827808783575413031131446872"
+      }
+     },
+     "value": "242.447186072927691041472080714",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "242.4471860729276910414720807141741478269764",
+     "upper": "242.4471860729276910414720807141741478269768"
+    },
+    {
+     "at": {
+      "y": "0.0037",
+      "T_c": "1.18",
+      "H_c0": "1000"
+     },
+     "inputs": {
+      "T": "1.17542885223265611535211887823"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "1.175428852232656115352118878234062573510355",
+       "upper": "1.175428852232656115352118878234062573510359"
+      }
+     },
+     "value": "6.72044671556604999098650317059",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6.720446715566049990986503170589557035077374",
+     "upper": "6.720446715566049990986503170589557035077378"
+    },
+    {
+     "at": {
+      "y": "0.0104",
+      "T_c": "3.9",
+      "H_c0": "4600"
+     },
+     "inputs": {
+      "T": "3.85788314591307565462649693176"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "3.857883145913075654626496931763052654374309",
+       "upper": "3.857883145913075654626496931763052654374313"
+      }
+     },
+     "value": "86.0155743689046825576174899651",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "86.0155743689046825576174899650853507968656",
+     "upper": "86.015574368904682557617489965085350796866"
+    },
+    {
+     "at": {
+      "y": "0.029",
+      "T_c": "6.6",
+      "H_c0": "21500"
+     },
+     "inputs": {
+      "T": "6.40568697178546122090641470309"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "6.405686971785461220906414703090626845694591",
+       "upper": "6.405686971785461220906414703090626845694595"
+      }
+     },
+     "value": "1090.36095584053683888957056212",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1090.36095584053683888957056212048919813471",
+     "upper": "1090.360955840536838889570562120489198134714"
+    },
+    {
+     "at": {
+      "y": "0.08",
+      "T_c": "9.25",
+      "H_c0": "100000"
+     },
+     "inputs": {
+      "T": "8.54205857687662813490273315972"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "8.54205857687662813490273315971588528519331",
+       "upper": "8.54205857687662813490273315971588528519335"
+      }
+     },
+     "value": "13006.0368544179442911669540683",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "13006.03685441794429116695406832974922963654",
+     "upper": "13006.03685441794429116695406832974922963658"
+    },
+    {
+     "at": {
+      "y": "0.226",
+      "T_c": "1.18",
+      "H_c0": "1000"
+     },
+     "inputs": {
+      "T": "0.961035766138108605730396175443"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "0.961035766138108605730396175443235303058877",
+       "upper": "0.9610357661381086057303961754432353030588774"
+      }
+     },
+     "value": "304.783684137379833806173773413",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "304.7836841373798338061737734131751203443109",
+     "upper": "304.7836841373798338061737734131751203443113"
+    },
+    {
+     "at": {
+      "y": "0.63",
+      "T_c": "3.9",
+      "H_c0": "4600"
+     },
+     "inputs": {
+      "T": "2.45012897545258541739676262624"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "2.450128975452585417396762626238005482977697",
+       "upper": "2.450128975452585417396762626238005482977701"
+      }
+     },
+     "value": "2621.46071329416671682715697806",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2621.460713294166716827156978061898283825342",
+     "upper": "2621.460713294166716827156978061898283825346"
+    },
+    {
+     "at": {
+      "y": "1.76",
+      "T_c": "6.6",
+      "H_c0": "21500"
+     },
+     "inputs": {
+      "T": "2.7425629860051279477069217749"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "2.742562986005127947706921774902114758737606",
+       "upper": "2.742562986005127947706921774902114758737612"
+      }
+     },
+     "value": "17375.8168755057570183227390825",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "17375.81687550575701832273908253281122431287",
+     "upper": "17375.81687550575701832273908253281122431293"
+    },
+    {
+     "at": {
+      "y": "4.9",
+      "T_c": "9.25",
+      "H_c0": "100000"
+     },
+     "inputs": {
+      "T": "2.34409327253980295234959641221"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "2.344093272539802952349596412212807128492076",
+       "upper": "2.344093272539802952349596412212807128492094"
+      }
+     },
+     "value": "92991.0836821831935079656021487",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "92991.0836821831935079656021487004874622174",
+     "upper": "92991.0836821831935079656021487004874622188"
+    },
+    {
+     "at": {
+      "y": "13.8",
+      "T_c": "1.18",
+      "H_c0": "1000"
+     },
+     "inputs": {
+      "T": "0.178343872196763170420782763246"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "0.178343872196763170420782763246390596379543",
+       "upper": "0.178343872196763170420782763246390596381292"
+      }
+     },
+     "value": "975.547864567483612739893604851",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "975.547864567483612739893604850663849552482",
+     "upper": "975.54786456748361273989360485066384956205"
+    },
+    {
+     "at": {
+      "y": "38",
+      "T_c": "3.9",
+      "H_c0": "4600"
+     },
+     "inputs": {
+      "T": "0.355214945011930738518793984444"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "0.3552149450119307385187939844437284352532142",
+       "upper": "0.3552149450119307385187939844437284352532746"
+      }
+     },
+     "value": "4559.47057686677699169726774763",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4559.470576866776991697267747629135863787803",
+     "upper": "4559.470576866776991697267747629135863789213"
+    },
+    {
+     "at": {
+      "y": "107",
+      "T_c": "6.6",
+      "H_c0": "21500"
+     },
+     "inputs": {
+      "T": "0.358237024123994526953697755554"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "0.3582370241239945269536977555540858583948995",
+       "upper": "0.3582370241239945269536977555540858583949041"
+      }
+     },
+     "value": "21432.917153171293501508415601",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "21432.91715317129350150841560095996569254866",
+     "upper": "21432.91715317129350150841560095996569254916"
+    },
+    {
+     "at": {
+      "y": "300",
+      "T_c": "9.25",
+      "H_c0": "100000"
+     },
+     "inputs": {
+      "T": "0.299846875178178709894684820316"
+     },
+     "inputs_known": {
+      "T": {
+       "digits": 30,
+       "certainty": "proven",
+       "lower": "0.299846875178178709894684820315597460273012",
+       "upper": "0.2998468751781787098946848203155974602730124"
+      }
+     },
+     "value": "99888.8270918113132380083968839",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "99888.8270918113132380083968839384199305226",
+     "upper": "99888.827091811313238008396883938419930523"
+    }
+   ],
+   "test_values_version": 2,
+   "test_value_checks": [
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 9.908616418693804e-52
+    }
+   ],
+   "python_digits": 30
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:f017e73995c5961456a96370413889723d25c4dc9dfbe3e626f76463dbfc08e6",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "H_c0*sqrt((1 - exp(-(0.705*(T_c/T - 1))^(51/5)))*(1 + 8*besselk(0, pi*T_c*exp(-euler_gamma)/T)^2 + 8*T*exp(euler_gamma)*besselk(1, pi*T_c*exp(-euler_gamma)/T)/(pi*T_c) - (2/3)*T^2*exp(2*euler_gamma)/T_c^2 - 4*T*exp(euler_gamma)*besselk(1, 2*pi*T_c*exp(-euler_gamma)/T)/(pi*T_c)) + (8/7)*log(T_c/T)^2*T^2*exp((1/1372)*log(T_c/T)^2*(961*zeta(5)^2 - 635*zeta(3)*zeta(7))/zeta(3)^4 + (1/1411788)*log(T_c/T)^3*(1727878*zeta(5)^3 + 525819*zeta(3)^2*zeta(9) - 2066925*zeta(3)*zeta(5)*zeta(7))/zeta(3)^6 + (1/184473632)*log(T_c/T)^4*(138306175*zeta(3)^2*zeta(7)^2 + 282540076*zeta(3)^2*zeta(5)*zeta(9) + 483001483*zeta(5)^4 - 58978164*zeta(3)^3*zeta(11) - 828699130*zeta(5)^2*zeta(3)*zeta(7))/zeta(3)^8 + (31/49)*log(T_c/T)*zeta(5)/zeta(3)^2)*exp(-(0.705*(T_c/T - 1))^(51/5))*exp(2*euler_gamma)/(zeta(3)*T_c^2))"
+   },
+   "latex": {
+    "target": "H_{c0} \\sqrt{\\left(1 - \\mathrm{e}^{-{\\left(0.705 \\left(\\frac{T_{c}}{T} - 1\\right)\\right)}^{\\frac{51}{5}}}\\right) \\left(1 + 8 {\\operatorname{K}_{0}\\left(\\frac{\\pi T_{c} \\mathrm{e}^{-\\gamma}}{T}\\right)}^{2} + \\frac{8 T \\mathrm{e}^{\\gamma} \\operatorname{K}_{1}\\left(\\frac{\\pi T_{c} \\mathrm{e}^{-\\gamma}}{T}\\right)}{\\pi T_{c}} - \\frac{2 {T}^{2} \\mathrm{e}^{2 \\gamma}}{3 {T_{c}}^{2}} - \\frac{4 T \\mathrm{e}^{\\gamma} \\operatorname{K}_{1}\\left(\\frac{2 \\pi T_{c} \\mathrm{e}^{-\\gamma}}{T}\\right)}{\\pi T_{c}}\\right) + \\frac{8 {\\ln\\left(\\frac{T_{c}}{T}\\right)}^{2} {T}^{2} \\mathrm{e}^{\\frac{{\\ln\\left(\\frac{T_{c}}{T}\\right)}^{2} \\left(961 {\\zeta\\left(5\\right)}^{2} - 635 \\zeta\\left(3\\right) \\zeta\\left(7\\right)\\right)}{1372 {\\zeta\\left(3\\right)}^{4}} + \\frac{{\\ln\\left(\\frac{T_{c}}{T}\\right)}^{3} \\left(1727878 {\\zeta\\left(5\\right)}^{3} + 525819 {\\zeta\\left(3\\right)}^{2} \\zeta\\left(9\\right) - 2066925 \\zeta\\left(3\\right) \\zeta\\left(5\\right) \\zeta\\left(7\\right)\\right)}{1411788 {\\zeta\\left(3\\right)}^{6}} + \\frac{{\\ln\\left(\\frac{T_{c}}{T}\\right)}^{4} \\left(138306175 {\\zeta\\left(3\\right)}^{2} {\\zeta\\left(7\\right)}^{2} + 282540076 {\\zeta\\left(3\\right)}^{2} \\zeta\\left(5\\right) \\zeta\\left(9\\right) + 483001483 {\\zeta\\left(5\\right)}^{4} - 58978164 {\\zeta\\left(3\\right)}^{3} \\zeta\\left(11\\right) - 828699130 {\\zeta\\left(5\\right)}^{2} \\zeta\\left(3\\right) \\zeta\\left(7\\right)\\right)}{184473632 {\\zeta\\left(3\\right)}^{8}} + \\frac{31 \\ln\\left(\\frac{T_{c}}{T}\\right) \\zeta\\left(5\\right)}{49 {\\zeta\\left(3\\right)}^{2}}} \\mathrm{e}^{-{\\left(0.705 \\left(\\frac{T_{c}}{T} - 1\\right)\\right)}^{\\frac{51}{5}}} \\mathrm{e}^{2 \\gamma}}{7 \\zeta\\left(3\\right) {T_{c}}^{2}}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>H</mi><mi>c</mi></msub><mo>=</mo><mrow><msub><mi>H</mi><mi>c0</mi></msub><mo>&#x2062;</mo><msqrt><mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><msup><mrow><mo>(</mo><mrow><mn>0.705</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow><mfrac><mn>51</mn><mn>5</mn></mfrac></msup></mrow></mrow></msup></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mn>8</mn><mo>&#x2062;</mo><msup><mrow><msub><mi mathvariant=\"normal\">K</mi><mn>0</mn></msub><mrow><mo>(</mo><mfrac><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><msub><mi>T</mi><mi>c</mi></msub><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mi>&#x3B3;</mi></mrow></mrow></msup></mrow><mrow><mi>T</mi></mrow></mfrac><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mo>+</mo><mfrac><mrow><mn>8</mn><mo>&#x2062;</mo><mi>T</mi><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mi>&#x3B3;</mi></msup><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"normal\">K</mi><mn>1</mn></msub><mrow><mo>(</mo><mfrac><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><msub><mi>T</mi><mi>c</mi></msub><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mi>&#x3B3;</mi></mrow></mrow></msup></mrow><mrow><mi>T</mi></mrow></mfrac><mo>)</mo></mrow></mrow></mrow><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><msub><mi>T</mi><mi>c</mi></msub></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><msup><mi>T</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2062;</mo><mi>&#x3B3;</mi></mrow></msup></mrow><mrow><mn>3</mn><mo>&#x2062;</mo><msup><msub><mi>T</mi><mi>c</mi></msub><mn>2</mn></msup></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><mn>4</mn><mo>&#x2062;</mo><mi>T</mi><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mi>&#x3B3;</mi></msup><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"normal\">K</mi><mn>1</mn></msub><mrow><mo>(</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><msub><mi>T</mi><mi>c</mi></msub><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mi>&#x3B3;</mi></mrow></mrow></msup></mrow><mrow><mi>T</mi></mrow></mfrac><mo>)</mo></mrow></mrow></mrow><mrow><mi>&#x3C0;</mi><mo>&#x2062;</mo><msub><mi>T</mi><mi>c</mi></msub></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mo>+</mo><mfrac><mrow><mn>8</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>T</mi><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mfrac><mrow><msup><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mn>961</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>5</mn></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mo>&#x2212;</mo><mrow><mn>635</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>7</mn></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>1372</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mn>4</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>3</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mn>1727878</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>5</mn></mrow><mo>)</mo></mrow></mrow><mn>3</mn></msup></mrow><mo>+</mo><mrow><mn>525819</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>9</mn></mrow><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mn>2066925</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>5</mn></mrow><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>7</mn></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>1411788</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mn>6</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mn>4</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mn>138306175</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>7</mn></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mo>+</mo><mrow><mn>282540076</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>5</mn></mrow><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>9</mn></mrow><mo>)</mo></mrow></mrow></mrow><mo>+</mo><mrow><mn>483001483</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>5</mn></mrow><mo>)</mo></mrow></mrow><mn>4</mn></msup></mrow><mo>&#x2212;</mo><mrow><mn>58978164</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mn>3</mn></msup><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>11</mn></mrow><mo>)</mo></mrow></mrow></mrow><mo>&#x2212;</mo><mrow><mn>828699130</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>5</mn></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>7</mn></mrow><mo>)</mo></mrow></mrow></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mn>184473632</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mn>8</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>31</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>5</mn></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mn>49</mn><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow></mfrac></mrow></msup><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><msup><mrow><mo>(</mo><mrow><mn>0.705</mn><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><msub><mi>T</mi><mi>c</mi></msub></mrow><mrow><mi>T</mi></mrow></mfrac><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow><mfrac><mn>51</mn><mn>5</mn></mfrac></msup></mrow></mrow></msup><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mn>2</mn><mo>&#x2062;</mo><mi>&#x3B3;</mi></mrow></msup></mrow><mrow><mn>7</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">&#x3B6;</mi><mrow><mo>(</mo><mrow><mn>3</mn></mrow><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><msup><msub><mi>T</mi><mi>c</mi></msub><mn>2</mn></msup></mrow></mfrac></mrow></msqrt></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(H_c0, T, T_c):\n    return (H_c0 * mp.power((((mp.mpf(1) + (mp.mpf(-1) * mp.exp((mp.mpf(-1) * mp.power((mp.mpf(141)/200 * (mp.mpf(-1) + (T_c * mp.power(T, mp.mpf(-1))))), mp.mpf(51)/5))))) * (mp.mpf(1) + (mp.mpf(-2)/3 * mp.power(T, mp.mpf(2)) * mp.power(T_c, mp.mpf(-2)) * mp.exp((mp.mpf(2) * mp.euler))) + (mp.mpf(-4) * T * mp.power(mp.pi, mp.mpf(-1)) * mp.power(T_c, mp.mpf(-1)) * mp.exp(mp.euler) * mp.besselk(mp.mpf(1), (mp.mpf(2) * mp.pi * T_c * mp.power(T, mp.mpf(-1)) * mp.exp((mp.mpf(-1) * mp.euler))))) + (mp.mpf(8) * mp.power(mp.besselk(mp.mpf(0), (mp.pi * T_c * mp.power(T, mp.mpf(-1)) * mp.exp((mp.mpf(-1) * mp.euler)))), mp.mpf(2))) + (mp.mpf(8) * T * mp.power(mp.pi, mp.mpf(-1)) * mp.power(T_c, mp.mpf(-1)) * mp.exp(mp.euler) * mp.besselk(mp.mpf(1), (mp.pi * T_c * mp.power(T, mp.mpf(-1)) * mp.exp((mp.mpf(-1) * mp.euler))))))) + (mp.mpf(8)/7 * mp.power(mp.log((T_c * mp.power(T, mp.mpf(-1)))), mp.mpf(2)) * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(-1)) * mp.power(T, mp.mpf(2)) * mp.power(T_c, mp.mpf(-2)) * mp.exp(((mp.mpf(1)/1372 * mp.power(mp.log((T_c * mp.power(T, mp.mpf(-1)))), mp.mpf(2)) * ((mp.mpf(-635) * mp.zeta(mp.mpf(3)) * mp.zeta(mp.mpf(7))) + (mp.mpf(961) * mp.power(mp.zeta(mp.mpf(5)), mp.mpf(2)))) * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(-4))) + (mp.mpf(1)/1411788 * mp.power(mp.log((T_c * mp.power(T, mp.mpf(-1)))), mp.mpf(3)) * ((mp.mpf(-2066925) * mp.zeta(mp.mpf(3)) * mp.zeta(mp.mpf(5)) * mp.zeta(mp.mpf(7))) + (mp.mpf(1727878) * mp.power(mp.zeta(mp.mpf(5)), mp.mpf(3))) + (mp.mpf(525819) * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(2)) * mp.zeta(mp.mpf(9)))) * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(-6))) + (mp.mpf(1)/184473632 * mp.power(mp.log((T_c * mp.power(T, mp.mpf(-1)))), mp.mpf(4)) * ((mp.mpf(-58978164) * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(3)) * mp.zeta(mp.mpf(11))) + (mp.mpf(-828699130) * mp.power(mp.zeta(mp.mpf(5)), mp.mpf(2)) * mp.zeta(mp.mpf(3)) * mp.zeta(mp.mpf(7))) + (mp.mpf(138306175) * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(2)) * mp.power(mp.zeta(mp.mpf(7)), mp.mpf(2))) + (mp.mpf(282540076) * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(2)) * mp.zeta(mp.mpf(5)) * mp.zeta(mp.mpf(9))) + (mp.mpf(483001483) * mp.power(mp.zeta(mp.mpf(5)), mp.mpf(4)))) * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(-8))) + (mp.mpf(31)/49 * mp.power(mp.zeta(mp.mpf(3)), mp.mpf(-2)) * mp.log((T_c * mp.power(T, mp.mpf(-1)))) * mp.zeta(mp.mpf(5))))) * mp.exp((mp.mpf(-1) * mp.power((mp.mpf(141)/200 * (mp.mpf(-1) + (T_c * mp.power(T, mp.mpf(-1))))), mp.mpf(51)/5))) * mp.exp((mp.mpf(2) * mp.euler)))), mp.mpf(1)/2))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature"
+    },
+    "T_c": {
+     "unit": "K",
+     "meaning": "critical temperature"
+    },
+    "H_c0": {
+     "unit": "A/m",
+     "meaning": "critical field at zero temperature"
+    }
+   },
+   "constants": [],
+   "functions": {
+    "besselk": "besselk(n, x): the modified Bessel function of the second kind K_n(x)",
+    "exp": "exp",
+    "log": "log(x): the natural logarithm",
+    "zeta": "zeta(s): the Riemann zeta function"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.0070732617643924e-44
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "T": "1.17999874",
+      "T_c": "1.18",
+      "H_c0": "1000"
+     },
+     "value": "0.00185440013147041217258875140398",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.00185440013147041217258875140397853777118293",
+     "upper": "0.001854400131470412172588751403978537771182934",
+     "exact": "0.00185440013147041217258875140398",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "0.001854400131470412172588751403978538111262727",
+      "upper": "0.001854400131470412172588751403978538111262731"
+     }
+    },
+    {
+     "at": {
+      "T": "3.8999886",
+      "T_c": "3.9",
+      "H_c0": "4600"
+     },
+     "value": "0.0233513916354917623292829374213",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.02335139163549176232928293742130315272645867",
+     "upper": "0.02335139163549176232928293742130315272645871",
+     "exact": "0.0233513916354917623292829374213",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "0.02335139163549176232928293742130381106586079",
+      "upper": "0.02335139163549176232928293742130381106586083"
+     }
+    },
+    {
+     "at": {
+      "T": "6.599946",
+      "T_c": "6.6",
+      "H_c0": "21500"
+     },
+     "value": "0.305493766018934179247993275797",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.3054937660189341792479932757965700772479162",
+     "upper": "0.3054937660189341792479932757965700772479166",
+     "exact": "0.305493766018934179247993275798",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "0.3054937660189341792479932757980498350395909",
+      "upper": "0.3054937660189341792479932757980498350395915"
+     }
+    },
+    {
+     "at": {
+      "T": "9.249787",
+      "T_c": "9.25",
+      "H_c0": "100000"
+     },
+     "value": "3.99898871681635999797882799239",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3.998988716816359997978827992391662616581417",
+     "upper": "3.998988716816359997978827992391662616581421",
+     "exact": "3.99898871681635999797882799581",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "3.998988716816359997978827995812150179266677",
+      "upper": "3.998988716816359997978827995812150179266683"
+     }
+    },
+    {
+     "at": {
+      "T": "1.179925",
+      "T_c": "1.18",
+      "H_c0": "1000"
+     },
+     "value": "0.110379077073549010348191008846",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.1103790770735490103481910088464894418286479",
+     "upper": "0.1103790770735490103481910088464894418286483",
+     "exact": "0.110379077073549010348191023974",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "0.1103790770735490103481910239736345421392362",
+      "upper": "0.1103790770735490103481910239736345421392366"
+     }
+    },
+    {
+     "at": {
+      "T": "3.89931",
+      "T_c": "3.9",
+      "H_c0": "4600"
+     },
+     "value": "1.4133065629798753613357333044",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.413306562979875361335733304397557775439509",
+     "upper": "1.413306562979875361335733304397557775439513",
+     "exact": "1.41330656297987536133576567896",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "1.41330656297987536133576567895976336138531",
+      "upper": "1.413306562979875361335765678959763361385314"
+     }
+    },
+    {
+     "at": {
+      "T": "6.5967",
+      "T_c": "6.6",
+      "H_c0": "21500"
+     },
+     "value": "18.6665564425988500741855843751",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "18.66655644259885007418558437505947499005534",
+     "upper": "18.66655644259885007418558437505947499005538",
+     "exact": "18.6665564425988500742627035082",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "18.66655644259885007426270350824991361171069",
+      "upper": "18.66655644259885007426270350824991361171073"
+     }
+    },
+    {
+     "at": {
+      "T": "9.2372",
+      "T_c": "9.25",
+      "H_c0": "100000"
+     },
+     "value": "240.225498335714340601031464697",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "240.2254983357143406010314646971078471309256",
+     "upper": "240.225498335714340601031464697107847130926",
+     "exact": "240.225498335714340762379103035",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "240.2254983357143407623791030354256846852929",
+      "upper": "240.2254983357143407623791030354256846852933"
+     }
+    },
+    {
+     "at": {
+      "T": "1.17546",
+      "T_c": "1.18",
+      "H_c0": "1000"
+     },
+     "value": "6.67470191978758429007279095131",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6.674701919787584290072790951309198090888982",
+     "upper": "6.674701919787584290072790951309198090888986",
+     "exact": "6.67470191978758503763310205538",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "6.674701919787585037633102055381936693346117",
+      "upper": "6.674701919787585037633102055381936693346125"
+     }
+    },
+    {
+     "at": {
+      "T": "3.858",
+      "T_c": "3.9",
+      "H_c0": "4600"
+     },
+     "value": "85.7776313934843580652642145663",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "85.7776313934843580652642145663376562953989",
+     "upper": "85.7776313934843580652642145663376562953993",
+     "exact": "85.7776313934860251423111650486",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "85.7776313934860251423111650486074270536766",
+      "upper": "85.777631393486025142311165048607427053677"
+     }
+    },
+    {
+     "at": {
+      "T": "6.407",
+      "T_c": "6.6",
+      "H_c0": "21500"
+     },
+     "value": "1083.05361191254450832183403838",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1083.053611912544508321834038378547612298335",
+     "upper": "1083.053611912544508321834038378547612298339",
+     "exact": "1083.05361191573405959603633704",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "1083.053611915734059596036337035775330478585",
+      "upper": "1083.053611915734059596036337035775330478589"
+     }
+    },
+    {
+     "at": {
+      "T": "8.55",
+      "T_c": "9.25",
+      "H_c0": "100000"
+     },
+     "value": "12863.3921229297066029638530672",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "12863.39212292970660296385306716554451997341",
+     "upper": "12863.39212292970660296385306716554451997345",
+     "exact": "12863.3921276149246377119760951",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "12863.39212761492463771197609508004450828023",
+      "upper": "12863.39212761492463771197609508004450828027"
+     }
+    },
+    {
+     "at": {
+      "T": "0.962",
+      "T_c": "1.18",
+      "H_c0": "1000"
+     },
+     "value": "303.523636191265364792053078618",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "303.5236361912653647920530786177847999560485",
+     "upper": "303.5236361912653647920530786177847999560489",
+     "exact": "303.523647243575554403111009585",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "303.5236472435755544031110095852149974211343",
+      "upper": "303.5236472435755544031110095852149974211349"
+     }
+    },
+    {
+     "at": {
+      "T": "2.46",
+      "T_c": "3.9",
+      "H_c0": "4600"
+     },
+     "value": "2606.34554179915546463690494841",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2606.345541799155464636904948412820176835491",
+     "upper": "2606.345541799155464636904948412820176835495",
+     "exact": "2606.3494532411467405412854286",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "2606.349453241146740541285428601741576968918",
+      "upper": "2606.349453241146740541285428601741576968926"
+     }
+    },
+    {
+     "at": {
+      "T": "2.75",
+      "T_c": "6.6",
+      "H_c0": "21500"
+     },
+     "value": "17353.4346781835735008527828883",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "17353.43467818357350085278288829900788070801",
+     "upper": "17353.43467818357350085278288829900788070805",
+     "exact": "17353.360942286969288957148931",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "17353.36094228696928895714893102974527860953",
+      "upper": "17353.36094228696928895714893102974527860965"
+     }
+    },
+    {
+     "at": {
+      "T": "2.35",
+      "T_c": "9.25",
+      "H_c0": "100000"
+     },
+     "value": "92954.8642000314954772871976749",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "92954.8642000314954772871976748951561295832",
+     "upper": "92954.8642000314954772871976748951561295836",
+     "exact": "92954.8646231725818968389372499",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "92954.8646231725818968389372499179483503515",
+      "upper": "92954.8646231725818968389372499179483503557"
+     }
+    },
+    {
+     "at": {
+      "T": "0.179",
+      "T_c": "1.18",
+      "H_c0": "1000"
+     },
+     "value": "975.365386486312985110865920713",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "975.365386486312985110865920712818000538588",
+     "upper": "975.36538648631298511086592071281800053959",
+     "exact": "975.365386486315660002016094474",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "975.365386486315660002016094473746283589145",
+      "upper": "975.365386486315660002016094473746283650861"
+     }
+    },
+    {
+     "at": {
+      "T": "0.356",
+      "T_c": "3.9",
+      "H_c0": "4600"
+     },
+     "value": "4559.29043139848065012676125142",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4559.290431398480650126761251421851275220872",
+     "upper": "4559.29043139848065012676125142185127522097",
+     "exact": "4559.29043139848065012676219204",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "4559.290431398480650126762192040164081051732",
+      "upper": "4559.29043139848065012676219204016408105675"
+     }
+    },
+    {
+     "at": {
+      "T": "0.36",
+      "T_c": "6.6",
+      "H_c0": "21500"
+     },
+     "value": "21432.254218794962446122142322",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "21432.25421879496244612214232197252955887697",
+     "upper": "21432.25421879496244612214232197252955887701",
+     "exact": "21432.254218794962446122142322",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "21432.25421879496244612214232197252955887623",
+      "upper": "21432.25421879496244612214232197252955887785"
+     }
+    },
+    {
+     "at": {
+      "T": "0.3",
+      "T_c": "9.25",
+      "H_c0": "100000"
+     },
+     "value": "99888.7134527162549279369001211",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "99888.7134527162549279369001210586913554306",
+     "upper": "99888.713452716254927936900121058691355431",
+     "exact": "99888.7134527162549279369001211",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "99888.7134527162549279369001210586913554306",
+      "upper": "99888.713452716254927936900121058691355431"
+     }
+    }
+   ],
+   "test_values_version": 2,
+   "test_value_checks": [
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 8.69530798204039e-52
+    }
+   ],
+   "python_digits": 30,
+   "largest_error_at_test_values": 4.2490844770324e-06
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/bcs-critical-field.json"
+ },
+ "accuracy": {
+  "status": "proven",
+  "value": 4.9e-06,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.00049%",
+  "range": "T from 0.03825 to 1.18",
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/certified/bcs-critical-field.json",
+  "applies_to": "most_exact_formula",
+  "measured_value": 4.621190282438903e-06,
+  "measured_percent_text": "0.00046%",
+  "independent_review": "correct"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "bcs-critical-field",
+  "permanent_url": "https://stoodfast.com/formulas/bcs-critical-field.html",
+  "json": "https://stoodfast.com/formulas/bcs-critical-field.json",
+  "fingerprint": "nff1:b541c0d6e7e14c4d37e581f5eb083877fbc7adb95b7aa0876e404fb17a4767d4",
+  "most_exact_formula_fingerprint": "b5318a4afe60d391273ad53142018eb04345a35a42a8c9dc79d377ab11544841",
+  "record_version": "3a60497b8f0ce76b",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "H_c": {
+    "role": "output",
+    "unit": "A/m",
+    "ucum": "m-1.A",
+    "qudt_unit": "http://qudt.org/vocab/unit/A-PER-M"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "T_c": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "H_c0": {
+    "role": "input",
+    "unit": "A/m",
+    "ucum": "m-1.A",
+    "qudt_unit": "http://qudt.org/vocab/unit/A-PER-M"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Critical field of a superconductor.\" Stoodfast formula library, formula bcs-critical-field, record version 3a60497b8f0ce76b, 2026-12-11. https://stoodfast.com/formulas/bcs-critical-field.html",
+  "bibtex": "https://stoodfast.com/formulas/bcs-critical-field.bib",
+  "csl_json": "https://stoodfast.com/formulas/bcs-critical-field.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "H_c",
+  "unit": "A/m",
+  "meaning": "thermodynamic critical field"
+ }
+}

@@ -1,0 +1,1203 @@
+{
+ "id": "blackbody",
+ "title": "Glow of a hot object",
+ "computes": "the spectrum of thermal radiation",
+ "plain": "The colours a hot object gives off (a test problem with a known answer).",
+ "fields": [
+  "thermodynamics",
+  "quantum"
+ ],
+ "exact_definition": {
+  "text": "Planck's law: B = (2*h*nu^3/c^2) / (exp(h*nu/(k_B*T)) - 1), exact for an ideal black body.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/blackbody.py",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": {
+  "id": "B1",
+  "fingerprint": "624c7f6c1a8ba8716f6822fb6c6d25fdd496bf83937a03463c6c942738388884",
+  "name": "Planck 1900",
+  "expression": "2*h*nu**3/c**2/(exp(h*nu/(k_B*T))-1)",
+  "largest_error": null,
+  "data_hash": "cc8fb58bf4bd522297327b94ca5eb06220ad6270ec95a202c901873979afd0e7",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "agrees with measurements",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "agrees with measurements within their uncertainty",
+  "largest_error_text": "within the measurements' uncertainty",
+  "tuned_numbers": [],
+  "label": "",
+  "record": "https://stoodfast.com/records/blackbody/B1-624c7f6c.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/blackbody/62.jsonl",
+  "judged": "2026-12-07",
+  "referee": "0.2.0 (commit 8f7d95c)"
+ },
+ "formula_in_use": null,
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "B1",
+   "fingerprint": "624c7f6c1a8ba8716f6822fb6c6d25fdd496bf83937a03463c6c942738388884",
+   "name": "Planck 1900",
+   "expression": "2*h*nu**3/c**2/(exp(h*nu/(k_B*T))-1)",
+   "largest_error": null,
+   "data_hash": "cc8fb58bf4bd522297327b94ca5eb06220ad6270ec95a202c901873979afd0e7",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "agrees with measurements",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "agrees with measurements within their uncertainty",
+   "largest_error_text": "within the measurements' uncertainty",
+   "tuned_numbers": [],
+   "label": "",
+   "record": "https://stoodfast.com/records/blackbody/B1-624c7f6c.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/blackbody/62.jsonl",
+   "judged": "2026-12-07",
+   "referee": "0.2.0 (commit 8f7d95c)"
+  },
+  {
+   "id": "B7",
+   "fingerprint": "4275ca5ae791fc5a2defe71ef099b8c39232fda1d14740454b979d115a2c27e1",
+   "name": "Planck with fitted emissivity",
+   "expression": "A*2*h*nu**3/c**2/(exp(h*nu/(k_B*T))-1)",
+   "largest_error": null,
+   "data_hash": "cc8fb58bf4bd522297327b94ca5eb06220ad6270ec95a202c901873979afd0e7",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "agrees with measurements",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "agrees with measurements within their uncertainty",
+   "largest_error_text": "within the measurements' uncertainty",
+   "tuned_numbers": [
+    "A"
+   ],
+   "label": "",
+   "record": "https://stoodfast.com/records/blackbody/B7-4275ca5a.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/blackbody/42.jsonl",
+   "judged": "2026-12-07",
+   "referee": "0.2.0 (commit 8f7d95c)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "derived",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Physics/StatMech/Planck.lean",
+    "theorems": [
+     "Stoodfast.Physics.StatMech.Planck.radiance_eq",
+     "Stoodfast.Physics.StatMech.Planck.energyDensity_eq",
+     "Stoodfast.Physics.StatMech.Planck.rayleigh_jeans",
+     "Stoodfast.Physics.StatMech.Planck.wien",
+     "Stoodfast.Physics.StatMech.Oscillator.meanEnergy_eq",
+     "Stoodfast.Physics.StatMech.Planck.dim_radiance"
+    ],
+    "kind": "derived",
+    "proved": "Spectral radiance B_nu = (c/4pi) x (8 pi nu^2/c^3) x (canonical oscillator energy above zero point) equals the spec's 2 h nu^3/c^2/(exp(h nu/(k_B T)) - 1). Rayleigh-Jeans: B_nu / (2 nu^2 k_B T/c^2) -> 1 as nu -> 0+. Wien: B_nu / (2 h nu^3/c^2 exp(-h nu/(k_B T))) -> 1 as nu -> infinity. 2h nu^3/c^2 has the dimension of spectral radiance.",
+    "assumed": "Mode density 8 pi nu^2/c^3 per volume per frequency (two polarisations), as a cited definition; each mode a canonical harmonic oscillator; zero-point energy not radiated; isotropic radiation B = c u/(4 pi).",
+    "not_proved": "The mode counting of the wave equation in a cavity; that real bodies are black."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "short forms",
+   "what": "Rayleigh-Jeans (low frequency) and Wien (high frequency), each one limit",
+   "source": "to trace"
+  },
+  {
+   "stage": "exact derivation",
+   "what": "Planck's law, from quantised energy",
+   "source": "Planck, Annalen der Physik 4, 553, 1901"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "minor issues",
+  "status": null,
+  "cross_check": null,
+  "settled": null,
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermodynamics/blackbody.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "nu": 160200000000.0,
+    "T": 2.7255
+   },
+   "value": 3.84e-18,
+   "tolerance": 0.01,
+   "source": "peak intensity of the cosmic microwave background, about 384 MJy/sr near 160 GHz at 2.7255 K (Fixsen, Astrophys. J. 707, 916, 2009)"
+  }
+ ],
+ "defined_for": "the spectral radiance of a black body",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "bose-einstein-integrals",
+   "to_title": "Bose-Einstein integrals",
+   "kind": "piece",
+   "note": ""
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "room-mode-count-weyl",
+   "to_title": "Number of room modes below a frequency",
+   "kind": "formula",
+   "note": "the Weyl volume term, doubled for two polarisations, is the Rayleigh-Jeans mode density behind Planck's law"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "eddington-gray-atmosphere",
+   "to_title": "Temperature of a gray stellar atmosphere against optical depth",
+   "kind": "formula",
+   "note": "T_eff is defined by the surface flux sigma_SB T_eff^4"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "eddington-standard-model-radiation-fraction",
+   "to_title": "Gas-pressure fraction of a star in Eddington's standard model",
+   "kind": "formula",
+   "note": "the radiation pressure a*T^4/3, with a = 4*sigma_SB/c"
+  },
+  {
+   "type": "inverse of",
+   "direction": "in",
+   "to": "planck-brightness-temperature",
+   "to_title": "Planck brightness temperature from specific intensity",
+   "kind": "formula",
+   "note": "T_b solves I = B_nu(T_b) exactly for the temperature"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "shakura-sunyaev-disk-temperature",
+   "to_title": "Effective temperature of a thin accretion disk",
+   "kind": "formula",
+   "note": "each annulus is taken to radiate as a blackbody at T(r); the disk spectrum is the sum of Planck spectra over r"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "synchrotron-emissivity-function",
+   "to_title": "Synchrotron emissivity spectrum F(x)",
+   "kind": "formula",
+   "note": "another universal radiation spectrum in one dimensionless frequency variable"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "thermal-sz-spectral-distortion",
+   "to_title": "Thermal Sunyaev-Zel'dovich spectral distortion of the cosmic microwave background",
+   "kind": "formula",
+   "note": "the distortion is y times the operator x^-2 d/dx(x^4 d/dx) acting on the Planck occupation number 1/(e^x - 1)"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "quantum-johnson-noise",
+   "to_title": "Thermal noise voltage of a resistor with the quantum correction",
+   "kind": "formula",
+   "note": "the same Planck mean energy per mode, h*f/(exp(h*f/(k_B*T)) - 1); Johnson noise is one-dimensional blackbody radiation along a transmission line"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "bloch-spin-wave-magnetization",
+   "to_title": "Spin-wave loss of magnetization in a ferromagnet",
+   "kind": "formula",
+   "note": "Bose-Einstein occupation integrated over k-space; linear dispersion and zero chemical potential there, quadratic dispersion and a field gap here"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "diffuse-mismatch-thermal-boundary-conductance",
+   "to_title": "Diffuse mismatch boundary conductance between two solids",
+   "kind": "formula",
+   "note": "the low-T limit is the phonon analogue of Stefan-Boltzmann radiation (phonon radiation limit), with 4! zeta(4) = 4 pi^4/15"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "einstein-solid-heat-capacity",
+   "to_title": "Heat capacity of an Einstein solid",
+   "kind": "formula",
+   "note": "uses Planck's mean energy of a quantum oscillator, hbar*omega/(exp(hbar*omega/(k_B*T)) - 1)"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "van-roosbroeck-shockley-recombination",
+   "to_title": "van Roosbroeck-Shockley radiative recombination coefficient",
+   "kind": "formula",
+   "note": "the factor 1/(exp(E/(k_B*T))-1) is the blackbody photon occupation"
+  },
+  {
+   "type": "used by",
+   "direction": "in",
+   "to": "lambert-w-function",
+   "to_title": "Lambert W function",
+   "kind": "formula",
+   "note": "the Wien displacement constant comes from x = 5 + W(-5*exp(-5)), which uses the principal branch at a negative argument"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "linear-drag-projectile-range",
+   "to_title": "Projectile range with linear air drag",
+   "kind": "formula",
+   "note": "Wien's displacement law solves x = n(1 - exp(-x)), the same equation as the flight time here with a = n. So the Wien roots for n = 3 and n = 5 anchor this spec."
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "hagen-rubens-metal-emissivity",
+   "to_title": "Infrared emissivity of a metal",
+   "kind": "formula",
+   "note": "emissivity scales black-body emission to a real metal surface"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "rayleigh-jeans-law",
+   "to_title": "Rayleigh-Jeans spectral radiance",
+   "kind": "formula",
+   "note": "long-wavelength limit of the blackbody spectrum"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "wien-displacement-peak-wavelength",
+   "to_title": "Wien displacement law",
+   "kind": "formula",
+   "note": "this wavelength maximises the Planck spectrum whose integral is the blackbody exitance"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "bose-einstein-condensate-fraction",
+   "to_title": "Condensate fraction of an ideal Bose gas",
+   "kind": "formula",
+   "note": "Same Bose-Einstein occupation 1/(exp(x)-1). For photons the chemical potential is zero at every temperature."
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "blackbody-band-emission-fraction",
+   "to_title": "Blackbody fractional emission in a wavelength band",
+   "kind": "formula",
+   "note": "the integrand is the Planck spectral law; F is its cumulative integral normalised by sigma_SB*T^4"
+  },
+  {
+   "type": "used with",
+   "direction": "in",
+   "to": "coaxial-disk-view-factor",
+   "to_title": "View factor between coaxial parallel disks",
+   "kind": "formula",
+   "note": "the net exchange between two black disks is sigma_SB*A1*F12*(T1**4 - T2**4); the view factor is the geometric part of that exchange"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "concentric-cylinders-radiation-exchange",
+   "to_title": "Grey radiation exchange between long concentric cylinders",
+   "kind": "formula",
+   "note": "the Stefan-Boltzmann law sigma*T^4 is the black-body emissive power that drives the exchange"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "ideal-bose-gas-heat-capacity",
+   "to_title": "Heat capacity of an ideal Bose gas",
+   "kind": "formula",
+   "note": "the photon gas is a Bose gas with mu = 0 and a linear dispersion, so its C_V goes as T^3 instead of T^(3/2)"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "parallel-rectangles-view-factor",
+   "to_title": "View factor between aligned parallel rectangles",
+   "kind": "formula",
+   "note": "the view factor times sigma_SB*(T1**4 - T2**4)*A gives the net radiative exchange between two black plates"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "perpendicular-rectangles-view-factor",
+   "to_title": "View factor between perpendicular rectangles sharing an edge",
+   "kind": "formula",
+   "note": "the view factor sets the exchange between two diffuse grey or black surfaces, q = A1*F12*sigma_SB*(T1**4 - T2**4) for black surfaces"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "radiative-cooling-time",
+   "to_title": "Time for a lumped body to cool by radiation",
+   "kind": "formula",
+   "note": "the emitted power eps*sigma*T^4 is the integral of the Planck spectrum"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "thermocouple-radiation-error",
+   "to_title": "True gas temperature from a thermocouple reading",
+   "kind": "formula",
+   "note": "the radiative loss is the Stefan-Boltzmann law, the integral of the Planck spectrum"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "acoustic-mismatch-kapitza-conductance",
+   "to_title": "Kapitza conductance of an interface in the acoustic mismatch model",
+   "kind": "formula",
+   "note": "phonon-radiation analogue of the Stefan-Boltzmann law: flux = (1/4) * speed * energy density * transmission, giving a T^3 conductance (T^4 flux)"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "rosseland-radiative-conductivity",
+   "to_title": "Rosseland radiative conductivity of an optically thick medium",
+   "kind": "formula",
+   "note": "the weight function is dB_nu/dT of the Planck spectrum, and its normalising integral, 4! * zeta(4) = 4*pi^4/15, gives 4*sigma*T^3/pi"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/blackbody.html",
+ "json": "https://stoodfast.com/formulas/blackbody.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:13f82c952cd0b2710d23583437b1a9053b8dc2210a1651d667fcb5883d008bbe",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "2*h*nu^3/((exp(h*nu/(T*k_B)) - 1)*c^2)"
+   },
+   "latex": {
+    "target": "\\frac{2 h {\\nu}^{3}}{\\left(\\mathrm{e}^{\\frac{h \\nu}{T k_{B}}} - 1\\right) {c}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>B</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mi>h</mi><mo>&#x2062;</mo><msup><mi>&nu;</mi><mn>3</mn></msup></mrow><mrow><mrow><mo>(</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><mfrac><mrow><mi>h</mi><mo>&#x2062;</mo><mi>&nu;</mi></mrow><mrow><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></msup><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, c, h, k_B, nu):\n    return (mp.mpf(2) * h * mp.power((mp.mpf(-1) + mp.exp((h * nu * mp.power(T, mp.mpf(-1)) * mp.power(k_B, mp.mpf(-1))))), mp.mpf(-1)) * mp.power(c, mp.mpf(-2)) * mp.power(nu, mp.mpf(3)))\n"
+   },
+   "symbols": {
+    "nu": {
+     "unit": "1/s",
+     "meaning": "frequency",
+     "range": [
+      1000000000.0,
+      1000000000000000.0
+     ]
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      2.725,
+      6000
+     ]
+    }
+   },
+   "constants": [
+    "h",
+    "c",
+    "k_B"
+   ],
+   "functions": {
+    "exp": "exp"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 7.610273934694337e-49
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "nu": "1000000000",
+      "T": "2.725"
+     },
+     "value": "8.29866800226044211263853355015e-22",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "8.298668002260442112638533550147267878930387e-22",
+     "upper": "8.298668002260442112638533550147267878930391e-22"
+    },
+    {
+     "at": {
+      "nu": "2070000000",
+      "T": "35"
+     },
+     "value": "4.60112581742621157271791164668e-20",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.6011258174262115727179116466832484166125e-20",
+     "upper": "4.601125817426211572717911646683248416612504e-20"
+    },
+    {
+     "at": {
+      "nu": "4300000000",
+      "T": "460"
+     },
+     "value": "2.61257757051417405781096440934e-18",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.612577570514174057810964409340228131604422e-18",
+     "upper": "2.612577570514174057810964409340228131604426e-18"
+    },
+    {
+     "at": {
+      "nu": "8900000000",
+      "T": "6000"
+     },
+     "value": "1.46011706785171865434113178451e-16",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.460117067851718654341131784506964641878168e-16",
+     "upper": "1.460117067851718654341131784506964641878172e-16"
+    },
+    {
+     "at": {
+      "nu": "18300000000",
+      "T": "2.725"
+     },
+     "value": "2.37616399155896122743273953516e-19",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.376163991558961227432739535156300660696294e-19",
+     "upper": "2.376163991558961227432739535156300660696298e-19"
+    },
+    {
+     "at": {
+      "nu": "38000000000",
+      "T": "35"
+     },
+     "value": "1.51266685891761064258067997578e-17",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.512666858917610642580679975779882279094059e-17",
+     "upper": "1.512666858917610642580679975779882279094063e-17"
+    },
+    {
+     "at": {
+      "nu": "78000000000",
+      "T": "460"
+     },
+     "value": "8.56348615984221315441999740821e-16",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "8.563486159842213154419997408207845457528421e-16",
+     "upper": "8.563486159842213154419997408207845457528425e-16"
+    },
+    {
+     "at": {
+      "nu": "162000000000",
+      "T": "6000"
+     },
+     "value": "4.83472462984394689584952855562e-14",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.834724629843946895849528555624259456459104e-14",
+     "upper": "4.834724629843946895849528555624259456459108e-14"
+    },
+    {
+     "at": {
+      "nu": "336000000000",
+      "T": "2.725"
+     },
+     "value": "1.50956735080557129260410792752e-18",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.509567350805571292604107927516208564769664e-18",
+     "upper": "1.509567350805571292604107927516208564769668e-18"
+    },
+    {
+     "at": {
+      "nu": "700000000000",
+      "T": "35"
+     },
+     "value": "3.13878831671143234416425014438e-15",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3.138788316711432344164250144383238227967507e-15",
+     "upper": "3.138788316711432344164250144383238227967511e-15"
+    },
+    {
+     "at": {
+      "nu": "1440000000000",
+      "T": "460"
+     },
+     "value": "2.71595604839678317949385720874e-13",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.715956048396783179493857208736219336982949e-13",
+     "upper": "2.715956048396783179493857208736219336982953e-13"
+    },
+    {
+     "at": {
+      "nu": "3000000000000",
+      "T": "6000"
+     },
+     "value": "1.63924738909640732775168257696e-11",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.63924738909640732775168257696464514355652e-11",
+     "upper": "1.639247389096407327751682576964645143556524e-11"
+    },
+    {
+     "at": {
+      "nu": "6200000000000",
+      "T": "2.725"
+     },
+     "value": "1.3291083313486701106618282884e-59",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.329108331348670110661828288399447690339411e-59",
+     "upper": "1.329108331348670110661828288399447690339415e-59"
+    },
+    {
+     "at": {
+      "nu": "12700000000000",
+      "T": "35"
+     },
+     "value": "8.26189321627917477144163249403e-19",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "8.26189321627917477144163249403163085308568e-19",
+     "upper": "8.261893216279174771441632494031630853085684e-19"
+    },
+    {
+     "at": {
+      "nu": "26400000000000",
+      "T": "460"
+     },
+     "value": "1.84425168989290766541851183942e-11",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.844251689892907665418511839420248707268662e-11",
+     "upper": "1.844251689892907665418511839420248707268666e-11"
+    },
+    {
+     "at": {
+      "nu": "55000000000000",
+      "T": "6000"
+     },
+     "value": "4.43937886097197244221767366499e-9",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.43937886097197244221767366499491221024916e-9",
+     "upper": "4.439378860971972442217673664994912210249164e-9"
+    },
+    {
+     "at": {
+      "nu": "113000000000000",
+      "T": "2.725"
+     },
+     "value": "1.04462475850085541893337524677e-872",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.044624758500855418933375246772038557151827e-872",
+     "upper": "1.044624758500855418933375246772038557151831e-872"
+    },
+    {
+     "at": {
+      "nu": "234000000000000",
+      "T": "35"
+     },
+     "value": "8.45213894023823868062421025953e-147",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "8.45213894023823868062421025953306593379746e-147",
+     "upper": "8.4521389402382386806242102595330659337975e-147"
+    },
+    {
+     "at": {
+      "nu": "480000000000000",
+      "T": "460"
+     },
+     "value": "2.90609438227131219929130355139e-28",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.906094382271312199291303551392405628913631e-28",
+     "upper": "2.906094382271312199291303551392405628913635e-28"
+    },
+    {
+     "at": {
+      "nu": "1000000000000000",
+      "T": "6000"
+     },
+     "value": "4.95430276847426000128592006466e-9",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.954302768474260001285920064659839330682262e-9",
+     "upper": "4.954302768474260001285920064659839330682266e-9"
+    }
+   ],
+   "test_values_version": 2,
+   "test_value_checks": [
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 9.543014895408789e-52
+    }
+   ],
+   "python_digits": 30
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:13f82c952cd0b2710d23583437b1a9053b8dc2210a1651d667fcb5883d008bbe",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "2*h*nu^3/((exp(h*nu/(T*k_B)) - 1)*c^2)"
+   },
+   "latex": {
+    "target": "\\frac{2 h {\\nu}^{3}}{\\left(\\mathrm{e}^{\\frac{h \\nu}{T k_{B}}} - 1\\right) {c}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>B</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mi>h</mi><mo>&#x2062;</mo><msup><mi>&nu;</mi><mn>3</mn></msup></mrow><mrow><mrow><mo>(</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><mfrac><mrow><mi>h</mi><mo>&#x2062;</mo><mi>&nu;</mi></mrow><mrow><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub></mrow></mfrac></msup><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, c, h, k_B, nu):\n    return (mp.mpf(2) * h * mp.power((mp.mpf(-1) + mp.exp((h * nu * mp.power(T, mp.mpf(-1)) * mp.power(k_B, mp.mpf(-1))))), mp.mpf(-1)) * mp.power(c, mp.mpf(-2)) * mp.power(nu, mp.mpf(3)))\n"
+   },
+   "symbols": {
+    "nu": {
+     "unit": "1/s",
+     "meaning": "frequency"
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "temperature"
+    }
+   },
+   "constants": [
+    "c",
+    "h",
+    "k_B"
+   ],
+   "functions": {
+    "exp": "exp"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.6387978459931358e-49
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "nu": "1000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "8.2987084808399786229192667728e-22",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "8.298708480839978622919266772795792280347118e-22",
+     "upper": "8.298708480839978622919266772795792280347122e-22",
+     "exact": "8.2987084808399786229192667728e-22",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "8.298708480839978622919266772795792280347118e-22",
+      "upper": "8.298708480839978622919266772795792280347122e-22"
+     }
+    },
+    {
+     "at": {
+      "nu": "2070000000",
+      "T": "2.725013175424514"
+     },
+     "value": "3.52241644620750724195719964743e-21",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3.52241644620750724195719964742539849710707e-21",
+     "upper": "3.522416446207507241957199647425398497107074e-21",
+     "exact": "3.52241644620750724195719964743e-21",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "3.52241644620750724195719964742539849710707e-21",
+      "upper": "3.522416446207507241957199647425398497107074e-21"
+     }
+    },
+    {
+     "at": {
+      "nu": "4300000000",
+      "T": "2.725013175424514"
+     },
+     "value": "1.49014619338896547640548353073e-20",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.490146193388965476405483530726423409875502e-20",
+     "upper": "1.490146193388965476405483530726423409875506e-20",
+     "exact": "1.49014619338896547640548353073e-20",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "1.490146193388965476405483530726423409875502e-20",
+      "upper": "1.490146193388965476405483530726423409875506e-20"
+     }
+    },
+    {
+     "at": {
+      "nu": "8900000000",
+      "T": "2.725013175424514"
+     },
+     "value": "6.12546710379211474678547178963e-20",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6.12546710379211474678547178963249228525372e-20",
+     "upper": "6.12546710379211474678547178963249228525376e-20",
+     "exact": "6.12546710379211474678547178963e-20",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "6.12546710379211474678547178963249228525372e-20",
+      "upper": "6.12546710379211474678547178963249228525376e-20"
+     }
+    },
+    {
+     "at": {
+      "nu": "18300000000",
+      "T": "2.725013175424514"
+     },
+     "value": "2.37617743104136954868601649776e-19",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.376177431041369548686016497762232014028256e-19",
+     "upper": "2.37617743104136954868601649776223201402826e-19",
+     "exact": "2.37617743104136954868601649776e-19",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "2.376177431041369548686016497762232014028256e-19",
+      "upper": "2.37617743104136954868601649776223201402826e-19"
+     }
+    },
+    {
+     "at": {
+      "nu": "38000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "8.49194588071452308484264832796e-19",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "8.491945880714523084842648327957927656601608e-19",
+     "upper": "8.491945880714523084842648327957927656601612e-19",
+     "exact": "8.49194588071452308484264832796e-19",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "8.491945880714523084842648327957927656601608e-19",
+      "upper": "8.491945880714523084842648327957927656601612e-19"
+     }
+    },
+    {
+     "at": {
+      "nu": "78000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "2.37193552997165551337971774164e-18",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.371935529971655513379717741640480538199021e-18",
+     "upper": "2.371935529971655513379717741640480538199025e-18",
+     "exact": "2.37193552997165551337971774164e-18",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "2.371935529971655513379717741640480538199021e-18",
+      "upper": "2.371935529971655513379717741640480538199025e-18"
+     }
+    },
+    {
+     "at": {
+      "nu": "162000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "3.83612138619932191714049071274e-18",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3.836121386199321917140490712735066071803391e-18",
+     "upper": "3.836121386199321917140490712735066071803395e-18",
+     "exact": "3.83612138619932191714049071274e-18",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "3.836121386199321917140490712735066071803391e-18",
+      "upper": "3.836121386199321917140490712735066071803395e-18"
+     }
+    },
+    {
+     "at": {
+      "nu": "336000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "1.50961065907363196165422098575e-18",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.509610659073631961654220985752265782336363e-18",
+     "upper": "1.509610659073631961654220985752265782336367e-18",
+     "exact": "1.50961065907363196165422098575e-18",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "1.509610659073631961654220985752265782336363e-18",
+      "upper": "1.509610659073631961654220985752265782336367e-18"
+     }
+    },
+    {
+     "at": {
+      "nu": "700000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "2.23789907778184434456299508552e-20",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.237899077781844344562995085521648504220683e-20",
+     "upper": "2.237899077781844344562995085521648504220687e-20",
+     "exact": "2.23789907778184434456299508552e-20",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "2.237899077781844344562995085521648504220683e-20",
+      "upper": "2.237899077781844344562995085521648504220687e-20"
+     }
+    },
+    {
+     "at": {
+      "nu": "1440000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "4.26170307032492549685871758421e-25",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.261703070324925496858717584206923208637138e-25",
+     "upper": "4.261703070324925496858717584206923208637142e-25",
+     "exact": "4.26170307032492549685871758421e-25",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "4.261703070324925496858717584206923208637138e-25",
+      "upper": "4.261703070324925496858717584206923208637142e-25"
+     }
+    },
+    {
+     "at": {
+      "nu": "3000000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "4.5067640863515851141950214308e-36",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.506764086351585114195021430803090821103512e-36",
+     "upper": "4.506764086351585114195021430803090821103516e-36",
+     "exact": "4.5067640863515851141950214308e-36",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "4.506764086351585114195021430803090821103512e-36",
+      "upper": "4.506764086351585114195021430803090821103516e-36"
+     }
+    },
+    {
+     "at": {
+      "nu": "6200000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "1.32981022120961298982470589729e-59",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.329810221209612989824705897294390690856915e-59",
+     "upper": "1.329810221209612989824705897294390690856919e-59",
+     "exact": "1.32981022120961298982470589729e-59",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "1.329810221209612989824705897294390690856915e-59",
+      "upper": "1.329810221209612989824705897294390690856919e-59"
+     }
+    },
+    {
+     "at": {
+      "nu": "12700000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "2.19473143570405041024566516889e-108",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.194731435704050410245665168886185312340923e-108",
+     "upper": "2.194731435704050410245665168886185312340927e-108",
+     "exact": "2.19473143570405041024566516889e-108",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "2.194731435704050410245665168886185312340923e-108",
+      "upper": "2.194731435704050410245665168886185312340927e-108"
+     }
+    },
+    {
+     "at": {
+      "nu": "26400000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "3.21657057343257074953993554131e-212",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3.216570573432570749539935541309053263781486e-212",
+     "upper": "3.21657057343257074953993554130905326378149e-212",
+     "exact": "3.21657057343257074953993554131e-212",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "3.216570573432570749539935541309053263781486e-212",
+      "upper": "3.21657057343257074953993554130905326378149e-212"
+     }
+    },
+    {
+     "at": {
+      "nu": "55000000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "5.13374288674003412434468155261e-430",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5.133742886740034124344681552608864473147316e-430",
+     "upper": "5.13374288674003412434468155260886447314732e-430",
+     "exact": "5.13374288674003412434468155261e-430",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "5.133742886740034124344681552608864473147316e-430",
+      "upper": "5.13374288674003412434468155260886447314732e-430"
+     }
+    },
+    {
+     "at": {
+      "nu": "113000000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "1.05472500909664845823343989012e-872",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.054725009096648458233439890121292926641629e-872",
+     "upper": "1.054725009096648458233439890121292926641633e-872",
+     "exact": "1.05472500909664845823343989012e-872",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "1.054725009096648458233439890121292926641629e-872",
+      "upper": "1.054725009096648458233439890121292926641633e-872"
+     }
+    },
+    {
+     "at": {
+      "nu": "234000000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "2.99981604525816897678018234408e-1797",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.999816045258168976780182344077080050643748e-1797",
+     "upper": "2.999816045258168976780182344077080050643752e-1797",
+     "exact": "2.99981604525816897678018234408e-1797",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "2.999816045258168976780182344077080050643748e-1797",
+      "upper": "2.999816045258168976780182344077080050643752e-1797"
+     }
+    },
+    {
+     "at": {
+      "nu": "480000000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "6.75147962932038582407506499979e-3678",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6.751479629320385824075064999793561634821559e-3678",
+     "upper": "6.751479629320385824075064999793561634821563e-3678",
+     "exact": "6.75147962932038582407506499979e-3678",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "6.751479629320385824075064999793561634821559e-3678",
+      "upper": "6.751479629320385824075064999793561634821563e-3678"
+     }
+    },
+    {
+     "at": {
+      "nu": "1000000000000000",
+      "T": "2.725013175424514"
+     },
+     "value": "2.84528057537110736453907173094e-7654",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2.845280575371107364539071730936860681175152e-7654",
+     "upper": "2.845280575371107364539071730936860681175156e-7654",
+     "exact": "2.84528057537110736453907173094e-7654",
+     "exact_known": {
+      "digits": 30,
+      "certainty": "proven",
+      "lower": "2.845280575371107364539071730936860681175152e-7654",
+      "upper": "2.845280575371107364539071730936860681175156e-7654"
+     }
+    }
+   ],
+   "test_values_version": 2,
+   "test_value_checks": [
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.0881453099847894e-51
+    }
+   ],
+   "python_digits": 30,
+   "largest_error_at_test_values": 0.0
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/blackbody.json"
+ },
+ "accuracy": {
+  "status": "measured",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": "within the measurements' uncertainty",
+  "range": "nu from 1e+09 to 1e+15; T from 2.725 to 6000",
+  "method": "Measured, not proven: judged against measurements, and agrees with them within their uncertainty.",
+  "evidence_url": "https://stoodfast.com/records/blackbody/B1-624c7f6c.html",
+  "applies_to": "most_exact_formula",
+  "independent_review": "minor issues"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "blackbody",
+  "permanent_url": "https://stoodfast.com/formulas/blackbody.html",
+  "json": "https://stoodfast.com/formulas/blackbody.json",
+  "fingerprint": "nff1:13f82c952cd0b2710d23583437b1a9053b8dc2210a1651d667fcb5883d008bbe",
+  "most_exact_formula_fingerprint": "624c7f6c1a8ba8716f6822fb6c6d25fdd496bf83937a03463c6c942738388884",
+  "record_version": "a9ecd20ff140e150",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "B": {
+    "role": "output",
+    "unit": "kg/s**2",
+    "ucum": "kg.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/N-PER-M"
+   },
+   "nu": {
+    "role": "input",
+    "unit": "1/s",
+    "ucum": "s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-SEC"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {
+   "h": {
+    "name": "Planck constant",
+    "codata_name": "Planck constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?h",
+    "wikidata": "http://www.wikidata.org/entity/Q122894",
+    "wikipedia": "https://en.wikipedia.org/wiki/Planck_constant"
+   },
+   "c": {
+    "name": "speed of light in vacuum",
+    "codata_name": "speed of light in vacuum",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+    "wikidata": "http://www.wikidata.org/entity/Q2111",
+    "wikipedia": "https://en.wikipedia.org/wiki/Speed_of_light"
+   },
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   }
+  },
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Glow of a hot object.\" Stoodfast formula library, formula blackbody, record version a9ecd20ff140e150, 2026-12-11. https://stoodfast.com/formulas/blackbody.html",
+  "bibtex": "https://stoodfast.com/formulas/blackbody.bib",
+  "csl_json": "https://stoodfast.com/formulas/blackbody.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "B",
+  "unit": "kg/s**2",
+  "meaning": "spectral radiance per unit frequency (W m^-2 sr^-1 Hz^-1)"
+ }
+}

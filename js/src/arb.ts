@@ -483,6 +483,14 @@ export class ArbBackend {
     const n = this.x.to_double(v.p);
     return !Number.isFinite(n) || (n === 0 && !this.x.real_zero(v.p)) || (n !== 0 && Math.abs(n) < 2.2250738585072014e-308) ? null : n;
   }
+  /**
+   * True when the ball certainly does not meet the interval [lower, upper] of real numbers: two proven enclosures of one
+   * value always meet, so a gap between them means they enclose different values.
+   */
+  apart(v: Ball, lower: string, upper: string): boolean {
+    if (!this.isReal(v)) return true;
+    return this.x.real_less(v.p, this.fromText(lower).p) !== 0 || this.x.real_less(this.fromText(upper).p, v.p) !== 0;
+  }
   relDiff(a: Ball, b: Ball): number { return this.x.relative_difference(a.p, b.p); }
 }
 

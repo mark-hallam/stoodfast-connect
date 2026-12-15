@@ -8,6 +8,9 @@ reads the inputs two ways:
     as decimals   the input is the exact decimal number printed (0.1 is one tenth)
     as float64    the input is the float64 value that decimal rounds to (0.1 is 0.1000000000000000055511151231...)
 
+A record whose test values are of version 2 (`test_values_version`: the values belong to the exact decimals printed, and
+each row says how many of its digits are known) is read one way only, as decimals, and held to the digits each row states.
+
 For each point and each reading it reports how many of the printed digits are PROVEN correct (the printed value is
 within half a unit of that digit of every number in the proven enclosure), whether the printed value is PROVEN wrong
 (it is further than that from every number in the enclosure), or why no proof was had.
@@ -75,6 +78,7 @@ def one(job):
     """Every test point of one record's forms, under both readings."""
     fid, digits, limit, give_up_after = job
     from stoodfast import Library, StoodfastError
+    from stoodfast.safe_eval import exact_points
     global _LIB
     try:
         lib = _LIB
@@ -93,10 +97,13 @@ def one(job):
             continue
         tests = [t for t in (p.get("test_values") or []) if isinstance(t, dict) and isinstance(t.get("at"), dict)]
         rows = []
-        slow = {name: 0 for name, _ in READINGS}                  # failures in a row that each cost the whole time allowed
+        readings = READINGS[:1] if exact_points(p) else READINGS  # version 2: the inputs are the decimals, nothing else
+        slow = {name: 0 for name, _ in readings}                  # failures in a row that each cost the whole time allowed
         for k, t in enumerate(tests):
             row = {"point": k, "printed": str(t.get("value"))}
-            for name, as_float in READINGS:
+            if isinstance(t.get("digits"), int):
+                row["stated"] = min(t["digits"], PRINTED)
+            for name, as_float in readings:
                 if give_up_after and slow[name] >= give_up_after:
                     row[name] = {"proven": None, "why": "not attempted: the points before it could not be proven "
                                                         "in the time allowed", "not_attempted": True}
@@ -215,13 +222,15 @@ def summarise(results: list, meta: dict, checked: dict = None) -> dict:
             rows = body["points"]
             points += len(rows)
             rec = {"id": r["id"], "form": form, "points": len(rows)}
+            primary = "as_float64" if any("as_float64" in row for row in rows) else "as_decimals"     # what the values belong to
             for name, _ in READINGS:
+                rows = [row for row in body["points"] if name in row]
                 got = [row[name] for row in rows]
                 proven = [g for g in got if g.get("proven") is not None]
-                full = sum(1 for g in proven if g["proven"] >= PRINTED)
+                full = sum(1 for row, g in zip(rows, got) if g.get("proven") is not None and g["proven"] >= row.get("stated", PRINTED))
                 bad = [(row["point"], row["printed"], g) for row, g in zip(rows, got)
-                       if g.get("proven") is not None and g["possible"] < PRINTED]
-                rec[name] = {"proven_points": len(proven), "all_printed_digits_proven": full,
+                       if g.get("proven") is not None and g["possible"] < row.get("stated", PRINTED)]
+                rec[name] = {"points": len(got), "proven_points": len(proven), "all_printed_digits_proven": full,
                              "fewest_digits_proven": min((g["proven"] for g in proven), default=None),
                              "proven_wrong_points": len(bad),
                              "not_proven_points": len(got) - len(proven)}
@@ -235,14 +244,15 @@ def summarise(results: list, meta: dict, checked: dict = None) -> dict:
                         kind = reason_kind(g.get("why") or "")
                         reasons[name][kind] += 1
                         form_reasons[(r["id"], form)].add(kind)
-                if name == "as_float64":                          # points with no proof: what mpmath at 40 digits says
+                if name == primary:                               # points with no proof: what mpmath at 40 digits says
                     seen = (checked.get(r["id"]) or {}).get("forms", {}).get(form, {})
                     for row, g in zip(rows, got):
                         c = seen.get(str(row["point"]))
                         if g.get("proven") is not None or c is None:
                             continue
                         known = c.get("integral_known_to_digits")
-                        if c.get("agrees") is not None and known is not None and known < PRINTED - 2:
+                        stated = row.get("stated", PRINTED)
+                        if c.get("agrees") is not None and known is not None and known < stated - 2:
                             # the second computation repeats the printed value, and itself says the integral is not
                             # known that far: the printed digits beyond that are not supported by anything
                             recomputed["printed to more digits than mpmath says its integral is known to"] += 1
@@ -251,7 +261,7 @@ def summarise(results: list, meta: dict, checked: dict = None) -> dict:
                                                 "why_no_proof": reason_kind(g.get("why") or "")})
                         elif c.get("agrees") is None:
                             recomputed["could not be recomputed"] += 1
-                        elif c["agrees"] >= PRINTED - 1:
+                        elif c["agrees"] >= stated - 1:
                             recomputed["agrees with the printed value to 29 or 30 digits"] += 1
                         else:
                             recomputed["differs from the printed value"] += 1
@@ -259,7 +269,7 @@ def summarise(results: list, meta: dict, checked: dict = None) -> dict:
                                             "mpmath_40_digits": c["value"], "digits_agreeing": c["agrees"],
                                             "why_no_proof": reason_kind(g.get("why") or "")})
                 for point, printed, g in bad:
-                    wrong.append({"id": r["id"], "form": form, "reading": name, "point": point, "printed": printed,
+                    wrong.append({"id": r["id"], "form": form, "reading": name, "primary": name == primary, "point": point, "printed": printed,
                                   "digits_proven_correct": g["proven"], "correct_at_most_to_digit": g["possible"],
                                   "proven_lower": g["lower"], "proven_upper": g["upper"]})
             records.append(rec)
@@ -267,9 +277,11 @@ def summarise(results: list, meta: dict, checked: dict = None) -> dict:
         unproven_forms.append({"id": fid, "form": form, "why": sorted(kinds)})
 
     def per_form(name, test):
-        return sum(1 for rec in records if rec["points"] and test(rec[name], rec["points"]))
+        return sum(1 for rec in records if rec[name]["points"] and test(rec[name], rec[name]["points"]))
     summary = {
         **meta, "forms": forms, "points": points, "digits_printed": PRINTED,
+        "points_read_as_decimals_only": sum(1 for r in results for body in r.get("forms", {}).values()
+                                            for row in body["points"] if "as_float64" not in row),
         "readings": {name: {
             "points_proven": totals[name]["proven"],
             "points_with_all_printed_digits_proven_correct": totals[name]["full"],
@@ -312,6 +324,9 @@ def report(doc: dict) -> str:
     s = doc["summary"]
     fl, de = s["readings"]["as_float64"], s["readings"]["as_decimals"]
     n = s["points"]
+    exact = n > 0 and s.get("points_read_as_decimals_only") == n     # every test value is of version 2
+    if exact:
+        fl = de
 
     def pct(a, b=n):
         return f"{100 * a / b:.1f}%" if b else "0%"
@@ -330,7 +345,7 @@ def report(doc: dict) -> str:
         return "".join(f"<tr><td>{esc(k)}</td><td class='n'>{v:,}</td></tr>" for k, v in reading["not_proven_by_reason"].items())
 
     wrong = doc["printed_values_proven_wrong"]
-    wrong_float = [w for w in wrong if w["reading"] == "as_float64"]
+    wrong_float = [w for w in wrong if w.get("primary", w["reading"] == "as_float64")]
     by_form = collections.OrderedDict()
     for w in wrong_float:
         by_form.setdefault((w["id"], w["form"]), []).append(w)
@@ -394,23 +409,20 @@ def report(doc: dict) -> str:
     proven_share = pct(fl["points_with_all_printed_digits_proven_correct"], max(fl["points_proven"], 1))
     decimal_share = pct(de["points_with_all_printed_digits_proven_correct"], max(de["points_proven"], 1))
     to_16 = de["digits_proven_correct"].get("16 to 19", 0) + de["digits_proven_correct"].get("12 to 15", 0)
-    return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stoodfast test values, proven</title><style>{css}</style></head><body><main>
-<h1>The test values, proven</h1>
-<p class="lede">Every test point of every pure form in the Stoodfast library, evaluated in ball arithmetic: a kind of arithmetic
-in which every number carries a guaranteed error bound, so the digits it settles are proven and not only computed.</p>
-
-<div class="cards">
- <div class="card"><b>{n:,}</b><span>test points in {s['forms']:,} forms (site release {esc(s.get('site_release'))})</span></div>
- <div class="card good"><b>{fl['points_proven']:,}</b><span>points with a proven value ({pct(fl['points_proven'])})</span></div>
- <div class="card good"><b>{fl['points_with_all_printed_digits_proven_correct']:,}</b><span>points where all 30 printed digits are proven correct, inputs read as float64 values</span></div>
- <div class="card warn"><b>{de['points_with_all_printed_digits_proven_correct']:,}</b><span>points where all 30 printed digits are proven correct, inputs read as the decimals printed</span></div>
- <div class="card bad"><b>{len(by_form):,}</b><span>forms with a printed digit proven wrong ({fl['points_proven_wrong_in_a_printed_digit']:,} points)</span></div>
- <div class="card"><b>{fl['points_not_proven']:,}</b><span>points with no proof ({pct(fl['points_not_proven'])})</span></div>
-</div>
-
-<div class="box"><p><b>What this decides.</b></p>
+    if exact:                                                         # one reading, and each row states its own digits
+        cards = f"""<div class="card good"><b>{de['points_with_all_printed_digits_proven_correct']:,}</b><span>points where every digit stated is proven correct</span></div>"""
+        decides = f"""<p><b>What this shows.</b> Each test value belongs to the exact decimal inputs printed beside it, and says how
+many of its digits are known. At {de['points_proven']:,} points the value was proven again here; at
+{de['points_with_all_printed_digits_proven_correct']:,} of them every digit stated is proven correct, and at
+{de['points_proven_wrong_in_a_printed_digit']:,} a stated digit is proven wrong.</p>"""
+        histograms = f"""<div><p><b>Inputs read as the exact decimals printed</b></p>{bars(de)}</div>"""
+        why_columns = f"""<div><p><b>Points</b></p><table>{reasons(de)}</table></div>"""
+        wrong_intro = "These values lie outside the proven enclosure by more than half a unit of a digit they state."
+        wrong_note = "Every point is in test-values.json."
+    else:
+        cards = f"""<div class="card good"><b>{fl['points_with_all_printed_digits_proven_correct']:,}</b><span>points where all 30 printed digits are proven correct, inputs read as float64 values</span></div>
+ <div class="card warn"><b>{de['points_with_all_printed_digits_proven_correct']:,}</b><span>points where all 30 printed digits are proven correct, inputs read as the decimals printed</span></div>"""
+        decides = f"""<p><b>What this decides.</b></p>
 <p><b>1. The printed test values belong to the float64 inputs.</b> float64 is the standard 64-bit number format of computers; it
 holds about 16 digits, so the input printed as 0.1 is stored as 0.1000000000000000055511151231257827&hellip; Read that way,
 {proven_share} of the proven points have all 30 printed digits proven correct.</p>
@@ -423,24 +435,45 @@ number printed on the page, so recompute the values at the exact decimal inputs 
 them proven where a proof exists. The second costs one rebuild of the test values and does not have to be revisited.</p>
 <p><b>4. Three lists need a correction in the data</b>, whichever way is chosen: {len(by_form)} forms with a printed digit proven
 wrong, {len(unsupported_by_form)} forms printed to more digits than their own integral is known to, and {len(counts)} forms whose
-test points give a count that is not a whole number. They are below.</p></div>
+test points give a count that is not a whole number. They are below.</p>"""
+        histograms = f"""<div><p><b>Inputs read as float64 values</b></p>{bars(fl)}</div>
+ <div><p><b>Inputs read as the decimals printed</b></p>{bars(de)}</div>"""
+        why_columns = f"""<div><p><b>Points, float64 reading</b></p><table>{reasons(fl)}</table></div>
+ <div><p><b>Points, decimal reading</b></p><table>{reasons(de)}</table></div>"""
+        wrong_intro = f"""With the inputs read as float64 values, which is how the site computes them, these printed values lie outside the proven
+enclosure by more than half a unit of a printed digit. They are errors in the site's data: the last digits printed are not the
+digits of the value."""
+        wrong_note = f"""Under the decimal reading {len(dec_by_form):,} forms have at least one printed value that is proven not to be the value at the
+decimal inputs to 30 digits. That is point 2 above, not a separate error. Every point is in test-values.json."""
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stoodfast test values, proven</title><style>{css}</style></head><body><main>
+<h1>The test values, proven</h1>
+<p class="lede">Every test point of every pure form in the Stoodfast library, evaluated in ball arithmetic: a kind of arithmetic
+in which every number carries a guaranteed error bound, so the digits it settles are proven and not only computed.</p>
+
+<div class="cards">
+ <div class="card"><b>{n:,}</b><span>test points in {s['forms']:,} forms (site release {esc(s.get('site_release'))})</span></div>
+ <div class="card good"><b>{fl['points_proven']:,}</b><span>points with a proven value ({pct(fl['points_proven'])})</span></div>
+ {cards}
+ <div class="card bad"><b>{len(by_form):,}</b><span>forms with a printed digit proven wrong ({fl['points_proven_wrong_in_a_printed_digit']:,} points)</span></div>
+ <div class="card"><b>{fl['points_not_proven']:,}</b><span>points with no proof ({pct(fl['points_not_proven'])})</span></div>
+</div>
+
+<div class="box">{decides}</div>
 
 <h2>How many printed digits are proven correct</h2>
 <div class="two">
- <div><p><b>Inputs read as float64 values</b></p>{bars(fl)}</div>
- <div><p><b>Inputs read as the decimals printed</b></p>{bars(de)}</div>
+ {histograms}
 </div>
 <p class="dim">A digit counts as proven correct when the printed value is within half a unit of that digit of every number in the proven
 enclosure. A printed value with fewer than 30 digits is taken as its 30-digit form (the site strips trailing zeros).</p>
 
 <h2>Printed digits proven wrong ({len(by_form)} forms)</h2>
-<p>With the inputs read as float64 values, which is how the site computes them, these printed values lie outside the proven
-enclosure by more than half a unit of a printed digit. They are errors in the site's data: the last digits printed are not the
-digits of the value. The worst point of each form is shown.</p>
+<p>{wrong_intro} The worst point of each form is shown.</p>
 <div class="scroll"><table><tr><th>Record</th><th class="n">Points wrong</th><th class="n">Correct to at most (digits)</th><th>Printed against proven</th></tr>
 {''.join(wrong_rows) or '<tr><td colspan=4>None.</td></tr>'}</table></div>
-<p class="dim">Under the decimal reading {len(dec_by_form):,} forms have at least one printed value that is proven not to be the value at the
-decimal inputs to 30 digits. That is point 2 above, not a separate error. Every point is in test-values.json.</p>
+<p class="dim">{wrong_note}</p>
 
 <h2>Printed to more digits than the integral is known to ({len(unsupported_by_form)} forms)</h2>
 <p>These points have no proof (most are integrals over an infinite range). They were computed a second time with mpmath
@@ -468,8 +501,7 @@ printed value reflects. The test points should use whole counts.</p>
 
 <h2>What could not be proven, and why</h2>
 <div class="two">
- <div><p><b>Points, float64 reading</b></p><table>{reasons(fl)}</table></div>
- <div><p><b>Points, decimal reading</b></p><table>{reasons(de)}</table></div>
+ {why_columns}
 </div>
 <p><b>Forms with at least one point not proven ({len(unproven)})</b></p>
 <div class="scroll"><table><tr><th>Why</th><th class="n">Forms</th><th>Examples</th></tr>{unproven_rows}</table></div>
@@ -550,7 +582,7 @@ def main() -> int:
     if not args.no_cross_check and not args.report_only:
         jobs = []
         for r in results:
-            points = {form: [row["point"] for row in body["points"] if row["as_float64"].get("proven") is None]
+            points = {form: [row["point"] for row in body["points"] if row.get("as_float64", row["as_decimals"]).get("proven") is None]
                       for form, body in r.get("forms", {}).items()}
             points = {form: ks for form, ks in points.items() if ks}
             if points and r["id"] not in checked:

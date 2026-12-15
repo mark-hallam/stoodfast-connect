@@ -1,0 +1,619 @@
+{
+ "id": "debye-heat-capacity",
+ "title": "Debye heat capacity of a solid",
+ "computes": "the molar heat capacity at constant volume that lattice vibrations (phonons) give a crystal at temperature T, from the Debye model",
+ "plain": "",
+ "fields": [
+  "materials",
+  "thermodynamics",
+  "condensed matter"
+ ],
+ "exact_definition": {
+  "text": "C_V = 9*R*(T/Theta)**3*integral(t**4*exp(t)/(exp(t)-1)**2, t, 0, Theta/T)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/materials/debye-heat-capacity.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Dulong-Petit law",
+  "expression": "3*R",
+  "source": "P. L. Dulong and A. T. Petit, Ann. Chim. Phys. 10, 395 (1819)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "derived",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Materials/Debye.lean",
+    "theorems": [
+     "Stoodfast.Materials.Debye.heatCapacity_eq",
+     "Stoodfast.Materials.Debye.hasDerivAt_molarEnergy",
+     "Stoodfast.Materials.Debye.integral_dos",
+     "Stoodfast.Materials.Debye.dulong_petit",
+     "Stoodfast.Materials.Debye.debye_T3",
+     "Stoodfast.Physics.StatMech.PhononIntegrals.integral_kernel_four",
+     "Stoodfast.Physics.StatMech.PhononIntegrals.integral_kernel_Ioi"
+    ],
+    "kind": "derived",
+    "proved": "With U(T) = integral_0^omega_D 9 N_A omega^2/omega_D^3 x (canonical oscillator mean energy) d omega, dU/dT (differentiation under the integral justified by dominated convergence) equals the spec's 9R (T/Theta)^3 integral_0^(Theta/T) t^4 e^t/(e^t-1)^2 dt with R = N_A k, Theta = hbar omega_D/k. Both spec limits: C -> 3R as T -> infinity, and C / ((12 pi^4/5) R (T/Theta)^3) -> 1 as T -> 0+, using integral_0^inf t^4 e^t/(e^t-1)^2 dt = 4 pi^4/15 proved by termwise integration of e^t/(e^t-1)^2 = sum n e^(-nt) and Mathlib's zeta(4) = pi^4/90.",
+    "assumed": "Debye density of states 9 N_A omega^2/omega_D^3 on [0, omega_D] (cited model); independent canonical oscillators; C = dU/dT at fixed volume.",
+    "not_proved": "The Debye density of states from a lattice model; that real phonon spectra are Debye-like."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "empirical rule",
+   "what": "most solid elements have a molar heat capacity near 3R (about 25 J/(mol K))",
+   "source": "Dulong and Petit, 1819"
+  },
+  {
+   "stage": "first quantum model",
+   "what": "3N oscillators that share one frequency explain why heat capacity falls at low temperature, though the model falls off exponentially rather than as T^3",
+   "source": "Einstein, 1907"
+  },
+  {
+   "stage": "exact derivation (within the model)",
+   "what": "an elastic continuum whose phonon spectrum is cut off at the Debye frequency gives the 9R (T/Theta)^3 integral and the T^3 law",
+   "source": "Debye, 1912"
+  },
+  {
+   "stage": "refinement",
+   "what": "lattice-dynamics phonon spectra (Born and von Karman, 1912) replace the Debye cut-off, so real solids show an effective Theta_D that changes with temperature",
+   "source": "M. Born and T. von Karman, Phys. Z. 13, 297 (1912)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "minor issues",
+  "reference": "P. Debye, “Zur Theorie der spezifischen Wärmen,” Annalen der Physik 39, 789–839 (1912)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "T": 1,
+    "Theta": 1000
+   },
+   "value": 1.943770191e-06,
+   "tolerance": 1e-06,
+   "source": "integral_0^oo x^4 e^x/(e^x-1)^2 dx = 4! zeta(4) = 4 pi^4/15 = 25.97575761, so C_V = 9R (T/Theta)^3 * 4 pi^4/15 with corrections of order exp(-1000) (Debye 1912)"
+  },
+  {
+   "at": {
+    "T": 300,
+    "Theta": 300
+   },
+   "value": 23.739424,
+   "tolerance": 1e-05,
+   "source": "C_V/3R at T = Theta equals 0.9517321, from the Bernoulli-number series 1 - x^2/20 + x^4/560 - x^6/18144 + x^8/633600 - ... at x = 1. Standard texts tabulate 0.952; the exact published table entry is to trace"
+  }
+ ],
+ "defined_for": "the molar heat capacity at constant volume that lattice vibrations (phonons) give a crystal at temperature T, from the Debye model",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "iso-9613-atmospheric-absorption",
+   "to_title": "Sound absorption in air (ISO 9613-1)",
+   "kind": "formula",
+   "note": "each relaxation term is a single-relaxation (Debye-type) process, f^2/(f_r + f^2/f_r)"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "adiabatic-flame-temperature",
+   "to_title": "Adiabatic flame temperature",
+   "kind": "formula",
+   "note": "a model of heat capacity against temperature; here cp is taken as linear in T"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "kirchhoff-reaction-enthalpy",
+   "to_title": "Reaction enthalpy at any temperature (Kirchhoff's law)",
+   "kind": "formula",
+   "note": "the heat capacities of solid reactants and products that make up Delta c_p"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "agne-diffuson-thermal-conductivity",
+   "to_title": "Cahill-Watson-Pohl minimum lattice thermal conductivity (closed form)",
+   "kind": "formula",
+   "note": "Debye boson weight x**2*exp(x)/(exp(x)-1)**2, here multiplied by a half-wavelength diffusivity and integrated for transport"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "anderson-debye-temperature-elastic",
+   "to_title": "Debye temperature of a cubic crystal from its elastic constants (Anderson's method)",
+   "kind": "formula",
+   "note": "the Debye temperature found here is the Theta_D in the Debye heat capacity"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "bloch-spin-wave-magnetization",
+   "to_title": "Spin-wave loss of magnetization in a ferromagnet",
+   "kind": "formula",
+   "note": "both are Bose-Einstein integrals over a three-dimensional continuum of bosonic modes (phonons there, magnons here)"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "cahill-minimum-thermal-conductivity",
+   "to_title": "Minimum lattice thermal conductivity (Cahill-Pohl)",
+   "kind": "formula",
+   "note": "Debye spectrum and cutoff temperature, one per polarization, set by the atom density"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "callaway-lattice-thermal-conductivity",
+   "to_title": "Lattice thermal conductivity in the Callaway (Debye relaxation-time) model",
+   "kind": "formula",
+   "note": "same Debye spectrum and the same x^4 e^x/(e^x-1)^2 weight; kappa = (1/3) integral C(omega) v^2 tau(omega) d omega"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "bloch-gruneisen",
+   "to_title": "Resistivity of a metal against temperature",
+   "kind": "formula",
+   "note": "the same Debye-type integral of t^n e^t/(e^t-1)^2, with n = 4 here and n = 5 for resistivity"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "debye-waller-factor",
+   "to_title": "Debye-Waller factor: diffraction intensity lost to thermal vibration",
+   "kind": "formula",
+   "note": "Same Debye phonon spectrum and Debye temperature. Here the spectrum is weighted by coth(hbar*omega/2k_BT)/omega instead of the heat-capacity kernel. The Debye temperatures that diffraction and calorimetry give for one material differ in general."
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "diffuse-mismatch-thermal-boundary-conductance",
+   "to_title": "Diffuse mismatch boundary conductance between two solids",
+   "kind": "formula",
+   "note": "the same integral of x^4 e^x/(e^x-1)^2 up to Theta/T: the boundary conductance is a heat-capacity-weighted phonon flux"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "einstein-solid-heat-capacity",
+   "to_title": "Heat capacity of an Einstein solid",
+   "kind": "formula",
+   "note": "Debye integrates the Einstein oscillator term x^2 e^x/(e^x-1)^2 over a frequency spectrum up to a cutoff. Both tend to 3R at high temperature."
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "free-electron-heat-capacity",
+   "to_title": "Electronic heat capacity of a free-electron metal",
+   "kind": "formula",
+   "note": "at low temperature a metal's heat capacity is gamma*T (this formula) plus the Debye T^3 phonon term"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "gruneisen-debye-thermal-expansion",
+   "to_title": "Thermal expansion of a solid from the Grüneisen relation with Debye heat capacity",
+   "kind": "formula",
+   "note": "C_V is exactly the Debye heat capacity, scaled by gam/(B*Vm)"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "holland-phonon-thermal-conductivity",
+   "to_title": "Holland phonon thermal conductivity",
+   "kind": "formula",
+   "note": "the weight x**4*exp(x)/(exp(x)-1)**2 is the Debye spectral heat capacity"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "klemens-abeles-alloy-lattice-conductivity",
+   "to_title": "Lattice thermal conductivity of a disordered alloy",
+   "kind": "formula",
+   "note": "same Debye phonon spectrum, cut off at k_B*Theta_D/hbar"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "lennard-jones-fcc-lattice-constant",
+   "to_title": "Lennard-Jones fcc lattice constant and cohesive energy",
+   "kind": "formula",
+   "note": "the elastic constants from U(r) give the sound speeds behind the Debye temperature of the rare-gas solids"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "mie-gruneisen-thermal-pressure",
+   "to_title": "Thermal pressure above a cold compression curve",
+   "kind": "formula",
+   "note": "The thermal energy is the integral of the Debye heat capacity; the zero-point energy is left on the cold curve."
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "slack-umklapp-lattice-thermal-conductivity",
+   "to_title": "Lattice thermal conductivity limited by Umklapp scattering (Slack)",
+   "kind": "formula",
+   "note": "the phonon weight x^2*e^x/(e^x-1)^2 is the Debye mode heat capacity, and Theta is the Debye cutoff"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "bose-einstein-condensate-fraction",
+   "to_title": "Condensate fraction of an ideal Bose gas",
+   "kind": "formula",
+   "note": "Phonons are bosons. Their low-temperature integrals involve zeta functions in the same way."
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "mcmillan-allen-dynes-tc",
+   "to_title": "McMillan / Allen–Dynes superconducting critical temperature",
+   "kind": "formula",
+   "note": "McMillan's original form uses the Debye temperature in place of omega_log"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "blackbody-band-emission-fraction",
+   "to_title": "Blackbody fractional emission in a wavelength band",
+   "kind": "formula",
+   "note": "both are incomplete Bose-Einstein integrals of the kind t^n/(exp(t)-1); the full integral of t^3/(exp(t)-1) is pi^4/15"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "ideal-bose-gas-heat-capacity",
+   "to_title": "Heat capacity of an ideal Bose gas",
+   "kind": "formula",
+   "note": "phonons are bosons with zero chemical potential, and the Debye T^3 law is the counterpart of the T^(3/2) law below Tc here"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "mayer-heat-capacity-difference",
+   "to_title": "Mayer heat-capacity difference",
+   "kind": "formula",
+   "note": "provides the constant-volume lattice heat capacity c_v to which this difference is added to obtain c_p"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "third-law-absolute-entropy",
+   "to_title": "Absolute entropy from heat capacities and latent heats (third law)",
+   "kind": "formula",
+   "note": "the solid contribution is the integral of the Debye Cv/T"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "two-level-schottky-heat-capacity",
+   "to_title": "Schottky anomaly heat capacity of a two-level system",
+   "kind": "formula",
+   "note": "the lattice heat capacity the Schottky peak sits on top of in measured data"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "magnon-drag-seebeck",
+   "to_title": "Magnon-drag Seebeck coefficient",
+   "kind": "formula",
+   "note": "Bose heat-capacity integral of a boson gas with a cutoff, here with quadratic rather than linear dispersion"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "acoustic-mismatch-kapitza-conductance",
+   "to_title": "Kapitza conductance of an interface in the acoustic mismatch model",
+   "kind": "formula",
+   "note": "the per-branch Debye integral x^4 e^x/(e^x-1)^2 up to Theta/T supplies the phonon heat capacity on side 1"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/debye-heat-capacity.html",
+ "json": "https://stoodfast.com/formulas/debye-heat-capacity.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:837534a2f2f172fd3f3e18bc65c01897e47c57bd25e78af5bf1d4ba08fccb3af",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "9*R*T^3*integral(_b1^4*exp(_b1)/(exp(_b1) - 1)^2, _b1, 0, Theta/T)/Theta^3"
+   },
+   "latex": {
+    "target": "\\frac{9 R {T}^{3} \\int_{0}^{\\frac{\\Theta}{T}} \\frac{{u_{1}}^{4} \\mathrm{e}^{u_{1}}}{{\\left(\\mathrm{e}^{u_{1}} - 1\\right)}^{2}} \\, du_{1}}{{\\Theta}^{3}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>C</mi><mi>V</mi></msub><mo>=</mo><mfrac><mrow><mn>9</mn><mo>&#x2062;</mo><mi>R</mi><mo>&#x2062;</mo><msup><mi>T</mi><mn>3</mn></msup><mo>&#x2062;</mo><mrow><msubsup><mo>&#x222B;</mo><mn>0</mn><mfrac><mrow><mi>&Theta;</mi></mrow><mrow><mi>T</mi></mrow></mfrac></msubsup><mfrac><mrow><msup><msub><mi>u</mi><mn>1</mn></msub><mn>4</mn></msup><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>1</mn></msub></msup></mrow><mrow><msup><mrow><mo>(</mo><mrow><msup><mi mathvariant=\"normal\">e</mi><msub><mi>u</mi><mn>1</mn></msub></msup><mo>&#x2212;</mo><mn>1</mn></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>d</mo><msub><mi>u</mi><mn>1</mn></msub></mrow></mrow><mrow><msup><mi>&Theta;</mi><mn>3</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(R, T, Theta):\n    return (mp.mpf(9) * R * mp.power(T, mp.mpf(3)) * mp.power(Theta, mp.mpf(-3)) * mp.quad(lambda _b1: (mp.power((mp.mpf(-1) + mp.exp(_b1)), mp.mpf(-2)) * mp.power(_b1, mp.mpf(4)) * mp.exp(_b1)), [mp.mpf(0), (Theta * mp.power(T, mp.mpf(-1)))]))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      2,
+      2000
+     ]
+    },
+    "Theta": {
+     "unit": "K",
+     "meaning": "Debye temperature of the crystal",
+     "range": [
+      100,
+      500
+     ]
+    }
+   },
+   "constants": [
+    "R"
+   ],
+   "functions": {
+    "exp": "exp",
+    "integral": "integral(f, t, a, b): the integral of f over t from a to b"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 3.6514467116828254e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "T": "2.0",
+      "Theta": "100.0"
+     },
+     "value": "0.0155501615245535838653398239676"
+    },
+    {
+     "at": {
+      "T": "2.8768997765753257",
+      "Theta": "233.33333333333334"
+     },
+     "value": "0.00364324820152341898332685867349"
+    },
+    {
+     "at": {
+      "T": "4.1382761622295785",
+      "Theta": "366.6666666666667"
+     },
+     "value": "0.00279440297042145029232163207523"
+    },
+    {
+     "at": {
+      "T": "5.952702883262636",
+      "Theta": "500.0"
+     },
+     "value": "0.00328002778872931478283316123868"
+    },
+    {
+     "at": {
+      "T": "8.562664797438789",
+      "Theta": "100.0"
+     },
+     "value": "1.20960074795062499861131168317"
+    },
+    {
+     "at": {
+      "T": "12.316964221320529",
+      "Theta": "233.33333333333334"
+     },
+     "value": "0.285897050073743840347748367963"
+    },
+    {
+     "at": {
+      "T": "17.71733580820165",
+      "Theta": "366.6666666666667"
+     },
+     "value": "0.219291609833829632415917762332"
+    },
+    {
+     "at": {
+      "T": "25.485499714062673",
+      "Theta": "500.0"
+     },
+     "value": "0.257397965834248577127591963278"
+    },
+    {
+     "at": {
+      "T": "36.65961421664872",
+      "Theta": "100.0"
+     },
+     "value": "17.6632410520466939240301453246"
+    },
+    {
+     "at": {
+      "T": "52.73301797460717",
+      "Theta": "233.33333333333334"
+     },
+     "value": "11.0302956327824534339398321757"
+    },
+    {
+     "at": {
+      "T": "75.853803814645",
+      "Theta": "366.6666666666667"
+     },
+     "value": "9.69811480150870607621626151468"
+    },
+    {
+     "at": {
+      "T": "109.1118956233703",
+      "Theta": "500.0"
+     },
+     "value": "10.5013179423434914020035695526"
+    },
+    {
+     "at": {
+      "T": "156.95199407029216",
+      "Theta": "100.0"
+     },
+     "value": "24.4443558521894827235238331274"
+    },
+    {
+     "at": {
+      "T": "225.7675783369377",
+      "Theta": "233.33333333333334"
+     },
+     "value": "23.6604231144166505874512077188"
+    },
+    {
+     "at": {
+      "T": "324.75534783774424",
+      "Theta": "366.6666666666667"
+     },
+     "value": "23.4231737380423537472180677423"
+    },
+    {
+     "at": {
+      "T": "467.1442938180243",
+      "Theta": "500.0"
+     },
+     "value": "23.571071117901996043101470295"
+    },
+    {
+     "at": {
+      "T": "671.9636572567563",
+      "Theta": "100.0"
+     },
+     "value": "24.9157890374813183096054712661"
+    },
+    {
+     "at": {
+      "T": "966.5860477143506",
+      "Theta": "233.33333333333334"
+     },
+     "value": "24.8708616750234338083684700276"
+    },
+    {
+     "at": {
+      "T": "1390.3855923551212",
+      "Theta": "366.6666666666667"
+     },
+     "value": "24.8568671459541475897143441079"
+    },
+    {
+     "at": {
+      "T": "2000.0",
+      "Theta": "500.0"
+     },
+     "value": "24.8656134236486336563692227972"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/debye-heat-capacity.json"
+ },
+ "accuracy": {
+  "status": "exact as written",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact as written",
+  "range": "T from 2 to 2000; Theta from 100 to 500",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/materials/debye-heat-capacity.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "P. Debye, Zur Theorie der spezifischen Wärmen, Ann. Phys. (Leipzig) 39, 789 (1912)",
+  "A. Einstein, Ann. Phys. (Leipzig) 22, 180 (1907)",
+  "P. L. Dulong and A. T. Petit, Ann. Chim. Phys. 10, 395 (1819)",
+  "M. Born and T. von Karman, Phys. Z. 13, 297 (1912)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "debye-heat-capacity",
+  "permanent_url": "https://stoodfast.com/formulas/debye-heat-capacity.html",
+  "json": "https://stoodfast.com/formulas/debye-heat-capacity.json",
+  "fingerprint": "nff1:837534a2f2f172fd3f3e18bc65c01897e47c57bd25e78af5bf1d4ba08fccb3af",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "19897aab8d344375",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "C_V": {
+    "role": "output",
+    "unit": "kg*m**2/(s**2*K*mol)",
+    "ucum": "kg.m2.s-2.K-1.mol-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/J-PER-MOL-K"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "Theta": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {
+   "R": {
+    "name": "molar gas constant",
+    "codata_name": "molar gas constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?r",
+    "wikidata": "http://www.wikidata.org/entity/Q182333",
+    "wikipedia": "https://en.wikipedia.org/wiki/Gas_constant"
+   }
+  },
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Debye heat capacity of a solid.\" Stoodfast formula library, formula debye-heat-capacity, record version 19897aab8d344375, 2026-12-10. https://stoodfast.com/formulas/debye-heat-capacity.html",
+  "bibtex": "https://stoodfast.com/formulas/debye-heat-capacity.bib",
+  "csl_json": "https://stoodfast.com/formulas/debye-heat-capacity.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "C_V",
+  "unit": "kg*m**2/(s**2*K*mol)",
+  "meaning": "molar heat capacity at constant volume from lattice vibrations (J/(mol K))"
+ }
+}

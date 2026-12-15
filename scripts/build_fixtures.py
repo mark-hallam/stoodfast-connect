@@ -43,6 +43,32 @@ NEXT_RECORDS = ("ackeret-supersonic-airfoil-lift", "kepler", "haaland-friction-f
 NEXT_OTHER = ("claims/cooper-jacob.json", "formulas/lookup.json")
 
 
+# Records kept in both shapes of test values, whichever one the live site has: "exact-inputs" (test_values_version 2: the
+# inputs are exact decimals, each value says how many digits are known and how) and "float-inputs" (the shape before: the
+# inputs are float64 numbers in their shortest form). An ordinary form, special functions, a root search, an infinite sum,
+# an integral, values far outside float64, values computed and not proven, and Python code that gives few digits.
+SHAPE_RECORDS = ("kepler", "hall-factor", "blackbody", "faxen-lamm-sedimentation-boundary", "einstein-relation", "bcs-critical-field",
+                 "kepler-equation-orbit-position", "harmonic-oscillator-vibrational-heat-capacity", "debye-heat-capacity",
+                 "berg-sorensen-trap-power-spectrum", "colebrook-friction-factor")
+
+
+def write_shape(name: str, site: Path) -> int:
+    """spec/fixtures/<name>/: those records, byte for byte, from a build folder of the site that has that shape."""
+    out = ROOT / "spec" / "fixtures" / name
+    files = {f"formulas/{fid}.json": (site / f"formulas/{fid}.json").read_bytes() for fid in SHAPE_RECORDS}
+    for path, data in files.items():
+        version = json.loads(data)["pure"]["exact_definition"].get("test_values_version")
+        if (version == 2) != (name == "exact-inputs"):
+            raise SystemExit(f"{path} in {site} has test_values_version {version}: not the shape of {name}")
+    if out.exists():
+        shutil.rmtree(out)
+    for path, data in files.items():
+        (out / path).parent.mkdir(parents=True, exist_ok=True)
+        (out / path).write_bytes(data)
+    print(f"spec/fixtures/{name}: {len(files)} records")
+    return 0
+
+
 def write_as_written(site: Path, next_site: Path) -> int:
     """The files of a build of the site that says "exact as written" (a formula's accuracy status, and every
     accuracy text that was the bare word "exact"), as an overlay on the cut of the live site: the catalogue (cut to
@@ -76,7 +102,13 @@ def write_as_written(site: Path, next_site: Path) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--next-site", help="a build folder of the site's coming release: rewrites spec/fixtures/exact-as-written from it")
-    next_site = ap.parse_args().next_site
+    ap.add_argument("--exact-inputs-site", help="a build folder of the site with test_values_version 2: rewrites spec/fixtures/exact-inputs from it, and nothing else")
+    ap.add_argument("--float-inputs-site", help="a build folder of the site before that: rewrites spec/fixtures/float-inputs from it, and nothing else")
+    args = ap.parse_args()
+    for name, folder in (("exact-inputs", args.exact_inputs_site), ("float-inputs", args.float_inputs_site)):
+        if folder:
+            return write_shape(name, Path(folder))
+    next_site = args.next_site
     recorded = json.loads(subprocess.run(["node", str(ROOT / "js/scripts/record-fixture-paths.ts")], check=True,
                                          capture_output=True, text=True, cwd=ROOT / "js").stdout)
     store = Store(mode="live", cache_dir=tempfile.mkdtemp(prefix="stoodfast-fixtures-"), snapshot=None)
@@ -165,6 +197,11 @@ def main() -> int:
         "`exact-as-written/` is laid over `site/` for a second set of tests: files of a build of the site whose status\n"
         "wording is \"exact as written\" instead of the bare word \"exact\" (the catalogue, the title and field lists,\n"
         "a few records and one audit), taken byte for byte from that build (`build_fixtures.py --next-site <folder>`).\n\n"
+        "`exact-inputs/` and `float-inputs/` are laid over `site/` too: the same few records in the two shapes of test values.\n"
+        "In the first (`test_values_version` 2) each input is the exact decimal shown and each value says how many digits are\n"
+        "known, and how; in the second, the shape before it, the inputs are float64 numbers in their shortest form. Both are\n"
+        "byte for byte from a build of the site (`--exact-inputs-site <folder>`, `--float-inputs-site <folder>`), and both\n"
+        "must keep working, whichever one the live site has.\n\n"
         "The data is licensed CC BY 4.0: Stoodfast (stoodfast.com), by Mark Hallam.\n", encoding="utf-8")
     if final.exists():
         shutil.rmtree(final)

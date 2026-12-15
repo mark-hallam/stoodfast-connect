@@ -101,10 +101,12 @@ def every_point(job):
 
 
 def printed_inputs(job):
-    """Each test value against the record's own inputs read as decimals, and read as float64 values. Digits agreeing."""
+    """Each test value against the record's own inputs read as decimals, and read as float64 values. Digits agreeing.
+    Test values of version 2 belong to the decimals printed: they are read that way only."""
     fid, limit = job
     import mpmath
     from stoodfast import Library, StoodfastError
+    from stoodfast.safe_eval import exact_points
     global _LIB
     try:
         lib = _LIB
@@ -133,7 +135,9 @@ def printed_inputs(job):
             continue
         for k, t in enumerate(p["test_values"]):
             row = {"id": fid, "form": form, "point": k, "printed": str(t.get("value"))[:60]}
-            for name, binary in (("as_decimals", False), ("as_float64", True)):
+            if isinstance(t.get("digits"), int):
+                row["stated"] = t["digits"]
+            for name, binary in (("as_decimals", False), ("as_float64", True))[:1 if exact_points(p) else 2]:
                 try:
                     data, _c = lib.evaluate_formula(fid, dict(t["at"]), form=form, digits=40, time_limit=limit, backend="mpmath",
                                                     _unchecked=True, _as_test_point=binary)
@@ -161,12 +165,14 @@ def main() -> int:
     if args.printed_inputs:
         with multiprocessing.Pool(args.jobs) as pool:
             rows = [r for chunk in pool.imap_unordered(printed_inputs, [(i, args.time_limit) for i in ids], chunksize=2) for r in chunk]
-        printed = lambda r: len(re.split(r"[eE]", r["printed"])[0].lstrip("+-").replace(".", "").lstrip("0"))     # digits printed
-        short = lambda r, key: isinstance(r[key], int) and r[key] < min(printed(r), 30) - 1
+        printed = lambda r: r["stated"] if "stated" in r else len(re.split(r"[eE]", r["printed"])[0].lstrip("+-").replace(".", "").lstrip("0"))     # digits printed
+        belongs = lambda r: "as_float64" if "as_float64" in r else "as_decimals"          # the reading the values belong to
+        short = lambda r, key: isinstance(r.get(key), int) and r[key] < min(printed(r), 30) - 1
         summary = {"mode": "test values against the record's own inputs, at 40 digits", "points": len(rows),
+                   "points_read_as_decimals_only": sum(1 for r in rows if "as_float64" not in r),
                    "not_reproduced_as_float64_values": sum(1 for r in rows if short(r, "as_float64")),
                    "not_reproduced_as_decimals_printed": sum(1 for r in rows if short(r, "as_decimals")),
-                   "could_not_be_computed": sum(1 for r in rows if not isinstance(r["as_float64"], int)),
+                   "could_not_be_computed": sum(1 for r in rows if not isinstance(r[belongs(r)], int)),
                    "digits_agreeing_as_decimals_printed": dict(sorted(collections.Counter(
                        ("under 6" if r["as_decimals"] < 6 else "6 to 11" if r["as_decimals"] < 12 else "12 to 15" if r["as_decimals"] < 16
                         else "16 to 19" if r["as_decimals"] < 20 else "20 to 28" if r["as_decimals"] < 29 else "all printed")

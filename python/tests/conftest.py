@@ -105,7 +105,8 @@ def _updated_cache(folder: Path, overlay: Path = None) -> Path:
     # STOODFAST_TEST_SITE: a whole build of the site to serve in place of the fixture cut, to run the conformance
     # cases against it (python -m pytest python/tests/test_conformance.py)
     shutil.copytree(os.environ.get("STOODFAST_TEST_SITE") or FIXTURES / "site", root)
-    if overlay is not None and not os.environ.get("STOODFAST_TEST_SITE"):     # a whole build is served as it is
+    whole = os.environ.get("STOODFAST_TEST_SITE") and overlay is not None and overlay.name == "exact-as-written"
+    if overlay is not None and not whole:                        # a whole build is served as it is
         shutil.copytree(overlay, root, dirs_exist_ok=True)
     server = _Site(root)
     try:
@@ -128,8 +129,20 @@ def _as_written_cache(tmp_path_factory):
 def _library_over(cache: Path, tmp_path: Path) -> Library:
     """A Library over its own copy of an updated cache: offline from here on, and citing the real site."""
     own = tmp_path / "cache"
+    own.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(cache, own)
     return Library(Store(mode="offline", base_url="https://stoodfast.com", cache_dir=own, snapshot=None))
+
+
+@pytest.fixture(scope="session")
+def _shape_caches(tmp_path_factory):
+    return {name: _updated_cache(tmp_path_factory.mktemp("fixture-site-" + name), FIXTURES / name) for name in ("exact-inputs", "float-inputs")}
+
+
+@pytest.fixture()
+def shape_libs(_shape_caches, tmp_path):
+    """The fixture site with a few records in each shape of test values: {"exact-inputs": Library, "float-inputs": Library}."""
+    return {name: _library_over(cache, tmp_path / name) for name, cache in _shape_caches.items()}
 
 
 @pytest.fixture()

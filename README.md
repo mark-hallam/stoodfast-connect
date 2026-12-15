@@ -161,7 +161,7 @@ SECURITY.md               the risks and the guard and test for each
 
 Two numbers are in use, each for one thing:
 
-- **The connector code** has one version, 0.1.4 now. The npm packages `@stoodfast/formulas` and `@stoodfast/mcp`, the
+- **The connector code** has one version, 0.1.5 now. The npm packages `@stoodfast/formulas` and `@stoodfast/mcp`, the
   PyPI package `stoodfast-mcp`, the hosted connector and the registry manifest all carry it, and a git tag marks it.
 - **The Python library package `stoodfast`** also carries a dated copy of the whole library, so it is released
   whenever the site's data changes, as `0.1.<YYYYMMDD>`. It says which connector code it contains.
@@ -266,11 +266,20 @@ Proven digits: all 30 shown. The true value lies between
 - **Inputs are read exactly.** A decimal string is that exact decimal number. A number that arrives as a float (a
   JSON number, a Python `float`) is the binary value it holds, in full: 0.1 is 0.1000000000000000055511151231257827...
   `inputs_read` says what each input was read as.
-- A proven value still has to agree with the record's own test values to one part in a million: that guards how this
-  evaluator reads the form, not the last digits of a printed value.
+- A proven value still has to agree with the record's own test values: where the record gives a proven enclosure the two
+  enclosures must meet, and a gap between them is a refusal at any size; elsewhere the values must agree to one part in
+  a million. That guards how this evaluator reads the form.
+
+**The record's test values come in two shapes, and both are read.** In the newer one (`test_values_version` 2) each
+input is the exact decimal shown: "77.4" is 774/10. Each value says how many of its digits are known and how: *proven to
+30 digits*, with the two decimals the true value lies between, or *computed, 27 digits*, where two separate
+computations by different methods agree on every digit shown. A value is held to the digits it states and no further.
+`python_digits` says how many digits a record's printed Python code gives. In the older shape, which has no version, an
+input of up to 17 digits stands for the float64 number nearest to it, and it is read that way.
 
 `python scripts/prove_test_values.py --out <folder>` proves every test value in the library and writes a report. On
-site release 2026-12-15 (1,379 pure forms, 27,580 test points): 24,378 points are proven (88.4%). With the inputs
+site release 2026-12-15, whose test values have the older shape (1,379 pure forms, 27,580 test points): 24,378 points
+are proven (88.4%). With the inputs
 read as the float64 values they are printed from, 24,337 of those have all 30 printed digits proven correct, and 40
 points in 5 forms have a printed digit proven wrong. With the inputs read as the exact decimals printed, 816 have all
 30 digits and the rest are right to about 16. The points with no proof: 1,240 integrals over an infinite range, 940

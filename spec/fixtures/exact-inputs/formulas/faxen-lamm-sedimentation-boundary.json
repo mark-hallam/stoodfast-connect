@@ -1,0 +1,620 @@
+{
+ "id": "faxen-lamm-sedimentation-boundary",
+ "title": "Sedimenting boundary in an analytical ultracentrifuge (Faxén)",
+ "computes": "the relative concentration c/c0 at radius r and time t in a sector-shaped ultracentrifuge cell, from Faxén's solution of the Lamm equation for a single solute with sedimentation coefficient s and diffusion coefficient D. Faxén's solution is the standard closed form, valid when the boundary width is small compared with the meniscus radius. It is not the exact solution of the full Lamm equation, which has no closed form.",
+ "plain": "",
+ "fields": [
+  "biophysics",
+  "chemistry",
+  "transport"
+ ],
+ "exact_definition": {
+  "text": "C = exp(-2*s*w**2*t)/2*erfc((r_m*exp(s*w**2*t) - r)/(2*sqrt(D*t)))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/faxen-lamm-sedimentation-boundary.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Svedberg boundary position (no diffusion)",
+  "expression": "r_m*exp(s*w**2*t)",
+  "source": "T. Svedberg and K. O. Pedersen, The Ultracentrifuge (Oxford, Clarendon Press, 1940)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "governing equation",
+   "what": "the Lamm equation for sedimentation and diffusion in a sector-shaped cell",
+   "source": "O. Lamm, Ark. Mat. Astron. Fys. 21B, no. 2 (1929)"
+  },
+  {
+   "stage": "approximate closed-form solution",
+   "what": "Faxén's erfc boundary solution for a cell whose meniscus is far from the axis",
+   "source": "H. Faxén, Ark. Mat. Astron. Fys. 21B, no. 3 (1929)"
+  },
+  {
+   "stage": "review and refinements",
+   "what": "systematic treatment of Faxén-type solutions and their corrections",
+   "source": "H. Fujita, Mathematical Theory of Sedimentation Analysis (Academic Press, 1962): to trace the exact chapter"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "claude-cli (claude-opus-5-5)",
+  "review": "minor issues",
+  "reference": "Faxén (1929), Ark. Mat. Astron. Fys. 21B no. 3; in the form given by Fujita, Mathematical Theory of Sedimentation Analysis (1962): c/c0 = (1/2)*exp(-2*s*w^2*t)*erfc[(r_m*exp(s*w^2*t) - r)/(2*sqrt(D*t))]. The exact definition matches this. Both limits are right and test different laws: with negligible s the formula becomes Fick's erfc step-diffusion profile; with negligible D it becomes the square-dilution plateau exp(-2*s*w^2*t) past the Svedberg boundary r_m*exp(s*w^2*t). The known value agrees: (1+erf(1))/2 = 0.92135039645, with erf(1) = 0.8427007929 from Abramowitz and Stegun Table 7.1. The Lamm (1929, 21B no. 2) and Svedberg-Pedersen (1940) citations are real."
+ },
+ "published_values": [
+  {
+   "at": {
+    "r": 0.0602,
+    "r_m": 0.06,
+    "s": 1e-20,
+    "w": 100,
+    "D": 1e-10,
+    "t": 100
+   },
+   "value": 0.9213503965,
+   "tolerance": 1e-08,
+   "source": "At negligible sedimentation, with r - r_m = 2*sqrt(D*t), C = (1 + erf(1))/2, using erf(1) = 0.8427007929 (Abramowitz and Stegun, Handbook of Mathematical Functions, 1964, Table 7.1)"
+  }
+ ],
+ "defined_for": "the relative concentration c/c0 at radius r and time t in a sector-shaped ultracentrifuge cell, from Faxén's solution of the Lamm equation for a single solute with sedimentation coefficient s and diffusion coefficient D. Faxén's solution is the standard closed form, valid when the boundary width is small compared with the meniscus radius. It is not the exact solution of the full Lamm equation, which has no closed form.",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "mason-weaver-sedimentation",
+   "to_title": "Sedimentation and diffusion in a closed column over time",
+   "kind": "formula",
+   "note": "sedimentation against diffusion in a uniform field, the flat-cell counterpart of the sector-cell Lamm equation"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "einstein-relation",
+   "to_title": "Einstein relation",
+   "kind": "formula",
+   "note": "the ratio s/D gives the buoyant molar mass (Svedberg equation), through D = k_B*T/f"
+  },
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "fick-erfc-carburization-depth",
+   "to_title": "Case depth in carburizing from the error-function profile",
+   "kind": "formula",
+   "note": "with s = 0 the boundary becomes Fick's erfc step-diffusion profile"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "svedberg-molar-mass",
+   "to_title": "Svedberg molar mass from sedimentation and diffusion",
+   "kind": "formula",
+   "note": "the boundary solution of the Lamm equation supplies s and D from one experiment"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/faxen-lamm-sedimentation-boundary.html",
+ "json": "https://stoodfast.com/formulas/faxen-lamm-sedimentation-boundary.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:b6c7f793ab696397747b9d6e39a9ade0ae5c50c36d97e96b8269c218c3394ba2",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/2)*exp((-2)*s*t*w^2)*erfc((1/2)*(r_m*exp(s*t*w^2) - r)/sqrt(D*t))"
+   },
+   "latex": {
+    "target": "\\frac{\\mathrm{e}^{-2 s t {w}^{2}} \\operatorname{erfc}\\left(\\frac{\\left(r_{m} \\mathrm{e}^{s t {w}^{2}} - r\\right)}{2 \\sqrt{D t}}\\right)}{2}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>C</mi><mo>=</mo><mfrac><mrow><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>s</mi><mo>&#x2062;</mo><mi>t</mi><mo>&#x2062;</mo><msup><mi>w</mi><mn>2</mn></msup></mrow></mrow></msup><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">erfc</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mrow><msub><mi>r</mi><mi>m</mi></msub><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mi>s</mi><mo>&#x2062;</mo><mi>t</mi><mo>&#x2062;</mo><msup><mi>w</mi><mn>2</mn></msup></mrow></msup></mrow><mo>&#x2212;</mo><mi>r</mi></mrow><mo>)</mo></mrow></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><msqrt><mrow><mi>D</mi><mo>&#x2062;</mo><mi>t</mi></mrow></msqrt></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(D, r, r_m, s, t, w):\n    return (mp.mpf(1)/2 * mp.exp((mp.mpf(-2) * s * t * mp.power(w, mp.mpf(2)))) * mp.erfc((mp.mpf(1)/2 * ((mp.mpf(-1) * r) + (r_m * mp.exp((s * t * mp.power(w, mp.mpf(2)))))) * mp.power((D * t), mp.mpf(-1)/2))))\n"
+   },
+   "symbols": {
+    "r": {
+     "unit": "m",
+     "meaning": "radial position in the cell",
+     "range": [
+      0.062,
+      0.072
+     ]
+    },
+    "r_m": {
+     "unit": "m",
+     "meaning": "meniscus radius",
+     "range": [
+      0.058,
+      0.061
+     ]
+    },
+    "s": {
+     "unit": "s",
+     "meaning": "sedimentation coefficient",
+     "range": [
+      1e-13,
+      1e-11
+     ]
+    },
+    "w": {
+     "unit": "1/s",
+     "meaning": "rotor angular velocity",
+     "range": [
+      100,
+      7000
+     ]
+    },
+    "D": {
+     "unit": "m**2/s",
+     "meaning": "diffusion coefficient",
+     "range": [
+      1e-12,
+      1e-10
+     ]
+    },
+    "t": {
+     "unit": "s",
+     "meaning": "time since the rotor reached speed",
+     "range": [
+      60,
+      20000
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "erfc": "erfc(x) = 1 - erf(x)",
+    "exp": "exp"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.3851694028478005e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "r": "0.062",
+      "r_m": "0.058",
+      "s": "1e-13",
+      "w": "100",
+      "D": "1e-12",
+      "t": "60"
+     },
+     "value": "0.999999880000007199999712000009",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.9999998800000071999997120000086399997926398",
+     "upper": "0.9999998800000071999997120000086399997926402"
+    },
+    {
+     "at": {
+      "r": "0.06253",
+      "r_m": "0.059",
+      "s": "4.6e-13",
+      "w": "410",
+      "D": "4.6e-12",
+      "t": "420"
+     },
+     "value": "0.999935048269454992724889702037",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.9999350482694549927248897020372643107904799",
+     "upper": "0.9999350482694549927248897020372643107904803"
+    },
+    {
+     "at": {
+      "r": "0.06305",
+      "r_m": "0.06",
+      "s": "2.15e-12",
+      "w": "1700",
+      "D": "2.15e-11",
+      "t": "2900"
+     },
+     "value": "0.964603334506726900576859617339",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.964603334506726900576859617338752269089855",
+     "upper": "0.9646033345067269005768596173387522690898554"
+    },
+    {
+     "at": {
+      "r": "0.06358",
+      "r_m": "0.061",
+      "s": "1e-11",
+      "w": "7000",
+      "D": "1e-10",
+      "t": "20000"
+     },
+     "value": "8.57263691560988296581995573959e-65686426601",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "8.57263691560988296581995573958776154798549e-65686426601",
+     "upper": "8.57263691560988296581995573958776154798553e-65686426601"
+    },
+    {
+     "at": {
+      "r": "0.0641",
+      "r_m": "0.058",
+      "s": "1e-13",
+      "w": "100",
+      "D": "1e-12",
+      "t": "60"
+     },
+     "value": "0.999999880000007199999712000009",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.9999998800000071999997120000086399997926398",
+     "upper": "0.9999998800000071999997120000086399997926402"
+    },
+    {
+     "at": {
+      "r": "0.06463",
+      "r_m": "0.059",
+      "s": "4.6e-13",
+      "w": "410",
+      "D": "4.6e-12",
+      "t": "420"
+     },
+     "value": "0.999935048269454992724889702037",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.9999350482694549927248897020372643107904799",
+     "upper": "0.9999350482694549927248897020372643107904803"
+    },
+    {
+     "at": {
+      "r": "0.06516",
+      "r_m": "0.06",
+      "s": "2.15e-12",
+      "w": "1700",
+      "D": "2.15e-11",
+      "t": "2900"
+     },
+     "value": "0.964603348467384194020049245171",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.9646033484673841940200492451705690230701812",
+     "upper": "0.9646033484673841940200492451705690230701816"
+    },
+    {
+     "at": {
+      "r": "0.06568",
+      "r_m": "0.061",
+      "s": "1e-11",
+      "w": "7000",
+      "D": "1e-10",
+      "t": "20000"
+     },
+     "value": "3.84770826514970777950308661567e-65686175797",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3.847708265149707779503086615674276345083922e-65686175797",
+     "upper": "3.847708265149707779503086615674276345083926e-65686175797"
+    },
+    {
+     "at": {
+      "r": "0.0662",
+      "r_m": "0.058",
+      "s": "1e-13",
+      "w": "100",
+      "D": "1e-12",
+      "t": "60"
+     },
+     "value": "0.999999880000007199999712000009",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.9999998800000071999997120000086399997926398",
+     "upper": "0.9999998800000071999997120000086399997926402"
+    },
+    {
+     "at": {
+      "r": "0.06674",
+      "r_m": "0.059",
+      "s": "4.6e-13",
+      "w": "410",
+      "D": "4.6e-12",
+      "t": "420"
+     },
+     "value": "0.999935048269454992724889702037",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.9999350482694549927248897020372643107904799",
+     "upper": "0.9999350482694549927248897020372643107904803"
+    },
+    {
+     "at": {
+      "r": "0.06726",
+      "r_m": "0.06",
+      "s": "2.15e-12",
+      "w": "1700",
+      "D": "2.15e-11",
+      "t": "2900"
+     },
+     "value": "0.964603348467384194020049245171",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.964603348467384194020049245171057138285277",
+     "upper": "0.9646033484673841940200492451710571382852774"
+    },
+    {
+     "at": {
+      "r": "0.06779",
+      "r_m": "0.061",
+      "s": "1e-11",
+      "w": "7000",
+      "D": "1e-10",
+      "t": "20000"
+     },
+     "value": "1.14329909026075163353125748389e-65685923799",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.143299090260751633531257483889748662436739e-65685923799",
+     "upper": "1.143299090260751633531257483889748662436743e-65685923799"
+    },
+    {
+     "at": {
+      "r": "0.06832",
+      "r_m": "0.058",
+      "s": "1e-13",
+      "w": "100",
+      "D": "1e-12",
+      "t": "60"
+     },
+     "value": "0.999999880000007199999712000009",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.9999998800000071999997120000086399997926398",
+     "upper": "0.9999998800000071999997120000086399997926402"
+    },
+    {
+     "at": {
+      "r": "0.06884",
+      "r_m": "0.059",
+      "s": "4.6e-13",
+      "w": "410",
+      "D": "4.6e-12",
+      "t": "420"
+     },
+     "value": "0.999935048269454992724889702037",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.9999350482694549927248897020372643107904799",
+     "upper": "0.9999350482694549927248897020372643107904803"
+    },
+    {
+     "at": {
+      "r": "0.06937",
+      "r_m": "0.06",
+      "s": "2.15e-12",
+      "w": "1700",
+      "D": "2.15e-11",
+      "t": "2900"
+     },
+     "value": "0.964603348467384194020049245171",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.964603348467384194020049245171057138285277",
+     "upper": "0.9646033484673841940200492451710571382852774"
+    },
+    {
+     "at": {
+      "r": "0.0699",
+      "r_m": "0.061",
+      "s": "1e-11",
+      "w": "7000",
+      "D": "1e-10",
+      "t": "20000"
+     },
+     "value": "1.11618700981825213795340991782e-65685671802",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.116187009818252137953409917819569002259475e-65685671802",
+     "upper": "1.116187009818252137953409917819569002259479e-65685671802"
+    },
+    {
+     "at": {
+      "r": "0.07042",
+      "r_m": "0.058",
+      "s": "1e-13",
+      "w": "100",
+      "D": "1e-12",
+      "t": "60"
+     },
+     "value": "0.999999880000007199999712000009",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.9999998800000071999997120000086399997926398",
+     "upper": "0.9999998800000071999997120000086399997926402"
+    },
+    {
+     "at": {
+      "r": "0.07095",
+      "r_m": "0.059",
+      "s": "4.6e-13",
+      "w": "410",
+      "D": "4.6e-12",
+      "t": "420"
+     },
+     "value": "0.999935048269454992724889702037",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.9999350482694549927248897020372643107904799",
+     "upper": "0.9999350482694549927248897020372643107904803"
+    },
+    {
+     "at": {
+      "r": "0.07147",
+      "r_m": "0.06",
+      "s": "2.15e-12",
+      "w": "1700",
+      "D": "2.15e-11",
+      "t": "2900"
+     },
+     "value": "0.964603348467384194020049245171",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.964603348467384194020049245171057138285277",
+     "upper": "0.9646033484673841940200492451710571382852774"
+    },
+    {
+     "at": {
+      "r": "0.072",
+      "r_m": "0.061",
+      "s": "1e-11",
+      "w": "7000",
+      "D": "1e-10",
+      "t": "20000"
+     },
+     "value": "1.81482845115888029189156828271e-65685421000",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.814828451158880291891568282707959288209939e-65685421000",
+     "upper": "1.814828451158880291891568282707959288209943e-65685421000"
+    }
+   ],
+   "test_values_version": 2,
+   "test_value_checks": [
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 4.628944578400612e-52
+    }
+   ],
+   "python_digits": 30
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/faxen-lamm-sedimentation-boundary.json"
+ },
+ "accuracy": {
+  "status": "exact as written",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact as written",
+  "range": "r from 0.062 to 0.072; r_m from 0.058 to 0.061; s from 1e-13 to 1e-11; w from 100 to 7000; D from 1e-12 to 1e-10; t from 60 to 20000",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/faxen-lamm-sedimentation-boundary.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "O. Lamm, Ark. Mat. Astron. Fys. 21B, no. 2 (1929)",
+  "H. Faxén, Ark. Mat. Astron. Fys. 21B, no. 3 (1929)",
+  "T. Svedberg and K. O. Pedersen, The Ultracentrifuge (Oxford, 1940)",
+  "H. Fujita, Mathematical Theory of Sedimentation Analysis (Academic Press, 1962)",
+  "M. Abramowitz and I. A. Stegun, Handbook of Mathematical Functions (1964), Table 7.1"
+ ],
+ "date_modified": "2026-12-12",
+ "identifier": {
+  "id": "faxen-lamm-sedimentation-boundary",
+  "permanent_url": "https://stoodfast.com/formulas/faxen-lamm-sedimentation-boundary.html",
+  "json": "https://stoodfast.com/formulas/faxen-lamm-sedimentation-boundary.json",
+  "fingerprint": "nff1:b6c7f793ab696397747b9d6e39a9ade0ae5c50c36d97e96b8269c218c3394ba2",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "8a7090e11506cf3b",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "C": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "r": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "r_m": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "s": {
+    "role": "input",
+    "unit": "s",
+    "ucum": "s",
+    "qudt_unit": "http://qudt.org/vocab/unit/SEC"
+   },
+   "w": {
+    "role": "input",
+    "unit": "1/s",
+    "ucum": "s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-SEC"
+   },
+   "D": {
+    "role": "input",
+    "unit": "m**2/s",
+    "ucum": "m2.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M2-PER-SEC"
+   },
+   "t": {
+    "role": "input",
+    "unit": "s",
+    "ucum": "s",
+    "qudt_unit": "http://qudt.org/vocab/unit/SEC"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "erfc": {
+    "dlmf": "https://dlmf.nist.gov/7",
+    "dlmf_title": "Error Functions, Dawson's and Fresnel Integrals"
+   },
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Sedimenting boundary in an analytical ultracentrifuge (Faxén).\" Stoodfast formula library, formula faxen-lamm-sedimentation-boundary, record version 8a7090e11506cf3b, 2026-12-12. https://stoodfast.com/formulas/faxen-lamm-sedimentation-boundary.html",
+  "bibtex": "https://stoodfast.com/formulas/faxen-lamm-sedimentation-boundary.bib",
+  "csl_json": "https://stoodfast.com/formulas/faxen-lamm-sedimentation-boundary.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "C",
+  "unit": "1",
+  "meaning": "concentration relative to the starting concentration, c/c0"
+ }
+}

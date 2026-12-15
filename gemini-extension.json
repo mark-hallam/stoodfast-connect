@@ -1,6 +1,6 @@
 {
   "name": "stoodfast",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Verified science formulas in exact form with proven, measured or reported accuracy. Read-only.",
   "mcpServers": {
     "stoodfast": {

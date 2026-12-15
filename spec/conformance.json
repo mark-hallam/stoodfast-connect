@@ -1,5 +1,5 @@
 {
- "about": "Answers every implementation of the action layer must give when it reads spec/fixtures/site (a byte-for-byte cut of stoodfast.com) as if it were the site. The Python tests (python/tests/test_conformance.py) and the TypeScript tests (js/test/conformance.test.ts) both run this file. Matchers: paths = exact values at dotted paths; contains = substrings at a path; approx = [number, relative tolerance]; first_result = id of results[0]; results_include = ids that must appear in data.results or data.related or data.claims. same = pairs of paths whose values must be identical; lacks = substrings that must not appear at a path. expect_double = the answer of an evaluator that works in double precision (the TypeScript package; the Python package without mpmath), where it differs from the answer at arbitrary precision. error_paths and error_contains = exact values and substrings in the error of a refusal. site = \"exact-as-written\": the case runs against the same cut with the files of spec/fixtures/exact-as-written laid over it (the status wording the site is moving to); the answers must be the same under both wordings. needs = \"arb\": the case is for an implementation with ball arithmetic (the Python package with its arb extra), which runs it with proving switched on; others skip it. needs = \"no-arb\": the case is for an implementation without ball arithmetic (the TypeScript package and the hosted connector; the Python package when python-flint is not installed). Cases without needs are run with proving switched off (STOODFAST_BACKEND=mpmath in Python), and the evaluate cases among them are run once more with it on, where the answers must still hold unless the case says computed_only. expect_wide = the answer of the TypeScript package where its decimal calculator changes it (a value outside double-precision range, digits lost to cancellation, more than 15 digits of an elementary form); the Python package in double precision alone still gives expect_double. expect_hosted: what the hosted connector with its proving engine answers where its limits differ (an integral, a long sum); elsewhere it gives what expect says, the same certainty and the same digits as the Python package (worker/test/proven.test.ts).",
+ "about": "Answers every implementation of the action layer must give when it reads spec/fixtures/site (a byte-for-byte cut of stoodfast.com) as if it were the site. The Python tests (python/tests/test_conformance.py) and the TypeScript tests (js/test/conformance.test.ts) both run this file. Matchers: paths = exact values at dotted paths; contains = substrings at a path; approx = [number, relative tolerance]; first_result = id of results[0]; results_include = ids that must appear in data.results or data.related or data.claims. same = pairs of paths whose values must be identical; lacks = substrings that must not appear at a path. expect_double = the answer of an evaluator that works in double precision (the TypeScript package; the Python package without mpmath), where it differs from the answer at arbitrary precision. error_paths and error_contains = exact values and substrings in the error of a refusal. site = \"exact-as-written\": the case runs against the same cut with the files of spec/fixtures/exact-as-written laid over it (the status wording the site is moving to); the answers must be the same under both wordings. needs = \"arb\": the case is for an implementation with ball arithmetic (the Python package with its arb extra), which runs it with proving switched on; others skip it. needs = \"no-arb\": the case is for an implementation without ball arithmetic (the TypeScript package and the hosted connector; the Python package when python-flint is not installed). Cases without needs are run with proving switched off (STOODFAST_BACKEND=mpmath in Python), and the evaluate cases among them are run once more with it on, where the answers must still hold unless the case says computed_only. expect_wide = the answer of the TypeScript package where its decimal calculator changes it (a value outside double-precision range, digits lost to cancellation, more than 15 digits of an elementary form); the Python package in double precision alone still gives expect_double. expect_hosted: what the hosted connector with its proving engine answers where its limits differ (an integral, a long sum); elsewhere it gives what expect says, the same certainty and the same digits as the Python package (worker/test/proven.test.ts). site: \"exact-inputs\" and \"float-inputs\" run a case on the fixture site with a few records in each shape of test values (spec/fixtures/README.md): both must keep working.",
  "cases": [
   {
    "name": "search by name",
@@ -2537,6 +2537,422 @@
     },
     "absent": [
      "data.enclosure"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: an ordinary form (test values at exact decimals)",
+   "site": "exact-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "kepler",
+    "inputs": {
+     "a": "1.496e11",
+     "M": "1.989e30",
+     "m": "5.972e24"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.value": "31554140.3767792860880356762955",
+     "data.self_check.passed": true,
+     "data.self_check.of": 20,
+     "data.self_check.compared": "each value's enclosure against the record's own proven enclosure: they meet"
+    },
+    "absent": [
+     "data.self_check.tolerance",
+     "data.self_check.record_values_agree_to_digits"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: an ordinary form (test values at float64 inputs)",
+   "site": "float-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "kepler",
+    "inputs": {
+     "a": "1.496e11",
+     "M": "1.989e30",
+     "m": "5.972e24"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.value": "31554140.3767792860880356762955",
+     "data.self_check.passed": true,
+     "data.self_check.of": 20,
+     "data.self_check.tolerance": 1e-06
+    },
+    "absent": [
+     "data.self_check.compared"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: a value near 1e-65686000000 (test values at exact decimals)",
+   "site": "exact-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "faxen-lamm-sedimentation-boundary",
+    "inputs": {
+     "r": "0.06568421052631579",
+     "r_m": "0.061",
+     "s": "1e-11",
+     "w": "7000",
+     "D": "1e-10",
+     "t": "20000"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.value": "2.81310862922884695416475840295e-65686175294",
+     "data.self_check.passed": true,
+     "data.self_check.of": 20,
+     "data.self_check.compared": "each value's enclosure against the record's own proven enclosure: they meet"
+    },
+    "absent": [
+     "data.self_check.tolerance",
+     "data.self_check.record_values_agree_to_digits"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: a value near 1e-65686000000 (test values at float64 inputs)",
+   "site": "float-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "faxen-lamm-sedimentation-boundary",
+    "inputs": {
+     "r": "0.06568421052631579",
+     "r_m": "0.061",
+     "s": "1e-11",
+     "w": "7000",
+     "D": "1e-10",
+     "t": "20000"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.value": "2.81310862922884695416475840295e-65686175294",
+     "data.self_check.passed": true,
+     "data.self_check.of": 20,
+     "data.self_check.tolerance": 1e-06
+    },
+    "absent": [
+     "data.self_check.compared"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: a root search (test values at exact decimals)",
+   "site": "exact-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "colebrook-friction-factor",
+    "inputs": {
+     "Re": "1e5",
+     "r": "1e-4"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.value": "0.0185138660774716426720453489416",
+     "data.self_check.passed": true,
+     "data.self_check.of": 20,
+     "data.self_check.compared": "each value's enclosure against the record's own proven enclosure: they meet"
+    },
+    "absent": [
+     "data.self_check.tolerance",
+     "data.self_check.record_values_agree_to_digits"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: a root search (test values at float64 inputs)",
+   "site": "float-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "colebrook-friction-factor",
+    "inputs": {
+     "Re": "1e5",
+     "r": "1e-4"
+    }
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.value": "0.0185138660774716426720453489416",
+     "data.self_check.passed": true,
+     "data.self_check.of": 20,
+     "data.self_check.tolerance": 1e-06
+    },
+    "absent": [
+     "data.self_check.compared"
+    ]
+   }
+  },
+  {
+   "name": "the fallback: an infinite sum, computed and checked (test values at exact decimals)",
+   "site": "exact-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "harmonic-oscillator-vibrational-heat-capacity",
+    "inputs": {
+     "T": "300",
+     "Theta_v": "2000"
+    },
+    "digits": 12
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "computed, not proven",
+     "data.self_check.passed": true
+    },
+    "contains": {
+     "data.value": [
+      "7.8290725"
+     ],
+     "data.not_proven_because": [
+      "an infinite sum"
+     ]
+    }
+   }
+  },
+  {
+   "name": "the fallback: an infinite sum, computed and checked (test values at float64 inputs)",
+   "site": "float-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "harmonic-oscillator-vibrational-heat-capacity",
+    "inputs": {
+     "T": "300",
+     "Theta_v": "2000"
+    },
+    "digits": 12
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "computed, not proven",
+     "data.self_check.passed": true
+    },
+    "contains": {
+     "data.value": [
+      "7.8290725"
+     ],
+     "data.not_proven_because": [
+      "an infinite sum"
+     ]
+    }
+   }
+  },
+  {
+   "name": "evaluate: an elementary closed form against the record's test values (test values at exact decimals)",
+   "site": "exact-inputs",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "kepler",
+    "inputs": {
+     "a": "1.496e11",
+     "M": "1.989e30",
+     "m": "5.972e24"
+    },
+    "digits": 12
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.self_check.passed": true,
+     "data.self_check.points": 5,
+     "data.self_check.of": 20,
+     "data.self_check.complete": true,
+     "data.digits": 12
+    },
+    "approx": {
+     "data.value_float": [
+      31554140.376779284,
+      1e-13
+     ]
+    }
+   }
+  },
+  {
+   "name": "evaluate: an elementary closed form against the record's test values (test values at float64 inputs)",
+   "site": "float-inputs",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "kepler",
+    "inputs": {
+     "a": "1.496e11",
+     "M": "1.989e30",
+     "m": "5.972e24"
+    },
+    "digits": 12
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.self_check.passed": true,
+     "data.self_check.points": 5,
+     "data.self_check.of": 20,
+     "data.self_check.complete": true,
+     "data.digits": 12
+    },
+    "approx": {
+     "data.value_float": [
+      31554140.376779284,
+      1e-13
+     ]
+    }
+   }
+  },
+  {
+   "name": "evaluate: a value beyond double-precision range against the record's test values (test values at exact decimals)",
+   "site": "exact-inputs",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "kepler",
+    "inputs": {
+     "a": "1e308",
+     "M": "1.989e30",
+     "m": "5.972e24"
+    },
+    "digits": 20
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.self_check.passed": true,
+     "data.digits": 20
+    },
+    "contains": {
+     "data.value": [
+      "5.45329463810406558",
+      "e+452"
+     ]
+    },
+    "absent": [
+     "data.value_float"
+    ]
+   }
+  },
+  {
+   "name": "evaluate: a value beyond double-precision range against the record's test values (test values at float64 inputs)",
+   "site": "float-inputs",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "kepler",
+    "inputs": {
+     "a": "1e308",
+     "M": "1.989e30",
+     "m": "5.972e24"
+    },
+    "digits": 20
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.self_check.passed": true,
+     "data.digits": 20
+    },
+    "contains": {
+     "data.value": [
+      "5.45329463810406558",
+      "e+452"
+     ]
+    },
+    "absent": [
+     "data.value_float"
+    ]
+   }
+  },
+  {
+   "name": "get a formula: what its test values and its Python code are worth (test values at exact decimals)",
+   "site": "exact-inputs",
+   "action": "get_formula",
+   "args": {
+    "id": "berg-sorensen-trap-power-spectrum"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.exact_definition.pure.test_values.count": 20,
+     "data.exact_definition.pure.test_values.inputs_are": "each input is the exact decimal shown",
+     "data.exact_definition.pure.test_values.sample.1.certainty": "proven",
+     "data.exact_definition.pure.test_values.sample.1.digits": 30,
+     "data.exact_definition.pure.python_digits": 7,
+     "data.exact_definition.pure.python_note": "This code gives 7 digits here; the test values give more."
+    }
+   }
+  },
+  {
+   "name": "get a formula: what its test values and its Python code are worth (test values at float64 inputs)",
+   "site": "float-inputs",
+   "action": "get_formula",
+   "args": {
+    "id": "berg-sorensen-trap-power-spectrum"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.exact_definition.pure.test_values.count": 20
+    },
+    "absent": [
+     "data.exact_definition.pure.test_values.inputs_are",
+     "data.exact_definition.pure.python_digits",
+     "data.exact_definition.pure.python_note"
+    ]
+   }
+  },
+  {
+   "name": "get a formula: Python code that gives every digit stated needs no note (test values at exact decimals)",
+   "site": "exact-inputs",
+   "action": "get_formula",
+   "args": {
+    "id": "kepler"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.exact_definition.pure.python_digits": 30
+    },
+    "absent": [
+     "data.exact_definition.pure.python_note"
+    ]
+   }
+  },
+  {
+   "name": "get a formula: Python code that gives every digit stated needs no note (test values at float64 inputs)",
+   "site": "float-inputs",
+   "action": "get_formula",
+   "args": {
+    "id": "kepler"
+   },
+   "expect": {
+    "ok": true,
+    "absent": [
+     "data.exact_definition.pure.python_digits"
     ]
    }
   }

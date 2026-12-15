@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { cases, checkCase } from "../../js/test/conformance-check.ts";
-import { fakeSite, ROOT } from "../../js/test/helpers.ts";
+import { fakeSite, ROOT, type Shape } from "../../js/test/helpers.ts";
 import { HOSTED_WIDE, Library } from "../../js/src/actions.ts";
 import { ArbBackend, buildArb, NotProvable, Prover } from "../../js/src/arb.ts";
 import { FLOAT_FUNCTIONS, MPMATH_ONLY, parse } from "../../js/src/evaluate.ts";
@@ -18,8 +18,8 @@ const module = skip ? undefined : new WebAssembly.Module(readFileSync(FILE));
 /** The proving calculator as the Worker starts it: warmed up, then held to the hosted allowance. */
 const prover = (fuel = HOSTED_FUEL) => { const p = new Prover(module!, { fuel }); p.warmUp(parse); return p; };
 /** The library with the hosted connector's settings, and any records planted beside the fixture site's. */
-function hosted(options: { fuel?: number; asWritten?: boolean; records?: any[] } = {}) {
-  const site = fakeSite({ asWritten: options.asWritten });
+function hosted(options: { fuel?: number; asWritten?: boolean; shape?: Shape; records?: any[] } = {}) {
+  const site = fakeSite({ asWritten: options.asWritten, shape: options.shape });
   for (const r of options.records ?? []) site.overrides.set(`formulas/${r.id}.json`, JSON.stringify(r));
   return new Library({ fetch: site.fetch, evalTimeLimitMs: 2000, evalMaxSteps: 5000, ...HOSTED_WIDE, prover: prover(options.fuel) });
 }
@@ -32,10 +32,11 @@ const Wide = Decimal.clone({ precision: 90, minE: -9e15, maxE: 9e15 });
 
 if (!skip) {
   const lib = hosted(), asWritten = hosted({ asWritten: true });
+  const shapes: Record<string, Library> = { "exact-inputs": hosted({ shape: "exact-inputs" }), "float-inputs": hosted({ shape: "float-inputs" }) };
   for (const c of cases) {
     if (c.needs === "no-arb" || c.computed_only || c.action !== "evaluate_formula") continue;
     test(`hosted conformance: ${c.name}`, async () => {
-      const result: any = await (c.site === "exact-as-written" ? asWritten : lib).run(c.action, c.args);
+      const result: any = await (c.site === "exact-as-written" ? asWritten : shapes[c.site] ?? lib).run(c.action, c.args);
       let exp = c.expect_hosted ?? c.expect;
       if (!c.needs && exp.paths?.["data.certainty"] === "computed, not proven") {       // a proof is given where a computed answer would do
         const { "data.certainty": _certainty, ...paths } = exp.paths;
@@ -239,4 +240,32 @@ test("no .wasm file is in the npm packages' lists of files, and the JavaScript p
 test("a refusal after a proof that could not be had says why there was no proof", { skip }, async () => {
   const r: any = await hosted().run("evaluate_formula", { id: "debye-heat-capacity", inputs: { T: 300, Theta: 400 } });
   assert.ok(!r.ok && r.error.code === "timeout" && /an integral/.test(r.error.details.not_proven_because), JSON.stringify(r));
+});
+
+// ---- test values of version 2: exact decimal inputs, each value with the digits known and how ----
+const E_01 = "1.10517091807564762481170782649";                        // exp(0.1), 0.1 being one tenth
+const PROVEN_ROW = { at: { x: "0.1" }, value: E_01, digits: 30, certainty: "proven", lower: "1.105170918075647624811707826490246668", upper: "1.105170918075647624811707826490246669" };
+const exactRecord = (id: string, row: any, version: number | undefined = 2) => ({ id, title: id, pure: { exact_definition: { python: { target: "def f(x):\n    return mp.exp(x)" }, symbols: { x: {} },
+  test_values: [row], ...(version ? { test_values_version: version } : {}) } } });
+
+test("exact inputs are read as decimals, and the record's enclosure must meet the engine's", { skip }, async () => {
+  const records = [exactRecord("meets", PROVEN_ROW), { ...exactRecord("no-version", PROVEN_ROW, 0) },
+    exactRecord("gap", { ...PROVEN_ROW, lower: "1.10517091807564762481170783", upper: "1.10517091807564762481170784" }),
+    exactRecord("float-value", { ...PROVEN_ROW, value: "1.10517091807564763094663882346", lower: "1.105170918075647630946638823460", upper: "1.105170918075647630946638823461" }),
+    { ...exactRecord("old-shape", { at: { x: "0.1" }, value: "1.10517091807564763094663882346" }, 0) },
+    exactRecord("eight-digits", { at: { x: "0.1" }, value: "1.1051709", digits: 8, certainty: "computed" })];
+  const lib = hosted({ records });
+  const run = (id: string): Promise<any> => lib.run("evaluate_formula", { id, inputs: { x: "2" }, proven: true }) as Promise<any>;
+  for (const id of ["meets", "no-version"]) {
+    const r = await run(id);
+    assert.ok(r.ok && /they meet/.test(r.data.self_check.compared) && r.data.self_check.max_relative_difference < 1e-29 && !r.data.warnings.length, JSON.stringify(r));
+  }
+  for (const id of ["gap", "float-value"]) {
+    const r = await run(id);
+    assert.ok(!r.ok && r.error.code === "refused" && /disagree/.test(r.error.message), `${id}: ${JSON.stringify(r)}`);
+  }
+  const old = await run("old-shape");
+  assert.ok(old.ok && old.data.self_check.tolerance === 1e-6 && old.data.self_check.max_relative_difference < 1e-28, JSON.stringify(old));
+  const short = await run("eight-digits");
+  assert.ok(short.ok && short.data.self_check.passed === true && !("record_values_agree_to_digits" in short.data.self_check), JSON.stringify(short));
 });

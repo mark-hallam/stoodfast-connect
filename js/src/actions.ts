@@ -41,12 +41,33 @@ function referenceKind(text: unknown): "ok" | "out of range" | "unreadable" {
   return Math.abs(v) < MIN_NORMAL ? "out of range" : "ok";
 }
 
-/** A record's test point: a number of at most 17 significant digits is the float64 value it was printed from; a longer one is an exact decimal. */
-function readTestPoint(value: unknown, be: ArbBackend): Ball {
+/**
+ * True when the test values of a pure form belong to the exact decimals printed as their inputs (test_values_version 2:
+ * each row also states how many digits are known, and how). Without it they belong to the float64 numbers nearest to
+ * the inputs printed, as every file had it before.
+ */
+function exactPoints(part: Dict): boolean {
+  return part.test_values_version === 2
+    || (Array.isArray(part.test_values) && part.test_values.some((t: unknown) => !!t && typeof t === "object" && "certainty" in (t as Dict)));
+}
+
+/** The relative difference a right answer can show against a row that states `digits` digits; 0 when it states none. */
+function rowTolerance(row: Dict): number {
+  return Number.isInteger(row.digits) && row.digits >= 1 && row.digits <= 300 ? 10 ** -(row.digits - 1) : 0;
+}
+
+const EXACT_INPUTS = "each input is the exact decimal shown";
+const ENCLOSURES_MEET = "each value's enclosure against the record's own proven enclosure: they meet";
+
+/**
+ * A record's test point. `exact`: the decimal printed, at any length. Otherwise a number of at most 17 significant digits
+ * is the float64 value it was printed from, and a longer one is an exact decimal.
+ */
+function readTestPoint(value: unknown, be: ArbBackend, exact: boolean): Ball {
   const text = String(value).trim(), kind = referenceKind(text);
   if (kind === "unreadable") throw invalid("a test point is not a decimal number");
   const significant = text.split(/[eE]/)[0].replace(/[+\-.]/g, "").replace(/^0+/, "").length;
-  return significant <= 17 && kind === "ok" ? be.fromFloat(Number(text)) : be.fromText(text);
+  return !exact && significant <= 17 && kind === "ok" ? be.fromFloat(Number(text)) : be.fromText(text);
 }
 
 const MPMATH_HINT = "use the Python package with its calculators (pip install 'stoodfast[mpmath,arb]'; stoodfast eval <id> name=value): it computes at any size and precision, with proven digits where the form allows";
@@ -558,7 +579,9 @@ export class Library {
       for (const f of wanted) if (p[f]) forms[f] = p[f];
       const tests: unknown[] = p.test_values ?? [];
       return { fingerprint: p.fingerprint ?? null, forms, symbols: p.symbols ?? null, constants: p.constants ?? null,
-        functions: p.functions ?? null, test_values: { count: tests.length, sample: tests.slice(0, 3) } };
+        functions: p.functions ?? null, test_values: { count: tests.length, sample: tests.slice(0, 3), ...(exactPoints(p) ? { inputs_are: EXACT_INPUTS } : {}) },
+        ...(wanted.includes("python") && Number.isInteger(p.python_digits) ? { python_digits: p.python_digits,
+          ...(p.python_digits < 30 ? { python_note: `This code gives ${p.python_digits} digits here; the test values give more.` } : {}) } : {}) };
     };
     const exact: Dict = record.exact_definition ?? {};
     const mef = record.most_exact_formula;
@@ -1000,6 +1023,7 @@ export class Library {
     const [mode, unknown, solveFrom] = ways[key]!;
     const plan = plans[key];
     const part = plan.part;
+    const exact = exactPoints(part);                                  // its test values belong to the exact decimals printed
     const deadline = new Deadline(this.evalTimeLimitMs, this.evalMaxSteps);
     type Outcome = {
       text: string; float: number | null; digits: number; backend: string; note: string; check: Dict; warnings: string[];
@@ -1153,6 +1177,7 @@ export class Library {
         const toDigits = Math.min(digits, 24) + 2;
         const from = be.bits <= 200 ? be.bits : 0;                      // at the value's own precision the form is ready to run again
         let worst = 0, done = 0, skipped = 0, cut = false;
+        let enclosed = 0, gap = false;                                 // rows with a proven enclosure of their own; one that does not meet ours
         let dearest = tools.spent();                                    // what the value itself cost, then the dearest point so far
         for (const i of picks) {
           // Once a point has been checked, another is begun only while half of the allowance covers it, and may not cost
@@ -1163,12 +1188,17 @@ export class Library {
             const check = () => tools.prove((b) => {
               const ready = formsAt(b);
               const env: Record<string, Ball> = { ...ready.consts };
-              for (const [k, v] of Object.entries(tests[i].at)) env[k] = readTestPoint(v, b);
+              for (const [k, v] of Object.entries(tests[i].at)) env[k] = readTestPoint(v, b, exact);
               fill(ready, env);
               return { value: ready.target(env) };
             }, toDigits, from);
             const [there, at] = done ? tools.within(Math.max(4 * dearest, prover.fuel / 8), check) : check();
-            worst = Math.max(worst, there.relDiff(at.value, there.fromText(String(tests[i].value))));
+            const row = tests[i], diff = there.relDiff(at.value, there.fromText(String(row.value)));
+            if (typeof row.lower === "string" && typeof row.upper === "string") {
+              gap = there.apart(at.value, row.lower, row.upper);
+              enclosed++;
+            } else gap = !(diff <= Math.max(PROVEN_CHECK_LIMIT, rowTolerance(row)));
+            worst = Math.max(worst, diff);
             done++;
           } catch (e) {
             if (e instanceof NotProvable && !e.outOfWork) { skipped++; continue; }
@@ -1177,15 +1207,17 @@ export class Library {
             throw e;
           }
           dearest = Math.max(dearest, tools.spent() - before);
-          if (worst > PROVEN_CHECK_LIMIT) break;
+          if (gap) break;
         }
         const shown = Number(worst.toPrecision(3));
-        if (done && worst > PROVEN_CHECK_LIMIT) {
+        // Two proven enclosures of one value meet; a record's value with no enclosure is held to the limit.
+        const how = enclosed && enclosed === done ? { compared: ENCLOSURES_MEET } : { tolerance: PROVEN_CHECK_LIMIT };
+        if (gap) {
           throw refused(`${id}: the proven value of the form and the record's own test values disagree (largest relative difference ${shown}): either the record's test values are wrong or this evaluator reads the form differently from the record, so no value is returned`,
-            "report this to Stoodfast", { self_check: { passed: false, points: done, of: n, max_relative_difference: shown, tolerance: PROVEN_CHECK_LIMIT } });
+            "report this to Stoodfast", { self_check: { passed: false, points: done, of: n, max_relative_difference: shown, ...how } });
         }
         if (!done) throw new NotProvable("no proven value could be had at the record's test points", cut);
-        check = { passed: true, points: done, of: n, max_relative_difference: shown, tolerance: PROVEN_CHECK_LIMIT, against: "proven values at the record's test points" };
+        check = { passed: true, points: done, of: n, max_relative_difference: shown, ...how, against: "proven values at the record's test points" };
         if (skipped || unreadable || cut) {
           const missed = picks.length - done - skipped;
           Object.assign(check, { complete: false, not_checked: skipped + missed, note: [
@@ -1193,7 +1225,7 @@ export class Library {
             missed ? `${missed} of the ${picks.length} chosen test points were left out to stay within the processor time this server allows` : "",
             unreadable ? `${unreadable} test values could not be read` : ""].filter(Boolean).join("; ") });
         } else check.complete = true;
-        if (worst > 10 ** -Math.min(digits + 4, 24)) {
+        if (!exact && worst > 10 ** -Math.min(digits + 4, 24)) {
           check.record_values_agree_to_digits = Math.max(0, Math.floor(-Math.log10(worst)));
           warnings.push(`the record's printed test values agree with the proven values to about ${check.record_values_agree_to_digits} digits (largest relative difference ${shown}); the value here is proven and does not rest on them`);
         }
@@ -1307,6 +1339,8 @@ export class Library {
     if (meaningful < 6) throw lostPrecision(id, meaningful, value === 0);
 
     const check = this.selfCheck(part, plan.target.args, runTarget, fillInputs, constValues, deadline, guard);
+    const beyond: number = check.beyond_stated ?? 0;                 // the largest difference at a row that states enough digits to show it
+    delete check.beyond_stated;
     let shownDigits = Math.min(digits, 15, meaningful);
     if (meaningful <= 12) {                                          // a digit or two fewer is said by `digits`; more than that is said in words
       warnings.push(`about ${meaningful} digits are meaningful in double precision at these inputs (the result is sensitive to the last digits of the inputs or of the steps on the way); the Python package with mpmath gives more`);
@@ -1345,8 +1379,7 @@ export class Library {
     if (check.passed === null) warnings.push("this record carries no test values, so the result is not self-checked");
     // Never more digits than the evaluator has shown it can reach on this form's own test values (an integral, a
     // series or a root is found to a tolerance, which the stability runs cannot see).
-    const reached = typeof check.max_relative_difference === "number" && check.max_relative_difference > 0 && check.passed === true && !check.reduced_to_digits
-      ? Math.floor(-Math.log10(check.max_relative_difference)) : 15;
+    const reached = beyond > 0 && check.passed === true && !check.reduced_to_digits ? Math.floor(-Math.log10(beyond)) : 15;
     if (reached < shownDigits) {
       shownDigits = reached;
       warnings.push(`this evaluator reproduces the record's test values to about ${reached} digits, so the value is shown to ${reached}`);
@@ -1400,12 +1433,12 @@ export class Library {
           }
         }
         const user: Record<string, Wide> = {};
-        if (point) {                                                 // a test point of the record: float64 values in their shortest form
+        if (point) {                                                 // a test point of the record: exact decimals, or float64 values in their shortest form
           for (const [n, v] of Object.entries(point)) {
             const text = String(v).trim(), kind = referenceKind(text);
             if (kind === "unreadable") throw invalid("test point is not a decimal number");
             const significant = text.split(/[eE]/)[0].replace(/[+\-.]/g, "").replace(/^0+/, "").length;
-            user[n] = significant <= 17 && kind === "ok" ? new ctx(exactDecimal(Number(text))) : new ctx(text);
+            user[n] = !exact && significant <= 17 && kind === "ok" ? new ctx(exactDecimal(Number(text))) : new ctx(text);
           }
         } else {
           for (const [n, v] of Object.entries(inputs)) if (!plan.consts.includes(n)) user[n] = readWide(n, v, ctx, exactDecimal, limits.input_value_chars);
@@ -1456,7 +1489,7 @@ export class Library {
       for (const [n, v] of Object.entries(second.env)) { numeric[n] = v.toNumber(); written[n] = showWide(v, 8); }
       this.rangeWarnings(plan, numeric, record, key, warnings, written);
 
-      // The record's own test values, in the same arithmetic (inputs read as the float64 values they are printed from).
+      // The record's own test values, in the same arithmetic (inputs read as what they are: see exactPoints).
       const tests: Dict[] = (Array.isArray(part.test_values) ? part.test_values : []).filter((t: unknown) => !!t && typeof t === "object" && !!(t as Dict).at && typeof (t as Dict).at === "object");
       let check: Dict;
       if (!tests.length) {
@@ -1467,7 +1500,7 @@ export class Library {
         const picks = [...new Set((checkPoints >= 5 ? [0, Math.floor(m / 4), Math.floor(m / 2), Math.floor(3 * m / 4), m - 1]
           : checkPoints >= 3 ? [0, Math.floor(m / 2), m - 1] : checkPoints === 2 ? [0, m - 1] : [Math.floor(m / 2)]))].sort((x, y) => x - y);
         const tolerance = 1e-12;
-        let worst = 0, done = 0, notChecked = 0;
+        let worst = 0, done = 0, notChecked = 0, missed = false;
         for (const i of picks) {
           try {
             const got = at(Math.min(30, low), tests[i].at).value;
@@ -1475,7 +1508,9 @@ export class Library {
             if (referenceKind(text) === "unreadable") { notChecked++; continue; }
             const want = new (context(40))(text);
             const scale = Decimal.max(got.abs(), want.abs());
-            worst = Math.max(worst, scale.isZero() ? 0 : got.minus(want).abs().div(scale).toNumber());
+            const diff = scale.isZero() ? 0 : got.minus(want).abs().div(scale).toNumber();
+            worst = Math.max(worst, diff);
+            if (diff > Math.max(tolerance, rowTolerance(tests[i]))) missed = true;       // a row that states 12 digits cannot fault the 13th
             done++;
           } catch (e) {
             if (e instanceof StoodfastError && e.code === "timeout") throw e;
@@ -1485,7 +1520,7 @@ export class Library {
         if (!done) {
           throw refused(`${id} could not be checked against its test values in decimal arithmetic, so no value is returned`, MPMATH_HINT);
         }
-        if (worst > tolerance) {
+        if (missed) {
           throw refused(`the decimal evaluator did not reproduce the test values on record for ${id} (largest relative difference ${Number(worst.toPrecision(3))}); no value is returned`,
             MPMATH_HINT, { self_check: { passed: false, points: done, of: m, max_relative_difference: Number(worst.toPrecision(3)), tolerance } });
         }
@@ -1692,7 +1727,7 @@ export class Library {
     const tolerance = 1e-9;
     // Every chosen point must be reached: the worst difference over all of them decides, and a
     // check cut short by the time limit proves nothing, however well the points reached agreed.
-    let worst = 0, done = 0, notChecked = 0, outOfTime = false;
+    let worst = 0, done = 0, notChecked = 0, outOfTime = false, missed = false, beyond = 0;
     for (const i of picks) {
       const t = tests[i];
       try {
@@ -1707,6 +1742,9 @@ export class Library {
         const scale = Math.max(Math.abs(got), Math.abs(want));
         const diff = scale === 0 ? 0 : Math.abs(got - want) / scale;
         worst = Number.isNaN(diff) ? Infinity : Math.max(worst, diff);
+        const stated = rowTolerance(t);                              // a row that states 12 digits cannot fault the 13th
+        if (!(diff <= stated)) beyond = worst;
+        if (!(diff <= Math.max(tolerance, stated))) missed = true;
         done++;
       } catch (e) {
         if (e instanceof StoodfastError && e.code === "timeout") { outOfTime = true; break; }
@@ -1726,7 +1764,9 @@ export class Library {
       return { passed: null, points: done, of: n, reason: "timeout", note: `only ${done} of ${picks.length} chosen test points could be checked in the time allowed` };
     }
     if (!done) return { passed: null, points: 0, of: n, ...partial, reason: outside || notChecked ? "out of range" : "unusable", note: partial.note || "the record's test values could not be read" };
-    return { passed: worst <= tolerance, points: done, of: n, max_relative_difference: shown, tolerance, ...(complete ? { complete: true } : partial) };
+    // beyond_stated is for the caller (viaDouble), which takes it out again
+    return { passed: !missed, points: done, of: n, max_relative_difference: shown, tolerance, ...(complete ? { complete: true } : partial),
+      beyond_stated: missed ? shown : Number(beyond.toPrecision(3)) };
   }
 
   // ---- one entry point for every adapter --------------------------------

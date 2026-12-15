@@ -1,0 +1,779 @@
+{
+ "id": "colebrook-friction-factor",
+ "title": "Colebrook–White friction factor for turbulent pipe flow",
+ "computes": "the Darcy friction factor of fully developed turbulent flow in a round pipe from the Reynolds number and the relative roughness, as the root of the implicit Colebrook–White equation 1/sqrt(f) = -2 log10(r/3.7 + 2.51/(Re sqrt(f)))",
+ "plain": "",
+ "fields": [
+  "fluids",
+  "engineering"
+ ],
+ "exact_definition": {
+  "text": "f = 1/root(x + 2*log(r/3.7 + 2.51*x/Re)/log(10), x, 7)^2",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/colebrook-friction-factor.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Swamee–Jain 1976 (explicit)",
+  "expression": "0.25/log(r/3.7 + 5.74/Re**0.9, 10)**2",
+  "source": "P. K. Swamee and A. K. Jain, J. Hydraulics Div. ASCE 102(HY5), 657 (1976)",
+  "note": "audited by proof: see audited_everyday_formulas"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Fluids/Correlations.lean",
+    "theorems": [
+     "Stoodfast.Fields.Fluids.Correlations.colebrook_existsUnique",
+     "Stoodfast.Fields.Fluids.Correlations.colebrook_rough"
+    ],
+    "kind": "limits",
+    "proved": "Empirical correlation, so only well-posedness and a limit: for Re > 0 and 0 < r < 3.7 the Colebrook equation has exactly one positive root x = 1/sqrt(f); fully rough limit f -> 1/(2 ln(3.7/r)/ln 10)^2 as Re -> oo.",
+    "assumed": "The Colebrook-White correlation as stated (not derived from any model).",
+    "not_proved": "The smooth-wall Lambert-W limit; any physical validity of the correlation."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "smooth-pipe law",
+   "what": "1/sqrt(f) = 2 log10(Re sqrt(f)) - 0.8 from mixing-length theory, fitted to Nikuradse's smooth-pipe data",
+   "source": "L. Prandtl and Th. von Karman, early 1930s; exact citation to trace"
+  },
+  {
+   "stage": "rough-pipe law",
+   "what": "Sand-grain experiments give the fully rough law 1/sqrt(f) = 2 log10(3.7 D/eps)",
+   "source": "J. Nikuradse, VDI-Forschungsheft 361 (1933)"
+  },
+  {
+   "stage": "transition experiments",
+   "what": "Experiments with non-uniform (commercial-type) roughness show a gradual transition, unlike Nikuradse's sand",
+   "source": "C. F. Colebrook and C. M. White, Proc. R. Soc. Lond. A 161, 367 (1937)"
+  },
+  {
+   "stage": "the interpolation formula",
+   "what": "A single implicit equation that joins the smooth and rough laws (constants 2.51 and 3.7; some texts use 3.71)",
+   "source": "C. F. Colebrook, J. Inst. Civil Eng. 11(4), 133 (1939)"
+  },
+  {
+   "stage": "chart",
+   "what": "The Moody diagram plots the Colebrook equation for engineering use",
+   "source": "L. F. Moody, Trans. ASME 66, 671 (1944)"
+  },
+  {
+   "stage": "exact explicit solution",
+   "what": "The Colebrook equation solved exactly with the Lambert W function",
+   "source": "G. Keady, J. Hydraul. Eng. 124(1), 96 (1998); later work by A. A. More (2006), citation to trace"
+  },
+  {
+   "stage": "explicit approximations",
+   "what": "Swamee–Jain, Haaland, Churchill and others replace the iteration with a closed form, accurate to about 1-2% over the Moody range",
+   "source": "Swamee and Jain (1976); Haaland (1983)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "minor issues",
+  "reference": "C. F. Colebrook, “Turbulent Flow in Pipes, with Particular Reference to the Transition Region between the Smooth and Rough Pipe Laws,” Journal of the Institution of Civil Engineers 11 (1939), 133–156."
+ },
+ "published_values": [
+  {
+   "at": {
+    "Re": 100000000,
+    "r": 0.01
+   },
+   "value": 0.0379,
+   "tolerance": 0.01,
+   "source": "Moody (1944) chart, fully rough zone at eps/D = 0.01: f about 0.038 (chart reading, about two digits). Exact digits from a published table: to trace"
+  },
+  {
+   "at": {
+    "Re": 100000,
+    "r": 1e-06
+   },
+   "value": 0.018,
+   "tolerance": 0.01,
+   "source": "Moody (1944) chart, smooth-pipe curve at Re = 1e5: f about 0.018 (chart reading). Exact digits from a published table: to trace"
+  }
+ ],
+ "defined_for": "the Darcy friction factor of fully developed turbulent flow in a round pipe from the Reynolds number and the relative roughness, as the root of the implicit Colebrook–White equation 1/sqrt(f) = -2 log10(r/3.7 + 2.51/(Re sqrt(f)))",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "regime boundary",
+   "direction": "in",
+   "to": "annular-poiseuille-flow",
+   "to_title": "Laminar flow through a concentric annulus",
+   "kind": "formula",
+   "note": "the laminar exact result, used at low Reynolds number; Colebrook covers turbulent flow"
+  },
+  {
+   "type": "same field",
+   "direction": "in",
+   "to": "blasius-boundary-layer-friction",
+   "to_title": "Blasius laminar skin friction on a flat plate",
+   "kind": "formula",
+   "note": "the turbulent pipe-flow counterpart of a wall-friction law; Blasius also gave the turbulent pipe correlation f = 0.316/Re^(1/4)"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "borda-carnot-expansion-loss",
+   "to_title": "Borda-Carnot expansion head loss",
+   "kind": "formula",
+   "note": "Pipe friction (major) head loss paired with Borda-Carnot minor loss in duct and pipe network calculations."
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "circular-pipe-normal-depth-manning",
+   "to_title": "Normal depth in a part-full circular pipe",
+   "kind": "formula",
+   "note": "the friction-factor (Darcy-Weisbach) alternative to Manning's n for pipe resistance"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "compressible-isothermal-pipe-flow",
+   "to_title": "Gas flow rate through a long pipe at constant temperature",
+   "kind": "formula",
+   "note": "supplies f. With f taken from Colebrook at the pipe's Reynolds number, the flow rate becomes implicit"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "dittus-boelter-nusselt-number",
+   "to_title": "Nusselt number for turbulent flow in a smooth heated pipe",
+   "kind": "formula",
+   "note": "The prefactor 0.023 matches f/2 for the smooth-pipe Fanning power f = 0.046*Re**(-0.2) inside the Colburn analogy, which uses Pr**(1/3). Colebrook's implicit friction factor is not an input of this explicit fit."
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "fanno-flow-choking-length",
+   "to_title": "Fanno flow choking length",
+   "kind": "formula",
+   "note": "the Colebrook equation gives the Darcy factor f_D for the duct; the Fanning factor here is f = f_D/4"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "gnielinski-pipe-nusselt-number",
+   "to_title": "Gnielinski pipe Nusselt number",
+   "kind": "formula",
+   "note": "Provides the Darcy friction factor f for smooth or rough pipes."
+  },
+  {
+   "type": "approximation of",
+   "direction": "in",
+   "to": "haaland-friction-factor",
+   "to_title": "Haaland equation for the Darcy friction factor",
+   "kind": "formula",
+   "note": "The same Darcy friction factor. Haaland replaces the Colebrook root by one logarithm; 1.8*1.11 = 1.998, so the fully rough end sits close to the von Karman rough-pipe law."
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "lockhart-martinelli-two-phase-multiplier",
+   "to_title": "Lockhart-Martinelli two-phase frictional pressure-drop multiplier",
+   "kind": "formula",
+   "note": "the single-phase liquid-alone and gas-alone friction gradients that define X come from a friction factor law"
+  },
+  {
+   "type": "used by",
+   "direction": "in",
+   "to": "log-law-of-the-wall",
+   "to_title": "Logarithmic law of the wall",
+   "kind": "formula",
+   "note": "The smooth-pipe branch of the Colebrook friction law is the integral of this profile across the pipe."
+  },
+  {
+   "type": "contrast",
+   "direction": "in",
+   "to": "rectangular-duct-poiseuille-flow",
+   "to_title": "Laminar flow rate in a rectangular duct",
+   "kind": "formula",
+   "note": "laminar f*Re is exact here; Colebrook covers the turbulent regime"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "spalding-law-of-the-wall",
+   "to_title": "Spalding single-formula law of the wall",
+   "kind": "formula",
+   "note": "the Colebrook pipe-friction law rests on the same logarithmic law of the wall"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "sphere-terminal-velocity-schiller-naumann",
+   "to_title": "Sphere terminal velocity beyond Stokes",
+   "kind": "formula",
+   "note": "an implicit empirical drag or friction law solved by root finding"
+  },
+  {
+   "type": "used with",
+   "direction": "in",
+   "to": "water-hammer-wave-speed",
+   "to_title": "Water hammer: wave speed and Joukowsky surge",
+   "kind": "formula",
+   "note": "friction damps the surge in method-of-characteristics transient analysis"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "womersley-pulsatile-flow",
+   "to_title": "Oscillatory flow rate in a rigid tube (Womersley)",
+   "kind": "formula",
+   "note": "both give pipe flow against pressure drop; Colebrook is for steady turbulent flow, Womersley for oscillatory laminar flow"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/colebrook-friction-factor.html",
+ "json": "https://stoodfast.com/formulas/colebrook-friction-factor.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:f15f3e2bbe32ef1c557c5e98e51ee961aa186198f3daa2d8a4a9a7476a3432bb",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "1/root(_b1 + 2*log(2.51*_b1/Re + r/3.7)/log(10), _b1, 7)^2"
+   },
+   "latex": {
+    "target": "\\frac{1}{{\\operatorname{root}_{u_{1} \\approx 7}\\left[u_{1} + \\frac{2 \\ln\\left(\\frac{2.51 u_{1}}{\\mathrm{Re}} + \\frac{r}{3.7}\\right)}{\\ln\\left(10\\right)} = 0\\right]}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>f</mi><mo>=</mo><mfrac><mn>1</mn><msup><mrow><mi mathvariant=\"normal\">root</mi><mrow><mo>(</mo><mrow><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mrow><mfrac><mrow><mn>2.51</mn><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow><mrow><mi>Re</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>r</mi></mrow><mrow><mn>3.7</mn></mrow></mfrac></mrow></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mn>10</mn></mrow><mo>)</mo></mrow></mrow></mrow></mfrac></mrow><mo>,</mo><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mn>7</mn></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(Re, r):\n    return mp.power(mp.findroot(lambda _b1: (_b1 + (mp.mpf(2) * mp.power(mp.log(mp.mpf(10)), mp.mpf(-1)) * mp.log(((mp.mpf(251)/100 * _b1 * mp.power(Re, mp.mpf(-1))) + (r * mp.power(mp.mpf(37)/10, mp.mpf(-1))))))), mp.mpf(7)), mp.mpf(-2))\n"
+   },
+   "symbols": {
+    "Re": {
+     "unit": "1",
+     "meaning": "Reynolds number rho*V*D/mu, based on pipe diameter (turbulent range)",
+     "range": [
+      4000,
+      100000000
+     ]
+    },
+    "r": {
+     "unit": "1",
+     "meaning": "relative roughness eps/D (equivalent sand-grain roughness over pipe diameter)",
+     "range": [
+      1e-06,
+      0.05
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "log": "log(x): the natural logarithm",
+    "root": "root(f, x, x0): the root x of f = 0 nearest x0, found by Newton's method from x0"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "Re": "4000.0",
+      "r": "1e-06"
+     },
+     "value": "0.0399080294461706632960555343198"
+    },
+    {
+     "at": {
+      "Re": "6816.014695353089",
+      "r": "3.684031498640386e-05"
+     },
+     "value": "0.0343090195865516498667256242334"
+    },
+    {
+     "at": {
+      "Re": "11614.514081817315",
+      "r": "0.0013572088082974532"
+     },
+     "value": "0.0318437945971953544073213088301"
+    },
+    {
+     "at": {
+      "Re": "19791.174665263086",
+      "r": "0.05"
+     },
+     "value": "0.0727019444875849210092538789586"
+    },
+    {
+     "at": {
+      "Re": "33724.23433918323",
+      "r": "1e-06"
+     },
+     "value": "0.0228528442539565690866205700615"
+    },
+    {
+     "at": {
+      "Re": "57466.21921135103",
+      "r": "3.684031498640386e-05"
+     },
+     "value": "0.0204006372225605050135744093929"
+    },
+    {
+     "at": {
+      "Re": "97922.64865773763",
+      "r": "0.0013572088082974532"
+     },
+     "value": "0.0233512903662265228491813858055"
+    },
+    {
+     "at": {
+      "Re": "166860.55306475927",
+      "r": "0.05"
+     },
+     "value": "0.0716888127745424645146726816935"
+    },
+    {
+     "at": {
+      "Re": "284330.9954410357",
+      "r": "1e-06"
+     },
+     "value": "0.0146211436563669298812043953889"
+    },
+    {
+     "at": {
+      "Re": "484501.0608176178",
+      "r": "3.684031498640386e-05"
+     },
+     "value": "0.013735178251555676669508570302"
+    },
+    {
+     "at": {
+      "Re": "825591.5876117623",
+      "r": "0.0013572088082974532"
+     },
+     "value": "0.0214786814815690404291151145868"
+    },
+    {
+     "at": {
+      "Re": "1406811.0983804117",
+      "r": "0.05"
+     },
+     "value": "0.0715670808378767363417890638461"
+    },
+    {
+     "at": {
+      "Re": "2397211.2800366813",
+      "r": "1e-06"
+     },
+     "value": "0.0101154152812545150121895826298"
+    },
+    {
+     "at": {
+      "Re": "4084856.828149051",
+      "r": "3.684031498640386e-05"
+     },
+     "value": "0.0108515057662390024886726189745"
+    },
+    {
+     "at": {
+      "Re": "6960611.042269333",
+      "r": "0.0013572088082974532"
+     },
+     "value": "0.0212170522873185444656882289422"
+    },
+    {
+     "at": {
+      "Re": "11860906.788186211",
+      "r": "0.05"
+     },
+     "value": "0.0715526196405192543364665584169"
+    },
+    {
+     "at": {
+      "Re": "20211028.74212256",
+      "r": "1e-06"
+     },
+     "value": "0.00751234400165486983970991810679"
+    },
+    {
+     "at": {
+      "Re": "34439667.22862782",
+      "r": "3.684031498640386e-05"
+     },
+     "value": "0.0101155168816364068565375688489"
+    },
+    {
+     "at": {
+      "Re": "58685319.483349346",
+      "r": "0.0013572088082974532"
+     },
+     "value": "0.0211852753360304971992934405471"
+    },
+    {
+     "at": {
+      "Re": "100000000.0",
+      "r": "0.05"
+     },
+     "value": "0.0715509040910832570868678876405"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/colebrook-friction-factor.json"
+ },
+ "accuracy": {
+  "status": "exact as written",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact as written",
+  "range": "Re from 4000 to 1e+08; r from 1e-06 to 0.05",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/colebrook-friction-factor.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "audited_everyday_formulas": [
+  {
+   "claim_id": "colebrook-swamee-jain",
+   "name": "Swamee-Jain pipe friction",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "f = 0.25/[log10(r/3.7 + 5.74/Re^0.9)]^2 (equivalently 1.325/[ln(...)]^2 with 1.325 rounded), r = e/D",
+   "citation": "P. K. Swamee and A. K. Jain, 'Explicit equations for pipe-flow problems', J. Hydraulics Division ASCE 102(HY5), 657-664 (1976), doi:10.1061/JYCEAJ.0004542",
+   "range": "Re 5,000-1e8, e/D 1e-6 to 0.01",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0283,
+    "unit": "relative fraction",
+    "percent_text": "<= 2.83%",
+    "error_kind": "relative",
+    "range": "Re 5,000-1e8, e/D 1e-6 to 0.01",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.0282792959192295,
+   "worst_point": {
+    "Re": 5000.0,
+    "r": 0.01
+   },
+   "claim_quoted": "accurate to 2% (Cimbala, lecture notes); 1% is also quoted, with no checkable source",
+   "verdict": "too optimistic",
+   "json": "https://stoodfast.com/claims/colebrook-swamee-jain.json",
+   "page": "https://stoodfast.com/claims/colebrook-swamee-jain.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+  },
+  {
+   "claim_id": "colebrook-haaland",
+   "name": "Haaland pipe friction",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "1/sqrt(f) = -1.8 log10[(r/3.7)^1.11 + 6.9/Re]",
+   "citation": "S. E. Haaland, 'Simple and explicit formulas for the friction factor in turbulent pipe flow', J. Fluids Eng. 105(1), 89-90 (1983), doi:10.1115/1.3240948",
+   "range": "Re 4,000-1e8, e/D 1e-6 to 0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.01425,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.425%",
+    "error_kind": "relative",
+    "range": "Re 4,000-1e8, e/D 1e-6 to 0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.01423668561918497,
+   "worst_point": {
+    "Re": 87424.01503375999,
+    "r": 0.0002464818758652844
+   },
+   "claim_quoted": "relative error up to 1.5% (Praks and Brkic, citing Haaland 1983)",
+   "verdict": "holds",
+   "json": "https://stoodfast.com/claims/colebrook-haaland.json",
+   "page": "https://stoodfast.com/claims/colebrook-haaland.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+  },
+  {
+   "claim_id": "colebrook-chen-1979",
+   "name": "Chen's explicit friction factor formula (Chen, 1979)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "1/sqrt(f) = -2 log10[ eps/D/3.7065 - (5.0452/Re) log10( (eps/D)^1.1098/2.8257 + 5.8506/Re^0.8981 ) ]",
+   "citation": "N. H. Chen, 'An explicit equation for friction factor in pipe', Industrial and Engineering Chemistry Fundamentals 18(3), 296-297 (1979)",
+   "range": "Re 4000-1e8, eps/D 0-0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.003258,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.3258%",
+    "error_kind": "relative",
+    "range": "Re 4000-1e8, eps/D 0-0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0032555823864976923,
+   "worst_point": {
+    "Re": 76637.3636722962,
+    "r": 0.000668346282133771,
+    "lRe": 11.246840013205178,
+    "lr": -7.310704132315655
+   },
+   "claim_quoted": "max error of f 0.324% (Genic et al. 2011, measured)",
+   "verdict": "slightly too optimistic",
+   "json": "https://stoodfast.com/claims/colebrook-chen-1979.json",
+   "page": "https://stoodfast.com/claims/colebrook-chen-1979.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  },
+  {
+   "claim_id": "colebrook-romeo-royo-monzon-2002",
+   "name": "Romeo, Royo and Monzon's explicit friction factor formula (2002)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "1/sqrt(f) = -2 log10{ r/3.7065 - (5.0272/Re) log10[ r/3.827 - (4.567/Re) log10( (r/7.7918)^0.9924 + (5.3326/(208.815 + Re))^0.9345 ) ] }, r = eps/D",
+   "citation": "E. Romeo, C. Royo and A. Monzon, 'Improved explicit equations for estimation of the friction factor in rough and smooth pipes', Chemical Engineering Journal 86(3), 369-374 (2002)",
+   "range": "Re 4000-1e8, eps/D 0-0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.001463,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.1463%",
+    "error_kind": "relative",
+    "range": "Re 4000-1e8, eps/D 0-0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0014622636920234976,
+   "worst_point": {
+    "Re": 4000.0,
+    "r": 2.384185791015625e-15,
+    "lRe": 8.294049640102028,
+    "u": 4.8828125e-08
+   },
+   "claim_quoted": "max error of f 0.146% (Genic et al. 2011, measured)",
+   "verdict": "holds only to rounding",
+   "json": "https://stoodfast.com/claims/colebrook-romeo-royo-monzon-2002.json",
+   "page": "https://stoodfast.com/claims/colebrook-romeo-royo-monzon-2002.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  },
+  {
+   "claim_id": "colebrook-fang-2011",
+   "name": "Fang, Xu and Zhou's explicit friction factor formula (2011)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "f = 1.613 [ln(0.234 (eps/D)^1.1007 - 60.525/Re^1.1105 + 56.291/Re^1.0712)]^-2",
+   "citation": "X. Fang, Y. Xu and Z. Zhou, 'New correlations of single-phase friction factor for turbulent pipe flow and evaluation of existing single-phase friction factor correlations', Nuclear Engineering and Design 241(3), 897-902 (2011)",
+   "range": "Re 4000-1e8, eps/D 0-0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.004914999000000001,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.4915%",
+    "error_kind": "relative",
+    "range": "Re 4000-1e8, eps/D 0-0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.004914893111428963,
+   "worst_point": {
+    "Re": 4000.0,
+    "r": 0.05,
+    "lRe": 8.294049640102028,
+    "lr": -2.995732273553991
+   },
+   "claim_quoted": "max error of f 0.491% (Genic et al. 2011, measured)",
+   "verdict": "holds only to rounding",
+   "json": "https://stoodfast.com/claims/colebrook-fang-2011.json",
+   "page": "https://stoodfast.com/claims/colebrook-fang-2011.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  },
+  {
+   "claim_id": "colebrook-brkic-2011-a",
+   "name": "Brkic's Lambert-W based friction factor formula, the form with 2.18 beta/Re (2011)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "1/sqrt(f) = -2 log10(2.18 beta/Re + eps/D/3.71), beta = ln{ Re / [1.816 ln(1.1 Re / ln(1 + 1.1 Re))] }",
+   "citation": "D. Brkic, 'An explicit approximation of Colebrook's equation for fluid flow friction factor', Petroleum Science and Technology 29(15), 1596-1602 (2011); also D. Brkic, 'Review of explicit approximations to the Colebrook relation for flow friction', Journal of Petroleum Science and Engineering 77(1), 34-48 (2011)",
+   "range": "Re 4000-1e8, eps/D 0-0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.028564998999999997,
+    "unit": "relative fraction",
+    "percent_text": "<= 2.8565%",
+    "error_kind": "relative",
+    "range": "Re 4000-1e8, eps/D 0-0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.02856122112771012,
+   "worst_point": {
+    "Re": 4000.0,
+    "r": 0.0277786024750156,
+    "lRe": 8.294049640102028,
+    "lr": -3.583489249796262
+   },
+   "claim_quoted": "max error of f 2.856% (Genic et al. 2011, measured)",
+   "verdict": "holds only to rounding",
+   "json": "https://stoodfast.com/claims/colebrook-brkic-2011-a.json",
+   "page": "https://stoodfast.com/claims/colebrook-brkic-2011-a.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  },
+  {
+   "claim_id": "colebrook-brkic-2011-b",
+   "name": "Brkic's Lambert-W based friction factor formula, the form with 10^(-0.4343 beta) (2011)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "1/sqrt(f) = -2 log10(10^(-0.4343 beta) + eps/D/3.71), beta = ln{ Re / [1.816 ln(1.1 Re / ln(1 + 1.1 Re))] }",
+   "citation": "D. Brkic, 'An explicit approximation of Colebrook's equation for fluid flow friction factor', Petroleum Science and Technology 29(15), 1596-1602 (2011); also D. Brkic, 'Review of explicit approximations to the Colebrook relation for flow friction', Journal of Petroleum Science and Engineering 77(1), 34-48 (2011)",
+   "range": "Re 4000-1e8, eps/D 0-0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.033744999,
+    "unit": "relative fraction",
+    "percent_text": "<= 3.3745%",
+    "error_kind": "relative",
+    "range": "Re 4000-1e8, eps/D 0-0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.03374261608217051,
+   "worst_point": {
+    "Re": 4000.0,
+    "r": 0.0,
+    "lRe": 8.294049640102028,
+    "u": 0.0
+   },
+   "claim_quoted": "max error of f 3.374% (Genic et al. 2011, measured)",
+   "verdict": "holds only to rounding",
+   "json": "https://stoodfast.com/claims/colebrook-brkic-2011-b.json",
+   "page": "https://stoodfast.com/claims/colebrook-brkic-2011-b.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  },
+  {
+   "claim_id": "colebrook-round-1980",
+   "name": "Round's explicit friction factor formula (Round, 1980)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "1/sqrt(f) = 1.8 log10[Re/(0.135 Re eps/D + 6.5)] = -1.8 log10(0.135 eps/D + 6.5/Re)",
+   "citation": "G. F. Round, 'An explicit approximation for the friction factor-Reynolds number relation for rough and smooth pipes', Canadian Journal of Chemical Engineering 58(1), 122-123 (1980)",
+   "range": "Re 4000-1e8, eps/D 0-0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.1019,
+    "unit": "relative fraction",
+    "percent_text": "<= 10.19%",
+    "error_kind": "relative",
+    "range": "Re 4000-1e8, eps/D 0-0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.10179736030390783,
+   "worst_point": {
+    "Re": 99999999.9999998,
+    "r": 1.01820960749875e-05,
+    "lRe": 18.420680743952364,
+    "lr": -11.494879666760866
+   },
+   "claim_quoted": "max error of f 94.45% (Genic et al. 2011, measured)",
+   "verdict": "proven error supplied",
+   "json": "https://stoodfast.com/claims/colebrook-round-1980.json",
+   "page": "https://stoodfast.com/claims/colebrook-round-1980.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  }
+ ],
+ "sources": [
+  "C. F. Colebrook, J. Inst. Civil Eng. 11(4), 133-156 (1939)",
+  "C. F. Colebrook and C. M. White, Proc. R. Soc. Lond. A 161, 367 (1937)",
+  "L. F. Moody, Trans. ASME 66, 671 (1944)",
+  "J. Nikuradse, VDI-Forschungsheft 361 (1933)",
+  "P. K. Swamee and A. K. Jain, J. Hydraulics Div. ASCE 102(HY5), 657 (1976)",
+  "S. E. Haaland, J. Fluids Eng. 105(1), 89 (1983)",
+  "G. Keady, J. Hydraul. Eng. 124(1), 96 (1998)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "colebrook-friction-factor",
+  "permanent_url": "https://stoodfast.com/formulas/colebrook-friction-factor.html",
+  "json": "https://stoodfast.com/formulas/colebrook-friction-factor.json",
+  "fingerprint": "nff1:f15f3e2bbe32ef1c557c5e98e51ee961aa186198f3daa2d8a4a9a7476a3432bb",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "f80c73248c131e4f",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "f": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "Re": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "r": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "log": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Colebrook–White friction factor for turbulent pipe flow.\" Stoodfast formula library, formula colebrook-friction-factor, record version f80c73248c131e4f, 2026-12-10. https://stoodfast.com/formulas/colebrook-friction-factor.html",
+  "bibtex": "https://stoodfast.com/formulas/colebrook-friction-factor.bib",
+  "csl_json": "https://stoodfast.com/formulas/colebrook-friction-factor.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "f",
+  "unit": "1",
+  "meaning": "Darcy (Moody) friction factor"
+ }
+}

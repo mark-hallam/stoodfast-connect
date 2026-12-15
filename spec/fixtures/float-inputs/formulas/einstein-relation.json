@@ -1,0 +1,1244 @@
+{
+ "id": "einstein-relation",
+ "title": "Einstein relation",
+ "computes": "diffusion over mobility of carriers, from the carrier density",
+ "plain": "How quickly charge carriers spread out, compared with how easily they move.",
+ "fields": [
+  "transport",
+  "thermodynamics"
+ ],
+ "exact_definition": {
+  "text": "D/mu = (k_B*T/e) * 2*F_{1/2}(eta)/F_{-1/2}(eta), with n/N_c = (2/sqrt(pi))*F_{1/2}(eta). F_j(eta) = integral from 0 to infinity of x^j / (1 + exp(x - eta)) dx (complete Fermi-Dirac integral); eta is the reduced chemical potential, fixed by the measured quantity.",
+  "code": "https://github.com/mark-hallam/nullius/blob/main/nullius/packs/einstein_relation.py",
+  "python": "nullius.packs.einstein_relation.ur_exact(eta)",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": {
+  "id": "D6",
+  "fingerprint": "715b4e290df13dbe72c9afa9b35ff3e5e058d84664bcc50ade8f9881c21fda89",
+  "name": "Two branches joined by one switch (Nullius, 2026)",
+  "expression": "k_B*T/e*((2*((3*sqrt(pi)*(n/N_c)/4)**(2/3))/3 + pi**2/(18*((3*sqrt(pi)*(n/N_c)/4)**(2/3)))) + ((1 + sqrt(2)/4*(n/N_c) + (3/8 - 2*sqrt(3)/9)*(n/N_c)**2 + (3/8 + 5*sqrt(2)/16 - sqrt(6)/3)*(n/N_c)**3) - (2*((3*sqrt(pi)*(n/N_c)/4)**(2/3))/3 + pi**2/(18*((3*sqrt(pi)*(n/N_c)/4)**(2/3)))))/(1 + ((n/N_c)/7)**(11/2)))",
+  "largest_error": 0.00036694637055911805,
+  "data_hash": "9eac21c31060640abc00cce59ec2592f50ebcfc54cf713bd5dbe9e321ad3a151",
+  "survived": true,
+  "reason": "passed formal, data and simulation gates",
+  "error_status": "measured",
+  "error_unit": "relative fraction (multiply by 100 for percent)",
+  "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+  "largest_error_text": "0.037%",
+  "tuned_numbers": [
+   "7",
+   "11/2"
+  ],
+  "label": "",
+  "record": "https://stoodfast.com/records/einstein-relation/D6-715b4e29.html",
+  "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/einstein-relation/71.jsonl",
+  "judged": "2026-12-08",
+  "referee": "0.3.1 (commit ddaba76)"
+ },
+ "formula_in_use": {
+  "name": "Chang and Izabelle, 1989 (0.05%, already this accurate; not in the ledger)",
+  "note": "not in the ledger"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [
+  {
+   "id": "D6",
+   "fingerprint": "715b4e290df13dbe72c9afa9b35ff3e5e058d84664bcc50ade8f9881c21fda89",
+   "name": "Two branches joined by one switch (Nullius, 2026)",
+   "expression": "k_B*T/e*((2*((3*sqrt(pi)*(n/N_c)/4)**(2/3))/3 + pi**2/(18*((3*sqrt(pi)*(n/N_c)/4)**(2/3)))) + ((1 + sqrt(2)/4*(n/N_c) + (3/8 - 2*sqrt(3)/9)*(n/N_c)**2 + (3/8 + 5*sqrt(2)/16 - sqrt(6)/3)*(n/N_c)**3) - (2*((3*sqrt(pi)*(n/N_c)/4)**(2/3))/3 + pi**2/(18*((3*sqrt(pi)*(n/N_c)/4)**(2/3)))))/(1 + ((n/N_c)/7)**(11/2)))",
+   "largest_error": 0.00036694637055911805,
+   "data_hash": "9eac21c31060640abc00cce59ec2592f50ebcfc54cf713bd5dbe9e321ad3a151",
+   "survived": true,
+   "reason": "passed formal, data and simulation gates",
+   "error_status": "measured",
+   "error_unit": "relative fraction (multiply by 100 for percent)",
+   "error_kind": "measured: the largest gap from the exact answer over the referee's 400-point grid",
+   "largest_error_text": "0.037%",
+   "tuned_numbers": [
+    "7",
+    "11/2"
+   ],
+   "label": "",
+   "record": "https://stoodfast.com/records/einstein-relation/D6-715b4e29.html",
+   "record_raw": "https://github.com/mark-hallam/nullius-ledger/blob/main/ledger/einstein-relation/71.jsonl",
+   "judged": "2026-12-08",
+   "referee": "0.3.1 (commit ddaba76)"
+  }
+ ],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "derived",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Feasibility/Thermo.lean",
+    "theorems": [
+     "Stoodfast.Feasibility.Thermo.einstein_fermi_dirac",
+     "Stoodfast.Feasibility.Thermo.einstein_boltzmann",
+     "Stoodfast.Physics.FermiDirac.fermi_hasDerivAt",
+     "Stoodfast.Physics.FermiDirac.einstein_ratio_tendsto_atBot",
+     "Stoodfast.Transport.ThermoelectricLimits.einstein_nondegenerate"
+    ],
+    "kind": "derived",
+    "proved": "The spec's exact formula (factor 2 included) follows from zero drift-diffusion current and Fermi-Dirac statistics; the Boltzmann case gives k_B T/e. Non-degenerate limit 2F_{1/2}/F_{-1/2} -> 1 (so D/mu -> k_B T/e) proved.",
+    "assumed": "Drift-diffusion current law; parabolic band n = N_c (2/sqrt(pi)) F_{1/2}(eta); thermal equilibrium (zero current) at a point of non-zero field.",
+    "not_proved": "That real semiconductors obey the model."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "first law",
+   "what": "D/mu = k_B*T/e (non-degenerate)",
+   "source": "Einstein, 1905"
+  },
+  {
+   "stage": "closed form in print",
+   "what": "an approximation good to 0.05%",
+   "source": "Chang and Izabelle, 1989"
+  }
+ ],
+ "checked": {
+  "author": "Claude (Opus 5.5), by hand, for the Nullius core problems",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "wrong",
+  "status": "accepted over the reviewer's objections, each refuted by computation or without a test",
+  "cross_check": "agrees with nullius/packs/einstein_relation.py to 1e-30, except at eta = 60 (5e-20: the Sommerfeld series) (9 December 2026)",
+  "settled": {
+   "date": "2026-12-10",
+   "by": "Lean 4 proof (stoodfast-lean, commit 7fbb913)",
+   "outcome": "The reviewer's objection is refuted: the factor of 2 is correct.",
+   "note": "The reviewer said the factor of 2 in D/mu = (k_B T/e) 2 F_(1/2)/F_(-1/2) is wrong. Lean proves the spec's formula, factor 2 included, follows exactly from zero drift-diffusion current and the parabolic-band density n = N_c (2/sqrt(pi)) F_(1/2)(eta), with F_j the unnormalised Fermi-Dirac integral (theorem Stoodfast.Feasibility.Thermo.einstein_fermi_dirac). It also proves the non-degenerate limit 2 F_(1/2)/F_(-1/2) -> 1, so D/mu -> k_B T/e, which is what the reviewer said the formula fails to give (Stoodfast.Physics.FermiDirac.einstein_ratio_tendsto_atBot). The reviewer read F_j as the normalised integral, under which the factor would not appear; the spec states the unnormalised convention. What is not proved: that real semiconductors obey the model.",
+   "theorems": [
+    "Stoodfast.Feasibility.Thermo.einstein_fermi_dirac",
+    "Stoodfast.Physics.FermiDirac.einstein_ratio_tendsto_atBot"
+   ],
+   "lean_file": "https://github.com/mark-hallam/stoodfast-lean/blob/7fbb913/Stoodfast/Feasibility/Thermo.lean"
+  },
+  "spec": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/transport/einstein-relation.json"
+ },
+ "published_values": [
+  {
+   "at": {
+    "eta": -40,
+    "N_c": 1e+25,
+    "T": 300
+   },
+   "value": 0.025852,
+   "tolerance": 0.0001,
+   "source": "Einstein relation D/mu = k_B T/e = 25.85 mV at 300 K (Einstein, Ann. Phys. 17, 549, 1905)"
+  }
+ ],
+ "defined_for": "diffusion coefficient over mobility of carriers in a parabolic band, from the carrier density",
+ "newness": "A 1989 formula is already about as accurate, so this is not listed as a finding.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "pisarenko",
+   "to_title": "Seebeck coefficient from carrier density (Pisarenko relation)",
+   "kind": "formula",
+   "note": "both are fixed by n/N_c = (2/sqrt(pi)) F_{1/2}(eta)"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "fermi-dirac-integrals",
+   "to_title": "Fermi-Dirac integrals F_j(eta)",
+   "kind": "piece",
+   "note": ""
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "berg-purcell-receptor-cluster-rate",
+   "to_title": "Capture rate of a cell by N surface receptors",
+   "kind": "formula",
+   "note": "D for a ligand is often estimated from its mobility through the Einstein (Stokes-Einstein) relation"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "berg-sorensen-trap-power-spectrum",
+   "to_title": "Optical-trap power spectrum with hydrodynamic and aliasing corrections",
+   "kind": "formula",
+   "note": "D = k_B*T/gamma0 with gamma0 = 6*pi*eta*R sets the spectrum's prefactor"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "faxen-lamm-sedimentation-boundary",
+   "to_title": "Sedimenting boundary in an analytical ultracentrifuge (Faxén)",
+   "kind": "formula",
+   "note": "the ratio s/D gives the buoyant molar mass (Svedberg equation), through D = k_B*T/f"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "fcs-3d-gaussian-autocorrelation",
+   "to_title": "Fluorescence correlation autocorrelation for 3-D diffusion",
+   "kind": "formula",
+   "note": "the fitted D relates to mobility and, through Stokes-Einstein, to hydrodynamic radius"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "goldman-hodgkin-katz-current",
+   "to_title": "Ionic current through a membrane with a constant field",
+   "kind": "formula",
+   "note": "The Nernst-Planck flux ties mobility to diffusivity through the Einstein relation"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "goldman-hodgkin-katz-voltage",
+   "to_title": "Goldman–Hodgkin–Katz membrane potential",
+   "kind": "formula",
+   "note": "the Nernst–Planck flux behind the constant-field integral uses D = mu*k_B*T/q"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "kirkwood-riseman-hydrodynamic-radius",
+   "to_title": "Hydrodynamic radius of a Gaussian bead chain from the Kirkwood double sum",
+   "kind": "formula",
+   "note": "R_h is measured through D = k_B*T/(6*pi*eta*R_h)"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "perrin-ellipsoid-friction-factor",
+   "to_title": "Perrin friction factor of a prolate spheroid",
+   "kind": "formula",
+   "note": "D = k_B*T/f turns the friction factor into a diffusion coefficient"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "saffman-delbruck-membrane-diffusion",
+   "to_title": "Lateral diffusion of a protein in a lipid membrane",
+   "kind": "formula",
+   "note": "D = k_B*T/lambda turns the drag coefficient into a diffusion coefficient"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "soumpasis-frap-recovery",
+   "to_title": "Soumpasis FRAP recovery curve",
+   "kind": "formula",
+   "note": "the measured D relates to mobility and friction through the Einstein relation"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "svedberg-molar-mass",
+   "to_title": "Svedberg molar mass from sedimentation and diffusion",
+   "kind": "formula",
+   "note": "D = k_B*T/f removes the friction coefficient from the sedimentation balance"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "ussing-flux-ratio",
+   "to_title": "Ussing flux ratio for passive ion transport across a membrane",
+   "kind": "formula",
+   "note": "the factor F/(R*T) comes from the link between mobility and diffusion"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "collins-kimball-reaction-rate",
+   "to_title": "Collins–Kimball time-dependent association rate",
+   "kind": "formula",
+   "note": "D for each partner is usually obtained from mobility or Stokes-Einstein friction"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "debye-smoluchowski-ionic-rate",
+   "to_title": "Debye-Smoluchowski rate constant for reacting ions",
+   "kind": "formula",
+   "note": "the drift term in the diffusion equation uses mobility = D/(k_B*T)"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "kramers-mean-first-passage-time",
+   "to_title": "Mean time to escape a potential well by diffusion",
+   "kind": "formula",
+   "note": "D = kT/(friction coefficient) links the escape time to the friction in Kramers' high-friction limit"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "mosfet-square-law-current",
+   "to_title": "MOSFET square-law drain current",
+   "kind": "formula",
+   "note": "Pao-Sah retains diffusion, tied to mobility by the Einstein relation; the square law is the pure-drift limit."
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "shockley-diode-equation",
+   "to_title": "Shockley diode equation",
+   "kind": "formula",
+   "note": "the quasi-neutral derivation replaces drift and diffusion by one diffusivity through D/mu = k_B*T/e"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "ambipolar-binary-electrolyte-diffusivity",
+   "to_title": "Salt diffusion coefficient of a binary electrolyte",
+   "kind": "formula",
+   "note": "each ionic diffusivity is tied to its mobility by the Einstein relation"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "debye-huckel-activity-coefficient",
+   "to_title": "Extended Debye–Hückel mean ionic activity coefficient",
+   "kind": "formula",
+   "note": "the screening length 1/kappa = sqrt(eps0 eps_r k_B T / (2 e^2 N_A I)) is the electrolyte form of the Debye length"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "debye-length-electrolyte",
+   "to_title": "Debye screening length of an electrolyte solution",
+   "kind": "formula",
+   "note": "both compare thermal energy k_B*T with electrostatic energy"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "fuoss-onsager-conductance",
+   "to_title": "Debye–Hückel–Onsager molar conductivity of a strong electrolyte (Onsager limiting law)",
+   "kind": "formula",
+   "note": "Λ0 relates to the ions' diffusion coefficients through the Nernst–Einstein relation"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "gerischer-impedance",
+   "to_title": "Gerischer impedance (real part)",
+   "kind": "formula",
+   "note": "the diffusivity inside Z0 = 1/(n^2 F^2 A c sqrt(D)) * RT ties back to mobility through the Einstein relation"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "hebb-wagner-polarization-current",
+   "to_title": "Hebb-Wagner polarization current",
+   "kind": "formula",
+   "note": "The partial electron and hole currents are written with the Nernst-Einstein relation between conductivity and diffusivity"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "henry-electrophoretic-mobility",
+   "to_title": "Electrophoretic mobility of a charged sphere at any kappa*a (Henry)",
+   "kind": "formula",
+   "note": "both relate a mobility to drag on a particle in a fluid"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "levich-rotating-disk-current",
+   "to_title": "Levich limiting current at a rotating disk electrode (large-Schmidt-number limit)",
+   "kind": "formula",
+   "note": "not an input identity here, because D is given directly. For a dilute, ideal solution of a charged species, the Nernst-Einstein form relates D to electrical mobility u as D = u k_B T/(|z| e), where u is drift speed per unit field. It does not hold in concentrated or non-ideal electrolytes, and the form changes with the mobility convention (per unit force versus per unit field)."
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "migration-enhanced-limiting-current",
+   "to_title": "Limiting current with migration at any supporting-electrolyte ratio",
+   "kind": "formula",
+   "note": "mobility in the Nernst-Planck flux is set to D*F/(R*T)"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "onsager-second-wien-effect",
+   "to_title": "Onsager second Wien effect",
+   "kind": "formula",
+   "note": "each ion's diffusion coefficient is tied to its mobility"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "planck-liquid-junction-potential",
+   "to_title": "Liquid junction potential from Planck's equation",
+   "kind": "formula",
+   "note": "the ion mobilities set the diffusivities through D = u*k_B*T/e"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "randles-sevcik-peak-current",
+   "to_title": "Randles–Sevcik voltammetric peak current",
+   "kind": "formula",
+   "note": "D is the same diffusion coefficient that the Einstein relation ties to mobility"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "quantum-johnson-noise",
+   "to_title": "Thermal noise voltage of a resistor with the quantum correction",
+   "kind": "formula",
+   "note": "both are classical fluctuation-dissipation relations linking thermal fluctuations to a dissipative coefficient"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "einstein-suspension-viscosity",
+   "to_title": "Einstein suspension viscosity",
+   "kind": "formula",
+   "note": "developed alongside Einstein's theory of Brownian motion and molecular dimensions"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "taylor-aris-dispersion",
+   "to_title": "Taylor-Aris dispersion in a tube",
+   "kind": "formula",
+   "note": "the molecular diffusivity D of the solute"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "boltzmann-matano-interdiffusion",
+   "to_title": "Boltzmann–Matano interdiffusion coefficient",
+   "kind": "formula",
+   "note": "D(c) relates to mobility through the thermodynamic factor (Darken)"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "brooks-herring-ionized-impurity-mobility",
+   "to_title": "Ionized-impurity mobility in a semiconductor (Brooks-Herring)",
+   "kind": "formula",
+   "note": "turns this mobility into a diffusion coefficient"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "conwell-weisskopf-impurity-mobility",
+   "to_title": "Ionized-impurity mobility with a cut-off Coulomb potential (Conwell–Weisskopf)",
+   "kind": "formula",
+   "note": "the mobility gives the diffusion coefficient D = mu*k_B*T/e for non-degenerate carriers"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "darken-interdiffusion-coefficient",
+   "to_title": "Darken interdiffusion coefficient",
+   "kind": "formula",
+   "note": "each tracer diffusivity is the Einstein product of mobility and kT"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "fick-erfc-carburization-depth",
+   "to_title": "Case depth in carburizing from the error-function profile",
+   "kind": "formula",
+   "note": "connects D to mobility"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "finite-base-diode-saturation-current",
+   "to_title": "Diode saturation current with a base of finite width",
+   "kind": "formula",
+   "note": "D follows from the minority-carrier mobility"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "manning-vacancy-wind-interdiffusion",
+   "to_title": "Binary interdiffusivity with Manning's vacancy wind",
+   "kind": "formula",
+   "note": "each tracer diffusivity is the Einstein mobility of that component times k_B*T"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "mott-gurney-space-charge-current",
+   "to_title": "Space-charge-limited current in a trap-free solid (Mott-Gurney law)",
+   "kind": "formula",
+   "note": "the law neglects the diffusion current D*dn/dx, with D = mu*k_B*T/e; valid when e*V >> k_B*T"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "semiconductor-fermi-dirac-carrier-density",
+   "to_title": "Electron density in a semiconductor from the Fermi-Dirac integral",
+   "kind": "formula",
+   "note": "the degenerate Einstein relation D/mu = (k_B*T/e)*F_1/2(eta)/F_-1/2(eta) comes from this n(eta)"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "thomas-fermi-screening-length",
+   "to_title": "Screening length of a free-carrier gas at any degeneracy",
+   "kind": "formula",
+   "note": "Both need dn/d(mu) proportional to F_{-1/2}(eta). The degenerate Einstein relation D/mu = (k_B*T/e)*F_{1/2}/F_{-1/2} uses the same derivative."
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "two-band-magnetoresistance",
+   "to_title": "Two-band Drude magnetoresistance",
+   "kind": "formula",
+   "note": "mobilities in the model are the drift mobilities of each band"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "two-carrier-hall-coefficient",
+   "to_title": "Two-carrier Hall coefficient at any field",
+   "kind": "formula",
+   "note": "mobilities link to the carrier diffusivities"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "whipple-grain-boundary-diffusion",
+   "to_title": "Solute profile near a grain boundary (Whipple's exact solution)",
+   "kind": "formula",
+   "note": "D and D_b are tracer diffusivities"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "phonon-drag-seebeck-herring",
+   "to_title": "Herring phonon-drag Seebeck contribution (spectral model with boundary scattering)",
+   "kind": "formula",
+   "note": "relates mu to the carrier diffusivity"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "acoustic-phonon-mobility-fermi-dirac",
+   "to_title": "Acoustic-phonon deformation-potential mobility at any degeneracy",
+   "kind": "formula",
+   "note": "converts this mobility into a diffusivity at any degeneracy"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "chapman-enskog-gas-diffusivity",
+   "to_title": "Chapman–Enskog binary gas diffusivity",
+   "kind": "formula",
+   "note": "diffusion coefficient set by thermal energy and a friction or collision rate"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "mason-weaver-sedimentation",
+   "to_title": "Sedimentation and diffusion in a closed column over time",
+   "kind": "formula",
+   "note": "the equilibrium decay length D/v equals k_B*T/(m_eff*g)"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "polar-optical-phonon-mobility",
+   "to_title": "Mobility limited by polar optical phonons",
+   "kind": "formula",
+   "note": "nondegenerate carriers; mobility relates to diffusivity by D = mu*k_B*T/e"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "renkin-hindered-pore-diffusion",
+   "to_title": "Hindered diffusion in a cylindrical pore",
+   "kind": "formula",
+   "note": "the bulk diffusivity D_bulk = k_B*T/(6*pi*mu*a) that H scales"
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "spitzer-plasma-resistivity",
+   "to_title": "Spitzer resistivity of a fully ionized plasma",
+   "kind": "formula",
+   "note": "Resistivity and electron mobility are related through the collision frequency."
+  },
+  {
+   "type": "built on",
+   "direction": "in",
+   "to": "sutherland-einstein-slip-diffusivity",
+   "to_title": "Sutherland-Einstein slip diffusivity",
+   "kind": "formula",
+   "note": "relates diffusivity to hydrodynamic mobility via D = k_B*T/zeta"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/einstein-relation.html",
+ "json": "https://stoodfast.com/formulas/einstein-relation.json",
+ "proven_error_bound": {
+  "proven": true,
+  "bound": 0.00038,
+  "range": {
+   "eta": [
+    -12,
+    60
+   ]
+  },
+  "covers": {
+   "n": [
+    6.144199006256668e+18,
+    3.497353379459762e+26
+   ]
+  },
+  "fixed": {
+   "N_c": 1e+24,
+   "T": 100
+  },
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "certified": "2026-12-11",
+  "reason": null,
+  "pieces": 118,
+  "bound_text": "<= 0.038%",
+  "error_status": "proven",
+  "error_unit": "relative fraction (multiply by 100 for percent)"
+ },
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:19deb0e90573a1b5d4b3fe5e602264bbad425aec1065f9641f49a31707e83181",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "2*T*k_B*fermi(1/2, eta)/(fermi(-1/2, eta)*e)",
+    "input:n": "2*N_c*fermi(1/2, eta)/sqrt(pi)"
+   },
+   "latex": {
+    "target": "\\frac{2 T k_{B} \\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right)}{\\mathcal{F}_{-\\frac{1}{2}}\\left(\\eta\\right) e}",
+    "input:n": "\\frac{2 N_{c} \\mathcal{F}_{\\frac{1}{2}}\\left(\\eta\\right)}{\\sqrt{\\pi}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>D</mi><mi>mu</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><mrow><msub><mi mathvariant=\"script\">F</mi><mrow><mo>&#x2212;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><mi>e</mi></mrow></mfrac></mrow></math>",
+    "input:n": "<math display=\"block\"><mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><msub><mi>N</mi><mi>c</mi></msub><mo>&#x2062;</mo><mrow><msub><mi mathvariant=\"script\">F</mi><mfrac><mn>1</mn><mn>2</mn></mfrac></msub><mrow><mo>(</mo><mi>&eta;</mi><mo>)</mo></mrow></mrow></mrow><mrow><msqrt><mi>&#x3C0;</mi></msqrt></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, e, eta, k_B):\n    return (mp.mpf(2) * T * k_B * mp.power(mp.re(-mp.gamma(mp.mpf(-1)/2 + 1) * mp.polylog(mp.mpf(-1)/2 + 1, -mp.exp(eta))), mp.mpf(-1)) * mp.power(e, mp.mpf(-1)) * mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))))\n",
+    "input:n": "def f(N_c, eta):\n    return (mp.mpf(2) * N_c * mp.power(mp.pi, mp.mpf(-1)/2) * mp.re(-mp.gamma(mp.mpf(1)/2 + 1) * mp.polylog(mp.mpf(1)/2 + 1, -mp.exp(eta))))\n"
+   },
+   "symbols": {
+    "n": {
+     "unit": "1/m**3",
+     "meaning": "carrier density"
+    },
+    "N_c": {
+     "unit": "1/m**3",
+     "meaning": "effective density of states",
+     "range": [
+      1e+24,
+      1e+26
+     ]
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      100,
+      900
+     ]
+    },
+    "eta": {
+     "unit": "1",
+     "meaning": "parameter",
+     "range": [
+      -12,
+      60
+     ]
+    }
+   },
+   "constants": [
+    "k_B",
+    "e"
+   ],
+   "functions": {
+    "fermi": "fermi(j, eta) = integral from 0 to oo of x^j / (1 + exp(x - eta)) dx (the complete Fermi-Dirac integral, without the 1/Gamma(j+1) normalisation)"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 5.2043742990538134e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "eta": "-12.0",
+      "N_c": "1e+24",
+      "T": "100.0"
+     },
+     "inputs": {
+      "n": "6144199006256667958.4522127505"
+     },
+     "value": "0.0086173519815956073868344618533"
+    },
+    {
+     "at": {
+      "eta": "-8.210526315789474",
+      "N_c": "4.6415888336127916e+24",
+      "T": "366.6666666666667"
+     },
+     "inputs": {
+      "n": "1261358876883359150315.04962758"
+     },
+     "value": "0.0315999243919764207752179617044"
+    },
+    {
+     "at": {
+      "eta": "-4.421052631578948",
+      "N_c": "2.1544346900318778e+25",
+      "T": "633.3333333333334"
+     },
+     "inputs": {
+      "n": "257903244687702738980930.674416"
+     },
+     "value": "0.0548073515738897125331559910324"
+    },
+    {
+     "at": {
+      "eta": "-0.6315789473684212",
+      "N_c": "1e+26",
+      "T": "900.0"
+     },
+     "inputs": {
+      "n": "45344088233815712088469628.5672"
+     },
+     "value": "0.0898347243438717537893868348529"
+    },
+    {
+     "at": {
+      "eta": "3.1578947368421044",
+      "N_c": "1e+24",
+      "T": "100.0"
+     },
+     "inputs": {
+      "n": "4784646507521283255285548.15918"
+     },
+     "value": "0.0215921515267863813588394341636"
+    },
+    {
+     "at": {
+      "eta": "6.94736842105263",
+      "N_c": "4.6415888336127916e+24",
+      "T": "366.6666666666667"
+     },
+     "inputs": {
+      "n": "65609669959054334908951366.7462"
+     },
+     "value": "0.151624488727491517221085361559"
+    },
+    {
+     "at": {
+      "eta": "10.736842105263158",
+      "N_c": "2.1544346900318778e+25",
+      "T": "633.3333333333334"
+     },
+     "inputs": {
+      "n": "576332557669118539328993814.579"
+     },
+     "value": "0.396346046585698661774092348115"
+    },
+    {
+     "at": {
+      "eta": "14.526315789473681",
+      "N_c": "1e+26",
+      "T": "900.0"
+     },
+     "inputs": {
+      "n": "4189282022978109318903984946.73"
+     },
+     "value": "0.756987059197742486158314370478"
+    },
+    {
+     "at": {
+      "eta": "18.31578947368421",
+      "N_c": "1e+24",
+      "T": "100.0"
+     },
+     "inputs": {
+      "n": "59183506414220260602116443.5885"
+     },
+     "value": "0.105741544467498954582360491445"
+    },
+    {
+     "at": {
+      "eta": "22.105263157894733",
+      "N_c": "4.6415888336127916e+24",
+      "T": "366.6666666666667"
+     },
+     "inputs": {
+      "n": "363807020300317528572574804.912"
+     },
+     "value": "0.467212897602401102373629879249"
+    },
+    {
+     "at": {
+      "eta": "25.89473684210526",
+      "N_c": "2.1544346900318778e+25",
+      "T": "633.3333333333334"
+     },
+     "inputs": {
+      "n": "2139507132080149723966971343.49"
+     },
+     "value": "0.944480554371087527093240696311"
+    },
+    {
+     "at": {
+      "eta": "29.684210526315788",
+      "N_c": "1e+26",
+      "T": "900.0"
+     },
+     "inputs": {
+      "n": "12183169494944978191796861187.3"
+     },
+     "value": "1.53766461069147141118669289591"
+    },
+    {
+     "at": {
+      "eta": "33.473684210526315",
+      "N_c": "1e+24",
+      "T": "100.0"
+     },
+     "inputs": {
+      "n": "145846951410894326644813967.658"
+     },
+     "value": "0.192585449987099336092744813852"
+    },
+    {
+     "at": {
+      "eta": "37.26315789473684",
+      "N_c": "4.6415888336127916e+24",
+      "T": "366.6666666666667"
+     },
+     "inputs": {
+      "n": "794942811620716254478110211.738"
+     },
+     "value": "0.785864547555976834416350687755"
+    },
+    {
+     "at": {
+      "eta": "41.05263157894736",
+      "N_c": "2.1544346900318778e+25",
+      "T": "633.3333333333334"
+     },
+     "inputs": {
+      "n": "4266056464239532145050021720.84"
+     },
+     "value": "1.49513084129765457896627328157"
+    },
+    {
+     "at": {
+      "eta": "44.84210526315789",
+      "N_c": "1e+26",
+      "T": "900.0"
+     },
+     "inputs": {
+      "n": "22602645732004808881281389618.9"
+     },
+     "value": "2.32041486846396460927975387885"
+    },
+    {
+     "at": {
+      "eta": "48.63157894736842",
+      "N_c": "1e+24",
+      "T": "100.0"
+     },
+     "inputs": {
+      "n": "255251278516399881399258535.901"
+     },
+     "value": "0.27957750928673263273328520092"
+    },
+    {
+     "at": {
+      "eta": "52.421052631578945",
+      "N_c": "4.6415888336127916e+24",
+      "T": "366.6666666666667"
+     },
+     "inputs": {
+      "n": "1325818477906005288126246988.8"
+     },
+     "value": "1.10488961594558501427343774945"
+    },
+    {
+     "at": {
+      "eta": "56.210526315789465",
+      "N_c": "2.1544346900318778e+25",
+      "T": "633.3333333333334"
+     },
+     "inputs": {
+      "n": "6832713303572456969638719491.54"
+     },
+     "value": "2.04624589405209889717910380655"
+    },
+    {
+     "at": {
+      "eta": "60.0",
+      "N_c": "1e+26",
+      "T": "900.0"
+     },
+     "inputs": {
+      "n": "34973533794597622556881443802.5"
+     },
+     "value": "3.1036583137708026593441428008"
+    }
+   ]
+  },
+  "most_exact_formula": {
+   "fingerprint": "nff1:2ad588acd63566c3d3b79a2a93b29bfb383f8ce6a013ae3e0a0cf68205846db6",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "T*k_B*((1 + (3/8 + (5/16)*sqrt(2) - (1/3)*sqrt(6))*n^3/N_c^3 + (3/8 - (2/9)*sqrt(3))*n^2/N_c^2 + (1/4)*n*sqrt(2)/N_c - ((1/27)*pi^(5/3)*6^(1/3)/(n/N_c)^(2/3) + (1/6)*(n/N_c)^(2/3)*pi^(1/3)*6^(2/3)))/((1 + (1/117649)*(n/N_c)^(11/2)*sqrt(7))) + (1/27)*pi^(5/3)*6^(1/3)/(n/N_c)^(2/3) + (1/6)*(n/N_c)^(2/3)*pi^(1/3)*6^(2/3))/e"
+   },
+   "latex": {
+    "target": "\\frac{T k_{B} \\left(\\frac{\\left(1 + \\frac{\\left(\\frac{3}{8} + \\frac{5 \\sqrt{2}}{16} - \\frac{\\sqrt{6}}{3}\\right) {n}^{3}}{{N_{c}}^{3}} + \\frac{\\left(\\frac{3}{8} - \\frac{2 \\sqrt{3}}{9}\\right) {n}^{2}}{{N_{c}}^{2}} + \\frac{n \\sqrt{2}}{4 N_{c}} - \\left(\\frac{{\\pi}^{\\frac{5}{3}} {6}^{\\frac{1}{3}}}{27 {\\left(\\frac{n}{N_{c}}\\right)}^{\\frac{2}{3}}} + \\frac{{\\left(\\frac{n}{N_{c}}\\right)}^{\\frac{2}{3}} {\\pi}^{\\frac{1}{3}} {6}^{\\frac{2}{3}}}{6}\\right)\\right)}{\\left(1 + \\frac{{\\left(\\frac{n}{N_{c}}\\right)}^{\\frac{11}{2}} \\sqrt{7}}{117649}\\right)} + \\frac{{\\pi}^{\\frac{5}{3}} {6}^{\\frac{1}{3}}}{27 {\\left(\\frac{n}{N_{c}}\\right)}^{\\frac{2}{3}}} + \\frac{{\\left(\\frac{n}{N_{c}}\\right)}^{\\frac{2}{3}} {\\pi}^{\\frac{1}{3}} {6}^{\\frac{2}{3}}}{6}\\right)}{e}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>D</mi><mi>mu</mi></msub><mo>=</mo><mfrac><mrow><mi>T</mi><mo>&#x2062;</mo><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mn>3</mn><mn>8</mn></mfrac><mo>+</mo><mfrac><mrow><mn>5</mn><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>16</mn></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><msqrt><mn>6</mn></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>n</mi><mn>3</mn></msup></mrow><mrow><msup><msub><mi>N</mi><mi>c</mi></msub><mn>3</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mrow><mo>(</mo><mrow><mfrac><mn>3</mn><mn>8</mn></mfrac><mo>&#x2212;</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>9</mn></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>n</mi><mn>2</mn></msup></mrow><mrow><msup><msub><mi>N</mi><mi>c</mi></msub><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>n</mi><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>4</mn><mo>&#x2062;</mo><msub><mi>N</mi><mi>c</mi></msub></mrow></mfrac><mo>&#x2212;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mi>&#x3C0;</mi><mfrac><mn>5</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>6</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>27</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>n</mi></mrow><mrow><msub><mi>N</mi><mi>c</mi></msub></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mi>n</mi></mrow><mrow><msub><mi>N</mi><mi>c</mi></msub></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>6</mn><mfrac><mn>2</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mi>n</mi></mrow><mrow><msub><mi>N</mi><mi>c</mi></msub></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>11</mn><mn>2</mn></mfrac></msup><mo>&#x2062;</mo><msqrt><mn>7</mn></msqrt></mrow><mrow><mn>117649</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>&#x3C0;</mi><mfrac><mn>5</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>6</mn><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>27</mn><mo>&#x2062;</mo><msup><mrow><mo>(</mo><mfrac><mrow><mi>n</mi></mrow><mrow><msub><mi>N</mi><mi>c</mi></msub></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></msup></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mrow><mo>(</mo><mfrac><mrow><mi>n</mi></mrow><mrow><msub><mi>N</mi><mi>c</mi></msub></mrow></mfrac><mo>)</mo></mrow><mfrac><mn>2</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mi>&#x3C0;</mi><mfrac><mn>1</mn><mn>3</mn></mfrac></msup><mo>&#x2062;</mo><msup><mn>6</mn><mfrac><mn>2</mn><mn>3</mn></mfrac></msup></mrow><mrow><mn>6</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><mi>e</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(N_c, T, e, k_B, n):\n    return (T * k_B * ((mp.power((mp.mpf(1) + (mp.mpf(1)/117649 * mp.power((n * mp.power(N_c, mp.mpf(-1))), mp.mpf(11)/2) * mp.power(mp.mpf(7), mp.mpf(1)/2))), mp.mpf(-1)) * (mp.mpf(1) + ((mp.mpf(3)/8 + (mp.mpf(-1)/3 * mp.power(mp.mpf(6), mp.mpf(1)/2)) + (mp.mpf(5)/16 * mp.power(mp.mpf(2), mp.mpf(1)/2))) * mp.power(N_c, mp.mpf(-3)) * mp.power(n, mp.mpf(3))) + ((mp.mpf(3)/8 + (mp.mpf(-2)/9 * mp.power(mp.mpf(3), mp.mpf(1)/2))) * mp.power(N_c, mp.mpf(-2)) * mp.power(n, mp.mpf(2))) + (mp.mpf(-1) * ((mp.mpf(1)/27 * mp.power((n * mp.power(N_c, mp.mpf(-1))), mp.mpf(-2)/3) * mp.power(mp.pi, mp.mpf(5)/3) * mp.power(mp.mpf(6), mp.mpf(1)/3)) + (mp.mpf(1)/6 * mp.power((n * mp.power(N_c, mp.mpf(-1))), mp.mpf(2)/3) * mp.power(mp.pi, mp.mpf(1)/3) * mp.power(mp.mpf(6), mp.mpf(2)/3)))) + (mp.mpf(1)/4 * n * mp.power(mp.mpf(2), mp.mpf(1)/2) * mp.power(N_c, mp.mpf(-1))))) + (mp.mpf(1)/27 * mp.power((n * mp.power(N_c, mp.mpf(-1))), mp.mpf(-2)/3) * mp.power(mp.pi, mp.mpf(5)/3) * mp.power(mp.mpf(6), mp.mpf(1)/3)) + (mp.mpf(1)/6 * mp.power((n * mp.power(N_c, mp.mpf(-1))), mp.mpf(2)/3) * mp.power(mp.pi, mp.mpf(1)/3) * mp.power(mp.mpf(6), mp.mpf(2)/3))) * mp.power(e, mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "n": {
+     "unit": "1/m**3",
+     "meaning": "carrier density"
+    },
+    "N_c": {
+     "unit": "1/m**3",
+     "meaning": "effective density of states"
+    },
+    "T": {
+     "unit": "K",
+     "meaning": "temperature"
+    }
+   },
+   "constants": [
+    "e",
+    "k_B"
+   ],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 3.513540214694459e-49
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "n": "6144199006256667958.4522127505",
+      "N_c": "1e+24",
+      "T": "100.0"
+     },
+     "value": "0.00861735198159560738683446207071",
+     "exact": "0.0086173519815956073868344618533"
+    },
+    {
+     "at": {
+      "n": "1261358876883359150315.04962758",
+      "N_c": "4.6415888336127916e+24",
+      "T": "366.6666666666667"
+     },
+     "value": "0.0315999243919764207782702721603",
+     "exact": "0.0315999243919764207752179617044"
+    },
+    {
+     "at": {
+      "n": "257903244687702738980930.674416",
+      "N_c": "2.1544346900318778e+25",
+      "T": "633.3333333333334"
+     },
+     "value": "0.0548073515739097997735717084866",
+     "exact": "0.0548073515738897125331559910324"
+    },
+    {
+     "at": {
+      "n": "45344088233815712088469628.5672",
+      "N_c": "1e+26",
+      "T": "900.0"
+     },
+     "value": "0.0898347835701171391691568197763",
+     "exact": "0.0898347243438717537893868348529"
+    },
+    {
+     "at": {
+      "n": "4784646507521283255285548.15918",
+      "N_c": "1e+24",
+      "T": "100.0"
+     },
+     "value": "0.0215998541704059772895336387335",
+     "exact": "0.0215921515267863813588394341636"
+    },
+    {
+     "at": {
+      "n": "65609669959054334908951366.7462",
+      "N_c": "4.6415888336127916e+24",
+      "T": "366.6666666666667"
+     },
+     "value": "0.151650054421982610354920170558",
+     "exact": "0.151624488727491517221085361559"
+    },
+    {
+     "at": {
+      "n": "576332557669118539328993814.579",
+      "N_c": "2.1544346900318778e+25",
+      "T": "633.3333333333334"
+     },
+     "value": "0.396383551989036243170193819639",
+     "exact": "0.396346046585698661774092348115"
+    },
+    {
+     "at": {
+      "n": "4189282022978109318903984946.73",
+      "N_c": "1e+26",
+      "T": "900.0"
+     },
+     "value": "0.757010192249039961895785741848",
+     "exact": "0.756987059197742486158314370478"
+    },
+    {
+     "at": {
+      "n": "59183506414220260602116443.5885",
+      "N_c": "1e+24",
+      "T": "100.0"
+     },
+     "value": "0.105742627420163939722378581201",
+     "exact": "0.105741544467498954582360491445"
+    },
+    {
+     "at": {
+      "n": "363807020300317528572574804.912",
+      "N_c": "4.6415888336127916e+24",
+      "T": "366.6666666666667"
+     },
+     "value": "0.467214599470516750604228744691",
+     "exact": "0.467212897602401102373629879249"
+    },
+    {
+     "at": {
+      "n": "2139507132080149723966971343.49",
+      "N_c": "2.1544346900318778e+25",
+      "T": "633.3333333333334"
+     },
+     "value": "0.944481783843769099313725645179",
+     "exact": "0.944480554371087527093240696311"
+    },
+    {
+     "at": {
+      "n": "12183169494944978191796861187.3",
+      "N_c": "1e+26",
+      "T": "900.0"
+     },
+     "value": "1.53766524643795778204128688299",
+     "exact": "1.53766461069147141118669289591"
+    },
+    {
+     "at": {
+      "n": "145846951410894326644813967.658",
+      "N_c": "1e+24",
+      "T": "100.0"
+     },
+     "value": "0.192585462593859364815103375441",
+     "exact": "0.192585449987099336092744813852"
+    },
+    {
+     "at": {
+      "n": "794942811620716254478110211.738",
+      "N_c": "4.6415888336127916e+24",
+      "T": "366.6666666666667"
+     },
+     "value": "0.785864493911295384280770805335",
+     "exact": "0.785864547555976834416350687755"
+    },
+    {
+     "at": {
+      "n": "4266056464239532145050021720.84",
+      "N_c": "2.1544346900318778e+25",
+      "T": "633.3333333333334"
+     },
+     "value": "1.49513067145339550011343592052",
+     "exact": "1.49513084129765457896627328157"
+    },
+    {
+     "at": {
+      "n": "22602645732004808881281389618.9",
+      "N_c": "1e+26",
+      "T": "900.0"
+     },
+     "value": "2.3204145851748278083616438796",
+     "exact": "2.32041486846396460927975387885"
+    },
+    {
+     "at": {
+      "n": "255251278516399881399258535.901",
+      "N_c": "1e+24",
+      "T": "100.0"
+     },
+     "value": "0.279577476938894284219367353838",
+     "exact": "0.27957750928673263273328520092"
+    },
+    {
+     "at": {
+      "n": "1325818477906005288126246988.8",
+      "N_c": "4.6415888336127916e+24",
+      "T": "366.6666666666667"
+     },
+     "value": "1.10488950100377116119938153856",
+     "exact": "1.10488961594558501427343774945"
+    },
+    {
+     "at": {
+      "n": "6832713303572456969638719491.54",
+      "N_c": "2.1544346900318778e+25",
+      "T": "633.3333333333334"
+     },
+     "value": "2.04624570735837315723159440688",
+     "exact": "2.04624589405209889717910380655"
+    },
+    {
+     "at": {
+      "n": "34973533794597622556881443802.5",
+      "N_c": "1e+26",
+      "T": "900.0"
+     },
+     "value": "3.10365806837352270026431530094",
+     "exact": "3.1036583137708026593441428008"
+    }
+   ]
+  },
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/einstein-relation.json"
+ },
+ "accuracy": {
+  "status": "proven",
+  "value": 0.00038,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.038%",
+  "range": "n from 6.144e+18 to 3.497e+26",
+  "method": "Arb ball arithmetic (python-flint), Taylor form: on every piece of the range, the error's Taylor coefficients at the centre plus a ball bound of the next coefficient over the piece (Lagrange's remainder); infinite sums by their first terms plus a proven bound of the rest; monotone special functions enclosed by their end values",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/certified/einstein-relation.json",
+  "applies_to": "most_exact_formula",
+  "measured_value": 0.00036694637055911805,
+  "measured_percent_text": "0.037%",
+  "independent_review": "wrong"
+ },
+ "date_modified": "2026-12-11",
+ "identifier": {
+  "id": "einstein-relation",
+  "permanent_url": "https://stoodfast.com/formulas/einstein-relation.html",
+  "json": "https://stoodfast.com/formulas/einstein-relation.json",
+  "fingerprint": "nff1:19deb0e90573a1b5d4b3fe5e602264bbad425aec1065f9641f49a31707e83181",
+  "most_exact_formula_fingerprint": "715b4e290df13dbe72c9afa9b35ff3e5e058d84664bcc50ade8f9881c21fda89",
+  "record_version": "41550d8270ad2312",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "D_mu": {
+    "role": "output",
+    "unit": "kg*m**2/(s**3*A)",
+    "ucum": "kg.m2.s-3.A-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/V"
+   },
+   "n": {
+    "role": "input",
+    "unit": "1/m**3",
+    "ucum": "m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-M3"
+   },
+   "N_c": {
+    "role": "input",
+    "unit": "1/m**3",
+    "ucum": "m-3",
+    "qudt_unit": "http://qudt.org/vocab/unit/PER-M3"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   },
+   "e": {
+    "name": "elementary charge",
+    "codata_name": "elementary charge",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?e",
+    "wikidata": "http://www.wikidata.org/entity/Q2101",
+    "wikipedia": "https://en.wikipedia.org/wiki/Elementary_charge"
+   }
+  },
+  "functions": {
+   "fermi": {
+    "dlmf": "https://dlmf.nist.gov/25.12",
+    "dlmf_title": "Polylogarithms (Fermi-Dirac integrals are in part iii; DLMF's F_s carries a 1/Gamma(s+1) factor that this library's fermi(j, eta) does not)"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Einstein relation.\" Stoodfast formula library, formula einstein-relation, record version 41550d8270ad2312, 2026-12-11. https://stoodfast.com/formulas/einstein-relation.html",
+  "bibtex": "https://stoodfast.com/formulas/einstein-relation.bib",
+  "csl_json": "https://stoodfast.com/formulas/einstein-relation.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "D_mu",
+  "unit": "kg*m**2/(s**3*A)",
+  "meaning": "D/mu"
+ }
+}

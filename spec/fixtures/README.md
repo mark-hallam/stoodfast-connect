@@ -17,4 +17,10 @@ were the site. Built by `scripts/build_fixtures.py`; do not edit by hand.
 wording is "exact as written" instead of the bare word "exact" (the catalogue, the title and field lists,
 a few records and one audit), taken byte for byte from that build (`build_fixtures.py --next-site <folder>`).
 
+`exact-inputs/` and `float-inputs/` are laid over `site/` too: the same few records in the two shapes of test values.
+In the first (`test_values_version` 2) each input is the exact decimal shown and each value says how many digits are
+known, and how; in the second, the shape before it, the inputs are float64 numbers in their shortest form. Both are
+byte for byte from a build of the site (`--exact-inputs-site <folder>`, `--float-inputs-site <folder>`), and both
+must keep working, whichever one the live site has.
+
 The data is licensed CC BY 4.0: Stoodfast (stoodfast.com), by Mark Hallam.

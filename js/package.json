@@ -1,6 +1,6 @@
 {
   "name": "@stoodfast/formulas",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Stoodfast: verified science formulas in exact form, with stated accuracy. Search, get, evaluate, accuracy and citations over fetch. Typed, no dependencies to install, for Node and browsers.",
   "license": "Apache-2.0",
   "author": "Mark Hallam",

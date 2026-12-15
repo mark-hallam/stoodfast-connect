@@ -3,7 +3,7 @@
 
     python scripts/build_proven_reference.py            (needs the packages of python[test]: mpmath and python-flint)
 
-For every form of the fixture site, at three of its test points (read as float64 values, as the record means them) and
+For every form of the fixture site, at three of its test points (read as the record means them: exact decimals, or float64 values) and
 three random points inside the ranges the record states (read as exact decimals), it writes what two independent
 calculators give: mpmath at 60 digits, and the Python package's proven value at 30 digits with its enclosure. The
 Worker's tests then check that every hosted enclosure contains the mpmath value, and that hosted and Python agree on the
@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "python" / "tests"))
 
 from conftest import _library_over, _updated_cache  # noqa: E402
 from stoodfast.errors import StoodfastError  # noqa: E402
+from stoodfast.safe_eval import exact_points  # noqa: E402
 
 
 def grouped(text: str) -> str:
@@ -34,8 +35,11 @@ def grouped(text: str) -> str:
     return whole + dot + " ".join(digits[i:i + 5] for i in range(0, len(digits), 5)) + e + exponent
 
 
-def as_json_number(text: str):
-    """A test point as a caller gives it: the float64 value it was printed from, or the decimal text when it is longer."""
+def as_json_number(text: str, exact: bool):
+    """A test point as a caller gives it: the decimal text where the record's inputs are exact decimals; otherwise the
+    float64 value it was printed from, or the decimal text when it is longer."""
+    if exact:
+        return text
     mantissa = text.lower().split("e")[0].lstrip("+-").replace(".", "").lstrip("0")
     x = float(text)
     return x if len(mantissa) <= 17 and (x == 0) == (not mantissa) and 2.3e-308 < abs(x or 1) < 1.7e308 else text
@@ -100,7 +104,7 @@ def main() -> int:
                 if not (isinstance(p, dict) and isinstance((p.get("python") or {}).get("target"), str) and p.get("test_values")):
                     continue
                 symbols, names = p.get("symbols") or {}, list(p["test_values"][0]["at"])
-                points = [{k: as_json_number(str(v)) for k, v in t["at"].items()} for t in p["test_values"][:3]]
+                points = [{k: as_json_number(str(v), exact_points(p)) for k, v in t["at"].items()} for t in p["test_values"][:3]]
                 ranges = {n: (symbols.get(n) or {}).get("range") for n in names}
                 if all(isinstance(r, list) and len(r) == 2 and float(r[0]) < float(r[1]) for r in ranges.values()):
                     points += [{n: f"{float(r[0]) + (float(r[1]) - float(r[0])) * rng.random():.7g}" for n, r in ranges.items()} for _ in range(3)]

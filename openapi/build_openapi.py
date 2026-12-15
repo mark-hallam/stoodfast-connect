@@ -82,11 +82,22 @@ def schemas() -> dict:
     }, ["count", "formulas"])
     s["Symbol"] = obj({"unit": {"type": "string", "description": "SI unit as an expression in base units; '1' for a pure number."},
                        "meaning": STR, "range": RANGE}, ["unit", "meaning"])
+    known = {
+        "digits": {"type": "integer", "description": "How many digits of the value are known."},
+        "certainty": {"type": "string", "enum": ["proven", "computed"],
+                      "description": "proven: every step was done in ball arithmetic, which carries a guaranteed error bound; the true value lies "
+                                     "between lower and upper. computed: two separate computations, by different methods, agree on every digit shown."},
+        "lower": {"type": "string", "description": "Only when proven: the true value is not below this decimal."},
+        "upper": {"type": "string", "description": "Only when proven: the true value is not above this decimal."}}
+    s["KnownDigits"] = obj(known, ["digits", "certainty"], "How far a value is known, and how.")
     s["TestValue"] = obj({
-        "at": {"type": "object", "additionalProperties": STR, "description": "Symbol to value, as decimal text. Values are float64 numbers in their shortest form."},
+        "at": {"type": "object", "additionalProperties": STR, "description": "Symbol to value, as decimal text. With `test_values_version` 2 each is that exact decimal; without it, the float64 number nearest to it."},
         "inputs": {"type": "object", "additionalProperties": STR, "description": "Inputs that follow from the parameter at this point (30 digits)."},
-        "value": {"type": "string", "description": "The value there, to 30 digits."},
+        "value": {"type": "string", "description": "The value there, to `digits` significant digits (30 where the row does not say; trailing zeros not written)."},
+        **known,
+        "inputs_known": {"type": "object", "additionalProperties": ref("KnownDigits"), "description": "The same facts for each value in `inputs`."},
         "exact": {"type": "string", "description": "For an approximate formula: the exact definition's value at the same point."},
+        "exact_known": {**ref("KnownDigits")},
     }, ["at", "value"])
     forms = {"type": "object", "additionalProperties": STR,
              "description": "Key 'target' is the formula itself; a key 'input:<symbol>' gives an input as a function of the parameter."}
@@ -100,6 +111,11 @@ def schemas() -> dict:
         "functions": {"type": "object", "additionalProperties": STR},
         "checks": {"type": "array", "items": obj({"check": STR, "passed": BOOL, "largest_difference": NUM}, ["check", "passed"])},
         "test_values": {"type": "array", "items": ref("TestValue")},
+        "test_values_version": {"type": "integer", "description": "2: the inputs of `test_values` are exact decimals, and each row says how many digits are known and how. Absent in older files."},
+        "test_value_checks": {"type": "array", "items": obj({"check": STR, "passed": BOOL, "largest_difference": NUM}, ["check", "passed"]),
+                              "description": "The checks made at every test point, measured at the inputs of `test_values`."},
+        "python_digits": {"type": "integer", "description": "To how many digits the Python text, run with 50 working digits, gives the test values (the fewest over the points; at most 30)."},
+        "largest_error_at_test_values": {"type": "number", "description": "For an approximate formula: the largest difference from the exact definition over `test_values`."},
     }, ["fingerprint", "format", "text", "python", "symbols", "test_values"], "One formula in pure form: the same expression as text, LaTeX, MathML and Python, with test values.")
     s["JudgedFormula"] = obj({
         "id": STR, "fingerprint": STR, "name": STR, "expression": STR, "largest_error": nullable(FRACTION), "data_hash": STR,
@@ -534,7 +550,7 @@ def static_api() -> dict:
                                                       "description": "Field key with spaces written as hyphens, for example thermoelectrics, condensed-matter."}]),
         "/formulas/{id}.json": get("One formula in full", "Exact definition, the most exact everyday formula, pure forms (text, LaTeX, MathML, Python), test values, error with its status, Lean links and provenance. " + NOTE,
                                    ref("Formula"), example_record, op="getFormula", params=[id_param]),
-        "/formulas/pure/{id}.json": get("Pure form of one formula", "The master expression tree, the same expression in each notation, the values of the constants, and 20 test values.",
+        "/formulas/pure/{id}.json": get("Pure form of one formula", "The master expression tree, the same expression in each notation, the values of the constants, and up to 20 test values.",
                                         ref("PureFile"), op="getPureForm", params=[id_param]),
         "/formulas/graph.json": get("Relationship graph", "Formulas and shared mathematical pieces as nodes; how they relate as links.", ref("Graph"),
                                     {"nodes": [{"id": "kepler", "title": "Planetary orbits", "kind": "formula", "field": "mechanics"}],

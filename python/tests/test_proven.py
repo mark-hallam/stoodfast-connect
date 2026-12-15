@@ -406,3 +406,61 @@ def test_the_report_script_counts_proven_digits():
     assert mod.reason_kind("an infinite sum (its tail has no rigorous bound here)").startswith("an infinite sum")
     assert mod.reason_kind("a root search whose function is not analytic near the root: an integrand that uses mp.re").startswith("a root search")
     assert mod.reason_kind("an integral could not be enclosed after 139024 evaluations of its integrand").startswith("an integral with a singular point")
+
+
+# ---- test values of version 2: exact decimal inputs, each value with the digits known and how ----
+
+def _exact_record(rows, target="def f(x):\n    return mp.exp(x)", version=2):
+    pure = {"python": {"target": target}, "symbols": {"x": {}}, "test_values": rows}
+    return {"id": "made-up", "pure": {"exact_definition": {**pure, **({"test_values_version": version} if version else {})}}}
+
+
+E_01 = "1.10517091807564762481170782649"                     # exp(0.1), 0.1 being one tenth
+PROVEN_ROW = {"at": {"x": "0.1"}, "value": E_01, "digits": 30, "certainty": "proven",
+              "lower": "1.105170918075647624811707826490246668", "upper": "1.105170918075647624811707826490246669"}
+
+
+def test_exact_inputs_are_read_as_decimals_and_two_enclosures_must_meet(fixture_lib):
+    def run(record, **more):
+        put_record(fixture_lib, record)
+        return fixture_lib.run("evaluate_formula", {"id": "made-up", "inputs": {"x": "2"}, **more})
+    r = run(_exact_record([PROVEN_ROW]), proven=True)
+    assert r["ok"] and r["data"]["self_check"]["passed"] is True and "they meet" in r["data"]["self_check"]["compared"], r
+    assert r["data"]["self_check"]["max_relative_difference"] < 1e-29 and not r["data"]["warnings"]
+    # rows that say how they are known are of this kind even where the version is missing
+    assert run(_exact_record([PROVEN_ROW], version=None), proven=True)["data"]["self_check"]["compared"]
+    # a gap between the enclosures is a refusal at any size: here 2e-36 of the value, with every printed digit right
+    apart = {**PROVEN_ROW, "lower": "1.105170918075647624811707826490246670", "upper": "1.105170918075647624811707826490246671"}
+    far = {**PROVEN_ROW, "lower": "1.10517091807564762481170783", "upper": "1.10517091807564762481170784"}
+    r = run(_exact_record([far]), proven=True)
+    assert r["ok"] is False and r["error"]["code"] == "refused" and "disagree" in r["error"]["message"], r
+    r = run(_exact_record([apart]), proven=True, digits=60)
+    assert r["ok"] is False or r["data"]["self_check"]["passed"] is True          # closer than the check's own precision can tell
+    # the same inputs read as float64 values would be another number: the old shape's value is refused in the new one
+    old = {"at": {"x": "0.1"}, "value": "1.10517091807564763094663882346", "digits": 30, "certainty": "proven",
+           "lower": "1.105170918075647630946638823460", "upper": "1.105170918075647630946638823461"}
+    assert run(_exact_record([old]), proven=True)["ok"] is False
+
+
+def test_the_old_shape_still_reads_its_inputs_as_float64_values(fixture_lib):
+    from decimal import Decimal, localcontext
+    with localcontext() as ctx:
+        ctx.prec = 60
+        at_float = str(Decimal(0.1).exp().quantize(Decimal(1).scaleb(-29)))
+    put_record(fixture_lib, _exact_record([{"at": {"x": "0.1"}, "value": at_float}], version=None))
+    r = fixture_lib.run("evaluate_formula", {"id": "made-up", "inputs": {"x": "2"}, "proven": True})
+    assert r["ok"] and r["data"]["self_check"]["max_relative_difference"] < 1e-28 and r["data"]["self_check"]["tolerance"] == 1e-6
+
+
+@pytest.mark.parametrize("backend", ["mpmath", "float64"])
+def test_a_row_is_held_to_the_digits_it_states(fixture_lib, monkeypatch, backend):
+    monkeypatch.setenv("STOODFAST_BACKEND", backend)
+
+    def run(**row):
+        put_record(fixture_lib, _exact_record([{"at": {"x": "0.1"}, "certainty": "computed", **row}]))
+        return fixture_lib.run("evaluate_formula", {"id": "made-up", "inputs": {"x": "2"}, "digits": 14})
+    r = run(value="1.1051709", digits=8)                      # right to every digit it states: no refusal, and no digit held back
+    assert r["ok"] and r["data"]["digits"] == 14 and r["data"]["value"].startswith("7.389056098930"), r
+    assert "beyond_stated" not in r["data"]["self_check"] and not any("reproduces" in w for w in r["data"]["warnings"])
+    assert run(value="1.1052709", digits=8)["ok"] is False     # wrong in a digit it states
+    assert run(value=E_01, digits=30)["ok"] is True

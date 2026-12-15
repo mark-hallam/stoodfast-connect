@@ -810,7 +810,7 @@
       "get": {
         "operationId": "getPureForm",
         "summary": "Pure form of one formula",
-        "description": "The master expression tree, the same expression in each notation, the values of the constants, and 20 test values.",
+        "description": "The master expression tree, the same expression in each notation, the values of the constants, and up to 20 test values.",
         "tags": [
           "Library"
         ],
@@ -1231,6 +1231,37 @@
           "meaning"
         ]
       },
+      "KnownDigits": {
+        "type": "object",
+        "properties": {
+          "digits": {
+            "type": "integer",
+            "description": "How many digits of the value are known."
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "proven",
+              "computed"
+            ],
+            "description": "proven: every step was done in ball arithmetic, which carries a guaranteed error bound; the true value lies between lower and upper. computed: two separate computations, by different methods, agree on every digit shown."
+          },
+          "lower": {
+            "type": "string",
+            "description": "Only when proven: the true value is not below this decimal."
+          },
+          "upper": {
+            "type": "string",
+            "description": "Only when proven: the true value is not above this decimal."
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "digits",
+          "certainty"
+        ],
+        "description": "How far a value is known, and how."
+      },
       "TestValue": {
         "type": "object",
         "properties": {
@@ -1239,7 +1270,7 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "Symbol to value, as decimal text. Values are float64 numbers in their shortest form."
+            "description": "Symbol to value, as decimal text. With `test_values_version` 2 each is that exact decimal; without it, the float64 number nearest to it."
           },
           "inputs": {
             "type": "object",
@@ -1250,11 +1281,41 @@
           },
           "value": {
             "type": "string",
-            "description": "The value there, to 30 digits."
+            "description": "The value there, to `digits` significant digits (30 where the row does not say; trailing zeros not written)."
+          },
+          "digits": {
+            "type": "integer",
+            "description": "How many digits of the value are known."
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "proven",
+              "computed"
+            ],
+            "description": "proven: every step was done in ball arithmetic, which carries a guaranteed error bound; the true value lies between lower and upper. computed: two separate computations, by different methods, agree on every digit shown."
+          },
+          "lower": {
+            "type": "string",
+            "description": "Only when proven: the true value is not below this decimal."
+          },
+          "upper": {
+            "type": "string",
+            "description": "Only when proven: the true value is not above this decimal."
+          },
+          "inputs_known": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/KnownDigits"
+            },
+            "description": "The same facts for each value in `inputs`."
           },
           "exact": {
             "type": "string",
             "description": "For an approximate formula: the exact definition's value at the same point."
+          },
+          "exact_known": {
+            "$ref": "#/components/schemas/KnownDigits"
           }
         },
         "additionalProperties": true,
@@ -1351,6 +1412,41 @@
             "items": {
               "$ref": "#/components/schemas/TestValue"
             }
+          },
+          "test_values_version": {
+            "type": "integer",
+            "description": "2: the inputs of `test_values` are exact decimals, and each row says how many digits are known and how. Absent in older files."
+          },
+          "test_value_checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "check": {
+                  "type": "string"
+                },
+                "passed": {
+                  "type": "boolean"
+                },
+                "largest_difference": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "check",
+                "passed"
+              ]
+            },
+            "description": "The checks made at every test point, measured at the inputs of `test_values`."
+          },
+          "python_digits": {
+            "type": "integer",
+            "description": "To how many digits the Python text, run with 50 working digits, gives the test values (the fewest over the points; at most 30)."
+          },
+          "largest_error_at_test_values": {
+            "type": "number",
+            "description": "For an approximate formula: the largest difference from the exact definition over `test_values`."
           }
         },
         "additionalProperties": true,

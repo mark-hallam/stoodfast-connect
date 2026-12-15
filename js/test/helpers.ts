@@ -11,6 +11,9 @@ export const OVERLAY = ROOT + "spec/fixtures/overlay/";
 /** The files that differ when the site's status wording is "exact as written" (see spec/fixtures/README.md). */
 export const AS_WRITTEN = ROOT + "spec/fixtures/exact-as-written/";
 
+/** A few records in each shape of test values (see spec/fixtures/README.md). */
+export type Shape = "exact-inputs" | "float-inputs";
+
 export interface FakeSite {
   fetch: typeof fetch;
   requests: string[];
@@ -21,7 +24,7 @@ export interface FakeSite {
 /** Paths of the site's newer index and claim files; `shards: false` hides them, to act as a site without them. */
 const NEWER = /^(?:formulas\/(?:aliases|keywords|symbols|alpha|fields|quantities)\/|formulas\/(?:aliases|lookup)\.json$|claims\/)/;
 
-export function fakeSite(options: { overlay?: boolean; shards?: boolean; asWritten?: boolean } = {}): FakeSite {
+export function fakeSite(options: { overlay?: boolean; shards?: boolean; asWritten?: boolean; shape?: Shape } = {}): FakeSite {
   const site: FakeSite = { requests: [], overrides: new Map(), fetch: undefined as unknown as typeof fetch };
   site.fetch = (async (input: RequestInfo | URL): Promise<Response> => {
     const url = new URL(String(input));
@@ -38,7 +41,7 @@ export function fakeSite(options: { overlay?: boolean; shards?: boolean; asWritt
       if (typeof o === "function") return o();
       return new Response(o, { status: 200, headers: { "content-type": "application/json" } });
     }
-    for (const base of options.asWritten ? [AS_WRITTEN, SITE] : options.overlay ? [OVERLAY, SITE] : [SITE]) {
+    for (const base of options.shape ? [`${ROOT}spec/fixtures/${options.shape}/`, SITE] : options.asWritten ? [AS_WRITTEN, SITE] : options.overlay ? [OVERLAY, SITE] : [SITE]) {
       try {
         const bytes = await readFile(base + path);
         return new Response(bytes, { status: 200, headers: { "content-type": path.endsWith(".json") ? "application/json" : "text/plain" } });
@@ -49,7 +52,7 @@ export function fakeSite(options: { overlay?: boolean; shards?: boolean; asWritt
   return site;
 }
 
-export function fixtureLibrary(options: { overlay?: boolean; shards?: boolean; asWritten?: boolean; wide?: boolean; library?: LibraryOptions } = {}): { lib: Library; site: FakeSite } {
+export function fixtureLibrary(options: { overlay?: boolean; shards?: boolean; asWritten?: boolean; shape?: Shape; wide?: boolean; library?: LibraryOptions } = {}): { lib: Library; site: FakeSite } {
   const site = fakeSite(options);
   return { lib: new Library({ fetch: site.fetch, wide: options.wide ?? true, ...options.library }), site };   // wide: false = the double-precision calculator alone
 }

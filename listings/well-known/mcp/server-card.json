@@ -2,12 +2,12 @@
   "name": "stoodfast",
   "title": "Stoodfast formula library",
   "description": "Read-only access to the Stoodfast library of verified science and engineering formulas: search, exact forms, evaluation, accuracy status (proven, measured, exact as written, machine-checked, reported), audited claims and citations.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "websiteUrl": "https://stoodfast.com",
   "serverInfo": {
     "name": "stoodfast",
     "title": "Stoodfast formula library",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "websiteUrl": "https://stoodfast.com"
   },
   "protocolVersions": [
