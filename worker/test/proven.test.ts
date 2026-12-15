@@ -70,6 +70,8 @@ for (const fuel of [HOSTED_FUEL, 50 * HOSTED_FUEL]) test(`every enclosure contai
       // the value shown is within one unit of its last digit of both ends
       const ulp = shown.isZero() ? new Wide(0) : new Wide(10).pow(shown.e - 29);
       assert.ok(shown.minus(lower).abs().lte(ulp) && shown.minus(upper).abs().lte(ulp), `${where}: ${r.data.value}`);
+      // ... and is the mpmath value rounded by the rule: to 30 digits, a half to the even digit
+      assert.ok(value.toSignificantDigits(30, Decimal.ROUND_HALF_EVEN).eq(shown), `${where}: ${r.data.value}, mpmath ${p.mpmath}`);
       contained++;
     }
     if (p.proven && !String(p.proven.value).startsWith("(")) {
@@ -82,7 +84,7 @@ for (const fuel of [HOSTED_FUEL, 50 * HOSTED_FUEL]) test(`every enclosure contai
     }
   }
   console.log(JSON.stringify({ points: points.length, contained, agreed, same_but_for_the_last_digit: lastDigit, proven_by_python_only: onlyPython, not_proven_here: why }));
-  assert.ok(contained > 330 && agreed > 330 && lastDigit <= 2, `${contained} ${agreed} ${lastDigit}`);
+  assert.ok(contained > 330 && agreed > 330 && lastDigit === 0, `${contained} ${agreed} ${lastDigit}`);
   if (fuel > HOSTED_FUEL) assert.ok(onlyPython <= 6, `${onlyPython} points that only Python proves`);          // integrals over a finite range
 });
 
@@ -93,7 +95,7 @@ test("a proven result has the Python package's shape and wording", { skip }, asy
   assert.equal(d.value, "31554140.3767792860880356762955");
   assert.deepEqual([d.certainty, d.backend, d.digits, d.working_precision_bits], ["proven digits", "arb", 30, 147]);
   assert.match(d.engine, /^Arb ball arithmetic \(FLINT \d+\.\d+\.\d+, WebAssembly\)$/);
-  assert.equal(d.certainty_note, "every step was ball arithmetic with a rigorous error bound (Arb): the true value of this form at the inputs as read lies between enclosure.lower and enclosure.upper, and the value shown is within one unit of its last digit of the true value");
+  assert.equal(d.certainty_note, "every step was ball arithmetic with a rigorous error bound (Arb): the true value of this form at the inputs as read lies between enclosure.lower and enclosure.upper, and the value shown is the true value rounded to the digits shown (a half to the even digit)");
   assert.deepEqual(Object.keys(d.enclosure), ["lower", "upper", "midpoint", "radius"]);
   assert.deepEqual(d.inputs_read.a, { given: "1.496e11", read_as: "exact decimal", value: "1.496e11" });
   assert.ok(d.self_check.passed === true && d.self_check.complete === true && d.self_check.points === 5 && d.self_check.against === "proven values at the record's test points");
@@ -269,3 +271,28 @@ test("exact inputs are read as decimals, and the record's enclosure must meet th
   const short = await run("eight-digits");
   assert.ok(short.ok && short.data.self_check.passed === true && !("record_values_agree_to_digits" in short.data.self_check), JSON.stringify(short));
 });
+
+test("proven values follow the rounding rule: a half to the even digit, and the result says when it was half way", { skip }, async () => {
+  const lib = hosted({ records: [form("itself", "def f(x):\n    return x * 3 / 3")] });
+  for (const [x, digits, want] of [["1.0000025", 7, "1.000002"], ["1.0000035", 7, "1.000004"], ["-1.0000025", 7, "-1.000002"], ["9.9999995", 7, "10.00000"],
+    ["1.00000250000000000000000000000000001", 7, "1.000003"], ["1.00000249999999999999999999999999999", 7, "1.000002"]] as const) {
+    const r: any = await lib.run("evaluate_formula", { id: "itself", inputs: { x }, digits, proven: true });
+    assert.ok(r.ok && r.data.value === want && /half way point/.test(r.data.certainty_note) === x.length < 25, JSON.stringify(r));
+  }
+});
+
+test("running out of the allowance in a self-check leaves the proof standing, wherever it happens", { skip }, async () => {
+  // a far test point of this record is cut off at its share of the allowance: at any of these allowances that may fall
+  // inside a step of the library or while a result is read, and the value, proven and checked once, stays proven
+  const inputs = { r: 0.062, r_m: 0.058, s: 1e-13, w: 100, D: 1e-12, t: 60 };
+  for (let fuel = 100_000; fuel <= 300_000; fuel += 1_000) {
+    const r: any = await hostedAt(fuel).run("evaluate_formula", { id: "faxen-lamm-sedimentation-boundary", inputs, digits: 15 });
+    assert.ok(r.ok && r.data.certainty === "proven digits" && r.data.self_check.points >= 1, `fuel ${fuel}: ${r.data?.not_proven_because ?? JSON.stringify(r.error)}`);
+  }
+});
+let shared: Library | undefined;
+function hostedAt(fuel: number): Library {
+  shared ??= hosted({ shape: "float-inputs" });
+  shared.prover!.fuel = fuel;
+  return shared;
+}

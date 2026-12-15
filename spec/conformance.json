@@ -2955,6 +2955,222 @@
      "data.exact_definition.pure.python_digits"
     ]
    }
+  },
+  {
+   "name": "rounding: the exact value 0.9999490168299375 to 15 digits is half way, and goes to the even digit (test values at exact decimals)",
+   "site": "exact-inputs",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "gorter-casimir-superfluid-density",
+    "inputs": {
+     "T": "5.07",
+     "Tc": "60"
+    },
+    "digits": 15
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.value": "0.999949016829938"
+    }
+   }
+  },
+  {
+   "name": "rounding: a proven value that is exactly half way goes to the even digit, and the result says so (test values at exact decimals)",
+   "site": "exact-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "gorter-casimir-superfluid-density",
+    "inputs": {
+     "T": "5.07",
+     "Tc": "60"
+    },
+    "digits": 15,
+    "proven": true
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.value": "0.999949016829938",
+     "data.certainty": "proven digits"
+    },
+    "contains": {
+     "data.certainty_note": [
+      "a half to the even digit",
+      "half way point between two decimals of 15 digits: the even one is shown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "rounding: one digit more and the value is exact (test values at exact decimals)",
+   "site": "exact-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "gorter-casimir-superfluid-density",
+    "inputs": {
+     "T": "5.07",
+     "Tc": "60"
+    },
+    "digits": 16
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.value": "0.9999490168299375"
+    },
+    "lacks": {
+     "data.certainty_note": [
+      "half way point"
+     ]
+    }
+   }
+  },
+  {
+   "name": "rounding: the enclosure is narrowed until both its ends round to the value shown (55.32...5431|49) (test values at exact decimals)",
+   "site": "exact-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "spherical-earth-ballistic-range",
+    "inputs": {
+     "v": "99",
+     "theta": "1.5",
+     "R": "70000000",
+     "g": "25"
+    },
+    "digits": 30
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.value": "55.3246895101993063731566675431",
+     "data.certainty": "proven digits"
+    },
+    "contains": {
+     "data.enclosure.lower": [
+      "55.32468951019930637315666754314928"
+     ],
+     "data.enclosure.upper": [
+      "55.32468951019930637315666754314928"
+     ]
+    },
+    "lacks": {
+     "data.certainty_note": [
+      "half way point"
+     ]
+    }
+   }
+  },
+  {
+   "name": "rounding: the exact value 0.9999490168299375 to 15 digits is half way, and goes to the even digit (test values at float64 inputs)",
+   "site": "float-inputs",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "gorter-casimir-superfluid-density",
+    "inputs": {
+     "T": "5.07",
+     "Tc": "60"
+    },
+    "digits": 15
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.value": "0.999949016829938"
+    }
+   }
+  },
+  {
+   "name": "rounding: a proven value that is exactly half way goes to the even digit, and the result says so (test values at float64 inputs)",
+   "site": "float-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "gorter-casimir-superfluid-density",
+    "inputs": {
+     "T": "5.07",
+     "Tc": "60"
+    },
+    "digits": 15,
+    "proven": true
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.value": "0.999949016829938",
+     "data.certainty": "proven digits"
+    },
+    "contains": {
+     "data.certainty_note": [
+      "a half to the even digit",
+      "half way point between two decimals of 15 digits: the even one is shown"
+     ]
+    }
+   }
+  },
+  {
+   "name": "rounding: one digit more and the value is exact (test values at float64 inputs)",
+   "site": "float-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "gorter-casimir-superfluid-density",
+    "inputs": {
+     "T": "5.07",
+     "Tc": "60"
+    },
+    "digits": 16
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.value": "0.9999490168299375"
+    },
+    "lacks": {
+     "data.certainty_note": [
+      "half way point"
+     ]
+    }
+   }
+  },
+  {
+   "name": "rounding: the enclosure is narrowed until both its ends round to the value shown (55.32...5431|49) (test values at float64 inputs)",
+   "site": "float-inputs",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "spherical-earth-ballistic-range",
+    "inputs": {
+     "v": "99",
+     "theta": "1.5",
+     "R": "70000000",
+     "g": "25"
+    },
+    "digits": 30
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.value": "55.3246895101993063731566675431",
+     "data.certainty": "proven digits"
+    },
+    "contains": {
+     "data.enclosure.lower": [
+      "55.32468951019930637315666754314928"
+     ],
+     "data.enclosure.upper": [
+      "55.32468951019930637315666754314928"
+     ]
+    },
+    "lacks": {
+     "data.certainty_note": [
+      "half way point"
+     ]
+    }
+   }
   }
  ]
 }

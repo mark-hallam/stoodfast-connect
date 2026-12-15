@@ -112,7 +112,7 @@ rough and the totals below as the result.
   now runs its calculations once while it starts, and a proof takes the place of the four double-precision runs.
 - **The limit is still 10 ms.** Cloudflare allows an isolate to run over it now and then and does not say how often. The
   heaviest requests here do run over it. After a deploy, watch `exceededCpu` in the dashboard for a week; if it shows,
-  lower `PROVEN_FUEL` first (100000 still proves 21,010 points instead of 21,516), or set `PROVEN_CALCULATOR = "off"`.
+  lower `PROVEN_FUEL` first (100000 still proves 20,990 points instead of 21,515), or set `PROVEN_CALCULATOR = "off"`.
 - **The answers were checked there too:** 420 evaluations of the fixture formulas were sent to the test Worker; 350 came
   back proven, each with the same 30 digits the Python package proves.
 
@@ -206,7 +206,7 @@ What this says, plainly:
   The hosted connector therefore shows 15 digits; the npm package gives up to 50 and the Python package up to 100
   (proven, with python-flint). On the paid plan: `WIDE_DIGITS = "30"`, `WIDE_BUDGET = "20000"`.
 - **What is given up on the free plan:** proofs of integrals, and proofs that need more than the allowance. Of the
-  library's 27,580 test points 21,516 are proven here to 30 digits, 483 more are answered with a computed value, and the
+  library's 27,580 test points 21,515 are proven here to 30 digits, 483 more are answered with a computed value, and the
   rest are refused with a message that points to the Python package (4,760 points need more than 5,000 steps, 777 a
   function double precision lacks here). In 0.1.3, without proofs, 20,489 points were answered. A search returns at
   most 15 results per request (8 with a status filter and no

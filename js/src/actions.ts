@@ -7,6 +7,7 @@
 import { accuracyBrief, accuracyOf, asWritten, EXACT_AS_WRITTEN, normaliseStatus } from "./accuracy.ts";
 import { makeCitation } from "./cite.ts";
 import { build, constantValue, Deadline, judge, meaningfulDigits, MIN_NORMAL, NUMBER_RE, parse, RangeGuard, readNumber, STABILITY_RUNS } from "./evaluate.ts";
+import { showFloat, TIE_DIGITS } from "./rounding.ts";
 import Decimal from "./vendor/decimal.mjs";
 import { Budget, buildWide, context, digitsAgreeing, readWide, showWide, WIDE_DIGITS_MAX, wideCapable, wideConstant, wideToFloat } from "./wide.ts";
 import type { Wide } from "./wide.ts";
@@ -1030,7 +1031,7 @@ export class Library {
       users: string[]; constShown: Record<string, string>; computed: Record<string, string>; solved: Dict | null;
       inputsRead: Dict; extra: Dict; certainty?: string;
     };
-    const showDouble = (x: number, d: number) => x.toPrecision(Math.max(1, Math.min(d, 17)));
+    const showDouble = showFloat;
 
     /** What each input was read as, for the calculators that read every digit, with a warning for floats that are not short decimals. */
     const exactInputs = (users: string[], warnings: string[]): Dict => {
@@ -1155,7 +1156,7 @@ export class Library {
       const imagIsZero = be.imagIsZero(value);
       const out = {
         text: be.toText(value), float: real ? be.toFloat(value) : null, enclosure: be.enclosure(value),
-        imaginary: imagIsZero ? null : be.enclosure(be.imagPart(value)), bits: be.bits, roots: be.rootSearches,
+        imaginary: imagIsZero ? null : be.enclosure(be.imagPart(value)), bits: be.bits, roots: be.rootSearches, halfWay: be.certified(value)[2] === "half way",
       };
 
       // The record's own test values against proven values at the same points (up to five, spread over them).
@@ -1191,7 +1192,7 @@ export class Library {
               for (const [k, v] of Object.entries(tests[i].at)) env[k] = readTestPoint(v, b, exact);
               fill(ready, env);
               return { value: ready.target(env) };
-            }, toDigits, from);
+            }, toDigits, from, false);
             const [there, at] = done ? tools.within(Math.max(4 * dearest, prover.fuel / 8), check) : check();
             const row = tests[i], diff = there.relDiff(at.value, there.fromText(String(row.value)));
             if (typeof row.lower === "string" && typeof row.upper === "string") {
@@ -1233,7 +1234,8 @@ export class Library {
       if (check.passed === null) warnings.push("this record carries no test values, so the result is not self-checked");
       if (!real) warnings.push("the result is complex");
       const inputsRead = exactInputs(Object.keys(got.user), warnings);
-      const note = "every step was ball arithmetic with a rigorous error bound (Arb): the true value of this form at the inputs as read lies between enclosure.lower and enclosure.upper, and the value shown is within one unit of its last digit of the true value"
+      const note = "every step was ball arithmetic with a rigorous error bound (Arb): the true value of this form at the inputs as read lies between enclosure.lower and enclosure.upper, and the value shown is the true value rounded to the digits shown (a half to the even digit)"
+        + (out.halfWay ? `. The true value is at most one part in 10^${digits + TIE_DIGITS} from the half way point between two decimals of ${digits} digits: the even one is shown` : "")
         + (out.roots ? ". The form holds a root search: the root was located from the record's starting value by the secant method and then proven to exist and to be the only root inside its enclosure (interval Newton test)" : "");
       if (out.imaginary && real) warnings.push("the imaginary part is not exactly zero in this arithmetic: its enclosure, which contains zero, is given as imaginary_part");
       return {

@@ -139,6 +139,9 @@ def test_a_proven_enclosure_always_contains_the_mpmath_value_at_60_digits(fixtur
             shown = D.create_decimal(data["value"])
             ulp = D.scaleb(decimal.Decimal(1), shown.adjusted() - 39)
             assert abs(D.subtract(shown, D.create_decimal(enc["lower"]))) <= ulp and abs(D.subtract(shown, D.create_decimal(enc["upper"]))) <= ulp
+            # ... and are the mpmath value rounded by the rule: to 40 digits, a half to the even digit
+            even = decimal.Context(prec=40, rounding=decimal.ROUND_HALF_EVEN, Emax=decimal.MAX_EMAX, Emin=decimal.MIN_EMIN)
+            assert even.create_decimal(ref["value"]) == shown, (fid, form, at, ref["value"], data["value"])
             proven_points += 1
     assert proven_points > 150 and fallbacks > 20, (proven_points, fallbacks)
 

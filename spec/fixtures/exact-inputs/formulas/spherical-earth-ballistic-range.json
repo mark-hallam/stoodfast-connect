@@ -1,0 +1,614 @@
+{
+ "id": "spherical-earth-ballistic-range",
+ "title": "Ballistic range on a spherical Earth",
+ "computes": "the ground range, measured along the surface, of a drag-free projectile launched from the surface of a non-rotating spherical planet whose gravity falls as 1/r^2, from the Keplerian ellipse it follows (the free-flight range equation)",
+ "plain": "",
+ "fields": [
+  "mechanics",
+  "astrophysics",
+  "geophysics"
+ ],
+ "exact_definition": {
+  "text": "s = 2*R*acos((1 - v^2/(g*R)*cos(theta)^2)/sqrt(1 + v^2/(g*R)*(v^2/(g*R) - 2)*cos(theta)^2))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/spherical-earth-ballistic-range.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "flat-Earth projectile range",
+  "expression": "v**2*sin(2*theta)/g",
+  "source": "standard introductory mechanics (e.g. Halliday, Resnick and Walker, Fundamentals of Physics, projectile motion chapter)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Mechanics/Ballistics.lean",
+    "theorems": [
+     "Stoodfast.Fields.Mechanics.ballistic_flat_earth",
+     "Stoodfast.Fields.Mechanics.one_sub_ballX_sq",
+     "Stoodfast.Fields.Mechanics.ballistic_D_eq"
+    ],
+    "kind": "limits",
+    "proved": "Flat-Earth limit: for v, g > 0 and 0 < theta < pi/2 the spec's range tends to v^2 sin(2 theta)/g as R -> infinity (sin(arccos X) = q cos(theta) sin(theta)/sqrt(D) and arccos X/sin(arccos X) -> 1).",
+    "assumed": "The spec's conic-orbit closed form.",
+    "not_proved": "Its derivation from Newton's laws; Earth rotation."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "physical basis",
+   "what": "a body under inverse-square gravity moves on a conic section; Newton's cannonball picture of a shot fired ever faster from a mountain until it goes into orbit",
+   "source": "I. Newton, Philosophiae Naturalis Principia Mathematica (1687), Book I (conic orbits) and Book III / De motu corporum liber secundus (cannonball thought experiment)"
+  },
+  {
+   "stage": "exact range equation",
+   "what": "the free-flight range equation and its maximum-range conditions for ballistic missiles, written in terms of Q = v^2 r/mu and the flight-path angle",
+   "source": "Bate, Mueller and White, Fundamentals of Astrodynamics (Dover, 1971), chapter 6"
+  },
+  {
+   "stage": "approximation",
+   "what": "for v^2 much smaller than gR the range angle is small, gravity is nearly uniform and the ground nearly flat, giving v^2 sin(2 theta)/g (Galileo's parabola)",
+   "source": "G. Galilei, Two New Sciences (1638), Fourth Day"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "codex-cli (gpt-6-luna)",
+  "review": "minor issues",
+  "reference": "Bate, Mueller and White, Fundamentals of Astrodynamics (1971), chapter 6, ballistic missile trajectories; verify the specific range equation and maximum-range conditions against the cited edition."
+ },
+ "published_values": [
+  {
+   "at": {
+    "v": 5000,
+    "theta": 0.6154797087,
+    "R": 6250000.0,
+    "g": 8
+   },
+   "value": 4247961.3682,
+   "tolerance": 1e-08,
+   "source": "Maximum-range conditions for the free-flight range equation, Bate, Mueller and White, Fundamentals of Astrodynamics (Dover, 1971), chapter 6: sin(Psi/2) = Q/(2-Q) with flight-path angle (pi - Psi)/4. Here Q = v^2/(gR) = 0.5, so Psi = 2*asin(1/3) and theta = atan(1/sqrt(2)) = 0.6154797087; s = R*Psi = 12500000*asin(1/3) = 4247961.36818. Because the range is stationary in theta at the optimum, rounding theta changes s only at second order."
+  }
+ ],
+ "defined_for": "the ground range, measured along the surface, of a drag-free projectile launched from the surface of a non-rotating spherical planet whose gravity falls as 1/r^2, from the Keplerian ellipse it follows (the free-flight range equation)",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "astronomical-refraction",
+   "to_title": "Astronomical refraction through a spherically layered atmosphere",
+   "kind": "formula",
+   "note": "flat-Earth formula corrected by the curvature ratio H/r0"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "haversine-great-circle-distance",
+   "to_title": "Great-circle distance on a sphere",
+   "kind": "formula",
+   "note": "both measure range as radius times a central angle on a spherical Earth"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "vincenty-ellipsoid-geodesic-distance",
+   "to_title": "Geodesic distance on the reference ellipsoid",
+   "kind": "formula",
+   "note": "great-circle geometry on a sphere; this spec is its ellipsoidal generalisation"
+  },
+  {
+   "type": "same setting",
+   "direction": "in",
+   "to": "coriolis-falling-body-deflection",
+   "to_title": "Eastward deflection of a body dropped on a rotating planet",
+   "kind": "formula",
+   "note": "motion over a large part of the Earth's surface, where effects of the Earth's shape and rotation enter"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "projectile-optimal-launch-angle-height",
+   "to_title": "Best launch angle for a throw from a height",
+   "kind": "formula",
+   "note": "the optimal angle on a spherical Earth also falls below 45 degrees, and it tends to the flat-ground value as the range becomes short"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "kepler",
+   "to_title": "Planetary orbits",
+   "kind": "formula",
+   "note": "the trajectory is an arc of a Keplerian ellipse with a focus at the planet's centre"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "kepler-equation-orbit-position",
+   "to_title": "Kepler equation for orbital position",
+   "kind": "formula",
+   "note": "the time of flight along the same ellipse follows from Kepler's equation between the launch and impact anomalies"
+  },
+  {
+   "type": "built on",
+   "direction": "out",
+   "to": "gravity-with-altitude",
+   "to_title": "Gravitational acceleration at altitude",
+   "kind": "formula",
+   "note": "uses g(r) = g*(R/r)^2, i.e. mu = g*R^2"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "linear-drag-projectile-range",
+   "to_title": "Projectile range with linear air drag",
+   "kind": "formula",
+   "note": "another exact correction to the flat-Earth range v^2 sin(2 theta)/g, there from air drag, here from curvature and weakening gravity"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "hohmann-transfer-delta-v",
+   "to_title": "Hohmann transfer delta-v",
+   "kind": "formula",
+   "note": "both are Keplerian conic results written in terms of the gravitational parameter mu"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/spherical-earth-ballistic-range.html",
+ "json": "https://stoodfast.com/formulas/spherical-earth-ballistic-range.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:17690163c9ab2b69c1493572e9a91125bcf26bdacacde6885bf794a0792bba93",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "2*R*acos((1 - cos(theta)^2*v^2/(R*g))/sqrt(1 + cos(theta)^2*(v^2/(R*g) - 2)*v^2/(R*g)))"
+   },
+   "latex": {
+    "target": "2 R \\operatorname{acos}\\left(\\frac{\\left(1 - \\frac{{\\cos\\left(\\theta\\right)}^{2} {v}^{2}}{R g}\\right)}{\\sqrt{1 + \\frac{{\\cos\\left(\\theta\\right)}^{2} \\left(\\frac{{v}^{2}}{R g} - 2\\right) {v}^{2}}{R g}}}\\right)"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>s</mi><mo>=</mo><mrow><mn>2</mn><mo>&#x2062;</mo><mi>R</mi><mo>&#x2062;</mo><mrow><mi mathvariant=\"normal\">acos</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><mo>(</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><msup><mrow><mi mathvariant=\"normal\">cos</mi><mrow><mo>(</mo><mrow><mi>&theta;</mi></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>R</mi><mo>&#x2062;</mo><mi>g</mi></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mrow><msqrt><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mrow><mi mathvariant=\"normal\">cos</mi><mrow><mo>(</mo><mrow><mi>&theta;</mi></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>R</mi><mo>&#x2062;</mo><mi>g</mi></mrow></mfrac><mo>&#x2212;</mo><mn>2</mn></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mi>R</mi><mo>&#x2062;</mo><mi>g</mi></mrow></mfrac></mrow></msqrt></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(R, g, theta, v):\n    return (mp.mpf(2) * R * mp.acos((mp.power((mp.mpf(1) + (mp.power(mp.cos(theta), mp.mpf(2)) * (mp.mpf(-2) + (mp.power(R, mp.mpf(-1)) * mp.power(g, mp.mpf(-1)) * mp.power(v, mp.mpf(2)))) * mp.power(R, mp.mpf(-1)) * mp.power(g, mp.mpf(-1)) * mp.power(v, mp.mpf(2)))), mp.mpf(-1)/2) * (mp.mpf(1) + (mp.mpf(-1) * mp.power(mp.cos(theta), mp.mpf(2)) * mp.power(R, mp.mpf(-1)) * mp.power(g, mp.mpf(-1)) * mp.power(v, mp.mpf(2)))))))\n"
+   },
+   "symbols": {
+    "v": {
+     "unit": "m/s",
+     "meaning": "launch speed relative to the non-rotating planet",
+     "range": [
+      10,
+      5000
+     ]
+    },
+    "theta": {
+     "unit": "1",
+     "meaning": "flight-path angle at launch above the local horizontal, in radians",
+     "range": [
+      0.05,
+      1.5
+     ]
+    },
+    "R": {
+     "unit": "m",
+     "meaning": "planet radius (launch and impact radius)",
+     "range": [
+      4000000.0,
+      70000000.0
+     ]
+    },
+    "g": {
+     "unit": "m/s**2",
+     "meaning": "surface gravitational acceleration, g = G*M/R^2",
+     "range": [
+      8,
+      25
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "acos": "acos",
+    "cos": "cos"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": false,
+     "largest_difference": 8.353819362499295e-37
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "v": "10",
+      "theta": "0.05",
+      "R": "4000000",
+      "g": "8"
+     },
+     "value": "1.2479215980990701383351089571",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.2479215980990701383351089570952049531428",
+     "upper": "1.247921598099070138335108957095204953691122"
+    },
+    {
+     "at": {
+      "v": "13.9",
+      "theta": "0.53",
+      "R": "10400000",
+      "g": "13.7"
+     },
+     "value": "12.3027717439244535458625743907",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "12.30277174392445354586257439068138690632273",
+     "upper": "12.30277174392445354586257439068138690688673"
+    },
+    {
+     "at": {
+      "v": "19.2",
+      "theta": "1.02",
+      "R": "27000000",
+      "g": "19.3"
+     },
+     "value": "17.0363026735746399613535400509",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "17.03630267357463996135354005091044759471475",
+     "upper": "17.03630267357463996135354005091044759654477"
+    },
+    {
+     "at": {
+      "v": "26.7",
+      "theta": "1.5",
+      "R": "70000000",
+      "g": "25"
+     },
+     "value": "4.02412171003454484517678841738",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.024121710034544845176788417377979734424296",
+     "upper": "4.024121710034544845176788417377979786498064"
+    },
+    {
+     "at": {
+      "v": "37",
+      "theta": "0.05",
+      "R": "4000000",
+      "g": "8"
+     },
+     "value": "17.0847225037048586415654128497",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "17.08472250370485864156541284969442340846227",
+     "upper": "17.08472250370485864156541284969442340852239"
+    },
+    {
+     "at": {
+      "v": "51.3",
+      "theta": "0.53",
+      "R": "10400000",
+      "g": "13.7"
+     },
+     "value": "167.576698317103597126531158861",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "167.5766983171035971265311588607420596980437",
+     "upper": "167.5766983171035971265311588607420596980717"
+    },
+    {
+     "at": {
+      "v": "71",
+      "theta": "1.02",
+      "R": "27000000",
+      "g": "19.3"
+     },
+     "value": "232.964986701743604136631831998",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "232.9649867017436041366318319981546440293198",
+     "upper": "232.9649867017436041366318319981546440295208"
+    },
+    {
+     "at": {
+      "v": "99",
+      "theta": "1.5",
+      "R": "70000000",
+      "g": "25"
+     },
+     "value": "55.3246895101993063731566675431",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "55.32468951019930637315666754314928507485234",
+     "upper": "55.32468951019930637315666754314928507864004"
+    },
+    {
+     "at": {
+      "v": "137",
+      "theta": "0.05",
+      "R": "4000000",
+      "g": "8"
+     },
+     "value": "234.358789956951456394167978589",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "234.3587899569514563941679785888669226778734",
+     "upper": "234.358789956951456394167978588866922677878"
+    },
+    {
+     "at": {
+      "v": "190",
+      "theta": "0.53",
+      "R": "10400000",
+      "g": "13.7"
+     },
+     "value": "2299.12217778988122246897809397",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2299.122177789881222468978093968253571907902",
+     "upper": "2299.122177789881222468978093968253571907908"
+    },
+    {
+     "at": {
+      "v": "263",
+      "theta": "1.02",
+      "R": "27000000",
+      "g": "19.3"
+     },
+     "value": "3196.68683616582005056403120329",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3196.68683616582005056403120328517280269118",
+     "upper": "3196.686836165820050564031203285172802691198"
+    },
+    {
+     "at": {
+      "v": "365",
+      "theta": "1.5",
+      "R": "70000000",
+      "g": "25"
+     },
+     "value": "752.028809412982080470564822915",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "752.028809412982080470564822914805801199402",
+     "upper": "752.028809412982080470564822914805801199822"
+    },
+    {
+     "at": {
+      "v": "507",
+      "theta": "0.05",
+      "R": "4000000",
+      "g": "8"
+     },
+     "value": "3233.67029656556054473116742766",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3233.670296565560544731167427661656863064953",
+     "upper": "3233.670296565560544731167427661656863064957"
+    },
+    {
+     "at": {
+      "v": "700",
+      "theta": "0.53",
+      "R": "10400000",
+      "g": "13.7"
+     },
+     "value": "31281.0970437319859196759886601",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "31281.09704373198591967598866013401933978568",
+     "upper": "31281.09704373198591967598866013401933978572"
+    },
+    {
+     "at": {
+      "v": "970",
+      "theta": "1.02",
+      "R": "27000000",
+      "g": "19.3"
+     },
+     "value": "43504.183814055008310637912128",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "43504.18381405500831063791212795913554836633",
+     "upper": "43504.18381405500831063791212795913554836637"
+    },
+    {
+     "at": {
+      "v": "1350",
+      "theta": "1.5",
+      "R": "70000000",
+      "g": "25"
+     },
+     "value": "10287.7021787773891554191367964",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "10287.70217877738915541913679639717999727176",
+     "upper": "10287.70217877738915541913679639717999727182"
+    },
+    {
+     "at": {
+      "v": "1870",
+      "theta": "0.05",
+      "R": "4000000",
+      "g": "8"
+     },
+     "value": "48976.5900471142652497820381795",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "48976.59004711426524978203817949100181725521",
+     "upper": "48976.59004711426524978203817949100181725525"
+    },
+    {
+     "at": {
+      "v": "2600",
+      "theta": "0.53",
+      "R": "10400000",
+      "g": "13.7"
+     },
+     "value": "446138.520361182341599352769652",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "446138.5203611823415993527696521112145544657",
+     "upper": "446138.5203611823415993527696521112145544661"
+    },
+    {
+     "at": {
+      "v": "3600",
+      "theta": "1.02",
+      "R": "27000000",
+      "g": "19.3"
+     },
+     "value": "603015.43621605682019773909318",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "603015.436216056820197739093180018544081088",
+     "upper": "603015.436216056820197739093180018544081092"
+    },
+    {
+     "at": {
+      "v": "5000",
+      "theta": "1.5",
+      "R": "70000000",
+      "g": "25"
+     },
+     "value": "141130.048539121915875930472194",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "141130.0485391219158759304721937014027231959",
+     "upper": "141130.0485391219158759304721937014027231963"
+    }
+   ],
+   "test_values_version": 2,
+   "test_value_checks": [
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.2319326805986349e-51
+    }
+   ],
+   "python_digits": 30
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": false,
+  "file": "https://stoodfast.com/formulas/pure/spherical-earth-ballistic-range.json"
+ },
+ "accuracy": {
+  "status": "exact as written",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact as written",
+  "range": "v from 10 to 5000; theta from 0.05 to 1.5; R from 4e+06 to 7e+07; g from 8 to 25",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/spherical-earth-ballistic-range.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "R. R. Bate, D. D. Mueller and J. E. White, Fundamentals of Astrodynamics (Dover, New York, 1971), chapter 6: Ballistic missile trajectories",
+  "I. Newton, Philosophiae Naturalis Principia Mathematica (1687)",
+  "G. Galilei, Discorsi e dimostrazioni matematiche intorno a due nuove scienze (1638)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "spherical-earth-ballistic-range",
+  "permanent_url": "https://stoodfast.com/formulas/spherical-earth-ballistic-range.html",
+  "json": "https://stoodfast.com/formulas/spherical-earth-ballistic-range.json",
+  "fingerprint": "nff1:17690163c9ab2b69c1493572e9a91125bcf26bdacacde6885bf794a0792bba93",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "2a9edbc6611c227b",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "s": {
+    "role": "output",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "v": {
+    "role": "input",
+    "unit": "m/s",
+    "ucum": "m.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC"
+   },
+   "theta": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "R": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "g": {
+    "role": "input",
+    "unit": "m/s**2",
+    "ucum": "m.s-2",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC2"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "acos": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   },
+   "cos": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Ballistic range on a spherical Earth.\" Stoodfast formula library, formula spherical-earth-ballistic-range, record version 2a9edbc6611c227b, 2026-12-10. https://stoodfast.com/formulas/spherical-earth-ballistic-range.html",
+  "bibtex": "https://stoodfast.com/formulas/spherical-earth-ballistic-range.bib",
+  "csl_json": "https://stoodfast.com/formulas/spherical-earth-ballistic-range.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "s",
+  "unit": "m",
+  "meaning": "ground range along the surface (the planet's radius times the central range angle)"
+ }
+}

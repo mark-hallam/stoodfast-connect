@@ -416,6 +416,13 @@
    "error": null
   },
   {
+   "id": "spherical-earth-ballistic-range",
+   "title": "Ballistic range on a spherical Earth",
+   "kind": "formula",
+   "field": "mechanics",
+   "error": null
+  },
+  {
    "id": "bradt-peters-reaction-cross-section",
    "title": "Geometric nucleus-nucleus reaction cross section",
    "kind": "formula",
@@ -434,6 +441,13 @@
    "title": "Entropy photon-number inequality: least output entropy of a beam splitter (general case reported by OpenAI)",
    "kind": "formula",
    "field": "quantum",
+   "error": null
+  },
+  {
+   "id": "gorter-casimir-superfluid-density",
+   "title": "Gorter-Casimir two-fluid superfluid fraction",
+   "kind": "formula",
+   "field": "superconductivity",
    "error": null
   },
   {
@@ -698,6 +712,18 @@
    "to": "capstan-belt-friction",
    "type": "same structure",
    "note": "Coulomb friction on a curved contact sets how much input moment is needed to hold or move a load"
+  },
+  {
+   "from": "spherical-earth-ballistic-range",
+   "to": "kepler",
+   "type": "built on",
+   "note": "the trajectory is an arc of a Keplerian ellipse with a focus at the planet's centre"
+  },
+  {
+   "from": "spherical-earth-ballistic-range",
+   "to": "kepler-equation-orbit-position",
+   "type": "same structure",
+   "note": "the time of flight along the same ellipse follows from Kepler's equation between the launch and impact anomalies"
   },
   {
    "from": "blackbody-band-emission-fraction",

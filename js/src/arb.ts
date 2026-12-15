@@ -17,6 +17,7 @@
  * of fuel each time a function of the library is entered, and stops when the fuel is gone.
  */
 import type { Node, Parsed } from "./evaluate.ts";
+import { ballLayout, between, TIE_DIGITS } from "./rounding.ts";
 import { invalid, StoodfastError } from "./spec.ts";
 
 /** Why no proof could be had here. The caller computes the value another way and passes the reason on. */
@@ -457,14 +458,33 @@ export class ArbBackend {
   imagPart(v: Ball): Ball { return this.b(this.x.imag_part(v.p)); }
   realIsFinite(v: Ball): boolean { return this.x.real_finite(v.p) !== 0; }
   realHasZero(v: Ball): boolean { return this.x.real_has_zero(v.p) !== 0; }
-  /** The digits of the real part that the ball certifies, each right to within one unit of the last one shown, and how many; null for exactly zero. */
-  certified(v: Ball, digits = this.digits): [string, number | null] {
+  /**
+   * The real part to the digits that the ball certifies, rounded by the rule of rounding.ts (a half to the even digit);
+   * how many digits there are (null for exactly zero); and whether the last one is the rule's. "settled": every number
+   * in the ball rounds to the value shown. "half way": the ball holds the half way point between two decimals of this
+   * length and has shrunk to one part in 10^(digits + TIE_DIGITS) around it; the even one is shown. "open": more
+   * precision would tell.
+   */
+  certified(v: Ball, digits = this.digits): [text: string, count: number | null, state: "settled" | "half way" | "open"] {
     const x = this.x;
-    if (!x.real_finite(v.p)) return ["", 0];
-    if (x.real_zero(v.p)) return ["0", null];
-    if (x.real_has_zero(v.p)) return ["", 0];
+    if (!x.real_finite(v.p)) return ["", 0, "open"];
+    if (x.real_zero(v.p)) return ["0", null, "settled"];
+    if (x.real_has_zero(v.p)) return ["", 0, "open"];
+    // Arb's own text says how many digits the ball certifies, each within one unit of the last. Which decimal of that
+    // length is shown is then the rule's to say.
     const text = readText(x, x.certified(v.p, digits));
-    return [text, text.split(/[eE]/)[0].replace(/^[+-]+/, "").replace(".", "").replace(/^0+/, "").length];
+    const count = text.split(/[eE]/)[0].replace(/^[+-]+/, "").replace(".", "").replace(/^0+/, "").length;
+    if (!count) return [text, count, "open"];
+    const [mid, rad, exp] = readText(x, x.decimal_ball(v.p, count + TIE_DIGITS + 10)).split(" ");
+    const m = BigInt(mid), r = BigInt(rad), found = between(m - r, m + r, count);
+    if (!found) return [text, count, "open"];
+    const narrow = r * 10n ** BigInt(count + TIE_DIGITS) <= (m < 0n ? -m : m);
+    return [ballLayout(found.m, found.k + Number(exp), digits), count, found.same ? "settled" : narrow ? "half way" : "open"];
+  }
+  /** Would more precision still tell which way a number that is shown rounds? */
+  undecided(value: Ball, computed: Ball[], digits: number): boolean {
+    const open = (v: Ball, n: number) => { const [, count, state] = this.certified(v, n); return state === "open" && (count === null || count >= n); };
+    return open(value, digits) || (!this.isReal(value) && open(this.imagPart(value), digits)) || computed.some((v) => open(v, Math.min(digits, 30)));
   }
   toText(v: Ball, digits = this.digits): string {
     const [text] = this.certified(v, digits);
@@ -690,8 +710,16 @@ export class ProverSession {
   /**
    * Evaluate with rising precision until the ball certifies `digits` digits. Stops early when the work left is less than
    * the last precision took: the next one takes at least as much. `from` is the least precision to begin with, in bits.
+   * A value that is to be `shown` goes on until the last digit is settled by the rounding rule (rounding.ts), for the
+   * inputs computed on the way too.
    */
-  prove<T extends { value: Ball }>(run: (be: ArbBackend) => T, digits: number, from = 0): [ArbBackend, T] {
+  prove<T extends { value: Ball; computed?: Record<string, Ball> }>(run: (be: ArbBackend) => T, digits: number, from = 0, shown = true): [ArbBackend, T] {
+    try { return this.raise(run, digits, from, shown); } catch (e) {     // running out while the result is read counts as well
+      if (e instanceof OutOfFuel) throw new NotProvable(OUT_OF_WORK, true);
+      throw e;
+    }
+  }
+  private raise<T extends { value: Ball; computed?: Record<string, Ball> }>(run: (be: ArbBackend) => T, digits: number, from: number, shown: boolean): [ArbBackend, T] {
     let bits = Math.max(from, Math.floor(digits * 3.33) + 48), undefinedRuns = 0;
     const ceiling = this.maxBits ?? Math.max(8192, bits * 32);
     for (;;) {
@@ -699,14 +727,17 @@ export class ProverSession {
       const be = new ArbBackend(this.x, digits, bits);
       let got: T;
       try { got = run(be); } catch (e) {
-        if (e instanceof OutOfFuel) throw new NotProvable(OUT_OF_WORK, true);
         if (e instanceof StoodfastError && e.code !== "invalid_input") throw new NotProvable(e.message);
         throw e;
       }
       const [, count] = be.certified(got.value, digits);
       if (count === null || count >= digits) {
         if (!be.imagIsFinite(got.value)) throw new NotProvable("the imaginary part could not be enclosed");
-        return [be, got];
+        if (!shown || !be.undecided(got.value, Object.values(got.computed ?? {}), digits)) return [be, got];
+        if (bits >= ceiling) throw new NotProvable(`at ${bits} bits of working precision the last of ${digits} digits is not settled`);
+        if (this.x.get_fuel() < before - this.x.get_fuel()) throw new NotProvable(OUT_OF_WORK, true);
+        bits = Math.min(ceiling, bits * 2);
+        continue;
       }
       const finite = be.realIsFinite(got.value);
       undefinedRuns = finite ? 0 : undefinedRuns + 1;

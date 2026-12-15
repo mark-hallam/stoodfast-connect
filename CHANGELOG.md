@@ -20,6 +20,14 @@ contains (`stoodfast --version`).
 - **The self-check follows.** A test value is held to the digits it states. Where it carries a proven enclosure, a proven
   result must meet it: a gap between the two is a refusal at any size (`self_check.compared`). Elsewhere the limits are
   the ones there were. The warning that a record's printed values agree to so many digits is for the older shape only.
+- **Every value shown follows one rounding rule**: to the digits asked for, a half to the even digit, as in the engine that
+  writes the test values (`rounding.py`, `rounding.ts`). Until now a proven value was right to within one unit of its last
+  digit but not always the rounded one: a working precision that stopped with the half way point still inside the
+  enclosure could show the neighbour (one point of the library at 30 digits), and an exact half way value went down or
+  up as its last bits fell. Now the precision is raised until both ends of the enclosure round to the value shown; an
+  exact half way value goes to the even digit and the result says so. Computed values follow the same rule.
+- **Hosted: a proof is no longer lost when a self-check runs out of its share of the work** while a result is being read;
+  the value stood proven and checked already, but was answered as computed.
 - **What the printed Python code gives.** `get_formula` passes on `python_digits`, with a sentence where the code gives fewer
   digits than the test values (seven forms), and says that each test input is the exact decimal shown.
 - The OpenAPI document describes the new fields, all optional. The dataset has three more columns (`test_values_version`,

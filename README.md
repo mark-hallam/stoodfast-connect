@@ -266,6 +266,10 @@ Proven digits: all 30 shown. The true value lies between
 - **Inputs are read exactly.** A decimal string is that exact decimal number. A number that arrives as a float (a
   JSON number, a Python `float`) is the binary value it holds, in full: 0.1 is 0.1000000000000000055511151231257827...
   `inputs_read` says what each input was read as.
+- **One rounding rule.** A value is shown rounded to the digits asked for, a half to the even digit, by every calculator
+  here: the rule of the engine that writes the library's test values. For a proven value both ends of the enclosure round
+  to it; while they do not, the precision is raised. A value that is exactly half way (0.9999490168299375 to 15 digits)
+  goes to the even digit, and the result says that it was half way.
 - A proven value still has to agree with the record's own test values: where the record gives a proven enclosure the two
   enclosures must meet, and a gap between them is a refusal at any size; elsewhere the values must agree to one part in
   a million. That guards how this evaluator reads the form.
@@ -300,9 +304,9 @@ same enclosure and the same digits as the Python package, and the same cases hol
 - The value is checked against one to five of the record's test values, as many as the allowance covers;
   `self_check` says how many.
 
-At 30 digits, 21,516 of the library's 27,580 test points are proven within the hosted allowance (site release
+At 30 digits, 21,515 of the library's 27,580 test points are proven within the hosted allowance (site release
 2026-12-15); the Python package, with a minute for each, proves 24,378. With the site's test values at exact decimal
-inputs the counts are 21,535 of 27,511 at 30 digits and 21,698 at 15 digits. The npm packages do not contain the
+inputs the counts are 21,533 of 27,511 at 30 digits and 21,700 at 15 digits. The npm packages do not contain the
 engine: it is LGPL software, published separately with its complete source
 ([`wasm/LICENSING.md`](wasm/LICENSING.md)). A program that uses `@stoodfast/formulas` can be given the engine and
 then proves its digits as well ([`wasm/README.md`](wasm/README.md)).

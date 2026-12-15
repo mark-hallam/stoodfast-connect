@@ -46,10 +46,12 @@ NEXT_OTHER = ("claims/cooper-jacob.json", "formulas/lookup.json")
 # Records kept in both shapes of test values, whichever one the live site has: "exact-inputs" (test_values_version 2: the
 # inputs are exact decimals, each value says how many digits are known and how) and "float-inputs" (the shape before: the
 # inputs are float64 numbers in their shortest form). An ordinary form, special functions, a root search, an infinite sum,
-# an integral, values far outside float64, values computed and not proven, and Python code that gives few digits.
+# an integral, values far outside float64, values computed and not proven, Python code that gives few digits, and
+# two values whose last digit hangs on the rounding rule.
 SHAPE_RECORDS = ("kepler", "hall-factor", "blackbody", "faxen-lamm-sedimentation-boundary", "einstein-relation", "bcs-critical-field",
                  "kepler-equation-orbit-position", "harmonic-oscillator-vibrational-heat-capacity", "debye-heat-capacity",
-                 "berg-sorensen-trap-power-spectrum", "colebrook-friction-factor")
+                 "berg-sorensen-trap-power-spectrum", "colebrook-friction-factor", "spherical-earth-ballistic-range",
+                 "gorter-casimir-superfluid-density")
 
 
 def write_shape(name: str, site: Path) -> int:

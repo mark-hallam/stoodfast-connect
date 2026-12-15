@@ -28,6 +28,7 @@ from decimal import Decimal
 from fractions import Fraction
 from typing import Callable, Optional
 
+from . import rounding
 from .errors import EvaluationTimeout, InvalidInput, NotProvable, StoodfastError
 
 _DECIMAL = re.compile(r"^([+-]?)([0-9]*)(?:\.([0-9]*))?(?:[eE]([+-]?[0-9]{1,12}))?$")
@@ -587,18 +588,39 @@ class ArbBackend:
         return bool(v.imag.contains(0))
 
     def certified(self, v, digits: Optional[int] = None) -> tuple:
-        """(text, count): the digits of the real part that the ball certifies, each right to within one unit of the
-        last one shown, and how many there are. ("0", None) for a ball that is exactly zero."""
+        """(text, count): the real part to the digits that the ball certifies, rounded by the rule of rounding.py (a half to
+        the even digit), and how many digits there are. ("0", None) for a ball that is exactly zero."""
+        text, count, _state = self._read(v, digits)
+        return text, count
+
+    def rounds(self, v, digits: Optional[int] = None) -> str:
+        """Is the last digit shown the rule's? "settled": every number in the ball rounds to the value shown. "half way":
+        the ball holds the half way point between two decimals of this length and has shrunk to one part in
+        10**(digits + TIE_DIGITS) around it; the even one is shown. "open": more precision would tell."""
+        return self._read(v, digits)[2]
+
+    def _read(self, v, digits: Optional[int] = None) -> tuple:
+        digits = digits or self.digits
         x = v.real if isinstance(v, self.acb) else v
         if not x.is_finite():
-            return "", 0
+            return "", 0, "open"
         if x.is_zero():
-            return "0", None
+            return "0", None, "settled"
         if x.contains(0):
-            return "", 0
-        text = x.str(digits or self.digits, radius=False)
-        mantissa = re.split(r"[eE]", text)[0].lstrip("+-").replace(".", "").lstrip("0")
-        return text, len(mantissa)
+            return "", 0, "open"
+        # Arb's own text says how many digits the ball certifies, each within one unit of the last. Which decimal of that
+        # length is shown is then the rule's to say.
+        text = x.str(digits, radius=False)
+        count = len(re.split(r"[eE]", text)[0].lstrip("+-").replace(".", "").lstrip("0"))
+        if not count:
+            return text, count, "open"
+        mid, rad, exp = (int(t) for t in x.mid_rad_10exp(count + rounding.TIE_DIGITS + 10))
+        found = rounding.between(mid - rad, mid + rad, count)
+        if found is None:
+            return text, count, "open"
+        m, k, same = found
+        state = "settled" if same else "half way" if rad * 10 ** (count + rounding.TIE_DIGITS) <= abs(mid) else "open"
+        return rounding.ball_layout(m, k + exp, digits), count, state
 
     def to_text(self, v, digits: Optional[int] = None) -> str:
         text, _count = self.certified(v, digits)
@@ -642,8 +664,21 @@ class ArbBackend:
         return float((gap / scale).abs_upper())
 
 
-def prove(run: Callable, digits: int, deadline, max_bits: Optional[int] = None):
-    """Evaluate with rising precision until the ball certifies ``digits`` digits.
+def _open(backend, got: dict, digits: int) -> bool:
+    """Would more precision still tell which way a number that is shown rounds?"""
+    value = got["value"]
+    parts = [(value, digits)] + ([] if backend.is_real(value) else [(backend.acb(value.imag), digits)])
+    parts += [(v, min(digits, 30)) for v in (got.get("computed") or {}).values()]
+    for v, n in parts:
+        _text, count, state = backend._read(v, n)
+        if state == "open" and (count is None or count >= n):
+            return True
+    return False
+
+
+def prove(run: Callable, digits: int, deadline, max_bits: Optional[int] = None, shown: bool = True):
+    """Evaluate with rising precision until the ball certifies ``digits`` digits and, when the value is to be ``shown``,
+    until the last digit is settled by the rounding rule (rounding.py), for the inputs computed on the way too.
 
     ``run(backend)`` evaluates the form with the backend given and returns whatever the caller needs, with the value
     under "value". Returns (backend, result of run). Raises NotProvable when no precision within the budget is
@@ -667,7 +702,12 @@ def prove(run: Callable, digits: int, deadline, max_bits: Optional[int] = None):
         if count is None or count >= digits:
             if not value.imag.is_finite():
                 raise NotProvable("the imaginary part could not be enclosed")
-            return backend, got
+            if not shown or not _open(backend, got, digits):
+                return backend, got
+            if bits >= ceiling:
+                raise NotProvable(f"at {bits} bits of working precision the last of {digits} digits is not settled")
+            bits = min(ceiling, bits * 2)
+            continue
         stalls = stalls + 1 if backend.stalled else 0
         if stalls >= 2:                                           # more precision did not help the integral
             raise NotProvable(backend.stalled)

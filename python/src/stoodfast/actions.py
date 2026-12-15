@@ -15,7 +15,7 @@ import os
 import re
 from typing import Optional
 
-from . import spec
+from . import rounding, spec
 from .accuracy import EXACT_AS_WRITTEN, accuracy_of, as_written, brief as accuracy_brief
 from .cite import citation as make_citation
 from .derive import search_doc
@@ -976,7 +976,8 @@ class Library:
             picks = self._picks(usable)
             for i in picks:
                 try:
-                    there, at_point = ball.prove(lambda b, t=tests[i]: attempt(0, check=False, be=b, at=t["at"]), to_digits, clock)
+                    there, at_point = ball.prove(lambda b, t=tests[i]: attempt(0, check=False, be=b, at=t["at"]), to_digits, clock,
+                                                 shown=False)
                     want = read_reference("value", tests[i].get("value"), there)
                 except EvaluationTimeout:
                     out_of_time = True
@@ -1116,9 +1117,13 @@ class Library:
             certainty = {"certainty": PROVEN,
                          "certainty_note": "every step was ball arithmetic with a rigorous error bound (Arb): the true value of "
                                            "this form at the inputs as read lies between enclosure.lower and enclosure.upper, "
-                                           "and the value shown is within one unit of its last digit of the true value",
+                                           "and the value shown is the true value rounded to the digits shown (a half to the even digit)",
                          "enclosure": be.enclosure(value, shown_digits), "working_precision_bits": be.bits,
                          "engine": ball.engine()}
+            if be.rounds(value, shown_digits) == "half way":
+                certainty["certainty_note"] += (
+                    f". The true value is at most one part in 10^{shown_digits + rounding.TIE_DIGITS} from the half way point between two "
+                    f"decimals of {shown_digits} digits: the even one is shown")
             if be.root_searches:
                 certainty["certainty_note"] += (
                     ". The form holds a root search: the root was located from the record's starting value by the secant "

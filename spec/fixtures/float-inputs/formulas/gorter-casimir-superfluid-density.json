@@ -1,0 +1,391 @@
+{
+ "id": "gorter-casimir-superfluid-density",
+ "title": "Gorter-Casimir two-fluid superfluid fraction",
+ "computes": "the normalized superfluid density of a superconductor in the Gorter-Casimir two-fluid model",
+ "plain": "",
+ "fields": [
+  "superconductivity"
+ ],
+ "exact_definition": {
+  "text": "rho_s = 1 - (T/Tc)**4",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/superconductivity/gorter-casimir-superfluid-density.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "two-fluid superfluid fraction",
+  "expression": "1 - (T/Tc)**4",
+  "source": "C. J. Gorter and H. B. G. Casimir, Physica 1, 306 (1934); F. London, Superfluids, Vol. I (1950)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": {
+  "repository": "https://github.com/mark-hallam/stoodfast-lean",
+  "commit": "62b3810fa170a9b0d99055d4e9cfde27a3f790cb",
+  "best_kind": "limits",
+  "links": [
+   {
+    "lean_file": "Stoodfast/Fields/Superconductivity/TwoFluid.lean",
+    "theorems": [
+     "Stoodfast.Fields.Superconductivity.TwoFluid.gorterCasimir_zero",
+     "Stoodfast.Fields.Superconductivity.TwoFluid.gorterCasimir_near_Tc"
+    ],
+    "kind": "limits",
+    "proved": "rho_s = 1 at T = 0; rho_s/(1 - T/Tc) -> 4 as T -> Tc (Tc != 0).",
+    "assumed": "The Gorter-Casimir law 1 - (T/Tc)^4 as a definition.",
+    "not_proved": "Any two-fluid free-energy derivation."
+   }
+  ]
+ },
+ "lineage": [
+  {
+   "stage": "two-fluid thermodynamics",
+   "what": "The normal-electron fraction is x = (T/Tc)**4. The fourth power is the one that minimizes the Gorter-Casimir free energy to a parabolic critical field and an electronic specific heat in the superconducting state proportional to T**3, with a jump (C_s - C_n)/(gamma*Tc) = 2.",
+   "source": "C. J. Gorter and H. B. G. Casimir, Physica 1, 306 (1934); M. Tinkham, Introduction to Superconductivity, 2nd ed. (1996)"
+  },
+  {
+   "stage": "London electrodynamics",
+   "what": "The superfluid fraction is identified with 1 - x, so the penetration depth scales as (1 - (T/Tc)**4)**(-1/2).",
+   "source": "F. London, Superfluids, Vol. I, Wiley (1950)"
+  },
+  {
+   "stage": "everyday stand-in",
+   "what": "1 - (T/Tc)**4 is the closed form used in place of the BCS London-limit superfluid density, which is also 1 at T = 0 and vanishes linearly at Tc, with a different slope and a different low-temperature shape.",
+   "source": "M. Tinkham, Introduction to Superconductivity, 2nd ed. (1996)"
+  }
+ ],
+ "checked": {
+  "author": "cursor-cli (grok-4.7-medium)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "minor issues",
+  "reference": "C. J. Gorter and H. B. G. Casimir, 'On Supraconductivity I', Physica 1, 306–320 (1934); M. Tinkham, Introduction to Superconductivity, 2nd ed., McGraw-Hill (1996), Ch. 2."
+ },
+ "published_values": [
+  {
+   "at": {
+    "T": 0,
+    "Tc": 1
+   },
+   "value": 1,
+   "tolerance": 1e-15,
+   "source": "F. London, Superfluids, Vol. I, Wiley (1950): the superconducting fraction is complete at zero temperature"
+  },
+  {
+   "at": {
+    "T": 1,
+    "Tc": 2
+   },
+   "value": 0.9375,
+   "tolerance": 1e-12,
+   "source": "to trace"
+  }
+ ],
+ "defined_for": "the normalized superfluid density of a superconductor in the Gorter-Casimir two-fluid model",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "approximation of",
+   "direction": "out",
+   "to": "bcs-penetration-depth-temperature",
+   "to_title": "BCS London penetration depth against temperature",
+   "kind": "formula",
+   "note": "1 - (T/Tc)**4 is the everyday stand-in for the BCS result lambda(0)**2/lambda(T)**2; the penetration-depth ratio itself is the reciprocal square root."
+  },
+  {
+   "type": "used by",
+   "direction": "out",
+   "to": "kinetic-inductance-thin-film",
+   "to_title": "Kinetic inductance of a superconducting film",
+   "kind": "formula",
+   "note": "Thin-film kinetic inductance scales as lambda**2, so its temperature factor in this model is 1/(1 - (T/Tc)**4)."
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/gorter-casimir-superfluid-density.html",
+ "json": "https://stoodfast.com/formulas/gorter-casimir-superfluid-density.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:6949924020197f4c095710ce49a6bf52203f1912f9754dd2191d8d238e9fc135",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "1 - T^4/Tc^4"
+   },
+   "latex": {
+    "target": "1 - \\frac{{T}^{4}}{{\\mathrm{Tc}}^{4}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>&rho;</mi><mi>s</mi></msub><mo>=</mo><mrow><mn>1</mn><mo>&#x2212;</mo><mfrac><mrow><msup><mi>T</mi><mn>4</mn></msup></mrow><mrow><msup><mi>Tc</mi><mn>4</mn></msup></mrow></mfrac></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, Tc):\n    return (mp.mpf(1) + (mp.mpf(-1) * mp.power(T, mp.mpf(4)) * mp.power(Tc, mp.mpf(-4))))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      0.1,
+      50
+     ]
+    },
+    "Tc": {
+     "unit": "K",
+     "meaning": "critical temperature",
+     "range": [
+      60,
+      400
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {},
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "T": "0.1",
+      "Tc": "60.0"
+     },
+     "value": "0.999999999992283950617283948904"
+    },
+    {
+     "at": {
+      "T": "0.13869188565300278",
+      "Tc": "173.33333333333331"
+     },
+     "value": "0.999999999999590101946679747137"
+    },
+    {
+     "at": {
+      "T": "0.192354391459856",
+      "Tc": "286.66666666666663"
+     },
+     "value": "0.999999999999797278581336879227"
+    },
+    {
+     "at": {
+      "T": "0.26677993265203287",
+      "Tc": "400.0"
+     },
+     "value": "0.999999999999802133319002588872"
+    },
+    {
+     "at": {
+      "T": "0.3700021191389153",
+      "Tc": "60.0"
+     },
+     "value": "0.999999998553854987140229944121"
+    },
+    {
+     "at": {
+      "T": "0.5131629159898315",
+      "Tc": "173.33333333333331"
+     },
+     "value": "0.999999999923176745483534440799"
+    },
+    {
+     "at": {
+      "T": "0.711715324658232",
+      "Tc": "286.66666666666663"
+     },
+     "value": "0.999999999962005871909500947724"
+    },
+    {
+     "at": {
+      "T": "0.9870914042498926",
+      "Tc": "400.0"
+     },
+     "value": "0.999999999962915748753956462246"
+    },
+    {
+     "at": {
+      "T": "1.3690156816728805",
+      "Tc": "60.0"
+     },
+     "value": "0.999999728962932390793814428589"
+    },
+    {
+     "at": {
+      "T": "1.8987136637974282",
+      "Tc": "173.33333333333331"
+     },
+     "value": "0.999999985601755395772607370803"
+    },
+    {
+     "at": {
+      "T": "2.633361783471869",
+      "Tc": "286.66666666666663"
+     },
+     "value": "0.999999992879125556258448042217"
+    },
+    {
+     "at": {
+      "T": "3.652259113562679",
+      "Tc": "400.0"
+     },
+     "value": "0.999999993049655032634449958548"
+    },
+    {
+     "at": {
+      "T": "5.0653870335337245",
+      "Tc": "60.0"
+     },
+     "value": "0.999949202126090434589996956834"
+    },
+    {
+     "at": {
+      "T": "7.025280792430624",
+      "Tc": "173.33333333333331"
+     },
+     "value": "0.999997301475328167325671684669"
+    },
+    {
+     "at": {
+      "T": "9.743494403440248",
+      "Tc": "286.66666666666663"
+     },
+     "value": "0.999998665402908503340865867726"
+    },
+    {
+     "at": {
+      "T": "13.51343611662607",
+      "Tc": "400.0"
+     },
+     "value": "0.999998697363610097496826355717"
+    },
+    {
+     "at": {
+      "T": "18.742039366662617",
+      "Tc": "60.0"
+     },
+     "value": "0.990479442474441613794605749048"
+    },
+    {
+     "at": {
+      "T": "25.9936878074525",
+      "Tc": "173.33333333333331"
+     },
+     "value": "0.999494241443686016073355303539"
+    },
+    {
+     "at": {
+      "T": "36.05113577091053",
+      "Tc": "286.66666666666663"
+     },
+     "value": "0.999749869287725361919654036872"
+    },
+    {
+     "at": {
+      "T": "50.0",
+      "Tc": "400.0"
+     },
+     "value": "0.999755859375"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/gorter-casimir-superfluid-density.json"
+ },
+ "accuracy": {
+  "status": "exact as written",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": "exact as written; approximates BCS London penetration depth against temperature",
+  "range": "T from 0.1 to 50; Tc from 60 to 400",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/superconductivity/gorter-casimir-superfluid-density.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues",
+  "approximation_of": [
+   {
+    "id": "bcs-penetration-depth-temperature",
+    "title": "BCS London penetration depth against temperature",
+    "relation": "approximation of",
+    "audits": [],
+    "note": "1 - (T/Tc)**4 is the everyday stand-in for the BCS result lambda(0)**2/lambda(T)**2; the penetration-depth ratio itself is the reciprocal square root."
+   }
+  ],
+  "status_note": "Exact as written. This formula is itself an approximation of BCS London penetration depth against temperature (bcs-penetration-depth-temperature): see formulas/bcs-penetration-depth-temperature.json."
+ },
+ "sources": [
+  "C. J. Gorter and H. B. G. Casimir, Physica 1, 306 (1934)",
+  "F. London, Superfluids, Vol. I, Wiley, New York (1950)",
+  "M. Tinkham, Introduction to Superconductivity, 2nd ed., McGraw-Hill (1996)",
+  "to trace"
+ ],
+ "date_modified": "2026-12-12",
+ "identifier": {
+  "id": "gorter-casimir-superfluid-density",
+  "permanent_url": "https://stoodfast.com/formulas/gorter-casimir-superfluid-density.html",
+  "json": "https://stoodfast.com/formulas/gorter-casimir-superfluid-density.json",
+  "fingerprint": "nff1:6949924020197f4c095710ce49a6bf52203f1912f9754dd2191d8d238e9fc135",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "3fe81c3ef60e7fea",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "rho_s": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "Tc": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {},
+  "functions": {},
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Gorter-Casimir two-fluid superfluid fraction.\" Stoodfast formula library, formula gorter-casimir-superfluid-density, record version 3fe81c3ef60e7fea, 2026-12-12. https://stoodfast.com/formulas/gorter-casimir-superfluid-density.html",
+  "bibtex": "https://stoodfast.com/formulas/gorter-casimir-superfluid-density.bib",
+  "csl_json": "https://stoodfast.com/formulas/gorter-casimir-superfluid-density.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "rho_s",
+  "unit": "1",
+  "meaning": "normalized superfluid density n_s(T)/n_s(0)"
+ }
+}

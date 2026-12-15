@@ -322,10 +322,11 @@ export function digitsAgreeing(a: Wide, b: Wide, cap: number): number {
   return Math.max(0, Math.min(cap, -(gap.e + 1)));
 }
 
-/** The value to `digits` significant digits, written out when of ordinary size and with an exponent otherwise. */
+/** The value to `digits` significant digits by the rounding rule of rounding.ts (from some digits more than are shown), written out when of ordinary size and with an exponent otherwise. */
 export function showWide(v: Wide, digits: number): string {
   if (v.isZero()) return "0";
-  const rounded = v.toSignificantDigits(digits, Decimal.ROUND_HALF_EVEN);
+  const working = (v.constructor as D).precision, first = Math.max(digits, Math.min(digits + 8, working - 3));
+  const rounded = v.toSignificantDigits(first, Decimal.ROUND_HALF_EVEN).toSignificantDigits(digits, Decimal.ROUND_HALF_EVEN);
   return rounded.e >= -6 && rounded.e <= 20 ? rounded.toFixed(Math.max(0, digits - 1 - rounded.e)) : rounded.toExponential(digits - 1);
 }
 

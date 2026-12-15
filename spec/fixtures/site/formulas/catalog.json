@@ -529,6 +529,20 @@
    "accuracy_status": "reported by a lab, not independently confirmed",
    "claim_status": "reported by the authors, not independently confirmed"
   },
+  "gorter-casimir-superfluid-density": {
+   "id": "gorter-casimir-superfluid-density",
+   "title": "Gorter-Casimir two-fluid superfluid fraction",
+   "computes": "the normalized superfluid density of a superconductor in the Gorter-Casimir two-fluid model",
+   "fields": [
+    "superconductivity"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written; approximates BCS London penetration depth against temperature"
+   },
+   "json": "https://stoodfast.com/formulas/gorter-casimir-superfluid-density.json",
+   "accuracy_status": "exact as written"
+  },
   "haaland-friction-factor": {
    "id": "haaland-friction-factor",
    "title": "Haaland equation for the Darcy friction factor",
@@ -950,6 +964,22 @@
     "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/shockley-read-hall-recombination.json",
+   "accuracy_status": "exact as written"
+  },
+  "spherical-earth-ballistic-range": {
+   "id": "spherical-earth-ballistic-range",
+   "title": "Ballistic range on a spherical Earth",
+   "computes": "the ground range, measured along the surface, of a drag-free projectile launched from the surface of a non-rotating spherical planet whose gravity falls as 1/r^2, from the Keplerian ellipse it follows (the free-flight range equation)",
+   "fields": [
+    "mechanics",
+    "astrophysics",
+    "geophysics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/spherical-earth-ballistic-range.json",
    "accuracy_status": "exact as written"
   },
   "sutherland-einstein-slip-diffusivity": {

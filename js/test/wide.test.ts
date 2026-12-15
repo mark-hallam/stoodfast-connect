@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { exactDecimal } from "../src/actions.ts";
 import { parse } from "../src/evaluate.ts";
 import { Budget, buildWide, context, digitsAgreeing, showWide, WIDE_FUNCTIONS, wideCapable, wideToFloat } from "../src/wide.ts";
+import { between, halfEven, showFloat } from "../src/rounding.ts";
 import { fixtureLibrary } from "./helpers.ts";
 
 // mpmath at 60 digits, printed to 45 (scripts: python -c "import mpmath ..."): [function, arguments, value]
@@ -172,4 +173,21 @@ test("test values of version 2: inputs are decimals, and a row is held to the di
   const float = { value: "1.10517091807564763094663882346" };
   const oldShape = await plant(float, 0)("2000", 20), newShape = await plant({ ...float, digits: 30, certainty: "proven" })("2000", 20);
   assert.ok(oldShape.ok && newShape.ok && oldShape.data.self_check.max_relative_difference < newShape.data.self_check.max_relative_difference, JSON.stringify([oldShape, newShape]));
+});
+
+test("the rounding rule for values shown: a half to the even digit", () => {
+  // the exact value, the digits asked, what the rule gives
+  const ties: [string, number, string][] = [["1.0000025", 7, "1.000002"], ["1.0000035", 7, "1.000004"], ["-1.0000025", 7, "-1.000002"], ["9.9999995", 7, "10.00000"],
+    ["0.9999490168299375", 15, "0.999949016829938"], ["0.9999490168299365", 15, "0.999949016829936"]];
+  const ctx = context(31);
+  for (const [x, digits, want] of ties) {
+    assert.equal(showFloat(Number(x), digits), want, x);
+    assert.equal(showWide(new ctx(x).times(3).div(3), digits), want, x);
+    const [m, k] = halfEven(BigInt(x.replace(".", "").replace(/^(-?)0+/, "$1")), digits);
+    assert.equal(Number(`${m}e${k - x.split(".")[1].length}`), Number(want), x);
+  }
+  for (const x of [0.1, 123456.789, 5e-324, 1.7976931348623157e308, 1e21, -2.5e-7]) for (const d of [6, 10, 15, 17]) assert.equal(showFloat(x, d), x.toPrecision(d));
+  assert.deepEqual(between(1249n, 1251n, 2), { m: 12n, k: 2, same: false });
+  assert.deepEqual(between(9949n, 9951n, 2), { m: 10n, k: 3, same: false });
+  assert.equal(between(1249n, 1351n, 2), null);
 });

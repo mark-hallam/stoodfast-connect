@@ -29,6 +29,7 @@ import re
 import time
 from typing import Callable, Optional
 
+from . import rounding
 from .errors import EvaluationFailed, EvaluationTimeout, InvalidInput, NeedsMpmath, NotProvable, UnsafeFormula
 
 MAX_SOURCE_CHARS = 100_000
@@ -279,7 +280,17 @@ class MpBackend:
         return isinstance(v, self.ctx.mpf) or (hasattr(v, "imag") and v.imag == 0)
 
     def to_text(self, v, digits: Optional[int] = None) -> str:
-        return self.ctx.nstr(v, digits or self.digits, strip_zeros=False, min_fixed=-5, max_fixed=12)
+        digits = digits or self.digits
+
+        def show(x):
+            return self.ctx.nstr(x, digits, strip_zeros=False, min_fixed=-5, max_fixed=12)
+        text = show(v)
+        if not isinstance(v, self.ctx.mpf) or not self.ctx.isfinite(v):
+            return text
+        # the rounding rule for values shown (rounding.py), from some digits more than are shown
+        first = max(digits, min(digits + 8, self.ctx.dps - 3))
+        rounded = rounding.decimal_text(self.ctx.nstr(v, first + 4, strip_zeros=False), first, digits)
+        return text if rounding.decimal_text(text, digits) == rounded else show(self.ctx.mpf(str(rounded)))
 
     def to_float(self, v):
         """The value as a float64, or None when float64 cannot hold it (it would read as zero or infinity)."""
@@ -443,7 +454,12 @@ class FloatBackend:
         return True
 
     def to_text(self, v, digits: Optional[int] = None) -> str:
-        return format(v, f".{digits or self.digits}g")
+        digits = digits or self.digits
+        text = format(v, f".{digits}g")
+        if digits >= 17 or not math.isfinite(v):
+            return text
+        rounded = rounding.decimal_text(repr(float(v)), digits)      # the rule for values shown (rounding.py)
+        return text if rounding.decimal_text(text, digits) == rounded else format(float(rounded), f".{digits}g")
 
     def to_float(self, v):
         return float(v)
