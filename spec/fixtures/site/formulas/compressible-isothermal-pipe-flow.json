@@ -457,10 +457,10 @@
   "file": "https://stoodfast.com/formulas/pure/compressible-isothermal-pipe-flow.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "p1 from 4e+06 to 1e+07; p2 from 1e+06 to 3.5e+06; T from 270 to 320; M from 0.016 to 0.03; f from 0.008 to 0.02; L from 20000 to 200000; D from 0.3 to 1",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/compressible-isothermal-pipe-flow.json",

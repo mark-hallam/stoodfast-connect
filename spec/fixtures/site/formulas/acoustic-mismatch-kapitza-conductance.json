@@ -449,10 +449,10 @@
   "file": "https://stoodfast.com/formulas/pure/acoustic-mismatch-kapitza-conductance.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "T from 1 to 300; Theta from 50 to 400; c1 from 200 to 1500; c2 from 2000 to 10000; rho1 from 100 to 3000; rho2 from 1000 to 20000",
   "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/transport/acoustic-mismatch-kapitza-conductance.json",

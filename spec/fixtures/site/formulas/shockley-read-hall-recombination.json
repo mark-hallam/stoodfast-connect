@@ -420,10 +420,10 @@
   "file": "https://stoodfast.com/formulas/pure/shockley-read-hall-recombination.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "n from 1e+12 to 1e+26; p from 1e+12 to 1e+26; n1 from 1e+10 to 1e+24; p1 from 1e+10 to 1e+24; tau_n from 1e-10 to 0.001; tau_p from 1e-10 to 0.001",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/materials/shockley-read-hall-recombination.json",

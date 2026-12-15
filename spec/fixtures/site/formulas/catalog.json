@@ -40,11 +40,11 @@
     "acoustics"
    ],
    "error": {
-    "kind": "exact closed form",
+    "kind": "exact as written, closed form",
     "text": "exact as written; approximates ISO 226 equal-loudness level"
    },
    "json": "https://stoodfast.com/formulas/a-weighting-frequency-response.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "achromatic-doublet-powers": {
    "id": "achromatic-doublet-powers",
@@ -54,11 +54,11 @@
     "optics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/achromatic-doublet-powers.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "ackeret-supersonic-airfoil-lift": {
    "id": "ackeret-supersonic-airfoil-lift",
@@ -68,11 +68,11 @@
     "fluids"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/ackeret-supersonic-airfoil-lift.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "acoustic-mismatch-kapitza-conductance": {
    "id": "acoustic-mismatch-kapitza-conductance",
@@ -88,7 +88,7 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/acoustic-mismatch-kapitza-conductance.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "annular-poiseuille-flow": {
    "id": "annular-poiseuille-flow",
@@ -99,11 +99,11 @@
     "transport"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/annular-poiseuille-flow.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "area-mach-relation": {
    "id": "area-mach-relation",
@@ -118,7 +118,7 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/area-mach-relation.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "bcs-critical-field": {
    "id": "bcs-critical-field",
@@ -172,7 +172,7 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/berg-sorensen-trap-power-spectrum.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "binary-mass-function-companion": {
    "id": "binary-mass-function-companion",
@@ -187,7 +187,7 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/binary-mass-function-companion.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "biot-fast-p-wave-velocity": {
    "id": "biot-fast-p-wave-velocity",
@@ -198,11 +198,11 @@
     "acoustics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/biot-fast-p-wave-velocity.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "blackbody": {
    "id": "blackbody",
@@ -233,7 +233,7 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/blackbody-band-emission-fraction.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "blasius-boundary-layer-friction": {
    "id": "blasius-boundary-layer-friction",
@@ -244,11 +244,11 @@
     "mechanics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/blasius-boundary-layer-friction.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "bloch-gruneisen": {
    "id": "bloch-gruneisen",
@@ -277,11 +277,11 @@
     "mechanics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/bolt-torque-preload.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "bradt-peters-reaction-cross-section": {
    "id": "bradt-peters-reaction-cross-section",
@@ -291,11 +291,11 @@
     "nuclear"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/bradt-peters-reaction-cross-section.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "capstan-belt-friction": {
    "id": "capstan-belt-friction",
@@ -305,11 +305,11 @@
     "mechanics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/capstan-belt-friction.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "chandrasekhar-dynamical-friction": {
    "id": "chandrasekhar-dynamical-friction",
@@ -320,11 +320,11 @@
     "mechanics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/chandrasekhar-dynamical-friction.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "chapman-enskog-gas-viscosity": {
    "id": "chapman-enskog-gas-viscosity",
@@ -336,11 +336,11 @@
     "thermodynamics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/chapman-enskog-gas-viscosity.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "colebrook-friction-factor": {
    "id": "colebrook-friction-factor",
@@ -355,7 +355,7 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/colebrook-friction-factor.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "compressible-isothermal-pipe-flow": {
    "id": "compressible-isothermal-pipe-flow",
@@ -366,11 +366,26 @@
     "thermodynamics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/compressible-isothermal-pipe-flow.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
+  },
+  "cooper-jacob-drawdown": {
+   "id": "cooper-jacob-drawdown",
+   "title": "Cooper-Jacob late-time drawdown around a pumping well",
+   "computes": "the late-time (straight-line) drawdown at distance r from a well pumped at a constant rate in a confined aquifer, the relation used to read transmissivity from the slope and storativity from the zero-drawdown intercept of a semi-log drawdown plot",
+   "fields": [
+    "geophysics",
+    "fluids"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "<= 5.355% for 0 < u <= 0.1 against Drawdown around a pumped well (Theis) (proven by audit); exact as written"
+   },
+   "json": "https://stoodfast.com/formulas/cooper-jacob-drawdown.json",
+   "accuracy_status": "exact as written"
   },
   "crossing-number-complete-bipartite-zarankiewicz": {
    "id": "crossing-number-complete-bipartite-zarankiewicz",
@@ -380,8 +395,8 @@
     "mathematics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.json",
    "accuracy_status": "machine-checked by Stoodfast, awaiting outside review",
@@ -395,8 +410,8 @@
     "mathematics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/cubic-three-torus-isoperimetric-profile.json",
    "accuracy_status": "reported by a lab, not independently confirmed",
@@ -411,11 +426,11 @@
     "acoustics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/cylindrical-cavity-tm010-frequency.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "debye-heat-capacity": {
    "id": "debye-heat-capacity",
@@ -431,7 +446,7 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/debye-heat-capacity.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "einstein-relation": {
    "id": "einstein-relation",
@@ -461,8 +476,8 @@
     "optics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/entropy-photon-number-inequality-bound.json",
    "accuracy_status": "reported by a lab, not independently confirmed",
@@ -476,11 +491,11 @@
     "fluids"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/falkner-skan-wedge-friction.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "faxen-lamm-sedimentation-boundary": {
    "id": "faxen-lamm-sedimentation-boundary",
@@ -492,11 +507,11 @@
     "transport"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/faxen-lamm-sedimentation-boundary.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "free-ising-tree-factor-threshold": {
    "id": "free-ising-tree-factor-threshold",
@@ -507,8 +522,8 @@
     "thermodynamics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/free-ising-tree-factor-threshold.json",
    "accuracy_status": "reported by a lab, not independently confirmed",
@@ -522,11 +537,11 @@
     "fluids"
    ],
    "error": {
-    "kind": "exact closed form",
+    "kind": "exact as written, closed form",
     "text": "<= 1.425% against Colebrook–White friction factor for turbulent pipe flow (proven by audit); exact as written"
    },
    "json": "https://stoodfast.com/formulas/haaland-friction-factor.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "hall-factor": {
    "id": "hall-factor",
@@ -556,11 +571,11 @@
     "materials"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/harman-method-zt.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "henon-lane-emden-critical-hyperbola": {
    "id": "henon-lane-emden-critical-hyperbola",
@@ -570,8 +585,8 @@
     "mathematics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/henon-lane-emden-critical-hyperbola.json",
    "accuracy_status": "reported by a lab, not independently confirmed",
@@ -591,7 +606,7 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-well-zt.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "hicks-dresselhaus-quantum-wire-zt": {
    "id": "hicks-dresselhaus-quantum-wire-zt",
@@ -608,7 +623,7 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-wire-zt.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "hydrogen": {
    "id": "hydrogen",
@@ -652,7 +667,7 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/kepler-equation-orbit-position.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "lorenz-impurity": {
    "id": "lorenz-impurity",
@@ -723,7 +738,7 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/mahan-sofo-narrow-band-zt.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "mahler-general-volume-product-bound": {
    "id": "mahler-general-volume-product-bound",
@@ -733,8 +748,8 @@
     "mathematics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/mahler-general-volume-product-bound.json",
    "accuracy_status": "reported by a lab, not independently confirmed",
@@ -749,11 +764,11 @@
     "mechanics"
    ],
    "error": {
-    "kind": "exact closed form",
+    "kind": "exact as written, closed form",
     "text": "<= 16.67% against the exact answer of its audit (proven by audit); exact as written"
    },
    "json": "https://stoodfast.com/formulas/marko-siggia-wormlike-chain-force.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "metals-lattice": {
    "id": "metals-lattice",
@@ -793,11 +808,11 @@
     "mathematics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/normal-tail-probability.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "one-seventh-power-skin-friction": {
    "id": "one-seventh-power-skin-friction",
@@ -808,11 +823,11 @@
     "transport"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/one-seventh-power-skin-friction.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "perrin-ellipsoid-friction-factor": {
    "id": "perrin-ellipsoid-friction-factor",
@@ -824,11 +839,11 @@
     "chemistry"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/perrin-ellipsoid-friction-factor.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "peters-eccentric-inspiral-time": {
    "id": "peters-eccentric-inspiral-time",
@@ -842,7 +857,7 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/peters-eccentric-inspiral-time.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "planck-brightness-temperature": {
    "id": "planck-brightness-temperature",
@@ -854,11 +869,11 @@
     "thermodynamics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/planck-brightness-temperature.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "rectangular-matrix-multiplication-exponent-reported": {
    "id": "rectangular-matrix-multiplication-exponent-reported",
@@ -868,8 +883,8 @@
     "mathematics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/rectangular-matrix-multiplication-exponent-reported.json",
    "accuracy_status": "reported by a lab, not independently confirmed",
@@ -884,11 +899,11 @@
     "astrophysics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/relativistic-rocket-equation.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "seebeck-mass": {
    "id": "seebeck-mass",
@@ -915,11 +930,11 @@
     "materials"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/shockley-read-hall-recombination.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "sutherland-einstein-slip-diffusivity": {
    "id": "sutherland-einstein-slip-diffusivity",
@@ -931,11 +946,11 @@
     "chemistry"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/sutherland-einstein-slip-diffusivity.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "sutherland-gas-viscosity": {
    "id": "sutherland-gas-viscosity",
@@ -946,11 +961,11 @@
     "transport"
    ],
    "error": {
-    "kind": "exact closed form",
+    "kind": "exact as written, closed form",
     "text": "exact as written; approximates Viscosity of a dilute gas from kinetic theory"
    },
    "json": "https://stoodfast.com/formulas/sutherland-gas-viscosity.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "thermocouple-radiation-error": {
    "id": "thermocouple-radiation-error",
@@ -961,11 +976,27 @@
     "transport"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/thermocouple-radiation-error.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
+  },
+  "thomsen-weak-anisotropy-velocity": {
+   "id": "thomsen-weak-anisotropy-velocity",
+   "title": "Thomsen weak-anisotropy P-wave phase velocity in a VTI medium",
+   "computes": "the P-wave phase velocity against the phase angle from the symmetry axis in a weakly anisotropic transversely isotropic medium with a vertical symmetry axis (VTI), to first order in the Thomsen parameters epsilon and delta",
+   "fields": [
+    "geophysics",
+    "acoustics",
+    "mechanics"
+   ],
+   "error": {
+    "kind": "exact as written, closed form",
+    "text": "exact as written; first-order expansion of Exact P-wave phase velocity in a transversely isotropic (VTI) medium"
+   },
+   "json": "https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.json",
+   "accuracy_status": "exact as written"
   },
   "two-carrier-hall-coefficient": {
    "id": "two-carrier-hall-coefficient",
@@ -977,11 +1008,11 @@
     "electromagnetism"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/two-carrier-hall-coefficient.json",
-   "accuracy_status": "exact"
+   "accuracy_status": "exact as written"
   },
   "weighted-mobility": {
    "id": "weighted-mobility",
@@ -1024,8 +1055,8 @@
     "mathematics"
    ],
    "error": {
-    "kind": "exact closed form",
-    "text": "exact"
+    "kind": "exact as written, closed form",
+    "text": "exact as written"
    },
    "json": "https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.json",
    "accuracy_status": "reported by a lab, not independently confirmed",

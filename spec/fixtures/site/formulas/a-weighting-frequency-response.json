@@ -316,7 +316,7 @@
   "file": "https://stoodfast.com/formulas/pure/a-weighting-frequency-response.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": null,
   "unit": "relative fraction",
   "percent_text": "exact as written; approximates ISO 226 equal-loudness level",

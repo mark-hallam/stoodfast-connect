@@ -297,6 +297,20 @@
    "error": null
   },
   {
+   "id": "cooper-jacob-drawdown",
+   "title": "Cooper-Jacob late-time drawdown around a pumping well",
+   "kind": "formula",
+   "field": "geophysics",
+   "error": null
+  },
+  {
+   "id": "thomsen-weak-anisotropy-velocity",
+   "title": "Thomsen weak-anisotropy P-wave phase velocity in a VTI medium",
+   "kind": "formula",
+   "field": "geophysics",
+   "error": null
+  },
+  {
    "id": "debye-heat-capacity",
    "title": "Debye heat capacity of a solid",
    "kind": "formula",

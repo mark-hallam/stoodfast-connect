@@ -359,7 +359,58 @@
      "label": "proven error supplied"
     }
    ],
-   "category": "holds only to rounding"
+   "category": "holds only to rounding",
+   "same_formula_variant": {
+    "record": "cooper-jacob-drawdown",
+    "stored_as": "with_exact_euler_constant",
+    "what": "the same two-term formula with Euler's constant exactly (-euler_gamma - ln u), where the audit's headline formula has the printed 0.5772",
+    "results": [
+     {
+      "stored_at": "table/0/with_exact_euler_constant",
+      "range": "0 < u <= 0.01",
+      "proven_upper_bound": 0.002472,
+      "witness_lower_bound": 0.002470339133578292,
+      "witness_point": {
+       "u": 0.01
+      },
+      "proven_upper_bound_pct": "0.2472%",
+      "witness_lower_bound_pct": "0.247%"
+     },
+     {
+      "stored_at": "table/1/with_exact_euler_constant",
+      "range": "0 < u <= 0.02",
+      "proven_upper_bound": 0.005936,
+      "witness_lower_bound": 0.00593209425932855,
+      "witness_point": {
+       "u": 0.02
+      },
+      "proven_upper_bound_pct": "0.5936%",
+      "witness_lower_bound_pct": "0.5932%"
+     },
+     {
+      "stored_at": "table/2/with_exact_euler_constant",
+      "range": "0 < u <= 0.05",
+      "proven_upper_bound": 0.02002,
+      "witness_lower_bound": 0.020009688440358494,
+      "witness_point": {
+       "u": 0.05
+      },
+      "proven_upper_bound_pct": "2.002%",
+      "witness_lower_bound_pct": "2%"
+     },
+     {
+      "stored_at": "table/3/with_exact_euler_constant",
+      "range": "0 < u <= 0.1",
+      "proven_upper_bound": 0.05355,
+      "witness_lower_bound": 0.053515414000847736,
+      "witness_point": {
+       "u": 0.1
+      },
+      "proven_upper_bound_pct": "5.355%",
+      "witness_lower_bound_pct": "5.351%"
+     }
+    ]
+   }
   },
   {
    "id": "colebrook-swamee-jain",

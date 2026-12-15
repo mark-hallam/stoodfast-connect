@@ -299,7 +299,7 @@
   "file": "https://stoodfast.com/formulas/pure/haaland-friction-factor.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": null,
   "unit": "relative fraction",
   "percent_text": "<= 1.425% against Colebrook–White friction factor for turbulent pipe flow (proven by audit); exact as written",

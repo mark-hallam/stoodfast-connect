@@ -394,10 +394,10 @@
   "file": "https://stoodfast.com/formulas/pure/peters-eccentric-inspiral-time.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "a0 from 1e+08 to 1e+10; e0 from 0.01 to 0.95; m1 from 1e+30 to 1e+32; m2 from 1e+30 to 1e+32",
   "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/astrophysics/peters-eccentric-inspiral-time.json",

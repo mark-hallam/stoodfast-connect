@@ -358,10 +358,10 @@
   "file": "https://stoodfast.com/formulas/pure/achromatic-doublet-powers.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "phi from 0.5 to 50; V_1 from 50 to 95; V_2 from 17 to 45",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/optics/achromatic-doublet-powers.json",

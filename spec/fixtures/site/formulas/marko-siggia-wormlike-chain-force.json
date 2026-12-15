@@ -341,7 +341,7 @@
   "file": "https://stoodfast.com/formulas/pure/marko-siggia-wormlike-chain-force.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": null,
   "unit": "relative fraction",
   "percent_text": "<= 16.67% against the exact answer of its audit (proven by audit); exact as written",

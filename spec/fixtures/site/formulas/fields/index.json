@@ -6,7 +6,7 @@
    "name": "Acoustics",
    "count": 111,
    "url": "https://stoodfast.com/formulas/fields/acoustics.json",
-   "parts": 2
+   "parts": 3
   },
   "astrophysics": {
    "field": "astrophysics",
@@ -45,7 +45,7 @@
    "name": "Chemistry",
    "count": 216,
    "url": "https://stoodfast.com/formulas/fields/chemistry.json",
-   "parts": 4
+   "parts": 5
   },
   "circuits": {
    "field": "circuits",
@@ -136,7 +136,7 @@
    "name": "Nuclear",
    "count": 103,
    "url": "https://stoodfast.com/formulas/fields/nuclear.json",
-   "parts": 2
+   "parts": 3
   },
   "optics": {
    "field": "optics",

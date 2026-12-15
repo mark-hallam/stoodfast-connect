@@ -336,10 +336,10 @@
   "file": "https://stoodfast.com/formulas/pure/bradt-peters-reaction-cross-section.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "Ap from 1 to 240; At from 1 to 240; r0 from 1e-15 to 1.6e-15; b from 0 to 1.5",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/nuclear/bradt-peters-reaction-cross-section.json",

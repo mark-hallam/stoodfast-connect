@@ -3,7 +3,7 @@
 `site/` is a cut of https://stoodfast.com (site release 2026-12-15), served to both test suites as if it
 were the site. Built by `scripts/build_fixtures.py`; do not edit by hand.
 
-- **Copied byte for byte** (322 files, each checked against the site's `manifest.json`): formula records,
+- **Copied byte for byte** (327 files, each checked against the site's `manifest.json`): formula records,
   every audited claim, the claims index and the audit word index with all their parts, and the
   small index files (names, words, symbols, fields, title lists)
   that the conformance cases read.

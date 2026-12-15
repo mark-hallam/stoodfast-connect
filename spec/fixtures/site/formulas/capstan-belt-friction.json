@@ -314,10 +314,10 @@
   "file": "https://stoodfast.com/formulas/pure/capstan-belt-friction.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "mu from 0.01 to 2; theta from 0.01 to 12.56",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/capstan-belt-friction.json",

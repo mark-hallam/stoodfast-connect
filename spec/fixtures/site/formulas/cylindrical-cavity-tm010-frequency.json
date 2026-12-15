@@ -384,10 +384,10 @@
   "file": "https://stoodfast.com/formulas/pure/cylindrical-cavity-tm010-frequency.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "a from 0.01 to 1; L from 0.01 to 10; sigma from 1e+07 to 1e+09",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/electromagnetism/cylindrical-cavity-tm010-frequency.json",

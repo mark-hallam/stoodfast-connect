@@ -301,10 +301,10 @@
   "file": "https://stoodfast.com/formulas/pure/one-seventh-power-skin-friction.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "Re_L from 1e+06 to 1e+08; Re_cr from 100000 to 500000",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/one-seventh-power-skin-friction.json",

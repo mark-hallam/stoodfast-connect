@@ -479,10 +479,10 @@
   "file": "https://stoodfast.com/formulas/pure/annular-poiseuille-flow.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "G from 1 to 10000; mu from 0.0001 to 1; Ri from 0.001 to 0.05; Ro from 0.06 to 0.2",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/fluids/annular-poiseuille-flow.json",

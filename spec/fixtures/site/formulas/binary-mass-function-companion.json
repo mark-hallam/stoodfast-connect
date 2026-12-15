@@ -339,10 +339,10 @@
   "file": "https://stoodfast.com/formulas/pure/binary-mass-function-companion.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "f_M from 1e+24 to 1e+31; M1 from 2e+29 to 4e+31; incl from 0.3 to 1.5708",
   "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/astrophysics/binary-mass-function-companion.json",

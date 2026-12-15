@@ -1,0 +1,619 @@
+{
+ "id": "cooper-jacob-drawdown",
+ "title": "Cooper-Jacob late-time drawdown around a pumping well",
+ "computes": "the late-time (straight-line) drawdown at distance r from a well pumped at a constant rate in a confined aquifer, the relation used to read transmissivity from the slope and storativity from the zero-drawdown intercept of a semi-log drawdown plot",
+ "plain": "",
+ "fields": [
+  "geophysics",
+  "fluids"
+ ],
+ "exact_definition": {
+  "text": "s = Q/(4*pi*T)*(log(4*T*t/(r^2*S)) - euler_gamma)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/geophysics/cooper-jacob-drawdown.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Cooper-Jacob straight-line form (rounded constants 2.303 and 2.25)",
+  "expression": "2.303*Q/(4*pi*T)*log(2.25*T*t/(r**2*S), 10)",
+  "source": "Cooper and Jacob, 1946; Kruseman and de Ridder, 1990",
+  "note": "audited by proof: see audits_of_this_formula"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "exact parent solution",
+   "what": "transient drawdown around a well in a confined aquifer, s = Q/(4*pi*T)*W(u) with u = r^2*S/(4*T*t)",
+   "source": "Theis, 1935"
+  },
+  {
+   "stage": "late-time approximation",
+   "what": "keeping only the first two terms of the series of W(u), -euler_gamma - ln(u), valid for small u (commonly u < 0.01), which gives a straight line of drawdown against log time; transmissivity follows from the drawdown per log cycle, T = 2.303*Q/(4*pi*ds), and storativity from the zero-drawdown intercept time t0, S = 2.25*T*t0/r^2",
+   "source": "Cooper and Jacob, 1946"
+  },
+  {
+   "stage": "handbook practice",
+   "what": "time-drawdown, distance-drawdown and composite straight-line methods for pumping-test analysis",
+   "source": "Kruseman and de Ridder, 1990"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-fable-5-2)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "minor issues",
+  "reference": "Theis, Trans. AGU 16, 519–524 (1935): s = Q/(4πT) W(u), u = r^2 S/(4 T t), W(u) = E_1(u) = -γ - ln(u) + sum_{n=1}^∞ (-1)^{n+1} u^n/(n·n!). Cooper and Jacob, Trans. AGU 27(4), 526–534 (1946): for small u (commonly u < 0.01), s = Q/(4πT) [ln(4 T t/(r^2 S)) - γ]; per log10 cycle, T = 2.303 Q/(4π Δs) and S = 2.25 T t_0/r^2. The rounded field form is (2.303 Q)/(4π T) log10(2.25 T t/(r^2 S)), and 2.303/(4π) ≈ 0.183."
+ },
+ "published_values": [
+  {
+   "at": {
+    "Q": 12.566370614359172,
+    "T": 1,
+    "S": 4e-06,
+    "r": 1,
+    "t": 1
+   },
+   "value": 13.24,
+   "tolerance": 0.001,
+   "source": "Tabulated Theis well function W(u = 1e-6) = 13.24 (Wenzel 1942, USGS Water-Supply Paper 887; reproduced in Freeze and Cherry 1979, Table 8.1). Here Q/(4*pi*T) = 1 and u = 1e-6, where the Cooper-Jacob line and W(u) agree to about 1e-6."
+  },
+  {
+   "at": {
+    "Q": 12.566370614359172,
+    "T": 1,
+    "S": 4e-10,
+    "r": 1,
+    "t": 1
+   },
+   "value": 22.45,
+   "tolerance": 0.001,
+   "source": "Tabulated Theis well function W(u = 1e-10) = 22.45 (Wenzel 1942, USGS Water-Supply Paper 887; reproduced in Freeze and Cherry 1979, Table 8.1). Here Q/(4*pi*T) = 1 and u = 1e-10."
+  }
+ ],
+ "defined_for": "the late-time (straight-line) drawdown at distance r from a well pumped at a constant rate in a confined aquifer, the relation used to read transmissivity from the slope and storativity from the zero-drawdown intercept of a semi-log drawdown plot",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "theis-well-drawdown",
+   "to_title": "Drawdown around a pumped well (Theis)",
+   "kind": "formula",
+   "note": "the late-time (small u) limit of the Theis solution: W(u) -> -euler_gamma - ln(u)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "hantush-leaky-aquifer-drawdown",
+   "to_title": "Drawdown around a pumped well in a leaky aquifer",
+   "kind": "formula",
+   "note": "the leaky-aquifer well function reduces to the Theis function, and so to this line at late time, when leakage vanishes"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "papadopulos-cooper-large-diameter-well",
+   "to_title": "Drawdown in a large-diameter pumped well",
+   "kind": "formula",
+   "note": "the large-diameter well solution tends to the Theis and Cooper-Jacob behaviour once wellbore storage has died out"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/cooper-jacob-drawdown.html",
+ "json": "https://stoodfast.com/formulas/cooper-jacob-drawdown.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:2639f06f0ea4bb4f2cf09e83657503420d8ec740974c3b311d3e150ff945fb26",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/4)*Q*(log(4*T*t/(S*r^2)) - euler_gamma)/(pi*T)"
+   },
+   "latex": {
+    "target": "\\frac{Q \\left(\\ln\\left(\\frac{4 T t}{S {r}^{2}}\\right) - \\gamma\\right)}{4 \\pi T}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><mi>Q</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mn>4</mn><mo>&#x2062;</mo><mi>T</mi><mo>&#x2062;</mo><mi>t</mi></mrow><mrow><mi>S</mi><mo>&#x2062;</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow></mrow><mo>&#x2212;</mo><mi>&#x3B3;</mi></mrow><mo>)</mo></mrow></mrow><mrow><mn>4</mn><mo>&#x2062;</mo><mi>&#x3C0;</mi><mo>&#x2062;</mo><mi>T</mi></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(Q, S, T, r, t):\n    return (mp.mpf(1)/4 * Q * ((mp.mpf(-1) * mp.euler) + mp.log((mp.mpf(4) * T * t * mp.power(S, mp.mpf(-1)) * mp.power(r, mp.mpf(-2))))) * mp.power(mp.pi, mp.mpf(-1)) * mp.power(T, mp.mpf(-1)))\n"
+   },
+   "symbols": {
+    "Q": {
+     "unit": "m**3/s",
+     "meaning": "constant pumping rate",
+     "range": [
+      0.001,
+      0.1
+     ]
+    },
+    "T": {
+     "unit": "m**2/s",
+     "meaning": "aquifer transmissivity",
+     "range": [
+      0.001,
+      0.1
+     ]
+    },
+    "S": {
+     "unit": "1",
+     "meaning": "aquifer storativity (dimensionless)",
+     "range": [
+      1e-05,
+      0.001
+     ]
+    },
+    "r": {
+     "unit": "m",
+     "meaning": "radial distance from the pumping well to the observation point",
+     "range": [
+      1,
+      20
+     ]
+    },
+    "t": {
+     "unit": "s",
+     "meaning": "time since pumping began",
+     "range": [
+      10000.0,
+      1000000.0
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "log": "log(x): the natural logarithm"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 3.484129388913989e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "Q": "0.001",
+      "T": "0.001",
+      "S": "1e-05",
+      "r": "1.0",
+      "t": "10000.0"
+     },
+     "value": "1.16378783524589040796444694201"
+    },
+    {
+     "at": {
+      "Q": "0.0012742749857031334",
+      "T": "0.004641588833612777",
+      "S": "4.641588833612782e-05",
+      "r": "2.7144176165949068",
+      "t": "46415.88833612782"
+     },
+     "value": "0.309404252343036997796082896178"
+    },
+    {
+     "at": {
+      "Q": "0.001623776739188721",
+      "T": "0.021544346900318832",
+      "S": "0.00021544346900318823",
+      "r": "7.368062997280774",
+      "t": "215443.46900318822"
+     },
+     "value": "0.0821705405734655807193471304056"
+    },
+    {
+     "at": {
+      "Q": "0.00206913808111479",
+      "T": "0.1",
+      "S": "0.001",
+      "r": "20.0",
+      "t": "1000000.0"
+     },
+     "value": "0.0217977496708268326741893813292"
+    },
+    {
+     "at": {
+      "Q": "0.0026366508987303583",
+      "T": "0.001",
+      "S": "1e-05",
+      "r": "1.0",
+      "t": "10000.0"
+     },
+     "value": "3.06850224173253502958688034903"
+    },
+    {
+     "at": {
+      "Q": "0.003359818286283781",
+      "T": "0.004641588833612777",
+      "S": "4.641588833612782e-05",
+      "r": "2.7144176165949068",
+      "t": "46415.88833612782"
+     },
+     "value": "0.815791000011263034219092937838"
+    },
+    {
+     "at": {
+      "Q": "0.004281332398719396",
+      "T": "0.021544346900318832",
+      "S": "0.00021544346900318823",
+      "r": "7.368062997280774",
+      "t": "215443.46900318822"
+     },
+     "value": "0.216655029652187586257699094202"
+    },
+    {
+     "at": {
+      "Q": "0.00545559478116852",
+      "T": "0.1",
+      "S": "0.001",
+      "r": "20.0",
+      "t": "1000000.0"
+     },
+     "value": "0.0574730562598849349803791059425"
+    },
+    {
+     "at": {
+      "Q": "0.0069519279617756054",
+      "T": "0.001",
+      "S": "1e-05",
+      "r": "1.0",
+      "t": "10000.0"
+     },
+     "value": "8.09056919342020684974836654982"
+    },
+    {
+     "at": {
+      "Q": "0.008858667904100823",
+      "T": "0.004641588833612777",
+      "S": "4.641588833612782e-05",
+      "r": "2.7144176165949068",
+      "t": "46415.88833612782"
+     },
+     "value": "2.15095607335583417864233802575"
+    },
+    {
+     "at": {
+      "Q": "0.011288378916846888",
+      "T": "0.021544346900318832",
+      "S": "0.00021544346900318823",
+      "r": "7.368062997280774",
+      "t": "215443.46900318822"
+     },
+     "value": "0.571243678646892465949375179979"
+    },
+    {
+     "at": {
+      "Q": "0.01438449888287663",
+      "T": "0.1",
+      "S": "0.001",
+      "r": "20.0",
+      "t": "1000000.0"
+     },
+     "value": "0.151536385440406057608585194141"
+    },
+    {
+     "at": {
+      "Q": "0.018329807108324356",
+      "T": "0.001",
+      "S": "1e-05",
+      "r": "1.0",
+      "t": "10000.0"
+     },
+     "value": "21.3320065350715366021706874048"
+    },
+    {
+     "at": {
+      "Q": "0.023357214690901212",
+      "T": "0.004641588833612777",
+      "S": "4.641588833612782e-05",
+      "r": "2.7144176165949068",
+      "t": "46415.88833612782"
+     },
+     "value": "5.67132026394318242349778880966"
+    },
+    {
+     "at": {
+      "Q": "0.029763514416313176",
+      "T": "0.021544346900318832",
+      "S": "0.00021544346900318823",
+      "r": "7.368062997280774",
+      "t": "215443.46900318822"
+     },
+     "value": "1.50617015869836498957796268753"
+    },
+    {
+     "at": {
+      "Q": "0.0379269019073225",
+      "T": "0.1",
+      "S": "0.001",
+      "r": "20.0",
+      "t": "1000000.0"
+     },
+     "value": "0.399548546861796601536065724523"
+    },
+    {
+     "at": {
+      "Q": "0.04832930238571752",
+      "T": "0.001",
+      "S": "1e-05",
+      "r": "1.0",
+      "t": "10000.0"
+     },
+     "value": "56.2450542024182359277698972574"
+    },
+    {
+     "at": {
+      "Q": "0.06158482110660261",
+      "T": "0.004641588833612777",
+      "S": "4.641588833612782e-05",
+      "r": "2.7144176165949068",
+      "t": "46415.88833612782"
+     },
+     "value": "14.9532916709134840404406428467"
+    },
+    {
+     "at": {
+      "Q": "0.07847599703514611",
+      "T": "0.021544346900318832",
+      "S": "0.00021544346900318823",
+      "r": "7.368062997280774",
+      "t": "215443.46900318822"
+     },
+     "value": "3.97124490257289054621042005714"
+    },
+    {
+     "at": {
+      "Q": "0.1",
+      "T": "0.1",
+      "S": "0.001",
+      "r": "20.0",
+      "t": "1000000.0"
+     },
+     "value": "1.05347003516956461888025818557"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/cooper-jacob-drawdown.json"
+ },
+ "accuracy": {
+  "status": "exact as written",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": "<= 5.355% for 0 < u <= 0.1 against Drawdown around a pumped well (Theis) (proven by audit); exact as written",
+  "range": "Q from 0.001 to 0.1; T from 0.001 to 0.1; S from 1e-05 to 0.001; r from 1 to 20; t from 10000 to 1e+06",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/geophysics/cooper-jacob-drawdown.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues",
+  "approximation_of": [
+   {
+    "id": "theis-well-drawdown",
+    "title": "Drawdown around a pumped well (Theis)",
+    "relation": "late-time limit of",
+    "audits": [
+     "cooper-jacob"
+    ],
+    "note": "the late-time (small u) limit of the Theis solution: W(u) -> -euler_gamma - ln(u)"
+   }
+  ],
+  "status_note": "Exact as written. This formula is linked by the relationship map to Drawdown around a pumped well (Theis) (theis-well-drawdown) with the note: the late-time (small u) limit of the Theis solution: W(u) -> -euler_gamma - ln(u); an audit proves its error against that entry is at most 0.2472% for 0 < u <= 0.01, at most 0.5936% for 0 < u <= 0.02, at most 2.002% for 0 < u <= 0.05 and at most 5.355% for 0 < u <= 0.1 (claims/cooper-jacob, its stored result with_exact_euler_constant: the same two-term formula with Euler's constant exactly (-euler_gamma - ln u), where the audit's headline formula has the printed 0.5772)."
+ },
+ "audits_of_this_formula": [
+  {
+   "claim_id": "cooper-jacob",
+   "name": "Cooper-Jacob well test: stored result with_exact_euler_constant",
+   "kind": "proven error bound",
+   "relation": "this formula itself (the same two-term formula with Euler's constant exactly (-euler_gamma - ln u), where the audit's headline formula has the printed 0.5772), audited against the exact definition of Drawdown around a pumped well (Theis) (theis-well-drawdown)",
+   "formula": "W(u) ~ -0.5772 - ln u (the drawdown s = Q W(u)/(4 pi T) with this W)",
+   "citation": "H. H. Cooper and C. E. Jacob, 'A generalized graphical method for evaluating formation constants and summarizing well-field history', Trans. AGU 27(4), 526-534 (1946), doi:10.1029/TR027i004p00526",
+   "range": "0 < u <= 0.01",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.002472,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.2472%",
+    "error_kind": "relative",
+    "range": "0 < u <= 0.01",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.002470339133578292,
+   "worst_point": {
+    "u": 0.01
+   },
+   "claim_quoted": null,
+   "stored_at": "table/0/with_exact_euler_constant",
+   "json": "https://stoodfast.com/claims/cooper-jacob.json",
+   "page": "https://stoodfast.com/claims/cooper-jacob.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+  },
+  {
+   "claim_id": "cooper-jacob",
+   "name": "Cooper-Jacob well test: stored result with_exact_euler_constant",
+   "kind": "proven error bound",
+   "relation": "this formula itself (the same two-term formula with Euler's constant exactly (-euler_gamma - ln u), where the audit's headline formula has the printed 0.5772), audited against the exact definition of Drawdown around a pumped well (Theis) (theis-well-drawdown)",
+   "formula": "W(u) ~ -0.5772 - ln u (the drawdown s = Q W(u)/(4 pi T) with this W)",
+   "citation": "H. H. Cooper and C. E. Jacob, 'A generalized graphical method for evaluating formation constants and summarizing well-field history', Trans. AGU 27(4), 526-534 (1946), doi:10.1029/TR027i004p00526",
+   "range": "0 < u <= 0.02",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.005936,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.5936%",
+    "error_kind": "relative",
+    "range": "0 < u <= 0.02",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.00593209425932855,
+   "worst_point": {
+    "u": 0.02
+   },
+   "claim_quoted": null,
+   "stored_at": "table/1/with_exact_euler_constant",
+   "json": "https://stoodfast.com/claims/cooper-jacob.json",
+   "page": "https://stoodfast.com/claims/cooper-jacob.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+  },
+  {
+   "claim_id": "cooper-jacob",
+   "name": "Cooper-Jacob well test: stored result with_exact_euler_constant",
+   "kind": "proven error bound",
+   "relation": "this formula itself (the same two-term formula with Euler's constant exactly (-euler_gamma - ln u), where the audit's headline formula has the printed 0.5772), audited against the exact definition of Drawdown around a pumped well (Theis) (theis-well-drawdown)",
+   "formula": "W(u) ~ -0.5772 - ln u (the drawdown s = Q W(u)/(4 pi T) with this W)",
+   "citation": "H. H. Cooper and C. E. Jacob, 'A generalized graphical method for evaluating formation constants and summarizing well-field history', Trans. AGU 27(4), 526-534 (1946), doi:10.1029/TR027i004p00526",
+   "range": "0 < u <= 0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.02002,
+    "unit": "relative fraction",
+    "percent_text": "<= 2.002%",
+    "error_kind": "relative",
+    "range": "0 < u <= 0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.020009688440358494,
+   "worst_point": {
+    "u": 0.05
+   },
+   "claim_quoted": null,
+   "stored_at": "table/2/with_exact_euler_constant",
+   "json": "https://stoodfast.com/claims/cooper-jacob.json",
+   "page": "https://stoodfast.com/claims/cooper-jacob.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+  },
+  {
+   "claim_id": "cooper-jacob",
+   "name": "Cooper-Jacob well test: stored result with_exact_euler_constant",
+   "kind": "proven error bound",
+   "relation": "this formula itself (the same two-term formula with Euler's constant exactly (-euler_gamma - ln u), where the audit's headline formula has the printed 0.5772), audited against the exact definition of Drawdown around a pumped well (Theis) (theis-well-drawdown)",
+   "formula": "W(u) ~ -0.5772 - ln u (the drawdown s = Q W(u)/(4 pi T) with this W)",
+   "citation": "H. H. Cooper and C. E. Jacob, 'A generalized graphical method for evaluating formation constants and summarizing well-field history', Trans. AGU 27(4), 526-534 (1946), doi:10.1029/TR027i004p00526",
+   "range": "0 < u <= 0.1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.05355,
+    "unit": "relative fraction",
+    "percent_text": "<= 5.355%",
+    "error_kind": "relative",
+    "range": "0 < u <= 0.1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+   },
+   "error_at_least": 0.053515414000847736,
+   "worst_point": {
+    "u": 0.1
+   },
+   "claim_quoted": null,
+   "stored_at": "table/3/with_exact_euler_constant",
+   "json": "https://stoodfast.com/claims/cooper-jacob.json",
+   "page": "https://stoodfast.com/claims/cooper-jacob.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
+  }
+ ],
+ "sources": [
+  "H. H. Cooper Jr. and C. E. Jacob, A generalized graphical method for evaluating formation constants and summarizing well-field history, Trans. Am. Geophys. Union 27(4), 526-534 (1946)",
+  "C. V. Theis, The relation between the lowering of the piezometric surface and the rate and duration of discharge of a well using ground-water storage, Trans. Am. Geophys. Union 16, 519-524 (1935)",
+  "L. K. Wenzel, Methods for determining permeability of water-bearing materials, U.S. Geological Survey Water-Supply Paper 887 (1942)",
+  "R. A. Freeze and J. A. Cherry, Groundwater, Prentice-Hall (1979), Table 8.1",
+  "G. P. Kruseman and N. A. de Ridder, Analysis and Evaluation of Pumping Test Data, 2nd ed., ILRI Publication 47 (1990)"
+ ],
+ "date_modified": "2026-12-14",
+ "identifier": {
+  "id": "cooper-jacob-drawdown",
+  "permanent_url": "https://stoodfast.com/formulas/cooper-jacob-drawdown.html",
+  "json": "https://stoodfast.com/formulas/cooper-jacob-drawdown.json",
+  "fingerprint": "nff1:2639f06f0ea4bb4f2cf09e83657503420d8ec740974c3b311d3e150ff945fb26",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "1d4b9f59c853217c",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "s": {
+    "role": "output",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "Q": {
+    "role": "input",
+    "unit": "m**3/s",
+    "ucum": "m3.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M3-PER-SEC"
+   },
+   "T": {
+    "role": "input",
+    "unit": "m**2/s",
+    "ucum": "m2.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M2-PER-SEC"
+   },
+   "S": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "r": {
+    "role": "input",
+    "unit": "m",
+    "ucum": "m",
+    "qudt_unit": "http://qudt.org/vocab/unit/M"
+   },
+   "t": {
+    "role": "input",
+    "unit": "s",
+    "ucum": "s",
+    "qudt_unit": "http://qudt.org/vocab/unit/SEC"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "log": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Cooper-Jacob late-time drawdown around a pumping well.\" Stoodfast formula library, formula cooper-jacob-drawdown, record version 1d4b9f59c853217c, 2026-12-14. https://stoodfast.com/formulas/cooper-jacob-drawdown.html",
+  "bibtex": "https://stoodfast.com/formulas/cooper-jacob-drawdown.bib",
+  "csl_json": "https://stoodfast.com/formulas/cooper-jacob-drawdown.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "s",
+  "unit": "m",
+  "meaning": "drawdown of hydraulic head at distance r and time t"
+ }
+}

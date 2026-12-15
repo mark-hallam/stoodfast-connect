@@ -425,10 +425,10 @@
   "file": "https://stoodfast.com/formulas/pure/faxen-lamm-sedimentation-boundary.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "r from 0.062 to 0.072; r_m from 0.058 to 0.061; s from 1e-13 to 1e-11; w from 100 to 7000; D from 1e-12 to 1e-10; t from 60 to 20000",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/faxen-lamm-sedimentation-boundary.json",

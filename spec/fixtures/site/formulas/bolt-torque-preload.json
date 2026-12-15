@@ -448,10 +448,10 @@
   "file": "https://stoodfast.com/formulas/pure/bolt-torque-preload.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "F from 1000 to 100000; d_m from 0.004 to 0.03; l from 0.0005 to 0.004; f from 0.05 to 0.3; f_c from 0.05 to 0.3; d_c from 0.005 to 0.05; alpha from 0 to 0.55",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mechanics/bolt-torque-preload.json",

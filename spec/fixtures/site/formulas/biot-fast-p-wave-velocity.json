@@ -510,10 +510,10 @@
   "file": "https://stoodfast.com/formulas/pure/biot-fast-p-wave-velocity.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "H from 2e+10 to 4e+10; C from 3e+09 to 7e+09; M from 5e+09 to 1e+10; rho from 2000 to 2600; rho_f from 900 to 1100; m from 3000 to 10000; b from 1e+08 to 1e+10; w from 100 to 1e+08",
   "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/geophysics/biot-fast-p-wave-velocity.json",

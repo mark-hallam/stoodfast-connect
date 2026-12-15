@@ -521,10 +521,10 @@
   "file": "https://stoodfast.com/formulas/pure/berg-sorensen-trap-power-spectrum.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": 0,
   "unit": "relative fraction",
-  "percent_text": "exact",
+  "percent_text": "exact as written",
   "range": "f from 1 to 400; f_s from 1000 to 100000; T from 278 to 318; eta from 0.0007 to 0.0015; R from 1e-07 to 2e-06; rho_f from 900 to 1100; rho_p from 1000 to 2200; kappa from 1e-07 to 0.001",
   "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
   "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/berg-sorensen-trap-power-spectrum.json",

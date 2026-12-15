@@ -1,0 +1,466 @@
+{
+ "id": "thomsen-weak-anisotropy-velocity",
+ "title": "Thomsen weak-anisotropy P-wave phase velocity in a VTI medium",
+ "computes": "the P-wave phase velocity against the phase angle from the symmetry axis in a weakly anisotropic transversely isotropic medium with a vertical symmetry axis (VTI), to first order in the Thomsen parameters epsilon and delta",
+ "plain": "",
+ "fields": [
+  "geophysics",
+  "acoustics",
+  "mechanics"
+ ],
+ "exact_definition": {
+  "text": "v_P = alpha0*(1 + delta*sin(theta)^2*cos(theta)^2 + epsilon*sin(theta)^4)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/geophysics/thomsen-weak-anisotropy-velocity.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Thomsen weak-anisotropy P-wave phase velocity",
+  "expression": "alpha0*(1 + delta*sin(theta)**2*cos(theta)**2 + epsilon*sin(theta)**4)",
+  "source": "L. Thomsen, Geophysics 51, 1954 (1986)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "exact parent",
+   "what": "the exact VTI phase velocities from the Christoffel equation, written in terms of the five stiffnesses C11, C13, C33, C44, C66 and density",
+   "source": "to trace (the form Thomsen starts from follows Daley and Hron, 1977)"
+  },
+  {
+   "stage": "weak-anisotropy linearisation",
+   "what": "expansion of the exact velocities to first order in epsilon, delta and gam (the SH parameter, usually written gamma), giving v_P = alpha0*(1 + delta*sin^2*cos^2 + epsilon*sin^4), v_SV = beta0*(1 + (alpha0/beta0)^2*(epsilon - delta)*sin^2*cos^2) and v_SH = beta0*(1 + gam*sin^2), where beta0 is the vertical S velocity",
+   "source": "L. Thomsen, Geophysics 51, 1954 (1986)"
+  },
+  {
+   "stage": "scope of this entry",
+   "what": "the target here is the P-wave formula; the SV and SH companions are recorded above in words because they need the extra inputs beta0 and gam",
+   "source": "this spec"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-fable-5-2)",
+  "reviewer": "cursor-cli (grok-4.7-medium)",
+  "review": "correct",
+  "reference": "L. Thomsen, Weak elastic anisotropy, Geophysics 51(10), 1954-1966 (1986), eq. (16a): v_P(θ)=α0[1+δ sin²θ cos²θ+ε sin⁴θ], with ε=(C11−C33)/(2 C33), δ=[(C13+C44)²−(C33−C44)²]/(2 C33 (C33−C44)), α0=√(C33/ρ). Equivalent form α0[1+δ sin²θ+(ε−δ) sin⁴θ] is the same identity (Tsvankin, Seismic Signatures and Analysis of Reflection Data in Anisotropic Media, Pergamon, 2001). Small-angle limit α0(1+δ θ²), θ=π/2 limit α0(1+ε), θ=0 limit α0, and the 45° reduction α0[1+(ε+δ)/4] all follow from that expression; horizontal and 45° anchors 1.1 and 3225 match it."
+ },
+ "published_values": [
+  {
+   "at": {
+    "alpha0": 1,
+    "theta": 1.5707963267948966,
+    "epsilon": 0.1,
+    "delta": 0.05
+   },
+   "value": 1.1,
+   "tolerance": 1e-09,
+   "source": "Analytic anchor, not a measured table value: Thomsen (1986) gives epsilon as the fractional difference between horizontal and vertical P velocity in the weak-anisotropy form, so v_P(pi/2) = alpha0*(1 + epsilon). A published tabulated velocity-versus-angle value is still to trace."
+  },
+  {
+   "at": {
+    "alpha0": 3000,
+    "theta": 0.7853981633974483,
+    "epsilon": 0.2,
+    "delta": 0.1
+   },
+   "value": 3225,
+   "tolerance": 1e-09,
+   "source": "Analytic anchor, not a measured table value: at 45 degrees the weak-anisotropy form of Thomsen (1986) reduces to alpha0*(1 + (delta + epsilon)/4). A published tabulated value is still to trace."
+  }
+ ],
+ "defined_for": "the P-wave phase velocity against the phase angle from the symmetry axis in a weakly anisotropic transversely isotropic medium with a vertical symmetry axis (VTI), to first order in the Thomsen parameters epsilon and delta",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "vti-exact-phase-velocity",
+   "to_title": "Exact P-wave phase velocity in a transversely isotropic (VTI) medium",
+   "kind": "formula",
+   "note": "this is the first-order expansion of the exact VTI P-wave phase velocity in small epsilon and delta"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "layered-nmo-traveltime",
+   "to_title": "Exact reflection traveltime through flat layers",
+   "kind": "formula",
+   "note": "the same delta sets the short-spread P-wave normal-moveout velocity of a horizontal VTI layer, alpha0*sqrt(1 + 2*delta)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "zoeppritz-pp-reflection-coefficient",
+   "to_title": "Zoeppritz P-to-P reflection coefficient",
+   "kind": "formula",
+   "note": "the isotropic reflection problem whose anisotropic extensions are written with the same Thomsen parameters"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.html",
+ "json": "https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:e94b68dc58f5209f66f770be02b8ae39cc28f7dee4839e07229daf7df39ca8bf",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "alpha0*(1 + delta*cos(theta)^2*sin(theta)^2 + epsilon*sin(theta)^4)"
+   },
+   "latex": {
+    "target": "\\mathrm{alpha0} \\left(1 + \\delta {\\cos\\left(\\theta\\right)}^{2} {\\sin\\left(\\theta\\right)}^{2} + \\epsilon {\\sin\\left(\\theta\\right)}^{4}\\right)"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>v</mi><mi>P</mi></msub><mo>=</mo><mrow><mi>alpha0</mi><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi>&delta;</mi><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">cos</mi><mrow><mo>(</mo><mrow><mi>&theta;</mi></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">sin</mi><mrow><mo>(</mo><mrow><mi>&theta;</mi></mrow><mo>)</mo></mrow></mrow><mn>2</mn></msup></mrow><mo>+</mo><mrow><mi>&epsilon;</mi><mo>&#x2062;</mo><msup><mrow><mi mathvariant=\"normal\">sin</mi><mrow><mo>(</mo><mrow><mi>&theta;</mi></mrow><mo>)</mo></mrow></mrow><mn>4</mn></msup></mrow></mrow><mo>)</mo></mrow></mrow></mrow></math>"
+   },
+   "python": {
+    "target": "def f(alpha0, delta, epsilon, theta):\n    return (alpha0 * (mp.mpf(1) + (delta * mp.power(mp.cos(theta), mp.mpf(2)) * mp.power(mp.sin(theta), mp.mpf(2))) + (epsilon * mp.power(mp.sin(theta), mp.mpf(4)))))\n"
+   },
+   "symbols": {
+    "alpha0": {
+     "unit": "m/s",
+     "meaning": "vertical P-wave velocity, sqrt(C33/density)",
+     "range": [
+      1500,
+      6000
+     ]
+    },
+    "theta": {
+     "unit": "1",
+     "meaning": "phase angle between the wavefront normal and the vertical symmetry axis, in radians",
+     "range": [
+      0,
+      1.5707
+     ]
+    },
+    "epsilon": {
+     "unit": "1",
+     "meaning": "Thomsen parameter epsilon = (C11 - C33)/(2*C33), the fractional difference between horizontal and vertical P velocity",
+     "range": [
+      0,
+      0.3
+     ]
+    },
+    "delta": {
+     "unit": "1",
+     "meaning": "Thomsen parameter delta = ((C13 + C44)^2 - (C33 - C44)^2)/(2*C33*(C33 - C44)), which controls the near-vertical P-wave angle dependence",
+     "range": [
+      -0.2,
+      0.3
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "cos": "cos",
+    "sin": "sin"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 2.666733862097579e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "alpha0": "1500.0",
+      "theta": "0.0",
+      "epsilon": "0.0",
+      "delta": "-0.2"
+     },
+     "value": "1500.0"
+    },
+    {
+     "at": {
+      "alpha0": "1736.842105263158",
+      "theta": "0.5235666666666666",
+      "epsilon": "0.09999999999999999",
+      "delta": "-0.033333333333333354"
+     },
+     "value": "1736.84049558440271224570976003"
+    },
+    {
+     "at": {
+      "alpha0": "1973.6842105263158",
+      "theta": "1.0471333333333332",
+      "epsilon": "0.19999999999999998",
+      "delta": "0.1333333333333333"
+     },
+     "value": "2245.04017708203386710916496277"
+    },
+    {
+     "at": {
+      "alpha0": "2210.5263157894738",
+      "theta": "1.5707",
+      "epsilon": "0.3",
+      "delta": "0.3"
+     },
+     "value": "2873.68420437297230732079651532"
+    },
+    {
+     "at": {
+      "alpha0": "2447.3684210526317",
+      "theta": "0.0",
+      "epsilon": "0.0",
+      "delta": "-0.2"
+     },
+     "value": "2447.3684210526316746836528182"
+    },
+    {
+     "at": {
+      "alpha0": "2684.210526315789",
+      "theta": "0.5235666666666666",
+      "epsilon": "0.09999999999999999",
+      "delta": "-0.033333333333333354"
+     },
+     "value": "2684.20803863044018322315463805"
+    },
+    {
+     "at": {
+      "alpha0": "2921.0526315789475",
+      "theta": "1.0471333333333332",
+      "epsilon": "0.19999999999999998",
+      "delta": "0.1333333333333333"
+     },
+     "value": "3322.65946208141020608463780921"
+    },
+    {
+     "at": {
+      "alpha0": "3157.894736842105",
+      "theta": "1.5707",
+      "epsilon": "0.3",
+      "delta": "0.3"
+     },
+     "value": "4105.26314910424564659694797627"
+    },
+    {
+     "at": {
+      "alpha0": "3394.7368421052633",
+      "theta": "0.0",
+      "epsilon": "0.0",
+      "delta": "-0.2"
+     },
+     "value": "3394.73684210526334936730563641"
+    },
+    {
+     "at": {
+      "alpha0": "3631.578947368421",
+      "theta": "0.5235666666666666",
+      "epsilon": "0.09999999999999999",
+      "delta": "-0.033333333333333354"
+     },
+     "value": "3631.57558167647810894752894962"
+    },
+    {
+     "at": {
+      "alpha0": "3868.4210526315787",
+      "theta": "1.0471333333333332",
+      "epsilon": "0.19999999999999998",
+      "delta": "0.1333333333333333"
+     },
+     "value": "4400.2787470807860277909002537"
+    },
+    {
+     "at": {
+      "alpha0": "4105.263157894737",
+      "theta": "1.5707",
+      "epsilon": "0.3",
+      "delta": "0.3"
+     },
+     "value": "5336.84209383551957704465432377"
+    },
+    {
+     "at": {
+      "alpha0": "4342.105263157895",
+      "theta": "0.0",
+      "epsilon": "0.0",
+      "delta": "-0.2"
+     },
+     "value": "4342.10526315789502405095845461"
+    },
+    {
+     "at": {
+      "alpha0": "4578.9473684210525",
+      "theta": "0.5235666666666666",
+      "epsilon": "0.09999999999999999",
+      "delta": "-0.033333333333333354"
+     },
+     "value": "4578.9431247225160346719032612"
+    },
+    {
+     "at": {
+      "alpha0": "4815.78947368421",
+      "theta": "1.0471333333333332",
+      "epsilon": "0.19999999999999998",
+      "delta": "0.1333333333333333"
+     },
+     "value": "5477.8980320801618494971626982"
+    },
+    {
+     "at": {
+      "alpha0": "5052.631578947368",
+      "theta": "1.5707",
+      "epsilon": "0.3",
+      "delta": "0.3"
+     },
+     "value": "6568.42103856679350749236067127"
+    },
+    {
+     "at": {
+      "alpha0": "5289.473684210527",
+      "theta": "0.0",
+      "epsilon": "0.0",
+      "delta": "-0.2"
+     },
+     "value": "5289.47368421052669873461127281"
+    },
+    {
+     "at": {
+      "alpha0": "5526.315789473684",
+      "theta": "0.5235666666666666",
+      "epsilon": "0.09999999999999999",
+      "delta": "-0.033333333333333354"
+     },
+     "value": "5526.31066776855396039627757277"
+    },
+    {
+     "at": {
+      "alpha0": "5763.157894736842",
+      "theta": "1.0471333333333332",
+      "epsilon": "0.19999999999999998",
+      "delta": "0.1333333333333333"
+     },
+     "value": "6555.51731707953818847263554464"
+    },
+    {
+     "at": {
+      "alpha0": "6000.0",
+      "theta": "1.5707",
+      "epsilon": "0.3",
+      "delta": "0.3"
+     },
+     "value": "7799.99998329806743794006701877"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/thomsen-weak-anisotropy-velocity.json"
+ },
+ "accuracy": {
+  "status": "exact as written",
+  "value": null,
+  "unit": "relative fraction",
+  "percent_text": "exact as written; first-order expansion of Exact P-wave phase velocity in a transversely isotropic (VTI) medium",
+  "range": "alpha0 from 1500 to 6000; theta from 0 to 1.5707; epsilon from 0 to 0.3; delta from -0.2 to 0.3",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/geophysics/thomsen-weak-anisotropy-velocity.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct",
+  "approximation_of": [
+   {
+    "id": "vti-exact-phase-velocity",
+    "title": "Exact P-wave phase velocity in a transversely isotropic (VTI) medium",
+    "relation": "first-order expansion of",
+    "audits": [],
+    "note": "this is the first-order expansion of the exact VTI P-wave phase velocity in small epsilon and delta"
+   }
+  ],
+  "status_note": "Exact as written. This formula is linked by the relationship map to Exact P-wave phase velocity in a transversely isotropic (VTI) medium (vti-exact-phase-velocity) with the note: this is the first-order expansion of the exact VTI P-wave phase velocity in small epsilon and delta (see formulas/vti-exact-phase-velocity.json)."
+ },
+ "sources": [
+  "L. Thomsen, Weak elastic anisotropy, Geophysics 51(10), 1954-1966 (1986)",
+  "I. Tsvankin, Seismic Signatures and Analysis of Reflection Data in Anisotropic Media, Pergamon (2001)"
+ ],
+ "date_modified": "2026-12-14",
+ "identifier": {
+  "id": "thomsen-weak-anisotropy-velocity",
+  "permanent_url": "https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.html",
+  "json": "https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.json",
+  "fingerprint": "nff1:e94b68dc58f5209f66f770be02b8ae39cc28f7dee4839e07229daf7df39ca8bf",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "7efe935bce420cb3",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "v_P": {
+    "role": "output",
+    "unit": "m/s",
+    "ucum": "m.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC"
+   },
+   "alpha0": {
+    "role": "input",
+    "unit": "m/s",
+    "ucum": "m.s-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/M-PER-SEC"
+   },
+   "theta": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "epsilon": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "delta": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "cos": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   },
+   "sin": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Thomsen weak-anisotropy P-wave phase velocity in a VTI medium.\" Stoodfast formula library, formula thomsen-weak-anisotropy-velocity, record version 7efe935bce420cb3, 2026-12-14. https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.html",
+  "bibtex": "https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.bib",
+  "csl_json": "https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "v_P",
+  "unit": "m/s",
+  "meaning": "P-wave phase velocity at phase angle theta from the vertical symmetry axis"
+ }
+}

@@ -366,7 +366,7 @@
   "file": "https://stoodfast.com/formulas/pure/sutherland-gas-viscosity.json"
  },
  "accuracy": {
-  "status": "exact",
+  "status": "exact as written",
   "value": null,
   "unit": "relative fraction",
   "percent_text": "exact as written; approximates Viscosity of a dilute gas from kinetic theory",
