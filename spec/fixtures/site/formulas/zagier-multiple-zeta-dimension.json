@@ -137,131 +137,225 @@
     {
      "check": "python vs tree: agree at every test point to 1e-40",
      "passed": true,
-     "largest_difference": 5.6267544260538705e-50
+     "largest_difference": 6.550258621403722e-70
     }
    ],
    "test_values": [
     {
      "at": {
-      "n": "2.0"
+      "n": "2"
      },
-     "value": "1.0"
+     "value": "1",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.9999999999999999999999999999999999999999997",
+     "upper": "1.0000000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "3.473684210526316"
+      "n": "3"
      },
-     "value": "0.746333732073047935386790290448"
+     "value": "1",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.999999999999999999999999999999999999999999",
+     "upper": "1.000000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "4.947368421052632"
+      "n": "5"
      },
-     "value": "1.97759885769171669346765205954"
+     "value": "2",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.999999999999999999999999999999999999999997",
+     "upper": "2.000000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "6.421052631578947"
+      "n": "6"
      },
-     "value": "2.25896755037212157259793108599"
+     "value": "2",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.999999999999999999999999999999999999999997",
+     "upper": "2.000000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "7.894736842105263"
+      "n": "8"
      },
-     "value": "3.93263188051098144545815171233"
+     "value": "4",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3.999999999999999999999999999999999999999997",
+     "upper": "4.000000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "9.368421052631579"
+      "n": "9"
      },
-     "value": "5.68511953755605117885684577443"
+     "value": "5",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4.999999999999999999999999999999999999999997",
+     "upper": "5.000000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "10.842105263157894"
+      "n": "11"
      },
-     "value": "8.6550916208421442829387770577"
+     "value": "9",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "8.99999999999999999999999999999999999999997",
+     "upper": "9.00000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "12.31578947368421"
+      "n": "12"
      },
-     "value": "13.2009560800120362986348227753"
+     "value": "12",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "11.99999999999999999999999999999999999999997",
+     "upper": "12.00000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "13.789473684210526"
+      "n": "14"
      },
-     "value": "19.7965453893948330278354374081"
+     "value": "21",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "20.99999999999999999999999999999999999999997",
+     "upper": "21.00000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "15.26315789473684"
+      "n": "15"
      },
-     "value": "30.1612202688151165285806239334"
+     "value": "28",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "27.99999999999999999999999999999999999999997",
+     "upper": "28.00000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "16.736842105263158"
+      "n": "17"
      },
-     "value": "45.475965718952611487148162833"
+     "value": "49",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "48.99999999999999999999999999999999999999997",
+     "upper": "49.00000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "18.210526315789473"
+      "n": "18"
      },
-     "value": "68.9455341124958396238780737819"
+     "value": "65",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "64.9999999999999999999999999999999999999997",
+     "upper": "65.0000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "19.684210526315788"
+      "n": "20"
      },
-     "value": "104.285240469168202185441677664"
+     "value": "114",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "113.9999999999999999999999999999999999999997",
+     "upper": "114.0000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "21.157894736842103"
+      "n": "21"
      },
-     "value": "157.84229274783756671850882647"
+     "value": "151",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "150.9999999999999999999999999999999999999997",
+     "upper": "151.0000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "22.63157894736842"
+      "n": "23"
      },
-     "value": "238.91312508540253260772272427"
+     "value": "265",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "264.9999999999999999999999999999999999999997",
+     "upper": "265.0000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "24.105263157894736"
+      "n": "24"
      },
-     "value": "361.542360281227203082223937167"
+     "value": "351",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "350.9999999999999999999999999999999999999997",
+     "upper": "351.0000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "25.57894736842105"
+      "n": "26"
      },
-     "value": "547.227536143994417534526888189"
+     "value": "616",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "615.999999999999999999999999999999999999997",
+     "upper": "616.000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "27.052631578947366"
+      "n": "27"
      },
-     "value": "828.167538813640112166157311629"
+     "value": "816",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "815.999999999999999999999999999999999999997",
+     "upper": "816.000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "28.52631578947368"
+      "n": "29"
      },
-     "value": "1253.42738370918438408128342316"
+     "value": "1432",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1431.999999999999999999999999999999999999997",
+     "upper": "1432.000000000000000000000000000000000000001"
     },
     {
      "at": {
-      "n": "30.0"
+      "n": "30"
      },
-     "value": "1897.0"
+     "value": "1897",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1896.999999999999999999999999999999999999997",
+     "upper": "1897.000000000000000000000000000000000000001"
     }
-   ]
+   ],
+   "test_values_version": 2,
+   "test_value_checks": [
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 6.550258621403722e-70
+    }
+   ],
+   "python_digits": 30
   },
   "most_exact_formula": null,
   "all_checks_passed": true,
@@ -283,14 +377,14 @@
   "F. Brown, Mixed Tate motives over Z, Ann. of Math. 175 (2012)",
   "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md"
  ],
- "date_modified": "2026-12-14",
+ "date_modified": "2026-12-16",
  "identifier": {
   "id": "zagier-multiple-zeta-dimension",
   "permanent_url": "https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.html",
   "json": "https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.json",
   "fingerprint": "nff1:f59cace13f383d8bd266337f4e7550e6d61dbf5063f60326c711e80fd52aeae2",
   "most_exact_formula_fingerprint": null,
-  "record_version": "10eafd2b4ba6a238",
+  "record_version": "02cd778f3af52582",
   "policy": "https://stoodfast.com/agents/#permanent"
  },
  "vocabulary": {
@@ -322,7 +416,7 @@
   "coverage": "https://stoodfast.com/vocab.json"
  },
  "cite": {
-  "text": "Mark Hallam. \"Zagier's dimension numbers d_n for multiple zeta values (equality reported by OpenAI).\" Stoodfast formula library, formula zagier-multiple-zeta-dimension, record version 10eafd2b4ba6a238, 2026-12-14. https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.html",
+  "text": "Mark Hallam. \"Zagier's dimension numbers d_n for multiple zeta values (equality reported by OpenAI).\" Stoodfast formula library, formula zagier-multiple-zeta-dimension, record version 02cd778f3af52582, 2026-12-16. https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.html",
   "bibtex": "https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.bib",
   "csl_json": "https://stoodfast.com/formulas/zagier-multiple-zeta-dimension.csl.json"
  },

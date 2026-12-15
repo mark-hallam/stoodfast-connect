@@ -165,151 +165,245 @@
     {
      "check": "python vs tree: agree at every test point to 1e-40",
      "passed": true,
-     "largest_difference": 2.6472041195124966e-51
+     "largest_difference": 0.0
     }
    ],
    "test_values": [
     {
      "at": {
-      "m": "3.0",
-      "n": "3.0"
+      "m": "3",
+      "n": "3"
      },
-     "value": "1.0"
+     "value": "1",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1",
+     "upper": "1"
     },
     {
      "at": {
-      "m": "3.4210526315789473",
-      "n": "6.0"
+      "m": "3",
+      "n": "6"
      },
-     "value": "8.22635788266861863589723271194"
+     "value": "6",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6",
+     "upper": "6"
     },
     {
      "at": {
-      "m": "3.8421052631578947",
-      "n": "9.0"
+      "m": "4",
+      "n": "9"
      },
-     "value": "28.5513018050662453108808861235"
+     "value": "32",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "32",
+     "upper": "32"
     },
     {
      "at": {
-      "m": "4.2631578947368425",
-      "n": "12.0"
+      "m": "4",
+      "n": "12"
      },
-     "value": "73.5716899512788387762702029145"
+     "value": "60",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "60",
+     "upper": "60"
     },
     {
      "at": {
-      "m": "4.684210526315789",
-      "n": "3.0"
+      "m": "5",
+      "n": "3"
      },
-     "value": "3.33672032031931977687855369495"
+     "value": "4",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4",
+     "upper": "4"
     },
     {
      "at": {
-      "m": "5.105263157894736",
-      "n": "6.0"
+      "m": "5",
+      "n": "6"
      },
-     "value": "25.2391413246272700838415789712"
+     "value": "24",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "24",
+     "upper": "24"
     },
     {
      "at": {
-      "m": "5.526315789473684",
-      "n": "9.0"
+      "m": "6",
+      "n": "9"
      },
-     "value": "79.784979813210455804558031849"
+     "value": "96",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "96",
+     "upper": "96"
     },
     {
      "at": {
-      "m": "5.947368421052632",
-      "n": "12.0"
+      "m": "6",
+      "n": "12"
      },
-     "value": "176.124552314455877851490880603"
+     "value": "180",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "180",
+     "upper": "180"
     },
     {
      "at": {
-      "m": "6.368421052631579",
-      "n": "3.0"
+      "m": "6",
+      "n": "3"
      },
-     "value": "7.02977422150286578328536891237"
+     "value": "6",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6",
+     "upper": "6"
     },
     {
      "at": {
-      "m": "6.789473684210526",
-      "n": "6.0"
+      "m": "7",
+      "n": "6"
      },
-     "value": "50.1188636922965903648040164366"
+     "value": "54",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "54",
+     "upper": "54"
     },
     {
      "at": {
-      "m": "7.2105263157894735",
-      "n": "9.0"
+      "m": "7",
+      "n": "9"
      },
-     "value": "153.860829495247070116516691132"
+     "value": "144",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "144",
+     "upper": "144"
     },
     {
      "at": {
-      "m": "7.631578947368421",
-      "n": "12.0"
+      "m": "8",
+      "n": "12"
      },
-     "value": "324.577437171401796629532761271"
+     "value": "360",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "360",
+     "upper": "360"
     },
     {
      "at": {
-      "m": "8.052631578947368",
-      "n": "3.0"
+      "m": "8",
+      "n": "3"
      },
-     "value": "12.1866078841660714385011113251"
+     "value": "12",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "12",
+     "upper": "12"
     },
     {
      "at": {
-      "m": "8.473684210526315",
-      "n": "6.0"
+      "m": "8",
+      "n": "6"
      },
-     "value": "82.9719990089012723968865264421"
+     "value": "72",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "72",
+     "upper": "72"
     },
     {
      "at": {
-      "m": "8.894736842105264",
-      "n": "9.0"
+      "m": "9",
+      "n": "9"
      },
-     "value": "249.199113707778037233132254162"
+     "value": "256",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "256",
+     "upper": "256"
     },
     {
      "at": {
-      "m": "9.31578947368421",
-      "n": "12.0"
+      "m": "9",
+      "n": "12"
      },
-     "value": "516.943714872737504871842457798"
+     "value": "480",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "480",
+     "upper": "480"
     },
     {
      "at": {
-      "m": "9.736842105263158",
-      "n": "3.0"
+      "m": "10",
+      "n": "3"
      },
-     "value": "18.8734422966215730838108938372"
+     "value": "20",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "20",
+     "upper": "20"
     },
     {
      "at": {
-      "m": "10.157894736842104",
-      "n": "6.0"
+      "m": "10",
+      "n": "6"
      },
-     "value": "124.390948703215607750570340216"
+     "value": "120",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "120",
+     "upper": "120"
     },
     {
      "at": {
-      "m": "10.578947368421051",
-      "n": "9.0"
+      "m": "11",
+      "n": "9"
      },
-     "value": "365.515901722203927695947808386"
+     "value": "400",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "400",
+     "upper": "400"
     },
     {
      "at": {
-      "m": "11.0",
-      "n": "12.0"
+      "m": "11",
+      "n": "12"
      },
-     "value": "750.0"
+     "value": "750",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "750",
+     "upper": "750"
     }
-   ]
+   ],
+   "test_values_version": 2,
+   "test_value_checks": [
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    }
+   ],
+   "python_digits": 30
   },
   "most_exact_formula": null,
   "all_checks_passed": true,
@@ -332,14 +426,14 @@
   "D. R. Woodall, J. Graph Theory 17 (1993) 657-671",
   "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/165.md"
  ],
- "date_modified": "2026-12-14",
+ "date_modified": "2026-12-16",
  "identifier": {
   "id": "crossing-number-complete-bipartite-zarankiewicz",
   "permanent_url": "https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.html",
   "json": "https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.json",
   "fingerprint": "nff1:d9df949c6f9f12b4354bfb33512bd14b7e1d44e5efdd76606f88890738e34a26",
   "most_exact_formula_fingerprint": null,
-  "record_version": "b8158c0d3a54f58c",
+  "record_version": "3a897c52aed13dea",
   "policy": "https://stoodfast.com/agents/#permanent"
  },
  "vocabulary": {
@@ -373,7 +467,7 @@
   "coverage": "https://stoodfast.com/vocab.json"
  },
  "cite": {
-  "text": "Mark Hallam. \"Zarankiewicz's formula for the crossing number of the complete bipartite graph (equality reported by OpenAI).\" Stoodfast formula library, formula crossing-number-complete-bipartite-zarankiewicz, record version b8158c0d3a54f58c, 2026-12-14. https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.html",
+  "text": "Mark Hallam. \"Zarankiewicz's formula for the crossing number of the complete bipartite graph (equality reported by OpenAI).\" Stoodfast formula library, formula crossing-number-complete-bipartite-zarankiewicz, record version 3a897c52aed13dea, 2026-12-16. https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.html",
   "bibtex": "https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.bib",
   "csl_json": "https://stoodfast.com/formulas/crossing-number-complete-bipartite-zarankiewicz.csl.json"
  },

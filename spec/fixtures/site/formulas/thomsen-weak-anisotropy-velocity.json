@@ -179,191 +179,285 @@
     {
      "check": "python vs tree: agree at every test point to 1e-40",
      "passed": true,
-     "largest_difference": 2.666733862097579e-51
+     "largest_difference": 1.3146297662207256e-51
     }
    ],
    "test_values": [
     {
      "at": {
-      "alpha0": "1500.0",
-      "theta": "0.0",
-      "epsilon": "0.0",
+      "alpha0": "1500",
+      "theta": "0",
+      "epsilon": "0",
       "delta": "-0.2"
      },
-     "value": "1500.0"
+     "value": "1500",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1500",
+     "upper": "1500"
     },
     {
      "at": {
-      "alpha0": "1736.842105263158",
-      "theta": "0.5235666666666666",
-      "epsilon": "0.09999999999999999",
-      "delta": "-0.033333333333333354"
+      "alpha0": "1740",
+      "theta": "0.52",
+      "epsilon": "0.1",
+      "delta": "-0.033"
      },
-     "value": "1736.84049558440271224570976003"
+     "value": "1739.92969910547109940160732947",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1739.929699105471099401607329471891160908233",
+     "upper": "1739.929699105471099401607329471891160908237"
     },
     {
      "at": {
-      "alpha0": "1973.6842105263158",
-      "theta": "1.0471333333333332",
-      "epsilon": "0.19999999999999998",
-      "delta": "0.1333333333333333"
+      "alpha0": "1970",
+      "theta": "1.05",
+      "epsilon": "0.2",
+      "delta": "0.13"
      },
-     "value": "2245.04017708203386710916496277"
+     "value": "2240.76631169831160899948743428",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2240.766311698311608999487434279937650434651",
+     "upper": "2240.766311698311608999487434279937650434655"
     },
     {
      "at": {
-      "alpha0": "2210.5263157894738",
+      "alpha0": "2210",
       "theta": "1.5707",
       "epsilon": "0.3",
       "delta": "0.3"
      },
-     "value": "2873.68420437297230732079651532"
+     "value": "2872.99999384812153084575920188",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2872.99999384812153084575920188488171546229",
+     "upper": "2872.999993848121530845759201884881715462294"
     },
     {
      "at": {
-      "alpha0": "2447.3684210526317",
-      "theta": "0.0",
-      "epsilon": "0.0",
+      "alpha0": "2450",
+      "theta": "0",
+      "epsilon": "0",
       "delta": "-0.2"
      },
-     "value": "2447.3684210526316746836528182"
+     "value": "2450",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2450",
+     "upper": "2450"
     },
     {
      "at": {
-      "alpha0": "2684.210526315789",
-      "theta": "0.5235666666666666",
-      "epsilon": "0.09999999999999999",
-      "delta": "-0.033333333333333354"
+      "alpha0": "2680",
+      "theta": "0.52",
+      "epsilon": "0.1",
+      "delta": "-0.033"
      },
-     "value": "2684.20803863044018322315463805"
+     "value": "2679.89172046130031402086646149",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "2679.891720461300314020866461485441558180499",
+     "upper": "2679.891720461300314020866461485441558180503"
     },
     {
      "at": {
-      "alpha0": "2921.0526315789475",
-      "theta": "1.0471333333333332",
-      "epsilon": "0.19999999999999998",
-      "delta": "0.1333333333333333"
+      "alpha0": "2920",
+      "theta": "1.05",
+      "epsilon": "0.2",
+      "delta": "0.13"
      },
-     "value": "3322.65946208141020608463780921"
+     "value": "3321.33889855790350166421487721",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3321.338898557903501664214877206811136684865",
+     "upper": "3321.338898557903501664214877206811136684869"
     },
     {
      "at": {
-      "alpha0": "3157.894736842105",
+      "alpha0": "3160",
       "theta": "1.5707",
       "epsilon": "0.3",
       "delta": "0.3"
      },
-     "value": "4105.26314910424564659694797627"
+     "value": "4107.99999120364888573420772758",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4107.999991203648885734207727582002814869158",
+     "upper": "4107.999991203648885734207727582002814869162"
     },
     {
      "at": {
-      "alpha0": "3394.7368421052633",
-      "theta": "0.0",
-      "epsilon": "0.0",
+      "alpha0": "3395",
+      "theta": "0",
+      "epsilon": "0",
       "delta": "-0.2"
      },
-     "value": "3394.73684210526334936730563641"
+     "value": "3395",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3395",
+     "upper": "3395"
     },
     {
      "at": {
-      "alpha0": "3631.578947368421",
-      "theta": "0.5235666666666666",
-      "epsilon": "0.09999999999999999",
-      "delta": "-0.033333333333333354"
+      "alpha0": "3630",
+      "theta": "0.52",
+      "epsilon": "0.1",
+      "delta": "-0.033"
      },
-     "value": "3631.57558167647810894752894962"
+     "value": "3629.85333778900005219990494597",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3629.853337789000052199904945967221214998214",
+     "upper": "3629.853337789000052199904945967221214998218"
     },
     {
      "at": {
-      "alpha0": "3868.4210526315787",
-      "theta": "1.0471333333333332",
-      "epsilon": "0.19999999999999998",
-      "delta": "0.1333333333333333"
+      "alpha0": "3870",
+      "theta": "1.05",
+      "epsilon": "0.2",
+      "delta": "0.13"
      },
-     "value": "4400.2787470807860277909002537"
+     "value": "4401.91148541749539432894232013",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4401.911485417495394328942320133684622935078",
+     "upper": "4401.911485417495394328942320133684622935082"
     },
     {
      "at": {
-      "alpha0": "4105.263157894737",
+      "alpha0": "4110",
       "theta": "1.5707",
       "epsilon": "0.3",
       "delta": "0.3"
      },
-     "value": "5336.84209383551957704465432377"
+     "value": "5342.99998855917624062265625328",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5342.999988559176240622656253279123914276025",
+     "upper": "5342.999988559176240622656253279123914276029"
     },
     {
      "at": {
-      "alpha0": "4342.105263157895",
-      "theta": "0.0",
-      "epsilon": "0.0",
+      "alpha0": "4340",
+      "theta": "0",
+      "epsilon": "0",
       "delta": "-0.2"
      },
-     "value": "4342.10526315789502405095845461"
+     "value": "4340",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4340",
+     "upper": "4340"
     },
     {
      "at": {
-      "alpha0": "4578.9473684210525",
-      "theta": "0.5235666666666666",
-      "epsilon": "0.09999999999999999",
-      "delta": "-0.033333333333333354"
+      "alpha0": "4580",
+      "theta": "0.52",
+      "epsilon": "0.1",
+      "delta": "-0.033"
      },
-     "value": "4578.9431247225160346719032612"
+     "value": "4579.81495511669979037894343045",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4579.814955116699790378943430449000871815928",
+     "upper": "4579.814955116699790378943430449000871815932"
     },
     {
      "at": {
-      "alpha0": "4815.78947368421",
-      "theta": "1.0471333333333332",
-      "epsilon": "0.19999999999999998",
-      "delta": "0.1333333333333333"
+      "alpha0": "4820",
+      "theta": "1.05",
+      "epsilon": "0.2",
+      "delta": "0.13"
      },
-     "value": "5477.8980320801618494971626982"
+     "value": "5482.48407227708728699366976306",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5482.484072277087286993669763060558109185292",
+     "upper": "5482.484072277087286993669763060558109185296"
     },
     {
      "at": {
-      "alpha0": "5052.631578947368",
+      "alpha0": "5050",
       "theta": "1.5707",
       "epsilon": "0.3",
       "delta": "0.3"
      },
-     "value": "6568.42103856679350749236067127"
+     "value": "6564.99998594254014967017374186",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6564.999985942540149670173741863643738952295",
+     "upper": "6564.999985942540149670173741863643738952299"
     },
     {
      "at": {
-      "alpha0": "5289.473684210527",
-      "theta": "0.0",
-      "epsilon": "0.0",
+      "alpha0": "5290",
+      "theta": "0",
+      "epsilon": "0",
       "delta": "-0.2"
      },
-     "value": "5289.47368421052669873461127281"
+     "value": "5290",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5290",
+     "upper": "5290"
     },
     {
      "at": {
-      "alpha0": "5526.315789473684",
-      "theta": "0.5235666666666666",
-      "epsilon": "0.09999999999999999",
-      "delta": "-0.033333333333333354"
+      "alpha0": "5530",
+      "theta": "0.52",
+      "epsilon": "0.1",
+      "delta": "-0.033"
      },
-     "value": "5526.31066776855396039627757277"
+     "value": "5529.77657244439952855798191493",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5529.776572444399528557981914930780528633643",
+     "upper": "5529.776572444399528557981914930780528633647"
     },
     {
      "at": {
-      "alpha0": "5763.157894736842",
-      "theta": "1.0471333333333332",
-      "epsilon": "0.19999999999999998",
-      "delta": "0.1333333333333333"
+      "alpha0": "5760",
+      "theta": "1.05",
+      "epsilon": "0.2",
+      "delta": "0.13"
      },
-     "value": "6555.51731707953818847263554464"
+     "value": "6551.68221085394663341982112764",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6551.682210853946633419821127640832927159188",
+     "upper": "6551.682210853946633419821127640832927159192"
     },
     {
      "at": {
-      "alpha0": "6000.0",
+      "alpha0": "6000",
       "theta": "1.5707",
       "epsilon": "0.3",
       "delta": "0.3"
      },
-     "value": "7799.99998329806743794006701877"
+     "value": "7799.99998329806750455862226756",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "7799.999983298067504558622267560764838359162",
+     "upper": "7799.999983298067504558622267560764838359166"
     }
-   ]
+   ],
+   "test_values_version": 2,
+   "test_value_checks": [
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.3146297662207256e-51
+    }
+   ],
+   "python_digits": 30
   },
   "most_exact_formula": null,
   "all_checks_passed": true,
@@ -394,14 +488,14 @@
   "L. Thomsen, Weak elastic anisotropy, Geophysics 51(10), 1954-1966 (1986)",
   "I. Tsvankin, Seismic Signatures and Analysis of Reflection Data in Anisotropic Media, Pergamon (2001)"
  ],
- "date_modified": "2026-12-14",
+ "date_modified": "2026-12-16",
  "identifier": {
   "id": "thomsen-weak-anisotropy-velocity",
   "permanent_url": "https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.html",
   "json": "https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.json",
   "fingerprint": "nff1:e94b68dc58f5209f66f770be02b8ae39cc28f7dee4839e07229daf7df39ca8bf",
   "most_exact_formula_fingerprint": null,
-  "record_version": "7efe935bce420cb3",
+  "record_version": "6d84cd567e621c00",
   "policy": "https://stoodfast.com/agents/#permanent"
  },
  "vocabulary": {
@@ -451,7 +545,7 @@
   "coverage": "https://stoodfast.com/vocab.json"
  },
  "cite": {
-  "text": "Mark Hallam. \"Thomsen weak-anisotropy P-wave phase velocity in a VTI medium.\" Stoodfast formula library, formula thomsen-weak-anisotropy-velocity, record version 7efe935bce420cb3, 2026-12-14. https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.html",
+  "text": "Mark Hallam. \"Thomsen weak-anisotropy P-wave phase velocity in a VTI medium.\" Stoodfast formula library, formula thomsen-weak-anisotropy-velocity, record version 6d84cd567e621c00, 2026-12-16. https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.html",
   "bibtex": "https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.bib",
   "csl_json": "https://stoodfast.com/formulas/thomsen-weak-anisotropy-velocity.csl.json"
  },

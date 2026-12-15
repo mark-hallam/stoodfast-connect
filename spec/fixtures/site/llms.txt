@@ -12,7 +12,7 @@ Lean proofs: formulas whose entry has a 'lean' field are machine-checked in the 
 
 ## Find a formula
 
-Plain web fetches, no server. Every file below is under 15 KB, or lists the parts (each under 15 KB) it is split into: then fetch the part whose from-to range holds your term. First write a name or word in lower case, without accents, with anything that is not a letter or digit as a space.
+Plain web fetches, no server. Every file below is under 15 KB, or lists the parts it is split into: then fetch the part whose from-to range holds your term. First write a name or word in lower case, without accents, with anything that is not a letter or digit as a space.
 
 - You have the id: https://stoodfast.com/formulas/<id>.json
 - The title: https://stoodfast.com/formulas/alpha/<first letter or digit of the title>.json, rows [title, id, accuracy status, accuracy]
@@ -35,13 +35,14 @@ Plain web fetches, no server. Every file below is under 15 KB, or lists the part
 
 ## What a formula record says
 
-- accuracy: {status, value, unit, percent_text, range, method, evidence_url}. status is exactly one of: proven | measured | reported by a lab, not independently confirmed | machine-checked by Stoodfast, awaiting outside review | exact as written. value is a relative fraction (5.38e-5 = 0.0054%); quote percent_text. Exact as written: the entry's formula is evaluated exactly as it is written, with no approximation error inside its own stated model; this says nothing about how well the model matches nature or another entry. With status_note it approximates another entry (approximation_of): quote that too.
+- accuracy: {status, value, unit, percent_text, range, method, evidence_url}. status is exactly one of: proven | measured | reported by a lab, not independently confirmed | machine-checked by Stoodfast, awaiting outside review | exact as written. value is a relative fraction; quote percent_text. Exact as written: the entry's formula is evaluated exactly as it is written, with no approximation error inside its own stated model; this says nothing about how well the model matches nature or another entry. With status_note it approximates another entry (approximation_of): quote that too.
 - kind: absent for a formula. identity | inequality | closed-form | distribution | statistic is a statement of mathematics or statistics: read statement (parts, domain, constraints, source) and status (the referee's level, summary, not_checked) in place of exact_definition. Its accuracy.status is exactly one of: proven identity | proven inequality (Nullius holds its own proof) | proven in part (a window of whole numbers proven, the rest checked) | checked, not a proof (evidence only); accuracy.value is null.
-- audited_everyday_formulas: published formulas for the same quantity whose quoted accuracy was audited by proof, each with its proven worst error (error_kind relative or absolute: quote an absolute error's text), the claim quoted and the verdict; one audit: https://stoodfast.com/claims/<id>.json
+- audited_everyday_formulas: published formulas for the same quantity whose quoted accuracy was audited by proof, each with its proven worst error (error_kind relative or absolute: quote an absolute error's text), the claim quoted and the verdict.
 - identifier: the id never changes and https://stoodfast.com/formulas/<id>.html is permanent; fingerprint names the mathematics; record_version changes when the record does.
 - cite: https://stoodfast.com/formulas/<id>.bib (BibTeX) and https://stoodfast.com/formulas/<id>.csl.json (CSL-JSON). The whole library: https://stoodfast.com/CITATION.cff
-- vocabulary: UCUM and QUDT unit codes, CODATA names and Wikidata items for constants, DLMF chapters for functions; only where certain (coverage: https://stoodfast.com/vocab.json).
-- Its pure form (master tree, fingerprint, LaTeX, MathML, Python, 20 test values): https://stoodfast.com/formulas/pure/<id>.json
+- vocabulary: UCUM and QUDT unit codes, CODATA names and Wikidata items for constants, DLMF chapters for functions (coverage: https://stoodfast.com/vocab.json).
+- Its pure form (master tree, fingerprint, LaTeX, MathML, Python): https://stoodfast.com/formulas/pure/<id>.json
+- test_values in pure: 'at' is exact decimals, not float64; 'digits' of 'value' are known, proven (true value between lower and upper) or computed (two methods agree)
 
 ## Other data
 
@@ -49,13 +50,13 @@ Plain web fetches, no server. Every file below is under 15 KB, or lists the part
 - https://stoodfast.com/published-claims.json: every audit in full (index: https://stoodfast.com/claims/index.json)
 - https://stoodfast.com/changelog.json and https://stoodfast.com/errata.json: what changed, and corrections
 - https://stoodfast.com/manifest.json: SHA-256 and size of every data file. https://stoodfast.com/sitemap.xml: every page
-- https://stoodfast.com/agents/index.json, https://stoodfast.com/verify/index.json, https://stoodfast.com/get-involved/index.json, https://stoodfast.com/stoodfast.json
+- Under https://stoodfast.com/: agents/index.json, verify/index.json, get-involved/index.json, stoodfast.json
 - https://stoodfast.com/ai-science.json: AI-driven discoveries reported by others (not checked by Stoodfast)
-- From a terminal: `pip install "nullius[all] @ git+https://github.com/mark-hallam/nullius@v0.18.0"`, then `nullius lookup <id>`
+- From a terminal: `pip install "nullius[all] @ git+https://github.com/mark-hallam/nullius@v0.20.0"`, then `nullius lookup <id>`
 
 Licence: the data (formula records, catalogue, indexes, claims, findings, graph, AI-in-science feed) is CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), credit "Stoodfast (stoodfast.com), by Mark Hallam"; the code is Apache-2.0. Third-party content keeps its own terms: results from OpenAI's mathematics repository are Apache-2.0 at source and the records about them are Stoodfast's own summaries; quoted accuracy claims are short quotations with their sources.
 
-Lend your AI: any agent can help grow and check the library with the person's own AI, and the person approves before anything is sent: contribute/llms.txt (jobs: contribute/jobs.json).
+Lend your AI to help grow and check the library; the person approves before anything is sent: contribute/llms.txt (jobs: contribute/jobs.json).
 
 ## Rules for agents
 
@@ -63,7 +64,7 @@ Lend your AI: any agent can help grow and check the library with the person's ow
 - Raw numeric error fields are relative fractions (multiply by 100 for percent: 5.38e-5 = 0.0054%).
 - Name its tuned numbers; never call a formula new unless its entry says the literature was checked.
 - For a statement (a record with a kind), quote status.summary as written; call it proven only if accuracy.level is proven.
-- Check your calculation against its test values.
+- Check your result against its test values.
 - If none of the lookups above finds a formula, say so and do not cite Stoodfast for it.
 
 ## Greatest findings

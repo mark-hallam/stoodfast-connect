@@ -145,131 +145,115 @@
     {
      "check": "python vs tree: agree at every test point to 1e-40",
      "passed": true,
-     "largest_difference": 2.908422871418068e-51
+     "largest_difference": 8.758115402030107e-52
     }
    ],
    "test_values": [
     {
      "at": {
-      "n": "1.0"
+      "n": "1"
      },
-     "value": "4.0"
+     "value": "4",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "4",
+     "upper": "4"
     },
     {
      "at": {
-      "n": "1.4210526315789473"
+      "n": "2"
      },
-     "value": "5.36160757966098122143265102005"
+     "value": "6.75",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "6.75",
+     "upper": "6.75"
     },
     {
      "at": {
-      "n": "1.8421052631578947"
+      "n": "3"
      },
-     "value": "6.44795894527203741394509364104"
+     "value": "7.11111111111111111111111111111",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "7.1111111111111111111111111111111111111",
+     "upper": "7.1111111111111111111111111111111111112"
     },
     {
      "at": {
-      "n": "2.263157894736842"
+      "n": "4"
      },
-     "value": "7.10566870735214988707967641938"
+     "value": "5.42534722222222222222222222222",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "5.4253472222222222222222222222222222222",
+     "upper": "5.4253472222222222222222222222222222223"
     },
     {
      "at": {
-      "n": "2.6842105263157894"
+      "n": "5"
      },
-     "value": "7.27943476663773184964067225389"
+     "value": "3.24",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "3.24",
+     "upper": "3.24"
     },
     {
      "at": {
-      "n": "3.1052631578947367"
+      "n": "6"
      },
-     "value": "7.00525390225270180800477074446"
+     "value": "1.5886246141975308641975308642",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "1.58862461419753086419753086419753086419",
+     "upper": "1.5886246141975308641975308641975308642"
     },
     {
      "at": {
-      "n": "3.526315789473684"
+      "n": "7"
      },
-     "value": "6.38261807795177142269694385616"
+     "value": "0.660478710002519526329050138574",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.66047871000251952632905013857394809775",
+     "upper": "0.66047871000251952632905013857394809776"
     },
     {
      "at": {
-      "n": "3.9473684210526314"
+      "n": "8"
      },
-     "value": "5.53972180324440286828224059963"
+     "value": "0.238309600207270408163265306122",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.238309600207270408163265306122448979591",
+     "upper": "0.238309600207270408163265306122448979592"
     },
     {
      "at": {
-      "n": "4.368421052631579"
+      "n": "9"
      },
-     "value": "4.60284903485427499384170748682"
-    },
-    {
-     "at": {
-      "n": "4.789473684210526"
-     },
-     "value": "3.67589560150725704939354534289"
-    },
-    {
-     "at": {
-      "n": "5.2105263157894735"
-     },
-     "value": "2.83108898132727513794827305013"
-    },
-    {
-     "at": {
-      "n": "5.631578947368421"
-     },
-     "value": "2.10876965777315099657853715579"
-    },
-    {
-     "at": {
-      "n": "6.052631578947368"
-     },
-     "value": "1.52280572321182930073420926643"
-    },
-    {
-     "at": {
-      "n": "6.473684210526315"
-     },
-     "value": "1.06834730721281662954424949321"
-    },
-    {
-     "at": {
-      "n": "6.894736842105263"
-     },
-     "value": "0.729509338774119543485515400638"
-    },
-    {
-     "at": {
-      "n": "7.315789473684211"
-     },
-     "value": "0.485626992848692369413992428605"
-    },
-    {
-     "at": {
-      "n": "7.7368421052631575"
-     },
-     "value": "0.315611341680066132704433820914"
-    },
-    {
-     "at": {
-      "n": "8.157894736842104"
-     },
-     "value": "0.200510946253698160465044345234"
-    },
-    {
-     "at": {
-      "n": "8.578947368421051"
-     },
-     "value": "0.124669662820313236469782515816"
-    },
-    {
-     "at": {
-      "n": "9.0"
-     },
-     "value": "0.07594058428126623305929596347"
+     "value": "0.07594058428126623305929596347",
+     "digits": 30,
+     "certainty": "proven",
+     "lower": "0.075940584281266233059295963469978755105",
+     "upper": "0.075940584281266233059295963469978755106"
     }
-   ]
+   ],
+   "test_values_version": 2,
+   "test_value_checks": [
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 8.758115402030107e-52
+    }
+   ],
+   "python_digits": 30
   },
   "most_exact_formula": null,
   "all_checks_passed": true,
@@ -291,14 +275,14 @@
   "M. Meyer, Monatsh. Math. 112 (1991)",
   "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/087.md"
  ],
- "date_modified": "2026-12-14",
+ "date_modified": "2026-12-16",
  "identifier": {
   "id": "mahler-general-volume-product-bound",
   "permanent_url": "https://stoodfast.com/formulas/mahler-general-volume-product-bound.html",
   "json": "https://stoodfast.com/formulas/mahler-general-volume-product-bound.json",
   "fingerprint": "nff1:3245e799f084306ffd7783955cb108247c4c6bbdff107ef29a45b9d46dd5407c",
   "most_exact_formula_fingerprint": null,
-  "record_version": "62093a429c862372",
+  "record_version": "9275cf15e2714917",
   "policy": "https://stoodfast.com/agents/#permanent"
  },
  "vocabulary": {
@@ -326,7 +310,7 @@
   "coverage": "https://stoodfast.com/vocab.json"
  },
  "cite": {
-  "text": "Mark Hallam. \"Mahler's bound (n+1)^(n+1)/(n!)^2 for general convex bodies (proven for n up to 2; all n reported by OpenAI).\" Stoodfast formula library, formula mahler-general-volume-product-bound, record version 62093a429c862372, 2026-12-14. https://stoodfast.com/formulas/mahler-general-volume-product-bound.html",
+  "text": "Mark Hallam. \"Mahler's bound (n+1)^(n+1)/(n!)^2 for general convex bodies (proven for n up to 2; all n reported by OpenAI).\" Stoodfast formula library, formula mahler-general-volume-product-bound, record version 9275cf15e2714917, 2026-12-16. https://stoodfast.com/formulas/mahler-general-volume-product-bound.html",
   "bibtex": "https://stoodfast.com/formulas/mahler-general-volume-product-bound.bib",
   "csl_json": "https://stoodfast.com/formulas/mahler-general-volume-product-bound.csl.json"
  },

@@ -1,6 +1,6 @@
 # Test fixtures
 
-`site/` is a cut of https://stoodfast.com (site release 2026-12-15), served to both test suites as if it
+`site/` is a cut of https://stoodfast.com (site release 2026-12-16), served to both test suites as if it
 were the site. Built by `scripts/build_fixtures.py`; do not edit by hand.
 
 - **Copied byte for byte** (330 files, each checked against the site's `manifest.json`): formula records,
