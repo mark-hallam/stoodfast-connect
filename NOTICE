@@ -24,3 +24,12 @@ Third-party code shipped with the JavaScript package (js/src/vendor):
     decimal.js 10.6.0, Copyright (c) 2025 Michael Mclaughlin, MIT Licence
     (https://github.com/MikeMcl/decimal.js). The file decimal.mjs is the
     published file, unchanged; its licence is in decimal.LICENCE.md beside it.
+
+Third-party code used by the hosted connector (mcp.stoodfast.com) and not contained in this
+repository or in any of its npm and PyPI packages:
+
+    stoodfast-arb.wasm, built by wasm/build.sh, contains FLINT 3.6.0 (with Arb), GMP 6.3.0 and
+    MPFR 4.2.2. These libraries, and their use in that file, are covered by the GNU Lesser General
+    Public License, version 3 or later: see wasm/LICENSING.md and wasm/licenses/. Copyright of
+    FLINT: its authors (https://flintlib.org/). Copyright of GMP and MPFR: Free Software
+    Foundation, Inc. and contributors.

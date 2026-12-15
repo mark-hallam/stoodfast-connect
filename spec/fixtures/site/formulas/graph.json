@@ -444,6 +444,13 @@
    "error": null
   },
   {
+   "id": "harmonic-oscillator-vibrational-heat-capacity",
+   "title": "Vibrational heat capacity of a diatomic gas",
+   "kind": "formula",
+   "field": "thermodynamics",
+   "error": null
+  },
+  {
    "id": "thermocouple-radiation-error",
    "title": "True gas temperature from a thermocouple reading",
    "kind": "formula",

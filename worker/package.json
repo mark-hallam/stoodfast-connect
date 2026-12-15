@@ -1,6 +1,6 @@
 {
   "name": "stoodfast-connector-worker",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Stoodfast hosted connector: stateless Streamable-HTTP MCP server and JSON API on Cloudflare Workers.",
   "license": "Apache-2.0",

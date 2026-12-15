@@ -19,6 +19,8 @@ import type { Accuracy, Dict, Envelope, EvaluateArgs, SearchArgs, SearchHit } fr
 
 export { Library } from "./actions.ts";
 export type { LibraryOptions } from "./actions.ts";
+export { NotProvable, Prover } from "./arb.ts";
+export type { ProverOptions } from "./arb.ts";
 export { Store, DEFAULT_BASE_URL } from "./store.ts";
 export type { Doc, StoreOptions } from "./store.ts";
 export { StoodfastError, SPEC, NOTICE, CONSTANTS } from "./spec.ts";

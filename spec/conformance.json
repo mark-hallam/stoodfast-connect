@@ -1,5 +1,5 @@
 {
- "about": "Answers every implementation of the action layer must give when it reads spec/fixtures/site (a byte-for-byte cut of stoodfast.com) as if it were the site. The Python tests (python/tests/test_conformance.py) and the TypeScript tests (js/test/conformance.test.ts) both run this file. Matchers: paths = exact values at dotted paths; contains = substrings at a path; approx = [number, relative tolerance]; first_result = id of results[0]; results_include = ids that must appear in data.results or data.related or data.claims. same = pairs of paths whose values must be identical; lacks = substrings that must not appear at a path. expect_double = the answer of an evaluator that works in double precision (the TypeScript package; the Python package without mpmath), where it differs from the answer at arbitrary precision. error_paths and error_contains = exact values and substrings in the error of a refusal. site = \"exact-as-written\": the case runs against the same cut with the files of spec/fixtures/exact-as-written laid over it (the status wording the site is moving to); the answers must be the same under both wordings. needs = \"arb\": the case is for an implementation with ball arithmetic (the Python package with its arb extra), which runs it with proving switched on; others skip it. needs = \"no-arb\": the case is for an implementation without ball arithmetic (the TypeScript package and the hosted connector; the Python package when python-flint is not installed). Cases without needs are run with proving switched off (STOODFAST_BACKEND=mpmath in Python), and the evaluate cases among them are run once more with it on, where the answers must still hold unless the case says computed_only. expect_wide = the answer of the TypeScript package where its decimal calculator changes it (a value outside double-precision range, digits lost to cancellation, more than 15 digits of an elementary form); the Python package in double precision alone still gives expect_double.",
+ "about": "Answers every implementation of the action layer must give when it reads spec/fixtures/site (a byte-for-byte cut of stoodfast.com) as if it were the site. The Python tests (python/tests/test_conformance.py) and the TypeScript tests (js/test/conformance.test.ts) both run this file. Matchers: paths = exact values at dotted paths; contains = substrings at a path; approx = [number, relative tolerance]; first_result = id of results[0]; results_include = ids that must appear in data.results or data.related or data.claims. same = pairs of paths whose values must be identical; lacks = substrings that must not appear at a path. expect_double = the answer of an evaluator that works in double precision (the TypeScript package; the Python package without mpmath), where it differs from the answer at arbitrary precision. error_paths and error_contains = exact values and substrings in the error of a refusal. site = \"exact-as-written\": the case runs against the same cut with the files of spec/fixtures/exact-as-written laid over it (the status wording the site is moving to); the answers must be the same under both wordings. needs = \"arb\": the case is for an implementation with ball arithmetic (the Python package with its arb extra), which runs it with proving switched on; others skip it. needs = \"no-arb\": the case is for an implementation without ball arithmetic (the TypeScript package and the hosted connector; the Python package when python-flint is not installed). Cases without needs are run with proving switched off (STOODFAST_BACKEND=mpmath in Python), and the evaluate cases among them are run once more with it on, where the answers must still hold unless the case says computed_only. expect_wide = the answer of the TypeScript package where its decimal calculator changes it (a value outside double-precision range, digits lost to cancellation, more than 15 digits of an elementary form); the Python package in double precision alone still gives expect_double. expect_hosted: what the hosted connector with its proving engine answers where its limits differ (an integral, a long sum); elsewhere it gives what expect says, the same certainty and the same digits as the Python package (worker/test/proven.test.ts).",
  "cases": [
   {
    "name": "search by name",
@@ -2246,6 +2246,13 @@
       "2.2991151554601198157091384082"
      ]
     }
+   },
+   "expect_hosted": {
+    "ok": false,
+    "error_code": "timeout",
+    "error_contains": [
+     "more computing than this server allows"
+    ]
    }
   },
   {
@@ -2344,6 +2351,66 @@
    }
   },
   {
+   "name": "not proven: an infinite sum that every calculator can compute, computed and labelled so (the fallback)",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "harmonic-oscillator-vibrational-heat-capacity",
+    "inputs": {
+     "T": "214.6891347778134",
+     "Theta_v": "814.3252849784723"
+    },
+    "digits": 12
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "computed, not proven",
+     "data.self_check.passed": true
+    },
+    "contains": {
+     "data.not_proven_because": [
+      "an infinite sum"
+     ],
+     "data.certainty_note": [
+      "not a proof"
+     ],
+     "data.value": [
+      "4.68329387"
+     ]
+    },
+    "absent": [
+     "data.enclosure",
+     "data.engine",
+     "data.working_precision_bits"
+    ]
+   }
+  },
+  {
+   "name": "proven digits: a polylogarithm and a gamma function",
+   "needs": "arb",
+   "action": "evaluate_formula",
+   "args": {
+    "id": "einstein-relation",
+    "inputs": {
+     "eta": 33.473684210526315,
+     "N_c": 1e+24,
+     "T": 100.0
+    },
+    "digits": 30
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.certainty": "proven digits",
+     "data.backend": "arb",
+     "data.digits": 30,
+     "data.value": "0.192585449987099336092744813852",
+     "data.self_check.passed": true
+    }
+   }
+  },
+  {
    "name": "not proven: an infinite sum is computed with mpmath and says so",
    "needs": "arb",
    "action": "evaluate_formula",
@@ -2373,6 +2440,13 @@
     },
     "absent": [
      "data.enclosure"
+    ]
+   },
+   "expect_hosted": {
+    "ok": false,
+    "error_code": "timeout",
+    "error_contains": [
+     "more computing than this server allows"
     ]
    }
   },

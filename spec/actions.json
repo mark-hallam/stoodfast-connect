@@ -172,7 +172,7 @@
       "name": "evaluate_formula",
       "cli": "eval",
       "title": "Evaluate a formula",
-      "description": "Computes a formula's value for given inputs (values keyed by the record's symbol names, in the units the record states) with a restricted evaluator that runs no code from the record. Returns the value with its certainty (\"proven digits\" with a rigorous enclosure, which the Python package gives with its arb extra, or \"computed, not proven\"), the digits shown, the form used, its accuracy status, the constants used, how each input was read, a self-check against the record's test values and range warnings, or a refusal when no trustworthy digits can be given.",
+      "description": "Computes a formula's value for given inputs (values keyed by the record's symbol names, in the units the record states) with a restricted evaluator that runs no code from the record. Returns the value with its certainty (\"proven digits\" with a rigorous enclosure, from the hosted connector and from the Python package with its arb extra, wherever the form can be proven; otherwise \"computed, not proven\"), the digits shown, the form used, its accuracy status, the constants used, how each input was read, a self-check against the record's test values and range warnings, or a refusal when no trustworthy digits can be given.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -211,7 +211,7 @@
           "proven": {
             "type": "boolean",
             "default": false,
-            "description": "true = return a value only when its digits are proven by ball arithmetic, and refuse otherwise (needs the Python package with its arb extra; the hosted connector refuses). false = prove where possible, otherwise compute and say so."
+            "description": "true = return a value only when its digits are proven by ball arithmetic, and refuse otherwise (on the hosted connector, and in the Python package with its arb extra; the hosted connector leaves integrals to the Python package). false = prove where possible, otherwise compute and say so."
           }
         },
         "required": [

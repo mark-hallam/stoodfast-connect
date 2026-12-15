@@ -6,7 +6,7 @@
  *   GET /v1                  the list of actions with their input schemas
  *   GET /.well-known/mcp.json, /.well-known/mcp/server-card.json     server card
  *   GET /openapi.json        OpenAPI 3.1 description of /v1
- *   GET /health              liveness
+ *   GET /health              liveness, and which calculators are on
  *   GET /                    what this is, in plain text
  *
  * No secrets, no cookies, no accounts, no writes. It reads the public JSON of
@@ -20,9 +20,15 @@ import {
   SERVER_VERSION, serverInfo, toolDefinitions,
 } from "../../js/src/mcp.ts";
 import { SPEC } from "../../js/src/spec.ts";
+import type { Prover } from "../../js/src/arb.ts";
 import type { Dict, Envelope } from "../../js/src/types.ts";
 
 export const MAX_BODY_BYTES = 100_000;
+/**
+ * Work a proof may spend on one request on Cloudflare's free plan, in units of fuel (one unit: one function of the
+ * arithmetic library entered). Measured on Cloudflare's hardware: see HOSTING.md.
+ */
+export const HOSTED_FUEL = 600_000;
 const MAX_BATCH = 20;
 
 export interface HandlerOptions {
@@ -36,6 +42,8 @@ export interface HandlerOptions {
   evalMaxSteps?: number;
   /** The decimal calculator's settings (see HOSTED_WIDE in the package): where it answers, digits, work budget. */
   wide?: { wide?: boolean; wideForMoreDigits?: boolean; wideDigitsMax?: number; wideDigitsOnRefusal?: number; wideBudget?: number; wideCheckPoints?: number; wideGuardDigits?: [number, number] };
+  /** The proving calculator (Arb compiled to WebAssembly; see wasm/). Without it every result is "computed, not proven". */
+  prover?: Prover;
   /** OpenAPI document served at /openapi.json. */
   openapi?: unknown;
   /** Send plain http on to https (308). Default true. Off only for `wrangler dev`, which hands the Worker an http address. */
@@ -121,7 +129,7 @@ export function argsFromQuery(action: Dict, query: URLSearchParams): Dict {
 export function createHandler(options: HandlerOptions = {}) {
   const lib = new Library({
     baseUrl: options.baseUrl, fetch: options.fetch, cacheTtlMs: options.cacheTtlMs ?? 600_000,
-    evalTimeLimitMs: options.evalTimeLimitMs ?? 2000, evalMaxSteps: options.evalMaxSteps, maxEntries: 400,
+    evalTimeLimitMs: options.evalTimeLimitMs ?? 2000, evalMaxSteps: options.evalMaxSteps, maxEntries: 400, prover: options.prover,
     ...HOSTED_WIDE, ...(options.wide ?? {}),
   });
 
@@ -229,7 +237,11 @@ export function createHandler(options: HandlerOptions = {}) {
         return json(serverCard(url.origin), 200, { "Cache-Control": "public, max-age=3600" });
       }
       if (path === "/openapi.json" && options.openapi) return json(options.openapi, 200, { "Cache-Control": "public, max-age=3600" });
-      if (path === "/health") return json({ ok: true, name: SPEC.server.name, version: SERVER_VERSION });
+      if (path === "/health") {
+        return json({ ok: true, name: SPEC.server.name, version: SERVER_VERSION,
+          calculators: { proven: lib.prover ? "on" : "off", decimal: lib.wide ? "on" : "off", double: "on" },
+          ...(lib.prover ? { proven_engine: lib.prover.name } : {}) });
+      }
       if (path === "/") {
         return text([
           "Stoodfast connector (read-only)",

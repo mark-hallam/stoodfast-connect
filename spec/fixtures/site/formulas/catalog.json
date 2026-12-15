@@ -577,6 +577,22 @@
    "json": "https://stoodfast.com/formulas/harman-method-zt.json",
    "accuracy_status": "exact as written"
   },
+  "harmonic-oscillator-vibrational-heat-capacity": {
+   "id": "harmonic-oscillator-vibrational-heat-capacity",
+   "title": "Vibrational heat capacity of a diatomic gas",
+   "computes": "the heat capacity per molecule of one harmonic vibrational mode of a diatomic gas, exactly from the quantum partition-function sum over vibrational levels",
+   "fields": [
+    "thermodynamics",
+    "quantum",
+    "chemistry"
+   ],
+   "error": {
+    "kind": "exact definition only",
+    "text": "computed from its exact definition"
+   },
+   "json": "https://stoodfast.com/formulas/harmonic-oscillator-vibrational-heat-capacity.json",
+   "accuracy_status": "exact as written"
+  },
   "henon-lane-emden-critical-hyperbola": {
    "id": "henon-lane-emden-critical-hyperbola",
    "title": "Critical hyperbola of the Henon-Lane-Emden system (nonexistence below it reported by OpenAI)",

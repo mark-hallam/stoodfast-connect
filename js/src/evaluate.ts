@@ -32,7 +32,7 @@ const NAME_RE = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
 export const NUMBER_RE = /^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]{1,5})?$/;
 
 export type Node =
-  | { t: "num"; v: number }
+  | { t: "num"; v: number; s: string }                               // s: the number as written in the form
   | { t: "name"; id: string }
   | { t: "const"; name: string }
   | { t: "call"; fn: string; args: Node[] }
@@ -189,7 +189,7 @@ export function parse(source: unknown): Parsed {
       pos++;
       const v = Number(t.v);
       if (!Number.isFinite(v)) throw unsafe("a non-finite number literal is not allowed", t.at);
-      return { t: "num", v };
+      return { t: "num", v, s: t.v };
     }
     if (isOp("(")) {
       pos++;

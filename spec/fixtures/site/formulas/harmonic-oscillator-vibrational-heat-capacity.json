@@ -1,0 +1,397 @@
+{
+ "id": "harmonic-oscillator-vibrational-heat-capacity",
+ "title": "Vibrational heat capacity of a diatomic gas",
+ "computes": "the heat capacity per molecule of one harmonic vibrational mode of a diatomic gas, exactly from the quantum partition-function sum over vibrational levels",
+ "plain": "",
+ "fields": [
+  "thermodynamics",
+  "quantum",
+  "chemistry"
+ ],
+ "exact_definition": {
+  "text": "C_vib = k_B*(Theta_v/T)**2*(nsum(n**2*exp(-n*Theta_v/T), n, 0, oo)/nsum(exp(-n*Theta_v/T), n, 0, oo) - (nsum(n*exp(-n*Theta_v/T), n, 0, oo)/nsum(exp(-n*Theta_v/T), n, 0, oo))**2)",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermodynamics/harmonic-oscillator-vibrational-heat-capacity.json",
+  "closed_form_exists": false
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Einstein function (closed form of the sum)",
+  "expression": "k_B*(Theta_v/T)**2*exp(Theta_v/T)/(exp(Theta_v/T) - 1)**2",
+  "source": "A. Einstein, Ann. Phys. 22, 180 (1907)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "classical value",
+   "what": "equipartition gives k per vibrational mode, which failed to explain the low heat capacities of diatomic gases at room temperature",
+   "source": "Boltzmann, 1870s; textbook history"
+  },
+  {
+   "stage": "quantum oscillator",
+   "what": "quantised oscillator energies give the Einstein function, with vibration freezing out below Theta_v",
+   "source": "A. Einstein, Ann. Phys. 22, 180 (1907)"
+  },
+  {
+   "stage": "exact definition",
+   "what": "C = k_B x^2 Var(n) from the partition function Z = sum exp(-n x), x = Theta_v/T; the zero-point energy cancels",
+   "source": "standard statistical-mechanics derivation; specific reference to trace"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "minor issues",
+  "reference": "D. A. McQuarrie, Statistical Mechanics (University Science Books, 2000), Ch. 6 (Ideal Diatomic Gases); A. Einstein, Ann. Phys. 22, 180 (1907)."
+ },
+ "published_values": [
+  {
+   "at": {
+    "T": 1000,
+    "Theta_v": 1000
+   },
+   "value": 1.270197e-23,
+   "tolerance": 0.001,
+   "source": "Standard textbook result that the Einstein heat capacity at T = Theta_E is about 0.92 of the classical value (C/k = 0.92 per mode), multiplied by k_B = 1.380649e-23 J/K; the specific textbook and page are to trace."
+  }
+ ],
+ "defined_for": "the heat capacity per molecule of one harmonic vibrational mode of a diatomic gas, exactly from the quantum partition-function sum over vibrational levels",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "wkb-maslov-quantization",
+   "to_title": "WKB-Maslov energy of a harmonic well",
+   "kind": "formula",
+   "note": "The ladder summed there is this condition at mu = 2."
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "einstein-solid-heat-capacity",
+   "to_title": "Heat capacity of an Einstein solid",
+   "kind": "formula",
+   "note": "the Einstein solid is three such modes per atom (3 times this function)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "two-level-schottky-heat-capacity",
+   "to_title": "Schottky anomaly heat capacity of a two-level system",
+   "kind": "formula",
+   "note": "heat capacity as k_B x^2 times the variance of the level index, truncated at two levels"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "rigid-rotor-partition-function",
+   "to_title": "Rotational partition function of a rigid linear molecule",
+   "kind": "formula",
+   "note": "rotational partner of the vibrational partition sum for a diatomic gas"
+  },
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "morse-oscillator-energy-levels",
+   "to_title": "Vibrational energy levels of a Morse oscillator",
+   "kind": "formula",
+   "note": "the harmonic levels are the small-anharmonicity limit of the Morse levels"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/harmonic-oscillator-vibrational-heat-capacity.html",
+ "json": "https://stoodfast.com/formulas/harmonic-oscillator-vibrational-heat-capacity.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:292d3e9ba6ce67ca14982a92636a66217a3404314efc3cc56f75755572c7e56e",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "k_B*(nsum(_b2^2*exp(-Theta_v*_b2/T), _b2, 0, oo)/nsum(exp(-Theta_v*_b1/T), _b1, 0, oo) - nsum(_b3*exp(-Theta_v*_b3/T), _b3, 0, oo)^2/nsum(exp(-Theta_v*_b4/T), _b4, 0, oo)^2)*Theta_v^2/T^2"
+   },
+   "latex": {
+    "target": "\\frac{k_{B} \\left(\\frac{\\sum_{u_{2}=0}^{\\infty} \\left[{u_{2}}^{2} \\mathrm{e}^{-\\frac{\\Theta_{v} u_{2}}{T}}\\right]}{\\sum_{u_{1}=0}^{\\infty} \\left[\\mathrm{e}^{-\\frac{\\Theta_{v} u_{1}}{T}}\\right]} - \\frac{{\\sum_{u_{3}=0}^{\\infty} \\left[u_{3} \\mathrm{e}^{-\\frac{\\Theta_{v} u_{3}}{T}}\\right]}^{2}}{{\\sum_{u_{4}=0}^{\\infty} \\left[\\mathrm{e}^{-\\frac{\\Theta_{v} u_{4}}{T}}\\right]}^{2}}\\right) {\\Theta_{v}}^{2}}{{T}^{2}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><msub><mi>C</mi><mi>vib</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mi>B</mi></msub><mo>&#x2062;</mo><mrow><mo>(</mo><mrow><mfrac><mrow><mrow><munderover><mo>&#x2211;</mo><mrow><msub><mi>u</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><mi>&#x221E;</mi></munderover><mrow><msup><msub><mi>u</mi><mn>2</mn></msub><mn>2</mn></msup><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mfrac><mrow><msub><mi>&Theta;</mi><mi>v</mi></msub><mo>&#x2062;</mo><msub><mi>u</mi><mn>2</mn></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></msup></mrow></mrow></mrow><mrow><mrow><munderover><mo>&#x2211;</mo><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><mi>&#x221E;</mi></munderover><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mfrac><mrow><msub><mi>&Theta;</mi><mi>v</mi></msub><mo>&#x2062;</mo><msub><mi>u</mi><mn>1</mn></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></msup></mrow></mrow></mfrac><mo>&#x2212;</mo><mfrac><mrow><msup><mrow><munderover><mo>&#x2211;</mo><mrow><msub><mi>u</mi><mn>3</mn></msub><mo>=</mo><mn>0</mn></mrow><mi>&#x221E;</mi></munderover><mrow><msub><mi>u</mi><mn>3</mn></msub><mo>&#x2062;</mo><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mfrac><mrow><msub><mi>&Theta;</mi><mi>v</mi></msub><mo>&#x2062;</mo><msub><mi>u</mi><mn>3</mn></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></msup></mrow></mrow><mn>2</mn></msup></mrow><mrow><msup><mrow><munderover><mo>&#x2211;</mo><mrow><msub><mi>u</mi><mn>4</mn></msub><mo>=</mo><mn>0</mn></mrow><mi>&#x221E;</mi></munderover><msup><mi mathvariant=\"normal\">e</mi><mrow><mo>&#x2212;</mo><mfrac><mrow><msub><mi>&Theta;</mi><mi>v</mi></msub><mo>&#x2062;</mo><msub><mi>u</mi><mn>4</mn></msub></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></msup></mrow><mn>2</mn></msup></mrow></mfrac></mrow><mo>)</mo></mrow><mo>&#x2062;</mo><msup><msub><mi>&Theta;</mi><mi>v</mi></msub><mn>2</mn></msup></mrow><mrow><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(T, Theta_v, k_B):\n    return (k_B * ((mp.power(mp.nsum(lambda _b1: mp.exp((mp.mpf(-1) * Theta_v * _b1 * mp.power(T, mp.mpf(-1)))), [mp.mpf(0), mp.inf]), mp.mpf(-1)) * mp.nsum(lambda _b2: (mp.power(_b2, mp.mpf(2)) * mp.exp((mp.mpf(-1) * Theta_v * _b2 * mp.power(T, mp.mpf(-1))))), [mp.mpf(0), mp.inf])) + (mp.mpf(-1) * mp.power(mp.nsum(lambda _b4: mp.exp((mp.mpf(-1) * Theta_v * _b4 * mp.power(T, mp.mpf(-1)))), [mp.mpf(0), mp.inf]), mp.mpf(-2)) * mp.power(mp.nsum(lambda _b3: (_b3 * mp.exp((mp.mpf(-1) * Theta_v * _b3 * mp.power(T, mp.mpf(-1))))), [mp.mpf(0), mp.inf]), mp.mpf(2)))) * mp.power(T, mp.mpf(-2)) * mp.power(Theta_v, mp.mpf(2)))\n"
+   },
+   "symbols": {
+    "T": {
+     "unit": "K",
+     "meaning": "temperature",
+     "range": [
+      20,
+      3000
+     ]
+    },
+    "Theta_v": {
+     "unit": "K",
+     "meaning": "vibrational temperature h*nu/k_B of the molecule",
+     "range": [
+      300,
+      6000
+     ]
+    }
+   },
+   "constants": [
+    "k_B"
+   ],
+   "functions": {
+    "exp": "exp",
+    "nsum": "nsum(f, n, a, b): the sum of f over the integers n from a to b"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 4.32658358758614e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "T": "20.0",
+      "Theta_v": "300.0"
+     },
+     "value": "9.50273980403624376895101503405e-28"
+    },
+    {
+     "at": {
+      "T": "26.03521176946864",
+      "Theta_v": "814.3252849784723"
+     },
+     "value": "3.52177786417477310565931096044e-34"
+    },
+    {
+     "at": {
+      "T": "33.89161259405392",
+      "Theta_v": "2210.4188991842307"
+     },
+     "value": "2.7800993322746016093846991107e-48"
+    },
+    {
+     "at": {
+      "T": "44.118765554749196",
+      "Theta_v": "6000.0"
+     },
+     "value": "2.21099076009697317597929897859e-78"
+    },
+    {
+     "at": {
+      "T": "57.432070211271686",
+      "Theta_v": "300.0"
+     },
+     "value": "2.05184826238887965580811081129e-24"
+    },
+    {
+     "at": {
+      "T": "74.76280551547252",
+      "Theta_v": "814.3252849784723"
+     },
+     "value": "3.04745599871011782423445385802e-26"
+    },
+    {
+     "at": {
+      "T": "97.3232737037462",
+      "Theta_v": "2210.4188991842307"
+     },
+     "value": "9.74644102425596215649555413337e-31"
+    },
+    {
+     "at": {
+      "T": "126.69160204874959",
+      "Theta_v": "6000.0"
+     },
+     "value": "8.377128718845491767527184353e-41"
+    },
+    {
+     "at": {
+      "T": "164.92213443762202",
+      "Theta_v": "300.0"
+     },
+     "value": "1.05552540283115860522106551002e-23"
+    },
+    {
+     "at": {
+      "T": "214.6891347778134",
+      "Theta_v": "814.3252849784723"
+     },
+     "value": "4.68329387826160985728290133238e-24"
+    },
+    {
+     "at": {
+      "T": "279.47385442721844",
+      "Theta_v": "2210.4188991842307"
+     },
+     "value": "3.17497733771029560625520521043e-25"
+    },
+    {
+     "at": {
+      "T": "363.80804920211386",
+      "Theta_v": "6000.0"
+     },
+     "value": "2.58323515976351555259639997597e-28"
+    },
+    {
+     "at": {
+      "T": "473.59098022071475",
+      "Theta_v": "300.0"
+     },
+     "value": "1.33539309444939124030470446562e-23"
+    },
+    {
+     "at": {
+      "T": "616.5020731078274",
+      "Theta_v": "814.3252849784723"
+     },
+     "value": "1.19628059978362347166494717006e-23"
+    },
+    {
+     "at": {
+      "T": "802.5381014839364",
+      "Theta_v": "2210.4188991842307"
+     },
+     "value": "7.60427764233843090950203041044e-24"
+    },
+    {
+     "at": {
+      "T": "1044.7124712600794",
+      "Theta_v": "6000.0"
+     },
+     "value": "1.46871303141074958254888344144e-24"
+    },
+    {
+     "at": {
+      "T": "1359.9655213730534",
+      "Theta_v": "300.0"
+     },
+     "value": "1.37506387586266817501636571365e-23"
+    },
+    {
+     "at": {
+      "T": "1770.3495174061643",
+      "Theta_v": "814.3252849784723"
+     },
+     "value": "1.35656106161396058997592499805e-23"
+    },
+    {
+     "at": {
+      "T": "2304.571229582306",
+      "Theta_v": "2210.4188991842307"
+     },
+     "value": "1.27950034060935825036563645198e-23"
+    },
+    {
+     "at": {
+      "T": "3000.0",
+      "Theta_v": "6000.0"
+     },
+     "value": "9.99675008151475579135723313724e-24"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/harmonic-oscillator-vibrational-heat-capacity.json"
+ },
+ "accuracy": {
+  "status": "exact as written",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact as written",
+  "range": "T from 20 to 3000; Theta_v from 300 to 6000",
+  "method": "The exact definition itself, computed numerically to any precision; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/thermodynamics/harmonic-oscillator-vibrational-heat-capacity.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "A. Einstein, Ann. Phys. 22, 180 (1907)",
+  "textbook value C(T = Theta_E) about 0.92 k per mode: source to trace"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "harmonic-oscillator-vibrational-heat-capacity",
+  "permanent_url": "https://stoodfast.com/formulas/harmonic-oscillator-vibrational-heat-capacity.html",
+  "json": "https://stoodfast.com/formulas/harmonic-oscillator-vibrational-heat-capacity.json",
+  "fingerprint": "nff1:292d3e9ba6ce67ca14982a92636a66217a3404314efc3cc56f75755572c7e56e",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "8ffd88dae5f7e01b",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "C_vib": {
+    "role": "output",
+    "unit": "kg*m**2/(s**2*K)",
+    "ucum": "kg.m2.s-2.K-1",
+    "qudt_unit": "http://qudt.org/vocab/unit/J-PER-K"
+   },
+   "T": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   },
+   "Theta_v": {
+    "role": "input",
+    "unit": "K",
+    "ucum": "K",
+    "qudt_unit": "http://qudt.org/vocab/unit/K"
+   }
+  },
+  "constants": {
+   "k_B": {
+    "name": "Boltzmann constant",
+    "codata_name": "Boltzmann constant",
+    "nist": "https://physics.nist.gov/cgi-bin/cuu/Value?k",
+    "wikidata": "http://www.wikidata.org/entity/Q5962",
+    "wikipedia": "https://en.wikipedia.org/wiki/Boltzmann_constant"
+   }
+  },
+  "functions": {
+   "exp": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Vibrational heat capacity of a diatomic gas.\" Stoodfast formula library, formula harmonic-oscillator-vibrational-heat-capacity, record version 8ffd88dae5f7e01b, 2026-12-10. https://stoodfast.com/formulas/harmonic-oscillator-vibrational-heat-capacity.html",
+  "bibtex": "https://stoodfast.com/formulas/harmonic-oscillator-vibrational-heat-capacity.bib",
+  "csl_json": "https://stoodfast.com/formulas/harmonic-oscillator-vibrational-heat-capacity.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "C_vib",
+  "unit": "kg*m**2/(s**2*K)",
+  "meaning": "vibrational heat capacity per molecule (one mode)"
+ }
+}

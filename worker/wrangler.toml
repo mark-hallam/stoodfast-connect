@@ -5,6 +5,11 @@ main = "src/index.ts"
 compatibility_date = "2026-11-01"
 workers_dev = false
 
+# Before every deploy: the proving engine (wasm/dist/stoodfast-arb.wasm, not kept in git) must be the recorded one.
+# To get it: python scripts/check_wasm.py --fetch, or build it with wasm/build.sh. Your own build: ARB_WASM=changed.
+[build]
+command = "python3 ../scripts/check_wasm.py"
+
 [vars]
 STOODFAST_BASE_URL = "https://stoodfast.com"
 CACHE_TTL_SECONDS = "600"
@@ -13,6 +18,11 @@ EVAL_TIME_LIMIT_MS = "2000"
 # room for the rest of the request. A formula that needs more is answered with a clear message, not cut off.
 # On the paid plan this can be raised (for example to 2000000).
 EVAL_MAX_STEPS = "5000"
+# The proving calculator (Arb ball arithmetic in WebAssembly) answers first: closed forms, special functions, finite
+# sums and root searches, with every digit proven. A proof may spend this much fuel (a count of work: HOSTING.md has the
+# measured processor time); one that needs more is computed below and labelled so. "off" switches proving off.
+PROVEN_CALCULATOR = "on"
+PROVEN_FUEL = "600000"
 # The decimal calculator answers where double precision has to refuse (a value below 2.2e-308 or beyond 1.8e308,
 # digits lost to cancellation). On the free plan it shows 15 digits and may spend 800 units of work (HOSTING.md has
 # the measured processor time). "off" returns to double precision alone; on the paid plan raise the two numbers

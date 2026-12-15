@@ -1,0 +1,29 @@
+# A separate, short-lived Worker for measuring processor time on Cloudflare's own hardware (scripts/measure-live.ts).
+# It has its own name and its own address, so the public connector is never touched. Delete it when the measurement is
+# done:  npx wrangler delete --config wrangler.measure.toml
+name = "stoodfast-connector-test"
+main = "scripts/measure-entry.ts"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+
+[build]
+command = "python3 ../scripts/check_wasm.py"
+
+[vars]
+STOODFAST_BASE_URL = "https://stoodfast.com"
+CACHE_TTL_SECONDS = "600"
+EVAL_TIME_LIMIT_MS = "2000"
+EVAL_MAX_STEPS = "5000"
+PROVEN_CALCULATOR = "on"
+WIDE_CALCULATOR = "on"
+WIDE_BUDGET = "800"
+WIDE_DIGITS = "15"
+REQUIRE_HTTPS = "true"
+
+[[routes]]
+pattern = "mcp-test.stoodfast.com"
+custom_domain = true
+
+[observability]
+enabled = false

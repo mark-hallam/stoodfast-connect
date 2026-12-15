@@ -17,3 +17,7 @@ mcp-npx/dist/
 python/src/stoodfast/data/snapshot.zip
 dist-py/
 spec/fixtures/site.building/
+# the proving engine: built by wasm/build.sh or taken from the release page, checked by hash, never in git
+wasm/build/
+wasm/dist/
+wasm/release/

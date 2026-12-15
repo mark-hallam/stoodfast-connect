@@ -11,6 +11,7 @@ import Decimal from "./vendor/decimal.mjs";
 import { Budget, buildWide, context, digitsAgreeing, readWide, showWide, WIDE_DIGITS_MAX, wideCapable, wideConstant, wideToFloat } from "./wide.ts";
 import type { Wide } from "./wide.ts";
 import type { Parsed } from "./evaluate.ts";
+import { ArbBackend, Ball, buildArb, INTEGRAL, NotProvable, Prover } from "./arb.ts";
 import { claimWords, normalizeSiteIndex, SearchIndex, stem, symbolKey } from "./search.ts";
 import { recordCard, SiteShards, siteName } from "./shards.ts";
 import type { SearchDoc } from "./search.ts";
@@ -40,9 +41,20 @@ function referenceKind(text: unknown): "ok" | "out of range" | "unreadable" {
   return Math.abs(v) < MIN_NORMAL ? "out of range" : "ok";
 }
 
+/** A record's test point: a number of at most 17 significant digits is the float64 value it was printed from; a longer one is an exact decimal. */
+function readTestPoint(value: unknown, be: ArbBackend): Ball {
+  const text = String(value).trim(), kind = referenceKind(text);
+  if (kind === "unreadable") throw invalid("a test point is not a decimal number");
+  const significant = text.split(/[eE]/)[0].replace(/[+\-.]/g, "").replace(/^0+/, "").length;
+  return significant <= 17 && kind === "ok" ? be.fromFloat(Number(text)) : be.fromText(text);
+}
+
 const MPMATH_HINT = "use the Python package with its calculators (pip install 'stoodfast[mpmath,arb]'; stoodfast eval <id> name=value): it computes at any size and precision, with proven digits where the form allows";
 const PROVEN_HINT = "the Python package gives proven digits: pip install 'stoodfast[arb]', then stoodfast eval <id> name=value --proven";
 export const COMPUTED = "computed, not proven";
+export const PROVEN = "proven digits";
+/** A record's printed value that differs from the proven one by more than this means that one of them is wrong (as in the Python package). */
+const PROVEN_CHECK_LIMIT = 1e-6;
 /**
  * The decimal calculator on the hosted connector (Cloudflare's free plan: 10 ms of processor time a request).
  * It answers only where double precision refuses or loses digits; shows 15 digits at most; works at 21 and 31
@@ -123,6 +135,11 @@ export interface LibraryOptions extends StoreOptions {
   wideCheckPoints?: number;
   /** Working digits beyond those asked for, at the two precisions: [first, second - first]. Default [10, 15]. */
   wideGuardDigits?: [number, number];
+  /**
+   * The proving calculator (see arb.ts): proves digits in ball arithmetic where the form allows it. It needs the
+   * compiled engine, a separate LGPL file that is not in this package. Default: none, and results are "computed, not proven".
+   */
+  prover?: Prover;
 }
 
 export class Library {
@@ -137,6 +154,7 @@ export class Library {
   wideDigitsOnRefusal: number;
   wideCheckPoints: number | undefined;
   wideGuardDigits: [number, number];
+  prover: Prover | undefined;
   private index?: { at: string; value: SearchIndex };
   private indexJob?: Promise<SearchIndex>;
 
@@ -152,6 +170,7 @@ export class Library {
     this.wideDigitsOnRefusal = options.wideDigitsOnRefusal ?? WIDE_DIGITS_MAX;
     this.wideCheckPoints = options.wideCheckPoints;
     this.wideGuardDigits = [Math.max(4, options.wideGuardDigits?.[0] ?? 10), Math.max(6, options.wideGuardDigits?.[1] ?? 15)];
+    this.prover = options.prover;
   }
 
   // ------------------------------------------------------------ plumbing
@@ -894,7 +913,7 @@ export class Library {
     const inputs: Dict = a.inputs;
     const digits: number = a.digits ?? 30;
     const form: string = a.form ?? "auto";
-    if (a.proven === true) {
+    if (a.proven === true && !this.prover) {
       throw new StoodfastError("refused", "proven digits need ball arithmetic (Arb), which this implementation does not have; no value is returned",
         PROVEN_HINT, { reason: "no ball arithmetic here" });
     }
@@ -974,9 +993,208 @@ export class Library {
     type Outcome = {
       text: string; float: number | null; digits: number; backend: string; note: string; check: Dict; warnings: string[];
       users: string[]; constShown: Record<string, string>; computed: Record<string, string>; solved: Dict | null;
-      inputsRead: Dict; extra: Dict;
+      inputsRead: Dict; extra: Dict; certainty?: string;
     };
     const showDouble = (x: number, d: number) => x.toPrecision(Math.max(1, Math.min(d, 17)));
+
+    /** What each input was read as, for the calculators that read every digit, with a warning for floats that are not short decimals. */
+    const exactInputs = (users: string[], warnings: string[]): Dict => {
+      const inputsRead: Dict = {};
+      const floats: string[] = [];
+      for (const n of Object.keys(inputs)) {
+        if (!users.includes(n) && !plan.consts.includes(n)) continue;
+        const raw = inputs[n];
+        if (typeof raw === "number") {
+          inputsRead[n] = { given: String(raw), read_as: "float64 value given", value: exactDecimal(raw) };
+          if (exactDecimal(raw) !== new (context(400))(String(raw)).toFixed() && new (context(400))(exactDecimal(raw)).cmp(new (context(400))(String(raw))) !== 0) floats.push(n);
+        } else {
+          inputsRead[n] = { given: String(raw), read_as: "exact decimal", value: String(raw).trim() };
+        }
+      }
+      if (floats.length) {
+        const one = floats[0], value = String(inputsRead[one].value);
+        warnings.push(`${floats.join(", ")} came as ${floats.length > 1 ? "floating-point numbers" : "a floating-point number"} and ${floats.length > 1 ? "were" : "was"} read as the binary value held (${one} = ${value.slice(0, 40)}${value.length > 40 ? "..." : ""}); give a decimal string ("${inputsRead[one].given}") to have exactly that decimal`);
+      }
+      return inputsRead;
+    };
+
+    // ---- the proving calculator: every step in ball arithmetic, precision raised until the digits are pinned down ----
+    const viaArb = (prover: Prover): Outcome => prover.session((tools) => {
+      if (mode === "solve") {
+        throw new NotProvable(`${unknown} has to be solved for from ${solveFrom!.join(", ")} (a root search, which has no rigorous enclosure here)`);
+      }
+      for (const form of [plan.target, ...Object.values(plan.inputFns)]) if (form.mpNames.has("quad")) throw new NotProvable(INTEGRAL);
+      const has = (o: Dict, k: string) => Object.prototype.hasOwnProperty.call(o, k);
+      const constShown: Record<string, string> = {};
+      /** Everything that depends on the working precision only: the constants, and the forms ready to run. */
+      const prepare = (be: ArbBackend) => {
+        const table: Record<string, Ball> = {};
+        const fromTable = (name: string, trail: string[] = []): Ball => {
+          if (!has(table, name)) {
+            if (trail.includes(name) || trail.length > 8) throw refused(`constant '${name}' is defined in terms of itself`);
+            const entry = has(CONSTANTS, name) ? CONSTANTS[name] : null;
+            if (!entry) throw refused(`the value of constant '${name}' is not known to this client`, "pass it as an input");
+            const text = entry.value.trim();
+            if (NUMBER_RE.test(text)) table[name] = be.fromText(text);
+            else {
+              if (text.length > 200 || !/^[A-Za-z0-9_+\-*/^(). ]+$/.test(text)) throw refused("constant definition refused");
+              const names = [...new Set(text.match(/(?<![0-9.A-Za-z_])[A-Za-z_][A-Za-z0-9_]*/g) ?? [])].filter((n) => n !== "pi");
+              const source = `def c(${names.join(", ")}):\n    return ${text.replace(/\^/g, "**").replace(/(?<![0-9.A-Za-z_])pi(?![A-Za-z0-9_])/g, "mp.pi")}\n`;
+              table[name] = buildArb(parse(source), be)(Object.fromEntries(names.map((n) => [n, fromTable(n, [...trail, name])])));
+            }
+          }
+          return table[name];
+        };
+        const consts: Record<string, Ball> = {};
+        for (const c of plan.consts) {
+          if (given.has(c)) {
+            consts[c] = readBall(c, inputs[c], be);
+            constShown[c] = String(inputs[c]);
+          } else {
+            consts[c] = fromTable(c);
+            constShown[c] = CONSTANTS[c].value;
+          }
+        }
+        return { consts, target: buildArb(plan.target, be), inputFns: Object.entries(plan.inputFns).map(([n, fn]) => [n, buildArb(fn, be)] as const) };
+      };
+      const readBall = (name: string, value: unknown, be: ArbBackend): Ball => {
+        if (typeof value === "number") {
+          if (!Number.isFinite(value)) throw invalid(`input '${name}' must be finite`);
+          return be.fromFloat(value);
+        }
+        if (typeof value !== "string") throw invalid(`input '${name}' must be a number or a decimal string`);
+        const text = value.trim();
+        if (text.length > limits.input_value_chars) throw invalid(`input '${name}' is too long (limit ${limits.input_value_chars} characters)`);
+        if (!NUMBER_RE.test(text)) {
+          throw invalid(`input '${name}' is not a decimal number: ${JSON.stringify(text.slice(0, 40))}`, "use forms like 3, 0.00012 or 1.2e-4");
+        }
+        return be.fromText(text);
+      };
+      /** The record's input functions, computed into env in whatever order their own arguments allow. */
+      const fill = (ready: ReturnType<typeof prepare>, env: Record<string, Ball>): Record<string, Ball> => {
+        const computed: Record<string, Ball> = {};
+        let pending = ready.inputFns;
+        for (let round = 0; pending.length && round <= ready.inputFns.length; round++) {
+          pending = pending.filter(([n, run]) => {
+            if (!plan.inputFns[n].args.every((arg) => arg in env)) return true;
+            computed[n] = env[n] = run(env);
+            return false;
+          });
+        }
+        if (pending.length) throw refused("the record's input functions depend on each other in a way this client cannot order");
+        return computed;
+      };
+      const prepared = new Map<number, ReturnType<typeof prepare>>();       // by working precision
+      const formsAt = (be: ArbBackend) => { let r = prepared.get(be.bits); if (!r) prepared.set(be.bits, r = prepare(be)); return r; };
+      const [be, got] = tools.prove((be) => {
+        const ready = formsAt(be);
+        const user: Record<string, Ball> = {};
+        for (const [n, v] of Object.entries(inputs)) if (!plan.consts.includes(n)) user[n] = readBall(n, v, be);
+        const env: Record<string, Ball> = { ...ready.consts };
+        for (const [n, v] of Object.entries(user)) if (plan.params.includes(n)) env[n] = v;
+        const computed = fill(ready, env);
+        for (const [n, v] of Object.entries(user)) if (n in plan.inputFns) env[n] = v;            // as given, not as recomputed
+        return { value: ready.target(env), env, user, computed };
+      }, digits);
+      const value = got.value, real = be.isReal(value);
+
+      const warnings: string[] = [];
+      for (const c of plan.consts) if (given.has(c)) warnings.push(`constant ${c} overridden by the caller`);
+      const ignored = Object.keys(got.user).filter((n) => !plan.params.includes(n) && !(n in plan.inputFns)).sort();
+      if (ignored.length) warnings.push(`${ignored.join(", ")} given but not used: this form does not depend on ${ignored.length === 1 ? "it" : "them"}`);
+      const numeric: Record<string, number> = {}, written: Record<string, string> = {};
+      for (const [n, v] of Object.entries(got.env)) {
+        if (plan.consts.includes(n)) continue;
+        numeric[n] = be.toNumber(v);
+        written[n] = be.toText(v, 8);
+      }
+      this.rangeWarnings(plan, numeric, record, key, warnings, written);
+
+      // Read everything off the result now: the engine's precision changes when the test values are checked.
+      const computed: Record<string, string> = {};
+      for (const [n, v] of Object.entries(got.computed)) if (!(n in got.user)) computed[n] = be.toText(v, Math.min(digits, 30));
+      const imagIsZero = be.imagIsZero(value);
+      const out = {
+        text: be.toText(value), float: real ? be.toFloat(value) : null, enclosure: be.enclosure(value),
+        imaginary: imagIsZero ? null : be.enclosure(be.imagPart(value)), bits: be.bits, roots: be.rootSearches,
+      };
+
+      // The record's own test values against proven values at the same points (up to five, spread over them).
+      const tests: Dict[] = (Array.isArray(part.test_values) ? part.test_values : []).filter((t: unknown) => !!t && typeof t === "object" && !!(t as Dict).at && typeof (t as Dict).at === "object");
+      const n = tests.length;
+      let check: Dict;
+      if (!n) check = { passed: null, points: 0, of: 0, note: "no test values on record" };
+      else {
+        const usable = tests.map((_t, i) => i).filter((i) => ![tests[i].value, ...Object.values(tests[i].at)].some((v) => referenceKind(v) === "unreadable"));
+        const unreadable = n - usable.length, m = usable.length;
+        if (!m) throw refused(`${id} could not be checked against its test values (the record's test values could not be read), so no value is returned`);
+        // The same five points as ever, the one nearest to the caller's inputs first: it costs about what the value did.
+        const distance = (i: number) => Object.entries(tests[i].at).reduce((sum, [k, v]) => {
+          const x = numeric[k], y = Number(v);
+          return sum + (x === y || !(k in numeric) ? 0 : x * y > 0 ? Math.min(Math.abs(Math.log(x / y)), 1e3) : 1e3);
+        }, 0);
+        const picks = [...new Set([0, Math.floor(m / 4), Math.floor(m / 2), Math.floor(3 * m / 4), m - 1])].map((k) => usable[k])
+          .map((i) => [distance(i), i]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(([, i]) => i);
+        const toDigits = Math.min(digits, 24) + 2;
+        const from = be.bits <= 200 ? be.bits : 0;                      // at the value's own precision the form is ready to run again
+        let worst = 0, done = 0, skipped = 0, cut = false;
+        let dearest = tools.spent();                                    // what the value itself cost, then the dearest point so far
+        for (const i of picks) {
+          // Once a point has been checked, another is begun only when the work left covers it, and may not cost several
+          // times what the others did: a point far from the caller's inputs is not worth the whole allowance.
+          if (done && tools.left() < 1.5 * dearest) { cut = true; break; }
+          const before = tools.spent();
+          try {
+            const check = () => tools.prove((b) => {
+              const ready = formsAt(b);
+              const env: Record<string, Ball> = { ...ready.consts };
+              for (const [k, v] of Object.entries(tests[i].at)) env[k] = readTestPoint(v, b);
+              fill(ready, env);
+              return { value: ready.target(env) };
+            }, toDigits, from);
+            const [there, at] = done ? tools.within(Math.max(4 * dearest, 100_000), check) : check();
+            worst = Math.max(worst, there.relDiff(at.value, there.fromText(String(tests[i].value))));
+            done++;
+          } catch (e) {
+            if (e instanceof NotProvable && !e.outOfWork) { skipped++; continue; }
+            if (e instanceof StoodfastError) { skipped++; continue; }
+            if (e instanceof NotProvable) { cut = true; break; }
+            throw e;
+          }
+          dearest = Math.max(dearest, tools.spent() - before);
+          if (worst > PROVEN_CHECK_LIMIT) break;
+        }
+        const shown = Number(worst.toPrecision(3));
+        if (done && worst > PROVEN_CHECK_LIMIT) {
+          throw refused(`${id}: the proven value of the form and the record's own test values disagree (largest relative difference ${shown}): either the record's test values are wrong or this evaluator reads the form differently from the record, so no value is returned`,
+            "report this to Stoodfast", { self_check: { passed: false, points: done, of: n, max_relative_difference: shown, tolerance: PROVEN_CHECK_LIMIT } });
+        }
+        if (!done) throw new NotProvable("no proven value could be had at the record's test points", cut);
+        check = { passed: true, points: done, of: n, max_relative_difference: shown, tolerance: PROVEN_CHECK_LIMIT, against: "proven values at the record's test points" };
+        if (skipped || unreadable || cut) {
+          const missed = picks.length - done - skipped;
+          Object.assign(check, { complete: false, not_checked: skipped + missed, note: [
+            skipped ? `${skipped} of the ${picks.length} chosen test points have no proven value` : "",
+            missed ? `${missed} of the ${picks.length} chosen test points were left out to stay within the processor time this server allows` : "",
+            unreadable ? `${unreadable} test values could not be read` : ""].filter(Boolean).join("; ") });
+        } else check.complete = true;
+        if (worst > 10 ** -Math.min(digits + 4, 24)) {
+          check.record_values_agree_to_digits = Math.max(0, Math.floor(-Math.log10(worst)));
+          warnings.push(`the record's printed test values agree with the proven values to about ${check.record_values_agree_to_digits} digits (largest relative difference ${shown}); the value here is proven and does not rest on them`);
+        }
+      }
+      if (check.passed === null) warnings.push("this record carries no test values, so the result is not self-checked");
+      if (!real) warnings.push("the result is complex");
+      const inputsRead = exactInputs(Object.keys(got.user), warnings);
+      const note = "every step was ball arithmetic with a rigorous error bound (Arb): the true value of this form at the inputs as read lies between enclosure.lower and enclosure.upper, and the value shown is within one unit of its last digit of the true value"
+        + (out.roots ? ". The form holds a root search: the root was located from the record's starting value by the secant method and then proven to exist and to be the only root inside its enclosure (interval Newton test)" : "");
+      if (out.imaginary && real) warnings.push("the imaginary part is not exactly zero in this arithmetic: its enclosure, which contains zero, is given as imaginary_part");
+      return {
+        text: out.text, float: out.float, digits, backend: "arb", check, warnings, note, certainty: PROVEN,
+        users: Object.keys(got.user), constShown, computed, inputsRead, solved: null,
+        extra: { enclosure: out.enclosure, working_precision_bits: out.bits, engine: prover.name, ...(out.imaginary ? { imaginary_part: out.imaginary } : {}) },
+      };
+    });
 
     // ---- the double-precision calculator: every function the package has, about 15 digits, float64 range ----
     const viaDouble = (): Outcome => {
@@ -1259,22 +1477,7 @@ export class Library {
         check = { passed: true, points: done, of: m, max_relative_difference: Number(worst.toPrecision(3)), tolerance,
           ...(notChecked ? { complete: false, not_checked: notChecked, note: `${notChecked} of the ${picks.length} chosen test points could not be evaluated` } : { complete: true }) };
       }
-      const inputsRead: Dict = {};
-      const floats: string[] = [];
-      for (const n of Object.keys(inputs)) {
-        if (!(n in second.user) && !plan.consts.includes(n)) continue;
-        const raw = inputs[n];
-        if (typeof raw === "number") {
-          inputsRead[n] = { given: String(raw), read_as: "float64 value given", value: exactDecimal(raw) };
-          if (exactDecimal(raw) !== new (context(400))(String(raw)).toFixed() && new (context(400))(exactDecimal(raw)).cmp(new (context(400))(String(raw))) !== 0) floats.push(n);
-        } else {
-          inputsRead[n] = { given: String(raw), read_as: "exact decimal", value: String(raw).trim() };
-        }
-      }
-      if (floats.length) {
-        const one = floats[0], value = String(inputsRead[one].value);
-        warnings.push(`${floats.join(", ")} came as ${floats.length > 1 ? "floating-point numbers" : "a floating-point number"} and ${floats.length > 1 ? "were" : "was"} read as the binary value held (${one} = ${value.slice(0, 40)}${value.length > 40 ? "..." : ""}); give a decimal string ("${inputsRead[one].given}") to have exactly that decimal`);
-      }
+      const inputsRead = exactInputs(Object.keys(second.user), warnings);
       const computed: Record<string, string> = {};
       for (const [n, v] of Object.entries(second.computed)) if (!(n in second.user)) computed[n] = showWide(v, Math.min(shown, 30));
       if (shown < wanted) warnings.push(`the two working precisions (${low} and ${high} digits) agree on ${shown} digits at these inputs, so ${shown} are shown`);
@@ -1286,13 +1489,30 @@ export class Library {
       };
     };
 
-    // Double precision first: it is cheap and has every function. Where it has to refuse (a value outside its range,
+    // Proven digits first, where there is an engine for it and the form allows it. What cannot be proven is computed
+    // below and labelled so, with the reason.
+    let outcome: Outcome | null = null;
+    let notProven: string | null = null;
+    if (this.prover) {
+      try {
+        outcome = viaArb(this.prover);
+      } catch (e) {
+        if (!(e instanceof NotProvable)) throw e;
+        notProven = e.message;
+        if (a.proven === true) {
+          throw refused(`${id}: no proven value at these inputs: ${notProven}; no value is returned`,
+            "without proven=true the value is computed where possible and labelled 'computed, not proven'; " + PROVEN_HINT,
+            { reason: "not provable", not_proven_because: notProven });
+        }
+      }
+    }
+
+    // Then double precision: it is cheap and has every function. Where it has to refuse (a value outside its range,
     // digits lost to cancellation) or more digits are wanted than it holds, the wide calculator answers if the form
     // is one it can evaluate. What neither can give honestly stays a refusal.
     const most = Math.min(digits, this.wideDigitsMax);
-    let outcome: Outcome | null = null;
     let refusal: unknown = null;
-    try {
+    if (!outcome) try {
       outcome = viaDouble();
     } catch (e) {
       const worth = e instanceof StoodfastError && (e.code === "needs_mpmath" || e.code === "evaluation_failed"
@@ -1301,8 +1521,9 @@ export class Library {
       if (!wideOk || !worth) throw e;
       refusal = e;
     }
-    const short = !refusal && outcome!.digits < Math.min(13, digits);    // double precision lost digits on the way (it says so at 12 or fewer)
-    if (wideOk && (refusal || short || (most > outcome!.digits && this.wideForMoreDigits))) {
+    const proven = outcome?.certainty === PROVEN;
+    const short = !proven && !refusal && outcome!.digits < Math.min(13, digits);    // double precision lost digits on the way (it says so at 12 or fewer)
+    if (wideOk && !proven && (refusal || short || (most > outcome!.digits && this.wideForMoreDigits))) {
       try {
         outcome = viaWide(refusal || short ? Math.max(6, Math.min(most, this.wideDigitsOnRefusal)) : most, this.wideCheckPoints ?? (refusal ? 3 : 2));
       } catch (e) {
@@ -1338,8 +1559,9 @@ export class Library {
       value: done.text,
       value_float: done.float,
       unit: target.unit ?? null,
-      certainty: COMPUTED,
+      certainty: done.certainty ?? COMPUTED,
       certainty_note: done.note,
+      not_proven_because: notProven,
       ...done.extra,
       inputs: Object.fromEntries(done.users.map((n) => [n, String(inputs[n])])),
       inputs_read: done.inputsRead,
@@ -1348,7 +1570,7 @@ export class Library {
       inputs_tied_by: Object.keys(plan.inputFns).length
         ? `${Object.keys(plan.inputFns).sort().join(", ")} depend on ${plan.params.join(", ")} through the record's exact definition` : null,
       constants: Object.keys(done.constShown).length ? done.constShown : null,
-      digits: done.digits, backend: done.backend, steps: deadline.steps,
+      digits: done.digits, backend: done.backend, steps: proven ? null : deadline.steps,
       accuracy: formAccuracy,
       self_check: done.check,
       warnings,

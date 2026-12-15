@@ -2,6 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { Library } from "../src/actions.ts";
+import type { LibraryOptions } from "../src/actions.ts";
 
 export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 // STOODFAST_TEST_SITE: a folder to serve in place of the fixture cut (a whole build of the site), to run the suites against it
@@ -48,9 +49,9 @@ export function fakeSite(options: { overlay?: boolean; shards?: boolean; asWritt
   return site;
 }
 
-export function fixtureLibrary(options: { overlay?: boolean; shards?: boolean; asWritten?: boolean; wide?: boolean } = {}): { lib: Library; site: FakeSite } {
+export function fixtureLibrary(options: { overlay?: boolean; shards?: boolean; asWritten?: boolean; wide?: boolean; library?: LibraryOptions } = {}): { lib: Library; site: FakeSite } {
   const site = fakeSite(options);
-  return { lib: new Library({ fetch: site.fetch, wide: options.wide ?? true }), site };   // wide: false = the double-precision calculator alone
+  return { lib: new Library({ fetch: site.fetch, wide: options.wide ?? true, ...options.library }), site };   // wide: false = the double-precision calculator alone
 }
 
 export async function fixtureRecord(id: string): Promise<any> {

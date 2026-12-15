@@ -20,7 +20,7 @@ from __future__ import annotations
 # sets it to 0.1.<YYYYMMDD> (scripts/set_version.py; never edited by hand). __connector_version__ is the version of
 # the connector code inside it: the same number as the JavaScript packages, stoodfast-mcp and the hosted connector.
 __version__ = "0.1.0"
-__connector_version__ = "0.1.3"
+__connector_version__ = "0.1.4"
 
 from .errors import (EvaluationFailed, EvaluationTimeout, InvalidInput, NeedsMpmath, NotFound, Refused,  # noqa: E402
                      StoodfastError, Unavailable, UnsafeFormula)
