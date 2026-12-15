@@ -27,6 +27,9 @@ contains (`stoodfast --version`).
 - **A work limit that holds.** Processor time cannot be read inside a Worker, so the engine counts its own work and
   stops when the allowance (`PROVEN_FUEL`) is spent; after a stop it is put back to its state when it was ready.
   `PROVEN_CALCULATOR = "off"` switches proofs off without a release, and `/health` says which calculators are on.
+- **Processor time, measured on Cloudflare's own hardware** (HOSTING.md): 6 ms at the median for the first request of an
+  isolate and 5 ms later, 20 ms at the most; none of the 606 requests was cut off. 0.1.3 took 15 ms and 7 ms on the
+  formulas measured with both.
 - **Checked three ways:** every enclosure on the fixture site contains mpmath's value at 60 digits; wherever the engine
   and the Python package both prove a point, all 30 digits are the same; and 103 expressions, at least one for each function it
   offers, agree with mpmath.
@@ -37,8 +40,8 @@ contains (`stoodfast --version`).
   one separate file, `stoodfast-arb.wasm` (5.1 MB), which is in no npm or PyPI package and not in this repository: it
   is published on the release page with its complete source, and `wasm/LICENSING.md` says what the licence asks and how
   it is met. Anyone can rebuild or replace it.
-- The build is reproducible: pinned sources and compiler, checked by SHA-256 (`wasm/build.sh`); two clean builds in
-  different folders gave the same file. A deploy stops when the file is not the recorded one (`scripts/check_wasm.py`).
+- The build is reproducible: pinned sources and compiler, checked by SHA-256 (`wasm/build.sh`); builds in
+  two different folders on the same machine gave the same file, byte for byte. A deploy stops when the file is not the recorded one (`scripts/check_wasm.py`).
 
 ### The JavaScript package
 

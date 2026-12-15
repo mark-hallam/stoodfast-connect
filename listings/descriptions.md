@@ -29,6 +29,8 @@ assistant seven read-only tools over that library:
   same expression as text, LaTeX, MathML and Python.
 - **Evaluate a formula** for given inputs through a strict whitelist evaluator. No code from a record is ever
   executed, and each result is checked against the record's own test values before it is returned.
+  Where the form allows it the digits are proven, with a guaranteed interval around the true value; otherwise the
+  result says that it was computed and not proven.
 - **Get the accuracy** as one unambiguous object: status, error as a fraction and as percent text, the range it
   holds on, the method and a link to the evidence.
 - **Get audited claims**: the accuracy quoted for well-known approximations (Swamee-Jain, Haaland, Cooper-Jacob,

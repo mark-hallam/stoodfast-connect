@@ -58,9 +58,9 @@ How it was made to fit:
   WebAssembly: one file of 5.1 MB, built and licensed as [`wasm/`](wasm/) says. A Worker cannot read its own processor
   time (the clock stands still while code runs) and cannot interrupt a call into the library, so the library itself
   counts: each of its functions spends one unit of fuel when it is entered, and when the allowance is gone the proof
-  stops. `PROVEN_FUEL = "200000"` is about 3 to 5 ms on Cloudflare's hardware. An integral is not begun at all; a
+  stops. `PROVEN_FUEL = "200000"` is about 3 to 7 ms on Cloudflare's hardware. An integral is not begun at all; a
   precision that cannot be afforded is not begun; and of the record's test values as many are checked as fit in half of the
-  allowance (always at least one, or the result is not called proven). What cannot be proven goes to the calculators
+  allowance (at least one when the record has any, or the result is not called proven). What cannot be proven goes to the calculators
   above, with the reason.
 - **After a stop the engine is put back, not restarted.** Its memory is copied once when it is ready (5 MB); putting the
   copy back takes about 0.1 ms, so one runaway request costs the next one nothing.
@@ -71,7 +71,50 @@ How it was made to fit:
 
 ### Measured on Cloudflare's hardware
 
-@@LIVE@@
+Measured on 15 December 2026 with a separate Worker on the free plan, deleted afterwards: the figures are the processor
+time Cloudflare itself reports for each request (`wrangler tail`), in whole milliseconds. "First request" is the first
+one a new isolate serves; "later" is any request after that, the first time an isolate meets the formula included. Each
+cell is the median / the highest of a few runs (3 or more first requests, 1 to 8 later ones), so read single cells as
+rough and the totals below as the result.
+
+| Kind | Formula | Answer (15 / 30 digits) | First request, 15 digits | First request, 30 digits | Later, 15 digits | Later, 30 digits |
+| --- | --- | --- | --- | --- | --- | --- |
+| Closed form | kepler/exact | proven | 4 / 5 | 4 / 6 | 10 / 12 | 3 / 5 |
+| Closed form | hall-factor/most_exact | proven | 11 / 15 | 8 / 13 | 15 / 15 | 14 / 14 |
+| Special functions | bcs-critical-field/most_exact | proven | 10 / 14 | 11 / 18 | 8 / 8 | 5 / 9 |
+| Special functions | einstein-relation/exact | proven | 7 / 8 | 8 / 9 | 8 / 8 | 8 / 20 |
+| Special functions | annular-fin-efficiency/exact | proven | 6 / 7 | 10 / 12 | 4 / 8 | 5 / 7 |
+| Special functions | airy-disk-encircled-energy/exact | proven | 7 / 10 | 5 / 7 | 5 / 5 | 5 / 5 |
+| Special functions | diode-series-resistance-current/exact | proven | 4 / 10 | 8 / 8 | 6 / 6 | 5 / 7 |
+| Root search | kepler-equation-orbit-position/exact | proven | 6 / 6 | 5 / 14 | 4 / 8 | 6 / 6 |
+| Finite sum | pade-delay-approximant/exact | proven | 7 / 8 | 12 / 16 | 5 / 8 | 5 / 12 |
+| Cannot be proven here | harmonic-oscillator-vibrational-heat-capacity/exact | computed | 7 / 11 | 6 / 6 | 6 / 9 | 4 / 4 |
+| Cannot be proven here | debye-heat-capacity/exact | refused, pointing to the Python package | 7 / 7 | 6 / 10 | 5 / 5 | 7 / 7 |
+| Cannot be proven here | bcs-gap/exact | refused, pointing to the Python package | 10 / 11 | 9 / 10 | 6 / 17 | 5 / 5 |
+| At or over the allowance | ideal-bose-gas-heat-capacity/exact | proven / refused, pointing to the Python package | 8 / 13 | 6 / 6 | 7 / 9 | 7 / 10 |
+| At or over the allowance | bessel-function-zeros/exact | refused, pointing to the Python package | 6 / 7 | 12 / 14 | 7 / 7 | 7 / 7 |
+| Leaves double-precision range | ans-5-1-decay-heat/exact | proven | 5 / 9 | 5 / 6 | 5 / 8 | 4 / 5 |
+| Leaves double-precision range | blackbody/exact | proven | 3 / 7 | 4 / 6 | 4 / 4 | 5 / 5 |
+| Leaves double-precision range | blackbody/most_exact | proven | 4 / 6 | 5 / 9 | 3 / 4 | 3 / 3 |
+| Leaves double-precision range | faxen-lamm-sedimentation-boundary/exact | proven | 9 / 20 | 11 / 13 | 8 / 8 | 8 / 15 |
+| Leaves double-precision range | gouy-chapman-potential-profile/exact | proven | 6 / 6 | 7 / 10 | 4 / 9 | 5 / 14 |
+| Leaves double-precision range | neutron-activation-saturation/exact | proven | 5 / 7 | 6 / 7 | 3 / 3 | 3 / 3 |
+| Leaves double-precision range | passive-cable-voltage-step-response/exact | proven | 5 / 6 | 6 / 6 | 4 / 9 | 4 / 4 |
+| Leaves double-precision range | tumor-control-probability-poisson/exact | proven | 4 / 4 | 3 / 4 | 3 / 4 | 2 / 3 |
+| Leaves double-precision range | graphene-quantum-capacitance/exact | proven | 6 / 7 | 3 / 11 | 6 / 6 | 3 / 6 |
+
+- **All together:** 146 first requests took 6 ms at the median and 20 ms at the most; 145 later requests took 5 ms at
+  the median and 20 ms at the most. 21 of the first and 8 of the later ones took more than 10 ms.
+- **Nothing was cut off.** 606 requests were sent and every one got the connector's own answer. The tail shows about
+  half of the requests (it leaves some out when there are many); all 291 it showed ended `ok`, none `exceededCpu`.
+- **It costs less than the version before it.** The same measurement of 0.1.3 on ten of these formulas: first requests
+  15 ms at the median and 39 ms at the most (0.1.4: 6 and 20), later ones 7 and 29 (0.1.4: 4 and 15). The Worker
+  now runs its calculations once while it starts, and a proof takes the place of the four double-precision runs.
+- **The limit is still 10 ms.** Cloudflare allows an isolate to run over it now and then and does not say how often. The
+  heaviest requests here do run over it. After a deploy, watch `exceededCpu` in the dashboard for a week; if it shows,
+  lower `PROVEN_FUEL` first (100000 still proves 21,010 points instead of 21,516), or set `PROVEN_CALCULATOR = "off"`.
+- **The answers were checked there too:** 420 evaluations of the fixture formulas were sent to the test Worker; 350 came
+  back proven, each with the same 30 digits the Python package proves.
 
 ### Measured processor time per request, on a laptop
 
