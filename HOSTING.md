@@ -54,7 +54,28 @@ How it was made to fit:
   (`warmUpWide` in `worker/src/index.ts`; start-up has its own limit of one second and this takes about 28 ms on
   the laptop used here). `WIDE_CALCULATOR = "off"` in `wrangler.toml` switches the decimal calculator off.
 
-### Measured processor time per request
+- **The proving calculator counts its own work.** Digits are proven by Arb (ball arithmetic, part of FLINT) compiled to
+  WebAssembly: one file of 5.1 MB, built and licensed as [`wasm/`](wasm/) says. A Worker cannot read its own processor
+  time (the clock stands still while code runs) and cannot interrupt a call into the library, so the library itself
+  counts: each of its functions spends one unit of fuel when it is entered, and when the allowance is gone the proof
+  stops. `PROVEN_FUEL = "200000"` is about 3 to 5 ms on Cloudflare's hardware. An integral is not begun at all; a
+  precision that cannot be afforded is not begun; and of the record's test values as many are checked as fit in half of the
+  allowance (always at least one, or the result is not called proven). What cannot be proven goes to the calculators
+  above, with the reason.
+- **After a stop the engine is put back, not restarted.** Its memory is copied once when it is ready (5 MB); putting the
+  copy back takes about 0.1 ms, so one runaway request costs the next one nothing.
+- **The engine is compiled once and warmed while the Worker starts.** The platform compiles the file when an isolate
+  starts; the Worker then runs every kind of function once, and a few whole calculations, before the first request.
+  Start-up takes about 0.2 s of processor time as Cloudflare reports it at deploy; the limit is 1 s.
+- **One setting switches it off:** `PROVEN_CALCULATOR = "off"`. `/health` says which calculators are on.
+
+### Measured on Cloudflare's hardware
+
+@@LIVE@@
+
+### Measured processor time per request, on a laptop
+
+These figures are from 0.1.3, before the proving calculator; the requests other than calculations have not changed.
 
 Measured with `worker/scripts/measure-cpu.ts` on a laptop (Apple silicon, Node 25): processor time of the
 JavaScript thread around one request, with upstream answers served from memory. "Cold" is a fresh process: code
@@ -141,11 +162,11 @@ What this says, plainly:
   third more processor time, and at 30 digits with three test points more than twice as much (warm up to 10.7 ms).
   The hosted connector therefore shows 15 digits; the npm package gives up to 50 and the Python package up to 100
   (proven, with python-flint). On the paid plan: `WIDE_DIGITS = "30"`, `WIDE_BUDGET = "20000"`.
-- **What is given up on the free plan:** a calculation that needs more than 5,000 steps is refused with a clear
-  message (1,015 of the library's 1,379 pure forms are computed within that budget at their first test point; over
-  every test point, 20,489 of 27,580 are answered, 1,482 of them by the decimal calculator; the Python package
-  computes the rest). Proven digits are not given here at all: `proven: true` is refused with a pointer to the
-  Python package. A search returns at most 15 results per request (8 with a status filter and no
+- **What is given up on the free plan:** proofs of integrals, and proofs that need more than the allowance. Of the
+  library's 27,580 test points 21,516 are proven here to 30 digits, 483 more are answered with a computed value, and the
+  rest are refused with a message that points to the Python package (4,760 points need more than 5,000 steps, 777 a
+  function double precision lacks here). In 0.1.3, without proofs, 20,489 points were answered. A search returns at
+  most 15 results per request (8 with a status filter and no
   field, or with more than six words), and says how many match in all and where the next page starts; it looks up
   the first eight words of a query and names any it did not look up. A status filter combined with words is applied
   to the 12 best matches and says so.
@@ -162,6 +183,15 @@ EXTRA_SCENARIOS=/tmp/points.json node scripts/measure-cpu.ts record /tmp/up2.jso
 EXTRA_SCENARIOS=/tmp/points.json node scripts/measure-cpu.ts run /tmp/up2.json
 ```
 
+On Cloudflare's hardware, through a separate Worker that exists only for the measurement:
+
+```text
+cd worker
+npx wrangler deploy --config wrangler.measure.toml          # stoodfast-connector-test at mcp-test.stoodfast.com
+node scripts/measure-live.ts /tmp/live.json 8 3             # 8 warm rounds, 3 cold runs of each case
+npx wrangler delete --config wrangler.measure.toml          # always: the Worker and its address must not stay
+```
+
 After deploying, the real figures are in the Cloudflare dashboard (Workers, the Worker, Metrics, CPU time), and
 `npx wrangler tail` shows `exceededCpu` outcomes if any occur. If they do occur regularly, lower the search page
 size (`SHARD_PAGE_MAX` in `js/src/actions.ts`) before anything else.
@@ -172,10 +202,11 @@ The Cloudflare account exists and wrangler is signed in. Deploying is the coordi
 confirms the channel.
 
 ```text
+python scripts/check_wasm.py --fetch   # the proving engine, from this repository's release page; or build it: wasm/build.sh
 cd worker
 npm install
 npx wrangler whoami                 # confirms the account that will own the Worker
-npx wrangler deploy                 # serves https://mcp.stoodfast.com (custom domain in wrangler.toml)
+npx wrangler deploy                 # checks the engine's SHA-256, then serves https://mcp.stoodfast.com (custom domain in wrangler.toml)
 ```
 
 Then:
@@ -199,7 +230,8 @@ the domain does the same at the edge and can be switched on as well. The redirec
 `REQUIRE_HTTPS` (on in `wrangler.toml`); a local run switches it off, because `wrangler dev` hands the Worker an
 http address: `npx wrangler dev --var REQUIRE_HTTPS:false`.
 
-Settings are in `worker/wrangler.toml`: where the data is read from, how long files are cached, the step budget.
+Settings are in `worker/wrangler.toml`: where the data is read from, how long files are cached, the work each calculator
+may spend, and the switches that turn the proving and the decimal calculator off.
 There are no secrets. Request logging is off, to match the privacy statement.
 
 Optional, in the Cloudflare dashboard (free): a rate limiting rule on `/mcp` and `/v1/*`, and a notification when
@@ -209,7 +241,7 @@ the daily request allowance is nearly used.
 
 | Sign | Next step | Cost |
 | --- | --- | --- |
-| Regular `exceededCpu` on first requests, or the daily allowance is reached | Workers Paid: 5 minutes of CPU per request allowed, raise `EVAL_MAX_STEPS` | a monthly base fee plus usage (check current pricing) |
+| Regular `exceededCpu`, or the daily allowance is reached | First lower `PROVEN_FUEL` (or switch proofs off). Workers Paid: 5 minutes of CPU per request allowed, raise `EVAL_MAX_STEPS` and `PROVEN_FUEL` | a monthly base fee plus usage (check current pricing) |
 | A shorter, permanent name is wanted | Custom domain `mcp.stoodfast.com`: needs the domain's DNS on Cloudflare; uncomment `[[routes]]` in `wrangler.toml` | none beyond the DNS move |
 | Leaving Cloudflare | `worker/src/handler.ts` exports `createHandler(options)`, a plain `(Request) => Promise<Response>`: Deno Deploy (`Deno.serve(createHandler({}))`), Vercel or Netlify edge functions, or any Node 20+ server | each has a free tier (check current pricing) |
 | No hosting at all | `uvx stoodfast-mcp` and `npx -y @stoodfast/mcp` run on the user's own machine | none |

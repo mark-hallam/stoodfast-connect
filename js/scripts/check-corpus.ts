@@ -6,11 +6,15 @@
 //   ... --no-wide     double precision alone (the package before the decimal calculator)
 //   ... --hosted      the hosted connector's settings: 5,000 steps, the decimal calculator only where double precision
 //                     refuses or loses digits, 30 digits at most, and its work budget
+//   ... --proven      also give it the proving engine, ../wasm/dist/stoodfast-arb.wasm (with --hosted: the hosted fuel allowance);
+//                     the points proven are counted under answered_by: arb
 //   ... --points FILE (with --all-points) also write every point double precision refused for range or precision
 // Prints a JSON summary: how many forms are reproduced, and why the others are not answered.
 import { readFile } from "node:fs/promises";
 import { writeFileSync } from "node:fs";
 import { HOSTED_WIDE, Library } from "../src/actions.ts";
+import { Prover } from "../src/arb.ts";
+import { parse } from "../src/evaluate.ts";
 import Decimal from "../src/vendor/decimal.mjs";
 
 const dir = process.argv[2];
@@ -22,7 +26,12 @@ const fetchFromDisk = (async (input: RequestInfo | URL) => {
 
 const flag = (name: string) => process.argv.includes(name);
 const hosted = flag("--hosted");
-const lib = new Library({ fetch: fetchFromDisk, maxEntries: 5000, evalTimeLimitMs: Number(process.argv[3] ?? 2000), wide: !flag("--no-wide"),
+const prover = flag("--proven") ? new Prover(new WebAssembly.Module(await readFile(new URL("../../wasm/dist/stoodfast-arb.wasm", import.meta.url)))) : undefined;
+if (prover) {
+  prover.warmUp(parse);
+  if (hosted) prover.fuel = Number(/PROVEN_FUEL = "(\d+)"/.exec(await readFile(new URL("../../worker/wrangler.toml", import.meta.url), "utf8"))![1]);
+}
+const lib = new Library({ fetch: fetchFromDisk, maxEntries: 5000, evalTimeLimitMs: Number(process.argv[3] ?? 2000), wide: !flag("--no-wide"), prover,
   ...(hosted ? { evalMaxSteps: 5000, ...HOSTED_WIDE } : {}) });
 const alone = new Library({ fetch: fetchFromDisk, maxEntries: 5000, evalTimeLimitMs: Number(process.argv[3] ?? 2000), wide: false, ...(hosted ? { evalMaxSteps: 5000 } : {}) });
 const pointsFile = flag("--points") ? process.argv[process.argv.indexOf("--points") + 1] : null;
@@ -74,7 +83,7 @@ if (process.argv.includes("--all-points")) {
           const significant = text.split(/[eE]/)[0].replace(/[+\-.]/g, "").replace(/^0+/, "").length;
           at[k] = significant <= 17 && Number.isFinite(x) && (x !== 0 ? Math.abs(x) >= 2.2250738585072014e-308 : !/[1-9]/.test(text.split(/[eE]/)[0])) ? x : text;
         }
-        const r: any = await lib.run("evaluate_formula", { id, form, inputs: at, digits: 15 });
+        const r: any = await lib.run("evaluate_formula", { id, form, inputs: at, digits: prover ? 30 : 15 });
         if (r.ok) {
           good++; answered++;
           digitsShown[r.data.digits] = (digitsShown[r.data.digits] ?? 0) + 1;

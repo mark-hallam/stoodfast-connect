@@ -150,6 +150,6 @@ test("--version and --help print and exit", async () => {
     proc.stdout.on("data", (d) => { out += String(d); });
     const code = await new Promise((resolve) => proc.once("exit", resolve));
     assert.equal(code, 0);
-    assert.match(out, flag === "--version" ? /@stoodfast\/mcp 0\.1\.3/ : /npx -y @stoodfast\/mcp/);
+    assert.match(out, flag === "--version" ? /@stoodfast\/mcp 0\.1\.4/ : /npx -y @stoodfast\/mcp/);
   }
 });

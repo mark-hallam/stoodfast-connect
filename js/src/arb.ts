@@ -496,13 +496,12 @@ export const INTEGRAL = "an integral (its proof needs more processor time than t
  * variable, is evaluated once per run, before the sum or the search begins. A ball that contains a value contains it
  * wherever the value is used, so this changes the work and nothing else.
  */
-export function buildArb(parsed: Parsed, be: ArbBackend): (env: Record<string, Ball>) => Ball {
+export function buildArb(parsed: Parsed, be: ArbBackend, shared?: Workspace): (env: Record<string, Ball>) => Ball {
   type Env = Record<string, Value>;
   // what a part depends on: nothing, the form's inputs, or the variable of a sum or a root search around it
   type Part = { run: (env: Env) => Value; on: "nothing" | "inputs" | "variable"; id: string };
-  const ids = new Map<string, number>(), constants = new Map<string, Value>();
+  const space = shared ?? new Workspace(), { ids, constants, kept } = space;
   const idOf = (what: string): string => { let n = ids.get(what); if (n === undefined) ids.set(what, n = ids.size); return String(n); };
-  let kept = new Map<string, Value>();                                // the parts already evaluated in this run
   const bound: string[] = [];                                        // variables of the sums and searches around this node
   const before: ((env: Env) => void)[][] = [];                       // for each of those: what to evaluate before it begins
 
@@ -573,13 +572,24 @@ export function buildArb(parsed: Parsed, be: ArbBackend): (env: Record<string, B
       if (!(values[n] instanceof Ball)) throw invalid("missing values for: " + names.filter((k) => !(values[k] instanceof Ball)).join(", "));
       env[n] = values[n];
     }
-    kept = new Map();
+    if (!shared) space.begin();
     const out = body.run(env);
     if (!(out instanceof Ball)) throw new NotProvable("the form did not produce a number");
     return out;
   };
 }
 const NOTHING: Record<string, Value> = Object.freeze(Object.create(null));
+
+/**
+ * What the forms of one record have evaluated, so that a part that stands in two of them is evaluated once. For one
+ * working precision. `begin` before each new set of input values, and whenever a value in it changes.
+ */
+export class Workspace {
+  readonly ids = new Map<string, number>();
+  readonly constants = new Map<string, Value>();
+  readonly kept = new Map<string, Value>();
+  begin(): void { this.kept.clear(); }
+}
 
 export interface ProverOptions {
   /** Work one request may spend on a proof, in units of fuel (one unit: one function of the library entered). Default: no practical limit. */

@@ -8,6 +8,8 @@
 //                                                 list of {name, id, form, inputs} (js/scripts/check-corpus.ts
 //                                                 --points writes one: the points double precision refuses)
 //   WIDE=off ...                                  the connector without its decimal calculator (to compare)
+//   PROVEN=off ...                                the connector without its proving calculator (to compare)
+// Processor time on Cloudflare's own hardware: scripts/measure-live.ts.
 //
 // What is measured, from the call of the handler to the end of reading its response, with upstream answers
 // served from memory (waiting for the network costs no CPU time on Workers, and none here):
@@ -19,7 +21,8 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { createHandler } from "../src/handler.ts";
+import { createHandler, HOSTED_FUEL, warmUp } from "../src/handler.ts";
+import { Prover } from "../../js/src/arb.ts";
 import { parse } from "../../js/src/evaluate.ts";
 import { warmUpWide } from "../../js/src/wide.ts";
 
@@ -122,9 +125,10 @@ if (mode === "record") {
   const dummy = new AbortController(); clearTimeout(setTimeout(() => dummy.abort(), 1000)); new Headers({ a: "b" }).get("a"); new Date().toISOString();
   await Promise.all([1, 2, 3].map((x) => Promise.resolve(x)));
   await new Promise((resolve) => setTimeout(resolve, 300));
-  // The Worker warms the decimal arithmetic while it starts (worker/src/index.ts, outside any request): so does this.
-  if (process.env.WARM !== "off") warmUpWide(parse);
-  const handle = createHandler({ fetch: fromMemory, evalTimeLimitMs: 5000, evalMaxSteps: Number(process.env.EVAL_MAX_STEPS ?? "5000"), wide });
+  // The Worker runs its calculators once while it starts (worker/src/index.ts, outside any request): so does this.
+  const prover = process.env.PROVEN === "off" ? undefined : new Prover(new WebAssembly.Module(readFileSync(new URL("../../wasm/dist/stoodfast-arb.wasm", import.meta.url))), { fuel: HOSTED_FUEL });
+  if (process.env.WARM !== "off") { warmUpWide(parse); prover?.warmUp(parse); await warmUp(prover); }
+  const handle = createHandler({ prover, fetch: fromMemory, evalTimeLimitMs: 5000, evalMaxSteps: Number(process.env.EVAL_MAX_STEPS ?? "5000"), wide });
   const since = process.cpuUsage(), sinceThread = threadUsage();
   const response = await handle(request(s));
   const text = await response.text();

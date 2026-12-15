@@ -3,8 +3,8 @@
 The exact commands for each channel, in the order that works. Publishing is done by the coordinator after the owner
 confirms each channel: nothing here uploads or deploys by itself. Where a step needs the owner in person, it says so.
 
-**Versions.** The connector code has one version (0.1.3 now): the two npm packages, `stoodfast-mcp` on PyPI, the
-hosted connector and `listings/mcp-registry/server.json` all carry it, and a git tag `v0.1.3` marks the commit. The
+**Versions.** The connector code has one version (0.1.4 now): the two npm packages, `stoodfast-mcp` on PyPI, the
+hosted connector and `listings/mcp-registry/server.json` all carry it, and a git tag `v0.1.4` marks the commit. The
 Python package `stoodfast` also holds a dated copy of the library, so it is released under `0.1.<YYYYMMDD>` (a second
 release on the same day is `0.1.<YYYYMMDD>.post1`); the weekly workflow (`.github/workflows/release.yml`) does that
 every Monday without anyone's help.
@@ -23,9 +23,10 @@ python scripts/build_icons.py --check                      # PNG icons match the
 python scripts/check_readme_samples.py                     # every sample output in the READMEs is what the product prints
 python scripts/check_vendor.py --registry                  # the vendored decimal.js is the npm registry's file, by hash
 python scripts/leak_scan.py --history
+python scripts/check_wasm.py                               # the proving engine is the recorded one (--fetch takes it from the release page; wasm/build.sh builds it)
 (cd python && python -m pytest -q)                         # with python-flint installed (pip install -e "python[test]"): the proven-digits tests run too
 (cd js && npm install && npm run build && npm test)
-(cd worker && npm install && npm test)
+(cd worker && npm install && npm test)                     # with the engine in wasm/dist: the hosted proofs are tested too (skipped without it)
 (cd mcp-npx && npm test)
 npx @redocly/cli lint openapi/openapi.json openapi/openapi-connector.json --config openapi/redocly.yaml
 ```
@@ -59,6 +60,28 @@ git push origin main
 
 The tag is made last, when every channel carries the release (step 10).
 
+## 1a. The proving engine on its release page: `arb-wasm-1`
+
+The hosted connector proves digits with `wasm/dist/stoodfast-arb.wasm` (FLINT, GMP and MPFR, LGPL version 3 or later,
+with a small driver). It is not in git. It is published on its own release page **before** the connector that uses it,
+together with its complete source and the licence texts: that is what the licence asks of anyone who publishes the file
+([wasm/LICENSING.md](wasm/LICENSING.md)). Once for each change of the engine, not for each release of the connector.
+
+```text
+wasm/build.sh                                # about 10 minutes the first time; or --fetch when the page already has it
+python scripts/check_wasm.py                 # must say "the recorded one": SHA-256 in wasm/SHA256SUMS
+wasm/release.sh                              # wasm/release/: the file, three source archives, driver and build script, licences
+gh release create arb-wasm-1 wasm/release/* --target main --latest=false \
+  --title "Proving engine: Arb (FLINT 3.6.0) for WebAssembly" --notes-file wasm/release/README.txt
+
+# check: a fresh copy from the page is the recorded file
+mv wasm/dist wasm/dist.mine && python scripts/check_wasm.py --fetch
+```
+
+A push of this tag passes the guard like any other: the tag points at a commit and the files of a release page are not
+part of the repository. Keep the page for as long as the connector runs this engine. If the engine is changed: build,
+test, `python scripts/check_wasm.py --record`, and use the next number (`arb-wasm-2`) here and in `scripts/check_wasm.py`.
+
 ## 2. Python packages on PyPI: `stoodfast`, then `stoodfast-mcp`
 
 `stoodfast` carries the offline copy of the library. That copy (`python/src/stoodfast/data/snapshot.zip`) is not kept
@@ -86,18 +109,18 @@ uvx twine upload dist-py/stoodfast-"$VERSION"*
 python scripts/set_version.py 0.1.0          # the repository keeps its resting number; the release number is never committed
 ```
 
-Then `stoodfast-mcp`, only when the connector version changes (now: 0.1.3):
+Then `stoodfast-mcp`, only when the connector version changes (now: 0.1.4):
 
 ```text
 uv build python/stoodfast-mcp --out-dir dist-py
-uvx twine check dist-py/stoodfast_mcp-0.1.3*
-uvx twine upload dist-py/stoodfast_mcp-0.1.3*
+uvx twine check dist-py/stoodfast_mcp-0.1.4*
+uvx twine upload dist-py/stoodfast_mcp-0.1.4*
 ```
 
 Check from a clean machine:
 
 ```text
-uvx stoodfast-mcp --version                  # stoodfast-mcp 0.1.3 (library package stoodfast 0.1.<date>; library copy: site release <date>)
+uvx stoodfast-mcp --version                  # stoodfast-mcp 0.1.4 (library package stoodfast 0.1.<date>; library copy: site release <date>)
 uvx --from stoodfast stoodfast --version
 uvx --from stoodfast stoodfast search "hall factor"
 uvx --from stoodfast stoodfast claims --query "abramowitz stegun 26.2.16"
@@ -116,8 +139,8 @@ without it and says "computed, not proven".
 ## 3. JavaScript packages on npm: `@stoodfast/formulas`, then `@stoodfast/mcp`
 
 **Needs the owner in person**: the npm account is protected by a security key, so each `npm publish` opens a browser
-page that he confirms with the key. Both packages are at 0.1.3; `@stoodfast/mcp` depends on `@stoodfast/formulas`
-`^0.1.3`, so the library goes first.
+page that he confirms with the key. Both packages are at 0.1.4; `@stoodfast/mcp` depends on `@stoodfast/formulas`
+`^0.1.4`, so the library goes first.
 
 ```text
 cd js
@@ -128,7 +151,7 @@ npm publish --access public --dry-run       # shows exactly what would be upload
 npm publish --access public                 # the owner confirms with his security key
 
 cd ../mcp-npx
-npm install                                  # now resolves @stoodfast/formulas 0.1.3 from npm
+npm install                                  # now resolves @stoodfast/formulas 0.1.4 from npm
 npm run build
 npm publish --access public --dry-run
 npm publish --access public                 # the owner confirms again
@@ -139,22 +162,22 @@ npm publish --access public                 # the owner confirms again
 Check:
 
 ```text
-npm view @stoodfast/formulas version         # 0.1.3
-npx -y @stoodfast/mcp@0.1.3 --version
+npm view @stoodfast/formulas version         # 0.1.4
+npx -y @stoodfast/mcp@0.1.4 --version
 ```
 
 ### Older versions on npm (the owner's decision; nothing here has been run)
 
 npm lists `0.0.0-stage` ("Temporary package placeholder for staged publishing") and `0.1.0` of both packages. 0.1.0
-answers searches and audit queries more loosely than 0.1.3 and can print a value outside double-precision range as
-zero. Two ways to deal with them, after 0.1.3 is published:
+answers searches and audit queries more loosely than 0.1.4 and can print a value outside double-precision range as
+zero. Two ways to deal with them, after 0.1.4 is published:
 
 ```text
 # mark them, so that anyone installing them is told to move on (can be undone with an empty message):
 npm deprecate "@stoodfast/mcp@0.0.0-stage" "Not a release. Use @stoodfast/mcp@latest."
 npm deprecate "@stoodfast/formulas@0.0.0-stage" "Not a release. Use @stoodfast/formulas@latest."
-npm deprecate "@stoodfast/mcp@0.1.0" "Superseded by 0.1.3: stricter search, and values outside double-precision range are refused, not shown as zero."
-npm deprecate "@stoodfast/formulas@0.1.0" "Superseded by 0.1.3: stricter search, and values outside double-precision range are refused, not shown as zero."
+npm deprecate "@stoodfast/mcp@0.1.0" "Superseded by 0.1.4: stricter search, and values outside double-precision range are refused, not shown as zero."
+npm deprecate "@stoodfast/formulas@0.1.0" "Superseded by 0.1.4: stricter search, and values outside double-precision range are refused, not shown as zero."
 
 # or remove them. npm allows this only within 72 hours of publishing and when nothing depends on the version;
 # a removed version number can never be used again. The package that depends on the other goes first:
@@ -165,7 +188,7 @@ npm unpublish "@stoodfast/formulas@0.1.0"
 ```
 
 Both need the security key. npm shows the e-mail address of the account that publishes on every version's public
-record; if that address should not be public, change the account's address before publishing 0.1.3.
+record; if that address should not be public, change the account's address before publishing 0.1.4.
 
 ## 4. Hosted connector on Cloudflare Workers (free plan, `https://mcp.stoodfast.com`)
 
@@ -176,19 +199,24 @@ named in `worker/wrangler.toml`; the account's `workers.dev` address is off.
 cd worker
 npm ci
 npx wrangler whoami
-npx wrangler deploy                          # serves https://mcp.stoodfast.com
+npx wrangler deploy                          # checks the proving engine first, then serves https://mcp.stoodfast.com
 
 ADDRESS=https://mcp.stoodfast.com
-curl "$ADDRESS/health"                                             # {"ok":true,"name":"stoodfast","version":"0.1.3"}
+curl "$ADDRESS/health"                                             # "version":"0.1.4", "calculators":{"proven":"on","decimal":"on","double":"on"}
 curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' "http://mcp.stoodfast.com/health"     # 308 https://mcp.stoodfast.com/health
 curl -sI "$ADDRESS/health" | grep -i strict-transport-security
 curl "$ADDRESS/v1/get_claims?query=abramowitz+stegun+7.1.26"        # no results, near_matches only
 curl "$ADDRESS/v1/get_formula?id=index"                             # not_found, at once
-curl "$ADDRESS/v1/evaluate_formula?id=kepler&inputs.a=1e308&inputs.M=1.989e30&inputs.m=5.972e24"   # 5.45329463810407e+452, backend "decimal", "computed, not proven"
-curl "$ADDRESS/v1/evaluate_formula?id=kepler&inputs.a=1e308&inputs.M=1.989e30&inputs.m=5.972e24&proven=true"   # refused: proven digits are the Python package's
-curl "$ADDRESS/v1/evaluate_formula?id=faxen-lamm-sedimentation-boundary&inputs.r=0.06568421052631579&inputs.r_m=0.061&inputs.s=1e-11&inputs.w=7000&inputs.D=1e-10&inputs.t=20000"   # needs_mpmath, no number: more work than the free plan's budget
+curl "$ADDRESS/v1/evaluate_formula?id=kepler&inputs.a=1e308&inputs.M=1.989e30&inputs.m=5.972e24&proven=true"   # 5.45329463810406558087522012382e+452, "proven digits", with the enclosure
+curl "$ADDRESS/v1/evaluate_formula?id=faxen-lamm-sedimentation-boundary&inputs.r=0.06568421052631579&inputs.r_m=0.061&inputs.s=1e-11&inputs.w=7000&inputs.D=1e-10&inputs.t=20000"   # 2.81310862922884695416475840295e-65686175294, "proven digits"
+curl "$ADDRESS/v1/evaluate_formula?id=harmonic-oscillator-vibrational-heat-capacity&inputs.T=300&inputs.Theta_v=2000&digits=12"   # "computed, not proven": an infinite sum
+curl "$ADDRESS/v1/evaluate_formula?id=debye-heat-capacity&inputs.T=300&inputs.Theta=400&proven=true"   # refused: an integral
 python test/live_mcp_client.py "$ADDRESS/mcp"
 ```
+
+If proofs misbehave, switch them off without a release: set `PROVEN_CALCULATOR = "off"` in `worker/wrangler.toml` and
+deploy, or change the variable in the Cloudflare dashboard (Workers, the Worker, Settings, Variables). Results are then
+computed as in 0.1.3, and `/health` says `"proven":"off"`.
 
 To take it down again: `npx wrangler delete` in `worker/`.
 
@@ -302,8 +330,8 @@ The two addresses are examples of where those pages could live; they are the own
 When PyPI, npm and the hosted connector all carry the release, and the registry manifest names it:
 
 ```text
-git tag -a v0.1.3 -m "stoodfast-connect 0.1.3"
-git push origin v0.1.3
+git tag -a v0.1.4 -m "stoodfast-connect 0.1.4"
+git push origin v0.1.4
 ```
 
 ## What still needs the owner

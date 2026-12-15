@@ -86,6 +86,17 @@ Each result is checked against the record's own test values first. Forms that ne
 `needs_mpmath`; the Python package `stoodfast` covers those, and with its `arb` extra it proves the digits it
 shows. `proven: true` is refused here with a pointer to it.
 
+This package can prove digits too when it is given an engine: Arb compiled to WebAssembly, one file that is published
+separately because it is under the LGPL (this package contains none of it). The hosted connector works this way. Where
+the file comes from, and how to build it:
+[wasm/README.md](https://github.com/mark-hallam/stoodfast-connect/blob/main/wasm/README.md).
+
+```ts
+import { Library, Prover } from "@stoodfast/formulas";
+const library = new Library({ prover: new Prover(engine) });   // engine: the file as a WebAssembly.Module
+await library.run("evaluate_formula", { id: "kepler", inputs: { a: "1e308", M: "1.989e30", m: "5.972e24" }, proven: true });
+```
+
 ```ts
 new Library({ wide: false });                  // double precision alone
 new Library({ wideDigitsMax: 30, wideBudget: 2500, wideForMoreDigits: false });   // a fixed work budget (a serverless host)

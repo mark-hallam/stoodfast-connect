@@ -18,8 +18,22 @@ for name in FLINT GMP MPFR; do
   [ "$got" = "${!sum}" ] || { echo "$name: the archive's SHA-256 is not the pinned one; stopped" >&2; exit 1; }
 done
 cp "$HERE/licenses/LGPL-3.0.txt" "$HERE/licenses/GPL-3.0.txt" "$HERE/licenses/OTHER-NOTICES.txt" "$OUT/"
-tar -czf "$OUT/stoodfast-arb-driver-and-build.tar.gz" -C "$HERE/.." wasm/arb_driver.c wasm/build.sh wasm/release.sh wasm/versions.env \
-  wasm/SHA256SUMS wasm/README.md wasm/LICENSING.md wasm/licenses js/src/arb.ts scripts/check_wasm.py LICENSE NOTICE
+# the names of this machine's user and folders stay out of the archive
+python3 - "$HERE/.." "$OUT/stoodfast-arb-driver-and-build.tar.gz" <<'PY'
+import gzip, sys, tarfile
+from pathlib import Path
+root, out = Path(sys.argv[1]).resolve(), sys.argv[2]
+names = ["wasm/arb_driver.c", "wasm/build.sh", "wasm/release.sh", "wasm/versions.env", "wasm/SHA256SUMS", "wasm/README.md", "wasm/LICENSING.md",
+         *sorted(str(p.relative_to(root)) for p in (root / "wasm/licenses").iterdir()), "js/src/arb.ts", "scripts/check_wasm.py", "LICENSE", "NOTICE"]
+def plain(info):
+    info.uid = info.gid = 0
+    info.uname = info.gname = ""
+    info.mtime = 0
+    return info
+with open(out, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as z, tarfile.open(fileobj=z, mode="w") as tar:
+    for name in names:
+        tar.add(root / name, arcname=name, filter=plain)
+PY
 cat > "$OUT/README.txt" <<TEXT
 stoodfast-arb.wasm is the engine with which the hosted Stoodfast calculator proves digits: rigorous ball arithmetic,
 compiled to WebAssembly.

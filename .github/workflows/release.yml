@@ -84,6 +84,10 @@ jobs:
             sleep 300
           done
 
+      - name: The proving engine, for the Worker's tests (they are skipped without it; nothing released here contains it)
+        continue-on-error: true
+        run: python scripts/check_wasm.py --fetch
+
       - name: Tests
         run: |
           python scripts/sync_spec.py --check

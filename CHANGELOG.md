@@ -8,6 +8,43 @@ registry manifest all carry it. The Python package `stoodfast` also holds a date
 released whenever the site's data changes under a dated number, `0.1.<YYYYMMDD>`, and says which connector code it
 contains (`stoodfast --version`).
 
+## 0.1.4 (December 2026)
+
+### The hosted calculator proves its digits
+
+- **Proofs at `mcp.stoodfast.com`.** The hosted connector now runs Arb, the ball arithmetic the Python package proves
+  with, compiled to WebAssembly. Closed forms, special functions, finite sums and root searches come back with
+  `certainty: "proven digits"`, the enclosure, the working precision and the engine's name: the same fields, the same
+  words and the same digits as the Python package, 30 by default and up to 100. `proven: true` works there.
+  At 30 digits, 21,516 of the library's 27,580 test points are proven within the hosted allowance.
+- **What is not proven there, and says so:** integrals (their proof needs more processor time than the free plan gives;
+  the Python package proves those over a finite range), infinite sums, and a proof that would need more work than one
+  request is allowed. The value is then computed as before, `computed, not proven`, with the reason under
+  `not_proven_because`, or refused as before.
+- **Forms with Bessel functions, polylogarithms, zeta and the like are answered by the hosted connector for the first
+  time**: the engine has the functions that double precision here lacked. So are the nine forms that leave
+  double-precision range, at every one of those points tested (2.8e-65686175294 is a value like any other).
+- **A work limit that holds.** Processor time cannot be read inside a Worker, so the engine counts its own work and
+  stops when the allowance (`PROVEN_FUEL`) is spent; after a stop it is put back to its state when it was ready.
+  `PROVEN_CALCULATOR = "off"` switches proofs off without a release, and `/health` says which calculators are on.
+- **Checked three ways:** every enclosure on the fixture site contains mpmath's value at 60 digits; wherever the engine
+  and the Python package both prove a point, all 30 digits are the same; and 103 expressions, at least one for each function it
+  offers, agree with mpmath.
+
+### The engine, and its licence
+
+- FLINT 3.6.0 (with Arb), GMP 6.3.0 and MPFR 4.2.2 are under the LGPL, version 3 or later. They are compiled unchanged into
+  one separate file, `stoodfast-arb.wasm` (5.1 MB), which is in no npm or PyPI package and not in this repository: it
+  is published on the release page with its complete source, and `wasm/LICENSING.md` says what the licence asks and how
+  it is met. Anyone can rebuild or replace it.
+- The build is reproducible: pinned sources and compiler, checked by SHA-256 (`wasm/build.sh`); two clean builds in
+  different folders gave the same file. A deploy stops when the file is not the recorded one (`scripts/check_wasm.py`).
+
+### The JavaScript package
+
+- `@stoodfast/formulas` has the proving calculator's code (`Prover`), without the engine. Given the engine it proves
+  digits; without it nothing changes: results are `computed, not proven`.
+
 ## 0.1.3 (December 2026)
 
 ### Proven digits (Python, optional extra `stoodfast[arb]`)

@@ -46,9 +46,9 @@ if (!skip) {
   }
 }
 
-test("every hosted enclosure contains the mpmath value at 60 digits, and hosted and Python give the same proven digits", { skip }, async () => {
+for (const fuel of [HOSTED_FUEL, 50 * HOSTED_FUEL]) test(`every enclosure contains the mpmath value at 60 digits, and the engine and Python give the same proven digits (fuel ${fuel})`, { skip }, async () => {
   const { points } = reference();
-  const lib = hosted();
+  const lib = hosted({ fuel });
   let contained = 0, agreed = 0, onlyPython = 0, lastDigit = 0;
   const why: Record<string, number> = {};
   for (const p of points) {
@@ -81,7 +81,8 @@ test("every hosted enclosure contains the mpmath value at 60 digits, and hosted 
     }
   }
   console.log(JSON.stringify({ points: points.length, contained, agreed, same_but_for_the_last_digit: lastDigit, proven_by_python_only: onlyPython, not_proven_here: why }));
-  assert.ok(contained > 200 && agreed > 200, `${contained} ${agreed}`);
+  assert.ok(contained > 330 && agreed > 330 && lastDigit <= 2, `${contained} ${agreed} ${lastDigit}`);
+  if (fuel > HOSTED_FUEL) assert.ok(onlyPython <= 6, `${onlyPython} points that only Python proves`);          // integrals over a finite range
 });
 
 test("a proven result has the Python package's shape and wording", { skip }, async () => {
@@ -233,4 +234,9 @@ test("no .wasm file is in the npm packages' lists of files, and the JavaScript p
     const walk = (dir: string): string[] => existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() && e.name !== "node_modules" ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]) : [];
     assert.deepEqual([...walk(`${ROOT}${name}/src`), ...walk(`${ROOT}${name}/dist`)].filter((f) => f.endsWith(".wasm")), []);
   }
+});
+
+test("a refusal after a proof that could not be had says why there was no proof", { skip }, async () => {
+  const r: any = await hosted().run("evaluate_formula", { id: "debye-heat-capacity", inputs: { T: 300, Theta: 400 } });
+  assert.ok(!r.ok && r.error.code === "timeout" && /an integral/.test(r.error.details.not_proven_because), JSON.stringify(r));
 });

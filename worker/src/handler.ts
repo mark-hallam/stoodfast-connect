@@ -21,6 +21,8 @@ import {
 } from "../../js/src/mcp.ts";
 import { SPEC } from "../../js/src/spec.ts";
 import type { Prover } from "../../js/src/arb.ts";
+import { Store } from "../../js/src/store.ts";
+import type { Doc } from "../../js/src/store.ts";
 import type { Dict, Envelope } from "../../js/src/types.ts";
 
 export const MAX_BODY_BYTES = 100_000;
@@ -28,7 +30,7 @@ export const MAX_BODY_BYTES = 100_000;
  * Work a proof may spend on one request on Cloudflare's free plan, in units of fuel (one unit: one function of the
  * arithmetic library entered). Measured on Cloudflare's hardware: see HOSTING.md.
  */
-export const HOSTED_FUEL = 600_000;
+export const HOSTED_FUEL = 200_000;
 const MAX_BATCH = 20;
 
 export interface HandlerOptions {
@@ -48,6 +50,39 @@ export interface HandlerOptions {
   openapi?: unknown;
   /** Send plain http on to https (308). Default true. Off only for `wrangler dev`, which hands the Worker an http address. */
   requireHttps?: boolean;
+}
+
+/**
+ * Run a few made-up evaluations once, so that the code a calculation uses is compiled before the first request needs it:
+ * a proven closed form, a proven root, a sum that falls back to double precision, and a value for the decimal calculator.
+ * The Worker awaits this while it starts, outside any request. Nothing is fetched and nothing is kept.
+ */
+export async function warmUp(prover: Prover | undefined, rounds = 6): Promise<void> {
+  const planted = (id: string, target: string, test_values: Dict[], constants: string[] = []): Dict => ({ id, title: id, target: { name: "y", unit: "m" },
+    accuracy: { status: "exact" }, pure: { exact_definition: { python: { target }, constants, symbols: { x: { range: [0, 1000] }, y: { range: [0, 1000] } }, test_values } } });
+  const records: Record<string, Dict> = Object.fromEntries([
+    planted("closed", "def f(k_B, x, y):\n    return mp.mpf(2) * k_B * mp.power((mp.mpf(-1) + mp.exp((x * mp.power(y, mp.mpf(-1))))), mp.mpf(-1)) * mp.power(mp.pi, mp.mpf(1)/2) * mp.cosh(x) / k_B", [], ["k_B"]),
+    planted("checked", "def f(x, y):\n    return mp.power(x, mp.mpf(1)/2) * mp.log(y)", [1.5, 2.5, 3.5, 4.5, 5.5].map((v) => ({ at: { x: String(v), y: "1.0" }, value: "0" }))),
+    planted("root", "def f(x, y):\n    return mp.findroot(lambda t: mp.cos(t) - x * t, y)", []),
+    planted("sum", "def f(x, y):\n    return mp.nsum(lambda n: mp.exp(-n * x) * y, [mp.mpf(1), mp.inf])", []),
+  ].map((r) => [r.id, r]));
+  class Planted extends Store {
+    override async tryRead(path: string): Promise<Doc | null> {
+      const r = records[path.slice(9, -5)];
+      return r ? { path, url: this.url(path), text: "", sha256: "", retrieved: "", origin: "live" } : null;
+    }
+    override async readJson<T>(path: string): Promise<[T, Doc]> { return [records[path.slice(9, -5)] as T, (await this.tryRead(path))!]; }
+  }
+  const store = new Planted({ fetch: (() => Promise.reject(new Error("nothing is fetched here"))) as typeof fetch });
+  const common = { store, evalTimeLimitMs: 1e9, evalMaxSteps: 5000, ...HOSTED_WIDE };
+  const libraries = [...(prover ? [new Library({ ...common, prover })] : []), new Library(common)];
+  for (let i = 0; i < rounds; i++) {
+    for (const lib of libraries) {
+      for (const [id, x, y] of [["closed", "1.25", 2.5], ["closed", "1.25", "1e-3"], ["checked", 1.5 + i, "1.0"], ["root", "1.5", "1"], ["sum", "1.5", 2]]) {
+        JSON.stringify(await lib.run("evaluate_formula", { id, inputs: { x, y }, digits: i % 2 ? 15 : 30 }));
+      }
+    }
+  }
 }
 
 const CORS: Record<string, string> = {

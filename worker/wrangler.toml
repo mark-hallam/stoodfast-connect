@@ -22,7 +22,7 @@ EVAL_MAX_STEPS = "5000"
 # sums and root searches, with every digit proven. A proof may spend this much fuel (a count of work: HOSTING.md has the
 # measured processor time); one that needs more is computed below and labelled so. "off" switches proving off.
 PROVEN_CALCULATOR = "on"
-PROVEN_FUEL = "600000"
+PROVEN_FUEL = "200000"
 # The decimal calculator answers where double precision has to refuse (a value below 2.2e-308 or beyond 1.8e308,
 # digits lost to cancellation). On the free plan it shows 15 digits and may spend 800 units of work (HOSTING.md has
 # the measured processor time). "off" returns to double precision alone; on the paid plan raise the two numbers

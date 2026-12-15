@@ -11,7 +11,7 @@ import Decimal from "./vendor/decimal.mjs";
 import { Budget, buildWide, context, digitsAgreeing, readWide, showWide, WIDE_DIGITS_MAX, wideCapable, wideConstant, wideToFloat } from "./wide.ts";
 import type { Wide } from "./wide.ts";
 import type { Parsed } from "./evaluate.ts";
-import { ArbBackend, Ball, buildArb, INTEGRAL, NotProvable, Prover } from "./arb.ts";
+import { ArbBackend, Ball, buildArb, INTEGRAL, NotProvable, Prover, Workspace } from "./arb.ts";
 import { claimWords, normalizeSiteIndex, SearchIndex, stem, symbolKey } from "./search.ts";
 import { recordCard, SiteShards, siteName } from "./shards.ts";
 import type { SearchDoc } from "./search.ts";
@@ -88,6 +88,17 @@ export function exactDecimal(x: number): string {
     return sign + "0." + "0".repeat(-lead - 1) + digits;
   }
   return sign + digits[0] + (digits.length > 1 ? "." + digits.slice(1) : "") + "e" + (lead < 0 ? "-" : "+") + Math.abs(lead);
+}
+
+/**
+ * A decimal text's digits without leading and trailing zeros, and the power of ten of the last one: the same for two
+ * texts exactly when they name the same number.
+ */
+function significand(text: string): string {
+  const m = /^-?([0-9]*)\.?([0-9]*)(?:e([+-]?[0-9]+))?$/i.exec(text);
+  if (!m) return text;
+  const digits = (m[1] + m[2]).replace(/^0+/, ""), short = digits.replace(/0+$/, "");
+  return short ? `${short}e${Number(m[3] ?? 0) - m[2].length + digits.length - short.length}` : "0";
 }
 
 /** The refusal for a value double precision cannot hold. No number is returned. */
@@ -1006,7 +1017,7 @@ export class Library {
         const raw = inputs[n];
         if (typeof raw === "number") {
           inputsRead[n] = { given: String(raw), read_as: "float64 value given", value: exactDecimal(raw) };
-          if (exactDecimal(raw) !== new (context(400))(String(raw)).toFixed() && new (context(400))(exactDecimal(raw)).cmp(new (context(400))(String(raw))) !== 0) floats.push(n);
+          if (significand(inputsRead[n].value) !== significand(String(raw))) floats.push(n);          // not a short decimal
         } else {
           inputsRead[n] = { given: String(raw), read_as: "exact decimal", value: String(raw).trim() };
         }
@@ -1055,7 +1066,8 @@ export class Library {
             constShown[c] = CONSTANTS[c].value;
           }
         }
-        return { consts, target: buildArb(plan.target, be), inputFns: Object.entries(plan.inputFns).map(([n, fn]) => [n, buildArb(fn, be)] as const) };
+        const space = new Workspace();
+        return { consts, space, target: buildArb(plan.target, be, space), inputFns: Object.entries(plan.inputFns).map(([n, fn]) => [n, buildArb(fn, be, space)] as const) };
       };
       const readBall = (name: string, value: unknown, be: ArbBackend): Ball => {
         if (typeof value === "number") {
@@ -1073,6 +1085,7 @@ export class Library {
       /** The record's input functions, computed into env in whatever order their own arguments allow. */
       const fill = (ready: ReturnType<typeof prepare>, env: Record<string, Ball>): Record<string, Ball> => {
         const computed: Record<string, Ball> = {};
+        ready.space.begin();
         let pending = ready.inputFns;
         for (let round = 0; pending.length && round <= ready.inputFns.length; round++) {
           pending = pending.filter(([n, run]) => {
@@ -1093,7 +1106,9 @@ export class Library {
         const env: Record<string, Ball> = { ...ready.consts };
         for (const [n, v] of Object.entries(user)) if (plan.params.includes(n)) env[n] = v;
         const computed = fill(ready, env);
-        for (const [n, v] of Object.entries(user)) if (n in plan.inputFns) env[n] = v;            // as given, not as recomputed
+        const replaced = Object.entries(user).filter(([n]) => n in plan.inputFns);
+        for (const [n, v] of replaced) env[n] = v;                    // as given, not as recomputed
+        if (replaced.length) ready.space.begin();
         return { value: ready.target(env), env, user, computed };
       }, digits);
       const value = got.value, real = be.isReal(value);
@@ -1140,9 +1155,9 @@ export class Library {
         let worst = 0, done = 0, skipped = 0, cut = false;
         let dearest = tools.spent();                                    // what the value itself cost, then the dearest point so far
         for (const i of picks) {
-          // Once a point has been checked, another is begun only when the work left covers it, and may not cost several
-          // times what the others did: a point far from the caller's inputs is not worth the whole allowance.
-          if (done && tools.left() < 1.5 * dearest) { cut = true; break; }
+          // Once a point has been checked, another is begun only while half of the allowance covers it, and may not cost
+          // several times what the others did: a point far from the caller's inputs is not worth the whole allowance.
+          if (done && tools.spent() + 1.5 * dearest > prover.fuel / 2) { cut = true; break; }
           const before = tools.spent();
           try {
             const check = () => tools.prove((b) => {
@@ -1152,7 +1167,7 @@ export class Library {
               fill(ready, env);
               return { value: ready.target(env) };
             }, toDigits, from);
-            const [there, at] = done ? tools.within(Math.max(4 * dearest, 100_000), check) : check();
+            const [there, at] = done ? tools.within(Math.max(4 * dearest, prover.fuel / 8), check) : check();
             worst = Math.max(worst, there.relDiff(at.value, there.fromText(String(tests[i].value))));
             done++;
           } catch (e) {
@@ -1512,13 +1527,18 @@ export class Library {
     // is one it can evaluate. What neither can give honestly stays a refusal.
     const most = Math.min(digits, this.wideDigitsMax);
     let refusal: unknown = null;
+    /** A refusal after a proof that could not be had says why there was no proof, too. */
+    const refuse = (e: unknown): unknown => {
+      if (notProven && e instanceof StoodfastError) e.details = { ...(e.details ?? {}), not_proven_because: notProven };
+      return e;
+    };
     if (!outcome) try {
       outcome = viaDouble();
     } catch (e) {
       const worth = e instanceof StoodfastError && (e.code === "needs_mpmath" || e.code === "evaluation_failed"
         || (e.code === "refused" && /did not reproduce the test values/.test(e.message))
         || (e.code === "invalid_input" && /outside the range of float64/.test(e.message)));
-      if (!wideOk || !worth) throw e;
+      if (!wideOk || !worth) throw refuse(e);
       refusal = e;
     }
     const proven = outcome?.certainty === PROVEN;
@@ -1527,7 +1547,7 @@ export class Library {
       try {
         outcome = viaWide(refusal || short ? Math.max(6, Math.min(most, this.wideDigitsOnRefusal)) : most, this.wideCheckPoints ?? (refusal ? 3 : 2));
       } catch (e) {
-        if (refusal) throw (e instanceof StoodfastError && e.code === "timeout" ? refusal : e instanceof StoodfastError && e.code !== "evaluation_failed" ? e : refusal);
+        if (refusal) throw refuse(e instanceof StoodfastError && e.code === "timeout" ? refusal : e instanceof StoodfastError && e.code !== "evaluation_failed" ? e : refusal);
       }
     }
     const done = outcome!;

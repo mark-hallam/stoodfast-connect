@@ -11,7 +11,7 @@
 import openapi from "../../openapi/openapi-connector.json" with { type: "json" };
 import { env as settings } from "cloudflare:workers";
 import arb from "../../wasm/dist/stoodfast-arb.wasm";
-import { createHandler, HOSTED_FUEL } from "./handler.ts";
+import { createHandler, HOSTED_FUEL, warmUp } from "./handler.ts";
 import { Prover } from "../../js/src/arb.ts";
 import { parse } from "../../js/src/evaluate.ts";
 import { warmUpWide } from "../../js/src/wide.ts";
@@ -30,6 +30,8 @@ if ((settings as Env).PROVEN_CALCULATOR !== "off") {
     prover.warmUp(parse);
   } catch { prover = undefined; }                                    // no engine, no proofs: results say "computed, not proven"
 }
+if (prover) prover.fuel = HOSTED_FUEL;
+try { await warmUp(prover); } catch { /* everything still works, only slower the first time */ }
 
 interface Env {
   STOODFAST_BASE_URL?: string;

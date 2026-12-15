@@ -10,7 +10,7 @@ stated accuracy: proven, measured, exact as written, machine-checked or reported
 | --- | --- | --- |
 | Python programs and the terminal | `pip install stoodfast`, `stoodfast search ...` | [`python/`](python/) |
 | AI agents on your own machine | `uvx stoodfast-mcp` (MCP over stdio; offline, any precision) or `npx -y @stoodfast/mcp` | [`python/`](python/), [`mcp-npx/`](mcp-npx/) |
-| AI agents anywhere | a hosted MCP server (Streamable HTTP) and a JSON API, on Cloudflare's free plan | [`worker/`](worker/) |
+| AI agents anywhere | a hosted MCP server (Streamable HTTP) and a JSON API, on Cloudflare's free plan; proves its digits where the form allows | [`worker/`](worker/) |
 | JavaScript and TypeScript | `npm install @stoodfast/formulas` | [`js/`](js/) |
 | OpenAPI clients | `openapi.json` for the site's static JSON, and for the hosted API | [`openapi/`](openapi/) |
 | Data science and training | a versioned dataset (Parquet and JSON Lines) with a card | [`dataset/`](dataset/) |
@@ -116,11 +116,15 @@ python/                   package `stoodfast` (standard library only; mpmath opt
   tests/                  pytest
 js/                       package `@stoodfast/formulas` (TypeScript, no dependencies)
   src/                    actions, store (fetch), shards (the site's small index files), search, evaluate (float64),
-                          accuracy, cite, mcp
+                          arb (proven digits, given the engine), wide (decimal), accuracy, cite, mcp
   test/                   Node test runner
 mcp-npx/                  package `@stoodfast/mcp`: the stdio server behind `npx -y @stoodfast/mcp`
 worker/                   Cloudflare Worker: stateless Streamable-HTTP MCP + JSON API + server card
-  scripts/measure-cpu.ts  processor time per request, cold and warm
+  scripts/measure-cpu.ts  processor time per request on your own machine, cold and warm
+  scripts/measure-live.ts processor time on Cloudflare's hardware, through a separate, short-lived test Worker
+wasm/                     the proving engine of the hosted connector: Arb (FLINT, LGPL) compiled to WebAssembly
+  LICENSING.md            what the LGPL asks and how it is met; the licence texts are in licenses/
+  build.sh, versions.env  the reproducible build, every source and tool pinned by hash; arb_driver.c is the driver
 openapi/
   openapi.json            OpenAPI 3.1 of the static JSON served at stoodfast.com
   openapi-connector.json  OpenAPI 3.1 of the hosted API (generated from spec/actions.json)
@@ -145,6 +149,8 @@ scripts/
   build_icons.py          draw the PNG icons from the SVG
   check_readme_samples.py run the commands behind every sample output in the READMEs and compare (or rewrite) them
   check_wheel.py          refuse a Python package that lacks the offline snapshot
+  check_wasm.py           check the proving engine against its recorded SHA-256 (or fetch it from the release page)
+  build_proven_reference.py  mpmath and python-flint values that the Worker's proofs are tested against
   leak_scan.py            scan files and history for anything that must not be published
 PUBLISHING.md             exact commands per channel, and what needs the owner
 HOSTING.md                where to host the HTTP connector, with steps
@@ -155,7 +161,7 @@ SECURITY.md               the risks and the guard and test for each
 
 Two numbers are in use, each for one thing:
 
-- **The connector code** has one version, 0.1.3 now. The npm packages `@stoodfast/formulas` and `@stoodfast/mcp`, the
+- **The connector code** has one version, 0.1.4 now. The npm packages `@stoodfast/formulas` and `@stoodfast/mcp`, the
   PyPI package `stoodfast-mcp`, the hosted connector and the registry manifest all carry it, and a git tag marks it.
 - **The Python library package `stoodfast`** also carries a dated copy of the whole library, so it is released
   whenever the site's data changes, as `0.1.<YYYYMMDD>`. It says which connector code it contains.
@@ -226,7 +232,7 @@ There are three calculators, and every result says which one answered (`backend`
 
 | Calculator | Where | What it gives |
 | --- | --- | --- |
-| **Proven digits** (`arb`) | Python, with the extra `stoodfast[arb]` (python-flint) | Ball arithmetic: every number carries a guaranteed error bound, so the digits shown are proven, at any size of number. The result carries the enclosure. |
+| **Proven digits** (`arb`) | the hosted connector; Python, with the extra `stoodfast[arb]` (python-flint) | Ball arithmetic: every number carries a guaranteed error bound, so the digits shown are proven, at any size of number. The result carries the enclosure. |
 | **Arbitrary precision** (`mpmath`, and `decimal` in TypeScript) | Python with `stoodfast[mpmath]`; the TypeScript package and the hosted connector for elementary forms | Computed at any size and to many digits, then confirmed at a higher working precision. Checked, not proven. |
 | **Double precision** (`float64`) | everywhere | About 15 digits between 2.2e-308 and 1.8e308, with a measured count of meaningful digits. |
 
@@ -234,7 +240,9 @@ There are three calculators, and every result says which one answered (`backend`
 
 `stoodfast eval <id> name=value` proves its digits whenever python-flint is installed and the form allows it; with
 `--proven` (or `proven: true`) it returns a value only when the digits are proven. The working precision is raised
-until the final ball pins down the digits asked for (30 by default, up to 100), inside a time limit.
+until the final ball pins down the digits asked for (30 by default, up to 100), inside a time limit. The hosted
+connector does the same with the same arithmetic (Arb, compiled to WebAssembly) inside a work limit: see "The hosted
+connector proves too" below.
 
 <!-- sample: stoodfast eval kepler a=1e308 M=1.989e30 m=5.972e24 --proven | lines 1-4 -->
 ```text
@@ -269,6 +277,26 @@ points in 5 forms have a printed digit proven wrong. With the inputs read as the
 infinite sums, 590 that ran out of the 60 seconds allowed, 220 root searches, 104 sums with a count that is not a
 whole number, 107 integrals with a singular point or slow convergence, 1 value that cannot be told from zero.
 
+### The hosted connector proves too
+
+`https://mcp.stoodfast.com` runs Arb itself, compiled to WebAssembly ([`wasm/`](wasm/)). It gives the same certainty, the
+same enclosure and the same digits as the Python package, and the same cases hold both to it.
+
+- **Proven there:** closed forms, the special functions Arb proves, finite sums and root searches, up to 100 digits.
+- **Left to the Python package:** integrals. Their proof needs more processor time than Cloudflare's free plan gives a
+  request. A form with an infinite sum cannot be proven by either.
+- **When a proof does not fit** (one of these, or more work than one request is allowed), the value is computed as
+  before and says `"certainty": "computed, not proven"` with the reason, or is refused as before. With `proven: true`
+  it is refused with the reason. There is no third kind of answer.
+- The value is checked against one to five of the record's test values, as many as the allowance covers;
+  `self_check` says how many.
+
+At 30 digits, 21,516 of the library's 27,580 test points are proven within the hosted allowance (site release
+2026-12-15); the Python package, with a minute for each, proves 24,378. The npm packages do not contain the engine:
+it is LGPL software, published separately with its complete source ([`wasm/LICENSING.md`](wasm/LICENSING.md)). A
+program that uses `@stoodfast/formulas` can be given the engine and then proves its digits as well
+([`wasm/README.md`](wasm/README.md)).
+
 ### Computed values: three checks
 
 A computed number is returned only when it has passed three checks. Anything else is a refusal that says why.
@@ -298,7 +326,7 @@ test points):
 | Python with python-flint (proven digits), 38 digits proved, 60 s limit | | 24,378 of 27,580 points proven (see "Proven digits" above); the rest are computed with mpmath and labelled so. |
 | TypeScript, double precision alone (before 0.1.3), 2 s limit | | 24,785 of 27,580 points answered: 1,204 forms at every point, 41 at some, 134 at none. Refused points: 1,820 need a function it lacks, 312 cannot be evaluated as written, 239 time out, 207 lose too many digits (36 forms), 187 do not reproduce the test values, 29 underflow (8 forms), 1 overflows (1 form). 15,260 answers show 15 digits. |
 | TypeScript with its decimal calculator (0.1.3), 2 s limit | | 25,043 of 27,580 points answered: 1,234 forms at every point, 22 at some, 123 at none. No point is refused for underflow or overflow any more; 128 still lose too many digits (13 forms, all with an integral, a sum or a root search the decimal calculator does not do), 39 do not reproduce the test values, 295 cannot be evaluated as written, 235 time out, 1,820 need a function it lacks. 22,146 answers show 15 digits; 6,886 answers come from the decimal calculator. |
-| Hosted connector's settings (5,000 steps; decimal calculator: 15 digits, 800 units of work) | | Before: 20,329 points answered, 990 forms at every point. With the decimal calculator: 20,489 points and 1,005 forms; 6 of the 9 forms that left double-precision range are answered at every such point (the other 3 need more work than the budget at 14 of their 30 points and keep their refusal there), and 14 of the 27 forms that lost too many digits. The rest are refused with a message pointing to the Python package (4,931 points need more than 5,000 steps). |
+| Hosted connector's settings, without proofs (5,000 steps; decimal calculator: 15 digits, 800 units of work) | | Before: 20,329 points answered, 990 forms at every point. With the decimal calculator: 20,489 points and 1,005 forms; 6 of the 9 forms that left double-precision range are answered at every such point (the other 3 need more work than the budget at 14 of their 30 points and keep their refusal there), and 14 of the 27 forms that lost too many digits. The rest are refused with a message pointing to the Python package (4,931 points need more than 5,000 steps). |
 
 In the every-point runs each value returned was compared with the record's value, the test inputs given as the
 float64 numbers they are printed from. Every one agrees to the digits shown, with one exception that is the
@@ -311,7 +339,8 @@ evaluations at up to hundreds of digits). `--printed-inputs` instead computes ev
 
 Run `python scripts/check_corpus.py`, `python scripts/check_corpus.py --backend float64 --all-points` and
 `node js/scripts/check-corpus.ts <unzipped snapshot> 2000 --all-points` to repeat this (`--no-wide` for double
-precision alone, `--hosted` for the hosted connector's settings).
+precision alone, `--hosted` for the hosted connector's settings, and `--proven` with it to give it the engine in
+`wasm/dist`).
 `python scripts/check_corpus.py --printed-inputs` compares every test value with the record's own inputs at 40 digits.
 
 ## Tests
@@ -319,13 +348,14 @@ precision alone, `--hosted` for the hosted connector's settings).
 ```text
 cd python && python -m pytest -q        # library, store, evaluator safety, CLI, stdio MCP with the official SDK client, OpenAPI, dataset
 cd js && npm install && npm test        # conformance, evaluator safety and numerics, store, search, MCP handler, API
-cd worker && npm install && npm test    # the HTTP connector through its fetch handler
+cd worker && npm install && npm test    # the HTTP connector through its fetch handler, and its proofs (needs wasm/dist: python scripts/check_wasm.py --fetch)
 cd mcp-npx && npm test                  # the npx stdio server: a real child process and a scripted MCP session
 npx @redocly/cli lint openapi/openapi.json openapi/openapi-connector.json --config openapi/redocly.yaml
 python scripts/check_contract.py https://stoodfast.com     # the live files against openapi.json
 ```
 
-The hosted connector's processor time per request is measured with `worker/scripts/measure-cpu.ts`; the figures and
+The hosted connector's processor time per request is measured with `worker/scripts/measure-cpu.ts` and, on Cloudflare's
+own hardware, `worker/scripts/measure-live.ts`; the figures and
 what they mean for Cloudflare's free plan are in [HOSTING.md](HOSTING.md).
 
 To drive the Worker for real, with the official MCP client over HTTP:
@@ -337,7 +367,9 @@ python worker/test/live_mcp_client.py http://127.0.0.1:8791/mcp   # in another t
 
 ## Licence
 
-Code: Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
+Code: Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). The hosted connector also runs FLINT, GMP and MPFR, which are
+under the LGPL, version 3 or later; that compiled file is in no package and is published with its source
+([wasm/LICENSING.md](wasm/LICENSING.md)).
 
 Data (the Stoodfast records, including the bundled snapshot, the fixtures and any dataset export): Creative Commons
 Attribution 4.0 International (CC BY 4.0). Attribution: **Stoodfast (stoodfast.com), by Mark Hallam**. Where a
