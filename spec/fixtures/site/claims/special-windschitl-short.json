@@ -1,0 +1,183 @@
+{
+ "id": "special-windschitl-short",
+ "kind": "proven error bound",
+ "name": "Windschitl's gamma approximation without the 1/(810 x^6) term",
+ "url": "https://stoodfast.com/claims/special-windschitl-short.json",
+ "page": "https://stoodfast.com/claims/special-windschitl-short.html",
+ "formula": "Gamma(x) ~ sqrt(2 pi/x) ((x/e) sqrt(x sinh(1/x)))^x",
+ "exact_reference": "Gamma(x) for real x (the gamma function). ln Gamma = Stirling's leading terms + Binet's function mu(x); mu is enclosed from Arb's ln Gamma for x <= 8 or 16 (monotone, so by its end values) and, beyond, by Stirling's series in t = 1/x with the first neglected term as a proven remainder bound (the series is enveloping for real x > 0), which also covers the limit x -> oo",
+ "citation": "R. H. Windschitl (2002), as reported by V. T. Toth, 'The Gamma function'",
+ "accuracy": {
+  "status": "proven",
+  "value": 1.858e-08,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.000001858%",
+  "error_kind": "relative",
+  "range": "real x >= 8",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Windschitl's gamma approximation without the 1/(810 x^6) term",
+   "field": "Gamma function, Lambert W, error function and normal distribution: closed forms in general use",
+   "range": "real x >= 8",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 1.858e-08,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.000001858%",
+    "error_kind": "relative",
+    "range": "real x >= 8",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 1.8566537985210935e-08,
+   "error_at_least_text": "0.0000018566%",
+   "worst_point": {
+    "t": 0.125,
+    "x": 8.0
+   },
+   "claim_quoted": "'8+ digits of precision' above 8 (Toth)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "For values greater than 8, this approximation formula yields 8+ digits of precision [even without the 1/(810 x^6) correction]",
+   "source": "V. T. Toth, 'The Gamma function' (read; the bracketed part is the page's sense, the quoted part its words)",
+   "url": "https://rskey.org/gamma.htm",
+   "claimed_error": 1e-08,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "for values greater than 8 the formula yields 8+ digits of precision, even without the 1/(810 x^6) term (Toth) [later source]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 8 digits; the error is proven between 1.8566e-8 and 1.858e-8, that is between 7.73 and 7.74 correct digits: fewer than quoted, but the same number when rounded to a whole digit. 7.7 digits at x = 8; below 1e-8 (8 digits) for every x >= 9.5 (proven)"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 8 digits; the error is proven between 1.8566e-8 and 1.858e-8, that is between 7.73 and 7.74 correct digits: fewer than quoted, but the same number when rounded to a whole digit. 7.7 digits at x = 8; below 1e-8 (8 digits) for every x >= 9.5 (proven)",
+ "original_wording": "NOT FOUND: Windschitl's own text was not read; tested as quoted by Toth's page; no original author is said to be wrong",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "values greater than 8",
+  "proven_range": "every real x >= 8, over t = 1/x in [0, 1/8]; and separately x >= 9.5 at the bound 1e-8",
+  "proven_upper_bound": 1.858e-08,
+  "proven_upper_bound_pct": "0.000001858%",
+  "witness_lower_bound": 1.8566537985210935e-08,
+  "witness_lower_bound_pct": "0.0000018566%",
+  "witness_point": {
+   "t": 0.125,
+   "x": 8.0
+  },
+  "lemmas": [
+   {
+    "range": "x >= 8",
+    "bound": 1.858e-08,
+    "statement": "mu(x) = ln Gamma(x) - (x - 1/2) ln x + x - (1/2) ln(2 pi) equals Stirling's series to 15 terms plus a remainder no larger than the 16th term, and the same for the derivative (DLMF 5.11(ii); Alzer 1997, Theorem 8: complete monotonicity of the remainders). The error is then proven over t = 1/x by the box prover, t = 0 (x -> oo) included (Q.sf_mu_t)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 1.858e-08,
+    "largest_enclosed_error": 1.8576243252517626e-08,
+    "boxes": 64,
+    "error_at_least": 1.8566537985210935e-08,
+    "witness": {
+     "t": 0.125
+    },
+    "box": {
+     "t": [
+      0,
+      0.125
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 1.858e-08,
+      "proven": true
+     }
+    ],
+    "label": "Windschitl without the 1/(810 x^6) term, x >= 8",
+    "wall_seconds": 0.1,
+    "witness_x": 8.0
+   },
+   {
+    "proven": true,
+    "bound": 1e-08,
+    "largest_enclosed_error": 9.770693980680559e-09,
+    "boxes": 57,
+    "error_at_least": 7.81867269627805e-09,
+    "witness": {
+     "t": 0.1050567626953125
+    },
+    "box": {
+     "t": [
+      0,
+      0.10546875
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "label": "Windschitl without the term, x >= 9.5 at 1e-8",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "special",
+  "title": "Windschitl's gamma approximation without the 1/(810 x^6) term",
+  "plain": "The shorter form of Windschitl's calculator formula.",
+  "prior_error_analysis": "none found",
+  "error_kind": "relative",
+  "box_bound": 1.858e-08,
+  "lemma_bounds": [],
+  "claim_text": "'8+ digits of precision' above 8 (Toth)",
+  "range_text": "real x >= 8",
+  "spoiled_test": "test_sf_gamma_bounds_two_sided_and_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "for values greater than 8 the formula yields 8+ digits of precision, even without the 1/(810 x^6) term (Toth)",
+    "quoted": null,
+    "digits": 8,
+    "origin": "later source",
+    "detail": "7.7 digits at x = 8; below 1e-8 (8 digits) for every x >= 9.5 (proven)",
+    "status": "proven",
+    "kind": "relative",
+    "q": 1e-08,
+    "unit": 1e-08,
+    "W": 1.8566537985210935e-08,
+    "B": 1.858e-08,
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

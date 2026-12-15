@@ -1,0 +1,244 @@
+{
+ "id": "special-polya-normal",
+ "kind": "proven error bound",
+ "name": "Polya's approximation of the normal distribution function (Polya 1945)",
+ "url": "https://stoodfast.com/claims/special-polya-normal.json",
+ "page": "https://stoodfast.com/claims/special-polya-normal.html",
+ "formula": "Phi(x) ~ (1/2)(1 + sqrt(1 - exp(-2 x^2/pi))), x >= 0",
+ "exact_reference": "Phi(x) = (1 + erf(x/sqrt 2))/2, the standard normal distribution function (Arb's erf); by symmetry x >= 0 covers all x",
+ "citation": "G. Polya, 'Remarks on computing the probability integral in one and two dimensions', Proc. Berkeley Symp. Math. Statist. Probab. (1945, publ. 1949) 63-78",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.003148,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.003148 (absolute error)",
+  "error_kind": "absolute",
+  "range": "all x",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Polya's approximation of the normal distribution function (Polya 1945)",
+   "field": "Gamma function, Lambert W, error function and normal distribution: closed forms in general use",
+   "range": "all x",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.003148,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.003148 (absolute error)",
+    "error_kind": "absolute",
+    "range": "all x",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.003145829849584533,
+   "error_at_least_text": "0.0031458",
+   "worst_point": {
+    "x": 1.6537534742559235
+   },
+   "claim_quoted": "error under 0.71 per cent of 2 Phi(x) - 1 (Polya); 0.003 at z = 1.6 (Bowling et al., Table 1)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "[the error is] less than 0.71 per cent [of the quantity approximated, 2 Phi(x) - 1]",
+   "source": "G. Polya, 'Remarks on computing the probability integral in one and two dimensions', eq. (1.5) and section 3 (original, read by the independent checker)",
+   "claimed_error": 0.0071,
+   "kind": "relative (on 2 Phi(x) - 1)"
+  },
+  {
+   "wording": "Max approximation error: 0.003 when z = 1.6",
+   "source": "Bowling et al. 2009, Table 1 (read; a secondary source)",
+   "url": "https://jiem.org/index.php/jiem/article/download/60/27",
+   "claimed_error": 0.003,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "the error is less than 0.71 per cent of 2 Phi(x) - 1 (Polya, eq. 1.5 and section 3): a relative error on erf(x/sqrt 2) [original]",
+   "verdict": "claim holds",
+   "why": "quoted 0.71%; proven between 0.70708% and 0.7075%: the ceiling is at or below the quoted figure. Largest near x = 1.54"
+  },
+  {
+   "claim": "max approximation error 0.003 when z = 1.6 (Bowling et al. 2009, Table 1): an absolute error on Phi [later source]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.003; proven between 0.0031458 and 0.003148: above the quoted figure by 4.8% of it at least, and equal to it at the digits quoted. Largest at x = 1.654; the figure is Bowling et al.'s, not Polya's"
+  }
+ ],
+ "verdict": "holds: quoted 0.71%; proven between 0.70708% and 0.7075%: the ceiling is at or below the quoted figure. Largest near x = 1.54",
+ "original_wording": "FOUND: Polya's paper was read by the independent checker (eq. 1.5 and section 3). His own statement is a relative one: the error is less than 0.71 per cent of 2 Phi(x) - 1. The figure 0.003 is from Bowling et al. 2009, Table 1, not from Polya",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "normal-tail-probability",
+  "title": "Gaussian tail probability (Q function)",
+  "page": "https://stoodfast.com/formulas/normal-tail-probability.html",
+  "json": "https://stoodfast.com/formulas/normal-tail-probability.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "all x (maximum error)",
+  "proven_range": "every x >= 0: [0, 1e-6] by the starting lemma, [1e-6, 8] by the box prover on a log scale, x >= 8 by the tail lemma",
+  "proven_upper_bound": 0.003148,
+  "proven_upper_bound_text": "0.003148",
+  "witness_lower_bound": 0.003145829849584533,
+  "witness_lower_bound_text": "0.0031458",
+  "witness_point": {
+   "x": 1.6537534742559235
+  },
+  "lemmas": [
+   {
+    "range": "0 <= x <= 1e-6",
+    "bound": 3.9894228040136927e-07,
+    "statement": "both functions increase from 1/2 (Q.sf_from_start_lemma)"
+   },
+   {
+    "range": "x >= 8",
+    "bound": 6.220960579481178e-16,
+    "statement": "both functions increase to 1 on x >= X, so both lie in [f(X), 1] there (Q.sf_to_one_tail_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.003148,
+    "largest_enclosed_error": 0.003147746728284754,
+    "boxes": 138,
+    "error_at_least": 0.003145829849584533,
+    "witness": {
+     "x": 1.6537534742559235
+    },
+    "box": {
+     "x": [
+      1e-06,
+      8.0
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.003148,
+      "proven": true
+     }
+    ],
+    "label": "Polya, absolute, x in [1e-6, 8]",
+    "wall_seconds": 0.0
+   },
+   {
+    "proven": true,
+    "bound": 0.007075,
+    "largest_enclosed_error": 0.007074289376789214,
+    "boxes": 324,
+    "error_at_least": 0.00707081201873719,
+    "witness": {
+     "x": 1.0857665500402918
+    },
+    "box": {
+     "x": [
+      0.0001,
+      6
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.007075,
+      "proven": true
+     }
+    ],
+    "label": "Polya, relative error on 2 Phi - 1 (as erf y, y = x/sqrt 2), y in [1e-4, 6]",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": "normal-tail-probability",
+  "area": "special",
+  "title": "Polya's approximation of the normal distribution function (Polya 1945)",
+  "plain": "The oldest pocket formula for normal probabilities, still quoted in statistics texts and papers.",
+  "prior_error_analysis": "the figure 0.003 is repeated in later comparison tables (for example Bowling et al. 2009, Table 1); no proof found",
+  "error_kind": "absolute",
+  "box_bound": 0.003148,
+  "lemma_bounds": [
+   3.9894228040136927e-07,
+   6.220960579481178e-16
+  ],
+  "claim_text": "error under 0.71 per cent of 2 Phi(x) - 1 (Polya); 0.003 at z = 1.6 (Bowling et al., Table 1)",
+  "range_text": "all x",
+  "spoiled_test": "test_sf_normal_family_two_sided_and_spoiled",
+  "relative_reading": {
+   "what": "relative error on 2 Phi(x) - 1 = erf(x/sqrt 2), every x > 0: box prover on y = x/sqrt 2 in [1e-4, 6]; 0 < y <= 1e-4 and y >= 6 by the two lemmas of the Winitzki entries with a = 0",
+   "witness_lower_bound": 0.00707081201873719,
+   "proven_upper_bound": 0.007075,
+   "witness_point": {
+    "y": 1.0857665500402918,
+    "x": 1.5355057806380266
+   },
+   "lemma_bounds": [
+    3.3333333446006604e-09,
+    2.1519736737816775e-17
+   ],
+   "status": "proven"
+  },
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "the error is less than 0.71 per cent of 2 Phi(x) - 1 (Polya, eq. 1.5 and section 3): a relative error on erf(x/sqrt 2)",
+    "quoted": "0.71%",
+    "origin": "original",
+    "kind": "relative",
+    "detail": "Largest near x = 1.54",
+    "status": "proven",
+    "q": 0.0071,
+    "unit": 0.0001,
+    "W": 0.00707081201873719,
+    "B": 0.007075,
+    "label": "claim holds"
+   },
+   {
+    "claim": "max approximation error 0.003 when z = 1.6 (Bowling et al. 2009, Table 1): an absolute error on Phi",
+    "quoted": "0.003",
+    "origin": "later source",
+    "kind": "absolute",
+    "detail": "Largest at x = 1.654; the figure is Bowling et al.'s, not Polya's",
+    "status": "proven",
+    "q": 0.003,
+    "unit": 0.001,
+    "W": 0.003145829849584533,
+    "B": 0.003148,
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

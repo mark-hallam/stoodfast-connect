@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "stoodfast",
+  "version": "0.1.1",
+  "description": "Verified science formulas in exact form with proven, measured or reported accuracy. Read-only.",
+  "author": {
+    "name": "Mark Hallam",
+    "url": "https://stoodfast.com"
+  },
+  "homepage": "https://stoodfast.com",
+  "repository": "https://github.com/mark-hallam/stoodfast-connect",
+  "license": "Apache-2.0",
+  "keywords": [
+    "formulas",
+    "equations",
+    "physics",
+    "engineering",
+    "chemistry",
+    "mathematics",
+    "accuracy",
+    "error-bounds",
+    "citation",
+    "latex",
+    "units",
+    "verification",
+    "lean",
+    "reference-data"
+  ]
+}

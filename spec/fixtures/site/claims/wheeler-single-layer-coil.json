@@ -9,10 +9,11 @@
  "citation": "H. A. Wheeler, 'Simple inductance formulas for radio coils', Proc. IRE 16(10), 1398-1400 (1928), doi:10.1109/JRPROC.1928.221309",
  "accuracy": {
   "status": "proven",
-  "value": 0.005851,
+  "value": 0.01127,
   "unit": "relative fraction",
-  "percent_text": "<= 0.5851%",
-  "range": "length > 0.8 × radius",
+  "percent_text": "<= 1.127%",
+  "error_kind": "relative",
+  "range": "radius/length up to 1.5 (the widest range a figure is quoted for)",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
@@ -20,45 +21,26 @@
  "results": [
   {
    "name": "Wheeler single-layer coil",
-   "field": "electronics",
-   "range": "length > 0.8 × radius",
-   "proven_worst_error": {
-    "status": "proven",
-    "value": 0.005851,
-    "unit": "relative fraction",
-    "percent_text": "<= 0.5851%",
-    "range": "length > 0.8 × radius",
-    "bound_kind": "upper bound",
-    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
-   },
-   "error_at_least": 0.005847261446131921,
-   "worst_point": {
-    "q": 0.14309620261192318
-   },
-   "claim_quoted": "within ±1%",
-   "verdict": "Holds."
-  },
-  {
-   "name": "Wheeler single-layer coil",
-   "field": "electronics",
-   "range": "radius/length < 1.5",
+   "field": "Electronics",
+   "range": "radius/length up to 1.5 (the widest range a figure is quoted for)",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.01127,
     "unit": "relative fraction",
     "percent_text": "<= 1.127%",
-    "range": "radius/length < 1.5",
+    "error_kind": "relative",
+    "range": "radius/length up to 1.5 (the widest range a figure is quoted for)",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
    },
    "error_at_least": 0.011263946904175799,
+   "error_at_least_text": "1.126%",
    "worst_point": {
     "q": 1.5
    },
-   "claim_quoted": "within 1%",
-   "verdict": "Too optimistic."
+   "claim_quoted": "within 1% for l > 0.8 r (Wheeler, as reported by Knight; Terman); within 1% for 2a/l < 3 (Radiotron Designer's Handbook, second-hand)",
+   "verdict": "too optimistic (one claim or reading; another holds)"
   }
  ],
  "claims_quoted": [
@@ -94,32 +76,33 @@
  ],
  "verdicts": [
   {
-   "claim": "within 1% for l > 0.8 r (Wheeler as reported by Knight; Terman)",
+   "claim": "within 1% for l > 0.8 r (Wheeler's own claim as reported by Knight 2013; Terman, second-hand) [later source]",
    "verdict": "claim holds",
-   "why": "proven at most 0.5851% for every r/l up to 1.25 (largest at r/l = 0.143, at least 0.5847%)"
+   "why": "quoted 1%; proven between 0.58472% and 0.5851%: the ceiling is at or below the quoted figure"
   },
   {
-   "claim": "within 1% for l > 0.8 d (Nason 1932)",
+   "claim": "to 1% when the length is greater than four-fifths of the diameter (Nason 1932) [later source]",
    "verdict": "claim holds",
-   "why": "proven at most 0.5851% for r/l up to 0.625"
+   "why": "quoted 1%; proven between 0.58472% and 0.5851%: the ceiling is at or below the quoted figure"
   },
   {
-   "claim": "within 1% for d/l < 3 (Radiotron Designer's Handbook, second-hand, a read as the radius)",
+   "claim": "within 1% for all values of 2a/l less than 3 (Radiotron Designer's Handbook 1942, second-hand), read with a as the radius: r/l < 1.5 [later source]",
    "verdict": "claim too optimistic",
-   "why": "proven at least 1.126% at r/l = 1.5; the formula stays within 1% only up to r/l = 1.449 (proven), and is proven above 1% at r/l = 1.45"
+   "why": "quoted 1%; proven between 1.1263% and 1.127%: above the quoted figure by 12% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. Proven within 1% up to r/l = 1.449 and above 1% at r/l = 1.45"
   },
   {
-   "claim": "metric form, l > 0.4 r (Wikipedia, no accuracy stated)",
-   "verdict": "no error claimed: proven errors supplied",
-   "why": "between 3.9995% and 4.002% (largest at r/l = 2.5); +1.3% even for a very long coil"
+   "claim": "metric form, for l > 0.4 r (Wikipedia; no accuracy stated) [later source]",
+   "verdict": "proven error supplied",
+   "why": "Between 3.9995% and 4.002%, largest at r/l = 2.5"
   }
  ],
- "verdict": "original wording not found; the 1% claim for l > 0.8 r holds (proven worst 0.585%)",
+ "verdict": "too optimistic (one claim or reading; another holds): quoted 1%; proven between 1.1263% and 1.127%: above the quoted figure by 12% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. Proven within 1% up to r/l = 1.449 and above 1% at r/l = 1.45",
  "original_wording": "NOT FOUND: the 1928 paper could not be read; Knight reports its claim as above.",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "solenoid-inductance-nagaoka",
@@ -137,7 +120,7 @@
    "r/l <= 0.625": {
     "proven_upper_bound": 0.005851,
     "proven_upper_bound_pct": "0.5851%",
-    "witness_lower_bound": 0.005847261446131921,
+    "witness_lower_bound": 0.00584726144613192,
     "witness_lower_bound_pct": "0.5847%",
     "witness_point": {
      "q": 0.14309620261192318
@@ -146,7 +129,7 @@
    "r/l <= 1.25": {
     "proven_upper_bound": 0.005851,
     "proven_upper_bound_pct": "0.5851%",
-    "witness_lower_bound": 0.005847261446131921,
+    "witness_lower_bound": 0.00584726144613192,
     "witness_lower_bound_pct": "0.5847%",
     "witness_point": {
      "q": 0.14309620261192318
@@ -181,12 +164,12 @@
    "proven_over_1pct_at_r_over_l": 1.45,
    "error_at_least_there": 0.01000573043485125
   },
-  "proven_upper_bound": 0.005851,
-  "proven_upper_bound_pct": "0.5851%",
-  "witness_lower_bound": 0.005847261446131921,
-  "witness_lower_bound_pct": "0.5847%",
+  "proven_upper_bound": 0.01127,
+  "proven_upper_bound_pct": "1.127%",
+  "witness_lower_bound": 0.011263946904175799,
+  "witness_lower_bound_pct": "1.126%",
   "witness_point": {
-   "q": 0.14309620261192318
+   "q": 1.5
   },
   "lemmas": [
    {
@@ -200,7 +183,7 @@
     "bound": 0.005851,
     "largest_enclosed_error": 0.0058506774830139165,
     "boxes": 100,
-    "error_at_least": 0.005847261446131921,
+    "error_at_least": 0.00584726144613192,
     "witness": {
      "q": 0.14309620261192318
     },
@@ -226,7 +209,7 @@
     "bound": 0.005851,
     "largest_enclosed_error": 0.0058506774830139165,
     "boxes": 138,
-    "error_at_least": 0.005847261446131921,
+    "error_at_least": 0.00584726144613192,
     "witness": {
      "q": 0.14309620261192318
     },
@@ -278,7 +261,7 @@
     "bound": 0.01,
     "largest_enclosed_error": 0.009989965891104291,
     "boxes": 75,
-    "error_at_least": 0.00996347975235362,
+    "error_at_least": 0.009963479752353618,
     "witness": {
      "q": 1.44829248046875
     },
@@ -319,10 +302,70 @@
     "wall_seconds": 0.3
    }
   ],
-  "batch": "2a"
+  "batch": "2a",
+  "title": "Wheeler single-layer coil",
+  "area": "electronics",
+  "range_text": "radius/length up to 1.5 (the widest range a figure is quoted for)",
+  "claim_text": "within 1% for l > 0.8 r (Wheeler, as reported by Knight; Terman); within 1% for 2a/l < 3 (Radiotron Designer's Handbook, second-hand)",
+  "error_kind": "relative",
+  "library_formula": "solenoid-inductance-nagaoka",
+  "headline_result": "ranges/r/l <= 1.5",
+  "judged": [
+   {
+    "claim": "within 1% for l > 0.8 r (Wheeler's own claim as reported by Knight 2013; Terman, second-hand)",
+    "quoted": "1%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.01,
+    "unit": 0.01,
+    "W": 0.00584726144613192,
+    "B": 0.005851,
+    "label": "claim holds"
+   },
+   {
+    "claim": "to 1% when the length is greater than four-fifths of the diameter (Nason 1932)",
+    "quoted": "1%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.01,
+    "unit": 0.01,
+    "W": 0.00584726144613192,
+    "B": 0.005851,
+    "label": "claim holds"
+   },
+   {
+    "claim": "within 1% for all values of 2a/l less than 3 (Radiotron Designer's Handbook 1942, second-hand), read with a as the radius: r/l < 1.5",
+    "quoted": "1%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Proven within 1% up to r/l = 1.449 and above 1% at r/l = 1.45",
+    "q": 0.01,
+    "unit": 0.01,
+    "W": 0.011263946904175799,
+    "B": 0.01127,
+    "label": "claim too optimistic"
+   },
+   {
+    "claim": "metric form, for l > 0.4 r (Wikipedia; no accuracy stated)",
+    "quoted": null,
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Between 3.9995% and 4.002%, largest at r/l = 2.5",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "too optimistic (one claim or reading; another holds)"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic (one claim or reading; another holds)",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "2a"
 }

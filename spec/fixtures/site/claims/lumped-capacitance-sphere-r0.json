@@ -1,0 +1,197 @@
+{
+ "id": "lumped-capacitance-sphere-r0",
+ "kind": "proven error bound",
+ "name": "Lumped-capacitance rule Bi <= 0.1: temperature spread inside a sphere (Bi = h r0/k <= 0.1)",
+ "url": "https://stoodfast.com/claims/lumped-capacitance-sphere-r0.json",
+ "page": "https://stoodfast.com/claims/lumped-capacitance-sphere-r0.html",
+ "formula": "uniform temperature: theta_surface = theta_centre; tested quantity (theta_c - theta_s)/theta_c with theta = (T - T_inf)/(T_i - T_inf), over all times",
+ "exact_reference": "the full series solution at the centre and at the surface (eigenvalues by interval Newton, 6 terms and a bounded rest); the supremum over all Fo > 0 and 0 < Bi <= the limit",
+ "citation": "Y. A. Cengel, Heat Transfer: A Practical Approach, 2nd ed. (2003), chapter 4 'Transient heat conduction' (the sentences quoted were read there by the independent checker; the later editions by Cengel and Ghajar carry them too), section 4-1 'Lumped system analysis'",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.04832,
+  "unit": "relative fraction",
+  "percent_text": "<= 4.832%",
+  "error_kind": "relative",
+  "range": "Bi = h r0/k <= 0.1; all times",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Lumped-capacitance rule Bi <= 0.1: temperature spread inside a sphere (Bi = h r0/k <= 0.1)",
+   "field": "Heat transfer: one-term series, lumped capacitance, fins, Stefan problem",
+   "range": "Bi = h r0/k <= 0.1; all times",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.04832,
+    "unit": "relative fraction",
+    "percent_text": "<= 4.832%",
+    "error_kind": "relative",
+    "range": "Bi = h r0/k <= 0.1; all times",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.048295815546585026,
+   "error_at_least_text": "4.8295%",
+   "worst_point": {
+    "Bi": 0.1,
+    "Fo": 2.08211276038006
+   },
+   "claim_quoted": "\"within 5 percent of each other\" (Cengel), applied with the radius-based Biot number h r0/k <= 0.1",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "When this criterion is satisfied, the temperatures within the body relative to the surroundings (i.e., T - T_inf) remain within 5 percent of each other even for well-rounded geometries such as a spherical ball.",
+   "source": "Y. A. Cengel, Heat Transfer: A Practical Approach, 2nd ed. (2003), sec. 4-1, p. 212 (read in the book text by the independent checker; the same sentence is in the 1st, 3rd and 5th editions; the 4th edition was not opened); tested here with the radius-based Biot number, which is not the V/As-based number of the quoted sentence",
+   "claimed_error": 0.05,
+   "kind": "relative"
+  },
+  {
+   "wording": "A Biot number less than 0.1 generally indicates less than 3% error will be present when using the lumped-capacitance model.",
+   "source": "Wikipedia, 'Biot number' (characteristic length V/A; cites Ostrogorsky 2009); the quantity the 3% refers to is not stated, so no verdict is given on it",
+   "url": "https://en.wikipedia.org/wiki/Biot_number"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "'within 5 percent of each other' when the Biot number formed on the radius, h r0/k, is at most 0.1 (the conservative choice named by Incropera, sec. 5.2; not the V/As-based number of Cengel's sentence): the centre-to-surface difference as a share of the centre's excess temperature [original]",
+   "verdict": "claim holds",
+   "why": "quoted 5%; proven between 4.8295% and 4.832%: the ceiling is at or below the quoted figure. As a share of the surface (smaller) value the same difference is between 5.0746% and 5.0774%: a remark only"
+  }
+ ],
+ "verdict": "holds: quoted 5%; proven between 4.8295% and 4.832%: the ceiling is at or below the quoted figure. As a share of the surface (smaller) value the same difference is between 5.0746% and 5.0774%: a remark only",
+ "original_wording": "FOUND: the sentence was read in the book text (Y. A. Cengel, Heat Transfer: A Practical Approach, 2nd ed. (2003), sec. 4-1, p. 212 (read in the book text by the independent checker; the same sentence is in the 1st, 3rd and 5th editions; the 4th edition was not opened)). This entry applies it with the Biot number formed on the radius (the conservative choice named by Incropera, 6th ed., sec. 5.2), not with the V/As-based number the book defines; for that see lumped-capacitance-sphere-va",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "Bi = h r0/k <= 0.1 (the Biot number formed with the radius); all times",
+  "proven_range": "Bi in [0.001, 0.1] (h r0/k or h L/k), Fo in [0.08, 10] by the box prover; Fo < 0.08, Fo > 10 and Bi < 0.001 by three lemmas",
+  "proven_upper_bound": 0.04832,
+  "proven_upper_bound_pct": "4.832%",
+  "witness_lower_bound": 0.048295815546585026,
+  "witness_lower_bound_pct": "4.8295%",
+  "witness_point": {
+   "Bi": 0.1,
+   "Fo": 2.08211276038006
+  },
+  "lemmas": [
+   {
+    "range": "all Fo > 0, 0 < Bi <= 0.001",
+    "bound": 0.0009994002684743154,
+    "statement": "theta_s/theta_c >= phi(zeta_1)^2 at all times (maximum principle for theta exp(zeta_1^2 Fo)/psi, psi the first eigenfunction) (Q.ht_spread_small_bi_lemma)"
+   },
+   {
+    "range": "0 < Fo <= 0.08, 0 < Bi <= 0.1",
+    "bound": 0.04076895270138271,
+    "statement": "1 - theta_s/theta_c <= 1 - theta_s(Fo, Bi) <= 1 - theta_s(T, Bi_max): theta is at most 1 and does not rise with time or with Bi (Q.ht_spread_small_fo_lemma)"
+   },
+   {
+    "range": "Fo >= 10, Bi in [0.001, 0.1]",
+    "bound": 0.048295815546585026,
+    "statement": "theta_s/theta_c = phi(zeta_1)(1 + a_s)/(1 + a_c), |a| <= T (the tail ratio), phi(zeta_1(Bi)) >= phi(zeta_1(Bi_max)) (Q.ht_spread_large_fo_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.04832,
+    "largest_enclosed_error": 0.04831533001578895,
+    "boxes": 4363,
+    "error_at_least": 0.048295815546585026,
+    "witness": {
+     "Bi": 0.1,
+     "Fo": 2.08211276038006
+    },
+    "box": {
+     "Bi": [
+      0.001,
+      0.1
+     ],
+     "Fo": [
+      0.08,
+      10.0
+     ]
+    },
+    "log_scale": [
+     "Bi",
+     "Fo"
+    ],
+    "seconds": 3.1,
+    "attempts": [
+     {
+      "bound": 0.04832,
+      "proven": true
+     }
+    ],
+    "label": "spread, sphere, Bi 0.001-0.1, Fo 0.08-10.0",
+    "wall_seconds": 3.3
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "heat",
+  "title": "Lumped-capacitance rule Bi <= 0.1: temperature spread inside a sphere (Bi = h r0/k <= 0.1)",
+  "plain": "The lumped-capacitance method treats a cooling or heating body as having one temperature. Textbooks allow it when the Biot number is at most 0.1 and say that the temperatures inside the body then stay within 5 percent of each other.",
+  "prior_error_analysis": "K. Kaneko, C. Le Bris and A. T. Patera, 'Error estimators for the small-Biot lumped approximation for the conduction dunking problem' (arXiv:2406.12047, 2024) and 'Certified lumped approximations for the conduction dunking problem' (arXiv:2412.16357, 2024) give rigorous error bounds for the lumped model in general bodies (domain-average temperature, and the difference between domain and boundary averages) and note that the criterion based on V/A is deficient for some bodies; A. G. Ostrogorsky, J. Heat Transfer 131 (2009) 011303 compares lumped and low-Biot forms numerically. The long-time value 1 - phi(zeta_1) follows from the one-term solution printed in every textbook: ours is a proof of a known figure, with the proof that it is the supremum over all times",
+  "prior_error_analysis_urls": [
+   "https://arxiv.org/abs/2406.12047",
+   "https://arxiv.org/abs/2412.16357"
+  ],
+  "error_kind": "relative",
+  "box_bound": 0.04832,
+  "lemma_bounds": [
+   0.0009994002684743154,
+   0.04076895270138271,
+   0.048295815546585026
+  ],
+  "as_share_of_surface_value": {
+   "witness_lower_bound": 0.05074666722656305,
+   "proven_upper_bound": 0.05077336919973101
+  },
+  "long_time_limit": "1 - phi(zeta_1) at the largest Bi = 0.0482958 (the spread rises towards it as time goes on)",
+  "claim_text": "\"within 5 percent of each other\" (Cengel), applied with the radius-based Biot number h r0/k <= 0.1",
+  "range_text": "Bi = h r0/k <= 0.1; all times",
+  "spoiled_test": "test_ht_spread_two_sided_and_spoiled",
+  "notes": "The 5 percent is read on the spatial variation at one instant, as the wording says; the error of the lumped exponential as a predictor of temperature against time is a different quantity and is not covered here.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "'within 5 percent of each other' when the Biot number formed on the radius, h r0/k, is at most 0.1 (the conservative choice named by Incropera, sec. 5.2; not the V/As-based number of Cengel's sentence): the centre-to-surface difference as a share of the centre's excess temperature",
+    "quoted": "5%",
+    "origin": "original",
+    "detail": "As a share of the surface (smaller) value the same difference is between 5.0746% and 5.0774%: a remark only",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.05,
+    "unit": 0.01,
+    "W": 0.048295815546585026,
+    "B": 0.04832,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

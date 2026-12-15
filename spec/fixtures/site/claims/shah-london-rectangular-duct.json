@@ -1,7 +1,7 @@
 {
  "id": "shah-london-rectangular-duct",
  "kind": "proven error bound",
- "name": "Shah–London duct flow (fRe)",
+ "name": "Shah-London duct flow (fRe)",
  "url": "https://stoodfast.com/claims/shah-london-rectangular-duct.json",
  "page": "https://stoodfast.com/claims/shah-london-rectangular-duct.html",
  "formula": "fRe ~ 24 (1 - 1.3553 a + 1.9467 a^2 - 1.7012 a^3 + 0.9564 a^4 - 0.2537 a^5), a = short side/long side",
@@ -12,32 +12,35 @@
   "value": 0.0006337,
   "unit": "relative fraction",
   "percent_text": "<= 0.06337%",
-  "range": "aspect ratio 0–1",
+  "error_kind": "relative",
+  "range": "aspect ratio 0-1",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
  },
  "results": [
   {
-   "name": "Shah–London duct flow (fRe)",
-   "field": "fluids, microchannels",
-   "range": "aspect ratio 0–1",
+   "name": "Shah-London duct flow (fRe)",
+   "field": "Fluids",
+   "range": "aspect ratio 0-1",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.0006337,
     "unit": "relative fraction",
     "percent_text": "<= 0.06337%",
-    "range": "aspect ratio 0–1",
+    "error_kind": "relative",
+    "range": "aspect ratio 0-1",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
    },
-   "error_at_least": 0.0006333438173550406,
+   "error_at_least": 0.0006333438173550405,
+   "error_at_least_text": "0.06333%",
    "worst_point": {
     "a": 0.9235345590114592
    },
-   "claim_quoted": "0.05% (usually quoted); 0.1%",
-   "verdict": "0.05% is too optimistic; 0.1% holds."
+   "claim_quoted": "0.05% (the accuracy usually quoted); 0.1% for the friction factor (Davidson and Bullard)",
+   "verdict": "too optimistic (one claim or reading; another holds)"
   }
  ],
  "claims_quoted": [
@@ -58,22 +61,23 @@
  ],
  "verdicts": [
   {
-   "claim": "0.05% (usually quoted)",
+   "claim": "0.05% (the accuracy usually quoted; no checkable printed source was found for it) [later source]",
    "verdict": "claim too optimistic",
-   "why": "proven at least 0.06333% at a = 0.9235, and at most 0.06337% everywhere"
+   "why": "quoted 0.05%; proven between 0.063334% and 0.06337%: above the quoted figure by 26% of it at least, and not equal to it at the digits quoted"
   },
   {
-   "claim": "0.1% for the friction factor (Davidson and Bullard, seen second-hand)",
+   "claim": "accurate to 0.1% for the friction factor (Davidson and Bullard 2006, seen as a search snippet) [later source]",
    "verdict": "claim holds",
-   "why": "proven at most 0.06337% over 0 <= a <= 1"
+   "why": "quoted 0.1%; proven between 0.063334% and 0.06337%: the ceiling is at or below the quoted figure"
   }
  ],
- "verdict": "original wording not found; 0.05% too optimistic, 0.1% holds",
+ "verdict": "too optimistic (one claim or reading; another holds): quoted 0.05%; proven between 0.063334% and 0.06337%: above the quoted figure by 26% of it at least, and not equal to it at the digits quoted",
  "original_wording": "NOT FOUND: the 1978 book and the 1971 Stanford report could not be read.",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "rectangular-duct-poiseuille-flow",
@@ -88,7 +92,7 @@
   "proven_range": "a in [0, 1], including a = 0, by the box prover (the series enclosure holds on the closed range)",
   "proven_upper_bound": 0.0006337,
   "proven_upper_bound_pct": "0.06337%",
-  "witness_lower_bound": 0.0006333438173550406,
+  "witness_lower_bound": 0.0006333438173550405,
   "witness_lower_bound_pct": "0.06333%",
   "witness_point": {
    "a": 0.9235345590114592
@@ -110,7 +114,7 @@
     "bound": 0.0006337,
     "largest_enclosed_error": 0.000633693541305712,
     "boxes": 297,
-    "error_at_least": 0.0006333438173550406,
+    "error_at_least": 0.0006333438173550405,
     "witness": {
      "a": 0.9235345590114592
     },
@@ -132,10 +136,47 @@
     "wall_seconds": 0.2
    }
   ],
-  "batch": "2a"
+  "batch": "2a",
+  "title": "Shah-London duct flow (fRe)",
+  "area": "fluids",
+  "range_text": "aspect ratio 0-1",
+  "claim_text": "0.05% (the accuracy usually quoted); 0.1% for the friction factor (Davidson and Bullard)",
+  "error_kind": "relative",
+  "library_formula": "rectangular-duct-poiseuille-flow",
+  "judged": [
+   {
+    "claim": "0.05% (the accuracy usually quoted; no checkable printed source was found for it)",
+    "quoted": "0.05%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.0005,
+    "unit": 0.0001,
+    "W": 0.0006333438173550405,
+    "B": 0.0006337,
+    "label": "claim too optimistic"
+   },
+   {
+    "claim": "accurate to 0.1% for the friction factor (Davidson and Bullard 2006, seen as a search snippet)",
+    "quoted": "0.1%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.001,
+    "unit": 0.001,
+    "W": 0.0006333438173550405,
+    "B": 0.0006337,
+    "label": "claim holds"
+   }
+  ],
+  "category": "too optimistic (one claim or reading; another holds)"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic (one claim or reading; another holds)",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "2a"
 }

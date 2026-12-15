@@ -1,0 +1,156 @@
+{
+ "id": "as-4-4-47-arctan",
+ "kind": "proven error bound",
+ "name": "Arctangent on -1 <= x <= 1, odd polynomial of degree 9 (Abramowitz and Stegun 4.4.47)",
+ "url": "https://stoodfast.com/claims/as-4-4-47-arctan.json",
+ "page": "https://stoodfast.com/claims/as-4-4-47-arctan.html",
+ "formula": "arctan x ~ a1 x + a3 x^3 + a5 x^5 + a7 x^7 + a9 x^9; a1..a9 = 0.9998660, -0.3302995, 0.1801410, -0.0851330, 0.0208351",
+ "exact_reference": "arctan x (Arb)",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.4.47, p. 81, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 1.15e-05,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.0000115 (absolute error)",
+  "error_kind": "absolute",
+  "range": "-1 <= x <= 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Arctangent on -1 <= x <= 1, odd polynomial of degree 9 (Abramowitz and Stegun 4.4.47)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "-1 <= x <= 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 1.15e-05,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.0000115 (absolute error)",
+    "error_kind": "absolute",
+    "range": "-1 <= x <= 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 1.1491427194014056e-05,
+   "error_at_least_text": "0.000011491",
+   "worst_point": {
+    "x": -0.3961858618259429
+   },
+   "claim_quoted": "|eps| <= 1e-5 (A&S 4.4.47)",
+   "verdict": "too optimistic"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "arctan x = a1 x + a3 x^3 + a5 x^5 + a7 x^7 + a9 x^9 + eps(x), |eps(x)| <= 10^-5  [-1 <= x <= 1]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.4.47, p. 81 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_81.htm",
+   "claimed_error": 1e-05,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| <= 1e-5 (handbook 4.4.47)",
+   "verdict": "claim too optimistic",
+   "why": "quoted 1e-05; proven between 1.1491e-5 and 1.15e-5: above the quoted figure by 14% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. |eps| is at least 1.1491e-05 at the witness point, at least 14.9% above the printed 1e-5, and at most 1.15e-05 anywhere in the range"
+  }
+ ],
+ "verdict": "too optimistic: quoted 1e-05; proven between 1.1491e-5 and 1.15e-5: above the quoted figure by 14% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. |eps| is at least 1.1491e-05 at the witness point, at least 14.9% above the printed 1e-5, and at most 1.15e-05 anywhere in the range",
+ "original_wording": "FOUND: read on the scanned page 81 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_81.htm); in plain-text transcription: \"arctan x = a1 x + a3 x^3 + a5 x^5 + a7 x^7 + a9 x^9 + eps(x), |eps(x)| <= 10^-5  [-1 <= x <= 1]\". The handbook's own source (Hastings 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "-1 <= x <= 1",
+  "proven_range": "-1 <= x <= 1 by the box prover: the whole printed range, both ends included",
+  "proven_upper_bound": 1.15e-05,
+  "proven_upper_bound_text": "0.0000115",
+  "witness_lower_bound": 1.1491427194014056e-05,
+  "witness_lower_bound_text": "0.000011491",
+  "witness_point": {
+   "x": -0.3961858618259429
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 1.15e-05,
+    "largest_enclosed_error": 1.1499737582132338e-05,
+    "boxes": 1444,
+    "error_at_least": 1.1491427194014056e-05,
+    "witness": {
+     "x": -0.3961858618259429
+    },
+    "box": {
+     "x": [
+      -1,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 1.15e-05,
+      "proven": true
+     }
+    ],
+    "label": "4.4.47 whole range",
+    "wall_seconds": 0.1
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Arctangent on -1 <= x <= 1, odd polynomial of degree 9 (Abramowitz and Stegun 4.4.47)",
+  "plain": "A short formula for the arctangent on -1 <= x <= 1, widely copied into embedded, signal-processing and graphics code.",
+  "prior_error_analysis": "none found: the handbook's figure is copied widely without a derivation, and no published statement of the true largest error of the formula as printed was found.",
+  "error_kind": "absolute",
+  "box_bound": 1.15e-05,
+  "lemma_bounds": [],
+  "claim_text": "|eps| <= 1e-5 (A&S 4.4.47)",
+  "range_text": "-1 <= x <= 1",
+  "spoiled_test": "test_as_inverse_circular_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps).",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|eps| <= 1e-5 (handbook 4.4.47)",
+    "q": 1e-05,
+    "unit": 1e-05,
+    "W": 1.1491427194014056e-05,
+    "B": 1.15e-05,
+    "measured": false,
+    "detail": "|eps| is at least 1.1491e-05 at the witness point, at least 14.9% above the printed 1e-5, and at most 1.15e-05 anywhere in the range",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim too optimistic"
+   }
+  ],
+  "category": "too optimistic",
+  "label_before": "too optimistic"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

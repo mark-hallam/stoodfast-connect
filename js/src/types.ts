@@ -1,6 +1,6 @@
 /** Shapes shared by every part of the package. */
 
-export type Status = "proven" | "measured" | "exact" | "machine-checked" | "reported" | "unknown";
+export type Status = "proven" | "measured" | "exact" | "machine-checked" | "reported" | "proven-in-part" | "checked" | "unknown";
 
 export type ErrorCode =
   | "invalid_input" | "not_found" | "refused" | "unavailable" | "needs_mpmath" | "timeout" | "evaluation_failed";

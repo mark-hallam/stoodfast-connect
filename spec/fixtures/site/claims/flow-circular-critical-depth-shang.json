@@ -1,0 +1,171 @@
+{
+ "id": "flow-circular-critical-depth-shang",
+ "kind": "proven error bound",
+ "name": "Critical depth in a circular conduit: the formula of Shang, Xu, Zhang and Zhao (2019)",
+ "url": "https://stoodfast.com/claims/flow-circular-critical-depth-shang.json",
+ "page": "https://stoodfast.com/claims/flow-circular-critical-depth-shang.html",
+ "formula": "y_c/D = (1 + 3.83 eps^-2.1454 - 3.2 eps^-2.1)^-0.115, eps = alpha Q^2/(g D^5) (their Eq. 31)",
+ "exact_reference": "critical flow in a circular section of diameter D: alpha Q^2/g = A^3/T with A = D^2 (theta - sin theta)/8, T = D sin(theta/2), theta = 2 arccos(1 - 2 eta), eta = y_c/D; so eps = alpha Q^2/(g D^5) = (theta - sin theta)^3/(512 sin(theta/2)), an explicit increasing function of eta. The approximation of eta from eps is tested as approx(eps(eta)) against eta with eta as the input (theta - sin theta enclosed by its end values)",
+ "citation": "H. Shang, S. Xu, K. Zhang and L. Zhao, 'Explicit solution for critical depth in closed conduits flowing partly full', Water 11(10), 2124 (2019), doi:10.3390/w11102124",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.001824,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.1824%",
+  "error_kind": "relative",
+  "range": "0.005 <= y_c/D < 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Critical depth in a circular conduit: the formula of Shang, Xu, Zhang and Zhao (2019)",
+   "field": "Compressible flow, infiltration and open-channel hydraulics",
+   "range": "0.005 <= y_c/D < 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.001824,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.1824%",
+    "error_kind": "relative",
+    "range": "0.005 <= y_c/D < 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0018223762797826087,
+   "error_at_least_text": "0.18223%",
+   "worst_point": {
+    "eta": 0.02341925318727234
+   },
+   "claim_quoted": "maximum relative error less than 0.182% (Shang et al. 2019, original)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "The maximum relative errors of the formula for critical depths are less than 0.182% [circular section; Table 1: range of eta_c 0.005-1]",
+   "source": "Shang et al. 2019, abstract and Table 1 (original; open access, read)",
+   "url": "https://www.mdpi.com/2073-4441/11/10/2124",
+   "claimed_error": 0.00182,
+   "kind": "relative"
+  },
+  {
+   "wording": "The maximum relative error of the formula within the scope commonly used in engineering is only 0.179%.",
+   "source": "Shang et al. 2019, section 4.1.1 (original; read)",
+   "url": "https://www.mdpi.com/2073-4441/11/10/2124",
+   "claimed_error": 0.00179,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "maximum relative error less than 0.182% on 0.005 <= y_c/D <= 1 (abstract, Table 1)",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.182%; proven between 0.18223% and 0.1824%: above the quoted figure by 0.13% of it at least, and equal to it at the digits quoted. Proven between 0.18223% and 0.1824% at eta = 0.0234: above 0.182% as a strict inequality, 0.182% at the digits quoted"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 0.182%; proven between 0.18223% and 0.1824%: above the quoted figure by 0.13% of it at least, and equal to it at the digits quoted. Proven between 0.18223% and 0.1824% at eta = 0.0234: above 0.182% as a strict inequality, 0.182% at the digits quoted",
+ "original_wording": "FOUND (open-access paper read; the same coefficients are reprinted by Binh 2020, Eq. 11). The paper gives 0.182% in the abstract, Table 1 and conclusions, and 0.179% in section 4.1.1.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0.005 <= y_c/D <= 1 (Table 1)",
+  "proven_range": "eta in [0.005, 0.999999] by the box prover; 0.999999 <= eta < 1 by fl_circ_top_lemma",
+  "proven_upper_bound": 0.001824,
+  "proven_upper_bound_pct": "0.1824%",
+  "witness_lower_bound": 0.0018223762797826087,
+  "witness_lower_bound_pct": "0.18223%",
+  "witness_point": {
+   "eta": 0.02341925318727234
+  },
+  "lemmas": [
+   {
+    "range": "0.999999 <= eta < 1",
+    "bound": 4.622032021799056e-06,
+    "statement": "above the centre eps increases with depth, so eps >= eps(eta1); the formula then lies between two explicit numbers next to 1 while eta lies in [eta1, 1) (fl_circ_top_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.001824,
+    "largest_enclosed_error": 0.001823990900953205,
+    "boxes": 1836,
+    "error_at_least": 0.0018223762797826087,
+    "witness": {
+     "eta": 0.02341925318727234
+    },
+    "box": {
+     "eta": [
+      0.005,
+      0.999999
+     ]
+    },
+    "log_scale": [
+     "eta"
+    ],
+    "seconds": 0.2,
+    "attempts": [
+     {
+      "bound": 0.001824,
+      "proven": true
+     }
+    ],
+    "label": "Shang et al. 2019: eta in [0.005, 0.999999]",
+    "wall_seconds": 0.2
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "flow",
+  "title": "Critical depth in a circular conduit: the formula of Shang, Xu, Zhang and Zhao (2019)",
+  "plain": "A recent one-line formula for the critical depth in a partly full circular conduit, fitted by particle-swarm optimisation; proposed for tunnel and culvert design.",
+  "prior_error_analysis": "The authors' own error curve; Binh 2020, Fig. 3 (a later numerical comparison). A proof of a known figure.",
+  "error_kind": "relative",
+  "box_bound": 0.001824,
+  "lemma_bounds": [
+   4.622032021799056e-06
+  ],
+  "notes": "The 0.179% of section 4.1.1 is quoted without a range ('the scope commonly used in engineering'), so it is recorded and not judged.",
+  "claim_text": "maximum relative error less than 0.182% (Shang et al. 2019, original)",
+  "range_text": "0.005 <= y_c/D < 1",
+  "spoiled_test": "test_fl_circular_two_term_bounds_two_sided_and_spoiled_coefficient_refused",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "maximum relative error less than 0.182% on 0.005 <= y_c/D <= 1 (abstract, Table 1)",
+    "q": 0.00182,
+    "unit": 1e-05,
+    "W": 0.0018223762797826087,
+    "B": 0.001824,
+    "measured": false,
+    "detail": "Proven between 0.18223% and 0.1824% at eta = 0.0234: above 0.182% as a strict inequality, 0.182% at the digits quoted",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

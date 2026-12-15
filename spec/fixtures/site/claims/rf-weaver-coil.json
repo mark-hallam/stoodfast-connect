@@ -1,0 +1,213 @@
+{
+ "id": "rf-weaver-coil",
+ "kind": "proven error bound",
+ "name": "Weaver's continuous formula for the inductance of a single-layer coil (Weaver, 2010)",
+ "url": "https://stoodfast.com/claims/rf-weaver-coil.json",
+ "page": "https://stoodfast.com/claims/rf-weaver-coil.html",
+ "formula": "k_N ~ z [ln(1 + 1/z) + 1/(k0 + k1 (l/d) + k2 (l/d)^2)], z = (2/pi)(l/d); L = mu0 pi r^2 N^2 k_N/l; k0 = 1/(ln(8/pi) - 1/2), k1 = 3.437, k2 = 24/(3 pi^2 - 16), and the extra term -0.47/(0.755 + d/l)^1.44 added to the denominator k0 + k1 (l/d) + k2 (l/d)^2",
+ "exact_reference": "Nagaoka's coefficient k_N of a cylindrical current sheet (Lorenz 1879): L = mu0 pi r^2 N^2 k_N/l, k_N in closed form through the complete elliptic integrals K and E (Gauss 2F1 in Arb, each enclosed by its end values; nullius.published2a.nagaoka and nagaoka_short)",
+ "citation": "R. Weaver, 'Numerical methods for inductance calculation', part 3b (electronbunker.ca, 2010); printed with a verified macro in D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), g3ynh.info, section 8e, formula W82-7W",
+ "accuracy": {
+  "status": "proven",
+  "value": 2.05088e-05,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.0020509%",
+  "error_kind": "relative",
+  "range": "all coil shapes",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Weaver's continuous formula for the inductance of a single-layer coil (Weaver, 2010)",
+   "field": "Coils, elliptic-integral ratio, stripline, skin effect, loop inductance",
+   "range": "all coil shapes",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 2.05088e-05,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.0020509%",
+    "error_kind": "relative",
+    "range": "all coil shapes",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 2.0506710869384136e-05,
+   "error_at_least_text": "0.0020506%",
+   "worst_point": {
+    "y": 0.8045348971129545
+   },
+   "claim_quoted": "+/-20.5 ppM (Weaver; Knight)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "the following values are found to reduce the maximum error to +/-20.5 ppM ... +/-21 ppM is still, for all practical purposes, exact",
+   "source": "D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), g3ynh.info, section 8e (secondary, read)",
+   "url": "https://web.archive.org/web/20131026093552/https://web.archive.org/web/20131026093552/http://www.g3ynh.info/zdocs/magnetics/Solenoids.pdf",
+   "claimed_error": 2.05e-05,
+   "kind": "relative"
+  },
+  {
+   "wording": "giving a maximum error of 20.5 ppM",
+   "source": "R. Weaver, part 3b (original; the text was read, the formula there is an image)",
+   "url": "https://electronbunker.ca/eb/CalcMethods3b.html",
+   "claimed_error": 2.05e-05,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "a maximum error of 20.5 ppM (Weaver, for the analytic constants at full precision; also Knight's +/-20.5 ppM) [original]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 20.5 ppm; proven between 0.0020506% and 0.0020509%: above the quoted figure by 0.032% of it at least, and equal to it at the digits quoted"
+  },
+  {
+   "claim": "+/-21 ppM (Knight 2013, section 8e) [later source]",
+   "verdict": "claim holds",
+   "why": "quoted 21 ppm; proven between 0.0020506% and 0.0020509%: the ceiling is at or below the quoted figure"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 20.5 ppm; proven between 0.0020506% and 0.0020509%: above the quoted figure by 0.032% of it at least, and equal to it at the digits quoted",
+ "original_wording": "FOUND: the accuracy statement on Weaver's page; the formula and coefficients were taken from Knight 2013 section 8e (text and macro W82W), which uses the analytic k0 and k2",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "solenoid-inductance-nagaoka",
+  "title": "Inductance of a single-layer coil of finite length (Nagaoka coefficient)",
+  "page": "https://stoodfast.com/formulas/solenoid-inductance-nagaoka.html",
+  "json": "https://stoodfast.com/formulas/solenoid-inductance-nagaoka.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "all coil shapes (no restriction on l/d)",
+  "proven_range": "d/l in [0, 1] (the infinitely long coil d/l = 0 included: k_N and the formula are analytic there) and l/d in [1e-3, 1] by the box prover; 0 < l/d <= 1e-3 by the short-coil lemma",
+  "proven_upper_bound": 2.05088e-05,
+  "proven_upper_bound_pct": "0.0020509%",
+  "witness_lower_bound": 2.0506710869384136e-05,
+  "witness_lower_bound_pct": "0.0020506%",
+  "witness_point": {
+   "y": 0.8045348971129545
+  },
+  "lemmas": [
+   {
+    "range": "0 < l/d <= 1e-3",
+    "bound": 3.276154366370703e-06,
+    "statement": "for 0 < l/d <= delta: (pi/(2y)) k_N = L A(y) + C(y) + rem, L = ln(4/y), 0 <= rem <= p1 L, from the logarithmic expansions of K and E near k = 1 (DLMF 19.12.1) with geometric tail bounds (rf_ke_tails, rf_coil_short_parts); the formula has the same form L a(y) + c(y); the quotient is bounded as a Moebius function of L (rf_log_bound) (rf_w82_short_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 2.05088e-05,
+    "largest_enclosed_error": 2.0506845179896772e-05,
+    "boxes": 951,
+    "error_at_least": 2.007966738046848e-05,
+    "witness": {
+     "x": 0.48117764949798586
+    },
+    "box": {
+     "x": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.6,
+    "label": "rf-weaver-coil: d/l in [0, 1]",
+    "wall_seconds": 0.6
+   },
+   {
+    "proven": true,
+    "bound": 2.05088e-05,
+    "largest_enclosed_error": 2.0508797669360307e-05,
+    "boxes": 12379,
+    "error_at_least": 2.0506710869384136e-05,
+    "witness": {
+     "y": 0.8045348971129545
+    },
+    "box": {
+     "y": [
+      0.001,
+      1
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 18.1,
+    "attempts": [
+     {
+      "bound": 2.05088e-05,
+      "proven": true
+     }
+    ],
+    "label": "rf-weaver-coil: l/d in [1e-3, 1]",
+    "wall_seconds": 18.2
+   }
+  ],
+  "batch": "4",
+  "library_formula": "solenoid-inductance-nagaoka",
+  "area": "rf",
+  "title": "Weaver's continuous formula for the inductance of a single-layer coil (Weaver, 2010)",
+  "plain": "A single formula for the inductance of a single-layer coil of any length-to-diameter ratio, used in place of the elliptic-integral (Nagaoka) calculation in coil design.",
+  "prior_error_analysis": "Knight 2013, section 8e, error curve against an arithmetic-geometric-mean calculation; this result is a proof of a known figure",
+  "error_kind": "relative",
+  "box_bound": 2.05088e-05,
+  "lemma_bounds": [
+   3.276154366370703e-06
+  ],
+  "claim_text": "+/-20.5 ppM (Weaver; Knight)",
+  "range_text": "all coil shapes",
+  "spoiled_test": "test_rf_w82_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "a maximum error of 20.5 ppM (Weaver, for the analytic constants at full precision; also Knight's +/-20.5 ppM)",
+    "quoted": "20.5 ppm",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "q": 2.05e-05,
+    "unit": 1e-07,
+    "W": 2.0506710869384136e-05,
+    "B": 2.05088e-05,
+    "label": "holds only to rounding"
+   },
+   {
+    "claim": "+/-21 ppM (Knight 2013, section 8e)",
+    "quoted": "21 ppm",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 2.1e-05,
+    "unit": 1e-06,
+    "W": 2.0506710869384136e-05,
+    "B": 2.05088e-05,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

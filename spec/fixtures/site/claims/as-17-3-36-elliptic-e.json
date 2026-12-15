@@ -1,0 +1,192 @@
+{
+ "id": "as-17-3-36-elliptic-e",
+ "kind": "proven error bound",
+ "name": "Complete elliptic integral of the second kind E(m), polynomials of degree 4 in m1 = 1 - m with a logarithm (Abramowitz and Stegun 17.3.36)",
+ "url": "https://stoodfast.com/claims/as-17-3-36-elliptic-e.json",
+ "page": "https://stoodfast.com/claims/as-17-3-36-elliptic-e.html",
+ "formula": "E(m) ~ [a0 + a1 m1 + ... + a4 m1^4] + [b0 + b1 m1 + ... + b4 m1^4] ln(1/m1), m1 = 1 - m; a0..a4 = 1, 0.44325141463, 0.06260601220, 0.04757383546, 0.01736506451; b0..b4 = 0, 0.24998368310, 0.09200180037, 0.04069697526, 0.00526449639",
+ "exact_reference": "E(m): for m1 <= 0.5 its expansion about m = 1 (DLMF 19.12.1 - 19.12.3), 49 terms and a proven remainder, subtracted from the formula coefficient by coefficient; for m1 >= 0.5 the Gauss hypergeometric function (Arb; nullius.published2a)",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 17.3.36, p. 592, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 1.572e-08,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 1.572e-8 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 <= m < 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Complete elliptic integral of the second kind E(m), polynomials of degree 4 in m1 = 1 - m with a logarithm (Abramowitz and Stegun 17.3.36)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 <= m < 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 1.572e-08,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 1.572e-8 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= m < 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 1.5709334803881353e-08,
+   "error_at_least_text": "1.5709e-8",
+   "worst_point": {
+    "m1": 0.18991378349708563
+   },
+   "claim_quoted": "|eps| < 2e-8 (A&S 17.3.36)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "E(m) = [a0 + a1 m1 + ... + a4 m1^4] + [b0 + b1 m1 + ... + b4 m1^4] ln(1/m1) + eps(m), |eps(m)| < 2 x 10^-8  [Polynomial Approximations (0 <= m < 1)]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 17.3.36, p. 592 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_592.htm",
+   "claimed_error": 2e-08,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| < 2e-8 (handbook 17.3.36)",
+   "verdict": "claim holds",
+   "why": "quoted 2e-08; proven between 1.5709e-8 and 1.572e-8: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 1.5709e-08 and 1.572e-08, that is 78.6% of the printed figure at most"
+  }
+ ],
+ "verdict": "holds: quoted 2e-08; proven between 1.5709e-8 and 1.572e-8: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 1.5709e-08 and 1.572e-08, that is 78.6% of the printed figure at most",
+ "original_wording": "FOUND: read on the scanned page 592 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_592.htm); in plain-text transcription: \"E(m) = [a0 + a1 m1 + ... + a4 m1^4] + [b0 + b1 m1 + ... + b4 m1^4] ln(1/m1) + eps(m), |eps(m)| < 2 x 10^-8  [Polynomial Approximations (0 <= m < 1)]\". The handbook's own source (Hastings 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 <= m < 1 (m1 = 1 - m in (0, 1])",
+  "proven_range": "m1 in [1e-9, 0.5] and [0.5, 1] by the box prover; 0 < m1 <= 1e-9 (m up to 1, where K has its logarithmic singularity) by the lemma: the whole printed range",
+  "proven_upper_bound": 1.572e-08,
+  "proven_upper_bound_text": "1.572e-8",
+  "witness_lower_bound": 1.5709334803881353e-08,
+  "witness_lower_bound_text": "1.5709e-8",
+  "witness_point": {
+   "m1": 0.18991378349708563
+  },
+  "lemmas": [
+   {
+    "range": "0 < m1 <= 1e-09 (m >= 1 - 1e-09)",
+    "bound": 4.4237356841878707e-13,
+    "statement": "for 0 < m1 <= 1e-9: the coefficient of ln(1/m1) at m1 = 0 is exact, so |exact - approx| <= sum_j |P_j - A_j| m1^j + ln(1/m1) sum_(j>=1) |S_j - B_j| m1^j + remainder, every term largest at m1 = 1e-9 (as_ellip_small_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 1.572e-08,
+    "largest_enclosed_error": 1.5719956527054946e-08,
+    "boxes": 5156,
+    "error_at_least": 1.5709334803881353e-08,
+    "witness": {
+     "m1": 0.18991378349708563
+    },
+    "box": {
+     "m1": [
+      1e-09,
+      0.5
+     ]
+    },
+    "log_scale": [
+     "m1"
+    ],
+    "seconds": 1.7,
+    "attempts": [
+     {
+      "bound": 1.572e-08,
+      "proven": true
+     }
+    ],
+    "label": "17.3.36 m1 in [1e-9, 0.5] (series about m = 1)",
+    "wall_seconds": 1.7
+   },
+   {
+    "proven": true,
+    "bound": 1.571e-08,
+    "largest_enclosed_error": 1.5709995961265185e-08,
+    "boxes": 18368,
+    "error_at_least": 1.5699877581741552e-08,
+    "witness": {
+     "m1": 0.5834816873073578
+    },
+    "box": {
+     "m1": [
+      0.5,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 5.0,
+    "attempts": [
+     {
+      "bound": 1.571e-08,
+      "proven": true
+     }
+    ],
+    "label": "17.3.36 m1 in [0.5, 1] (hypergeometric)",
+    "wall_seconds": 5.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Complete elliptic integral of the second kind E(m), polynomials of degree 4 in m1 = 1 - m with a logarithm (Abramowitz and Stegun 17.3.36)",
+  "plain": "A quick formula for the complete elliptic integral E(m), which appears in pendulum periods, coil inductance, magnetic fields of loops and ellipse perimeters; used where no library routine is at hand.",
+  "prior_error_analysis": "none found: the handbook's figure is copied widely without a derivation. Ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 1.572e-08,
+  "lemma_bounds": [
+   4.4237356841878707e-13
+  ],
+  "claim_text": "|eps| < 2e-8 (A&S 17.3.36)",
+  "range_text": "0 <= m < 1",
+  "spoiled_test": "test_as_elliptic_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(m). Witness m1 = 0.189914, that is m = 0.810086.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|eps| < 2e-8 (handbook 17.3.36)",
+    "q": 2e-08,
+    "unit": 1e-08,
+    "W": 1.5709334803881353e-08,
+    "B": 1.572e-08,
+    "measured": false,
+    "detail": "The largest |eps| over the whole range lies between 1.5709e-08 and 1.572e-08, that is 78.6% of the printed figure at most",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

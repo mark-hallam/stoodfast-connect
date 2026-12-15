@@ -1,0 +1,189 @@
+{
+ "id": "flow-circular-critical-depth-vatankhah",
+ "kind": "proven error bound",
+ "name": "Critical depth in a circular section: Vatankhah's power-law formula (as reprinted 2019/2020)",
+ "url": "https://stoodfast.com/claims/flow-circular-critical-depth-vatankhah.json",
+ "page": "https://stoodfast.com/claims/flow-circular-critical-depth-vatankhah.html",
+ "formula": "y_c/D = 0.9584 eps^0.25 (1 + 0.0106 eps^0.26 - 0.0132 eps^1.863)^10.022, eps = alpha Q^2/(g D^5) (as printed by Binh 2020, Eq. 9)",
+ "exact_reference": "critical flow in a circular section of diameter D: alpha Q^2/g = A^3/T with A = D^2 (theta - sin theta)/8, T = D sin(theta/2), theta = 2 arccos(1 - 2 eta), eta = y_c/D; so eps = alpha Q^2/(g D^5) = (theta - sin theta)^3/(512 sin(theta/2)), an explicit increasing function of eta. The approximation of eta from eps is tested as approx(eps(eta)) against eta with eta as the input (theta - sin theta enclosed by its end values)",
+ "citation": "credited to A. R. Vatankhah: 'proposed by Vatankhah in 2010' (Binh 2020; cf. A. R. Vatankhah and M. Bijankhan, 'Choke-free flow in circular and ovoidal channels', Proc. ICE Water Management 163, 207-215 (2010)); Shang et al. 2019 credit A. R. Vatankhah, Flow Meas. Instrum. 28, 16-21 (2012)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.00249,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.249%",
+  "error_kind": "relative",
+  "range": "0 < y_c/D <= 0.92",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Critical depth in a circular section: Vatankhah's power-law formula (as reprinted 2019/2020)",
+   "field": "Compressible flow, infiltration and open-channel hydraulics",
+   "range": "0 < y_c/D <= 0.92",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.00249,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.249%",
+    "error_kind": "relative",
+    "range": "0 < y_c/D <= 0.92",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0024899818144519495,
+   "error_at_least_text": "0.24899%",
+   "worst_point": {
+    "eta": 0.92
+   },
+   "claim_quoted": "maximum relative error 0.249% (Shang et al. 2019, Table 2; secondary)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "application range [0, 0.92]; maximum relative error 0.249% (row of Table 2)",
+   "source": "Shang et al. 2019, Table 2 (secondary; open access, read)",
+   "url": "https://www.mdpi.com/2073-4441/11/10/2124",
+   "claimed_error": 0.00249,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "maximum relative error 0.249% on 0 <= y_c/D <= 0.92 (Shang et al. 2019, Table 2)",
+   "verdict": "claim holds",
+   "why": "quoted 0.249%; proven between 0.24899% and 0.249%: the ceiling is at or below the quoted figure. Proven between 0.248998% and 0.249%, largest at the upper end eta = 0.92 (the figure is the error at that end; at eta = 0.95 the error is proven to be at least 1.622%)"
+  }
+ ],
+ "verdict": "holds: quoted 0.249%; proven between 0.24899% and 0.249%: the ceiling is at or below the quoted figure. Proven between 0.248998% and 0.249%, largest at the upper end eta = 0.92 (the figure is the error at that end; at eta = 0.95 the error is proven to be at least 1.622%)",
+ "original_wording": "NOT FOUND: the original paper was not read (the two secondary sources credit different papers); the formula is as printed by Binh 2020 (Eq. 9) and the figure and range are those of Shang et al. 2019, Table 2. No original author is said to be wrong.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 <= y_c/D <= 0.92 (Shang et al., Table 2; Binh 2020: h_c/D <= 0.92)",
+  "proven_range": "eta in [1e-7, 0.92] by the box prover; 0 < eta <= 1e-7 by fl_circ_shallow_lemma",
+  "proven_upper_bound": 0.00249,
+  "proven_upper_bound_pct": "0.249%",
+  "witness_lower_bound": 0.0024899818144519495,
+  "witness_lower_bound_pct": "0.24899%",
+  "witness_point": {
+   "eta": 0.92
+  },
+  "lemmas": [
+   {
+    "range": "0 < eta <= 1e-7",
+    "bound": 1.5352304259352178e-05,
+    "statement": "alternating-series bounds of theta - sin theta, sin(theta/2) and sin(theta/4) give (32/27)(1 - theta0^2/20)^3 <= eps/eta^4 <= (32/27)/[(1 - theta0^2/24)(1 - theta0^2/96)^8]; the formula's leading term 0.9584 eps^(1/4) then stays within 1.6e-5 of eta (0.9584 against the exact (27/32)^(1/4) = 0.958414...) (fl_circ_shallow_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.002492,
+    "largest_enclosed_error": 0.0024908006768809866,
+    "boxes": 1048,
+    "error_at_least": 0.0024899818144519495,
+    "witness": {
+     "eta": 0.92
+    },
+    "box": {
+     "eta": [
+      1e-07,
+      0.92
+     ]
+    },
+    "log_scale": [
+     "eta"
+    ],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.002492,
+      "proven": true
+     }
+    ],
+    "label": "Vatankhah form: eta in [1e-7, 0.92]",
+    "wall_seconds": 0.1
+   },
+   {
+    "proven": true,
+    "bound": 0.00249,
+    "largest_enclosed_error": 0.002489994614766611,
+    "boxes": 1051,
+    "error_at_least": 0.0024886981993755713,
+    "witness": {
+     "eta": 0.9199929657552135
+    },
+    "box": {
+     "eta": [
+      1e-07,
+      0.92
+     ]
+    },
+    "log_scale": [
+     "eta"
+    ],
+    "seconds": 0.1,
+    "label": "Vatankhah form: at the quoted 0.249%"
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "flow",
+  "title": "Critical depth in a circular section: Vatankhah's power-law formula (as reprinted 2019/2020)",
+  "plain": "An explicit critical-depth formula for circular pipes that keeps the exact shallow-flow behaviour (depth proportional to the fourth root of the discharge parameter).",
+  "prior_error_analysis": "Numerical comparisons: H. Shang, S. Xu, K. Zhang and L. Zhao, 'Explicit solution for critical depth in closed conduits flowing partly full', Water 11(10), 2124 (2019), Table 2 (maximum relative errors 1.464% and 0.249% for two earlier formulas), and Hoang Nam Binh, 'An approximate formula to calculate the critical depth in circular culvert', Transport and Communications Science Journal 71(7), 840-852 (2020), Figs. 2-3 and Table 3. A proof of a known figure.",
+  "error_kind": "relative",
+  "box_bound": 0.00249,
+  "lemma_bounds": [
+   1.5352304259352178e-05
+  ],
+  "results": {
+   "at eta = 0.95 (above the stated range)": {
+    "witness_lower_bound": 0.016222916357906104
+   }
+  },
+  "claim_text": "maximum relative error 0.249% (Shang et al. 2019, Table 2; secondary)",
+  "range_text": "0 < y_c/D <= 0.92",
+  "spoiled_test": "test_fl_circular_vatankhah_bound_two_sided_and_spoiled_coefficient_refused",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "maximum relative error 0.249% on 0 <= y_c/D <= 0.92 (Shang et al. 2019, Table 2)",
+    "q": 0.00249,
+    "unit": 1e-05,
+    "W": 0.0024899818144519495,
+    "B": 0.00249,
+    "measured": false,
+    "detail": "Proven between 0.248998% and 0.249%, largest at the upper end eta = 0.92 (the figure is the error at that end; at eta = 0.95 the error is proven to be at least 1.622%)",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

@@ -1,7 +1,7 @@
 {
  "id": "cooper-jacob",
  "kind": "proven error bound",
- "name": "Cooper–Jacob well test",
+ "name": "Cooper-Jacob well test",
  "url": "https://stoodfast.com/claims/cooper-jacob.json",
  "page": "https://stoodfast.com/claims/cooper-jacob.html",
  "formula": "W(u) ~ -0.5772 - ln u (the drawdown s = Q W(u)/(4 pi T) with this W)",
@@ -9,56 +9,38 @@
  "citation": "H. H. Cooper and C. E. Jacob, 'A generalized graphical method for evaluating formation constants and summarizing well-field history', Trans. AGU 27(4), 526-534 (1946), doi:10.1029/TR027i004p00526",
  "accuracy": {
   "status": "proven",
-  "value": 0.02002,
+  "value": 0.05354,
   "unit": "relative fraction",
-  "percent_text": "<= 2.002%",
-  "range": "u ≤ 0.05",
+  "percent_text": "<= 5.354%",
+  "error_kind": "relative",
+  "range": "0 < u <= 0.1",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
  },
  "results": [
   {
-   "name": "Cooper–Jacob well test",
-   "field": "groundwater",
-   "range": "u ≤ 0.05",
-   "proven_worst_error": {
-    "status": "proven",
-    "value": 0.02002,
-    "unit": "relative fraction",
-    "percent_text": "<= 2.002%",
-    "range": "u ≤ 0.05",
-    "bound_kind": "upper bound",
-    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
-   },
-   "error_at_least": 0.020003340974445373,
-   "worst_point": {
-    "u": 0.05
-   },
-   "claim_quoted": "under 2%",
-   "verdict": "Holds only to rounding."
-  },
-  {
-   "name": "Cooper–Jacob well test",
-   "field": "groundwater",
-   "range": "u ≤ 0.1",
+   "name": "Cooper-Jacob well test",
+   "field": "Groundwater",
+   "range": "0 < u <= 0.1",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.05354,
     "unit": "relative fraction",
     "percent_text": "<= 5.354%",
-    "range": "u ≤ 0.1",
+    "error_kind": "relative",
+    "range": "0 < u <= 0.1",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
    },
-   "error_at_least": 0.05350682071780897,
+   "error_at_least": 0.05350682071780896,
+   "error_at_least_text": "5.35%",
    "worst_point": {
     "u": 0.1
    },
-   "claim_quoted": "under 5%",
-   "verdict": "Too optimistic."
+   "claim_quoted": "error less than 2% for u < 0.05 and less than 5% for u < 0.10 (Kruseman and de Ridder)",
+   "verdict": "holds only to rounding"
   }
  ],
  "claims_quoted": [
@@ -97,27 +79,28 @@
  ],
  "verdicts": [
   {
-   "claim": "u < 0.05: error less than 2% (Kruseman and de Ridder)",
-   "verdict": "claim holds only to rounding",
-   "why": "the error approaches 2% as u nears 0.05 (proven between 2% and 2.002%): above 2% by a few thousandths of a percentage point"
+   "claim": "error less than 2% for u < 0.05 (Kruseman and de Ridder 1994) [later source]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 2%; proven between 2.0003% and 2.002%: above the quoted figure by 0.016% of it at least, and equal to it at the digits quoted. Largest at u = 0.05, the end of the range"
   },
   {
-   "claim": "u < 0.10: error less than 5% (Kruseman and de Ridder)",
-   "verdict": "claim too optimistic",
-   "why": "proven at least 5.351% at u = 0.1 (the error exceeds 5% from about u = 0.095; measured, not proven)"
+   "claim": "error less than 5% for u < 0.10 (Kruseman and de Ridder 1994) [later source]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 5%; proven between 5.3506% and 5.354%: above the quoted figure by 7% of it at least, and equal to it at the digits quoted. Largest at u = 0.1, the end of the range"
   },
   {
-   "claim": "thresholds u < 0.01 / 0.02 / 0.05 with no error stated (Lohman, Lang, USGS 95-4012, Kruseman and de Ridder)",
-   "verdict": "no error claimed: proven errors supplied",
-   "why": "u <= 0.01: 0.2466% to 0.2468%, u <= 0.02: 0.5927% to 0.5931%, u <= 0.05: 2% to 2.002%, u <= 0.1: 5.351% to 5.354%"
+   "claim": "thresholds u < 0.01, 0.02 and 0.05 with no error stated (Lohman; Lang; USGS 95-4012; Kruseman and de Ridder) [later source]",
+   "verdict": "proven error supplied",
+   "why": "For u <= 0.01: 0.24664% to 0.2468%; u <= 0.02: 0.59274% to 0.5931%; u <= 0.05: 2.0003% to 2.002%; u <= 0.1: 5.3506% to 5.354%"
   }
  ],
- "verdict": "original wording not found",
+ "verdict": "holds only to rounding: quoted 2%; proven between 2.0003% and 2.002%: above the quoted figure by 0.016% of it at least, and equal to it at the digits quoted. Largest at u = 0.05, the end of the range",
  "original_wording": "NOT FOUND: the 1946 paper's threshold and any error figure could not be read (paywalled; the USGS record has the abstract only, which states no threshold).",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "theis-well-drawdown",
@@ -141,7 +124,7 @@
     },
     "with_exact_euler_constant": {
      "bound": 0.002472,
-     "error_at_least": 0.0024703391335782923,
+     "error_at_least": 0.002470339133578292,
      "witness": {
       "u": 0.01
      }
@@ -151,7 +134,7 @@
     "u_max": 0.02,
     "proven_upper_bound": 0.005931,
     "proven_upper_bound_pct": "0.5931%",
-    "witness_lower_bound": 0.005927424731445735,
+    "witness_lower_bound": 0.005927424731445734,
     "witness_lower_bound_pct": "0.5927%",
     "witness_point": {
      "u": 0.02
@@ -185,14 +168,14 @@
     "u_max": 0.1,
     "proven_upper_bound": 0.05354,
     "proven_upper_bound_pct": "5.354%",
-    "witness_lower_bound": 0.05350682071780897,
+    "witness_lower_bound": 0.05350682071780896,
     "witness_lower_bound_pct": "5.35%",
     "witness_point": {
      "u": 0.1
     },
     "with_exact_euler_constant": {
      "bound": 0.05355,
-     "error_at_least": 0.05351541400084774,
+     "error_at_least": 0.053515414000847736,
      "witness": {
       "u": 0.1
      }
@@ -206,10 +189,65 @@
     "statement": "error = -Ein(u)/E1(u), 0 <= Ein(u) <= u, E1 decreasing: at most delta/E1(delta) (nullius.published.cooper_jacob_tail); the box prover covers the rest"
    }
   ],
-  "monotone_note": "Every proven bound sits just above the value at the range's upper end, and every witness is that end: the error grows with u."
+  "monotone_note": "Every proven bound sits just above the value at the range's upper end, and every witness is that end: the error grows with u.",
+  "title": "Cooper-Jacob well test",
+  "area": "groundwater",
+  "range_text": "0 < u <= 0.1",
+  "claim_text": "error less than 2% for u < 0.05 and less than 5% for u < 0.10 (Kruseman and de Ridder)",
+  "error_kind": "relative",
+  "library_formula": "theis-well-drawdown",
+  "witness_lower_bound": 0.05350682071780896,
+  "proven_upper_bound": 0.05354,
+  "witness_point": {
+   "u": 0.1
+  },
+  "headline_result": "table/3",
+  "witness_lower_bound_pct": "5.35%",
+  "proven_upper_bound_pct": "5.354%",
+  "judged": [
+   {
+    "claim": "error less than 2% for u < 0.05 (Kruseman and de Ridder 1994)",
+    "quoted": "2%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Largest at u = 0.05, the end of the range",
+    "q": 0.02,
+    "unit": 0.01,
+    "W": 0.020003340974445373,
+    "B": 0.02002,
+    "label": "holds only to rounding"
+   },
+   {
+    "claim": "error less than 5% for u < 0.10 (Kruseman and de Ridder 1994)",
+    "quoted": "5%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Largest at u = 0.1, the end of the range",
+    "q": 0.05,
+    "unit": 0.01,
+    "W": 0.05350682071780896,
+    "B": 0.05354,
+    "label": "holds only to rounding"
+   },
+   {
+    "claim": "thresholds u < 0.01, 0.02 and 0.05 with no error stated (Lohman; Lang; USGS 95-4012; Kruseman and de Ridder)",
+    "quoted": null,
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "For u <= 0.01: 0.24664% to 0.2468%; u <= 0.02: 0.59274% to 0.5931%; u <= 0.05: 2.0003% to 2.002%; u <= 0.1: 5.3506% to 5.354%",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "holds only to rounding"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative"
 }

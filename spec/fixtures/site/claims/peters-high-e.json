@@ -1,7 +1,7 @@
 {
  "id": "peters-high-e",
  "kind": "proven error bound",
- "name": "T/T_circ = (768/425)(1 - e0^2)^(7/2) (Peters 1964, after Eq. 5.14; Mandel Eq. 4)",
+ "name": "Peters merger time, high-eccentricity form",
  "url": "https://stoodfast.com/claims/peters-high-e.json",
  "page": "https://stoodfast.com/claims/peters-high-e.html",
  "formula": "T/T_circ = (768/425)(1 - e0^2)^(7/2) (Peters 1964, after Eq. 5.14; Mandel Eq. 4)",
@@ -12,32 +12,36 @@
   "value": 0.0206,
   "unit": "relative fraction",
   "percent_text": "<= 2.06%",
-  "range": "e0 in [0.9999, 1 - 1e-12] by the box prover, [1 - 1e-12, 1) by a lemma",
+  "error_kind": "relative",
+  "range": "0.9999 <= e0 < 1",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
  },
  "results": [
   {
-   "name": "T/T_circ = (768/425)(1 - e0^2)^(7/2) (Peters 1964, after Eq. 5.14; Mandel Eq. 4)",
-   "range": "e0 in [0.9999, 1 - 1e-12] by the box prover, [1 - 1e-12, 1) by a lemma",
+   "name": "Peters merger time, high-eccentricity form",
+   "field": "Gravitational waves",
+   "range": "0.9999 <= e0 < 1",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.0206,
     "unit": "relative fraction",
     "percent_text": "<= 2.06%",
-    "range": "e0 in [0.9999, 1 - 1e-12] by the box prover, [1 - 1e-12, 1) by a lemma",
+    "error_kind": "relative",
+    "range": "0.9999 <= e0 < 1",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
    "error_at_least": 0.020584969452127136,
+   "error_at_least_text": "2.058%",
    "worst_point": {
     "e0": 0.9999,
     "1-e0": 0.0001
    },
-   "claim_quoted": "high-eccentricity cutoff 0.9999 'to keep relative error below approximately 2%'",
-   "verdict": "holds only to rounding ('approximately 2%')"
+   "claim_quoted": "relative error below approximately 2% (LEGWORK documentation)",
+   "verdict": "holds only to rounding"
   }
  ],
  "claims_quoted": [
@@ -49,17 +53,18 @@
  ],
  "verdicts": [
   {
-   "claim": "relative error below approximately 2% for e0 >= 0.9999",
+   "claim": "the cutoff 0.9999 'to keep relative error below approximately 2%' (LEGWORK documentation) [original]",
    "verdict": "holds only to rounding",
-   "why": "proven between 2.058% and 2.06% (largest at e0 = 0.9999)"
+   "why": "quoted 2%; proven between 2.0584% and 2.06%: above the quoted figure by 2.9% of it at least, and equal to it at the digits quoted. Largest at e0 = 0.9999"
   }
  ],
- "verdict": "holds only to rounding ('approximately 2%')",
+ "verdict": "holds only to rounding: quoted 2%; proven between 2.0584% and 2.06%: above the quoted figure by 2.9% of it at least, and equal to it at the digits quoted. Largest at e0 = 0.9999",
  "original_wording": "Peters 1964 could not be read (paywalled); the formula is as Mandel 2021 prints it.",
  "proof": {
-  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "peters-eccentric-inspiral-time",
@@ -126,10 +131,36 @@
     "wall_seconds": 56.7
    }
   ],
-  "batch": "3"
+  "batch": "3",
+  "title": "Peters merger time, high-eccentricity form",
+  "area": "gravitational-waves",
+  "range_text": "0.9999 <= e0 < 1",
+  "claim_text": "relative error below approximately 2% (LEGWORK documentation)",
+  "error_kind": "relative",
+  "library_formula": "peters-eccentric-inspiral-time",
+  "judged": [
+   {
+    "claim": "the cutoff 0.9999 'to keep relative error below approximately 2%' (LEGWORK documentation)",
+    "quoted": "2%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Largest at e0 = 0.9999",
+    "q": 0.02,
+    "unit": 0.01,
+    "W": 0.020584969452127136,
+    "B": 0.0206,
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "3"
 }

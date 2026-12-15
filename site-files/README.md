@@ -52,10 +52,20 @@ These files are generated or copied by this repository's scripts; do not edit th
 | `icons/*` | copies of `listings/icons/*` |
 | `privacy/index.html` | written by hand from `listings/privacy.md`: change both together |
 
-## One thing to fix on the site itself
+## Checking the site's files against the contract
 
-`formulas/seebeck-mass.json` (and so `formulas/all.json`) contains `"largest_error": Infinity`. `Infinity` is not
-valid JSON: Python reads it, but JavaScript's `JSON.parse`, browsers and most other parsers reject the whole file.
-The clients in this repository work around it (they read the bare tokens `Infinity` and `NaN` as null), but any
-other consumer of that file fails. Write `null` (and say why in a text field) instead, and have the build refuse
-non-finite numbers (`json.dumps(..., allow_nan=False)`).
+`openapi.json` is the contract for every JSON file the clients read: the formula records, the catalogue, the small
+index files, the claims index with its parts, the audit word index and every audit. One script checks real files
+against it, and what a schema cannot say (a split file's parts hold what the file says, every audit the index names
+exists and agrees with its entry, an absolute error is never written as a percent, the manifest's hashes match):
+
+```text
+python scripts/check_contract.py "$SITE"                     # the build's output folder, before publishing
+python scripts/check_contract.py https://stoodfast.com       # the live site
+```
+
+It needs only the Python standard library (3.9 or later) and exits 1 on any mismatch, naming the file and the field.
+To run it from the site's own build, copy `scripts/check_contract.py` and `openapi.json` beside each other there
+(or pass `--openapi <file>`). When the site changes the shape of a file on purpose, change
+`openapi/build_openapi.py` here first, so the contract, the clients and the check move together. All 1,413 formula
+records, the 142 audits and every index file of the 14 December 2026 release pass.

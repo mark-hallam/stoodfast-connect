@@ -43,6 +43,15 @@ export function tokens(text: string, keepStop = false): string[] {
   return found.filter((t) => keepStop || !STOP.has(t)).map(stem);
 }
 
+/**
+ * The words of a query as the site's audit word index (claims/words.json) writes them: lower case,
+ * accents removed, a number with dots kept whole (26.2.16). Words of one character and the commonest
+ * function words are dropped.
+ */
+export function claimWords(text: string): string[] {
+  return (fold(text).match(/[a-z0-9]+(?:\.[0-9]+)+|[a-z0-9]+/g) ?? []).filter((w) => w.length > 1 && !STOP.has(w));
+}
+
 /** 'r_{H}', 'r_H' and ' r_H ' compare equal; case is kept (R and r differ). */
 export function symbolKey(symbol: string): string {
   return String(symbol).replace(/[\s{}\\$]/g, "");
@@ -87,6 +96,10 @@ export interface SearchResult {
   ids: string[];
   scores: Record<string, number>;
   coverage: Record<string, number>;
+  /** When nothing matches every word: the best formulas that match at least half of them. Never results. */
+  near: { id: string; coverage: number; matched: string[]; missing: string[] }[];
+  /** Query words that no formula carries. */
+  unmatched: string[];
 }
 
 export class SearchIndex {
@@ -181,14 +194,18 @@ export class SearchIndex {
     const qTokens = [...new Set(tokens(query))];
     const scores = new Map<string, number>();
     const matched = new Map<string, Set<string>>();
+    const whole = new Map<string, Set<string>>();         // words matched as whole words: only these make a result
+    const named = new Set<string>();                      // the whole query is the id, the title, a name or a symbol
     const coverage = new Map<string, number>();
     const fieldScore = (perField: Record<string, number>) =>
       Object.entries(perField).reduce((sum, [f, tf]) => sum + WEIGHTS[f] * tf / (tf + 1.0), 0);
-    const mark = (id: string, ...ts: string[]) => {
-      let set = matched.get(id);
-      if (!set) matched.set(id, (set = new Set()));
+    const markIn = (map: Map<string, Set<string>>, id: string, ts: string[]) => {
+      let set = map.get(id);
+      if (!set) map.set(id, (set = new Set()));
       for (const t of ts) set.add(t);
     };
+    const mark = (id: string, ...ts: string[]) => markIn(matched, id, ts);
+    const markWhole = (id: string, ...ts: string[]) => { markIn(matched, id, ts); markIn(whole, id, ts); };
     let ranked: string[];
     if (qTokens.length) {
       for (const t of qTokens) {
@@ -197,7 +214,7 @@ export class SearchIndex {
         for (const [id, perField] of this.postings.get(t) ?? []) {
           if (!allowed.has(id)) continue;
           scores.set(id, (scores.get(id) ?? 0) + weight * fieldScore(perField));
-          mark(id, t);
+          markWhole(id, t);
           seen.add(id);
         }
         for (const pt of this.prefixTokens(t)) {
@@ -216,7 +233,7 @@ export class SearchIndex {
         for (const [id, perField] of this.postings.get(joined) ?? []) {
           if (!allowed.has(id)) continue;
           scores.set(id, (scores.get(id) ?? 0) + weight * fieldScore(perField));
-          mark(id, a, b);
+          markWhole(id, a, b);
         }
       }
       for (const [id, s] of scores) {
@@ -231,28 +248,43 @@ export class SearchIndex {
       for (const id of candidates) {
         let bonus = 0;
         const d = this.docs.get(id)!;
-        if (id === qSlug || id === query.trim()) bonus += 100;
+        if (id === qSlug || id === query.trim()) { bonus += 100; named.add(id); }
         const title = this.titleNorm.get(id)!;
-        if (qNorm && title === qNorm) bonus += 50;
+        if (qNorm && title === qNorm) { bonus += 50; named.add(id); }
         else if (qNorm && qTokens.length > 1 && ` ${title} `.includes(` ${qNorm} `)) bonus += 10;
-        if (qNorm && this.aliasNorm.get(id)!.has(qNorm)) bonus += 40;
+        if (qNorm && this.aliasNorm.get(id)!.has(qNorm)) { bonus += 40; named.add(id); }
         if (single) {
-          if (d.symbols.some((s) => symbolKey(s) === qSym)) bonus += d.target === qSym ? 40 : 20;
+          if (d.symbols.some((s) => symbolKey(s) === qSym)) { bonus += d.target === qSym ? 40 : 20; named.add(id); }
           else if (d.symbols.some((s) => looseSymbolKey(s) === qLoose)) bonus += 5;
         }
         if (bonus) scores.set(id, (scores.get(id) ?? 0) + bonus);
       }
       ranked = [...scores.keys()].sort((x, y) => (scores.get(y)! - scores.get(x)!) || (x < y ? -1 : x > y ? 1 : 0));
     } else {
-      ranked = candidates.sort();
+      ranked = query.trim() ? [] : candidates.sort();     // a query of function words only names nothing
     }
-    const page = ranked.slice(offset, offset + limit);
+    // A result carries every word of the query as a whole word, or is named by the whole query. A formula that
+    // carries only some of the words, or only the beginning of a word, is never a result.
     const round = (x: number, places: number) => Math.round(x * 10 ** places) / 10 ** places;
+    const isFull = (id: string) => named.has(id) || (whole.get(id)?.size ?? 0) === qTokens.length;
+    const order = ranked;
+    if (qTokens.length) {
+      ranked = order.filter(isFull);
+      for (const id of ranked) coverage.set(id, 1);
+    }
+    const near = !qTokens.length || ranked.length ? [] : order.filter((id) => (coverage.get(id) ?? 0) >= 0.5).slice(0, 5).map((id) => {
+      const have = matched.get(id) ?? new Set<string>();
+      return { id, coverage: round(coverage.get(id) ?? 0, 3), matched: qTokens.filter((t) => have.has(t)), missing: qTokens.filter((t) => !have.has(t)) };
+    });
+    const unmatched = ranked.length ? [] : qTokens.filter((t) => !this.postings.has(t));
+    const page = ranked.slice(offset, offset + limit);
     return {
       total: ranked.length,
       ids: page,
       scores: Object.fromEntries(page.map((i) => [i, round(scores.get(i) ?? 0, 4)])),
       coverage: Object.fromEntries(page.map((i) => [i, round(coverage.get(i) ?? (qTokens.length ? 0 : 1), 3)])),
+      near,
+      unmatched,
     };
   }
 }

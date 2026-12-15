@@ -41,6 +41,8 @@ def main() -> int:
     retrieved = datetime.now(timezone.utc)
     # Not bundled: pure-form files (only their constants are needed, kept in derived/constants.json), the name
     # index shards (folded into derived/search-index.json) and the site's own manifest (checked at build time).
+    # Bundled as served: the site's word index (formulas/keywords/), so an offline search follows the same
+    # lists as the hosted connector, and the claims index and audit word index with their parts.
     left_out = ("formulas/pure/", "formulas/aliases/")
     files = {p: {"sha256": e["sha256"], "bytes": e["bytes"], "retrieved": e["retrieved"]}
              for p, e in sorted(man["files"].items())

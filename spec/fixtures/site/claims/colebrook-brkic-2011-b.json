@@ -1,0 +1,248 @@
+{
+ "id": "colebrook-brkic-2011-b",
+ "kind": "proven error bound",
+ "name": "Brkic's Lambert-W based friction factor formula, the form with 10^(-0.4343 beta) (2011)",
+ "url": "https://stoodfast.com/claims/colebrook-brkic-2011-b.json",
+ "page": "https://stoodfast.com/claims/colebrook-brkic-2011-b.html",
+ "formula": "1/sqrt(f) = -2 log10(10^(-0.4343 beta) + eps/D/3.71), beta = ln{ Re / [1.816 ln(1.1 Re / ln(1 + 1.1 Re))] }",
+ "exact_reference": "Colebrook's equation 1/sqrt(f) = -2 log10(r/3.7 + 2.51/(Re sqrt f)), r = eps/D, solved exactly with the Wright omega function: 1/sqrt(f) = -(2/ln 10) ln(c omega(a/c - ln c)), a = r/3.7, c = 2 (2.51)/(Re ln 10); enclosed on a box by its corner values (monotone in Re and in r) with closed-form derivatives (Q.fr_colebrook_x)",
+ "citation": "D. Brkic, 'An explicit approximation of Colebrook's equation for fluid flow friction factor', Petroleum Science and Technology 29(15), 1596-1602 (2011); also D. Brkic, 'Review of explicit approximations to the Colebrook relation for flow friction', Journal of Petroleum Science and Engineering 77(1), 34-48 (2011)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.033744999,
+  "unit": "relative fraction",
+  "percent_text": "<= 3.3745%",
+  "error_kind": "relative",
+  "range": "Re 4000-1e8, eps/D 0-0.05",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Brkic's Lambert-W based friction factor formula, the form with 10^(-0.4343 beta) (2011)",
+   "field": "Explicit approximations of the Colebrook pipe-friction equation",
+   "range": "Re 4000-1e8, eps/D 0-0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.033744999,
+    "unit": "relative fraction",
+    "percent_text": "<= 3.3745%",
+    "error_kind": "relative",
+    "range": "Re 4000-1e8, eps/D 0-0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.03374261608217051,
+   "error_at_least_text": "3.3742%",
+   "worst_point": {
+    "Re": 4000.0,
+    "r": 0.0,
+    "lRe": 8.294049640102028,
+    "u": 0.0
+   },
+   "claim_quoted": "max error of f 3.374% (Genic et al. 2011, measured)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Table 3, equation (18): maxRE+ = 3.374 %, maxRE- = -1.655 % (maximal positive error max (f_C - f_pred)/f_C and maximal negative error of the friction factor against Colebrook's equation)",
+   "source": "S. Genic, I. Arandjelovic, P. Kolendic, M. Jaric, N. Budimir and V. Genic, 'A Review of Explicit Approximations of Colebrook's Equation', FME Transactions 39(2), 67-71 (2011), Table 3 (read; a MEASURED figure: a net of 10^6 nodes on a linear scale)",
+   "url": "https://simlab.mas.bg.ac.rs/_media/istrazivanje/fme/vol39/2/04_mjaric.pdf",
+   "claimed_error": 0.03374,
+   "kind": "relative"
+  },
+  {
+   "wording": "we will use the range of Re = 4000 - 10^8 and eps = 0 - 0.05",
+   "source": "S. Genic, I. Arandjelovic, P. Kolendic, M. Jaric, N. Budimir and V. Genic, 'A Review of Explicit Approximations of Colebrook's Equation', FME Transactions 39(2), 67-71 (2011), section 3 (read)",
+   "url": "https://simlab.mas.bg.ac.rs/_media/istrazivanje/fme/vol39/2/04_mjaric.pdf"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "maximal relative error of f 3.374% on Re 4000 to 1e8, eps/D 0 to 0.05 (the test range of Genic et al. 2011) (Genic et al. 2011, Table 3)",
+   "verdict": "holds only to rounding",
+   "why": "quoted 3.374%; proven between 3.3742% and 3.3745%: above the quoted figure by 0.0077% of it at least, and equal to it at the digits quoted. Proven between 3.3742% and 3.3745%; the witness is at Re = 4000, eps/D = 0"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 3.374%; proven between 3.3742% and 3.3745%: above the quoted figure by 0.0077% of it at least, and equal to it at the digits quoted. Proven between 3.3742% and 3.3745%; the witness is at Re = 4000, eps/D = 0",
+ "original_wording": "NOT FOUND: the original paper (D. Brkic, 'An explicit approximation of Colebrook's equation for fluid flow friction factor', Petroleum Science and Technology 29(15), 1596-1602 (2011); also D. Brkic, 'Review of explicit approximations to the Colebrook relation for flow friction', Journal of Petroleum Science and Engineering 77(1), 34-48 (2011)) was not read; the formula is taken from Table 1 of Genic et al. 2011 (read; its own stated range there: not specified) and the error figure from their Table 3; tested as quoted by Genic et al.; no original author is said to be wrong.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "colebrook-friction-factor",
+  "title": "Colebrook–White friction factor for turbulent pipe flow",
+  "page": "https://stoodfast.com/formulas/colebrook-friction-factor.html",
+  "json": "https://stoodfast.com/formulas/colebrook-friction-factor.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "Re 4000 to 1e8, eps/D 0 to 0.05 (the test range of Genic et al. 2011)",
+  "proven_range": "Re in [4000, 1e8]: eps/D in [1e-6, 0.05] by the box prover in (ln Re, ln eps/D); eps/D in [0, 1e-6] (the smooth pipe included) by the box prover in (ln Re, sqrt(eps/D)). No lemma is needed: both boxes are closed and bounded.",
+  "proven_upper_bound": 0.033744999,
+  "proven_upper_bound_pct": "3.3745%",
+  "witness_lower_bound": 0.03374261608217051,
+  "witness_lower_bound_pct": "3.3742%",
+  "witness_point": {
+   "Re": 4000.0,
+   "r": 0.0,
+   "lRe": 8.294049640102028,
+   "u": 0.0
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.03376,
+    "largest_enclosed_error": 0.03375395761261728,
+    "boxes": 209,
+    "error_at_least": 0.03374261608217051,
+    "witness": {
+     "lRe": 8.294049640102028,
+     "u": 0.0
+    },
+    "box": {
+     "lRe": [
+      8.294049640102026,
+      18.420680743952367
+     ],
+     "u": [
+      0.0,
+      0.001
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.03376,
+      "proven": true
+     }
+    ],
+    "label": "Brkic's Lambert-W based friction factor formula, the form with 10^(-0.4343 beta) (2011) [strip r <= 1e-6]",
+    "wall_seconds": 0.2,
+    "witness_natural": {
+     "Re": 4000.0,
+     "r": 0.0,
+     "lRe": 8.294049640102028,
+     "u": 0.0
+    }
+   },
+   {
+    "proven": true,
+    "bound": 0.033744999,
+    "largest_enclosed_error": 0.03374471125880014,
+    "boxes": 221,
+    "error_at_least": 0.03374261608217051,
+    "witness": {
+     "lRe": 8.294049640102028,
+     "u": 0.0
+    },
+    "box": {
+     "lRe": [
+      8.294049640102026,
+      18.420680743952367
+     ],
+     "u": [
+      0.0,
+      0.001
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "label": "Brkic's Lambert-W based friction factor formula, the form with 10^(-0.4343 beta) (2011) [strip r <= 1e-6] at the bound 0.033744999 (to settle the verdict)",
+    "wall_seconds": 0.1,
+    "witness_natural": {
+     "Re": 4000.0,
+     "r": 0.0,
+     "lRe": 8.294049640102028,
+     "u": 0.0
+    }
+   },
+   {
+    "proven": true,
+    "bound": 0.033744999,
+    "largest_enclosed_error": 0.033743883611143735,
+    "boxes": 2257,
+    "error_at_least": 0.03373164663209736,
+    "witness": {
+     "lRe": 8.295285801125445,
+     "lr": -13.646451522270365
+    },
+    "box": {
+     "lRe": [
+      8.294049640102026,
+      18.420680743952367
+     ],
+     "lr": [
+      -13.815510557964275,
+      -2.9957322735539904
+     ]
+    },
+    "log_scale": [],
+    "seconds": 1.1,
+    "label": "Brkic's Lambert-W based friction factor formula, the form with 10^(-0.4343 beta) (2011) [ln-ln box]",
+    "wall_seconds": 1.1
+   }
+  ],
+  "batch": "4",
+  "library_formula": "colebrook-friction-factor",
+  "area": "friction",
+  "title": "Brkic's Lambert-W based friction factor formula, the form with 10^(-0.4343 beta) (2011)",
+  "plain": "The second of Brkic's two explicit formulas for the Colebrook friction factor built on an approximation of the Lambert W function.",
+  "prior_error_analysis": "Genic et al. 2011, Table 3 (URL above): maximal positive and negative relative errors of f MEASURED on a net of 10^6 nodes; ours is a proof of a known figure. Also Brkic, J. Pet. Sci. Eng. 77, 34-48 (2011) (not read) and Brkic and Praks 2019, Table 2 (https://arxiv.org/abs/1810.10273, read), which tabulate maximal errors of the more accurate formulas against the Colebrook equation with 3.71.",
+  "error_kind": "relative",
+  "box_bound": 0.033744999,
+  "lemma_bounds": [],
+  "claim_text": "max error of f 3.374% (Genic et al. 2011, measured)",
+  "range_text": "Re 4000-1e8, eps/D 0-0.05",
+  "spoiled_test": "test_fr_spoiled_coefficients_are_refused",
+  "measured": {
+   "note": "MEASURED on a floating grid of 49 x 50 points (not a proof); the sign is that of f_approx/f_exact - 1, the opposite of the (f_C - f_pred)/f_C of Genic et al.",
+   "largest_positive_error_of_f": 0.01657243680637066,
+   "largest_negative_error_of_f": -0.03374261608217022
+  },
+  "measured_against_colebrook_with_3.71": {
+   "note": "MEASURED on a floating grid of 49 x 50 points (not a proof); the sign is that of f_approx/f_exact - 1, the opposite of the (f_C - f_pred)/f_C of Genic et al.",
+   "largest_positive_error_of_f": 0.017667522785071332,
+   "largest_negative_error_of_f": -0.03374261608217022
+  },
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "maximal relative error of f 3.374% on Re 4000 to 1e8, eps/D 0 to 0.05 (the test range of Genic et al. 2011) (Genic et al. 2011, Table 3)",
+    "q": 0.03374,
+    "unit": 1e-05,
+    "W": 0.03374261608217051,
+    "B": 0.033744999,
+    "measured": true,
+    "detail": "Proven between 3.3742% and 3.3745%; the witness is at Re = 4000, eps/D = 0",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

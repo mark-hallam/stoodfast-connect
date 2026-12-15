@@ -49,6 +49,31 @@ def tokens(text: str, keep_stop: bool = False) -> list:
     return [stem(t) for t in _TOKEN.findall(fold(text)) if keep_stop or t not in STOP]
 
 
+_CLAIM_WORD = re.compile(r"[a-z0-9]+(?:\.[0-9]+)+|[a-z0-9]+")
+
+
+def claim_words(text: str) -> list:
+    """The words of a query as the site's audit word index (claims/words.json) writes them:
+    lower case, accents removed, a number with dots kept whole (26.2.16). Words of one
+    character and the commonest function words are dropped."""
+    return [w for w in _CLAIM_WORD.findall(fold(text)) if len(w) > 1 and w not in STOP]
+
+
+def site_name(text: str) -> str:
+    """A name as the site's name and word indexes write it: lower case, accents removed, anything that
+    is not a letter or digit becomes a space."""
+    return " ".join(_TOKEN.findall(fold(text)))
+
+
+def empty_search_note(had_query: bool, near: bool) -> str:
+    """What an empty search says. A fact about the library, in plain words."""
+    if not had_query:
+        return "No formula in the Stoodfast library matches these filters."
+    return ("Not in the Stoodfast library: no formula matches every word of the query."
+            + (" near_matches lists formulas that match some of the words; they are not results and may be unrelated."
+               if near else ""))
+
+
 def symbol_key(symbol: str) -> str:
     """'r_{H}', 'r_H' and '\\\\r_H ' compare equal; case is kept (R and r differ)."""
     return re.sub(r"[\s{}\\$]", "", str(symbol))
@@ -136,6 +161,8 @@ class SearchIndex:
         q_tokens = list(dict.fromkeys(tokens(query or "")))
         scores: dict = {}
         matched: dict = {}
+        whole: dict = {}                 # words matched as whole words: only these make a result
+        named_ids: set = set()           # the whole query is the id, the title, a name or a symbol
         coverage: dict = {}
         if q_tokens:
             for t in q_tokens:
@@ -147,6 +174,7 @@ class SearchIndex:
                     s = sum(WEIGHTS[f] * tf / (tf + 1.0) for f, tf in per_field.items())
                     scores[doc_id] = scores.get(doc_id, 0.0) + weight * s
                     matched.setdefault(doc_id, set()).add(t)
+                    whole.setdefault(doc_id, set()).add(t)
                     seen.add(doc_id)
                 for pt in self._prefix_tokens(t):
                     for doc_id, per_field in self.postings[pt].items():
@@ -166,6 +194,7 @@ class SearchIndex:
                     s = sum(WEIGHTS[f] * tf / (tf + 1.0) for f, tf in per_field.items())
                     scores[doc_id] = scores.get(doc_id, 0.0) + weight * s
                     matched.setdefault(doc_id, set()).update((a, b))
+                    whole.setdefault(doc_id, set()).update((a, b))
             for doc_id in list(scores):
                 coverage[doc_id] = len(matched[doc_id]) / len(q_tokens)
                 scores[doc_id] *= (0.3 + 0.7 * coverage[doc_id]) ** 2
@@ -182,31 +211,51 @@ class SearchIndex:
                 bonus = 0.0
                 if doc_id == q_slug or doc_id == query.strip():
                     bonus += 100.0
+                    named_ids.add(doc_id)
                 if q_norm and self.title_norm[doc_id] == q_norm:
                     bonus += 50.0
+                    named_ids.add(doc_id)
                 elif q_norm and len(q_tokens) > 1 and (" " + q_norm + " ") in (" " + self.title_norm[doc_id] + " "):
                     bonus += 10.0
                 if q_norm and q_norm in self.alias_norm[doc_id]:
                     bonus += 40.0
+                    named_ids.add(doc_id)
                 if doc_id in named:
                     bonus += 40.0 + (10.0 if named[0] == doc_id else 0.0)
                     matched.setdefault(doc_id, set()).update(q_tokens)
                     coverage[doc_id] = 1.0
+                    named_ids.add(doc_id)
                 if single:
                     syms = self.docs[doc_id].get("symbols") or []
                     if any(symbol_key(s) == q_sym for s in syms):
                         bonus += 40.0 if self.docs[doc_id].get("target") == q_sym else 20.0
+                        named_ids.add(doc_id)
                     elif any(loose_symbol_key(s) == q_loose for s in syms):
                         bonus += 5.0
                 if bonus:
                     scores[doc_id] = scores.get(doc_id, 0.0) + bonus
             ranked = sorted(scores, key=lambda i: (-scores[i], i))
         else:
-            ranked = sorted(candidates)
+            ranked = [] if (query or "").strip() else sorted(candidates)   # a query of function words only names nothing
+        # A result carries every word of the query as a whole word, or is named by the whole query. A formula that
+        # carries only some of the words, or only the beginning of a word, is never a result.
+        order = ranked
+        if q_tokens:
+            ranked = [i for i in order if i in named_ids or len(whole.get(i, ())) == len(q_tokens)]
+            for i in ranked:
+                coverage[i] = 1.0
+        near = []
+        if q_tokens and not ranked:
+            for i in [i for i in order if coverage.get(i, 0.0) >= 0.5][:5]:
+                have = matched.get(i, set())
+                near.append({"id": i, "coverage": round(coverage.get(i, 0.0), 3),
+                             "matched": [t for t in q_tokens if t in have], "missing": [t for t in q_tokens if t not in have]})
+        unmatched = [] if ranked else [t for t in q_tokens if t not in self.postings]
         page = ranked[offset: offset + limit]
         return {"total": len(ranked), "ids": page,
                 "scores": {i: round(scores.get(i, 0.0), 4) for i in page},
-                "coverage": {i: round(coverage.get(i, 1.0 if not q_tokens else 0.0), 3) for i in page}}
+                "coverage": {i: round(coverage.get(i, 1.0 if not q_tokens else 0.0), 3) for i in page},
+                "near": near, "unmatched": unmatched}
 
     def _field_names(self, doc_id: str):
         d = self.docs[doc_id]

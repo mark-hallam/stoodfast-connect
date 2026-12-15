@@ -1,0 +1,244 @@
+{
+ "id": "flow-pitot-incompressible-mach-03",
+ "kind": "proven error bound",
+ "name": "Reading a pitot tube with Bernoulli's incompressible formula up to Mach 0.3",
+ "url": "https://stoodfast.com/claims/flow-pitot-incompressible-mach-03.json",
+ "page": "https://stoodfast.com/claims/flow-pitot-incompressible-mach-03.html",
+ "formula": "V = sqrt(2 (p0 - p)/rho) (i.e. p0 - p = rho V^2/2), for 0 < M <= 0.3",
+ "exact_reference": "(p0 - p)/(rho V^2/2) = Cp(M) = (2/(gamma M^2)) [(1 + (gamma-1) M^2/2)^(gamma/(gamma-1)) - 1], perfect gas, gamma = 1.4 (air), isentropic flow; velocity error V_formula/V - 1 = sqrt(Cp) - 1, pressure error Cp - 1; explicit functions enclosed directly",
+ "citation": "textbook rule; worked example 'comp_24' of the Purdue course ME 30800 (C. Wassgren)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0113,
+  "unit": "relative fraction",
+  "percent_text": "<= 1.13%",
+  "error_kind": "relative",
+  "range": "0 < M <= 0.3, gamma = 1.4",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Reading a pitot tube with Bernoulli's incompressible formula up to Mach 0.3",
+   "field": "Compressible flow, infiltration and open-channel hydraulics",
+   "range": "0 < M <= 0.3, gamma = 1.4",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0113,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.13%",
+    "error_kind": "relative",
+    "range": "0 < M <= 0.3, gamma = 1.4",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.011287770522585732,
+   "error_at_least_text": "1.1287%",
+   "worst_point": {
+    "M": 0.3
+   },
+   "claim_quoted": "velocity error < 1% for Ma up to about 0.3 (Purdue ME 30800 example)",
+   "verdict": "too optimistic"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Plotting the error as a function of upstream Mach number (for air, gamma = 1.4) shows that, if we consider <1% error acceptable, the incompressibility assumption is valid for Ma < ~0.3. [error e = (V_isentropic - V_incompressible)/V_isentropic]",
+   "source": "Purdue University ME 30800 worked example comp_24 (course material; read)",
+   "url": "https://engineering.purdue.edu/~wassgren/teaching/ME30800/Examples/comp_24.pdf",
+   "claimed_error": 0.01,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "velocity error '<1%' for Mach up to about 0.3 (Purdue University ME 30800 worked example) [original]",
+   "verdict": "claim too optimistic",
+   "why": "quoted 1%; proven between 1.1287% and 1.13%: above the quoted figure by 12% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. Reached at M = 0.3; the strict 1% level is proven to hold for M <= 0.282 and proven to be passed at M = 0.283"
+  },
+  {
+   "claim": "size of the pressure error of p0 - p = rho V^2/2 up to Mach 0.3 (no figure quoted) [later source]",
+   "verdict": "proven error supplied",
+   "why": "Cp - 1 proven between 2.2702% and 2.272% at M = 0.3"
+  }
+ ],
+ "verdict": "too optimistic: quoted 1%; proven between 1.1287% and 1.13%: above the quoted figure by 12% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. Reached at M = 0.3; the strict 1% level is proven to hold for M <= 0.282 and proven to be passed at M = 0.283",
+ "original_wording": "FOUND (the worked example was read; the threshold is written there with an 'approximately' sign)",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "isentropic-stagnation-pressure",
+  "title": "Isentropic stagnation pressure of a compressible gas",
+  "page": "https://stoodfast.com/formulas/isentropic-stagnation-pressure.html",
+  "json": "https://stoodfast.com/formulas/isentropic-stagnation-pressure.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "Mach number up to about 0.3",
+  "proven_range": "0.001 <= M <= 0.3 by the box prover; 0 < M <= 0.001 by fl_cp_small_lemma (Taylor's theorem with the Lagrange remainder)",
+  "proven_upper_bound": 0.0113,
+  "proven_upper_bound_pct": "1.13%",
+  "witness_lower_bound": 0.011287770522585732,
+  "witness_lower_bound_pct": "1.1287%",
+  "witness_point": {
+   "M": 0.3
+  },
+  "lemmas": [
+   {
+    "range": "0 < M <= 0.001",
+    "bound": 1.250000296874982e-07,
+    "statement": "0 < Cp - 1 <= [(b-1) a/2] M0^2 (1 + a M0^2)^(b-2), a = (gamma-1)/2, b = gamma/(gamma-1), from Taylor's theorem with the Lagrange remainder; then 0 < sqrt(Cp) - 1 <= sqrt(1 + d) - 1 (fl_cp_small_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0113,
+    "largest_enclosed_error": 0.011297634672233985,
+    "boxes": 153,
+    "error_at_least": 0.011287770522585732,
+    "witness": {
+     "M": 0.3
+    },
+    "box": {
+     "M": [
+      0.001,
+      0.3
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.0113,
+      "proven": true
+     }
+    ],
+    "label": "pitot: velocity error sqrt(Cp) - 1, M <= 0.3",
+    "wall_seconds": 0.0
+   },
+   {
+    "proven": true,
+    "bound": 0.02272,
+    "largest_enclosed_error": 0.02270790110811824,
+    "boxes": 147,
+    "error_at_least": 0.022702954808542022,
+    "witness": {
+     "M": 0.3
+    },
+    "box": {
+     "M": [
+      0.001,
+      0.3
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.02272,
+      "proven": true
+     }
+    ],
+    "label": "pitot: pressure error Cp - 1, M <= 0.3",
+    "wall_seconds": 0.0
+   },
+   {
+    "proven": true,
+    "bound": 0.01,
+    "largest_enclosed_error": 0.00997982792527567,
+    "boxes": 159,
+    "error_at_least": 0.009950556021192805,
+    "witness": {
+     "M": 0.2817255859375
+    },
+    "box": {
+     "M": [
+      0.001,
+      0.282
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "label": "pitot: velocity error <= 1% for M <= 0.282",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": "isentropic-stagnation-pressure",
+  "area": "flow",
+  "title": "Reading a pitot tube with Bernoulli's incompressible formula up to Mach 0.3",
+  "plain": "A pitot tube measures stagnation minus static pressure; the simple formula V = sqrt(2 dp/rho) ignores compressibility. Used for low-speed airspeed and wind-tunnel measurements.",
+  "prior_error_analysis": "The same worked example plots the error against Mach number (no table of values); this is a proof of a known figure.",
+  "error_kind": "relative",
+  "box_bound": 0.0113,
+  "lemma_bounds": [
+   1.250000296874982e-07
+  ],
+  "results": {
+   "velocity error, 0 < M <= 0.3": {
+    "witness_lower_bound": 0.011287770522585732,
+    "proven_upper_bound": 0.0113
+   },
+   "pressure error Cp - 1, 0 < M <= 0.3": {
+    "witness_lower_bound": 0.022702954808542022,
+    "proven_upper_bound": 0.02272
+   },
+   "velocity error, 0 < M <= 0.282": {
+    "proven_upper_bound": 0.01
+   },
+   "velocity error at M = 0.283": {
+    "witness_lower_bound": 0.01004105201470851
+   }
+  },
+  "claim_text": "velocity error < 1% for Ma up to about 0.3 (Purdue ME 30800 example)",
+  "range_text": "0 < M <= 0.3, gamma = 1.4",
+  "spoiled_test": "test_fl_pitot_bound_two_sided_and_spoiled_gamma_refused",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "velocity error '<1%' for Mach up to about 0.3 (Purdue University ME 30800 worked example)",
+    "quoted": "1%",
+    "origin": "original",
+    "detail": "Reached at M = 0.3; the strict 1% level is proven to hold for M <= 0.282 and proven to be passed at M = 0.283",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.01,
+    "unit": 0.01,
+    "W": 0.011287770522585732,
+    "B": 0.0113,
+    "label": "claim too optimistic"
+   },
+   {
+    "claim": "size of the pressure error of p0 - p = rho V^2/2 up to Mach 0.3 (no figure quoted)",
+    "quoted": null,
+    "detail": "Cp - 1 proven between 2.2702% and 2.272% at M = 0.3",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "too optimistic",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

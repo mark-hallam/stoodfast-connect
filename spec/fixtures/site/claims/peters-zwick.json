@@ -12,7 +12,8 @@
   "value": 0.1186,
   "unit": "relative fraction",
   "percent_text": "<= 11.86%",
-  "range": "eccentricity 0–0.9999",
+  "error_kind": "relative",
+  "range": "eccentricity 0-0.9999",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
@@ -20,25 +21,27 @@
  "results": [
   {
    "name": "Zwick merger-time correction",
-   "field": "gravitational waves",
-   "range": "eccentricity 0–0.9999",
+   "field": "Gravitational waves",
+   "range": "eccentricity 0-0.9999",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.1186,
     "unit": "relative fraction",
     "percent_text": "<= 11.86%",
-    "range": "eccentricity 0–0.9999",
+    "error_kind": "relative",
+    "range": "eccentricity 0-0.9999",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
-   "error_at_least": 0.11847481604002058,
+   "error_at_least": 0.11847481604002057,
+   "error_at_least_text": "11.84%",
    "worst_point": {
     "e0": 0.2371940071093035,
     "1-e0": 0.7628059928906965
    },
-   "claim_quoted": "about 10% or less",
-   "verdict": "Slightly too optimistic."
+   "claim_quoted": "errors of fractional order, about 10 per cent or less (Zwick et al. 2020)",
+   "verdict": "too optimistic"
   }
  ],
  "claims_quoted": [
@@ -50,17 +53,18 @@
  ],
  "verdicts": [
   {
-   "claim": "about 10% at worst (more circular orbits), a few % for eccentric ones",
-   "verdict": "slightly too optimistic",
-   "why": "proven between 11.85% and 11.86% at e0 = 0.2372"
+   "claim": "for more circular orbits, errors of fractional order (10 per cent or less) (Zwick et al. 2020, section 3.3) [original]",
+   "verdict": "claim too optimistic",
+   "why": "quoted 10%; proven between 11.847% and 11.86%: above the quoted figure by 18% of it at least, and not equal to it at the digits quoted"
   }
  ],
- "verdict": "slightly too optimistic",
+ "verdict": "too optimistic: quoted 10%; proven between 11.847% and 11.86%: above the quoted figure by 18% of it at least, and not equal to it at the digits quoted",
  "original_wording": "PARTLY FOUND (arXiv HTML); fitted to numerical integrations for e0 from 0 to 0.9999.",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "peters-eccentric-inspiral-time",
@@ -74,7 +78,7 @@
   "proven_range": "e0 in [0, 0.01] by a lemma, the rest by the box prover",
   "proven_upper_bound": 0.1186,
   "proven_upper_bound_pct": "11.86%",
-  "witness_lower_bound": 0.11847481604002058,
+  "witness_lower_bound": 0.11847481604002057,
   "witness_lower_bound_pct": "11.84%",
   "witness_point": {
    "e0": 0.2371940071093035,
@@ -103,7 +107,7 @@
     "bound": 0.1186,
     "largest_enclosed_error": 0.11859292565869438,
     "boxes": 364,
-    "error_at_least": 0.11847481604002058,
+    "error_at_least": 0.11847481604002057,
     "witness": {
      "y": 0.7628059928906965
     },
@@ -127,10 +131,35 @@
     "wall_seconds": 6.1
    }
   ],
-  "batch": "3"
+  "batch": "3",
+  "title": "Zwick merger-time correction",
+  "area": "gravitational-waves",
+  "range_text": "eccentricity 0-0.9999",
+  "claim_text": "errors of fractional order, about 10 per cent or less (Zwick et al. 2020)",
+  "error_kind": "relative",
+  "library_formula": "peters-eccentric-inspiral-time",
+  "judged": [
+   {
+    "claim": "for more circular orbits, errors of fractional order (10 per cent or less) (Zwick et al. 2020, section 3.3)",
+    "quoted": "10%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.1,
+    "unit": 0.01,
+    "W": 0.11847481604002057,
+    "B": 0.1186,
+    "label": "claim too optimistic"
+   }
+  ],
+  "category": "too optimistic"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "3"
 }

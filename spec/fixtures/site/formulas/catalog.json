@@ -128,21 +128,6 @@
    "json": "https://stoodfast.com/formulas/bcs-gap.json",
    "accuracy_status": "proven"
   },
-  "bi-elliptic-transfer-delta-v": {
-   "id": "bi-elliptic-transfer-delta-v",
-   "title": "Bi-elliptic transfer delta-v",
-   "computes": "the total velocity change (delta-v) of a three-burn bi-elliptic transfer between two coplanar circular orbits around one central body: a first burn from the inner circle onto an ellipse reaching out to an intermediate radius rb, a second burn at rb that raises periapsis to the final radius, and a third, retrograde burn at the final radius to circularise",
-   "fields": [
-    "astrophysics",
-    "mechanics"
-   ],
-   "error": {
-    "kind": "exact closed form",
-    "text": "exact"
-   },
-   "json": "https://stoodfast.com/formulas/bi-elliptic-transfer-delta-v.json",
-   "accuracy_status": "exact"
-  },
   "binary-mass-function-companion": {
    "id": "binary-mass-function-companion",
    "title": "Companion mass from the spectroscopic binary mass function",
@@ -251,22 +236,6 @@
    "json": "https://stoodfast.com/formulas/bradt-peters-reaction-cross-section.json",
    "accuracy_status": "exact"
   },
-  "chapman-ferraro-standoff": {
-   "id": "chapman-ferraro-standoff",
-   "title": "Chapman-Ferraro standoff distance of a magnetopause",
-   "computes": "the subsolar distance from a planet's centre at which the solar-wind dynamic pressure equals the magnetic pressure of the planet's (compressed) dipole field",
-   "fields": [
-    "geophysics",
-    "astrophysics",
-    "electromagnetism"
-   ],
-   "error": {
-    "kind": "exact closed form",
-    "text": "exact"
-   },
-   "json": "https://stoodfast.com/formulas/chapman-ferraro-standoff.json",
-   "accuracy_status": "exact"
-  },
   "colebrook-friction-factor": {
    "id": "colebrook-friction-factor",
    "title": "Colebrook–White friction factor for turbulent pipe flow",
@@ -295,21 +264,6 @@
     "text": "exact"
    },
    "json": "https://stoodfast.com/formulas/compressible-isothermal-pipe-flow.json",
-   "accuracy_status": "exact"
-  },
-  "coriolis-falling-body-deflection": {
-   "id": "coriolis-falling-body-deflection",
-   "title": "Eastward deflection of a body dropped on a rotating planet",
-   "computes": "the exact eastward displacement, after a fall time t, of a body released from rest in a frame rotating at constant angular velocity omega, at latitude lam, under uniform effective gravity g (gravity plus the centrifugal term at the release point). It is the exact solution of the rotating-frame equation of motion r'' = g_vec - 2*omega_vec x r'. With x east, y north and z up, solving that equation gives x(t) = g*cos(lam)*(2*omega*t - sin(2*omega*t))/(4*omega**2), y(t) = -g*sin(lam)*cos(lam)*(t**2/2 - (1 - cos(2*omega*t))/(4*omega**2)) and z(t) = -g*sin(lam)**2*t**2/2 - g*cos(lam)**2*(1 - cos(2*omega*t))/(4*omega**2). The model leaves out the variation of the centrifugal force over the fall (it adds omega**2*x to the east equation, a relative correction of order (omega*t)**2), the change of gravity with height and air drag. Within that model the eastward result is exact and has no restriction on omega*t. The textbook (1/3)*omega*g*t**3*cos(lam) is its first term in omega*t.",
-   "fields": [
-    "mechanics",
-    "geophysics"
-   ],
-   "error": {
-    "kind": "exact closed form",
-    "text": "exact"
-   },
-   "json": "https://stoodfast.com/formulas/coriolis-falling-body-deflection.json",
    "accuracy_status": "exact"
   },
   "crossing-number-complete-bipartite-zarankiewicz": {
@@ -373,38 +327,6 @@
    "json": "https://stoodfast.com/formulas/debye-heat-capacity.json",
    "accuracy_status": "exact"
   },
-  "diode-series-resistance-current": {
-   "id": "diode-series-resistance-current",
-   "title": "Diode current with series resistance (Lambert W)",
-   "computes": "the current through a Shockley diode in series with a resistor, at a given applied voltage. The implicit equation I = I_s*(exp(e*(V - I*R)/(n*k_B*T)) - 1) is solved exactly with the Lambert W function",
-   "fields": [
-    "electromagnetism",
-    "materials",
-    "mathematics"
-   ],
-   "error": {
-    "kind": "exact definition only",
-    "text": "computed from its exact definition"
-   },
-   "json": "https://stoodfast.com/formulas/diode-series-resistance-current.json",
-   "accuracy_status": "exact"
-  },
-  "double-barrier-resonant-tunnelling-transmission": {
-   "id": "double-barrier-resonant-tunnelling-transmission",
-   "title": "Transmission through a symmetric double rectangular barrier",
-   "computes": "the exact quantum transmission probability of a particle of energy En below the barrier top through two identical rectangular barriers (height V0, width b) separated by a well of width w, from the closed-form transfer-matrix product",
-   "fields": [
-    "quantum",
-    "materials",
-    "transport"
-   ],
-   "error": {
-    "kind": "exact closed form",
-    "text": "exact"
-   },
-   "json": "https://stoodfast.com/formulas/double-barrier-resonant-tunnelling-transmission.json",
-   "accuracy_status": "exact"
-  },
   "einstein-relation": {
    "id": "einstein-relation",
    "title": "Einstein relation",
@@ -452,21 +374,6 @@
     "text": "exact"
    },
    "json": "https://stoodfast.com/formulas/falkner-skan-wedge-friction.json",
-   "accuracy_status": "exact"
-  },
-  "fick-principle-cardiac-output": {
-   "id": "fick-principle-cardiac-output",
-   "title": "Fick principle cardiac output",
-   "computes": "steady pulmonary blood flow from whole-body oxygen uptake and the arterial minus mixed-venous oxygen-content difference",
-   "fields": [
-    "biophysics",
-    "transport"
-   ],
-   "error": {
-    "kind": "exact closed form",
-    "text": "exact"
-   },
-   "json": "https://stoodfast.com/formulas/fick-principle-cardiac-output.json",
    "accuracy_status": "exact"
   },
   "free-ising-tree-factor-threshold": {
@@ -579,21 +486,6 @@
     "text": "computed from its exact definition"
    },
    "json": "https://stoodfast.com/formulas/hicks-dresselhaus-quantum-wire-zt.json",
-   "accuracy_status": "exact"
-  },
-  "hille-access-resistance-ion-channel": {
-   "id": "hille-access-resistance-ion-channel",
-   "title": "Conductance of an ion channel including access resistance",
-   "computes": "the conductance of a cylindrical ion-channel pore filled with electrolyte, as the pore resistance in series with the access (convergence) resistance of a disk-shaped mouth at each end",
-   "fields": [
-    "biophysics",
-    "electrochemistry"
-   ],
-   "error": {
-    "kind": "exact closed form",
-    "text": "exact"
-   },
-   "json": "https://stoodfast.com/formulas/hille-access-resistance-ion-channel.json",
    "accuracy_status": "exact"
   },
   "kepler": {
@@ -709,20 +601,34 @@
    "json": "https://stoodfast.com/formulas/metals-lattice.json",
    "accuracy_status": "measured"
   },
-  "nernst-coefficient-parabolic-band": {
-   "id": "nernst-coefficient-parabolic-band",
-   "title": "Nernst coefficient of a parabolic band",
-   "computes": "the isothermal, low-field transverse thermomagnetic (Nernst) coefficient N = E_y/(B_z dT/dx) of a single parabolic band with relaxation time tau = tau0*(E/k_B T)^r, at any degeneracy, from complete Fermi-Dirac integrals",
+  "normal-tail-probability": {
+   "id": "normal-tail-probability",
+   "title": "Gaussian tail probability (Q function)",
+   "computes": "the probability that a standard normal random variable exceeds x, Q(x) = (1/sqrt(2*pi)) * integral from x to oo of exp(-t^2/2) dt = erfc(x/sqrt(2))/2",
    "fields": [
-    "thermoelectrics",
-    "transport",
-    "materials"
+    "mathematics"
    ],
    "error": {
-    "kind": "exact definition only",
-    "text": "computed from its exact definition"
+    "kind": "exact closed form",
+    "text": "exact"
    },
-   "json": "https://stoodfast.com/formulas/nernst-coefficient-parabolic-band.json",
+   "json": "https://stoodfast.com/formulas/normal-tail-probability.json",
+   "accuracy_status": "exact"
+  },
+  "perrin-ellipsoid-friction-factor": {
+   "id": "perrin-ellipsoid-friction-factor",
+   "title": "Perrin friction factor of a prolate spheroid",
+   "computes": "the orientation-averaged translational friction coefficient of a prolate spheroid, divided by the friction of a sphere of equal volume (the Perrin shape factor F = f/f0)",
+   "fields": [
+    "biophysics",
+    "fluids",
+    "chemistry"
+   ],
+   "error": {
+    "kind": "exact closed form",
+    "text": "exact"
+   },
+   "json": "https://stoodfast.com/formulas/perrin-ellipsoid-friction-factor.json",
    "accuracy_status": "exact"
   },
   "peters-eccentric-inspiral-time": {
@@ -753,21 +659,6 @@
     "text": "exact"
    },
    "json": "https://stoodfast.com/formulas/planck-brightness-temperature.json",
-   "accuracy_status": "exact"
-  },
-  "prandtl-meyer-expansion-angle": {
-   "id": "prandtl-meyer-expansion-angle",
-   "title": "Prandtl–Meyer expansion function",
-   "computes": "the angle in radians that a steady two-dimensional supersonic flow of a calorically perfect gas turns through as it expands isentropically from Mach 1 to Mach M; solved backwards (nu_2 = nu(M_1) + theta) it gives the Mach number downstream of an expansion corner of angle theta",
-   "fields": [
-    "fluids",
-    "thermodynamics"
-   ],
-   "error": {
-    "kind": "exact closed form",
-    "text": "exact"
-   },
-   "json": "https://stoodfast.com/formulas/prandtl-meyer-expansion-angle.json",
    "accuracy_status": "exact"
   },
   "rectangular-matrix-multiplication-exponent-reported": {

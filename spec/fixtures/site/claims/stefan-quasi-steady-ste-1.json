@@ -1,0 +1,163 @@
+{
+ "id": "stefan-quasi-steady-ste-1",
+ "kind": "proven error bound",
+ "name": "Stefan problem: quasi-steady freezing or melting front (Stefan 1891), Stefan number up to 1",
+ "url": "https://stoodfast.com/claims/stefan-quasi-steady-ste-1.json",
+ "page": "https://stoodfast.com/claims/stefan-quasi-steady-ste-1.html",
+ "formula": "front position X = sqrt(2 k dT t/(rho L)), i.e. X = 2 lambda sqrt(alpha t) with lambda = sqrt(Ste/2), Ste = c dT/L",
+ "exact_reference": "Neumann's similarity solution of the one-phase Stefan problem: lambda exp(lambda^2) erf(lambda) = Ste/sqrt(pi), the root enclosed by interval Newton; relative error of the front position (the same at every time)",
+ "citation": "J. Stefan, Ann. Phys. Chem. 42 (1891) 269-286; G. S. H. Lock, On the use of asymptotic solutions to plane ice-water problems, J. Glaciology 8 (1969) 285-300; H. S. Carslaw and J. C. Jaeger, Conduction of Heat in Solids, 2nd ed., section 11.2",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.1405,
+  "unit": "relative fraction",
+  "percent_text": "<= 14.05%",
+  "error_kind": "relative",
+  "range": "0 < Ste <= 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Stefan problem: quasi-steady freezing or melting front (Stefan 1891), Stefan number up to 1",
+   "field": "Heat transfer: one-term series, lumped capacitance, fins, Stefan problem",
+   "range": "0 < Ste <= 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.1405,
+    "unit": "relative fraction",
+    "percent_text": "<= 14.05%",
+    "error_kind": "relative",
+    "range": "0 < Ste <= 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.1403796055372516,
+   "error_at_least_text": "14.037%",
+   "worst_point": {
+    "S": 1.0
+   },
+   "claim_quoted": "\"error of order not greater than Ste and typically much less\" (Lock 1969), no figure",
+   "verdict": "proven error supplied"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "[neglecting the sensible heat] introduces an error of order not greater than Ste and typically much less.",
+   "source": "Lock 1969, J. Glaciology 8, 285-300, discussion (the article page was read; an order-of-magnitude statement for Ste << 1, no percentage for this case)",
+   "url": "https://www.cambridge.org/core/journals/journal-of-glaciology/article/on-the-use-of-asymptotic-solutions-to-plane-icewater-problems/9B738CC0ECF037FD756B68F64EBBD14F"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "error of order not greater than Ste and typically much less (Lock 1969); no percentage stated",
+   "verdict": "proven error supplied",
+   "why": "The quasi-steady front is ahead of the exact one by between 14.03% and 14.05% at worst, at Ste = 1: 0.14 times Ste, in line with the order estimate"
+  }
+ ],
+ "verdict": "proven error supplied: The quasi-steady front is ahead of the exact one by between 14.03% and 14.05% at worst, at Ste = 1: 0.14 times Ste, in line with the order estimate",
+ "original_wording": "FOUND: Lock 1969 (article page read online): the error is stated as 'of order not greater than Ste and typically much less'; no percentage is given for the fixed-temperature (Neumann) case, and the ranges Ste <= 0.1 and Ste <= 1 are ours",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "stefan-melting-front",
+  "title": "Position of a melting or freezing front",
+  "page": "https://stoodfast.com/formulas/stefan-melting-front.html",
+  "json": "https://stoodfast.com/formulas/stefan-melting-front.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "Ste small ('Ste << 1'); proven here for 0 < Ste <= 1",
+  "proven_range": "Ste in [1e-4, 1] by the box prover; 0 < Ste <= 1e-4 by a lemma",
+  "proven_upper_bound": 0.1405,
+  "proven_upper_bound_pct": "14.05%",
+  "witness_lower_bound": 0.1403796055372516,
+  "witness_lower_bound_pct": "14.037%",
+  "witness_point": {
+   "S": 1.0
+  },
+  "lemmas": [
+   {
+    "range": "0 < Ste <= 1e-4",
+    "bound": 2.4999479187325374e-05,
+    "statement": "2 y (1 + 2y/3 - y^2/3) <= Ste <= 2 y exp(y), y = lambda^2 <= 2, so 0 <= sqrt(Ste/2)/lambda - 1 <= exp(y/2) - 1 (Q.ht_stefan_small_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.1405,
+    "largest_enclosed_error": 0.14042870354475548,
+    "boxes": 68,
+    "error_at_least": 0.1403796055372516,
+    "witness": {
+     "S": 1.0
+    },
+    "box": {
+     "S": [
+      0.0001,
+      1.0
+     ]
+    },
+    "log_scale": [
+     "S"
+    ],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.1405,
+      "proven": true
+     }
+    ],
+    "label": "quasi-steady front, Ste 1e-4-1",
+    "wall_seconds": 0.1
+   }
+  ],
+  "batch": "4",
+  "library_formula": "stefan-melting-front",
+  "area": "heat",
+  "title": "Stefan problem: quasi-steady freezing or melting front (Stefan 1891), Stefan number up to 1",
+  "plain": "How fast ice grows on a lake or a melt front moves into a solid: the quick estimate takes the temperature in the new layer as a straight line and neglects the heat stored in it. It is the standard first estimate in ice engineering, casting and latent-heat storage.",
+  "prior_error_analysis": "Lock 1969 plots the ratio of the asymptotic to the exact front position (minus one) against the initial-temperature ratio for several values of Ste (his Fig. 4) and gives 'less than 7%' for a constant-heat-flux case at modified Ste up to 0.8; the series lambda^2 = (Ste/2)(1 - Ste/3 + ...) is in the textbooks (error about Ste/6): ours is a proof of a known figure",
+  "error_kind": "relative",
+  "box_bound": 0.1405,
+  "lemma_bounds": [
+   2.4999479187325374e-05
+  ],
+  "claim_text": "\"error of order not greater than Ste and typically much less\" (Lock 1969), no figure",
+  "range_text": "0 < Ste <= 1",
+  "spoiled_test": "test_ht_stefan_two_sided_and_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "error of order not greater than Ste and typically much less (Lock 1969); no percentage stated",
+    "q": null,
+    "detail": "The quasi-steady front is ahead of the exact one by between 14.03% and 14.05% at worst, at Ste = 1: 0.14 times Ste, in line with the order estimate",
+    "kind": "relative",
+    "status": "proven",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "proven error supplied",
+  "label_before": "proven error supplied"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "proven error supplied",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

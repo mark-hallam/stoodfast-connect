@@ -1,7 +1,7 @@
 {
  "id": "peters-low-e",
  "kind": "proven error bound",
- "name": "T/T_circ = [(1 - e0^2)/(1 + 121 e0^2/304)^(870/2299)]^4 (Peters 1964, after Eq. 5.14; Man…",
+ "name": "Peters merger time, low-eccentricity form",
  "url": "https://stoodfast.com/claims/peters-low-e.json",
  "page": "https://stoodfast.com/claims/peters-low-e.html",
  "formula": "T/T_circ = [(1 - e0^2)/(1 + 121 e0^2/304)^(870/2299)]^4 (Peters 1964, after Eq. 5.14; Mandel Eq. 3)",
@@ -12,32 +12,36 @@
   "value": 0.02139,
   "unit": "relative fraction",
   "percent_text": "<= 2.139%",
-  "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.15] by the box prover",
+  "error_kind": "relative",
+  "range": "0 <= e0 <= 0.15",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
  },
  "results": [
   {
-   "name": "T/T_circ = [(1 - e0^2)/(1 + 121 e0^2/304)^(870/2299)]^4 (Peters 1964, after Eq. 5.14; Man…",
-   "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.15] by the box prover",
+   "name": "Peters merger time, low-eccentricity form",
+   "field": "Gravitational waves",
+   "range": "0 <= e0 <= 0.15",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.02139,
     "unit": "relative fraction",
     "percent_text": "<= 2.139%",
-    "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.15] by the box prover",
+    "error_kind": "relative",
+    "range": "0 <= e0 <= 0.15",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
-   "error_at_least": 0.021370687214918922,
+   "error_at_least": 0.02137068721491892,
+   "error_at_least_text": "2.137%",
    "worst_point": {
     "e0": 0.15000000000000002,
     "1-e0": 0.85
    },
-   "claim_quoted": "low-eccentricity cutoff 0.15 'to keep relative error below approximately 2%'",
-   "verdict": "holds only to rounding ('approximately 2%')"
+   "claim_quoted": "relative error below approximately 2% (LEGWORK documentation)",
+   "verdict": "holds only to rounding"
   }
  ],
  "claims_quoted": [
@@ -49,17 +53,18 @@
  ],
  "verdicts": [
   {
-   "claim": "relative error below approximately 2% for e0 <= 0.15",
+   "claim": "the cutoff 0.15 'to keep relative error below approximately 2%' (LEGWORK documentation) [original]",
    "verdict": "holds only to rounding",
-   "why": "proven at most 2.139%; at least 2.137% at e0 = 0.1500. The formula is never above the exact time (a lemma: 1/H <= R)."
+   "why": "quoted 2%; proven between 2.137% and 2.139%: above the quoted figure by 6.8% of it at least, and equal to it at the digits quoted. Largest at e0 = 0.15. The formula is never above the exact time (a lemma)"
   }
  ],
- "verdict": "holds only to rounding ('approximately 2%')",
+ "verdict": "holds only to rounding: quoted 2%; proven between 2.137% and 2.139%: above the quoted figure by 6.8% of it at least, and equal to it at the digits quoted. Largest at e0 = 0.15. The formula is never above the exact time (a lemma)",
  "original_wording": "As above.",
  "proof": {
-  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "peters-eccentric-inspiral-time",
@@ -73,7 +78,7 @@
   "proven_range": "e0 in [0, 0.01] by a lemma, [0.01, 0.15] by the box prover",
   "proven_upper_bound": 0.02139,
   "proven_upper_bound_pct": "2.139%",
-  "witness_lower_bound": 0.021370687214918922,
+  "witness_lower_bound": 0.02137068721491892,
   "witness_lower_bound_pct": "2.137%",
   "witness_point": {
    "e0": 0.15000000000000002,
@@ -102,7 +107,7 @@
     "bound": 0.02139,
     "largest_enclosed_error": 0.021381139441598168,
     "boxes": 51,
-    "error_at_least": 0.021370687214918922,
+    "error_at_least": 0.02137068721491892,
     "witness": {
      "y": 0.85
     },
@@ -126,10 +131,36 @@
     "wall_seconds": 0.8
    }
   ],
-  "batch": "3"
+  "batch": "3",
+  "title": "Peters merger time, low-eccentricity form",
+  "area": "gravitational-waves",
+  "range_text": "0 <= e0 <= 0.15",
+  "claim_text": "relative error below approximately 2% (LEGWORK documentation)",
+  "error_kind": "relative",
+  "library_formula": "peters-eccentric-inspiral-time",
+  "judged": [
+   {
+    "claim": "the cutoff 0.15 'to keep relative error below approximately 2%' (LEGWORK documentation)",
+    "quoted": "2%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Largest at e0 = 0.15. The formula is never above the exact time (a lemma)",
+    "q": 0.02,
+    "unit": 0.01,
+    "W": 0.02137068721491892,
+    "B": 0.02139,
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "3"
 }

@@ -1,0 +1,156 @@
+{
+ "id": "as-4-3-98-cos",
+ "kind": "proven error bound",
+ "name": "Cosine on 0 <= x <= pi/2, even polynomial of degree 4 (Abramowitz and Stegun 4.3.98)",
+ "url": "https://stoodfast.com/claims/as-4-3-98-cos.json",
+ "page": "https://stoodfast.com/claims/as-4-3-98-cos.html",
+ "formula": "cos x ~ 1 + a2 x^2 + ... + a4 x^4; a2..a4 = -0.49670, 0.03705",
+ "exact_reference": "cos x by its power series in x^2 (31 terms and a proven remainder), subtracted from the polynomial coefficient by coefficient, so no 0/0 is formed at x = 0; swept over s in [0, 1] with x = s pi/2",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.3.98, p. 76, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation B. Carlson and M. Goldstein, Rational Approximation of Functions, Los Alamos Scientific Laboratory report LA-1943 (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.001189,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.001189 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 <= x <= pi/2",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Cosine on 0 <= x <= pi/2, even polynomial of degree 4 (Abramowitz and Stegun 4.3.98)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 <= x <= pi/2",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.001189,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.001189 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x <= pi/2",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.001187937208912674,
+   "error_at_least_text": "0.0011879",
+   "worst_point": {
+    "s": 0.8717822718620302
+   },
+   "claim_quoted": "|eps| <= 9e-4 (A&S 4.3.98)",
+   "verdict": "too optimistic"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "cos x = 1 + a2 x^2 + ... + a4 x^4 + eps(x), |eps(x)| <= 9 x 10^-4  [0 <= x <= pi/2]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.3.98, p. 76 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_76.htm",
+   "claimed_error": 0.0009,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| <= 9e-4 (handbook 4.3.98)",
+   "verdict": "claim too optimistic",
+   "why": "quoted 0.0009; proven between 0.0011879 and 0.001189: above the quoted figure by 31% of it at least, and not equal to it at the digits quoted. |eps| is at least 0.0011879 at the witness point, at least 31.9% above the printed 9e-4, and at most 0.001189 anywhere in the range"
+  }
+ ],
+ "verdict": "too optimistic: quoted 0.0009; proven between 0.0011879 and 0.001189: above the quoted figure by 31% of it at least, and not equal to it at the digits quoted. |eps| is at least 0.0011879 at the witness point, at least 31.9% above the printed 9e-4, and at most 0.001189 anywhere in the range",
+ "original_wording": "FOUND: read on the scanned page 76 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_76.htm); in plain-text transcription: \"cos x = 1 + a2 x^2 + ... + a4 x^4 + eps(x), |eps(x)| <= 9 x 10^-4  [0 <= x <= pi/2]\". The handbook's own source (Carlson and Goldstein 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 <= x <= pi/2",
+  "proven_range": "0 <= x <= pi/2 by the box prover: the whole printed range, both ends included",
+  "proven_upper_bound": 0.001189,
+  "proven_upper_bound_text": "0.001189",
+  "witness_lower_bound": 0.001187937208912674,
+  "witness_lower_bound_text": "0.0011879",
+  "witness_point": {
+   "s": 0.8717822718620302
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.001189,
+    "largest_enclosed_error": 0.0011887518629957942,
+    "boxes": 19,
+    "error_at_least": 0.001187937208912674,
+    "witness": {
+     "s": 0.8717822718620302
+    },
+    "box": {
+     "s": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.001189,
+      "proven": true
+     }
+    ],
+    "label": "4.3.98 whole range",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Cosine on 0 <= x <= pi/2, even polynomial of degree 4 (Abramowitz and Stegun 4.3.98)",
+  "plain": "A polynomial for the cosine on the first quarter turn, from the handbook's table of approximations used in early computer libraries and still copied into embedded and graphics code.",
+  "prior_error_analysis": "none found: the handbook's figure is copied widely without a derivation, and no published statement of the true largest error of the formula as printed was found.",
+  "error_kind": "absolute",
+  "box_bound": 0.001189,
+  "lemma_bounds": [],
+  "claim_text": "|eps| <= 9e-4 (A&S 4.3.98)",
+  "range_text": "0 <= x <= pi/2",
+  "spoiled_test": "test_as_circular_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps). Witness s = 0.871782, that is x = s pi/2 = 1.36939.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|eps| <= 9e-4 (handbook 4.3.98)",
+    "q": 0.0009,
+    "unit": 0.0001,
+    "W": 0.001187937208912674,
+    "B": 0.001189,
+    "measured": false,
+    "detail": "|eps| is at least 0.0011879 at the witness point, at least 31.9% above the printed 9e-4, and at most 0.001189 anywhere in the range",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim too optimistic"
+   }
+  ],
+  "category": "too optimistic",
+  "label_before": "too optimistic"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

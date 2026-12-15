@@ -12,7 +12,8 @@
   "value": 0.00332,
   "unit": "relative fraction",
   "percent_text": "<= 0.332%",
-  "range": "f 0–1",
+  "error_kind": "relative",
+  "range": "f 0-1",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
@@ -20,24 +21,26 @@
  "results": [
   {
    "name": "Forbes barrier function v(f)",
-   "field": "field emission",
-   "range": "f 0–1",
+   "field": "Field emission",
+   "range": "f 0-1",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.00332,
     "unit": "relative fraction",
     "percent_text": "<= 0.332%",
-    "range": "f 0–1",
+    "error_kind": "relative",
+    "range": "f 0-1",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
    },
    "error_at_least": 0.0033179548779434295,
+   "error_at_least_text": "0.3317%",
    "worst_point": {
     "f": 0.29557674443416043
    },
-   "claim_quoted": "within 0.33%",
-   "verdict": "Holds only to rounding."
+   "claim_quoted": "to within 0.33% (Forbes 2006)",
+   "verdict": "holds only to rounding"
   }
  ],
  "claims_quoted": [
@@ -67,32 +70,33 @@
  ],
  "verdicts": [
   {
-   "claim": "to within 0.33% (Forbes 2006)",
-   "verdict": "claim holds only to rounding",
-   "why": "the largest relative error is proven to lie between 0.3318% and 0.332% (at f = 0.2956): above 0.33%, but it rounds to 0.33%"
+   "claim": "exact values of v(y) to within 0.33% in 0 <= y <= 1 (Forbes 2006, abstract) [original]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.33%; proven between 0.33179% and 0.332%: above the quoted figure by 0.54% of it at least, and equal to it at the digits quoted"
   },
   {
-   "claim": "better than 0.35% (Forbes, arXiv:1111.7298)",
+   "claim": "precise to better than 0.35% (Forbes, arXiv:1111.7298) [later source]",
    "verdict": "claim holds",
-   "why": "proven at most 0.332%"
+   "why": "quoted 0.35%; proven between 0.33179% and 0.332%: the ceiling is at or below the quoted figure"
   },
   {
-   "claim": "maximum error magnitude 0.0024 (absolute)",
+   "claim": "maximum error magnitude 0.0024 (Forbes, arXiv:2107.08801): an absolute error [later source]",
    "verdict": "claim holds",
-   "why": "the largest absolute error is proven between 0.002377 and 0.002379 (at f = 0.1757), which is 0.0024 to two figures"
+   "why": "quoted 0.0024; proven between 0.0023771 and 0.002379: the ceiling is at or below the quoted figure"
   },
   {
-   "claim": "absolute error below 0.0025 (Deane, Forbes and Shail)",
+   "claim": "absolute error below 0.0025 (Deane, Forbes and Shail 2007) [later source]",
    "verdict": "claim holds",
-   "why": "proven at most 0.002379"
+   "why": "quoted 0.0025; proven between 0.0023771 and 0.002379: the ceiling is at or below the quoted figure"
   }
  ],
- "verdict": "0.33% holds only to rounding; 0.35%, 0.0024 and 0.0025 hold",
+ "verdict": "holds only to rounding: quoted 0.33%; proven between 0.33179% and 0.332%: above the quoted figure by 0.54% of it at least, and equal to it at the digits quoted",
  "original_wording": "seen (the 2006 abstract): 'to within 0.33% in 0 <= y <= 1'",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "fowler-nordheim-murphy-good-emission",
@@ -113,7 +117,7 @@
   },
   "absolute_error": {
    "proven_upper_bound": 0.002379,
-   "witness_lower_bound": 0.0023771850054490943,
+   "witness_lower_bound": 0.002377185005449094,
    "witness_point": {
     "f": 0.17565337005697257
    }
@@ -167,7 +171,7 @@
     "bound": 0.002379,
     "largest_enclosed_error": 0.002378892424666938,
     "boxes": 451,
-    "error_at_least": 0.0023771850054490943,
+    "error_at_least": 0.002377185005449094,
     "witness": {
      "f": 0.17565337005697257
     },
@@ -191,10 +195,71 @@
     "wall_seconds": 1.0
    }
   ],
-  "batch": "2a"
+  "batch": "2a",
+  "title": "Forbes barrier function v(f)",
+  "area": "field-emission",
+  "range_text": "f 0-1",
+  "claim_text": "to within 0.33% (Forbes 2006)",
+  "error_kind": "relative",
+  "library_formula": "fowler-nordheim-murphy-good-emission",
+  "judged": [
+   {
+    "claim": "exact values of v(y) to within 0.33% in 0 <= y <= 1 (Forbes 2006, abstract)",
+    "quoted": "0.33%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.0033,
+    "unit": 0.0001,
+    "W": 0.0033179548779434295,
+    "B": 0.00332,
+    "label": "holds only to rounding"
+   },
+   {
+    "claim": "precise to better than 0.35% (Forbes, arXiv:1111.7298)",
+    "quoted": "0.35%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.0035,
+    "unit": 0.0001,
+    "W": 0.0033179548779434295,
+    "B": 0.00332,
+    "label": "claim holds"
+   },
+   {
+    "claim": "maximum error magnitude 0.0024 (Forbes, arXiv:2107.08801): an absolute error",
+    "quoted": "0.0024",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "absolute",
+    "q": 0.0024,
+    "unit": 0.0001,
+    "W": 0.002377185005449094,
+    "B": 0.002379,
+    "label": "claim holds"
+   },
+   {
+    "claim": "absolute error below 0.0025 (Deane, Forbes and Shail 2007)",
+    "quoted": "0.0025",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "absolute",
+    "q": 0.0025,
+    "unit": 0.0001,
+    "W": 0.002377185005449094,
+    "B": 0.002379,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds only to rounding"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "2a"
 }

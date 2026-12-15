@@ -1,0 +1,266 @@
+{
+ "id": "special-stirling-from-1",
+ "kind": "proven error bound",
+ "name": "Stirling's formula for the factorial, from n = 1 (Stirling 1730)",
+ "url": "https://stoodfast.com/claims/special-stirling-from-1.json",
+ "page": "https://stoodfast.com/claims/special-stirling-from-1.html",
+ "formula": "x! = Gamma(x+1) ~ sqrt(2 pi x) (x/e)^x; the same error function describes Gamma(z) ~ sqrt(2 pi/z) (z/e)^z at z = x",
+ "exact_reference": "Gamma(x+1) = x! for real x (the gamma function). ln Gamma = Stirling's leading terms + Binet's function mu(x); mu is enclosed from Arb's ln Gamma for x <= 8 or 16 (monotone, so by its end values) and, beyond, by Stirling's series in t = 1/x with the first neglected term as a proven remainder bound (the series is enveloping for real x > 0), which also covers the limit x -> oo",
+ "citation": "J. Stirling, Methodus Differentialis (1730); A. de Moivre, Miscellanea Analytica (1730)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.07791,
+  "unit": "relative fraction",
+  "percent_text": "<= 7.791%",
+  "error_kind": "relative",
+  "range": "x >= 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Stirling's formula for the factorial, from n = 1 (Stirling 1730)",
+   "field": "Gamma function, Lambert W, error function and normal distribution: closed forms in general use",
+   "range": "x >= 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.07791,
+    "unit": "relative fraction",
+    "percent_text": "<= 7.791%",
+    "error_kind": "relative",
+    "range": "x >= 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.07786299110421088,
+   "error_at_least_text": "7.7862%",
+   "worst_point": {
+    "x": 1.0
+   },
+   "claim_quoted": "'about 8% wrong for 1!' (Sethna, Cornell)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "This formula is about 8% wrong for 1!, and 0.8% wrong for 10!",
+   "source": "J. P. Sethna (Cornell), web page 'Stirling's Formula for N!' (read)",
+   "url": "https://sethna.lassp.cornell.edu/Cracks/Stirling.html",
+   "claimed_error": 0.08,
+   "kind": "relative"
+  },
+  {
+   "wording": "It is a good approximation, leading to accurate results even for small values of n.",
+   "source": "Wikipedia, 'Stirling's approximation' (read)",
+   "url": "https://en.wikipedia.org/wiki/Stirling%27s_approximation"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "about 8% wrong for 1! (Sethna's page), for the traditional form sqrt(2 pi N)(N/e)^N [original]",
+   "verdict": "claim holds",
+   "why": "quoted 8%; proven between 7.7862% and 7.791%: the ceiling is at or below the quoted figure. At x = 1, the largest error anywhere on x >= 1"
+  },
+  {
+   "claim": "the same sentence for the form displayed on the page, Gamma(z) at z = N + 1 = 2 [original]",
+   "verdict": "claim holds",
+   "why": "quoted 8%; proven between 4.0497% and 4.052%: the ceiling is at or below the quoted figure. At z = 2, the largest error on z >= 2"
+  }
+ ],
+ "verdict": "holds: quoted 8%; proven between 7.7862% and 7.791%: the ceiling is at or below the quoted figure. At x = 1, the largest error anywhere on x >= 1",
+ "original_wording": "FOUND (secondary sources read directly; Stirling's and de Moivre's originals state no percentage). Sethna's page displays the form N! ~ sqrt(2 pi/(N+1)) e^-(N+1) (N+1)^(N+1) and mentions the traditional N! ~ (N/e)^N sqrt(2 pi N) as 'not quite as accurate'; his figures 8% and 0.8% are the traditional form's, so both readings are proven",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "stirling-factorial",
+  "title": "Stirling's approximation to n!",
+  "page": "https://stoodfast.com/formulas/stirling-factorial.html",
+  "json": "https://stoodfast.com/formulas/stirling-factorial.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "n = 1 (and, read as a ceiling, every n >= 1)",
+  "proven_range": "every real x >= 1: x in [1, 8] by the box prover with Arb's ln Gamma, x >= 8 by the box prover over t = 1/x in [0, 1/8] with the Stirling-series enclosure. Second reading (Gamma(z) form at z = N + 1 >= 2): x in [2, 8] and x >= 8 the same way",
+  "proven_upper_bound": 0.07791,
+  "proven_upper_bound_pct": "7.791%",
+  "witness_lower_bound": 0.07786299110421088,
+  "witness_lower_bound_pct": "7.7862%",
+  "witness_point": {
+   "x": 1.0
+  },
+  "lemmas": [
+   {
+    "range": "x >= 8",
+    "bound": 0.07791,
+    "statement": "mu(x) = ln Gamma(x) - (x - 1/2) ln x + x - (1/2) ln(2 pi) equals Stirling's series to 15 terms plus a remainder no larger than the 16th term, and the same for the derivative (DLMF 5.11(ii); Alzer 1997, Theorem 8: complete monotonicity of the remainders). The error is then proven over t = 1/x by the box prover, t = 0 (x -> oo) included (Q.sf_mu_t)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.07791,
+    "largest_enclosed_error": 0.07787683015247479,
+    "boxes": 9,
+    "error_at_least": 0.07786299110421088,
+    "witness": {
+     "x": 1.0
+    },
+    "box": {
+     "x": [
+      1,
+      8
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.07791,
+      "proven": true
+     }
+    ],
+    "label": "Stirling, x in [1, 8]",
+    "wall_seconds": 0.0
+   },
+   {
+    "proven": true,
+    "bound": 0.07791,
+    "largest_enclosed_error": 0.010406581737901698,
+    "boxes": 1,
+    "error_at_least": 0.005194119587235299,
+    "witness": {
+     "t": 0.0625
+    },
+    "box": {
+     "t": [
+      0,
+      0.125
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "label": "Stirling, x >= 8 (t = 1/x in [0, 1/8])",
+    "wall_seconds": 0.0
+   },
+   {
+    "proven": true,
+    "bound": 0.04052,
+    "largest_enclosed_error": 0.04051962403761252,
+    "boxes": 7,
+    "error_at_least": 0.040497824255508415,
+    "witness": {
+     "x": 2.0
+    },
+    "box": {
+     "x": [
+      2,
+      8
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.04052,
+      "proven": true
+     }
+    ],
+    "label": "Stirling, x in [2, 8]",
+    "wall_seconds": 0.0
+   },
+   {
+    "proven": true,
+    "bound": 0.04052,
+    "largest_enclosed_error": 0.010406581737901698,
+    "boxes": 1,
+    "error_at_least": 0.005194119587235299,
+    "witness": {
+     "t": 0.0625
+    },
+    "box": {
+     "t": [
+      0,
+      0.125
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "label": "Stirling, x >= 8 at the x >= 2 bound",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": "stirling-factorial",
+  "area": "special",
+  "title": "Stirling's formula for the factorial, from n = 1 (Stirling 1730)",
+  "plain": "The standard shortcut for factorials and the gamma function, used throughout statistics, statistical physics and combinatorics.",
+  "prior_error_analysis": "Proven two-sided bounds are classical: Robbins 1955 (Amer. Math. Monthly 62, 26-29), sqrt(2 pi n) (n/e)^n e^(1/(12n+1)) < n! < sqrt(2 pi n) (n/e)^n e^(1/(12n)) for positive integers n (quoted in Wikipedia 'Stirling's approximation' and MathWorld); the enveloping Stirling series (DLMF 5.11(ii)) gives the same for real x. Ours is a proof of a known figure, extended to every real x in the range",
+  "error_kind": "relative",
+  "box_bound": 0.07791,
+  "lemma_bounds": [],
+  "second_reading": {
+   "range": "z >= 2",
+   "proven_upper_bound": 0.04052,
+   "witness_lower_bound": 0.040497824255508415,
+   "witness_point": {
+    "x": 2.0
+   }
+  },
+  "claim_text": "'about 8% wrong for 1!' (Sethna, Cornell)",
+  "range_text": "x >= 1",
+  "spoiled_test": "test_sf_gamma_bounds_two_sided_and_spoiled",
+  "notes": "The error is 1 - exp(-mu(x)) and mu decreases, so the largest error is at the left end of any range; the proof here does not use that monotonicity.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "about 8% wrong for 1! (Sethna's page), for the traditional form sqrt(2 pi N)(N/e)^N",
+    "quoted": "8%",
+    "origin": "original",
+    "reading_of": "about 8% wrong for 1!",
+    "detail": "At x = 1, the largest error anywhere on x >= 1",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.08,
+    "unit": 0.01,
+    "W": 0.07786299110421088,
+    "B": 0.07791,
+    "label": "claim holds"
+   },
+   {
+    "claim": "the same sentence for the form displayed on the page, Gamma(z) at z = N + 1 = 2",
+    "quoted": "8%",
+    "origin": "original",
+    "reading_of": "about 8% wrong for 1!",
+    "detail": "At z = 2, the largest error on z >= 2",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.08,
+    "unit": 0.01,
+    "W": 0.040497824255508415,
+    "B": 0.04052,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

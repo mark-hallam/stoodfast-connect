@@ -1,0 +1,409 @@
+{
+ "id": "perrin-ellipsoid-friction-factor",
+ "title": "Perrin friction factor of a prolate spheroid",
+ "computes": "the orientation-averaged translational friction coefficient of a prolate spheroid, divided by the friction of a sphere of equal volume (the Perrin shape factor F = f/f0)",
+ "plain": "",
+ "fields": [
+  "biophysics",
+  "fluids",
+  "chemistry"
+ ],
+ "exact_definition": {
+  "text": "F = sqrt(p**2 - 1)/(p**(1/3)*log(p + sqrt(p**2 - 1)))",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/perrin-ellipsoid-friction-factor.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "friction coefficient of a prolate spheroid (semi-axes a > b)",
+  "expression": "6*pi*eta*sqrt(a**2 - b**2)/log((a + sqrt(a**2 - b**2))/b)",
+  "source": "F. Perrin, J. Phys. Radium 7, 1 (1936)",
+  "note": "not yet judged"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "hydrodynamic drag of an ellipsoid",
+   "what": "Stokes-flow resistance of an ellipsoid translating along its axes",
+   "source": "A. Oberbeck, J. reine angew. Math. 81, 62 (1876)"
+  },
+  {
+   "stage": "exact closed form for spheroids, orientation-averaged",
+   "what": "Perrin's friction ratios for prolate and oblate ellipsoids of revolution, used to infer molecular shape from diffusion and sedimentation",
+   "source": "F. Perrin, J. Phys. Radium 7, 1 (1936)"
+  },
+  {
+   "stage": "correction and restatement",
+   "what": "Brownian motion of an ellipsoid, a correction to Perrin's results (rotational part)",
+   "source": "S. H. Koenig, Biopolymers 14, 2421 (1975)"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-medium)",
+  "review": "minor issues",
+  "reference": "F. Perrin, 'Mouvement brownien d'un ellipsoide (II). Rotation libre et dépolarisation des fluorescences. Translation et diffusion de molécules ellipsoidales', J. Phys. Radium 7, 1–11 (1936); C. R. Cantor and P. R. Schimmel, Biophysical Chemistry Part II, W. H. Freeman (1980), Ch. 10."
+ },
+ "published_values": [
+  {
+   "at": {
+    "p": 10
+   },
+   "value": 1.543,
+   "tolerance": 0.001,
+   "source": "Tabulated Perrin factor for a prolate ellipsoid of axial ratio 10, F = 1.543 (C. R. Cantor and P. R. Schimmel, Biophysical Chemistry Part II, W. H. Freeman 1980, chapter 10; exact table and page to trace)"
+  },
+  {
+   "at": {
+    "p": 2
+   },
+   "value": 1.044,
+   "tolerance": 0.001,
+   "source": "Tabulated Perrin factor for a prolate ellipsoid of axial ratio 2, F = 1.044 (Cantor and Schimmel 1980, chapter 10; exact table and page to trace)"
+  }
+ ],
+ "defined_for": "the orientation-averaged translational friction coefficient of a prolate spheroid, divided by the friction of a sphere of equal volume (the Perrin shape factor F = f/f0)",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "kirkwood-riseman-hydrodynamic-radius",
+   "to_title": "Hydrodynamic radius of a Gaussian bead chain from the Kirkwood double sum",
+   "kind": "formula",
+   "note": "the rigid-body friction a Stokes-sphere estimate compares against"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "einstein-relation",
+   "to_title": "Einstein relation",
+   "kind": "formula",
+   "note": "D = k_B*T/f turns the friction factor into a diffusion coefficient"
+  },
+  {
+   "type": "limit of",
+   "direction": "out",
+   "to": "oseen-sphere-drag",
+   "to_title": "Oseen-corrected drag on a sphere",
+   "kind": "formula",
+   "note": "at p = 1 the spheroid is a sphere and f reduces to Stokes drag 6*pi*eta*R (F = 1)"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "ellipsoid-demagnetizing-factor",
+   "to_title": "Demagnetizing factor of a spheroid",
+   "kind": "formula",
+   "note": "both reduce ellipsoidal integrals to sqrt(p**2-1) with acosh or atan for spheroids"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "hadamard-rybczynski-drop-velocity",
+   "to_title": "Terminal velocity of a slow drop or bubble",
+   "kind": "formula",
+   "note": "another exact Stokes-flow correction to sphere drag"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "renkin-hindered-pore-diffusion",
+   "to_title": "Hindered diffusion in a cylindrical pore",
+   "kind": "formula",
+   "note": "hydrodynamic friction controls the diffusion of macromolecules"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "perrin-fluorescence-anisotropy",
+   "to_title": "Perrin equation for steady-state fluorescence anisotropy",
+   "kind": "formula",
+   "note": "Perrin's friction factors extend the spherical-rotor picture assumed here to ellipsoidal molecules"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "svedberg-molar-mass",
+   "to_title": "Svedberg molar mass from sedimentation and diffusion",
+   "kind": "formula",
+   "note": "the friction coefficient cancelled here is what carries the shape information"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "brenner-sphere-wall-drag",
+   "to_title": "Drag on a sphere moving towards a wall",
+   "kind": "formula",
+   "note": "friction factor relative to a Stokes sphere"
+  },
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "jeffery-ellipsoid-orbit-period",
+   "to_title": "Jeffery orbit period of a rigid ellipsoid in simple shear",
+   "kind": "formula",
+   "note": "Stokes-flow hydrodynamics of a rigid axisymmetric ellipsoid parameterized by its aspect ratio"
+  },
+  {
+   "type": "related",
+   "direction": "in",
+   "to": "sutherland-einstein-slip-diffusivity",
+   "to_title": "Sutherland-Einstein slip diffusivity",
+   "kind": "formula",
+   "note": "generalizes Stokes-Einstein drag to non-spherical ellipsoids under no-slip"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/perrin-ellipsoid-friction-factor.html",
+ "json": "https://stoodfast.com/formulas/perrin-ellipsoid-friction-factor.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:d8fde36d9304aaead99d8dc19b5168d0078c6b88409d2419110124c1d30814be",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "sqrt(p^2 - 1)/(log(p + sqrt(p^2 - 1))*p^(1/3))"
+   },
+   "latex": {
+    "target": "\\frac{\\sqrt{{p}^{2} - 1}}{\\ln\\left(p + \\sqrt{{p}^{2} - 1}\\right) {p}^{\\frac{1}{3}}}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><msqrt><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>&#x2212;</mo><mn>1</mn></mrow></msqrt></mrow><mrow><mrow><mi mathvariant=\"normal\">ln</mi><mrow><mo>(</mo><mrow><mrow><mi>p</mi><mo>+</mo><msqrt><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>&#x2212;</mo><mn>1</mn></mrow></msqrt></mrow></mrow><mo>)</mo></mrow></mrow><mo>&#x2062;</mo><msup><mi>p</mi><mfrac><mn>1</mn><mn>3</mn></mfrac></msup></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(p):\n    return (mp.power(mp.log((p + mp.power((mp.mpf(-1) + mp.power(p, mp.mpf(2))), mp.mpf(1)/2))), mp.mpf(-1)) * mp.power((mp.mpf(-1) + mp.power(p, mp.mpf(2))), mp.mpf(1)/2) * mp.power(p, mp.mpf(-1)/3))\n"
+   },
+   "symbols": {
+    "p": {
+     "unit": "1",
+     "meaning": "axial ratio a/b of the prolate spheroid (a = semi-axis of symmetry, b = equatorial semi-axis), p > 1",
+     "range": [
+      2,
+      200
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "log": "log(x): the natural logarithm"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 4.162141812354937e-51
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "p": "2.0"
+     },
+     "value": "1.04386756798276294925774039702"
+    },
+    {
+     "at": {
+      "p": "2.5485499714062674"
+     },
+     "value": "1.08087545760595160114853678841"
+    },
+    {
+     "at": {
+      "p": "3.247553478377444"
+     },
+     "value": "1.12997033174325102418653753267"
+    },
+    {
+     "at": {
+      "p": "4.1382761622295785"
+     },
+     "value": "1.19189855862621361983509780991"
+    },
+    {
+     "at": {
+      "p": "5.273301797460717"
+     },
+     "value": "1.26759340411779182632093880443"
+    },
+    {
+     "at": {
+      "p": "6.719636572567563"
+     },
+     "value": "1.35820564100388318895303078467"
+    },
+    {
+     "at": {
+      "p": "8.562664797438789"
+     },
+     "value": "1.46513555498372882568939393268"
+    },
+    {
+     "at": {
+      "p": "10.911189562337036"
+     },
+     "value": "1.59006702635693953396251425716"
+    },
+    {
+     "at": {
+      "p": "13.903855923551212"
+     },
+     "value": "1.73500474059623883457014682199"
+    },
+    {
+     "at": {
+      "p": "17.71733580820165"
+     },
+     "value": "1.90231579843944230135313992587"
+    },
+    {
+     "at": {
+      "p": "22.57675783369378"
+     },
+     "value": "2.09477710729568644400033071026"
+    },
+    {
+     "at": {
+      "p": "28.768997765753262"
+     },
+     "value": "2.31562999874596476125656929107"
+    },
+    {
+     "at": {
+      "p": "36.65961421664872"
+     },
+     "value": "2.56864357880198937708795742094"
+    },
+    {
+     "at": {
+      "p": "46.71442938180243"
+     },
+     "value": "2.85818840929576516980088807556"
+    },
+    {
+     "at": {
+      "p": "59.527028832626364"
+     },
+     "value": "3.18932225754256154767584006288"
+    },
+    {
+     "at": {
+      "p": "75.853803814645"
+     },
+     "value": "3.56788984568709976826780015015"
+    },
+    {
+     "at": {
+      "p": "96.65860477143505"
+     },
+     "value": "4.00063878503336263584603710555"
+    },
+    {
+     "at": {
+      "p": "123.16964221320524"
+     },
+     "value": "4.49535419715753907489990589279"
+    },
+    {
+     "at": {
+      "p": "156.95199407029216"
+     },
+     "value": "5.06101490644232899066874951679"
+    },
+    {
+     "at": {
+      "p": "200.0"
+     },
+     "value": "5.70797454331233871293440349605"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/perrin-ellipsoid-friction-factor.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "p from 2 to 200",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/biophysics/perrin-ellipsoid-friction-factor.json",
+  "applies_to": "exact_definition",
+  "independent_review": "minor issues"
+ },
+ "sources": [
+  "F. Perrin, J. Phys. Radium 7, 1 (1936)",
+  "A. Oberbeck, J. reine angew. Math. 81, 62 (1876)",
+  "S. H. Koenig, Biopolymers 14, 2421 (1975)",
+  "C. R. Cantor and P. R. Schimmel, Biophysical Chemistry Part II, W. H. Freeman (1980)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "perrin-ellipsoid-friction-factor",
+  "permanent_url": "https://stoodfast.com/formulas/perrin-ellipsoid-friction-factor.html",
+  "json": "https://stoodfast.com/formulas/perrin-ellipsoid-friction-factor.json",
+  "fingerprint": "nff1:d8fde36d9304aaead99d8dc19b5168d0078c6b88409d2419110124c1d30814be",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "9a5dd2771249d72a",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "F": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "p": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "log": {
+    "dlmf": "https://dlmf.nist.gov/4",
+    "dlmf_title": "Elementary Functions"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Perrin friction factor of a prolate spheroid.\" Stoodfast formula library, formula perrin-ellipsoid-friction-factor, record version 9a5dd2771249d72a, 2026-12-10. https://stoodfast.com/formulas/perrin-ellipsoid-friction-factor.html",
+  "bibtex": "https://stoodfast.com/formulas/perrin-ellipsoid-friction-factor.bib",
+  "csl_json": "https://stoodfast.com/formulas/perrin-ellipsoid-friction-factor.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "F",
+  "unit": "1",
+  "meaning": "Perrin translational friction factor f/f0, with f0 = 6*pi*eta*(a*b**2)**(1/3) the Stokes friction of the sphere of equal volume"
+ }
+}

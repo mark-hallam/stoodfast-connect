@@ -1,0 +1,162 @@
+{
+ "id": "as-4-2-47-pow10",
+ "kind": "proven error bound",
+ "name": "Power of ten 10^x on 0 <= x <= 1, square of a polynomial of degree 7 (Abramowitz and Stegun 4.2.47)",
+ "url": "https://stoodfast.com/claims/as-4-2-47-pow10.json",
+ "page": "https://stoodfast.com/claims/as-4-2-47-pow10.html",
+ "formula": "10^x ~ (1 + a1 x + ... + a7 x^7)^2; a1..a7 = 1.15129277603, 0.66273088429, 0.25439357484, 0.07295173666, 0.01742111988, 0.00255491796, 0.00093264267",
+ "exact_reference": "10^x = exp(x ln 10) (Arb)",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.2.47, p. 71, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 4.96e-08,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 4.96e-8 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 <= x <= 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Power of ten 10^x on 0 <= x <= 1, square of a polynomial of degree 7 (Abramowitz and Stegun 4.2.47)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 <= x <= 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 4.96e-08,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 4.96e-8 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x <= 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 4.9574263645571096e-08,
+   "error_at_least_text": "4.9574e-8",
+   "worst_point": {
+    "x": 1.0
+   },
+   "claim_quoted": "|eps| < 5e-8 (A&S 4.2.47)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "10^x = (1 + a1 x + ... + a7 x^7)^2 + eps(x), |eps(x)| < 5 x 10^-8  [0 <= x <= 1]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.2.47, p. 71 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_71.htm",
+   "claimed_error": 5e-08,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| < 5e-8 (handbook 4.2.47)",
+   "verdict": "claim holds",
+   "why": "quoted 5e-08; proven between 4.9574e-8 and 4.96e-8: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 4.9574e-08 and 4.96e-08, that is 99.2% of the printed figure at most"
+  }
+ ],
+ "verdict": "holds: quoted 5e-08; proven between 4.9574e-8 and 4.96e-8: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 4.9574e-08 and 4.96e-08, that is 99.2% of the printed figure at most",
+ "original_wording": "FOUND: read on the scanned page 71 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_71.htm); in plain-text transcription: \"10^x = (1 + a1 x + ... + a7 x^7)^2 + eps(x), |eps(x)| < 5 x 10^-8  [0 <= x <= 1]\". The handbook's own source (Hastings 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 <= x <= 1",
+  "proven_range": "0 <= x <= 1 by the box prover: the whole printed range, both ends included",
+  "proven_upper_bound": 4.96e-08,
+  "proven_upper_bound_text": "4.96e-8",
+  "witness_lower_bound": 4.9574263645571096e-08,
+  "witness_lower_bound_text": "4.9574e-8",
+  "witness_point": {
+   "x": 1.0
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 4.96e-08,
+    "largest_enclosed_error": 4.9599383508915036e-08,
+    "boxes": 25751,
+    "error_at_least": 4.9574263645571096e-08,
+    "witness": {
+     "x": 1.0
+    },
+    "box": {
+     "x": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 1.1,
+    "attempts": [
+     {
+      "bound": 4.96e-08,
+      "proven": true
+     }
+    ],
+    "label": "4.2.47 whole range",
+    "wall_seconds": 1.1
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Power of ten 10^x on 0 <= x <= 1, square of a polynomial of degree 7 (Abramowitz and Stegun 4.2.47)",
+  "plain": "A formula for 10^x on 0 <= x <= 1 (the antilogarithm), from the handbook's table of approximations used in early computer libraries.",
+  "prior_error_analysis": "none found: the handbook's figure is copied widely without a derivation. Ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 4.96e-08,
+  "lemma_bounds": [],
+  "claim_text": "|eps| < 5e-8 (A&S 4.2.47)",
+  "range_text": "0 <= x <= 1",
+  "spoiled_test": "test_as_exponential_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps).",
+  "measured": {
+   "label": "MEASURED (sampled on a grid of points; each sampled value is enclosed by ball arithmetic, but the largest over the grid is not a proven maximum)",
+   "relative_error_max": 5.007724335110443e-09,
+   "at_x": 0.0255,
+   "text": "the relative error eps(x)/10^x is at most 5.008e-09 on the grid (largest near x = 0.0255); the handbook defines eps as the absolute error"
+  },
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|eps| < 5e-8 (handbook 4.2.47)",
+    "q": 5e-08,
+    "unit": 1e-08,
+    "W": 4.9574263645571096e-08,
+    "B": 4.96e-08,
+    "measured": false,
+    "detail": "The largest |eps| over the whole range lies between 4.9574e-08 and 4.96e-08, that is 99.2% of the printed figure at most",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

@@ -1,0 +1,156 @@
+{
+ "id": "as-4-1-42-log10",
+ "kind": "proven error bound",
+ "name": "Common logarithm, five-term formula in t = (x - 1)/(x + 1) (Abramowitz and Stegun 4.1.42)",
+ "url": "https://stoodfast.com/claims/as-4-1-42-log10.json",
+ "page": "https://stoodfast.com/claims/as-4-1-42-log10.html",
+ "formula": "log10 x ~ a1 t + a3 t^3 + a5 t^5 + a7 t^7 + a9 t^9, t = (x - 1)/(x + 1); a1..a9 = 0.868591718, 0.289335524, 0.177522071, 0.094376476, 0.191337714",
+ "exact_reference": "log10 x; swept over s in [-1, 1] with x = 10^(s/2), so log10 x = s/2 and t = tanh(s ln(10)/4) exactly",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.1.42, p. 68, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 1.334e-07,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 1.334e-7 (absolute error)",
+  "error_kind": "absolute",
+  "range": "1/sqrt(10) <= x <= sqrt(10)",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Common logarithm, five-term formula in t = (x - 1)/(x + 1) (Abramowitz and Stegun 4.1.42)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "1/sqrt(10) <= x <= sqrt(10)",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 1.334e-07,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 1.334e-7 (absolute error)",
+    "error_kind": "absolute",
+    "range": "1/sqrt(10) <= x <= sqrt(10)",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 1.3332052410901534e-07,
+   "error_at_least_text": "1.3332e-7",
+   "worst_point": {
+    "s": -0.13185312032699587
+   },
+   "claim_quoted": "|eps| <= 1e-7 (A&S 4.1.42)",
+   "verdict": "too optimistic"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "log10 x = a1 t + a3 t^3 + a5 t^5 + a7 t^7 + a9 t^9 + eps(x), t = (x - 1)/(x + 1), |eps(x)| <= 10^-7  [1/sqrt(10) <= x <= sqrt(10)]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.1.42, p. 68 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_68.htm",
+   "claimed_error": 1e-07,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| <= 1e-7 (handbook 4.1.42)",
+   "verdict": "claim too optimistic",
+   "why": "quoted 1e-07; proven between 1.3332e-7 and 1.334e-7: above the quoted figure by 33% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. |eps| is at least 1.3332e-07 at the witness point, at least 33.3% above the printed 1e-7, and at most 1.334e-07 anywhere in the range"
+  }
+ ],
+ "verdict": "too optimistic: quoted 1e-07; proven between 1.3332e-7 and 1.334e-7: above the quoted figure by 33% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. |eps| is at least 1.3332e-07 at the witness point, at least 33.3% above the printed 1e-7, and at most 1.334e-07 anywhere in the range",
+ "original_wording": "FOUND: read on the scanned page 68 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_68.htm); in plain-text transcription: \"log10 x = a1 t + a3 t^3 + a5 t^5 + a7 t^7 + a9 t^9 + eps(x), t = (x - 1)/(x + 1), |eps(x)| <= 10^-7  [1/sqrt(10) <= x <= sqrt(10)]\". The handbook's own source (Hastings 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "1/sqrt(10) <= x <= sqrt(10)",
+  "proven_range": "1/sqrt(10) <= x <= sqrt(10) by the box prover: the whole printed range, both ends included",
+  "proven_upper_bound": 1.334e-07,
+  "proven_upper_bound_text": "1.334e-7",
+  "witness_lower_bound": 1.3332052410901534e-07,
+  "witness_lower_bound_text": "1.3332e-7",
+  "witness_point": {
+   "s": -0.13185312032699587
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 1.334e-07,
+    "largest_enclosed_error": 1.3339995584151324e-07,
+    "boxes": 6456,
+    "error_at_least": 1.3332052410901534e-07,
+    "witness": {
+     "s": -0.13185312032699587
+    },
+    "box": {
+     "s": [
+      -1,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.4,
+    "attempts": [
+     {
+      "bound": 1.334e-07,
+      "proven": true
+     }
+    ],
+    "label": "4.1.42 whole range",
+    "wall_seconds": 0.4
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Common logarithm, five-term formula in t = (x - 1)/(x + 1) (Abramowitz and Stegun 4.1.42)",
+  "plain": "A short formula for the common logarithm over one decade around 1, from the handbook's table of polynomial approximations used in early computer libraries and still copied into embedded code.",
+  "prior_error_analysis": "none found: the handbook's figure is copied widely without a derivation, and no published statement of the true largest error of the formula as printed was found.",
+  "error_kind": "absolute",
+  "box_bound": 1.334e-07,
+  "lemma_bounds": [],
+  "claim_text": "|eps| <= 1e-7 (A&S 4.1.42)",
+  "range_text": "1/sqrt(10) <= x <= sqrt(10)",
+  "spoiled_test": "test_as_logarithm_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps). Witness s = -0.131853, that is x = 10^(s/2) = 0.859159.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|eps| <= 1e-7 (handbook 4.1.42)",
+    "q": 1e-07,
+    "unit": 1e-07,
+    "W": 1.3332052410901534e-07,
+    "B": 1.334e-07,
+    "measured": false,
+    "detail": "|eps| is at least 1.3332e-07 at the witness point, at least 33.3% above the printed 1e-7, and at most 1.334e-07 anywhere in the range",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim too optimistic"
+   }
+  ],
+  "category": "too optimistic",
+  "label_before": "too optimistic"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

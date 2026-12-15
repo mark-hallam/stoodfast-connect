@@ -65,7 +65,7 @@ def test_update_fetches_once_then_uses_conditional_requests(site, tmp_path):
     records = len(list((site.root / "formulas").glob("*.json"))) - 4       # less catalog, graph, aliases and lookup
     assert first["formulas"] == records and first["failed_count"] == 0 and first["changed"] > records
     assert first["derived"]["constants"] >= 3 and first["derived"]["search_documents"] == records
-    assert first["derived"]["names"] > 50 and first["claims"] == 33       # the site's name index and audits were read
+    assert first["derived"]["names"] > 50 and first["claims"] == 142       # the site's name index and audits were read
     assert "formulas/symbols.json" in first["absent"]
     assert first["integrity"] == {"manifest": False, "site_release": None, "files_verified": 0, "mismatched": []}
     manifest = json.loads((tmp_path / "cache" / "manifest.json").read_text())

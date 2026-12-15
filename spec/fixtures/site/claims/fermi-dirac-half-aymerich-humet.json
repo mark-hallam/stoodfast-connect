@@ -1,0 +1,229 @@
+{
+ "id": "fermi-dirac-half-aymerich-humet",
+ "kind": "proven error bound",
+ "name": "Fermi-Dirac integral of order 1/2, closed form of Aymerich-Humet, Serra-Mestres and Millan (1981)",
+ "url": "https://stoodfast.com/claims/fermi-dirac-half-aymerich-humet.json",
+ "page": "https://stoodfast.com/claims/fermi-dirac-half-aymerich-humet.html",
+ "formula": "F_1/2(eta) ~ 1/(e^-eta + 3 sqrt(pi/2) [(eta + 2.13) + (|eta - 2.13|^2.4 + 9.6)^(1/2.4)]^(-3/2))",
+ "exact_reference": "F_j(eta) = (1/Gamma(j+1)) integral_0^oo x^j/(exp(x - eta) + 1) dx = -Li_(j+1)(-e^eta), by Arb's polylogarithm; on a wide ball by its two end values (F_j increases with eta), derivative F_(j-1) the same way (j = 1/2)",
+ "citation": "X. Aymerich-Humet, F. Serra-Mestres and J. Millan, Solid-State Electronics 24, 981 (1981); form as printed (Blakemore 1982 eq. (25) and a 2013 technical note by S. B. Trickey, eq. (10), were not re-checked) by R. F. Pierret, Advanced Semiconductor Fundamentals (Modular Series on Solid State Devices, vol. VI), Table 4.2B, p. 118, as scanned in a university course handout, and by B. D. Rummel, S. Dhar and R. J. Kaplar, 'The completed High-Low method for interface state density analysis in MOS capacitors' (arXiv:2603.01271), Appendix B eq. (B4)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.005313,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.5313%",
+  "error_kind": "relative",
+  "range": "all eta",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Fermi-Dirac integral of order 1/2, closed form of Aymerich-Humet, Serra-Mestres and Millan (1981)",
+   "field": "Fermi-Dirac integrals, inverse Langevin function, Debye heat capacity",
+   "range": "all eta",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.005313,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.5313%",
+    "error_kind": "relative",
+    "range": "all eta",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0053121070796124156,
+   "error_at_least_text": "0.53121%",
+   "worst_point": {
+    "x": 2.06207275390625
+   },
+   "claim_quoted": "error below 0.53% (authors' abstract, 1981); about +/-0.5% (Pierret's textbook)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "error below 0.53% (j = 1/2) [abstract, in paraphrase]",
+   "source": "X. Aymerich-Humet, F. Serra-Mestres and J. Millan, Solid-State Electronics 24, 981 (1981), abstract (original, read via ADS by the independent checker)",
+   "url": "https://ui.adsabs.harvard.edu/abs/1981SSEle..24..981A",
+   "claimed_error": 0.0053,
+   "kind": "relative"
+  },
+  {
+   "wording": "with a maximum error of ~±0.5%",
+   "source": "R. F. Pierret, Advanced Semiconductor Fundamentals (Modular Series on Solid State Devices, vol. VI), Table 4.2B, p. 118, as scanned in a university course handout (textbook; printed under the order-1/2 formula)",
+   "url": "https://www.eecis.udel.edu/~kolodzey/courses/ELEG667F06/667F06HW/Pierret_6_FermiDirac.pdf",
+   "claimed_error": 0.005,
+   "kind": "relative"
+  },
+  {
+   "wording": "analytical approximations can provide estimations with a maximum error of ~±0.5%",
+   "source": "Rummel, Dhar and Kaplar, arXiv:2603.01271, Appendix B (secondary; cites Blakemore 1982), stated for the two forms (B3) and (B4)",
+   "url": "https://arxiv.org/abs/2603.01271",
+   "claimed_error": 0.005,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "error below 0.53% for order 1/2 (abstract of the 1981 paper) [original]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.53%; proven between 0.53121% and 0.5313%: above the quoted figure by 0.22% of it at least, and equal to it at the digits quoted. Worst point eta = 2.062"
+  },
+  {
+   "claim": "maximum error of ~+/-0.5% (Pierret's textbook, Table 4.2B, printed under this formula) [later source]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.5%; proven between 0.53121% and 0.5313%: above the quoted figure by 6.2% of it at least, and equal to it at the digits quoted"
+  },
+  {
+   "claim": "'analytical approximations can provide estimations with a maximum error of ~+/-0.5%' (arXiv:2603.01271, Appendix B: a general remark) [later source]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.5%; proven between 0.53121% and 0.5313%: above the quoted figure by 6.2% of it at least, and equal to it at the digits quoted"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 0.53%; proven between 0.53121% and 0.5313%: above the quoted figure by 0.22% of it at least, and equal to it at the digits quoted. Worst point eta = 2.062",
+ "original_wording": "FOUND: the abstract of the 1981 paper was read via ADS; the paper body and Blakemore's review were not read",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "semiconductor-fermi-dirac-carrier-density",
+  "title": "Electron density in a semiconductor from the Fermi-Dirac integral",
+  "page": "https://stoodfast.com/formulas/semiconductor-fermi-dirac-carrier-density.html",
+  "json": "https://stoodfast.com/formulas/semiconductor-fermi-dirac-carrier-density.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "all eta",
+  "proven_range": "box prover on -10 <= eta <= 300; lemma for eta <= -10 (alternating series); lemma for eta >= 300 (two-sided Sommerfeld leading term)",
+  "proven_upper_bound": 0.005313,
+  "proven_upper_bound_pct": "0.5313%",
+  "witness_lower_bound": 0.0053121070796124156,
+  "witness_lower_bound_pct": "0.53121%",
+  "witness_point": {
+   "x": 2.06207275390625
+  },
+  "lemmas": [
+   {
+    "range": "eta <= -10",
+    "bound": 1.9413933787557717e-05,
+    "statement": "alternating series e^eta (1 - e^eta/2^(j+1)) <= F_j <= e^eta and 0 <= xi <= xi_max (Q.sp_fd_left_ratio)"
+   },
+   {
+    "range": "eta >= 300",
+    "bound": 1.9385358088492555e-05,
+    "statement": "proven two-sided Sommerfeld leading term 1 <= F_j Gamma(j+2)/eta^(j+1) <= 1 + eps (Q.sp_fd_sommerfeld_eps) with explicit bounds of the fit against the same term"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.005313,
+    "largest_enclosed_error": 0.00531287670839682,
+    "boxes": 721,
+    "error_at_least": 0.0053121070796124156,
+    "witness": {
+     "x": 2.06207275390625
+    },
+    "box": {
+     "x": [
+      -10.0,
+      300.0
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.6,
+    "attempts": [
+     {
+      "bound": 0.005287,
+      "proven": false,
+      "why_not": "the bound is false: at {'x': 2.03369140625} the error is at least 0.00530205"
+     },
+     {
+      "bound": 0.005313,
+      "proven": true
+     }
+    ],
+    "label": "aymerich-humet F_1/2",
+    "wall_seconds": 1.2
+   }
+  ],
+  "batch": "4",
+  "library_formula": "semiconductor-fermi-dirac-carrier-density",
+  "area": "statphys",
+  "title": "Fermi-Dirac integral of order 1/2, closed form of Aymerich-Humet, Serra-Mestres and Millan (1981)",
+  "plain": "A one-line formula for the Fermi-Dirac integral used for carrier densities and capacitances of degenerate semiconductors (MOS analysis, solar cells).",
+  "prior_error_analysis": "Blakemore's review (Solid-State Electronics 25, 1067, 1982) tabulates the errors of these fits (not read here); Kim, Wang and Lundstrom (arXiv:0811.0116, Figs. 1-2) plot the relative error of their script against numerical integration for -10 <= eta <= 10 (MEASURED). Ours is a proof of a known figure, and over the whole real line.",
+  "error_kind": "relative",
+  "box_bound": 0.005313,
+  "lemma_bounds": [
+   1.9413933787557717e-05,
+   1.9385358088492555e-05
+  ],
+  "claim_text": "error below 0.53% (authors' abstract, 1981); about +/-0.5% (Pierret's textbook)",
+  "range_text": "all eta",
+  "spoiled_test": "test_sp_aymerich_fixed_forms_two_sided_and_spoiled",
+  "notes": "The quoted figure is approximate ('~'). Pierret prints it under the order-1/2 formula; the arXiv paper gives it once, before its order-3/2 and order-1/2 forms.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "error below 0.53% for order 1/2 (abstract of the 1981 paper)",
+    "quoted": "0.53%",
+    "origin": "original",
+    "detail": "Worst point eta = 2.062",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.0053,
+    "unit": 0.0001,
+    "W": 0.0053121070796124156,
+    "B": 0.005313,
+    "label": "holds only to rounding"
+   },
+   {
+    "claim": "maximum error of ~+/-0.5% (Pierret's textbook, Table 4.2B, printed under this formula)",
+    "quoted": "0.5%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.005,
+    "unit": 0.001,
+    "W": 0.0053121070796124156,
+    "B": 0.005313,
+    "label": "holds only to rounding"
+   },
+   {
+    "claim": "'analytical approximations can provide estimations with a maximum error of ~+/-0.5%' (arXiv:2603.01271, Appendix B: a general remark)",
+    "quoted": "0.5%",
+    "origin": "later source",
+    "sets_label": false,
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.005,
+    "unit": 0.001,
+    "W": 0.0053121070796124156,
+    "B": 0.005313,
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

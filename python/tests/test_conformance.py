@@ -61,4 +61,11 @@ def test_conformance(case, fixture_lib):
         got = dig(result, path)
         assert abs(got - want) <= tol * abs(want), f"{path}: {got!r} vs {want!r}"
     for path in exp.get("absent", []):
-        assert dig(result, path) is _MISSING
+        assert dig(result, path) is _MISSING, f"{path} should be absent"
+    for a, b in exp.get("same", []):
+        assert dig(result, a) is not _MISSING and dig(result, a) == dig(result, b), f"{a} != {b}"
+    for path, needles in exp.get("lacks", {}).items():
+        got = dig(result, path)
+        assert isinstance(got, str), f"{path} is {got!r}"
+        for n in needles:
+            assert n not in got, f"{path} has {n!r}: {got[:200]!r}"

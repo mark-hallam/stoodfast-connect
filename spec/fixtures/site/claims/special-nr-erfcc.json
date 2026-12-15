@@ -1,0 +1,247 @@
+{
+ "id": "special-nr-erfcc",
+ "kind": "proven error bound",
+ "name": "Numerical Recipes complementary error function erfcc (Chebyshev-fitted exponential form)",
+ "url": "https://stoodfast.com/claims/special-nr-erfcc.json",
+ "page": "https://stoodfast.com/claims/special-nr-erfcc.html",
+ "formula": "erfc(x) ~ t exp(-x^2 + P(t)), t = 1/(1 + x/2), x >= 0, P(t) = sum_k c_k t^k, c = -1.26551223, 1.00002368, 0.37409196, 0.09678418, -0.18628806, 0.27886807, -1.13520398, 1.48851587, -0.82215223, 0.17087277",
+ "exact_reference": "erfc(x), through exp(x^2) erfc(x) = sqrt(2/pi) m(x sqrt 2) (Mills' ratio, monotone) for x <= 8 and, for x >= 8, through x sqrt(pi) exp(x^2) erfc(x) = M(1/x^2) with the asymptotic series of M to 40 terms and the next term as a proven remainder bound (the series is enveloping), which also covers the limit x -> oo",
+ "citation": "W. H. Press, S. A. Teukolsky, W. T. Vetterling, B. P. Flannery, Numerical Recipes (2nd ed. 1992), section 6.2, routine erfcc",
+ "accuracy": {
+  "status": "proven",
+  "value": 1.072e-07,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.00001072%",
+  "error_kind": "relative",
+  "range": "all real x",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Numerical Recipes complementary error function erfcc (Chebyshev-fitted exponential form)",
+   "field": "Gamma function, Lambert W, error function and normal distribution: closed forms in general use",
+   "range": "all real x",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 1.072e-07,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.00001072%",
+    "error_kind": "relative",
+    "range": "all real x",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 1.0708097301249475e-07,
+   "error_at_least_text": "0.000010708%",
+   "worst_point": {
+    "t": 0.08191150236129761,
+    "x": 22.416595256406634
+   },
+   "claim_quoted": "fractional error everywhere < 1.2e-7 (Numerical Recipes)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Returns the complementary error function erfc(x) with fractional error everywhere less than 1.2 x 10^-7.",
+   "source": "Numerical Recipes in Fortran 77, 2nd ed. (1992), section 6.2, p. 214, comment of routine erfcc (original, read in the publisher's legacy PDF by the independent checker)",
+   "url": "http://s3.amazonaws.com/nrbook.com/book_F210_pdf/chap106.pdf",
+   "claimed_error": 1.2e-07,
+   "kind": "relative"
+  },
+  {
+   "wording": "An approximation with a maximal error of 1.2 x 10^-7 for any real argument is: ...",
+   "source": "Wikipedia, 'Error function' (read; coefficients taken from there)",
+   "url": "https://en.wikipedia.org/wiki/Error_function",
+   "claimed_error": 1.2e-07,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "fractional error everywhere less than 1.2e-7 (Numerical Recipes, comment of routine erfcc): the relative error on erfc [original]",
+   "verdict": "claim holds",
+   "why": "quoted 1.2e-7; proven between 1.0708e-7 and 1.072e-7: the ceiling is at or below the quoted figure. The largest relative error is at x = 22.42, far in the tail (on 0 <= x <= 8 it is proven between 1.0449e-7 and 1.046e-7)"
+  },
+  {
+   "claim": "maximal error of 1.2e-7 for any real argument (Wikipedia), read as an absolute error on erf or erfc [later source]",
+   "verdict": "claim holds",
+   "why": "quoted 1.2e-7; proven between 1.0708e-7 and 1.072e-7: the ceiling is at or below the quoted figure. The absolute error is the relative error times erfc(x) <= 1 for x >= 0, so it is below the same proven ceiling"
+  }
+ ],
+ "verdict": "holds: quoted 1.2e-7; proven between 1.0708e-7 and 1.072e-7: the ceiling is at or below the quoted figure. The largest relative error is at x = 22.42, far in the tail (on 0 <= x <= 8 it is proven between 1.0449e-7 and 1.046e-7)",
+ "original_wording": "FOUND: the book page was read by the independent checker; the comment line and all ten coefficients are confirmed",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "everywhere (all real x; for x < 0 the routine returns 2 - erfcc(-x))",
+  "proven_range": "every x >= 0, relative error on erfc: [0, 8] by the box prover, x >= 8 by the box prover over t in [0, 0.2] with the asymptotic enclosure (t = 0, x -> oo, included). For x < 0 erfc is between 1 and 2 and the absolute error is the same as at -x, so the relative error is smaller",
+  "proven_upper_bound": 1.072e-07,
+  "proven_upper_bound_pct": "0.00001072%",
+  "witness_lower_bound": 1.0708097301249475e-07,
+  "witness_lower_bound_pct": "0.000010708%",
+  "witness_point": {
+   "t": 0.08191150236129761,
+   "x": 22.416595256406634
+  },
+  "lemmas": [
+   {
+    "range": "x >= 8",
+    "bound": 1.072e-07,
+    "statement": "M(w) = integral_0^oo e^-s (1 + s w)^(-1/2) ds; the Taylor remainders of (1 + y)^(-1/2) and of its derivative are bounded by the first neglected term for y >= 0, so the asymptotic series of M and of M' are enveloping (Q.sf_erfc_asym_ball)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 1.072e-07,
+    "largest_enclosed_error": 1.0719966705153514e-07,
+    "boxes": 2713,
+    "error_at_least": 1.0708097301249475e-07,
+    "witness": {
+     "t": 0.08191150236129761
+    },
+    "box": {
+     "t": [
+      0,
+      0.2
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.6,
+    "attempts": [
+     {
+      "bound": 1.072e-07,
+      "proven": true
+     }
+    ],
+    "label": "NR erfcc, x >= 8 (t = 1/(1 + x/2) in [0, 0.2])",
+    "wall_seconds": 0.6
+   },
+   {
+    "proven": true,
+    "bound": 1.072e-07,
+    "largest_enclosed_error": 1.0719964487660138e-07,
+    "boxes": 29811,
+    "error_at_least": 1.0449684339266364e-07,
+    "witness": {
+     "x": 4.73675537109375
+    },
+    "box": {
+     "x": [
+      0,
+      8
+     ]
+    },
+    "log_scale": [],
+    "seconds": 5.7,
+    "label": "NR erfcc, x in [0, 8]",
+    "wall_seconds": 5.7
+   },
+   {
+    "proven": true,
+    "bound": 1.046e-07,
+    "largest_enclosed_error": 1.0459976499762548e-07,
+    "boxes": 35488,
+    "error_at_least": 1.0449684340127685e-07,
+    "witness": {
+     "x": 4.736743030548096
+    },
+    "box": {
+     "x": [
+      0,
+      8
+     ]
+    },
+    "log_scale": [],
+    "seconds": 7.4,
+    "attempts": [
+     {
+      "bound": 1.046e-07,
+      "proven": true
+     }
+    ],
+    "label": "NR erfcc, x in [0, 8]: its own maximum",
+    "wall_seconds": 7.4
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "special",
+  "title": "Numerical Recipes complementary error function erfcc (Chebyshev-fitted exponential form)",
+  "plain": "The short erfc routine from Numerical Recipes, copied into countless programs and quoted in Wikipedia.",
+  "prior_error_analysis": "none found beyond the book's own statement",
+  "error_kind": "relative",
+  "box_bound": 1.072e-07,
+  "lemma_bounds": [],
+  "limit_at_infinity": {
+   "relative_error_between": [
+    1.0651534893075087e-07,
+    1.0651534893075087e-07
+   ],
+   "note": "the limit is 2 sqrt(pi) exp(c_0) - 1, about -1.065e-7"
+  },
+  "low_x": {
+   "range": "0 <= x <= 8",
+   "proven_upper_bound": 1.046e-07,
+   "witness_lower_bound": 1.0449684340127685e-07,
+   "witness_point": {
+    "x": 4.736743030548096
+   }
+  },
+  "claim_text": "fractional error everywhere < 1.2e-7 (Numerical Recipes)",
+  "range_text": "all real x",
+  "spoiled_test": "test_sf_nr_erfcc_two_sided_and_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "fractional error everywhere less than 1.2e-7 (Numerical Recipes, comment of routine erfcc): the relative error on erfc",
+    "quoted": "1.2e-7",
+    "origin": "original",
+    "detail": "The largest relative error is at x = 22.42, far in the tail (on 0 <= x <= 8 it is proven between 1.0449e-7 and 1.046e-7)",
+    "status": "proven",
+    "kind": "relative",
+    "q": 1.2e-07,
+    "unit": 1e-08,
+    "W": 1.0708097301249475e-07,
+    "B": 1.072e-07,
+    "label": "claim holds"
+   },
+   {
+    "claim": "maximal error of 1.2e-7 for any real argument (Wikipedia), read as an absolute error on erf or erfc",
+    "quoted": "1.2e-7",
+    "origin": "later source",
+    "kind": "absolute",
+    "detail": "The absolute error is the relative error times erfc(x) <= 1 for x >= 0, so it is below the same proven ceiling",
+    "status": "proven",
+    "q": 1.2e-07,
+    "unit": 1e-08,
+    "W": 1.0708097301249475e-07,
+    "B": 1.072e-07,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

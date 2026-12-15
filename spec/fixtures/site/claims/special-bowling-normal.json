@@ -1,0 +1,184 @@
+{
+ "id": "special-bowling-normal",
+ "kind": "proven error bound",
+ "name": "Bowling et al. logistic approximation of the normal distribution function (2009)",
+ "url": "https://stoodfast.com/claims/special-bowling-normal.json",
+ "page": "https://stoodfast.com/claims/special-bowling-normal.html",
+ "formula": "Phi(x) ~ 1/(1 + exp(-(0.07056 x^3 + 1.5976 x)))",
+ "exact_reference": "Phi(x) = (1 + erf(x/sqrt 2))/2, the standard normal distribution function (Arb's erf); the difference is odd in x, so x >= 0 covers all x",
+ "citation": "S. R. Bowling, M. T. Khasawneh, S. Kaewkuekool, B. R. Cho, 'A logistic approximation to the cumulative normal distribution', J. Ind. Eng. Manag. 2 (2009) 114-127, doi:10.3926/jiem.2009.v2n1.p114-127",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0001416,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.0001416 (absolute error)",
+  "error_kind": "absolute",
+  "range": "all x",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Bowling et al. logistic approximation of the normal distribution function (2009)",
+   "field": "Gamma function, Lambert W, error function and normal distribution: closed forms in general use",
+   "range": "all x",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0001416,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.0001416 (absolute error)",
+    "error_kind": "absolute",
+    "range": "all x",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.00014144847122527556,
+   "error_at_least_text": "0.00014144",
+   "worst_point": {
+    "x": 1.4763375568389896
+   },
+   "claim_quoted": "max error < 0.00014 for the entire range (Bowling et al. 2009)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "with the maximum error of less than 0.00014 for the entire range",
+   "source": "Bowling et al. 2009, abstract (original, read)",
+   "url": "https://jiem.org/index.php/jiem/article/download/60/27",
+   "claimed_error": 0.00014,
+   "kind": "absolute"
+  },
+  {
+   "wording": "the minimum of the maximum deviation with 0.00014 occurs at z = +-3.16",
+   "source": "Bowling et al. 2009, section 3.4 (original, read)",
+   "url": "https://jiem.org/index.php/jiem/article/download/60/27",
+   "claimed_error": 0.00014,
+   "kind": "absolute"
+  },
+  {
+   "wording": "The maximum error is less than 1.4x10^-4.",
+   "source": "Bowling et al. 2009, section 4 (original, read)",
+   "url": "https://jiem.org/index.php/jiem/article/download/60/27",
+   "claimed_error": 0.00014,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "maximum error less than 0.00014 (1.4e-4) for the entire range",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.00014; proven between 1.4144e-4 and 1.416e-4: above the quoted figure by 1% of it at least, and equal to it at the digits quoted. Absolute error proven between 0.000141448 and 0.0001416, at x = 1.476: 1% above 0.00014 as a strict bound, equal to it at the two digits quoted. The largest error is near x = 1.48, not at 3.16"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 0.00014; proven between 1.4144e-4 and 1.416e-4: above the quoted figure by 1% of it at least, and equal to it at the digits quoted. Absolute error proven between 0.000141448 and 0.0001416, at x = 1.476: 1% above 0.00014 as a strict bound, equal to it at the two digits quoted. The largest error is near x = 1.48, not at 3.16",
+ "original_wording": "FOUND: the original paper (open access) was read",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "normal-tail-probability",
+  "title": "Gaussian tail probability (Q function)",
+  "page": "https://stoodfast.com/formulas/normal-tail-probability.html",
+  "json": "https://stoodfast.com/formulas/normal-tail-probability.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "the entire range (all x)",
+  "proven_range": "every x >= 0: [0, 8] by the box prover, x >= 8 by the tail lemma (the cubic makes the formula increasing)",
+  "proven_upper_bound": 0.0001416,
+  "proven_upper_bound_text": "0.0001416",
+  "witness_lower_bound": 0.00014144847122527556,
+  "witness_lower_bound_text": "0.00014144",
+  "witness_point": {
+   "x": 1.4763375568389896
+  },
+  "lemmas": [
+   {
+    "range": "x >= 8",
+    "bound": 6.220960578961759e-16,
+    "statement": "both functions increase to 1 on x >= X, so both lie in [f(X), 1] there (Q.sf_to_one_tail_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0001416,
+    "largest_enclosed_error": 0.0001415901727693242,
+    "boxes": 428,
+    "error_at_least": 0.00014144847122527556,
+    "witness": {
+     "x": 1.4763375568389896
+    },
+    "box": {
+     "x": [
+      0,
+      8.0
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.0001416,
+      "proven": true
+     }
+    ],
+    "label": "Bowling, absolute, x in [0, 8]",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": "normal-tail-probability",
+  "area": "special",
+  "title": "Bowling et al. logistic approximation of the normal distribution function (2009)",
+  "plain": "A two-constant logistic formula for normal probabilities, popular in engineering and quality control because it fits on one line.",
+  "prior_error_analysis": "the authors' own numerical search; no proof found",
+  "error_kind": "absolute",
+  "box_bound": 0.0001416,
+  "lemma_bounds": [
+   6.220960578961759e-16
+  ],
+  "claim_text": "max error < 0.00014 for the entire range (Bowling et al. 2009)",
+  "range_text": "all x",
+  "spoiled_test": "test_sf_normal_family_two_sided_and_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "maximum error less than 0.00014 (1.4e-4) for the entire range",
+    "q": 0.00014,
+    "unit": 1e-05,
+    "W": 0.00014144847122527556,
+    "B": 0.0001416,
+    "measured": false,
+    "detail": "Absolute error proven between 0.000141448 and 0.0001416, at x = 1.476: 1% above 0.00014 as a strict bound, equal to it at the two digits quoted. The largest error is near x = 1.48, not at 3.16",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

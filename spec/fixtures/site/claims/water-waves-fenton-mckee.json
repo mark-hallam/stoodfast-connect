@@ -1,7 +1,7 @@
 {
  "id": "water-waves-fenton-mckee",
  "kind": "proven error bound",
- "name": "Fenton–McKee wavelength",
+ "name": "Fenton-McKee wavelength",
  "url": "https://stoodfast.com/claims/water-waves-fenton-mckee.json",
  "page": "https://stoodfast.com/claims/water-waves-fenton-mckee.html",
  "formula": "L = L0 [tanh((2 pi h/L0)^(3/4))]^(2/3), i.e. kh = k0h [coth((k0h)^(3/4))]^(2/3), k0h = omega^2 h/g",
@@ -12,6 +12,7 @@
   "value": 0.0166,
   "unit": "relative fraction",
   "percent_text": "<= 1.66%",
+  "error_kind": "relative",
   "range": "all depths",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
@@ -19,26 +20,28 @@
  },
  "results": [
   {
-   "name": "Fenton–McKee wavelength",
-   "field": "coastal engineering",
+   "name": "Fenton-McKee wavelength",
+   "field": "Coastal engineering",
    "range": "all depths",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.0166,
     "unit": "relative fraction",
     "percent_text": "<= 1.66%",
+    "error_kind": "relative",
     "range": "all depths",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
    },
-   "error_at_least": 0.01658481997306527,
+   "error_at_least": 0.016584819973065268,
+   "error_at_least_text": "1.658%",
    "worst_point": {
     "k0h": 0.34009721454820663,
     "h/L0": 0.054128152827131945
    },
-   "claim_quoted": "always better than 1.7%",
-   "verdict": "Holds."
+   "claim_quoted": "an accuracy always better than 1.7% (Fenton and McKee 1990)",
+   "verdict": "holds"
   }
  ],
  "claims_quoted": [
@@ -60,22 +63,23 @@
  ],
  "verdicts": [
   {
-   "claim": "accuracy always better than 1.7% (Fenton and McKee 1990), on L",
+   "claim": "an accuracy always better than 1.7% (Fenton and McKee 1990, abstract and p. 507), on the wavelength [original]",
    "verdict": "claim holds",
-   "why": "proven at most 1.66% on L over all depths; at least 1.658% at h/L0 = 0.0541"
+   "why": "quoted 1.7%; proven between 1.6584% and 1.66%: the ceiling is at or below the quoted figure"
   },
   {
-   "claim": "the same 1.7%, read as an error in k (or kh)",
+   "claim": "the same 1.7%, read as an error in the wavenumber k [original]",
    "verdict": "claim holds",
-   "why": "on k: between 1.631% and 1.633%"
+   "why": "quoted 1.7%; proven between 1.6314% and 1.633%: the ceiling is at or below the quoted figure"
   }
  ],
- "verdict": "holds (original wording found)",
+ "verdict": "holds: quoted 1.7%; proven between 1.6584% and 1.66%: the ceiling is at or below the quoted figure",
  "original_wording": "FOUND (abstract and body); the error is on the wavelength L, over all depths.",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "water-wave-dispersion",
@@ -89,7 +93,7 @@
   "proven_range": "k0h in (0, infinity): [1e-10, 30] by the box prover, the two ends by lemmas",
   "proven_upper_bound": 0.0166,
   "proven_upper_bound_pct": "1.66%",
-  "witness_lower_bound": 0.01658481997306527,
+  "witness_lower_bound": 0.016584819973065268,
   "witness_lower_bound_pct": "1.658%",
   "witness_point": {
    "k0h": 0.34009721454820663,
@@ -139,7 +143,7 @@
     "bound": 0.0166,
     "largest_enclosed_error": 0.016599136847669716,
     "boxes": 668,
-    "error_at_least": 0.01658481997306527,
+    "error_at_least": 0.016584819973065268,
     "witness": {
      "y": 0.34009721454820663
     },
@@ -191,10 +195,48 @@
     "wall_seconds": 0.1
    }
   ],
-  "batch": "2b"
+  "batch": "2b",
+  "title": "Fenton-McKee wavelength",
+  "area": "coastal",
+  "range_text": "all depths",
+  "claim_text": "an accuracy always better than 1.7% (Fenton and McKee 1990)",
+  "error_kind": "relative",
+  "library_formula": "water-wave-dispersion",
+  "judged": [
+   {
+    "claim": "an accuracy always better than 1.7% (Fenton and McKee 1990, abstract and p. 507), on the wavelength",
+    "quoted": "1.7%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.017,
+    "unit": 0.001,
+    "W": 0.016584819973065268,
+    "B": 0.0166,
+    "label": "claim holds"
+   },
+   {
+    "claim": "the same 1.7%, read as an error in the wavenumber k",
+    "quoted": "1.7%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "reading_of": "better than 1.7%",
+    "q": 0.017,
+    "unit": 0.001,
+    "W": 0.016314251056301125,
+    "B": 0.01633,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "2b"
 }

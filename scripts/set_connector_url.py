@@ -9,8 +9,9 @@ files carry a placeholder, in capitals so that it cannot be mistaken for a worki
 
     https://stoodfast-connector.YOUR-SUBDOMAIN.workers.dev
 
-It rewrites: the registry manifest, the listing texts, the OpenAPI document of the hosted API and the
-server cards (listings/well-known/ and site-files/.well-known/).
+It rewrites: the registry manifest, the listing texts, the OpenAPI document of the hosted API, the
+server cards (listings/well-known/ and site-files/.well-known/) and the plugin manifests
+(gemini-extension.json, plugin.json, mcp.json, listings/antigravity/plugin/).
 """
 from __future__ import annotations
 
@@ -57,6 +58,7 @@ def main() -> int:
     for target in ("listings/well-known", "site-files/.well-known"):
         subprocess.run(["node", "scripts/write-server-card.ts", new, str(ROOT / target)], check=True, cwd=ROOT / "worker",
                        capture_output=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_plugin_files.py")], check=True, capture_output=True)
     print(f"connector address: {new}\nrewritten: {', '.join(changed) or 'nothing (already set)'}; regenerated the OpenAPI "
           "document and the server cards")
     return 0

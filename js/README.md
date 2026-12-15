@@ -26,8 +26,9 @@ console.log(value.data.value, value.data.self_check.passed);
 console.log(acc.citation);   // url, fingerprint, content_sha256, retrieved, license, attribution
 ```
 
-Also: `claims({ id })` for audited accuracy claims of published formulas, `related(id)` for the relationship
-graph, and `createClient({ fetch, baseUrl, cacheTtlMs })` for a client with its own cache and options.
+Also: `claims({ id })` for audited accuracy claims of published formulas (`claims({ query: "abramowitz stegun
+26.2.16" })` finds an audit by the words of its name; `error_kind` says whether an error is relative, a percent, or
+absolute, in the quantity's own unit), `related(id)` for the relationship graph, and `createClient({ fetch, baseUrl, cacheTtlMs })` for a client with its own cache and options.
 
 Every call resolves to the same envelope: `data` is the answer, `citation` says where it came from. Failures
 reject with a `StoodfastError` that has a `code`; `createClient().run(action, args)` never rejects and returns

@@ -27,15 +27,13 @@ Local server:
 
 ## Gemini CLI extension manifest (`gemini-extension.json`)
 
-```json
-{
-  "name": "stoodfast",
-  "version": "0.1.0",
-  "description": "Verified science formulas in exact form with proven, measured or reported accuracy. Read-only.",
-  "mcpServers": {
-    "stoodfast": { "httpUrl": "https://mcp.stoodfast.com/mcp" }
-  }
-}
+The manifest is the file `gemini-extension.json` at the top of this repository (written by
+`scripts/build_plugin_files.py`, so its version and address stay in step with the packages). The Gemini CLI
+extensions gallery lists a public repository that has that file at its top and carries the GitHub topic
+`gemini-cli-extension`; users then install it with:
+
+```text
+gemini extensions install https://github.com/mark-hallam/stoodfast-connect
 ```
 
 ## Agent Development Kit (Python)

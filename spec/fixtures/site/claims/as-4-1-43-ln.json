@@ -1,0 +1,156 @@
+{
+ "id": "as-4-1-43-ln",
+ "kind": "proven error bound",
+ "name": "Natural logarithm ln(1 + x), polynomial of degree 5 (Abramowitz and Stegun 4.1.43)",
+ "url": "https://stoodfast.com/claims/as-4-1-43-ln.json",
+ "page": "https://stoodfast.com/claims/as-4-1-43-ln.html",
+ "formula": "ln(1 + x) ~ a1 x + ... + a5 x^5; a1..a5 = 0.99949556, -0.49190896, 0.28947478, -0.13606275, 0.03215845",
+ "exact_reference": "ln(1 + x) (Arb)",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.1.43, p. 68, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 9.945e-06,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.000009945 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 <= x <= 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Natural logarithm ln(1 + x), polynomial of degree 5 (Abramowitz and Stegun 4.1.43)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 <= x <= 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 9.945e-06,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.000009945 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x <= 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 9.939046389057284e-06,
+   "error_at_least_text": "0.000009939",
+   "worst_point": {
+    "x": 0.21838012933731077
+   },
+   "claim_quoted": "|eps| <= 1e-5 (A&S 4.1.43)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "ln(1 + x) = a1 x + a2 x^2 + a3 x^3 + a4 x^4 + a5 x^5 + eps(x), |eps(x)| <= 1 x 10^-5  [0 <= x <= 1]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.1.43, p. 68 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_68.htm",
+   "claimed_error": 1e-05,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| <= 1e-5 (handbook 4.1.43)",
+   "verdict": "claim holds",
+   "why": "quoted 1e-05; proven between 9.939e-6 and 9.945e-6: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 9.939e-06 and 9.945e-06, that is 99.5% of the printed figure at most"
+  }
+ ],
+ "verdict": "holds: quoted 1e-05; proven between 9.939e-6 and 9.945e-6: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 9.939e-06 and 9.945e-06, that is 99.5% of the printed figure at most",
+ "original_wording": "FOUND: read on the scanned page 68 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_68.htm); in plain-text transcription: \"ln(1 + x) = a1 x + a2 x^2 + a3 x^3 + a4 x^4 + a5 x^5 + eps(x), |eps(x)| <= 1 x 10^-5  [0 <= x <= 1]\". The handbook's own source (Hastings 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 <= x <= 1",
+  "proven_range": "0 <= x <= 1 by the box prover: the whole printed range, both ends included",
+  "proven_upper_bound": 9.945e-06,
+  "proven_upper_bound_text": "0.000009945",
+  "witness_lower_bound": 9.939046389057284e-06,
+  "witness_lower_bound_text": "0.000009939",
+  "witness_point": {
+   "x": 0.21838012933731077
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 9.945e-06,
+    "largest_enclosed_error": 9.944954033164514e-06,
+    "boxes": 852,
+    "error_at_least": 9.939046389057284e-06,
+    "witness": {
+     "x": 0.21838012933731077
+    },
+    "box": {
+     "x": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 9.945e-06,
+      "proven": true
+     }
+    ],
+    "label": "4.1.43 whole range",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Natural logarithm ln(1 + x), polynomial of degree 5 (Abramowitz and Stegun 4.1.43)",
+  "plain": "A polynomial for ln(1 + x) on 0 <= x <= 1, from the handbook's table of approximations used in early computer libraries and still copied into embedded code.",
+  "prior_error_analysis": "none found: the handbook's figure is copied widely without a derivation. Ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 9.945e-06,
+  "lemma_bounds": [],
+  "claim_text": "|eps| <= 1e-5 (A&S 4.1.43)",
+  "range_text": "0 <= x <= 1",
+  "spoiled_test": "test_as_logarithm_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps).",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|eps| <= 1e-5 (handbook 4.1.43)",
+    "q": 1e-05,
+    "unit": 1e-05,
+    "W": 9.939046389057284e-06,
+    "B": 9.945e-06,
+    "measured": false,
+    "detail": "The largest |eps| over the whole range lies between 9.939e-06 and 9.945e-06, that is 99.5% of the printed figure at most",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

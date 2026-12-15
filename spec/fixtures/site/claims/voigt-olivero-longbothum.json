@@ -12,7 +12,8 @@
   "value": 0.0002368,
   "unit": "relative fraction",
   "percent_text": "<= 0.02368%",
-  "range": "every width ratio",
+  "error_kind": "relative",
+  "range": "every width ratio f_L/f_G",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
@@ -20,24 +21,26 @@
  "results": [
   {
    "name": "Voigt line width (Olivero and Longbothum)",
-   "field": "spectroscopy",
-   "range": "every width ratio",
+   "field": "Spectroscopy",
+   "range": "every width ratio f_L/f_G",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.0002368,
     "unit": "relative fraction",
     "percent_text": "<= 0.02368%",
-    "range": "every width ratio",
+    "error_kind": "relative",
+    "range": "every width ratio f_L/f_G",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
    },
-   "error_at_least": 0.00023666352845044935,
+   "error_at_least": 0.00023666352845044933,
+   "error_at_least_text": "0.02366%",
    "worst_point": {
     "f_L/f_G": 0.29012346910650266
    },
-   "claim_quoted": "0.02%; also quoted as under 0.01%",
-   "verdict": "Holds only to rounding; the 0.01% figures are too optimistic."
+   "claim_quoted": "0.02% (Wikipedia, attributing it to the 1977 paper); also quoted as under 0.01%",
+   "verdict": "too optimistic"
   }
  ],
  "claims_quoted": [
@@ -59,27 +62,28 @@
  ],
  "verdicts": [
   {
-   "claim": "0.02% (Wikipedia, attributed to the paper)",
-   "verdict": "claim holds only to rounding",
-   "why": "the largest error is proven to lie between 0.02367% and 0.02368%: above 0.02%, but it rounds to 0.02% at one significant figure"
+   "claim": "an accuracy of 0.02% (Wikipedia, 'Voigt profile', which attributes the figure to the 1977 paper; the paper itself was not read) [later source]",
+   "verdict": "claim too optimistic",
+   "why": "quoted 0.02%; proven between 0.023666% and 0.02368%: above the quoted figure by 18% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. The figure is Wikipedia's wording, not a statement read in Olivero and Longbothum"
   },
   {
-   "claim": "less than 0.01% (Wang et al. 2022)",
+   "claim": "estimation error less than 0.01% (Wang et al. 2022) [later source]",
    "verdict": "claim too optimistic",
-   "why": "proven at least 0.02367% at f_L/f_G = 0.2901, 2.4 times the claim"
+   "why": "quoted 0.01%; proven between 0.023666% and 0.02368%: at least 2.36 times the quoted figure, and not equal to it at the digits quoted"
   },
   {
-   "claim": "about 0.01 per cent (Pereira et al. 2023)",
+   "claim": "an accuracy of about 0.01 per cent (Pereira et al. 2023) [later source]",
    "verdict": "claim too optimistic",
-   "why": "proven at least 0.02367%"
+   "why": "quoted 0.01%; proven between 0.023666% and 0.02368%: at least 2.36 times the quoted figure, and not equal to it at the digits quoted"
   }
  ],
- "verdict": "original wording not found",
+ "verdict": "too optimistic: quoted 0.02%; proven between 0.023666% and 0.02368%: above the quoted figure by 18% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. The figure is Wikipedia's wording, not a statement read in Olivero and Longbothum",
  "original_wording": "NOT FOUND: the 1977 paper is paywalled and no abstract is indexed. An unverified lead (a code comment, not a publication) says the paper calls this formula 'accurate to about 0.02 %'.",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "voigt-line-profile",
@@ -93,7 +97,7 @@
   "proven_range": "f_L/f_G in [0, infinity): [0, 0.05] and [0.05, 1e4] by the box prover, [1e4, infinity) by a lemma",
   "proven_upper_bound": 0.0002368,
   "proven_upper_bound_pct": "0.02368%",
-  "witness_lower_bound": 0.00023666352845044935,
+  "witness_lower_bound": 0.00023666352845044933,
   "witness_lower_bound_pct": "0.02366%",
   "witness_point": {
    "f_L/f_G": 0.29012346910650266
@@ -137,7 +141,7 @@
     "bound": 0.0002368,
     "largest_enclosed_error": 0.00023679988673547283,
     "boxes": 4999,
-    "error_at_least": 0.00023666352845044935,
+    "error_at_least": 0.00023666352845044933,
     "witness": {
      "q": 0.29012346910650266
     },
@@ -160,10 +164,59 @@
     "label": "q in [0.05, 1e4]",
     "wall_seconds": 5.1
    }
-  ]
+  ],
+  "title": "Voigt line width (Olivero and Longbothum)",
+  "area": "spectroscopy",
+  "range_text": "every width ratio f_L/f_G",
+  "claim_text": "0.02% (Wikipedia, attributing it to the 1977 paper); also quoted as under 0.01%",
+  "error_kind": "relative",
+  "library_formula": "voigt-line-profile",
+  "judged": [
+   {
+    "claim": "an accuracy of 0.02% (Wikipedia, 'Voigt profile', which attributes the figure to the 1977 paper; the paper itself was not read)",
+    "quoted": "0.02%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "The figure is Wikipedia's wording, not a statement read in Olivero and Longbothum",
+    "q": 0.0002,
+    "unit": 0.0001,
+    "W": 0.00023666352845044933,
+    "B": 0.0002368,
+    "label": "claim too optimistic"
+   },
+   {
+    "claim": "estimation error less than 0.01% (Wang et al. 2022)",
+    "quoted": "0.01%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.0001,
+    "unit": 0.0001,
+    "W": 0.00023666352845044933,
+    "B": 0.0002368,
+    "label": "claim too optimistic"
+   },
+   {
+    "claim": "an accuracy of about 0.01 per cent (Pereira et al. 2023)",
+    "quoted": "0.01%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.0001,
+    "unit": 0.0001,
+    "W": 0.00023666352845044933,
+    "B": 0.0002368,
+    "label": "claim too optimistic"
+   }
+  ],
+  "category": "too optimistic"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative"
 }

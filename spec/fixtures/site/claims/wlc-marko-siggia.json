@@ -1,7 +1,7 @@
 {
  "id": "wlc-marko-siggia",
  "kind": "proven error bound",
- "name": "Marko–Siggia DNA stretching",
+ "name": "Marko-Siggia DNA stretching",
  "url": "https://stoodfast.com/claims/wlc-marko-siggia.json",
  "page": "https://stoodfast.com/claims/wlc-marko-siggia.html",
  "formula": "f Lp/kT = 1/(4 (1 - x)^2) - 1/4 + x",
@@ -12,33 +12,36 @@
   "value": 0.1667,
   "unit": "relative fraction",
   "percent_text": "<= 16.67%",
-  "range": "force 0–100 kT/L_p",
+  "error_kind": "relative",
+  "range": "force 0-100 kT/Lp",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
  },
  "results": [
   {
-   "name": "Marko–Siggia DNA stretching",
-   "field": "biophysics",
-   "range": "force 0–100 kT/L_p",
+   "name": "Marko-Siggia DNA stretching",
+   "field": "Biophysics",
+   "range": "force 0-100 kT/Lp",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.1667,
     "unit": "relative fraction",
     "percent_text": "<= 16.67%",
-    "range": "force 0–100 kT/L_p",
+    "error_kind": "relative",
+    "range": "force 0-100 kT/Lp",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
    "error_at_least": 0.16659509489361812,
+   "error_at_least_text": "16.65%",
    "worst_point": {
     "f_kT_per_Lp": 1.380114689891789,
     "x": 0.5612636224069606
    },
-   "claim_quoted": "17% at worst; also quoted as about 15%",
-   "verdict": "17% holds; 15% is too optimistic."
+   "claim_quoted": "accurate to 17% at its worst (Flyvbjerg; Petrosyan); also quoted as about 15% (Wikipedia)",
+   "verdict": "too optimistic (one claim or reading; another holds)"
   }
  ],
  "claims_quoted": [
@@ -60,22 +63,28 @@
  ],
  "verdicts": [
   {
-   "claim": "accurate to 17% at worst (Flyvbjerg; Petrosyan: less than 17%)",
+   "claim": "accurate to 17% when at its worst (Flyvbjerg, arXiv:cond-mat/0103417, a measured figure) [later source]",
    "verdict": "claim holds",
-   "why": "proven between 16.66% and 16.67% at x = 0.5613 (f = 1.3801), for f up to 100"
+   "why": "quoted 17%; proven between 16.659% and 16.67%: the ceiling is at or below the quoted figure"
   },
   {
-   "claim": "about 15% (Wikipedia)",
+   "claim": "less than 17% relative error (Petrosyan 2017, measured against Bouchiat's table) [later source]",
+   "verdict": "claim holds",
+   "why": "quoted 17%; proven between 16.659% and 16.67%: the ceiling is at or below the quoted figure"
+  },
+  {
+   "claim": "about 15% relative error (Wikipedia, 'Worm-like chain') [later source]",
    "verdict": "claim too optimistic",
-   "why": "at least 16.66% at x = 0.5613"
+   "why": "quoted 15%; proven between 16.659% and 16.67%: above the quoted figure by 11% of it at least, and not equal to it at the digits quoted"
   }
  ],
- "verdict": "17% holds; 15% too optimistic",
+ "verdict": "too optimistic (one claim or reading; another holds): quoted 15%; proven between 16.659% and 16.67%: above the quoted figure by 11% of it at least, and not equal to it at the digits quoted",
  "original_wording": "NOT FOUND: Marko and Siggia 1995 could not be read; tested as later sources quote it.",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "marko-siggia-wormlike-chain-force",
@@ -163,10 +172,62 @@
   ],
   "proven_range": "0 < f <= 100 kT/Lp (x up to 0.9500): (0, 0.001] by a lemma, [0.001, 20] by certify_ratio, [20, 100] by prove_ratio at the bound",
   "not_covered": "f > 100 kT/Lp (x > 0.950): the enclosure of E0 used here loosens at high force (the continued fraction is evaluated on wide balls), so the proof stops at f = 100. Every formula here has the exact leading high-force term; MEASURED errors at f = 100-1000 are below 0.0012% for Bouchiat, 0.051% for Petrosyan and 0.67% for Marko-Siggia (a 21-point grid).",
-  "batch": "3"
+  "batch": "3",
+  "title": "Marko-Siggia DNA stretching",
+  "area": "biophysics",
+  "range_text": "force 0-100 kT/Lp",
+  "claim_text": "accurate to 17% at its worst (Flyvbjerg; Petrosyan); also quoted as about 15% (Wikipedia)",
+  "error_kind": "relative",
+  "library_formula": "marko-siggia-wormlike-chain-force",
+  "library_relation": "this formula itself, audited against the exact worm-like chain model",
+  "judged": [
+   {
+    "claim": "accurate to 17% when at its worst (Flyvbjerg, arXiv:cond-mat/0103417, a measured figure)",
+    "quoted": "17%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "measured": true,
+    "q": 0.17,
+    "unit": 0.01,
+    "W": 0.16659509489361812,
+    "B": 0.1667,
+    "label": "claim holds"
+   },
+   {
+    "claim": "less than 17% relative error (Petrosyan 2017, measured against Bouchiat's table)",
+    "quoted": "17%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "measured": true,
+    "q": 0.17,
+    "unit": 0.01,
+    "W": 0.16659509489361812,
+    "B": 0.1667,
+    "label": "claim holds"
+   },
+   {
+    "claim": "about 15% relative error (Wikipedia, 'Worm-like chain')",
+    "quoted": "15%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.15,
+    "unit": 0.01,
+    "W": 0.16659509489361812,
+    "B": 0.1667,
+    "label": "claim too optimistic"
+   }
+  ],
+  "category": "too optimistic (one claim or reading; another holds)"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic (one claim or reading; another holds)",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "3"
 }

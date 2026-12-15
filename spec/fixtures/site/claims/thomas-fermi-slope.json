@@ -1,7 +1,7 @@
 {
  "id": "thomas-fermi-slope",
  "kind": "certified constant",
- "name": "y'(0) of y'' = y^(3/2)/sqrt(x), y(0) = 1, y(oo) = 0",
+ "name": "Thomas-Fermi initial slope y'(0)",
  "url": "https://stoodfast.com/claims/thomas-fermi-slope.json",
  "page": "https://stoodfast.com/claims/thomas-fermi-slope.html",
  "formula": "y'(0) of y'' = y^(3/2)/sqrt(x), y(0) = 1, y(oo) = 0",
@@ -14,11 +14,11 @@
   "percent_text": null,
   "range": null,
   "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
-  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
  },
  "results": [
   {
-   "name": "y'(0) of y'' = y^(3/2)/sqrt(x), y(0) = 1, y(oo) = 0",
+   "name": "Thomas-Fermi initial slope y'(0)",
    "certified_value": "(-1.5880710226113753128, -1.5880710226113753126)",
    "printed_values": [
     {
@@ -80,7 +80,7 @@
     "percent_text": null,
     "range": null,
     "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    }
   }
  ],
@@ -89,7 +89,7 @@
  "verdict": "the value -1.5880659888 is proven wrong from the 6th significant digit; the many-digit values of Boyd and of Amore, Boyd and Fernandez agree with the proven 19 digits",
  "original_wording": null,
  "proof": {
-  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
   "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
  },
@@ -171,7 +171,11 @@
    }
   ],
   "wall_seconds": 16.1,
-  "batch": "3"
+  "batch": "3",
+  "title": "Thomas-Fermi initial slope y'(0)",
+  "area": "constants",
+  "library_formula": "thomas-fermi-atom-total-energy",
+  "library_relation": "the constant phi'(0) in this formula, certified to many digits"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",

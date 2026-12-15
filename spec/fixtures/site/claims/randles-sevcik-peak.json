@@ -1,7 +1,7 @@
 {
  "id": "randles-sevcik-peak",
  "kind": "certified constant",
- "name": "i_p = 0.4463 n F A C (n F v D/(R T))^(1/2): 0.4463 is the peak of the current function pi…",
+ "name": "Randles-Sevcik peak-current constant 0.4463",
  "url": "https://stoodfast.com/claims/randles-sevcik-peak.json",
  "page": "https://stoodfast.com/claims/randles-sevcik-peak.html",
  "formula": "i_p = 0.4463 n F A C (n F v D/(R T))^(1/2): 0.4463 is the peak of the current function pi^(1/2) chi",
@@ -14,11 +14,11 @@
   "percent_text": null,
   "range": null,
   "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
-  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
  },
  "results": [
   {
-   "name": "i_p = 0.4463 n F A C (n F v D/(R T))^(1/2): 0.4463 is the peak of the current function pi…",
+   "name": "Randles-Sevcik peak-current constant 0.4463",
    "certified_value": {
     "peak": "[0.446294694844991122686614658527 +/- 2.16e-31]",
     "x_star": "[1.10894923342229867650567599814 +/- 1.69e-30]",
@@ -65,7 +65,7 @@
     "percent_text": null,
     "range": null,
     "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    }
   }
  ],
@@ -74,7 +74,7 @@
  "verdict": "0.4463 correct to the digits printed; the proven digits are new only as a proof",
  "original_wording": null,
  "proof": {
-  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
   "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
  },
@@ -143,7 +143,11 @@
   ],
   "identity_note": "The series sum (-1)^(j+1) sqrt(j) e^(jx) for the reversible current is classical, and polylogarithms were used for it by Mocak and Bond (2004); a 2026 ChemTexts tutorial calls 0.4463 the maximum of the semi-derivative of the sigmoid. Naming it the Fermi-Dirac integral F_(-3/2) is a relabelling, likely known; no novelty is claimed for the identity.",
   "wall_seconds": 0.0,
-  "batch": "3"
+  "batch": "3",
+  "title": "Randles-Sevcik peak-current constant 0.4463",
+  "area": "constants",
+  "library_formula": "randles-sevcik-peak-current",
+  "library_relation": "the constant 0.4463 in this formula's everyday form, certified to many digits"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",

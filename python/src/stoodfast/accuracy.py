@@ -27,7 +27,11 @@ def normalise_status(text) -> Optional[str]:
         return "reported"
     if "machine-checked" in t or "machine checked" in t:
         return "machine-checked"
-    if "not proven" in t or "unproven" in t or "not yet" in t:
+    if t.startswith("proven in part"):
+        return "proven-in-part"                      # a statement proven on a window only: never plain "proven"
+    if t.startswith("checked"):
+        return "checked"                             # "checked, not a proof": evidence only
+    if "not proven" in t or "unproven" in t or "not yet" in t or "not a proof" in t:
         return None
     if t.startswith("proven") or t == "proved":
         return "proven"
@@ -125,7 +129,7 @@ def accuracy_of(record: dict, catalog_entry: Optional[dict] = None) -> dict:
             text = "exact"
     if not status:
         status, basis = "unknown", "nothing on record"
-    if status in ("reported", "machine-checked") or (status == "exact" and basis != "record accuracy object"):
+    if status in ("reported", "machine-checked", "proven-in-part", "checked") or (status == "exact" and basis != "record accuracy object"):
         value = None                       # the record's own object may state 0 for exact; nothing else may state a figure
     if status == "exact":
         text = text or "exact"
@@ -203,6 +207,18 @@ def accuracy_of(record: dict, catalog_entry: Optional[dict] = None) -> dict:
         evidence.insert(0, {"kind": "evidence", "url": out["evidence_url"]})
     out["evidence"] = evidence
     out["evidence_url"] = evidence[0]["url"] if evidence else None
+    # A statement of mathematics or statistics (a record with a kind): the site's own status wording and the
+    # referee's summary are passed on as written; there is no error figure.
+    statement = record.get("status") if isinstance(record.get("status"), dict) and isinstance(record.get("kind"), str) else None
+    if statement is not None:
+        out["statement"] = {"kind": record["kind"], "site_status": (site or {}).get("status"),
+                            "level": (site or {}).get("level") or statement.get("level"),
+                            "summary": statement.get("summary"), "not_checked": statement.get("not_checked")}
+        if out["statement"]["level"] != "proven" and status == "proven":
+            out["status"] = status = "checked"       # the site's rule: proven only if its level says proven
+            info = spec.status_info(status)
+            out["status_label"], out["status_meaning"] = info["label"], info["meaning"]
+        out["value"], out["unit"] = None, None
     out["quote"] = _quote(out)
     return out
 
@@ -210,6 +226,14 @@ def accuracy_of(record: dict, catalog_entry: Optional[dict] = None) -> dict:
 def _quote(a: dict) -> str:
     """A sentence an agent can repeat without changing the meaning."""
     s, text = a["status"], a.get("value_text")
+    statement = a.get("statement")
+    if statement:                                    # quote the referee's summary as written
+        said = statement.get("site_status") or a["status_label"]
+        return f"{said}: {statement['summary']}" if statement.get("summary") else str(said)
+    if s == "proven-in-part":
+        return "proven in part: proven on a stated window only, checked beyond it"
+    if s == "checked":
+        return "checked, not a proof"
     if s == "proven":
         where = ""
         if a.get("range_text"):

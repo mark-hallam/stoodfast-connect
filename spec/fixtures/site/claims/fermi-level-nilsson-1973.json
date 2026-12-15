@@ -1,0 +1,204 @@
+{
+ "id": "fermi-level-nilsson-1973",
+ "kind": "proven error bound",
+ "name": "Fermi level from carrier density, full-range closed form (Nilsson, 1973): error in the reduced Fermi energy",
+ "url": "https://stoodfast.com/claims/fermi-level-nilsson-1973.json",
+ "page": "https://stoodfast.com/claims/fermi-level-nilsson-1973.html",
+ "formula": "eta ~ ln(u)/(1 - u^2) + nu/(1 + (0.24 + 1.08 nu)^-2), nu = (3 sqrt(pi) u/4)^(2/3), u = n/Nc = F_1/2(eta)",
+ "exact_reference": "eta itself: error = formula(F_1/2(eta)) - eta; the density is computed from eta by the exact F_1/2 (Arb polylogarithm) and fed to the formula; near u = 1 the term ln(u)/(1 - u^2) is evaluated by the identity -2 [atanh(t)/t]/(u + 1)^2, t = (u-1)/(u+1), with a series and proven tail",
+ "citation": "N. G. Nilsson, phys. stat. sol. (a) 19, K75 (1973); formula as printed in R. F. Pierret, Advanced Semiconductor Fundamentals (Modular Series on Solid State Devices, vol. VI), Table 4.2B, p. 118, as scanned in a university course handout; the same expression is printed in D. Benredjem and J.-C. Pain, arXiv:2404.04968, eq. (6)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.005825,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.005825 (absolute error)",
+  "error_kind": "absolute",
+  "range": "-10 <= eta <= 20",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Fermi level from carrier density, full-range closed form (Nilsson, 1973): error in the reduced Fermi energy",
+   "field": "Fermi-Dirac integrals, inverse Langevin function, Debye heat capacity",
+   "range": "-10 <= eta <= 20",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.005825,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.005825 (absolute error)",
+    "error_kind": "absolute",
+    "range": "-10 <= eta <= 20",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.005821949708545828,
+   "error_at_least_text": "0.0058219",
+   "worst_point": {
+    "x": 4.983643603324891
+   },
+   "claim_quoted": "|error in eta| <= 0.01 or <= 0.005 (Kim-Lundstrom notes, after Blakemore); about ±0.5% (Pierret)",
+   "verdict": "proven error supplied"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Nilsson proposed two different full-range (-10 ≤ η_F ≤ 20) expressions [19] with |Δη_F| ≤ 0.01 and |Δη_F| ≤ 0.005 [3].",
+   "source": "Kim, Wang and Lundstrom, Notes on Fermi-Dirac Integrals (secondary; the expressions are not printed there)",
+   "url": "https://arxiv.org/abs/0811.0116",
+   "claimed_error": 0.01,
+   "kind": "absolute"
+  },
+  {
+   "wording": "Nilsson proposed two different full-range (-10 ≤ η_F ≤ 20) expressions [19] with |Δη_F| ≤ 0.01 and |Δη_F| ≤ 0.005 [3].",
+   "source": "Kim, Wang and Lundstrom, Notes on Fermi-Dirac Integrals (secondary; the expressions are not printed there)",
+   "url": "https://arxiv.org/abs/0811.0116",
+   "claimed_error": 0.005,
+   "kind": "absolute"
+  },
+  {
+   "wording": "with a maximum error of ~±0.5%",
+   "source": "R. F. Pierret, Advanced Semiconductor Fundamentals (Modular Series on Solid State Devices, vol. VI), Table 4.2B, p. 118, as scanned in a university course handout (textbook; printed under the formula for eta, without saying which error is meant)",
+   "url": "https://www.eecis.udel.edu/~kolodzey/courses/ELEG667F06/667F06HW/Pierret_6_FermiDirac.pdf",
+   "claimed_error": 0.005,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|error in eta| <= 0.01 (Kim, Wang and Lundstrom notes, sec. 5, citing Blakemore: one of 'two different full-range expressions'; the notes do not print them or say which figure belongs to which) [later source]",
+   "verdict": "claim holds",
+   "why": "quoted 0.01; proven between 0.0058219 and 0.005825: the ceiling is at or below the quoted figure. If this is the expression with the 0.01 figure, it is inside it. Worst point eta = 4.984"
+  },
+  {
+   "claim": "|error in eta| <= 0.005 (the other figure of the same sentence) [later source]",
+   "verdict": "not judged",
+   "why": "quoted 0.005; the error is proven between 0.0058219 and 0.005825; not judged. Above 0.005; not judged, since the sources do not say this figure belongs to this expression"
+  },
+  {
+   "claim": "maximum error of ~+/-0.5% (Pierret's textbook, Table 4.2B) [later source]",
+   "verdict": "proven error supplied",
+   "why": "Not judged as an error in eta: the table does not say which error is meant. As an error of the recovered density it is the entry fermi-level-nilsson-1973-density"
+  }
+ ],
+ "verdict": "proven error supplied: Not judged as an error in eta: the table does not say which error is meant. As an error of the recovered density it is the entry fermi-level-nilsson-1973-density",
+ "original_wording": "NOT FOUND: Nilsson's note and Blakemore's review were not read; the formula is tested as printed in Pierret's Table 4.2B, whose accuracy line does not say which error is meant nor over which range; the range and the figures in eta are those quoted by Kim, Wang and Lundstrom, who do not say which of their two figures belongs to which expression; no original author is said to be wrong",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "-10 <= eta <= 20 (Kim, Wang and Lundstrom); Pierret states no range",
+  "proven_range": "box prover on -10 <= eta <= 20 (the whole stated range; no lemma needed)",
+  "proven_upper_bound": 0.005825,
+  "proven_upper_bound_text": "0.005825",
+  "witness_lower_bound": 0.005821949708545828,
+  "witness_lower_bound_text": "0.0058219",
+  "witness_point": {
+   "x": 4.983643603324891
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.005825,
+    "largest_enclosed_error": 0.005824763581672261,
+    "boxes": 501,
+    "error_at_least": 0.005821949708545828,
+    "witness": {
+     "x": 4.983643603324891
+    },
+    "box": {
+     "x": [
+      -10,
+      20
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.4,
+    "attempts": [
+     {
+      "bound": 0.005825,
+      "proven": true
+     }
+    ],
+    "label": "nilsson 1973, error in eta",
+    "wall_seconds": 0.5
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "statphys",
+  "title": "Fermi level from carrier density, full-range closed form (Nilsson, 1973): error in the reduced Fermi energy",
+  "plain": "Gives the Fermi level from the carrier density over the whole range from non-degenerate to strongly degenerate; used for transparent conducting oxides and heavily doped semiconductors.",
+  "prior_error_analysis": "Blakemore's review (1982) gives the figures quoted (not read here). Ours is a proof for the expression as printed in the sources named.",
+  "error_kind": "absolute",
+  "box_bound": 0.005825,
+  "lemma_bounds": [],
+  "claim_text": "|error in eta| <= 0.01 or <= 0.005 (Kim-Lundstrom notes, after Blakemore); about ±0.5% (Pierret)",
+  "range_text": "-10 <= eta <= 20",
+  "spoiled_test": "test_sp_nilsson_two_sided_and_spoiled",
+  "notes": "Read as a relative error of eta itself, a figure of 0.5% cannot hold near eta = 0: there the formula returns a value proven to differ from 0 by at least 0.001204.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "|error in eta| <= 0.01 (Kim, Wang and Lundstrom notes, sec. 5, citing Blakemore: one of 'two different full-range expressions'; the notes do not print them or say which figure belongs to which)",
+    "quoted": "0.01",
+    "origin": "later source",
+    "sets_label": false,
+    "detail": "If this is the expression with the 0.01 figure, it is inside it. Worst point eta = 4.984",
+    "status": "proven",
+    "kind": "absolute",
+    "q": 0.01,
+    "unit": 0.01,
+    "W": 0.005821949708545828,
+    "B": 0.005825,
+    "label": "claim holds"
+   },
+   {
+    "claim": "|error in eta| <= 0.005 (the other figure of the same sentence)",
+    "quoted": "0.005",
+    "origin": "later source",
+    "not_judged": true,
+    "detail": "Above 0.005; not judged, since the sources do not say this figure belongs to this expression",
+    "status": "proven",
+    "kind": "absolute",
+    "q": 0.005,
+    "unit": 0.001,
+    "W": 0.005821949708545828,
+    "B": 0.005825,
+    "label": "not judged"
+   },
+   {
+    "claim": "maximum error of ~+/-0.5% (Pierret's textbook, Table 4.2B)",
+    "quoted": null,
+    "origin": "later source",
+    "detail": "Not judged as an error in eta: the table does not say which error is meant. As an error of the recovered density it is the entry fermi-level-nilsson-1973-density",
+    "status": "proven",
+    "kind": "absolute",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "proven error supplied",
+  "label_before": "too optimistic (one claim or reading; another holds)"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "proven error supplied",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

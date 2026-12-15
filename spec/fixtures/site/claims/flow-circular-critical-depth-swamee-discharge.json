@@ -1,0 +1,184 @@
+{
+ "id": "flow-circular-critical-depth-swamee-discharge",
+ "kind": "proven error bound",
+ "name": "Swamee's circular critical-depth formula (1993): how far the critical-flow equation is missed",
+ "url": "https://stoodfast.com/claims/flow-circular-critical-depth-swamee-discharge.json",
+ "page": "https://stoodfast.com/claims/flow-circular-critical-depth-swamee-discharge.html",
+ "formula": "y_c/D = (1 + 0.77 eps^-3)^-0.085, eps = alpha Q^2/(g D^5)",
+ "exact_reference": "critical flow in a circular section of diameter D: alpha Q^2/g = A^3/T with A = D^2 (theta - sin theta)/8, T = D sin(theta/2), theta = 2 arccos(1 - 2 eta), eta = y_c/D; so eps = alpha Q^2/(g D^5) = (theta - sin theta)^3/(512 sin(theta/2)), an explicit increasing function of eta. The approximation of eta from eps is tested as approx(eps(eta)) against eta with eta as the input (theta - sin theta enclosed by its end values); error measured as eps(eta_approx)/eps - 1, i.e. (A^3/T at the approximate depth)/(Q^2/g) - 1 (Binh's Eq. 12)",
+ "citation": "P. K. Swamee, 'Critical depth equations for irrigation canals', J. Irrig. Drain. Eng. 119(2), 400-409 (1993) (not read: the formula was read in Binh 2020, Eq. 8, and in Shang et al. 2019, Table 2); error measure and figure from Hoang Nam Binh, 'An approximate formula to calculate the critical depth in circular culvert', Transport and Communications Science Journal 71(7), 840-852 (2020)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.05064,
+  "unit": "relative fraction",
+  "percent_text": "<= 5.064%",
+  "error_kind": "relative",
+  "range": "0.1 <= y_c/D <= 0.9",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Swamee's circular critical-depth formula (1993): how far the critical-flow equation is missed",
+   "field": "Compressible flow, infiltration and open-channel hydraulics",
+   "range": "0.1 <= y_c/D <= 0.9",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.05064,
+    "unit": "relative fraction",
+    "percent_text": "<= 5.064%",
+    "error_kind": "relative",
+    "range": "0.1 <= y_c/D <= 0.9",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.05063677566300128,
+   "error_at_least_text": "5.0636%",
+   "worst_point": {
+    "eta": 0.18778851699829097
+   },
+   "claim_quoted": "maximum relative error 5.06% in the critical-flow equation (Binh 2020; secondary)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "The maximum relative error of eq. (8) is 5.06% [for hc/D = 0.1 - 0.90, the relative error being (LS - RS)/RS of the critical-flow equation]",
+   "source": "Binh 2020, section 2.3 and Table 3 (secondary; open access, read)",
+   "url": "https://doi.org/10.47869/tcsj.71.7.9",
+   "claimed_error": 0.0506,
+   "kind": "relative"
+  },
+  {
+   "wording": "in the case of hc/D = 0.95, the maximum relative error of eq. (8) can exceed 9%",
+   "source": "Binh 2020, section 3 (secondary; read)",
+   "url": "https://doi.org/10.47869/tcsj.71.7.9"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "the maximum relative error of eq. (8) is 5.06% for hc/D from 0.1 to 0.9 (Binh 2020, section 2.3 and Table 3: a figure Binh measured for Swamee's formula, on the critical-flow equation) [later source]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 5.06%; proven between 5.0636% and 5.064%: above the quoted figure by 0.072% of it at least, and equal to it at the digits quoted. At y_c/D = 0.188. The error measure is (A^3/T at the approximate depth - Q^2/g)/(Q^2/g): the normalisation that reproduces Binh's printed 5.06% and his 9.05% example; his Eq. 12 as printed divides by the other side and would give 4.82% and 8.30% (computed by the independent checker), also not passed. The independent checker would label this 'holds' (a measured value reproduced); by the one rule a ceiling above the quoted figure that agrees with it at the digits quoted is 'holds only to rounding'"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 5.06%; proven between 5.0636% and 5.064%: above the quoted figure by 0.072% of it at least, and equal to it at the digits quoted. At y_c/D = 0.188. The error measure is (A^3/T at the approximate depth - Q^2/g)/(Q^2/g): the normalisation that reproduces Binh's printed 5.06% and his 9.05% example; his Eq. 12 as printed divides by the other side and would give 4.82% and 8.30% (computed by the independent checker), also not passed. The independent checker would label this 'holds' (a measured value reproduced); by the one rule a ceiling above the quoted figure that agrees with it at the digits quoted is 'holds only to rounding'",
+ "original_wording": "NOT FOUND for Swamee 1993 (not read); the claim tested is Binh's MEASURED figure for Swamee's formula, read in the open-access paper. Binh's worked example (Q = 1.55 m3/s, D = 0.75 m, 9.05%) is reproduced by this reading of the error measure.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0.1 <= h_c/D <= 0.90",
+  "proven_range": "eta in [0.1, 0.9] by the box prover (a closed box; no lemma needed)",
+  "proven_upper_bound": 0.05064,
+  "proven_upper_bound_pct": "5.064%",
+  "witness_lower_bound": 0.05063677566300128,
+  "witness_lower_bound_pct": "5.0636%",
+  "witness_point": {
+   "eta": 0.18778851699829097
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.05067,
+    "largest_enclosed_error": 0.050668513022118944,
+    "boxes": 630,
+    "error_at_least": 0.05063677566300128,
+    "witness": {
+     "eta": 0.18778851699829097
+    },
+    "box": {
+     "eta": [
+      0.1,
+      0.9
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.05067,
+      "proven": true
+     }
+    ],
+    "label": "Swamee 1993: eps(eta_approx)/eps - 1, eta in [0.1, 0.9]",
+    "wall_seconds": 0.1
+   },
+   {
+    "proven": true,
+    "bound": 0.05064,
+    "largest_enclosed_error": 0.05063995894964433,
+    "boxes": 815,
+    "error_at_least": 0.05063677563955192,
+    "witness": {
+     "eta": 0.18779296875
+    },
+    "box": {
+     "eta": [
+      0.1,
+      0.9
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "label": "Swamee 1993: equation error below 5.064%"
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "flow",
+  "title": "Swamee's circular critical-depth formula (1993): how far the critical-flow equation is missed",
+  "plain": "The same formula, judged the way a later paper judged it: put the approximate depth back into the critical-flow equation Q^2/g = A^3/T and see by what fraction the two sides differ.",
+  "prior_error_analysis": "Numerical comparisons: H. Shang, S. Xu, K. Zhang and L. Zhao, 'Explicit solution for critical depth in closed conduits flowing partly full', Water 11(10), 2124 (2019), Table 2 (maximum relative errors 1.464% and 0.249% for two earlier formulas), and Hoang Nam Binh, 'An approximate formula to calculate the critical depth in circular culvert', Transport and Communications Science Journal 71(7), 840-852 (2020), Figs. 2-3 and Table 3. A proof of a known figure.",
+  "error_kind": "relative",
+  "box_bound": 0.05064,
+  "lemma_bounds": [],
+  "results": {
+   "at eta = 0.95": {
+    "witness_lower_bound": 0.09522963259331242
+   }
+  },
+  "claim_text": "maximum relative error 5.06% in the critical-flow equation (Binh 2020; secondary)",
+  "range_text": "0.1 <= y_c/D <= 0.9",
+  "spoiled_test": "test_fl_circular_swamee_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "A 5% error in Q^2 corresponds to about 1.3% in the depth here: the two error measures differ by the local slope d ln eps/d ln eta, which is about 4.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "the maximum relative error of eq. (8) is 5.06% for hc/D from 0.1 to 0.9 (Binh 2020, section 2.3 and Table 3: a figure Binh measured for Swamee's formula, on the critical-flow equation)",
+    "quoted": "5.06%",
+    "origin": "later source",
+    "measured": true,
+    "detail": "At y_c/D = 0.188. The error measure is (A^3/T at the approximate depth - Q^2/g)/(Q^2/g): the normalisation that reproduces Binh's printed 5.06% and his 9.05% example; his Eq. 12 as printed divides by the other side and would give 4.82% and 8.30% (computed by the independent checker), also not passed. The independent checker would label this 'holds' (a measured value reproduced); by the one rule a ceiling above the quoted figure that agrees with it at the digits quoted is 'holds only to rounding'",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.0506,
+    "unit": 0.0001,
+    "W": 0.05063677566300128,
+    "B": 0.05064,
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

@@ -1,5 +1,5 @@
 {
- "about": "Answers every implementation of the action layer must give when it reads spec/fixtures/site (a byte-for-byte cut of stoodfast.com) as if it were the site. The Python tests (python/tests/test_conformance.py) and the TypeScript tests (js/test/conformance.test.ts) both run this file. Matchers: paths = exact values at dotted paths; contains = substrings at a path; approx = [number, relative tolerance]; first_result = id of results[0]; results_include = ids that must appear in data.results or data.related or data.claims.",
+ "about": "Answers every implementation of the action layer must give when it reads spec/fixtures/site (a byte-for-byte cut of stoodfast.com) as if it were the site. The Python tests (python/tests/test_conformance.py) and the TypeScript tests (js/test/conformance.test.ts) both run this file. Matchers: paths = exact values at dotted paths; contains = substrings at a path; approx = [number, relative tolerance]; first_result = id of results[0]; results_include = ids that must appear in data.results or data.related or data.claims. same = pairs of paths whose values must be identical; lacks = substrings that must not appear at a path.",
  "cases": [
   {
    "name": "search by name",
@@ -70,7 +70,7 @@
     },
     "contains": {
      "data.note": [
-      "not be in Stoodfast"
+      "Not in the Stoodfast library"
      ]
     }
    }
@@ -491,10 +491,20 @@
     "paths": {
      "data.kind": "claim",
      "data.claim.id": "colebrook-swamee-jain",
+     "data.summary.label": "too optimistic",
+     "data.summary.error_kind": "relative",
+     "data.summary.proven_worst_error_text": "<= 2.83%",
+     "data.summary.label_rule": "https://stoodfast.com/claims/index.json",
      "data.library_formula.id": "colebrook-friction-factor",
      "data.library_formula.match": "linked",
      "citation.url": "https://stoodfast.com/claims/colebrook-swamee-jain.json"
-    }
+    },
+    "same": [
+     [
+      "data.summary.verdict",
+      "data.claim.verdict"
+     ]
+    ]
    }
   },
   {
@@ -505,12 +515,196 @@
     "ok": true,
     "paths": {
      "data.kind": "claim_list",
-     "data.count": 33
+     "data.count": 142,
+     "data.claims.0.id": "as-17-3-36-elliptic-e",
+     "data.claims.0.error_kind": "absolute",
+     "data.label_rule": "https://stoodfast.com/claims/index.json",
+     "citation.url": "https://stoodfast.com/claims/index.json"
     }
    }
   },
   {
-   "name": "claims: search",
+   "name": "claims: search by a handbook name and formula number",
+   "action": "get_claims",
+   "args": {
+    "query": "Abramowitz Stegun 26.2.16"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 1,
+     "data.claims.0.id": "as-26-2-16-normal-cdf",
+     "data.claims.0.label": "too optimistic",
+     "data.claims.0.error_kind": "absolute",
+     "data.claims.0.coverage": 1,
+     "data.words_used": [
+      "abramowitz",
+      "stegun",
+      "26.2.16"
+     ],
+     "data.claims.0.results.0.proven_worst_error": "<= 0.00001154 (absolute error)"
+    },
+    "lacks": {
+     "data.claims.0.results.0.proven_worst_error": [
+      "%"
+     ]
+    }
+   }
+  },
+  {
+   "name": "claims: search by a handbook name finds every audit that carries it",
+   "action": "get_claims",
+   "args": {
+    "query": "abramowitz"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 30,
+     "data.claims.0.id": "as-17-3-36-elliptic-e"
+    },
+    "results_include": [
+     "as-26-2-16-normal-cdf",
+     "as-17-3-36-elliptic-e"
+    ]
+   }
+  },
+  {
+   "name": "claims: words the audit word index does not hold are ignored and named",
+   "action": "get_claims",
+   "args": {
+    "query": "the Swamee Jain formula qqzzx"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 1,
+     "data.claims.0.id": "colebrook-swamee-jain",
+     "data.words_used": [
+      "swamee",
+      "jain"
+     ],
+     "data.words_ignored": [
+      "formula",
+      "qqzzx"
+     ]
+    }
+   }
+  },
+  {
+   "name": "claims: a search that finds nothing says so",
+   "action": "get_claims",
+   "args": {
+    "query": "qqzzx flumph"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 0,
+     "data.claims": []
+    },
+    "contains": {
+     "data.note": [
+      "may not have audited"
+     ]
+    }
+   }
+  },
+  {
+   "name": "claims: an absolute error is never shown as a percent",
+   "action": "get_claims",
+   "args": {
+    "id": "as-17-3-36-elliptic-e"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.summary.error_kind": "absolute",
+     "data.summary.proven_worst_error_text": "<= 1.572e-8 (absolute error)",
+     "data.summary.proven_worst_error": 1.572e-08,
+     "data.summary.unit": "absolute error (approximation minus exact value)",
+     "data.summary.label": "holds",
+     "data.summary.label_rule": "https://stoodfast.com/claims/index.json",
+     "data.summary.source_check.status": "independently checked",
+     "data.summary.source_check.class": "CONFIRMED",
+     "data.claim.accuracy.percent_text": null
+    },
+    "lacks": {
+     "data.summary.proven_worst_error_text": [
+      "%"
+     ]
+    },
+    "same": [
+     [
+      "data.summary.verdict",
+      "data.claim.verdict"
+     ]
+    ],
+    "contains": {
+     "data.error_kinds.absolute": [
+      "never a percent"
+     ]
+    }
+   }
+  },
+  {
+   "name": "claims: a certified constant has a value and no label",
+   "action": "get_claims",
+   "args": {
+    "id": "blasius-fpp0"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.summary.kind": "certified constant",
+     "data.summary.certified_value": "[0.3320573362151962989371800620 +/- 6.30e-29]",
+     "data.library_formula.id": "blasius-boundary-layer-friction"
+    },
+    "absent": [
+     "data.summary.label",
+     "data.summary.label_rule",
+     "data.summary.error_kind",
+     "data.summary.proven_worst_error_text",
+     "data.claim.label"
+    ],
+    "same": [
+     [
+      "data.summary.verdict",
+      "data.claim.verdict"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "claims: a correction case keeps the site's label and its verdict word for word",
+   "action": "get_claims",
+   "args": {
+    "id": "inverse-langevin-jedynak-2018-r31"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.summary.label": "as printed (correction case)",
+     "data.summary.error_kind": "relative",
+     "data.summary.proven_worst_error_text": "<= 0.96921%",
+     "data.summary.source_check.class": "CONFIRMED-WITH-CHANGE",
+     "data.library_formula.id": "freely-jointed-chain-extension"
+    },
+    "same": [
+     [
+      "data.summary.verdict",
+      "data.claim.verdict"
+     ]
+    ],
+    "contains": {
+     "data.summary.verdict": [
+      "as printed (correction case): quoted 0.95%; proven between 0.96918% and 0.96921% for the formula as printed"
+     ]
+    }
+   }
+  },
+  {
+   "name": "claims: search by the words of a name",
    "action": "get_claims",
    "args": {
     "query": "Voigt"
@@ -518,7 +712,8 @@
    "expect": {
     "ok": true,
     "paths": {
-     "data.claims.0.id": "voigt-olivero-longbothum"
+     "data.claims.0.id": "voigt-olivero-longbothum",
+     "data.index": "site word index"
     }
    }
   },
@@ -666,6 +861,113 @@
    }
   },
   {
+   "name": "search: a formula that is not in the library gives an empty result, not loose matches",
+   "action": "search_formulas",
+   "args": {
+    "query": "Black-Scholes option price"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 0,
+     "data.total": 0,
+     "data.results": []
+    },
+    "contains": {
+     "data.note": [
+      "Not in the Stoodfast library"
+     ]
+    }
+   }
+  },
+  {
+   "name": "search: a misspelt name is not a result; the formula is offered as a near match only",
+   "action": "search_formulas",
+   "args": {
+    "query": "Colbrook friction factor"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 0,
+     "data.results": [],
+     "data.unmatched_words": [
+      "colbrook"
+     ],
+     "data.near_matches.0.missing_words": [
+      "colbrook"
+     ]
+    },
+    "contains": {
+     "data.note": [
+      "Not in the Stoodfast library",
+      "near_matches",
+      "not results"
+     ]
+    }
+   }
+  },
+  {
+   "name": "search: one word in the library and one that is not gives an empty result",
+   "action": "search_formulas",
+   "args": {
+    "query": "Colebrook zzqxv"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 0,
+     "data.results": [],
+     "data.unmatched_words": [
+      "zzqxv"
+     ],
+     "data.near_matches.0.id": "colebrook-friction-factor",
+     "data.near_matches.0.matched_words": [
+      "colebrook"
+     ],
+     "data.near_matches.0.missing_words": [
+      "zzqxv"
+     ],
+     "data.near_matches.0.coverage": 0.5
+    }
+   }
+  },
+  {
+   "name": "search: words that match nothing, beside a common word, give an empty result",
+   "action": "search_formulas",
+   "args": {
+    "query": "zzqxv nonexistent formula"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.count": 0,
+     "data.results": []
+    },
+    "absent": [
+     "data.near_matches"
+    ]
+   }
+  },
+  {
+   "name": "search: every result carries every word of the query",
+   "action": "search_formulas",
+   "args": {
+    "query": "Colebrook friction factor"
+   },
+   "expect": {
+    "ok": true,
+    "paths": {
+     "data.results.0.id": "colebrook-friction-factor",
+     "data.results.0.coverage": 1
+    },
+    "absent": [
+     "data.near_matches",
+     "data.note"
+    ]
+   }
+  },
+  {
    "name": "accuracy: the audits the site links to a formula",
    "action": "get_accuracy",
    "args": {
@@ -675,15 +977,18 @@
     "ok": true,
     "paths": {
      "data.audited_claims.0.id": "colebrook-swamee-jain",
-     "data.audited_claims.1.id": "colebrook-haaland"
+     "data.audited_claims.1.id": "colebrook-haaland",
+     "data.audited_claims.7.id": "colebrook-round-1980",
+     "data.audited_claims.0.proven_worst_error.error_kind": "relative"
     },
     "absent": [
-     "data.possibly_related_claims"
+     "data.possibly_related_claims",
+     "data.audited_claims.8"
     ]
    }
   },
   {
-   "name": "claims: for a library formula, only the links the site states",
+   "name": "claims: a formula with many audits, each with the site's label",
    "action": "get_claims",
    "args": {
     "id": "colebrook-friction-factor"
@@ -692,14 +997,31 @@
     "ok": true,
     "paths": {
      "data.kind": "claims_for_formula",
-     "data.count": 2,
+     "data.count": 8,
+     "data.claims.0.id": "colebrook-swamee-jain",
      "data.claims.0.match": "linked",
-     "data.claims.1.match": "linked"
+     "data.claims.0.label": "too optimistic",
+     "data.claims.0.error_kind": "relative",
+     "data.claims.0.proven_worst_error.percent_text": "<= 2.83%",
+     "data.claims.2.label": "slightly too optimistic",
+     "data.label_rule": "https://stoodfast.com/claims/index.json",
+     "citation.url": "https://stoodfast.com/formulas/colebrook-friction-factor.json"
     },
     "results_include": [
      "colebrook-swamee-jain",
-     "colebrook-haaland"
-    ]
+     "colebrook-haaland",
+     "colebrook-chen-1979",
+     "colebrook-romeo-royo-monzon-2002",
+     "colebrook-fang-2011",
+     "colebrook-brkic-2011-a",
+     "colebrook-brkic-2011-b",
+     "colebrook-round-1980"
+    ],
+    "contains": {
+     "data.label_rule_note": [
+      "absolute"
+     ]
+    }
    }
   },
   {

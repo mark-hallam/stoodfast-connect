@@ -1,7 +1,7 @@
 {
  "id": "sato-ishii-cylinder-demagnetizing-factor",
  "kind": "proven error bound",
- "name": "Sato–Ishii cylinder demagnetizing factor",
+ "name": "Sato-Ishii cylinder demagnetizing factor",
  "url": "https://stoodfast.com/claims/sato-ishii-cylinder-demagnetizing-factor.json",
  "page": "https://stoodfast.com/claims/sato-ishii-cylinder-demagnetizing-factor.html",
  "formula": "N ~ 1/[2 (2 n/sqrt(pi)) + 1] = 1/(4 n/sqrt(pi) + 1), n = length/diameter",
@@ -12,6 +12,7 @@
   "value": 0.04255,
   "unit": "relative fraction",
   "percent_text": "<= 4.255%",
+  "error_kind": "relative",
   "range": "length/diameter < 100",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
@@ -19,25 +20,27 @@
  },
  "results": [
   {
-   "name": "Sato–Ishii cylinder demagnetizing factor",
-   "field": "magnetism",
+   "name": "Sato-Ishii cylinder demagnetizing factor",
+   "field": "Magnetism",
    "range": "length/diameter < 100",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.04255,
     "unit": "relative fraction",
     "percent_text": "<= 4.255%",
+    "error_kind": "relative",
     "range": "length/diameter < 100",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py"
    },
    "error_at_least": 0.042525834115368664,
+   "error_at_least_text": "4.252%",
    "worst_point": {
     "n": 99.99
    },
-   "claim_quoted": "less than 4.25%",
-   "verdict": "Holds only to rounding."
+   "claim_quoted": "less than 4.25% for n < 100 (Sato and Ishii 1989)",
+   "verdict": "holds only to rounding"
   }
  ],
  "claims_quoted": [
@@ -54,22 +57,23 @@
  ],
  "verdicts": [
   {
-   "claim": "less than 4.25% for n < 100 (Sato and Ishii 1989)",
-   "verdict": "claim holds only to rounding",
-   "why": "proven at most 4.255%, but at least 4.2526% at n = 99.99: above 4.25% for n above about 98.3 to 98.4 (proven within 4.25% up to n = 98.3, above it at n = 98.4)"
+   "claim": "less than 4.25% for n < 100 (Sato and Ishii 1989, abstract) [original]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 4.25%; proven between 4.2525% and 4.255%: above the quoted figure by 0.06% of it at least, and equal to it at the digits quoted. Proven within 4.25% up to n = 98.3 and above it at n = 98.4"
   },
   {
-   "claim": "less than 4.5% (Roghani et al.)",
+   "claim": "differs from the exact value by less than 4.5% (Roghani et al., arXiv:2501.09353) [later source]",
    "verdict": "claim holds",
-   "why": "proven at most 4.255%"
+   "why": "quoted 4.5%; proven between 4.2525% and 4.255%: the ceiling is at or below the quoted figure"
   }
  ],
- "verdict": "the paper's 4.25% holds only to rounding (worst 4.2526% as n nears 100)",
+ "verdict": "holds only to rounding: quoted 4.25%; proven between 4.2525% and 4.255%: above the quoted figure by 0.06% of it at least, and equal to it at the digits quoted. Proven within 4.25% up to n = 98.3 and above it at n = 98.4",
  "original_wording": "seen (abstract): 'less than 4.25% for n<100'",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2a/prove_published2a.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "cylinder-magnetometric-demagnetizing-factor",
@@ -91,13 +95,13 @@
   },
   "end_value": {
    "n": 100,
-   "error_at_least": 0.04252598610505101,
+   "error_at_least": 0.042525986105051004,
    "note": "the error grows with n; n = 100 itself is outside 'n < 100', so the witness is n = 99.99"
   },
   "over_4.25pct": {
    "proven_within_up_to_n": 98.3,
    "proven_over_at_n": 98.4,
-   "error_at_least_there": 0.042501278928136904
+   "error_at_least_there": 0.0425012789281369
   },
   "long_limit": {
    "value": 0.04406149940594522,
@@ -120,7 +124,7 @@
     "bound": 0.04255,
     "largest_enclosed_error": 0.042549902052637006,
     "boxes": 3196,
-    "error_at_least": 0.04252598610505101,
+    "error_at_least": 0.042525986105051004,
     "witness": {
      "p": 100.0
     },
@@ -148,7 +152,7 @@
     "bound": 0.0425,
     "largest_enclosed_error": 0.04249998082943608,
     "boxes": 3433,
-    "error_at_least": 0.04249970152342884,
+    "error_at_least": 0.042499701523428836,
     "witness": {
      "p": 98.29956868565539
     },
@@ -165,10 +169,48 @@
     "label": "within 4.25% for p in [1e-06, 98.3]"
    }
   ],
-  "batch": "2a"
+  "batch": "2a",
+  "title": "Sato-Ishii cylinder demagnetizing factor",
+  "area": "magnetism",
+  "range_text": "length/diameter < 100",
+  "claim_text": "less than 4.25% for n < 100 (Sato and Ishii 1989)",
+  "error_kind": "relative",
+  "library_formula": "cylinder-magnetometric-demagnetizing-factor",
+  "judged": [
+   {
+    "claim": "less than 4.25% for n < 100 (Sato and Ishii 1989, abstract)",
+    "quoted": "4.25%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Proven within 4.25% up to n = 98.3 and above it at n = 98.4",
+    "q": 0.0425,
+    "unit": 0.0001,
+    "W": 0.042525834115368664,
+    "B": 0.04255,
+    "label": "holds only to rounding"
+   },
+   {
+    "claim": "differs from the exact value by less than 4.5% (Roghani et al., arXiv:2501.09353)",
+    "quoted": "4.5%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.045,
+    "unit": 0.001,
+    "W": 0.042525834115368664,
+    "B": 0.04255,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds only to rounding"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "2a"
 }

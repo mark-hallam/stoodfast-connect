@@ -1,0 +1,269 @@
+{
+ "id": "flow-impact-pressure-series",
+ "kind": "proven error bound",
+ "name": "Series for impact pressure in terms of Mach number: q_c = q (1 + M^2/4 + M^4/40 + M^6/1600)",
+ "url": "https://stoodfast.com/claims/flow-impact-pressure-series.json",
+ "page": "https://stoodfast.com/claims/flow-impact-pressure-series.html",
+ "formula": "q_c/q = 1 + M^2/4 + M^4/40 + M^6/1600 (the four terms printed; also the truncations after M^4/40 and after M^2/4)",
+ "exact_reference": "q_c/q = (2/(gamma M^2)) [(1 + (gamma-1) M^2/2)^(gamma/(gamma-1)) - 1], gamma = 7/5 (the series is the binomial expansion for this gamma), enclosed directly",
+ "citation": "standard expansion of the isentropic pitot relation; as printed on Wikipedia, 'Impact pressure'",
+ "accuracy": {
+  "status": "proven",
+  "value": 9.347e-06,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.0009347%",
+  "error_kind": "relative",
+  "range": "0 < M <= 1, gamma = 7/5",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Series for impact pressure in terms of Mach number: q_c = q (1 + M^2/4 + M^4/40 + M^6/1600)",
+   "field": "Compressible flow, infiltration and open-channel hydraulics",
+   "range": "0 < M <= 1, gamma = 7/5",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 9.347e-06,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.0009347%",
+    "error_kind": "relative",
+    "range": "0 < M <= 1, gamma = 7/5",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 9.341460141924559e-06,
+   "error_at_least_text": "0.00093414%",
+   "worst_point": {
+    "M": 1.0
+   },
+   "claim_quoted": "series printed without an accuracy figure (Wikipedia, 'Impact pressure')",
+   "verdict": "proven error supplied"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "q_c = q (1 + M^2/4 + M^4/40 + M^6/1600 + ...)",
+   "source": "Wikipedia, 'Impact pressure' (secondary; read 2026-12-14); no accuracy figure is given",
+   "url": "https://en.wikipedia.org/wiki/Impact_pressure",
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "the four printed terms, 0 < M <= 1 (no figure quoted)",
+   "verdict": "proven error supplied",
+   "why": "Relative error proven between 9.341e-06 and 9.347e-06, largest at M = 1"
+  },
+  {
+   "claim": "three terms (through M^4/40), 0 < M <= 1",
+   "verdict": "proven error supplied",
+   "why": "Between 0.04806% and 0.04809%, largest at M = 1"
+  },
+  {
+   "claim": "two terms (1 + M^2/4), 0 < M <= 1",
+   "verdict": "proven error supplied",
+   "why": "Between 2.007% and 2.009%, largest at M = 1"
+  }
+ ],
+ "verdict": "proven error supplied: Relative error proven between 9.341e-06 and 9.347e-06, largest at M = 1",
+ "original_wording": "FOUND as printed on Wikipedia (gamma = 1.4 stated there); the series is classical and carries no accuracy statement",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "isentropic-stagnation-pressure",
+  "title": "Isentropic stagnation pressure of a compressible gas",
+  "page": "https://stoodfast.com/formulas/isentropic-stagnation-pressure.html",
+  "json": "https://stoodfast.com/formulas/isentropic-stagnation-pressure.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "subsonic flow (the isentropic pitot relation applies for M <= 1)",
+  "proven_range": "0.001 <= M <= 1 by the box prover (192-bit); 0 < M <= 0.001 by fl_cp_small_lemma",
+  "proven_upper_bound": 9.347e-06,
+  "proven_upper_bound_pct": "0.0009347%",
+  "witness_lower_bound": 9.341460141924559e-06,
+  "witness_lower_bound_pct": "0.00093414%",
+  "witness_point": {
+   "M": 1.0
+  },
+  "lemmas": [
+   {
+    "range": "0 < M <= 0.001",
+    "bound": 2.500000750000038e-07,
+    "statement": "both the exact Cp and the truncated series lie in [1, 1 + d'] with d' = max(d, S(M0) - 1), d the Lagrange-remainder bound of Cp - 1, so |S/Cp - 1| <= d' (fl_cp_small_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 9.347e-06,
+    "largest_enclosed_error": 9.345984472527617e-06,
+    "boxes": 8463,
+    "error_at_least": 9.341460141924559e-06,
+    "witness": {
+     "M": 1.0
+    },
+    "box": {
+     "M": [
+      0.001,
+      1
+     ]
+    },
+    "log_scale": [
+     "M"
+    ],
+    "seconds": 0.6,
+    "attempts": [
+     {
+      "bound": 9.347e-06,
+      "proven": true
+     }
+    ],
+    "label": "series with 3 term(s) after the 1, M <= 1",
+    "wall_seconds": 0.6
+   },
+   {
+    "proven": true,
+    "bound": 0.0004809,
+    "largest_enclosed_error": 0.00048072055943064506,
+    "boxes": 1088,
+    "error_at_least": 0.00048061902073026646,
+    "witness": {
+     "M": 1.0
+    },
+    "box": {
+     "M": [
+      0.001,
+      1
+     ]
+    },
+    "log_scale": [
+     "M"
+    ],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.0004809,
+      "proven": true
+     }
+    ],
+    "label": "series with 2 term(s) after the 1, M <= 1",
+    "wall_seconds": 0.1
+   },
+   {
+    "proven": true,
+    "bound": 0.02009,
+    "largest_enclosed_error": 0.020085299266244177,
+    "boxes": 266,
+    "error_at_least": 0.020079038255617906,
+    "witness": {
+     "M": 1.0
+    },
+    "box": {
+     "M": [
+      0.001,
+      1
+     ]
+    },
+    "log_scale": [
+     "M"
+    ],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.02009,
+      "proven": true
+     }
+    ],
+    "label": "series with 1 term(s) after the 1, M <= 1",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": "isentropic-stagnation-pressure",
+  "area": "flow",
+  "title": "Series for impact pressure in terms of Mach number: q_c = q (1 + M^2/4 + M^4/40 + M^6/1600)",
+  "plain": "The compressibility correction to dynamic pressure used in airspeed calibration: how much the pressure a pitot tube feels exceeds rho V^2/2.",
+  "prior_error_analysis": "none found as a stated maximum error; the first omitted term of the series, -M^8/80000 (1.25e-5 at M = 1), gives the scale, and the proven figure is below it",
+  "error_kind": "relative",
+  "box_bound": 9.347e-06,
+  "lemma_bounds": [
+   2.500000750000038e-07
+  ],
+  "results": {
+   "4 terms": {
+    "witness_lower_bound": 9.341460141924559e-06,
+    "proven_upper_bound": 9.347e-06,
+    "witness_point": {
+     "M": 1.0
+    }
+   },
+   "3 terms": {
+    "witness_lower_bound": 0.00048061902073026646,
+    "proven_upper_bound": 0.0004809,
+    "witness_point": {
+     "M": 1.0
+    }
+   },
+   "2 terms": {
+    "witness_lower_bound": 0.020079038255617906,
+    "proven_upper_bound": 0.02009,
+    "witness_point": {
+     "M": 1.0
+    }
+   }
+  },
+  "claim_text": "series printed without an accuracy figure (Wikipedia, 'Impact pressure')",
+  "range_text": "0 < M <= 1, gamma = 7/5",
+  "spoiled_test": "test_fl_series_bound_two_sided_and_spoiled_coefficient_refused",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "the four printed terms, 0 < M <= 1 (no figure quoted)",
+    "q": null,
+    "detail": "Relative error proven between 9.341e-06 and 9.347e-06, largest at M = 1",
+    "kind": "relative",
+    "status": "proven",
+    "label": "proven error supplied"
+   },
+   {
+    "claim": "three terms (through M^4/40), 0 < M <= 1",
+    "q": null,
+    "detail": "Between 0.04806% and 0.04809%, largest at M = 1",
+    "kind": "relative",
+    "status": "proven",
+    "label": "proven error supplied"
+   },
+   {
+    "claim": "two terms (1 + M^2/4), 0 < M <= 1",
+    "q": null,
+    "detail": "Between 2.007% and 2.009%, largest at M = 1",
+    "kind": "relative",
+    "status": "proven",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "proven error supplied",
+  "label_before": "proven error supplied"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "proven error supplied",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

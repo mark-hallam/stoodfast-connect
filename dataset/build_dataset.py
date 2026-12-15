@@ -39,6 +39,7 @@ from stoodfast.accuracy import accuracy_of  # noqa: E402
 
 FORMULA_COLUMNS = [
     ("id", "string"), ("title", "string"), ("computes", "string"), ("plain", "string"), ("fields", "list<string>"),
+    ("kind", "string"), ("statement_json", "string"), ("statement_status_json", "string"),
     ("target_name", "string"), ("target_unit", "string"), ("target_meaning", "string"),
     ("exact_definition", "string"), ("closed_form_exists", "bool"),
     ("exact_text", "string"), ("exact_latex", "string"), ("exact_mathml", "string"), ("exact_python", "string"),
@@ -59,9 +60,14 @@ FORMULA_COLUMNS = [
 ]
 CLAIM_COLUMNS = [
     ("id", "string"), ("name", "string"), ("kind", "string"), ("formula", "string"), ("exact_reference", "string"),
-    ("citation", "string"), ("library_formula", "string"), ("accuracy_status", "string"), ("proven_worst_error", "double"),
-    ("proven_worst_error_text", "string"), ("range", "string"), ("results_json", "string"), ("quoted_claims_json", "string"),
+    ("citation", "string"), ("library_formula", "string"), ("area", "string"),
+    ("label", "string"), ("label_rule", "string"), ("error_kind", "string"),
+    ("accuracy_status", "string"), ("proven_worst_error", "double"), ("proven_worst_error_unit", "string"),
+    ("proven_worst_error_text", "string"), ("proven_upper_bound_text", "string"), ("witness_lower_bound_text", "string"),
+    ("certified_value", "string"), ("range", "string"), ("claim_text", "string"),
+    ("results_json", "string"), ("quoted_claims_json", "string"),
     ("verdicts_json", "string"), ("verdict", "string"), ("original_wording", "string"),
+    ("source_check", "string"), ("source_check_class", "string"),
     ("license", "string"), ("attribution", "string"), ("source_url", "string"), ("page_url", "string"),
     ("content_sha256", "string"), ("retrieved", "string"), ("dataset_version", "string"),
 ]
@@ -99,6 +105,11 @@ def formula_row(record: dict, catalog_entry, doc, version: str, default_license:
     return {
         "id": record["id"], "title": record.get("title"), "computes": record.get("computes"), "plain": record.get("plain") or None,
         "fields": list(record.get("fields") or []),
+        # A record with a kind is a statement of mathematics or statistics (identity, inequality, ...), not a formula
+        # for a quantity: its statement and the referee's status are carried whole, as the site gives them.
+        "kind": record.get("kind") if isinstance(record.get("kind"), str) else None,
+        "statement_json": dumps(record["statement"]) if isinstance(record.get("statement"), dict) else None,
+        "statement_status_json": dumps(record["status"]) if isinstance(record.get("status"), dict) else None,
         "target_name": target.get("name"), "target_unit": target.get("unit"), "target_meaning": target.get("meaning"),
         "exact_definition": (record.get("exact_definition") or {}).get("text"),
         "closed_form_exists": (record.get("exact_definition") or {}).get("closed_form_exists"),
@@ -140,21 +151,68 @@ def claim_row(claim: dict, entry: dict, doc, version: str, default_license: dict
     library = claim.get("library_formula")
     library = library.get("id") if isinstance(library, dict) else (library or entry.get("library_formula"))
     quoted = claim.get("claims_quoted") or claim.get("claims")
+    # The numbers as the site prints them. An absolute error is in the quantity's own unit and is never a
+    # percent, so the percent fields are read only for a relative error. `detail` is the audit's working entry
+    # (inside claims/<id>.json, or the row itself in published-claims.json).
+    detail = claim.get("entry") if isinstance(claim.get("entry"), dict) else claim
+    error_kind = claim.get("error_kind") or acc.get("error_kind") or detail.get("error_kind")
+    absolute = error_kind == "absolute"
+    first = claim["results"][0] if isinstance(claim.get("results"), list) and claim["results"] and isinstance(claim["results"][0], dict) else {}
+    certified = first.get("certified_value")                  # one enclosure as text, or several by name (then JSON text)
+    check = claim.get("source_check")
+    check = check if isinstance(check, dict) else {"status": detail.get("source_check"), "class": detail.get("source_check_class")}
+    rule = claim.get("label_rule")
     return {
-        "id": claim["id"], "name": claim.get("name") or entry.get("name"), "kind": claim.get("kind") or entry.get("kind"),
+        "id": claim["id"], "name": claim.get("name") or detail.get("title") or entry.get("name"),
+        "kind": claim.get("kind") or entry.get("kind"),
         "formula": claim.get("formula"), "exact_reference": claim.get("exact_reference") or claim.get("exact"),
         "citation": claim.get("citation"), "library_formula": library if isinstance(library, str) else None,
+        "area": detail.get("area"),
+        "label": claim.get("label") or detail.get("category"), "label_rule": rule if isinstance(rule, str) else None,
+        "error_kind": error_kind,
         "accuracy_status": acc.get("status") or ("proven" if isinstance(worst, (int, float)) else None),
         "proven_worst_error": float(worst) if isinstance(worst, (int, float)) and not isinstance(worst, bool) else None,
-        "proven_worst_error_text": acc.get("percent_text") or claim.get("proven_upper_bound_pct"),
-        "range": acc.get("range") or claim.get("proven_range"),
+        "proven_worst_error_unit": acc.get("unit") if isinstance(acc.get("value"), (int, float)) else None,
+        "proven_worst_error_text": (acc.get("text") or detail.get("proven_upper_bound_text")) if absolute
+        else (acc.get("percent_text") or detail.get("proven_upper_bound_pct")),
+        "proven_upper_bound_text": detail.get("proven_upper_bound_text") if absolute else detail.get("proven_upper_bound_pct"),
+        "witness_lower_bound_text": detail.get("witness_lower_bound_text") if absolute else detail.get("witness_lower_bound_pct"),
+        "certified_value": certified if isinstance(certified, str) or certified is None else dumps(certified),
+        "range": acc.get("range") or detail.get("range_text") or claim.get("proven_range"),
+        "claim_text": detail.get("claim_text"),
         "results_json": dumps(claim["results"]) if claim.get("results") else None,
         "quoted_claims_json": dumps(quoted) if quoted else None,
         "verdicts_json": dumps(claim["verdicts"]) if claim.get("verdicts") else None,
         "verdict": claim.get("verdict"), "original_wording": claim.get("original_wording"),
+        "source_check": check.get("status"), "source_check_class": check.get("class"),
         "license": spdx, "attribution": attribution, "source_url": doc.url, "page_url": claim.get("page"),
         "content_sha256": doc.sha256, "retrieved": doc.retrieved, "dataset_version": version,
     }
+
+
+def check_claims(rows: list) -> list:
+    """What must hold of every claim row before a dataset is written; returns the problems found."""
+    problems = []
+    for r in rows:
+        cid, text, kind = r["id"], r.get("proven_worst_error_text"), r.get("error_kind")
+        if kind not in ("relative", "absolute", None):
+            problems.append(f"{cid}: error_kind is {kind!r}")
+        if kind == "absolute" and text and "%" in text:
+            problems.append(f"{cid}: an absolute error is written as a percent: {text!r}")
+        if kind == "absolute" and r.get("proven_worst_error_unit") and "relative" in r["proven_worst_error_unit"]:
+            problems.append(f"{cid}: an absolute error has the unit {r['proven_worst_error_unit']!r}")
+        if kind == "relative" and text and "%" not in text:
+            problems.append(f"{cid}: a relative error is not written as a percent: {text!r}")
+        if r.get("kind") == "certified constant":
+            if r.get("label") or kind or text:
+                problems.append(f"{cid}: a certified constant carries a label or an error")
+            if not r.get("certified_value"):
+                problems.append(f"{cid}: a certified constant has no certified value")
+        elif kind and (not r.get("label") or not text):
+            problems.append(f"{cid}: an audit with an error has no label or no printed error")
+        if not r.get("verdict"):
+            problems.append(f"{cid}: no verdict")
+    return problems
 
 
 def write_jsonl(path: Path, rows: list) -> None:
@@ -254,7 +312,11 @@ Rows by status in this version:
 
 ## Columns of `formulas`
 
-`id`, `title`, `computes`, `plain`, `fields`; `target_name`, `target_unit`, `target_meaning`;
+`id`, `title`, `computes`, `plain`, `fields`;
+`kind` (empty for a formula; `identity`, `inequality`, `closed-form`, `distribution` or `statistic` for a statement of
+mathematics or statistics, which then carries `statement_json` and `statement_status_json` in place of an exact
+definition, and has no error figure);
+`target_name`, `target_unit`, `target_meaning`;
 `exact_definition`, `closed_form_exists`, `exact_text`, `exact_latex`, `exact_mathml`, `exact_python`, `exact_fingerprint`;
 `symbols_json` (symbol to unit, meaning and range), `constants`, `test_values_json`;
 `most_exact_name`, `most_exact_expression`, `most_exact_text`, `most_exact_latex`, `most_exact_python`,
@@ -264,6 +326,22 @@ Rows by status in this version:
 `lean_kind`, `lean_repository`, `lean_commit`, `lean_proved`; `review_author`, `review_reviewer`, `review_verdict`;
 `provenance_claim_status`, `provenance_lab`, `provenance_source`, `primary_reference`; `related_count`;
 `audited_claims` (ids of the audits the site links to this formula), `record_version`, `date_modified`;
+`license`, `attribution`, `source_url`, `page_url`, `content_sha256`, `retrieved`, `dataset_version`.
+
+## Columns of `claims`
+
+`id`, `name`, `kind` (`proven error bound` or `certified constant`), `formula`, `exact_reference`, `citation`,
+`library_formula`, `area`;
+`label` (the site's label for the audit: `holds`, `holds only to rounding`, `too optimistic`, ...; empty for a
+certified constant, which quotes and bounds no error) and `label_rule` (where the one labelling rule is published);
+`error_kind`: `relative` (a fraction of the exact value, printed as a percent) or `absolute` (approximation minus
+exact value, in the quantity's own unit, **never a percent**);
+`accuracy_status`, `proven_worst_error` (the number), `proven_worst_error_unit`, `proven_worst_error_text` (as the
+site prints it, for example `<= 2.83%` or `<= 1.572e-8 (absolute error)`), `proven_upper_bound_text` and
+`witness_lower_bound_text` (the proven ceiling and the error proven to be reached, as printed), `certified_value`
+(certified constants only: the proven enclosure as text, or JSON text when the audit certifies several values), `range`, `claim_text` (the accuracy quoted for the formula);
+`results_json`, `quoted_claims_json`, `verdicts_json`, `verdict` (the site's text, unchanged), `original_wording`;
+`source_check` and `source_check_class` (whether an independent checker read the source, and its finding);
 `license`, `attribution`, `source_url`, `page_url`, `content_sha256`, `retrieved`, `dataset_version`.
 
 ## Use
@@ -367,10 +445,21 @@ def main(argv=None) -> int:
         formulas.append(formula_row(record, entries.get(fid), doc, version, default_license))
     claims_index, _about, _index_doc = lib._claims_index()
     claims = []
+    missing = []
     for cid in sorted(claims_index):
         claim, claim_doc = lib._one_claim(cid)
-        if claim is not None:
-            claims.append(claim_row(claim, claims_index[cid], claim_doc, version, default_license))
+        if claim is None:
+            missing.append(cid)
+            continue
+        claims.append(claim_row(claim, claims_index[cid], claim_doc, version, default_license))
+    if missing:                                                   # the site lists an audit it does not serve: stop, do not drop rows
+        print(f"{len(missing)} audits are listed in the claims index but have no file: {', '.join(missing[:10])}; "
+              "no dataset written", file=sys.stderr)
+        return 1
+    problems = check_claims(claims)
+    if problems:
+        print("\n".join(problems[:20]) + f"\n{len(problems)} claim rows are inconsistent; no dataset written", file=sys.stderr)
+        return 1
     graph, _gdoc = store.read_json("formulas/graph.json")
     edges = sorted(({"source": l.get("from"), "target": l.get("to"), "type": l.get("type"), "note": l.get("note") or None,
                      "license": default_license["spdx"], "dataset_version": version} for l in graph.get("links", [])),

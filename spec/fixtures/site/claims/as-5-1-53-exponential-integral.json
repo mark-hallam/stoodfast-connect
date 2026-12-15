@@ -1,0 +1,156 @@
+{
+ "id": "as-5-1-53-exponential-integral",
+ "kind": "proven error bound",
+ "name": "Exponential integral E1 for small argument, polynomial for E1(x) + ln x (Abramowitz and Stegun 5.1.53)",
+ "url": "https://stoodfast.com/claims/as-5-1-53-exponential-integral.json",
+ "page": "https://stoodfast.com/claims/as-5-1-53-exponential-integral.html",
+ "formula": "E1(x) + ln x ~ a0 + a1 x + ... + a5 x^5; a0..a5 = -0.57721566, 0.99999193, -0.24991055, 0.05519968, -0.00976004, 0.00107857",
+ "exact_reference": "E1(x) + ln x = -gamma + Ein(x), Ein(x) = sum_(n>=1) (-1)^(n+1) x^n/(n n!) (A&S 5.1.11): 40 terms and a proven remainder; no logarithm is evaluated, so x = 0 is included",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 5.1.53, p. 231, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation E. E. Allen, Note 169, Mathematical Tables and Other Aids to Computation 8, 240 (1954). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 2.291e-07,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 2.291e-7 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 <= x <= 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Exponential integral E1 for small argument, polynomial for E1(x) + ln x (Abramowitz and Stegun 5.1.53)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 <= x <= 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 2.291e-07,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 2.291e-7 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x <= 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 2.2897738459406705e-07,
+   "error_at_least_text": "2.2897e-7",
+   "worst_point": {
+    "x": 0.06916147947311402
+   },
+   "claim_quoted": "|eps| < 2e-7 (A&S 5.1.53)",
+   "verdict": "too optimistic"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "E1(x) + ln x = a0 + a1 x + a2 x^2 + a3 x^3 + a4 x^4 + a5 x^5 + eps(x), |eps(x)| < 2 x 10^-7  [0 <= x <= 1]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 5.1.53, p. 231 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_231.htm",
+   "claimed_error": 2e-07,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| < 2e-7 (handbook 5.1.53)",
+   "verdict": "claim too optimistic",
+   "why": "quoted 2e-07; proven between 2.2897e-7 and 2.291e-7: above the quoted figure by 14% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. |eps| is at least 2.2897e-07 at the witness point, at least 14.4% above the printed 2e-7, and at most 2.291e-07 anywhere in the range"
+  }
+ ],
+ "verdict": "too optimistic: quoted 2e-07; proven between 2.2897e-7 and 2.291e-7: above the quoted figure by 14% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. |eps| is at least 2.2897e-07 at the witness point, at least 14.4% above the printed 2e-7, and at most 2.291e-07 anywhere in the range",
+ "original_wording": "FOUND: read on the scanned page 231 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_231.htm); in plain-text transcription: \"E1(x) + ln x = a0 + a1 x + a2 x^2 + a3 x^3 + a4 x^4 + a5 x^5 + eps(x), |eps(x)| < 2 x 10^-7  [0 <= x <= 1]\". The handbook's own source (Allen 1954) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 <= x <= 1",
+  "proven_range": "0 <= x <= 1 by the box prover: the whole printed range, both ends included",
+  "proven_upper_bound": 2.291e-07,
+  "proven_upper_bound_text": "2.291e-7",
+  "witness_lower_bound": 2.2897738459406705e-07,
+  "witness_lower_bound_text": "2.2897e-7",
+  "witness_point": {
+   "x": 0.06916147947311402
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 2.291e-07,
+    "largest_enclosed_error": 2.290978677614851e-07,
+    "boxes": 2639,
+    "error_at_least": 2.2897738459406705e-07,
+    "witness": {
+     "x": 0.06916147947311402
+    },
+    "box": {
+     "x": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.6,
+    "attempts": [
+     {
+      "bound": 2.291e-07,
+      "proven": true
+     }
+    ],
+    "label": "5.1.53 on [0, 1]",
+    "wall_seconds": 0.6
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Exponential integral E1 for small argument, polynomial for E1(x) + ln x (Abramowitz and Stegun 5.1.53)",
+  "plain": "A polynomial for the exponential integral E1(x) at small x (after the logarithm is split off), used for the Theis well function in groundwater work and in heat-transfer and radiation codes.",
+  "prior_error_analysis": "Wikipedia, 'Exponential integral', approximations (https://en.wikipedia.org/wiki/Exponential_integral) lists 5.1.53 and 5.1.56 together as the 'Allen and Hastings' approximation with the coefficients rounded to five decimals (they agree with the handbook's digits) and without an accuracy figure. No published error analysis was found.",
+  "error_kind": "absolute",
+  "box_bound": 2.291e-07,
+  "lemma_bounds": [],
+  "claim_text": "|eps| < 2e-7 (A&S 5.1.53)",
+  "range_text": "0 <= x <= 1",
+  "spoiled_test": "test_as_e1_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps).",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|eps| < 2e-7 (handbook 5.1.53)",
+    "q": 2e-07,
+    "unit": 1e-07,
+    "W": 2.2897738459406705e-07,
+    "B": 2.291e-07,
+    "measured": false,
+    "detail": "|eps| is at least 2.2897e-07 at the witness point, at least 14.4% above the printed 2e-7, and at most 2.291e-07 anywhere in the range",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim too optimistic"
+   }
+  ],
+  "category": "too optimistic",
+  "label_before": "too optimistic"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

@@ -63,10 +63,46 @@ def test_search_filters(lib):
     assert not set(ids(page1)) & set(ids(page2)) and page1["data"]["total"] == page2["data"]["total"]
 
 
-def test_search_is_honest_about_partial_matches(lib):
-    r = lib.run("search_formulas", {"query": "stefan boltzmann zzqx"})
-    assert all(h["coverage"] < 1 for h in r["data"]["results"]) and "partial matches" in r["data"]["note"]
-    assert lib.run("search_formulas", {"query": "qqqqzzzz xxxyyy"})["data"]["count"] == 0
+def test_search_returns_only_formulas_that_match_every_word(lib):
+    """The whole library, offline, by the site's own word lists: a partial match is never a result."""
+    r = lib.run("search_formulas", {"query": "stefan boltzmann zzqx"})["data"]
+    assert r["results"] == [] and r["total"] == 0 and r["note"].startswith("Not in the Stoodfast library")
+    assert r["unmatched_words"] == ["zzqx"] and r["index"] == "site index files"
+    assert r["near_matches"] and all(0.5 <= n["coverage"] < 1 and n["missing_words"] == ["zzqx"] for n in r["near_matches"])
+    for query in ("Black-Scholes option price", "zzqxv nonexistent formula", "qqqqzzzz xxxyyy", "of the", "Colbrook friction factor"):
+        d = lib.run("search_formulas", {"query": query})["data"]
+        assert d["results"] == [] and d["count"] == 0 and d["note"].startswith("Not in the Stoodfast library"), query
+    assert "near_matches" not in lib.run("search_formulas", {"query": "zzqxv nonexistent formula"})["data"]
+    found = lib.run("search_formulas", {"query": "Colebrook friction factor"})["data"]
+    assert found["results"][0]["id"] == "colebrook-friction-factor" and all(h["coverage"] == 1 for h in found["results"])
+    assert "near_matches" not in found and "note" not in found
+    assert lib.run("search_formulas", {"query": "Colebrook zzqxv", "field": "fluids"})["data"]["results"] == []
+    # every result of a several-word query is listed under every one of its words
+    for query in ("friction factor", "black body radiation", "thermal conductivity", "Seebeck coefficient"):
+        d = lib.run("search_formulas", {"query": query, "limit": 50})["data"]
+        assert d["count"] >= 1, query
+        words = [w for w in query.lower().split()]
+        for h in d["results"]:
+            listed = [h["id"] in (lib._site_words(w) or lib._site_words(w.rstrip("s"))) for w in words]
+            joined = any(h["id"] in lib._site_words(a + b) for a, b in zip(words, words[1:]))
+            named = h["id"] in (lib._index().names.get(query.lower()) or [])
+            assert all(listed) or joined or named, (query, h["id"])
+
+
+def test_without_the_sites_word_lists_search_is_just_as_strict(fixture_lib):
+    """An older cache has no word index: the package's own index is used, with the same rule."""
+    import shutil
+    shutil.rmtree(fixture_lib.store.cache_dir / "site" / "formulas" / "keywords")
+    fixture_lib.store._mem.clear()
+    fixture_lib.store._json.clear()
+    hit = fixture_lib.run("search_formulas", {"query": "hall factor"})["data"]
+    assert hit["results"][0]["id"] == "hall-factor" and "index" not in hit and hit["results"][0]["coverage"] == 1
+    partial = fixture_lib.run("search_formulas", {"query": "hall zzqx"})["data"]
+    assert partial["results"] == [] and partial["unmatched_words"] == ["zzqx"]
+    assert any(n["id"] == "hall-factor" and n["missing_words"] == ["zzqx"] for n in partial["near_matches"])
+    prefix = fixture_lib.run("search_formulas", {"query": "colebr"})["data"]          # the start of a word is not the word
+    assert prefix["results"] == [] and any(n["id"] == "colebrook-friction-factor" for n in prefix["near_matches"])
+    assert fixture_lib.run("search_formulas", {"query": "of the"})["data"]["results"] == []
 
 
 def test_tokeniser():
@@ -175,7 +211,8 @@ def test_site_accuracy_object_and_license_field_win_when_present(lib, tmp_path):
 
 def test_claims_are_linked_to_formulas_only_where_the_site_says_so(lib, tmp_path):
     acc = lib.run("get_accuracy", {"id": "colebrook-friction-factor"})["data"]
-    assert [c["id"] for c in acc["audited_claims"]] == ["colebrook-swamee-jain", "colebrook-haaland"]
+    assert [c["id"] for c in acc["audited_claims"]][:2] == ["colebrook-swamee-jain", "colebrook-haaland"]
+    assert len(acc["audited_claims"]) == 8
     assert "possibly_related_claims" not in acc
     # Two formulas carry the name Peters; the audits belong to one of them, and the site says which.
     wrong = lib.run("get_claims", {"id": "bradt-peters-reaction-cross-section"})["data"]
@@ -206,7 +243,7 @@ def test_claims_are_linked_to_formulas_only_where_the_site_says_so(lib, tmp_path
 
 
 def test_an_older_site_without_claim_files_gives_explicit_links_only(fixture_lib, site, tmp_path):
-    """published-claims.json alone names no formula, so nothing is linked: there are no guesses."""
+    """A site with only published-claims.json: links are the ones that file states, and there are no guesses."""
     import shutil
     shutil.rmtree(site.root / "claims")
     for name in ("colebrook-friction-factor",):
@@ -221,8 +258,14 @@ def test_an_older_site_without_claim_files_gives_explicit_links_only(fixture_lib
     assert old.run("get_claims", {"id": "colebrook-friction-factor"})["data"]["claims"] == []
     assert old.run("get_claims", {})["data"]["count"] == 4
     one = old.run("get_claims", {"id": "cooper-jacob"})
-    assert one["data"]["claim"]["id"] == "cooper-jacob" and "library_formula" not in one["data"]
+    assert one["data"]["claim"]["id"] == "cooper-jacob"
+    assert one["data"]["library_formula"]["id"] == "theis-well-drawdown"      # stated by the file itself
+    assert one["data"]["summary"]["label"] == "holds only to rounding" and one["data"]["summary"]["proven_worst_error_text"] == "5.354%"
+    assert one["data"]["summary"]["verdict"] == one["data"]["claim"]["verdict"]
     assert one["citation"]["url"].endswith("/published-claims.json")
+    listed = old.run("get_claims", {})["data"]["claims"]
+    assert {c["id"]: c["label"] for c in listed}["colebrook-haaland"] == "holds"
+    assert old.run("get_claims", {"query": "Swamee Jain"})["data"]["claims"][0]["id"] == "colebrook-swamee-jain"
 
 
 def test_cite_escapes_and_lists_sources(lib):
@@ -236,7 +279,7 @@ def test_cite_escapes_and_lists_sources(lib):
 
 def test_claims_and_related(lib):
     everything = lib.run("get_claims", {})
-    assert everything["data"]["count"] == 33 and "proven" in everything["data"]["about"]
+    assert everything["data"]["count"] == 142 and "proven" in everything["data"]["about"]
     assert everything["citation"]["url"] == "https://stoodfast.com/claims/index.json"
     one = lib.run("get_claims", {"id": "voigt-olivero-longbothum"})
     assert one["data"]["claim"]["accuracy"]["status"] == "proven" and "entry" not in one["data"]["claim"]
@@ -303,6 +346,7 @@ def test_site_index_files_are_read_whatever_their_shape():
 
 def test_site_indexes_are_used_when_the_site_serves_them(site, tmp_path):
     shutil.copytree(FIXTURES / "overlay", site.root, dirs_exist_ok=True)
+    shutil.rmtree(site.root / "formulas" / "keywords")       # a site with these flat files has no word index
     store = Store(mode="live", base_url=site.url, cache_dir=tmp_path / "cache", snapshot=None)
     summary = store.update()
     assert set(summary["site_indexes"]) == {"aliases", "symbols", "quantities"}
@@ -312,3 +356,84 @@ def test_site_indexes_are_used_when_the_site_serves_them(site, tmp_path):
     assert ids(local.run("search_formulas", {"query": "Planck's law"}))[0] == "blackbody"
     assert ids(local.run("search_formulas", {"query": "spectral radiance"}))[0] == "blackbody"
     assert "zt-seebeck" in ids(local.run("search_formulas", {"symbol": "ZT"}))
+
+
+def test_the_claims_index_is_read_in_both_shapes(fixture_lib, site, tmp_path):
+    """One file with a claims map, or a file that lists its parts: the same answers either way."""
+    split = fixture_lib.run("get_claims", {})["data"]
+    assert split["count"] == 142 and split["label_rule"] == "https://stoodfast.com/claims/index.json"
+    # the earlier shape: everything in claims/index.json, and no word index
+    whole = {}
+    for n in range(1, 6):
+        part = site.root / "claims" / f"index.{n}.json"
+        whole.update(json.loads(part.read_text())["claims"])
+        part.unlink()
+    (site.root / "claims" / "index.json").write_text(json.dumps({"about": "old shape", "count": 142, "claims": whole}))
+    for path in (site.root / "claims").glob("words*.json"):
+        path.unlink()
+    store = Store(mode="live", base_url=site.url, cache_dir=tmp_path / "old-shape", snapshot=None)
+    report = store.update()
+    assert report["claims"] == 142 and report["failed_count"] == 0
+    store.mode, store.base_url = "offline", "https://stoodfast.com"
+    old = Library(store)
+    unsplit = old.run("get_claims", {})["data"]
+    assert [c["id"] for c in unsplit["claims"]] == [c["id"] for c in split["claims"]]
+    ranked = old.run("get_claims", {"query": "Swamee Jain"})["data"]          # no word index: names are ranked here
+    assert ranked["claims"][0]["id"] == "colebrook-swamee-jain" and "index" not in ranked
+    assert old.run("get_claims", {"id": "colebrook-swamee-jain"})["data"]["summary"]["label"] == "too optimistic"
+    assert old.run("get_claims", {"id": "colebrook-friction-factor"})["data"]["count"] == 8
+
+
+def test_claim_search_uses_the_sites_word_index_and_keeps_its_wording(fixture_lib):
+    for query, count in (("abramowitz", 30), ("Abramowitz & Stegun 26.2.16", 1), ("wheeler coil", 6), ("qqzzx", 0)):
+        data = fixture_lib.run("get_claims", {"query": query})["data"]
+        assert data["index"] == "site word index" and data["count"] == count, query
+        for c in data["claims"]:
+            text = str(c["results"][0]["proven_worst_error"])
+            if c.get("error_kind") == "absolute":
+                assert "(absolute error)" in text and "%" not in text, c["id"]
+            if c.get("error_kind") == "relative":
+                assert "%" in text, c["id"]
+            assert ("label" in c) == (c["kind"] != "certified constant"), c["id"]
+    # every audit: the verdict is the site's own text, the label is the site's, a constant has none
+    index, _about, _doc = fixture_lib._claims_index()
+    absolute = 0
+    for cid, entry in index.items():
+        data = fixture_lib.run("get_claims", {"id": cid})["data"]
+        raw, _ = fixture_lib.store.read_json(f"claims/{cid}.json")
+        summary = data["summary"]
+        assert summary["verdict"] == raw["verdict"] == data["claim"]["verdict"], cid
+        assert summary.get("label") == raw.get("label") == entry.get("label"), cid
+        assert summary.get("source_check") == raw.get("source_check"), cid
+        if raw["kind"] == "certified constant":
+            assert not {"label", "label_rule", "error_kind", "proven_worst_error_text"} & set(summary), cid
+            assert summary["certified_value"]
+            continue
+        assert summary["label_rule"] == "https://stoodfast.com/claims/index.json"
+        if summary["error_kind"] == "absolute":
+            absolute += 1
+            assert summary["proven_worst_error_text"] == raw["accuracy"]["text"] and "%" not in summary["proven_worst_error_text"], cid
+            assert "absolute" in summary["unit"], cid
+        else:
+            assert summary["proven_worst_error_text"] == raw["accuracy"]["percent_text"], cid
+    assert absolute == 36
+
+
+def test_statements_keep_the_sites_wording_and_only_its_proven_level_counts_as_proven(lib):
+    from stoodfast.accuracy import accuracy_of, normalise_status
+    base, _ = lib.store.read_json("formulas/kepler.json")
+
+    def make(status, level):
+        return {**base, "kind": "identity", "statement": {"parts": {}, "domain": {}, "constraints": [], "source": "x"},
+                "status": {"level": level, "summary": "Both sides agree on the stated domain.", "not_checked": ["behaviour at the boundary"]},
+                "accuracy": {"status": status, "value": None, "level": level, "unit": "relative fraction", "percent_text": None, "range": None}}
+    proven = accuracy_of(make("proven identity", "proven"), None)
+    assert proven["status"] == "proven" and proven["value"] is None
+    assert proven["quote"] == "proven identity: Both sides agree on the stated domain."
+    assert proven["statement"]["not_checked"] == ["behaviour at the boundary"]
+    assert accuracy_of(make("proven in part", "proven in part"), None)["status"] == "proven-in-part"
+    assert accuracy_of(make("checked, not a proof", "checked"), None)["status"] == "checked"
+    assert accuracy_of(make("proven identity", "checked"), None)["status"] == "checked"      # the level decides, not the wording
+    for text, want in (("proven identity", "proven"), ("proven inequality", "proven"), ("proven in part", "proven-in-part"),
+                       ("checked, not a proof", "checked")):
+        assert normalise_status(text) == want

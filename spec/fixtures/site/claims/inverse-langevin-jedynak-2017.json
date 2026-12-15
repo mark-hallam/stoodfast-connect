@@ -1,0 +1,229 @@
+{
+ "id": "inverse-langevin-jedynak-2017",
+ "kind": "proven error bound",
+ "name": "Inverse Langevin function, Jedynak's [9/2] approximant (2017)",
+ "url": "https://stoodfast.com/claims/inverse-langevin-jedynak-2017.json",
+ "page": "https://stoodfast.com/claims/inverse-langevin-jedynak-2017.html",
+ "formula": "L^-1(y) ~ y (3 - 1.00651 y^2 - 0.962251 y^4 + 1.47353 y^6 - 0.48953 y^8)/((1 - y)(1 + 1.01524 y))",
+ "exact_reference": "the inverse of L(x) = coth x - 1/x: at y = L(x) the exact value is x, so the relative error is A(L(x))/x - 1, swept over x; L on a wide ball by its end values (L increases), L' likewise (L' decreases)",
+ "citation": "R. Jedynak, J. Non-Newtonian Fluid Mech. 249, 8 (2017)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.000769438,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.076944%",
+  "error_kind": "relative",
+  "range": "0 < y < 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Inverse Langevin function, Jedynak's [9/2] approximant (2017)",
+   "field": "Fermi-Dirac integrals, inverse Langevin function, Debye heat capacity",
+   "range": "0 < y < 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.000769438,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.076944%",
+    "error_kind": "relative",
+    "range": "0 < y < 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0007694225918872852,
+   "error_at_least_text": "0.076942%",
+   "worst_point": {
+    "x": 19.619387984080277
+   },
+   "claim_quoted": "equal to 0.076% (author's abstract); 'less than 0.076%' (Wikipedia); 0.0769% (Benitez-Montans, measured)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "[the] maximum relative error is equal to 0.076 %",
+   "source": "R. Jedynak, abstract of the 2017 article as reproduced by the Wolfram Library Archive (original author's statement; read by the independent checker)",
+   "url": "https://library.wolfram.com/infocenter/Articles/9577",
+   "claimed_error": 0.00076,
+   "kind": "relative"
+  },
+  {
+   "wording": "Its maximum relative error is less than 0.076%.",
+   "source": "Wikipedia, 'Brillouin and Langevin functions', section 'Inverse Langevin function' (secondary)",
+   "url": "https://en.wikipedia.org/wiki/Brillouin_and_Langevin_functions",
+   "claimed_error": 0.0007599999999999999,
+   "kind": "relative"
+  },
+  {
+   "wording": "Table 1, maximum relative error of the main approximants: Jedynak (2017): 7.69 · 10^-2 %",
+   "source": "J. M. Benitez and F. J. Montans, 'A simple and efficient numerical procedure to compute the inverse Langevin function with high accuracy' (arXiv:1806.08068), Table 1 (secondary; MEASURED figures)",
+   "url": "https://arxiv.org/abs/1806.08068",
+   "claimed_error": 0.0007689999999999999,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "maximum relative error equal to 0.076% (the author's abstract) [original]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.076%; proven between 0.076942% and 0.076944%: above the quoted figure by 1.2% of it at least, and equal to it at the digits quoted (within one unit of the last quoted digit of a measured or tabulated figure). For the six-figure coefficients as printed by Wikipedia and by Benitez and Montans. The best member of this family reaches about 0.0764% (computed by the independent checker), so the difference is due to the rounding of the printed coefficients"
+  },
+  {
+   "claim": "'its maximum relative error is less than 0.076%' (Wikipedia: 'less than' is Wikipedia's paraphrase of the abstract's 'equal to') [later source]",
+   "verdict": "slightly too optimistic",
+   "why": "quoted 0.076%; proven between 0.076942% and 0.076944%: above the quoted figure by 1.2% of it at least, and not equal to it at the digits quoted"
+  },
+  {
+   "claim": "Jedynak (2017): 7.69e-2 % (Benitez and Montans, Table 1, measured at 10^6 random points) [later source]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.0769%; proven between 0.076942% and 0.076944%: above the quoted figure by 0.054% of it at least, and equal to it at the digits quoted"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 0.076%; proven between 0.076942% and 0.076944%: above the quoted figure by 1.2% of it at least, and equal to it at the digits quoted (within one unit of the last quoted digit of a measured or tabulated figure). For the six-figure coefficients as printed by Wikipedia and by Benitez and Montans. The best member of this family reaches about 0.0764% (computed by the independent checker), so the difference is due to the rounding of the printed coefficients",
+ "original_wording": "NOT FOUND: Jedynak's paper was not read; tested as printed and quoted by the secondary sources named (Wikipedia and the Benitez-Montans code print the same coefficients); no original author is said to be wrong",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "freely-jointed-chain-extension",
+  "title": "Force to extend a freely jointed polymer chain",
+  "page": "https://stoodfast.com/formulas/freely-jointed-chain-extension.html",
+  "json": "https://stoodfast.com/formulas/freely-jointed-chain-extension.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "0 <= y < 1 (the whole domain)",
+  "proven_range": "box prover on 0.0001 <= x <= 100000 (y = L(x) from 3.33e-05 to 0.99999); lemma for 0 < x <= 0.0001; lemma for x >= 100000 (y -> 1)",
+  "proven_upper_bound": 0.000769438,
+  "proven_upper_bound_pct": "0.076944%",
+  "witness_lower_bound": 0.0007694225918872852,
+  "witness_lower_bound_pct": "0.076942%",
+  "witness_point": {
+   "x": 19.619387984080277
+  },
+  "lemmas": [
+   {
+    "range": "0 < x <= 0.0001 (0 < y <= 3.33e-05)",
+    "bound": 3.38474127788227e-05,
+    "statement": "1/3 - x^2/45 <= L(x)/x <= 1/3 (partial fractions of coth) and A(y)/y enclosed on [0, x0/3] (Q.sp_il_small_lemma)"
+   },
+   {
+    "range": "x >= 100000 (y >= 0.99999)",
+    "bound": 2.04872339963913e-05,
+    "statement": "1 - 1/x < L(x) < 1 and x (1 - L(x)) in [1 - 2X/(e^(2X) - 1), 1), with (1 - y) A(y) enclosed on [1 - 1/X, 1] (Q.sp_il_large_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.000769438,
+    "largest_enclosed_error": 0.0007694379751530478,
+    "boxes": 3467,
+    "error_at_least": 0.0007694225918872852,
+    "witness": {
+     "x": 19.619387984080277
+    },
+    "box": {
+     "x": [
+      0.0001,
+      100000.0
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 0.4,
+    "attempts": [
+     {
+      "bound": 0.000769438,
+      "proven": true
+     }
+    ],
+    "label": "jedynak-2017",
+    "wall_seconds": 0.4
+   }
+  ],
+  "batch": "4",
+  "library_formula": "freely-jointed-chain-extension",
+  "area": "statphys",
+  "title": "Inverse Langevin function, Jedynak's [9/2] approximant (2017)",
+  "plain": "A closed form for the inverse Langevin function, which gives the force in a freely jointed polymer chain at a given stretch (rubber elasticity, single-molecule pulling, magnetisation of paramagnets).",
+  "prior_error_analysis": "Maximum relative errors of these approximants are tabulated from numerical sampling (MEASURED) by Benitez and Montans (arXiv:1806.08068, Table 1), and by Kroger (J. Non-Newtonian Fluid Mech. 223, 77, 2015) and Jedynak (J. Non-Newtonian Fluid Mech. 249, 8, 2017), not read here. Ours is a proof of a known figure.",
+  "error_kind": "relative",
+  "box_bound": 0.000769438,
+  "lemma_bounds": [
+   3.38474127788227e-05,
+   2.04872339963913e-05
+  ],
+  "claim_text": "equal to 0.076% (author's abstract); 'less than 0.076%' (Wikipedia); 0.0769% (Benitez-Montans, measured)",
+  "range_text": "0 < y < 1",
+  "spoiled_test": "test_sp_il_two_sided_and_spoiled",
+  "notes": "Witness point x = 19.6194, i.e. y = L(x) = 0.949030. The coefficients are six-figure roundings; the figure 0.076% may belong to unrounded coefficients.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "maximum relative error equal to 0.076% (the author's abstract)",
+    "quoted": "0.076%",
+    "origin": "original",
+    "measured": true,
+    "detail": "For the six-figure coefficients as printed by Wikipedia and by Benitez and Montans. The best member of this family reaches about 0.0764% (computed by the independent checker), so the difference is due to the rounding of the printed coefficients",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.00076,
+    "unit": 1e-05,
+    "W": 0.0007694225918872852,
+    "B": 0.000769438,
+    "label": "holds only to rounding"
+   },
+   {
+    "claim": "'its maximum relative error is less than 0.076%' (Wikipedia: 'less than' is Wikipedia's paraphrase of the abstract's 'equal to')",
+    "quoted": "0.076%",
+    "origin": "later source",
+    "sets_label": false,
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.00076,
+    "unit": 1e-05,
+    "W": 0.0007694225918872852,
+    "B": 0.000769438,
+    "label": "slightly too optimistic"
+   },
+   {
+    "claim": "Jedynak (2017): 7.69e-2 % (Benitez and Montans, Table 1, measured at 10^6 random points)",
+    "quoted": "0.0769%",
+    "origin": "later source",
+    "measured": true,
+    "sets_label": false,
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.000769,
+    "unit": 1e-06,
+    "W": 0.0007694225918872852,
+    "B": 0.000769438,
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "slightly too optimistic (one claim or reading; another holds)"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

@@ -1,7 +1,7 @@
 {
  "id": "peters-bare-rule",
  "kind": "proven error bound",
- "name": "T/T_circ = (1 - e0^2)^(7/2)",
+ "name": "Merger time of an eccentric binary, bare (1 - e^2)^(7/2) rule",
  "url": "https://stoodfast.com/claims/peters-bare-rule.json",
  "page": "https://stoodfast.com/claims/peters-bare-rule.html",
  "formula": "T/T_circ = (1 - e0^2)^(7/2)",
@@ -12,32 +12,36 @@
   "value": 0.03656,
   "unit": "relative fraction",
   "percent_text": "<= 3.656%",
-  "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.8] by the box prover",
+  "error_kind": "relative",
+  "range": "0 <= e0 <= 0.8",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
  },
  "results": [
   {
-   "name": "T/T_circ = (1 - e0^2)^(7/2)",
-   "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.8] by the box prover",
+   "name": "Merger time of an eccentric binary, bare (1 - e^2)^(7/2) rule",
+   "field": "Gravitational waves",
+   "range": "0 <= e0 <= 0.8",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.03656,
     "unit": "relative fraction",
     "percent_text": "<= 3.656%",
-    "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.8] by the box prover",
+    "error_kind": "relative",
+    "range": "0 <= e0 <= 0.8",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
    "error_at_least": 0.036537348828130346,
+   "error_at_least_text": "3.653%",
    "worst_point": {
     "e0": 0.8,
     "1-e0": 0.2
    },
-   "claim_quoted": "",
-   "verdict": "holds ('a few %': the proven figure is supplied)"
+   "claim_quoted": "'within a few %' up to e about 0.8 (Iorio et al. 2022; no figure)",
+   "verdict": "proven error supplied"
   }
  ],
  "claims_quoted": [
@@ -48,17 +52,18 @@
  ],
  "verdicts": [
   {
-   "claim": "within a few % up to e = 0.8",
-   "verdict": "claim holds",
-   "why": "proven between 3.654% and 3.656% (largest at e0 = 0.800)"
+   "claim": "a good approximation of the merger time (within a few %) up to e about 0.8 (Iorio et al. 2022, Appendix D; no figure) [original]",
+   "verdict": "proven error supplied",
+   "why": "Between 3.6537% and 3.656%, largest at e0 = 0.8"
   }
  ],
- "verdict": "holds ('a few %': the proven figure is supplied)",
+ "verdict": "proven error supplied: Between 3.6537% and 3.656%, largest at e0 = 0.8",
  "original_wording": "FOUND (reprint text).",
  "proof": {
-  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "peters-eccentric-inspiral-time",
@@ -125,10 +130,32 @@
     "wall_seconds": 2.0
    }
   ],
-  "batch": "3"
+  "batch": "3",
+  "title": "Merger time of an eccentric binary, bare (1 - e^2)^(7/2) rule",
+  "area": "gravitational-waves",
+  "range_text": "0 <= e0 <= 0.8",
+  "claim_text": "'within a few %' up to e about 0.8 (Iorio et al. 2022; no figure)",
+  "error_kind": "relative",
+  "library_formula": "peters-eccentric-inspiral-time",
+  "judged": [
+   {
+    "claim": "a good approximation of the merger time (within a few %) up to e about 0.8 (Iorio et al. 2022, Appendix D; no figure)",
+    "quoted": null,
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Between 3.6537% and 3.656%, largest at e0 = 0.8",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "proven error supplied"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "proven error supplied",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "3"
 }

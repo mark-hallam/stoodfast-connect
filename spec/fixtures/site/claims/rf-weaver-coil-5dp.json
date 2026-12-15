@@ -1,0 +1,208 @@
+{
+ "id": "rf-weaver-coil-5dp",
+ "kind": "proven error bound",
+ "name": "Weaver's continuous coil formula with the five-decimal constants of his page (Weaver, 2010)",
+ "url": "https://stoodfast.com/claims/rf-weaver-coil-5dp.json",
+ "page": "https://stoodfast.com/claims/rf-weaver-coil-5dp.html",
+ "formula": "k_N ~ z [ln(1 + 1/z) + 1/(k0 + k1 (l/d) + k2 (l/d)^2)], z = (2/pi)(l/d); L = mu0 pi r^2 N^2 k_N/l; k0 = 2.30038, k1 = 3.437, k2 = 1.76356, and the extra term -0.47/(0.755 + d/l)^1.44 added to the denominator (spreadsheet form kL = (Ln(1 + pi u/2) + 1/(k1 + k2/u + k3/u^2 + k4/(u + s4)^e4))/(u pi/2), u = d/l, with k1 = 2.30038, k2 = 3.437, k3 = 1.76356, k4 = -0.47, s4 = 0.755, e4 = 1.44)",
+ "exact_reference": "Nagaoka's coefficient k_N of a cylindrical current sheet (Lorenz 1879): L = mu0 pi r^2 N^2 k_N/l, k_N in closed form through the complete elliptic integrals K and E (Gauss 2F1 in Arb, each enclosed by its end values; nullius.published2a.nagaoka and nagaoka_short)",
+ "citation": "R. Weaver, 'Numerical methods for inductance calculation', part 3b (electronbunker.ca, 2010), coefficient list preceding eq. (34); eq. (34) and (36) as typeset print four decimals (2.3004, 1.7636), for which the worst error is 21.57 ppm (computed by the independent checker, not proven)",
+ "accuracy": {
+  "status": "proven",
+  "value": 2.05667e-05,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.0020567%",
+  "error_kind": "relative",
+  "range": "all coil shapes",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Weaver's continuous coil formula with the five-decimal constants of his page (Weaver, 2010)",
+   "field": "Coils, elliptic-integral ratio, stripline, skin effect, loop inductance",
+   "range": "all coil shapes",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 2.05667e-05,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.0020567%",
+    "error_kind": "relative",
+    "range": "all coil shapes",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 2.0564616650323887e-05,
+   "error_at_least_text": "0.0020564%",
+   "worst_point": {
+    "y": 0.8040286211723455
+   },
+   "claim_quoted": "five-decimal constants: 'virtually no loss of accuracy' (Weaver); +/-21 ppM (Knight)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "[the constants] can be rounded to 5 decimal places with virtually no loss of accuracy",
+   "source": "R. Weaver, 'Numerical methods for inductance calculation', part 3b, coefficient list preceding eq. (34) (original, read). Weaver states that his 20.5 ppM was computed with the analytic constants at full precision; he gives no figure for the five-decimal constants",
+   "url": "https://electronbunker.ca/eb/CalcMethods3b.html"
+  },
+  {
+   "wording": "+/-21 ppM is still, for all practical purposes ... The accuracy is maintained, incidentally, if the 5 decimal-place values for k0 and k2 are used in lieu of evaluating them from natural constants.",
+   "source": "D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), section 8e (later source, read)",
+   "url": "https://web.archive.org/web/20131026093552/https://web.archive.org/web/20131026093552/http://www.g3ynh.info/zdocs/magnetics/Solenoids.pdf",
+   "claimed_error": 2.1e-05,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "the constants 'can be rounded to 5 decimal places with virtually no loss of accuracy' (Weaver; no figure for these constants) [original]",
+   "verdict": "proven error supplied",
+   "why": "With the five-decimal constants the error is between 0.0020564% and 0.0020567%, against 20.50 to 20.52 ppm with the analytic constants (entry rf-weaver-coil): a rise of about 0.06 ppm"
+  },
+  {
+   "claim": "+/-21 ppM, accuracy 'maintained' with the five-decimal k0 and k2 (Knight 2013, section 8e) [later source]",
+   "verdict": "claim holds",
+   "why": "quoted 21 ppm; proven between 0.0020564% and 0.0020567%: the ceiling is at or below the quoted figure"
+  }
+ ],
+ "verdict": "holds: quoted 21 ppm; proven between 0.0020564% and 0.0020567%: the ceiling is at or below the quoted figure",
+ "original_wording": "FOUND: the accuracy statement, the spreadsheet form and the coefficient list in the text of Weaver's page",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "solenoid-inductance-nagaoka",
+  "title": "Inductance of a single-layer coil of finite length (Nagaoka coefficient)",
+  "page": "https://stoodfast.com/formulas/solenoid-inductance-nagaoka.html",
+  "json": "https://stoodfast.com/formulas/solenoid-inductance-nagaoka.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "all coil shapes (no restriction on l/d)",
+  "proven_range": "d/l in [0, 1] (the infinitely long coil d/l = 0 included: k_N and the formula are analytic there) and l/d in [1e-3, 1] by the box prover; 0 < l/d <= 1e-3 by the short-coil lemma",
+  "proven_upper_bound": 2.05667e-05,
+  "proven_upper_bound_pct": "0.0020567%",
+  "witness_lower_bound": 2.0564616650323887e-05,
+  "witness_lower_bound_pct": "0.0020564%",
+  "witness_point": {
+   "y": 0.8040286211723455
+  },
+  "lemmas": [
+   {
+    "range": "0 < l/d <= 1e-3",
+    "bound": 3.38730541085372e-06,
+    "statement": "for 0 < l/d <= delta: (pi/(2y)) k_N = L A(y) + C(y) + rem, L = ln(4/y), 0 <= rem <= p1 L, from the logarithmic expansions of K and E near k = 1 (DLMF 19.12.1) with geometric tail bounds (rf_ke_tails, rf_coil_short_parts); the formula has the same form L a(y) + c(y); the quotient is bounded as a Moebius function of L (rf_log_bound) (rf_w82_short_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 2.05667e-05,
+    "largest_enclosed_error": 2.0564606696517706e-05,
+    "boxes": 949,
+    "error_at_least": 2.0128749194648164e-05,
+    "witness": {
+     "x": 0.48102417469024655
+    },
+    "box": {
+     "x": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.5,
+    "label": "rf-weaver-coil-5dp: d/l in [0, 1]",
+    "wall_seconds": 0.5
+   },
+   {
+    "proven": true,
+    "bound": 2.05667e-05,
+    "largest_enclosed_error": 2.0566680410935472e-05,
+    "boxes": 12592,
+    "error_at_least": 2.0564616650323887e-05,
+    "witness": {
+     "y": 0.8040286211723455
+    },
+    "box": {
+     "y": [
+      0.001,
+      1
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 18.6,
+    "attempts": [
+     {
+      "bound": 2.05667e-05,
+      "proven": true
+     }
+    ],
+    "label": "rf-weaver-coil-5dp: l/d in [1e-3, 1]",
+    "wall_seconds": 18.7
+   }
+  ],
+  "batch": "4",
+  "library_formula": "solenoid-inductance-nagaoka",
+  "area": "rf",
+  "title": "Weaver's continuous coil formula with the five-decimal constants of his page (Weaver, 2010)",
+  "plain": "A single formula for the inductance of a single-layer coil of any length-to-diameter ratio, used in place of the elliptic-integral (Nagaoka) calculation in coil design.",
+  "prior_error_analysis": "Knight 2013, section 8e (error curve for the analytic-constant version); none found for the five-decimal version",
+  "error_kind": "relative",
+  "box_bound": 2.05667e-05,
+  "lemma_bounds": [
+   3.38730541085372e-06
+  ],
+  "claim_text": "five-decimal constants: 'virtually no loss of accuracy' (Weaver); +/-21 ppM (Knight)",
+  "range_text": "all coil shapes",
+  "spoiled_test": "test_rf_w82_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "the constants 'can be rounded to 5 decimal places with virtually no loss of accuracy' (Weaver; no figure for these constants)",
+    "quoted": null,
+    "origin": "original",
+    "detail": "With the five-decimal constants the error is between 0.0020564% and 0.0020567%, against 20.50 to 20.52 ppm with the analytic constants (entry rf-weaver-coil): a rise of about 0.06 ppm",
+    "status": "proven",
+    "kind": "relative",
+    "label": "proven error supplied"
+   },
+   {
+    "claim": "+/-21 ppM, accuracy 'maintained' with the five-decimal k0 and k2 (Knight 2013, section 8e)",
+    "quoted": "21 ppm",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 2.1e-05,
+    "unit": 1e-06,
+    "W": 2.0564616650323887e-05,
+    "B": 2.05667e-05,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "slightly too optimistic"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

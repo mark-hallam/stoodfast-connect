@@ -13,6 +13,9 @@ from the tool's source and documentation and are marked.
 
 ```text
 python scripts/sync_spec.py --check
+python scripts/check_contract.py https://stoodfast.com     # the live files against openapi/openapi.json; must say PASS
+python scripts/build_plugin_files.py --check               # plugin manifests match the listing texts and the version
+python scripts/build_icons.py --check                      # PNG icons match the SVG
 python scripts/leak_scan.py --history
 (cd python && python -m pytest -q)
 (cd js && npm install && npm run build && npm test)
@@ -21,7 +24,9 @@ python scripts/leak_scan.py --history
 npx @redocly/cli lint openapi/openapi.json openapi/openapi-connector.json --config openapi/redocly.yaml
 ```
 
-All must pass. The leak scan checks the files and the whole git history for local paths, personal e-mail addresses,
+All must pass. If `check_contract.py` reports a mismatch, the site's files have changed shape: stop, update
+`openapi/build_openapi.py` and the clients to the new shape, and only then release (this is the check that tells a
+site change from a connector fault before users meet it). The leak scan checks the files and the whole git history for local paths, personal e-mail addresses,
 keys and tokens. A pre-push guard on the publishing machine still applies: if it refuses, fix the content, never
 the guard.
 
@@ -45,8 +50,8 @@ Decision for the owner: the name and that it is public. The files assume `github
 gh repo create mark-hallam/stoodfast-connect --public --source . --remote origin \
   --description "Use the Stoodfast formula library from any AI agent or program: Python, command line, MCP, TypeScript, OpenAPI."
 git push -u origin main
-git tag -a v0.1.0 -m "stoodfast-connect 0.1.0"
-git push origin v0.1.0
+git tag -a v0.1.1 -m "stoodfast-connect 0.1.1"
+git push origin v0.1.1
 ```
 
 Then add the repository address to `python/pyproject.toml` and `python/stoodfast-mcp/pyproject.toml`
@@ -56,31 +61,42 @@ and commit, before building the packages.
 
 ## 2. Python packages on PyPI: `stoodfast`, then `stoodfast-mcp`
 
-`stoodfast-mcp` depends on `stoodfast==0.1.0`, so `stoodfast` goes first.
+`stoodfast` carries the data snapshot, so it is released whenever the site's data changes, under a dated version
+that the release sets and nobody edits by hand: `0.1.<YYYYMMDD>`. `stoodfast-mcp` is a thin entry point that accepts
+any of them (`stoodfast[mpmath]>=0.1.1,<0.2`), so it is released only when it changes itself (now: 0.1.1).
+`stoodfast` goes first.
 
 ```text
+VERSION=0.1.$(date -u +%Y%m%d)
+python scripts/set_version.py "$VERSION"     # writes python/pyproject.toml and python/src/stoodfast/__init__.py, nothing else
+python scripts/build_snapshot.py             # the snapshot of that day (see step 0)
+
 rm -rf dist-py && uv build python --out-dir dist-py
 uv build python/stoodfast-mcp --out-dir dist-py
 uvx twine check dist-py/*
 python scripts/check_wheel.py dist-py        # refuses a wheel or source archive without the snapshot
 
-uv publish --token "$PYPI_TOKEN" dist-py/stoodfast-0.1.0*
-uv publish --token "$PYPI_TOKEN" dist-py/stoodfast_mcp-0.1.0*
+uv publish --token "$PYPI_TOKEN" dist-py/stoodfast-"$VERSION"*
+uv publish --token "$PYPI_TOKEN" dist-py/stoodfast_mcp-0.1.1*      # only when stoodfast-mcp itself has a new version
 ```
+
+A weekly job runs the first block and the `stoodfast` upload; it does not need to commit the version it set.
 
 `uv publish` reads the token from `--token` or from the environment variable `UV_PUBLISH_TOKEN`; it does not read
 `~/.pypirc`. If the token is stored in `~/.pypirc` instead, use twine, which does:
 
 ```text
-uvx twine upload dist-py/stoodfast-0.1.0*
-uvx twine upload dist-py/stoodfast_mcp-0.1.0*
+uvx twine upload dist-py/stoodfast-"$VERSION"*
+uvx twine upload dist-py/stoodfast_mcp-0.1.1*
 ```
 
 Check from a clean machine:
 
 ```text
-uvx stoodfast-mcp --version
+uvx stoodfast-mcp --version                  # names the stoodfast version and the site release of its snapshot
+uvx --from stoodfast stoodfast --version
 uvx --from stoodfast stoodfast search "hall factor"
+uvx --from stoodfast stoodfast claims --query "abramowitz stegun 26.2.16"
 uvx --from "stoodfast[mpmath]" stoodfast eval hall-factor S=0.0001
 ```
 
@@ -89,7 +105,7 @@ anywhere; `uv publish --trusted-publishing always`). Set it up in the PyPI proje
 
 ## 3. JavaScript packages on npm: `@stoodfast/formulas`, then `@stoodfast/mcp`
 
-`@stoodfast/mcp` depends on `@stoodfast/formulas` 0.1.0, so the library goes first.
+Both are at 0.1.1. `@stoodfast/mcp` depends on `@stoodfast/formulas` `^0.1.1`, so the library goes first.
 
 ```text
 cd js
@@ -128,6 +144,8 @@ npx wrangler deploy                          # serves https://mcp.stoodfast.com 
 
 ADDRESS=https://mcp.stoodfast.com
 curl "$ADDRESS/health"
+curl "$ADDRESS/v1/get_claims?query=abramowitz"                    # 30 audits
+curl "$ADDRESS/v1/search_formulas?query=Black-Scholes+option+price"   # an empty result with a plain note
 python test/live_mcp_client.py "$ADDRESS/mcp"
 cd .. && python scripts/set_connector_url.py "$ADDRESS" && git commit -am "Connector address"
 ```
@@ -141,6 +159,7 @@ With `SITE` set to the site's output folder:
 
 ```text
 cp -R site-files/openapi.json site-files/icons site-files/privacy "$SITE"/         # any time
+python scripts/check_contract.py "$SITE"                                           # the build's files against the contract
 cp -R site-files/.well-known "$SITE"/                                              # only after step 4 set the real address
 ```
 
@@ -181,7 +200,7 @@ mcp-publisher publish listings/mcp-registry/server.json
 ```
 
 Other directories take a web form each; use the text in `listings/descriptions.md`: Smithery, Glama, PulseMCP, and
-the MCP server lists of Cursor and VS Code.
+the MCP server list of VS Code. Directories that read a manifest from this repository are in step 9.
 
 ## 7. Dataset on Hugging Face: `stoodfast/formulas`
 
@@ -212,12 +231,31 @@ On zenodo.org: New upload, add the zip, and fill the form from
 version). Publishing there is permanent: a published record cannot be deleted, only followed by a new version.
 Then put the DOI into the dataset card, the Hugging Face page and the site.
 
-## 9. Assistant directories: Claude, ChatGPT, Gemini
+## 9. Assistant directories: Claude, ChatGPT, Gemini, Cursor, Antigravity
 
 After step 4 (they test the live address) and step 5 (they ask for the privacy page's address). Text for each form
 is in `listings/claude/listing.md`, `listings/chatgpt/listing.md` and `listings/gemini/listing.md`; descriptions,
-prompts and icons are beside them. The owner reads and approves the privacy statement first
-(`site-files/privacy/index.html`, the same text as `listings/privacy.md`).
+prompts and icons (SVG, and PNG at 400, 512 with clear space, and 1024 pixels) are beside them. The owner reads and
+approves the privacy statement first (`site-files/privacy/index.html`, the same text as `listings/privacy.md`).
+
+Directories that read a manifest (all written by `python scripts/build_plugin_files.py`; the format each one
+documents is cited in `listings/README.md`):
+
+| Directory | What it reads | The step that lists it |
+| --- | --- | --- |
+| Gemini CLI extensions gallery | `gemini-extension.json` at the top of this repository | Add the GitHub topic `gemini-cli-extension` to the repository (About, Topics). A crawler lists it within a day or two. |
+| Cursor marketplace | `plugin.json` and `mcp.json` at the top of this repository (Agent Plugins 1.0.0) | Submit the repository link on the marketplace's publish page. |
+| Antigravity Marketplace | the folder `listings/antigravity/plugin/` | `agy plugin validate --strict listings/antigravity/plugin`, then the partner intake form named on Antigravity's build page. |
+| ChatGPT | a ZIP built from `plugin.json`, `mcp.json` and the icons | Needs a support page, a terms page and a category first; then the command below, and upload the ZIP in the plugin portal. |
+
+```text
+python scripts/build_plugin_files.py --chatgpt-zip stoodfast-chatgpt.zip \
+  --category "<the category title chosen in the dashboard>" \
+  --support-url https://stoodfast.com/support/ --terms-url https://stoodfast.com/terms/
+```
+
+The command refuses to build until all three are given, so a package with a placeholder in it cannot be uploaded.
+The two addresses are examples of where those pages could live; they are the owner's to create.
 
 ## What still needs the owner
 
@@ -227,6 +265,9 @@ prompts and icons are beside them. The owner reads and approves the privacy stat
 | GitHub repository | Name; public |
 | Privacy statement | Read and approve before it goes on the site and into listings |
 | MCP Registry | Agree to publish the proof file on the site; keep the private key |
+| Gemini CLI gallery | Add the topic `gemini-cli-extension` to the repository |
+| ChatGPT | A support page and a terms page on the site; the category; identity verification; the review video |
+| Cursor, Antigravity | Sign in and submit (the repository link; the intake form) |
 | Zenodo | Create the account; decide whether to archive the data, the code or both |
 
 ## Next steps after the first release
@@ -234,5 +275,5 @@ prompts and icons are beside them. The owner reads and approves the privacy stat
 - **Release automation**: GitHub Actions that test, build, publish with trusted publishing and rebuild the snapshot
   and the dataset on each site release. The commands above are the manual equivalent.
 - **Signed releases** (Sigstore) and a `CITATION.cff` carrying the DOI, once Zenodo has issued it.
-- **The site's `formulas/seebeck-mass.json`** carries a bare `Infinity`, which is not valid JSON; see
-  `site-files/README.md`. The clients here read it; other consumers cannot.
+- **The contract check in the site's build**: `scripts/check_contract.py` run on the site's output folder before each
+  publish (see `site-files/README.md`), so a change of shape is caught on the site's side first.

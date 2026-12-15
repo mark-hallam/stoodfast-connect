@@ -6,3 +6,6 @@ rules:
   security-defined: off
   # 4xx answers are declared where they exist; static files have only 200 and 404.
   operation-4xx-response: off
+  # The conditions on an audit and on a statement (if / then / else) name properties that are declared on the
+  # schema they belong to, not inside the condition; the rule does not look there.
+  no-required-schema-properties-undefined: off

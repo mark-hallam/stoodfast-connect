@@ -1,0 +1,164 @@
+{
+ "id": "as-7-1-28-erf",
+ "kind": "proven error bound",
+ "name": "Error function, formula with a 16th power of a polynomial (Abramowitz and Stegun 7.1.28)",
+ "url": "https://stoodfast.com/claims/as-7-1-28-erf.json",
+ "page": "https://stoodfast.com/claims/as-7-1-28-erf.html",
+ "formula": "erf x ~ 1 - 1/(1 + a1 x + ... + a6 x^6)^16; a1..a6 = 0.0705230784, 4.22820123e-2, 0.0092705272, 0.0001520143, 0.0002765672, 0.0000430638",
+ "exact_reference": "erf(x), Arb ball arithmetic (the jet uses erf' = 2 exp(-x^2)/sqrt(pi))",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 7.1.28, p. 299, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 2.604e-07,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 2.604e-7 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 <= x < oo",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Error function, formula with a 16th power of a polynomial (Abramowitz and Stegun 7.1.28)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 <= x < oo",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 2.604e-07,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 2.604e-7 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x < oo",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 2.602028495954592e-07,
+   "error_at_least_text": "2.602e-7",
+   "worst_point": {
+    "x": 0.9695398092269899
+   },
+   "claim_quoted": "|eps| <= 3e-7 (A&S 7.1.28)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "erf x = 1 - 1/[1 + a1 x + ... + a6 x^6]^16 + eps(x), |eps(x)| <= 3 x 10^-7  [Rational Approximations (0 <= x < oo)]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 7.1.28, p. 299 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_299.htm",
+   "claimed_error": 3e-07,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| <= 3e-7 (handbook 7.1.28)",
+   "verdict": "claim holds",
+   "why": "quoted 3e-07; proven between 2.602e-7 and 2.604e-7: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 2.602e-07 and 2.604e-07, that is 86.8% of the printed figure at most"
+  }
+ ],
+ "verdict": "holds: quoted 3e-07; proven between 2.602e-7 and 2.604e-7: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 2.602e-07 and 2.604e-07, that is 86.8% of the printed figure at most",
+ "original_wording": "FOUND: read on the scanned page 299 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_299.htm); in plain-text transcription: \"erf x = 1 - 1/[1 + a1 x + ... + a6 x^6]^16 + eps(x), |eps(x)| <= 3 x 10^-7  [Rational Approximations (0 <= x < oo)]\". The handbook's own source (Hastings 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 <= x < infinity",
+  "proven_range": "0 <= x <= 6 by the box prover; x >= 6 by the tail lemma: the whole printed range",
+  "proven_upper_bound": 2.604e-07,
+  "proven_upper_bound_text": "2.604e-7",
+  "witness_lower_bound": 2.602028495954592e-07,
+  "witness_lower_bound_text": "2.602e-7",
+  "witness_point": {
+   "x": 0.9695398092269899
+  },
+  "lemmas": [
+   {
+    "range": "x >= 6",
+    "bound": 3.168885055390311e-16,
+    "statement": "for x >= 6: approx - erf = erfc x - D(x)^-16 is a difference of two positive decreasing quantities (all a_k > 0), so |approx - erf| <= max(erfc 6, D(6)^-16) (as_erf_pow_tail)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 2.604e-07,
+    "largest_enclosed_error": 2.6039987309799075e-07,
+    "boxes": 21133,
+    "error_at_least": 2.602028495954592e-07,
+    "witness": {
+     "x": 0.9695398092269899
+    },
+    "box": {
+     "x": [
+      0,
+      6
+     ]
+    },
+    "log_scale": [],
+    "seconds": 1.4,
+    "attempts": [
+     {
+      "bound": 2.604e-07,
+      "proven": true
+     }
+    ],
+    "label": "7.1.28 on [0, 6]",
+    "wall_seconds": 1.4
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Error function, formula with a 16th power of a polynomial (Abramowitz and Stegun 7.1.28)",
+  "plain": "A quick formula for the error function erf(x) (the bell-curve integral), used in engineering and statistics code where a library erf is not at hand; the handbook prints its largest error.",
+  "prior_error_analysis": "The handbook's figure is repeated as the 'maximum error' in Wikipedia, 'Error function', numerical approximations (https://en.wikipedia.org/wiki/Error_function), with the same coefficients (cross-checked here, all digits agree) and without a derivation. No published error analysis of the figure was found; ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 2.604e-07,
+  "lemma_bounds": [
+   3.168885055390311e-16
+  ],
+  "claim_text": "|eps| <= 3e-7 (A&S 7.1.28)",
+  "range_text": "0 <= x < oo",
+  "spoiled_test": "test_as_erf_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps).",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|eps| <= 3e-7 (handbook 7.1.28)",
+    "q": 3e-07,
+    "unit": 1e-07,
+    "W": 2.602028495954592e-07,
+    "B": 2.604e-07,
+    "measured": false,
+    "detail": "The largest |eps| over the whole range lies between 2.602e-07 and 2.604e-07, that is 86.8% of the printed figure at most",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

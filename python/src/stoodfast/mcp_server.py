@@ -16,6 +16,7 @@ from typing import Optional
 
 from . import __version__, spec
 from .actions import Library
+from .store import snapshot_release
 
 # Two protocol eras are served, as MCP clients expect in 2026:
 #   handshake era: initialize / notifications/initialized, versions below;
@@ -71,8 +72,12 @@ class Server:
     @staticmethod
     def server_info() -> dict:
         server = spec.load()["server"]
-        return {"name": server["name"], "title": server["title"], "version": __version__,
+        info = {"name": server["name"], "title": server["title"], "version": __version__,
                 "websiteUrl": server["website"]}
+        release = snapshot_release()
+        if release:                                   # which state of the library the offline answers come from
+            info["description"] = f"Offline snapshot of stoodfast.com, site release {release}; package version {__version__}."
+        return info
 
     @staticmethod
     def capabilities() -> dict:
@@ -196,7 +201,9 @@ def main() -> int:
         print(__doc__)
         return 0
     if len(sys.argv) > 1 and sys.argv[1] == "--version":
-        print(f"stoodfast-mcp {__version__}")
+        release = snapshot_release()
+        # the server is part of the stoodfast package: that package's version is the one that says what it answers
+        print(f"stoodfast-mcp: stoodfast {__version__}" + (f" (snapshot of the site release {release})" if release else ""))
         return 0
     try:
         return Server().serve()

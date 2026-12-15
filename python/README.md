@@ -17,6 +17,7 @@ stoodfast eval hall-factor S=0.0001
 stoodfast accuracy hall-factor
 stoodfast cite hall-factor --style bibtex
 stoodfast claims colebrook-swamee-jain
+stoodfast claims --query "abramowitz stegun 26.2.16"     # find an audit by the words of its name
 stoodfast related hall-factor
 stoodfast update          # refresh the local copy from stoodfast.com
 stoodfast info

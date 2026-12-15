@@ -129,13 +129,6 @@
    "error": null
   },
   {
-   "id": "bi-elliptic-transfer-delta-v",
-   "title": "Bi-elliptic transfer delta-v",
-   "kind": "formula",
-   "field": "astrophysics",
-   "error": null
-  },
-  {
    "id": "binary-mass-function-companion",
    "title": "Companion mass from the spectroscopic binary mass function",
    "kind": "formula",
@@ -157,15 +150,8 @@
    "error": null
   },
   {
-   "id": "fick-principle-cardiac-output",
-   "title": "Fick principle cardiac output",
-   "kind": "formula",
-   "field": "biophysics",
-   "error": null
-  },
-  {
-   "id": "hille-access-resistance-ion-channel",
-   "title": "Conductance of an ion channel including access resistance",
+   "id": "perrin-ellipsoid-friction-factor",
+   "title": "Perrin friction factor of a prolate spheroid",
    "kind": "formula",
    "field": "biophysics",
    "error": null
@@ -173,13 +159,6 @@
   {
    "id": "cylindrical-cavity-tm010-frequency",
    "title": "TM010 resonance frequency and wall-loss quality factor of a cylindrical cavity",
-   "kind": "formula",
-   "field": "electromagnetism",
-   "error": null
-  },
-  {
-   "id": "diode-series-resistance-current",
-   "title": "Diode current with series resistance (Lambert W)",
    "kind": "formula",
    "field": "electromagnetism",
    "error": null
@@ -224,20 +203,6 @@
    "title": "Haaland equation for the Darcy friction factor",
    "kind": "formula",
    "field": "fluids",
-   "error": null
-  },
-  {
-   "id": "prandtl-meyer-expansion-angle",
-   "title": "Prandtl–Meyer expansion function",
-   "kind": "formula",
-   "field": "fluids",
-   "error": null
-  },
-  {
-   "id": "chapman-ferraro-standoff",
-   "title": "Chapman-Ferraro standoff distance of a magnetopause",
-   "kind": "formula",
-   "field": "geophysics",
    "error": null
   },
   {
@@ -297,6 +262,13 @@
    "error": null
   },
   {
+   "id": "normal-tail-probability",
+   "title": "Gaussian tail probability (Q function)",
+   "kind": "formula",
+   "field": "mathematics",
+   "error": null
+  },
+  {
    "id": "rectangular-matrix-multiplication-exponent-reported",
    "title": "Rectangular matrix multiplication exponent: the closed form reported by OpenAI (not confirmed)",
    "kind": "formula",
@@ -313,13 +285,6 @@
   {
    "id": "bolt-torque-preload",
    "title": "Bolt tightening torque for a given preload",
-   "kind": "formula",
-   "field": "mechanics",
-   "error": null
-  },
-  {
-   "id": "coriolis-falling-body-deflection",
-   "title": "Eastward deflection of a body dropped on a rotating planet",
    "kind": "formula",
    "field": "mechanics",
    "error": null
@@ -343,13 +308,6 @@
    "title": "Element powers of a thin achromatic doublet",
    "kind": "formula",
    "field": "optics",
-   "error": null
-  },
-  {
-   "id": "double-barrier-resonant-tunnelling-transmission",
-   "title": "Transmission through a symmetric double rectangular barrier",
-   "kind": "formula",
-   "field": "quantum",
    "error": null
   },
   {
@@ -402,13 +360,6 @@
    "error": null
   },
   {
-   "id": "nernst-coefficient-parabolic-band",
-   "title": "Nernst coefficient of a parabolic band",
-   "kind": "formula",
-   "field": "thermoelectrics",
-   "error": null
-  },
-  {
    "id": "acoustic-mismatch-kapitza-conductance",
    "title": "Kapitza conductance of an interface in the acoustic mismatch model",
    "kind": "formula",
@@ -434,12 +385,6 @@
    "to": "hall-factor",
    "type": "uses",
    "note": "the Seebeck mass includes the Hall factor (n = r_H n_H)"
-  },
-  {
-   "from": "bi-elliptic-transfer-delta-v",
-   "to": "kepler",
-   "type": "built on",
-   "note": "Every burn is a difference of vis-viva speeds, v^2 = mu*(2/r - 1/a), on Keplerian ellipses"
   },
   {
    "from": "binary-mass-function-companion",
@@ -478,10 +423,10 @@
    "note": "both come from the same Planck spectral law"
   },
   {
-   "from": "ackeret-supersonic-airfoil-lift",
-   "to": "prandtl-meyer-expansion-angle",
-   "type": "built on",
-   "note": "the expansion face uses the small-angle slope of the Prandtl-Meyer turning relation"
+   "from": "perrin-ellipsoid-friction-factor",
+   "to": "einstein-relation",
+   "type": "uses",
+   "note": "D = k_B*T/f turns the friction factor into a diffusion coefficient"
   },
   {
    "from": "blasius-boundary-layer-friction",
@@ -548,12 +493,6 @@
    "to": "wiedemann-franz",
    "type": "limit of",
    "note": "for a wide, flat distribution the Lorenz number (I2 - I1^2/I0)/I0 goes to pi^2/3; for a narrow band it goes to 0, which is why the band raises ZT"
-  },
-  {
-   "from": "nernst-coefficient-parabolic-band",
-   "to": "hall-factor",
-   "type": "same structure",
-   "note": "uses the same <tau^2>/<tau>^2 Fermi-integral averages; nondegenerate N = r(k_B/e)r_H*mu"
   },
   {
    "from": "acoustic-mismatch-kapitza-conductance",

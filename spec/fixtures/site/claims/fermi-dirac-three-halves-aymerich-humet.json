@@ -1,0 +1,175 @@
+{
+ "id": "fermi-dirac-three-halves-aymerich-humet",
+ "kind": "proven error bound",
+ "name": "Fermi-Dirac integral of order 3/2, closed form of Aymerich-Humet, Serra-Mestres and Millan (1981)",
+ "url": "https://stoodfast.com/claims/fermi-dirac-three-halves-aymerich-humet.json",
+ "page": "https://stoodfast.com/claims/fermi-dirac-three-halves-aymerich-humet.html",
+ "formula": "F_3/2(eta) ~ 1/(e^-eta + 15 sqrt(pi/2) [(eta + 2.64) + (|eta - 2.64|^2.25 + 14.9)^(1/2.25)]^(-5/2))",
+ "exact_reference": "F_j(eta) = (1/Gamma(j+1)) integral_0^oo x^j/(exp(x - eta) + 1) dx = -Li_(j+1)(-e^eta), by Arb's polylogarithm; on a wide ball by its two end values (F_j increases with eta), derivative F_(j-1) the same way (j = 3/2)",
+ "citation": "X. Aymerich-Humet, F. Serra-Mestres and J. Millan, Solid-State Electronics 24, 981 (1981); eq. (5) of the 1981 paper as printed in R. Kim, X. Wang and M. Lundstrom, 'Notes on Fermi-Dirac Integrals', 4th ed. (arXiv:0811.0116), Sec. 5 and the script FD_int_approx.m printed in its appendix, and by B. D. Rummel, S. Dhar and R. J. Kaplar, 'The completed High-Low method for interface state density analysis in MOS capacitors' (arXiv:2603.01271), Appendix B eq. (B3)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.00626,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.626%",
+  "error_kind": "relative",
+  "range": "all eta",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Fermi-Dirac integral of order 3/2, closed form of Aymerich-Humet, Serra-Mestres and Millan (1981)",
+   "field": "Fermi-Dirac integrals, inverse Langevin function, Debye heat capacity",
+   "range": "all eta",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.00626,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.626%",
+    "error_kind": "relative",
+    "range": "all eta",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.00625621784570753,
+   "error_at_least_text": "0.62562%",
+   "worst_point": {
+    "x": 2.638527835160494
+   },
+   "claim_quoted": "error below 0.63% for order 3/2 (authors' abstract, 1981)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "error below 0.63% (j = 3/2) [abstract, in paraphrase; 0.53% for j = 1/2]",
+   "source": "X. Aymerich-Humet, F. Serra-Mestres and J. Millan, Solid-State Electronics 24, 981 (1981), abstract (original, read via ADS by the independent checker; the paper body and Blakemore's review were not read)",
+   "url": "https://ui.adsabs.harvard.edu/abs/1981SSEle..24..981A",
+   "claimed_error": 0.0063,
+   "kind": "relative"
+  },
+  {
+   "wording": "analytical approximations can provide estimations with a maximum error of ~±0.5%",
+   "source": "Rummel, Dhar and Kaplar, arXiv:2603.01271, Appendix B (secondary; cites Blakemore 1982), stated for the two forms (B3) and (B4)",
+   "url": "https://arxiv.org/abs/2603.01271",
+   "claimed_error": 0.005,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "error below 0.63% for order 3/2 (abstract of the 1981 paper) [original]",
+   "verdict": "claim holds",
+   "why": "quoted 0.63%; proven between 0.62562% and 0.626%: the ceiling is at or below the quoted figure. For every real eta; worst point eta = 2.639"
+  }
+ ],
+ "verdict": "holds: quoted 0.63%; proven between 0.62562% and 0.626%: the ceiling is at or below the quoted figure. For every real eta; worst point eta = 2.639",
+ "original_wording": "FOUND: the abstract of the 1981 paper was read via ADS; the paper body and Blakemore's review were not read",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "all eta",
+  "proven_range": "box prover on -10 <= eta <= 300; lemma for eta <= -10 (alternating series); lemma for eta >= 300 (two-sided Sommerfeld leading term)",
+  "proven_upper_bound": 0.00626,
+  "proven_upper_bound_pct": "0.626%",
+  "witness_lower_bound": 0.00625621784570753,
+  "witness_lower_bound_pct": "0.62562%",
+  "witness_point": {
+   "x": 2.638527835160494
+  },
+  "lemmas": [
+   {
+    "range": "eta <= -10",
+    "bound": 1.332342206502819e-05,
+    "statement": "alternating series e^eta (1 - e^eta/2^(j+1)) <= F_j <= e^eta and 0 <= xi <= xi_max (Q.sp_fd_left_ratio)"
+   },
+   {
+    "range": "eta >= 300",
+    "bound": 9.691927518304237e-05,
+    "statement": "proven two-sided Sommerfeld leading term 1 <= F_j Gamma(j+2)/eta^(j+1) <= 1 + eps (Q.sp_fd_sommerfeld_eps) with explicit bounds of the fit against the same term"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.00626,
+    "largest_enclosed_error": 0.006259939379397644,
+    "boxes": 979,
+    "error_at_least": 0.00625621784570753,
+    "witness": {
+     "x": 2.638527835160494
+    },
+    "box": {
+     "x": [
+      -10.0,
+      300.0
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.9,
+    "attempts": [
+     {
+      "bound": 0.00626,
+      "proven": true
+     }
+    ],
+    "label": "aymerich-humet F_3/2",
+    "wall_seconds": 1.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "statphys",
+  "title": "Fermi-Dirac integral of order 3/2, closed form of Aymerich-Humet, Serra-Mestres and Millan (1981)",
+  "plain": "A one-line formula for the Fermi-Dirac integral used for carrier densities and capacitances of degenerate semiconductors (MOS analysis, solar cells).",
+  "prior_error_analysis": "Blakemore's review (Solid-State Electronics 25, 1067, 1982) tabulates the errors of these fits (not read here); Kim, Wang and Lundstrom (arXiv:0811.0116, Figs. 1-2) plot the relative error of their script against numerical integration for -10 <= eta <= 10 (MEASURED). Ours is a proof of a known figure, and over the whole real line.",
+  "error_kind": "relative",
+  "box_bound": 0.00626,
+  "lemma_bounds": [
+   1.332342206502819e-05,
+   9.691927518304237e-05
+  ],
+  "claim_text": "error below 0.63% for order 3/2 (authors' abstract, 1981)",
+  "range_text": "all eta",
+  "spoiled_test": "test_sp_aymerich_fixed_forms_two_sided_and_spoiled",
+  "notes": "A later paper (Rummel, Dhar and Kaplar, arXiv:2603.01271, Appendix B) prefaces this form and the order-1/2 form with a general remark that analytical approximations reach about +/-0.5% (citing Blakemore's review of F_1/2); for the order-3/2 form the authors' own figure is 0.63%. That remark is not a figure for this formula and is not judged.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "error below 0.63% for order 3/2 (abstract of the 1981 paper)",
+    "quoted": "0.63%",
+    "origin": "original",
+    "detail": "For every real eta; worst point eta = 2.639",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.0063,
+    "unit": 0.0001,
+    "W": 0.00625621784570753,
+    "B": 0.00626,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "too optimistic"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

@@ -17,6 +17,13 @@ from .errors import StoodfastError
 from .store import Store
 
 
+def version_line() -> str:
+    """The package version and the site release its bundled snapshot was taken from."""
+    from .store import snapshot_release
+    release = snapshot_release()
+    return f"stoodfast {__version__}" + (f" (snapshot of the site release {release})" if release else " (no bundled snapshot)")
+
+
 def _parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--json", action="store_true", help="print the full machine-readable result")
@@ -25,7 +32,7 @@ def _parser() -> argparse.ArgumentParser:
     net.add_argument("--offline", action="store_true", help="never use the network")
 
     ap = argparse.ArgumentParser(prog="stoodfast", description="Stoodfast: verified science formulas in exact form, with stated accuracy.")
-    ap.add_argument("--version", action="version", version=f"stoodfast {__version__}")
+    ap.add_argument("--version", action="version", version=version_line())
     sub = ap.add_subparsers(dest="command", metavar="command")
 
     p = sub.add_parser("search", parents=[common], help="find formulas by name, alias, symbol, quantity, field or free text")
@@ -117,6 +124,10 @@ def _human(action: str, data: dict) -> str:
             out.append(f"{h['id']}\n    {h['title']}  [{acc['status']}" + (f": {acc['text']}" if acc.get("text") else "") + "]"
                        f"\n    {h.get('computes') or ''}")
         out.append(f"{data['count']} of {data['total']} matches" + (f". {data['note']}" if data.get("note") else ""))
+        if data.get("unmatched_words"):
+            out.append("Words that match nothing in the library: " + ", ".join(data["unmatched_words"]))
+        for n in data.get("near_matches") or []:              # never results: each lacks at least one word of the query
+            out.append(f"  near match (not a result): {n['id']}: {n.get('title')}  [lacks: {', '.join(n['missing_words'])}]")
     elif action == "get_formula":
         if "record" in data:
             return json.dumps(data["record"], indent=1, ensure_ascii=False)
@@ -170,31 +181,43 @@ def _human(action: str, data: dict) -> str:
         for s in data.get("primary_sources") or []:
             out.append(f"Primary source ({s['role']}): {s['text']}")
     elif action == "get_claims":
-        def worst(x):
-            w = x.get("proven_worst_error")
-            if isinstance(w, dict):
-                return w.get("percent_text") or "not stated as one figure"
-            return w or x.get("proven_upper_bound_pct") or "not stated as one figure"
+        def one_line(c):
+            first = (c.get("results") or [{}])[0] if isinstance(c.get("results"), list) and c.get("results") else {}
+            worst = c.get("proven_worst_error") if "proven_worst_error" in c else first.get("proven_worst_error")
+            if isinstance(worst, dict):                   # the site's own text: a percent for relative, never for absolute
+                worst = worst.get("text") if worst.get("error_kind") == "absolute" else worst.get("percent_text")
+            label = c.get("label") or c.get("verdict") or first.get("verdict")
+            bits = [f"proven worst error {worst}" if worst else None, f"label: {label}" if label else None]
+            return f"{c['id']}: {c.get('name') or c.get('formula')}\n    " + "; ".join(b for b in bits if b)
         if data["kind"] == "claim":
-            c = data["claim"]
-            out.append(f"{c['id']}: {c.get('name') or c.get('formula')}")
-            if c.get("formula") and c.get("name"):
+            c, r = data["claim"], data["summary"]
+            out.append(f"{r['id']}: {r.get('name')}")
+            if c.get("formula"):
                 out.append(f"Formula: {c['formula']}")
-            acc = c.get("accuracy") if isinstance(c.get("accuracy"), dict) else {}
-            out.append(f"Proven worst error: {acc.get('percent_text') or worst(c)}" + (f" on {acc['range']}" if acc.get("range") else ""))
+            if r.get("proven_worst_error_text"):
+                out.append(f"Proven worst error: {r['proven_worst_error_text']}"
+                           + (f" ({r['error_kind']} error)" if r.get("error_kind") and "absolute" not in r["proven_worst_error_text"] else "")
+                           + (f" on {r['range']}" if r.get("range") else ""))
+            if r.get("certified_value"):
+                out.append(f"Certified value: {r['certified_value']}")
+            if r.get("label"):
+                out.append(f"Label: {r['label']}  (rule: {r.get('label_rule')})")
             for v in c.get("verdicts") or []:
                 out.append(f"    {v.get('claim')}: {v.get('verdict')}")
-            out.append(f"Verdict: {c.get('verdict')}")
-            out.append(f"Citation: {c.get('citation')}")
+            out.append(f"Verdict: {r.get('verdict')}")
+            if isinstance(r.get("source_check"), dict):
+                sc = r["source_check"]
+                out.append(f"Source check: {sc.get('status')}" + (f" ({sc['class']})" if sc.get("class") else ""))
+            if r.get("citation"):
+                out.append(f"Citation: {r['citation']}")
             if data.get("library_formula"):
                 out.append(f"Audited against: {data['library_formula']['id']}")
         else:
             for c in data["claims"]:
-                results = c.get("results") if isinstance(c.get("results"), list) and c.get("results") else [c]
-                first = results[0] if isinstance(results[0], dict) else c
-                out.append(f"{c['id']}: {c.get('name') or c.get('formula')}\n    proven worst error {worst(first)}; "
-                           f"{first.get('verdict') or c.get('verdict')}")
+                out.append(one_line(c))
             out.append(f"{data['count']} audited claims" + (f". {data['note']}" if data.get("note") else ""))
+            if data.get("words_ignored"):
+                out.append("Words not in the audit word index, ignored: " + ", ".join(data["words_ignored"]))
     elif action == "related_formulas":
         for r in data["related"]:
             arrow = "->" if r.get("direction") == "out" else "<-"

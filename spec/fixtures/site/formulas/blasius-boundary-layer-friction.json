@@ -371,7 +371,7 @@
  "audited_everyday_formulas": [
   {
    "claim_id": "blasius-fpp0",
-   "name": "f''(0) of f''' + f f''/2 = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+   "name": "Blasius wall-shear constant f''(0)",
    "kind": "certified constant",
    "relation": "the constant f''(0) in this formula, certified to many digits",
    "formula": "f''(0) of f''' + f f''/2 = 0, f(0) = f'(0) = 0, f'(oo) = 1",
@@ -384,14 +384,14 @@
     "percent_text": null,
     "range": null,
     "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
    "certified_value": "[0.3320573362151962989371800620 +/- 6.30e-29]",
    "claim_quoted": null,
    "verdict": "printed many-digit values confirmed; the second value on the Wikipedia page is wrong from the 5th significant digit",
    "json": "https://stoodfast.com/claims/blasius-fpp0.json",
    "page": "https://stoodfast.com/claims/blasius-fpp0.html",
-   "proof_script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
   }
  ],
  "sources": [

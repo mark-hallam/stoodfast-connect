@@ -12,7 +12,8 @@
   "value": 0.003423,
   "unit": "relative fraction",
   "percent_text": "<= 0.3423%",
-  "range": "force 0–100 kT/L_p",
+  "error_kind": "relative",
+  "range": "force 0-100 kT/Lp",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
@@ -20,25 +21,27 @@
  "results": [
   {
    "name": "Bouchiat DNA stretching",
-   "field": "biophysics",
-   "range": "force 0–100 kT/L_p",
+   "field": "Biophysics",
+   "range": "force 0-100 kT/Lp",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.003423,
     "unit": "relative fraction",
     "percent_text": "<= 0.3423%",
-    "range": "force 0–100 kT/L_p",
+    "error_kind": "relative",
+    "range": "force 0-100 kT/Lp",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
-   "error_at_least": 0.0034210235255766348,
+   "error_at_least": 0.0034210235255766343,
+   "error_at_least_text": "0.3421%",
    "worst_point": {
     "f_kT_per_Lp": 0.07842349858019433,
     "x": 0.05212591301854166
    },
-   "claim_quoted": "0.01%",
-   "verdict": "Too optimistic at low force (34 times); holds from force 10."
+   "claim_quoted": "accurate to 0.01% 'over the useful extension range' (Bouchiat et al. 1999, as quoted by Flyvbjerg); about 0.01% (Wikipedia, no range)",
+   "verdict": "too optimistic (one claim or reading; another holds)"
   }
  ],
  "claims_quoted": [
@@ -59,33 +62,34 @@
  ],
  "verdicts": [
   {
-   "claim": "0.01% (no range, as Wikipedia quotes it)",
+   "claim": "about 0.01% relative error (Wikipedia, 'Worm-like chain'; no range) [later source]",
    "verdict": "claim too optimistic",
-   "why": "proven between 0.3421% and 0.3423% at x = 0.0521: 34 times the claim"
+   "why": "quoted 0.01%; proven between 0.3421% and 0.3423%: at least 34.2 times the quoted figure, and not equal to it at the digits quoted. Largest at low force, near an extension of 0.05"
   },
   {
-   "claim": "0.01% over the useful extension range (read as f 10-100 kT/Lp, x 0.842-0.950)",
+   "claim": "accurate to 0.01% 'over the useful extension range' (Bouchiat et al. 1999, as quoted by Flyvbjerg), read as forces of 10 to 100 kT/Lp [later source]",
    "verdict": "claim holds",
-   "why": "on f 10-100 proven between 0.009822% and 0.01%"
+   "why": "quoted 0.01%; proven between 0.0098222% and 0.01%: the ceiling is at or below the quoted figure. The 'useful extension range' is not defined in the quotation; this reading is ours"
   },
   {
-   "claim": "a 1% error near x = 0.05 (Flyvbjerg, measured)",
-   "verdict": "a known weakness, confirmed in place",
-   "why": "the worst error is indeed near x = 0.05, proven 0.3423% at most in force at fixed extension; his 1% (from a garbled footnote) may refer to another measure of error"
+   "claim": "'a 1% error near r = 0.05' (Flyvbjerg 2001, footnote 20, a measured figure) [later source]",
+   "verdict": "not judged",
+   "why": "quoted 1%; the error is proven between 0.3421% and 0.3423%; not judged. The largest error is indeed near an extension of 0.05, in force at fixed extension; not judged, since the figure is given as a weakness of the formula and may refer to another measure of error"
   }
  ],
- "verdict": "0.01% too optimistic at low force (34 times); holds on f 10-100",
+ "verdict": "too optimistic (one claim or reading; another holds): quoted 0.01%; proven between 0.3421% and 0.3423%: at least 34.2 times the quoted figure, and not equal to it at the digits quoted. Largest at low force, near an extension of 0.05",
  "original_wording": "NOT FOUND: the original could not be read (PMC blocked); the coefficients are as two secondary sources agree; 'useful extension range' is not defined numerically in any source we could read.",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "entry": {
   "stated_range": "'the useful extension range' (undefined); tested on all x up to 0.9842",
   "proven_upper_bound": 0.003423,
   "proven_upper_bound_pct": "0.3423%",
-  "witness_lower_bound": 0.0034210235255766348,
+  "witness_lower_bound": 0.0034210235255766343,
   "witness_lower_bound_pct": "0.3421%",
   "witness_point": {
    "f_kT_per_Lp": 0.07842349858019433,
@@ -112,7 +116,7 @@
     "bound": 0.003423,
     "largest_enclosed_error": 0.0034229662130452645,
     "boxes": 3238,
-    "error_at_least": 0.0034210235255766348,
+    "error_at_least": 0.0034210235255766343,
     "witness": {
      "f": 0.07842349858019433
     },
@@ -162,7 +166,7 @@
   "not_covered": "f > 100 kT/Lp (x > 0.950): the enclosure of E0 used here loosens at high force (the continued fraction is evaluated on wide balls), so the proof stops at f = 100. Every formula here has the exact leading high-force term; MEASURED errors at f = 100-1000 are below 0.0012% for Bouchiat, 0.051% for Petrosyan and 0.67% for Marko-Siggia (a 21-point grid).",
   "upper_range_f_10_to_100": {
    "proven_upper_bound": 0.0001,
-   "witness_lower_bound": 9.822268891271754e-05,
+   "witness_lower_bound": 9.822268891271753e-05,
    "witness_point": {
     "f": 10.0
    },
@@ -171,7 +175,7 @@
     "bound": 0.0001,
     "largest_enclosed_error": 9.999652302104887e-05,
     "boxes": 50335,
-    "error_at_least": 9.822077388913835e-05,
+    "error_at_least": 9.822077388913834e-05,
     "witness": {
      "f": 10.000087837036347
     },
@@ -189,10 +193,66 @@
     "wall_seconds": 1078.5
    }
   },
-  "batch": "3"
+  "batch": "3",
+  "title": "Bouchiat DNA stretching",
+  "area": "biophysics",
+  "range_text": "force 0-100 kT/Lp",
+  "claim_text": "accurate to 0.01% 'over the useful extension range' (Bouchiat et al. 1999, as quoted by Flyvbjerg); about 0.01% (Wikipedia, no range)",
+  "error_kind": "relative",
+  "library_formula": null,
+  "judged": [
+   {
+    "claim": "about 0.01% relative error (Wikipedia, 'Worm-like chain'; no range)",
+    "quoted": "0.01%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "reading_of": "0.01%",
+    "detail": "Largest at low force, near an extension of 0.05",
+    "q": 0.0001,
+    "unit": 0.0001,
+    "W": 0.0034210235255766343,
+    "B": 0.003423,
+    "label": "claim too optimistic"
+   },
+   {
+    "claim": "accurate to 0.01% 'over the useful extension range' (Bouchiat et al. 1999, as quoted by Flyvbjerg), read as forces of 10 to 100 kT/Lp",
+    "quoted": "0.01%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "reading_of": "0.01%",
+    "detail": "The 'useful extension range' is not defined in the quotation; this reading is ours",
+    "q": 0.0001,
+    "unit": 0.0001,
+    "W": 9.822268891271753e-05,
+    "B": 0.0001,
+    "label": "claim holds"
+   },
+   {
+    "claim": "'a 1% error near r = 0.05' (Flyvbjerg 2001, footnote 20, a measured figure)",
+    "quoted": "1%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "measured": true,
+    "not_judged": true,
+    "detail": "The largest error is indeed near an extension of 0.05, in force at fixed extension; not judged, since the figure is given as a weakness of the formula and may refer to another measure of error",
+    "q": 0.01,
+    "unit": 0.01,
+    "W": 0.0034210235255766343,
+    "B": 0.003423,
+    "label": "not judged"
+   }
+  ],
+  "category": "too optimistic (one claim or reading; another holds)"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic (one claim or reading; another holds)",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "3"
 }

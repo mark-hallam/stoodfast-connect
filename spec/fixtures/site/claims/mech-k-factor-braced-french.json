@@ -1,0 +1,260 @@
+{
+ "id": "mech-k-factor-braced-french",
+ "kind": "proven error bound",
+ "name": "French rule for the effective length factor K of a column in a braced frame",
+ "url": "https://stoodfast.com/claims/mech-k-factor-braced-french.json",
+ "page": "https://stoodfast.com/claims/mech-k-factor-braced-french.html",
+ "formula": "K = [3 G_A G_B + 1.4 (G_A + G_B) + 0.64]/[3 G_A G_B + 2.0 (G_A + G_B) + 1.28]",
+ "exact_reference": "K = pi/u, u the root in [pi, 2 pi] of the alignment-chart equation (G_A G_B/4) u^2 + ((G_A + G_B)/2)(1 - u/tan u) + 2 tan(u/2)/u = 1 (Dumonteil's Eq. 2), enclosed by interval Newton (existence and uniqueness proven on every box), with a = G_A/(1 + G_A), b = G_B/(1 + G_B) as inputs so that G from 0 (fixed) to infinity (hinged) is the closed square [0, 1]^2. The chart equation is itself a model (the classical alignment-chart assumptions); the error proven is that of the formula against this equation.",
+ "citation": "Regles CM66 (French design rules for steel structures, 1966) and European Recommendations for Steel Construction (1978), as presented by Dumonteil 1992, Eq. 3",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.01377,
+  "unit": "relative fraction",
+  "percent_text": "<= 1.377%",
+  "error_kind": "relative",
+  "range": "whole chart, G from 0 to infinity",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "French rule for the effective length factor K of a column in a braced frame",
+   "field": "Pendulum period, ellipse perimeter, column effective-length factors",
+   "range": "whole chart, G from 0 to infinity",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.01377,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.377%",
+    "error_kind": "relative",
+    "range": "whole chart, G from 0 to infinity",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.013760001593662618,
+   "error_at_least_text": "1.376%",
+   "worst_point": {
+    "a": 0.1452742546796799,
+    "b": 0.1452742546796799,
+    "G_A": 0.16996592822325293,
+    "G_B": 0.16996592822325293
+   },
+   "claim_quoted": "accuracy -0.5% to +1.5% (French rules, as relayed by Dumonteil 1992)",
+   "verdict": "too optimistic (one claim or reading; another holds)"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "The French Rules indicate that Eq. 3 has an accuracy of -0.5 percent to +1.5 percent, while Eq. 8 is accurate within two percent.",
+   "source": "P. Dumonteil, 'Simple equations for effective length factors', AISC Engineering Journal 29(3), 111-115 (1992), p. 112 (original, read)",
+   "url": "https://ej.aisc.org/index.php/engj/article/view/592",
+   "claimed_error": 0.015,
+   "kind": "relative",
+   "range": "no range stated: the whole chart, G_A and G_B from 0 to infinity"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "accuracy up to +1.5 percent (Dumonteil 1992, for the French rules)",
+   "verdict": "claim holds",
+   "why": "quoted 1.5%; proven between 1.376% and 1.377%: the ceiling is at or below the quoted figure. The error is proven at most 1.377% in size over the whole chart, and at least +1.376% at G_A = G_B = 0.1700"
+  },
+  {
+   "claim": "accuracy down to -0.5 percent, over the whole chart (fully fixed ends, G = 0, included)",
+   "verdict": "claim too optimistic",
+   "why": "quoted 0.5%; proven between 0.67534% and 0.677%: above the quoted figure by 35% of it at least, and not equal to it at the digits quoted. The most negative error is proven between -0.677% and -0.6753%, at G_A = 0 (a fully fixed end) and G_B = 1.264"
+  }
+ ],
+ "verdict": "too optimistic (one claim or reading; another holds): the +1.5% side holds over the whole chart (largest error between 1.376% and 1.377%); the -0.5% side is missed only next to a fully fixed end (one G below about 0.011), by at most 0.18 of a percentage point (-0.675%). The figure is the French rules' own, relayed by Dumonteil, whose tabulated points all satisfy it",
+ "original_wording": "FOUND: Dumonteil 1992, p. 112, who relays the figure ('The French Rules indicate ...'); the French rules themselves were not read, so the conditions under which they state it are not known. All of Dumonteil's own tabulated points satisfy it. This entry is not a finding against Dumonteil.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "no range stated: the whole chart, 0 <= G_A, G_B <= infinity (Dumonteil gives the special cases G = 0 and G infinite as Eqs. 4 and 5)",
+  "proven_range": "0 <= G_A, G_B <= infinity, as the closed square 0 <= a, b <= 1, by the box prover (two inputs); no lemma needed",
+  "proven_upper_bound": 0.01377,
+  "proven_upper_bound_pct": "1.377%",
+  "witness_lower_bound": 0.013760001593662618,
+  "witness_lower_bound_pct": "1.376%",
+  "witness_point": {
+   "a": 0.1452742546796799,
+   "b": 0.1452742546796799,
+   "G_A": 0.16996592822325293,
+   "G_B": 0.16996592822325293
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.01377,
+    "largest_enclosed_error": 0.01376981524602723,
+    "boxes": 2199,
+    "error_at_least": 0.013760001593662618,
+    "witness": {
+     "a": 0.1452742546796799,
+     "b": 0.1452742546796799
+    },
+    "box": {
+     "a": [
+      0,
+      1
+     ],
+     "b": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 1.4,
+    "attempts": [
+     {
+      "bound": 0.01377,
+      "proven": true
+     }
+    ],
+    "label": "K braced, a, b in [0, 1]",
+    "wall_seconds": 1.6
+   },
+   {
+    "proven": true,
+    "bound": 0.01677,
+    "largest_enclosed_error": 0.016767578383019163,
+    "boxes": 1166,
+    "error_at_least": 0.016753402552650745,
+    "witness": {
+     "a": 0.0,
+     "b": 0.5582129836082461
+    },
+    "box": {
+     "a": [
+      0,
+      1
+     ],
+     "b": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.7,
+    "attempts": [
+     {
+      "bound": 0.01677,
+      "proven": true
+     }
+    ],
+    "label": "K braced, error minus 1% (the most negative error)",
+    "wall_seconds": 0.9
+   },
+   {
+    "proven": true,
+    "bound": 0.015,
+    "largest_enclosed_error": 0.014997699520981636,
+    "boxes": 1012,
+    "error_at_least": 0.013143184363302782,
+    "witness": {
+     "a": 0.023828125,
+     "b": 0.56359375
+    },
+    "box": {
+     "a": [
+      0.02,
+      1
+     ],
+     "b": [
+      0.02,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.6,
+    "label": "K braced, a, b >= 0.02: |error - 1%| <= 1.5%",
+    "wall_seconds": 0.6
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "mech",
+  "title": "French rule for the effective length factor K of a column in a braced frame",
+  "plain": "A closed formula that replaces the 'sidesway inhibited' alignment chart of the steel design manuals; structural engineers use it in spreadsheets to size columns.",
+  "prior_error_analysis": "Dumonteil's Tables 1 and 2 compare the rule with the exact equation at sixteen sample points (G from 0.1 to 9.5): errors 0.1% to 1.3% for braced frames and -0.2% to 1.8% for sway frames (Table 2 as corrected in Engineering Journal 30(1), 38, 1993) (MEASURED at sample points). The source of the French figures (CM66 rules) was not traced by Dumonteil. We found no proof over the whole chart.",
+  "error_kind": "relative",
+  "box_bound": 0.01377,
+  "lemma_bounds": [],
+  "signed_error": {
+   "largest_positive": [
+    0.013760001593662618,
+    0.01377
+   ],
+   "most_negative": [
+    -0.00677,
+    -0.006753402552650745
+   ],
+   "most_negative_at": {
+    "a": 0.0,
+    "b": 0.5582129836082461,
+    "G_A": 0.0,
+    "G_B": 1.263534153102525
+   },
+   "note": "PROVEN: the second run bounds |error - 1%|, whose largest value is at the most negative error"
+  },
+  "claim_text": "accuracy -0.5% to +1.5% (French rules, as relayed by Dumonteil 1992)",
+  "range_text": "whole chart, G from 0 to infinity",
+  "spoiled_test": "test_me_k_braced_two_sided_and_spoiled",
+  "notes": "Sign convention: (formula - exact)/exact, as fixed by Dumonteil's Table 1. The +1.5% side holds over the whole chart (largest +1.376%). The -0.5% side is missed only next to a fully fixed end: with one G = 0 the error reaches -0.675% (at the other G = 1.26), a miss of at most 0.18 of a percentage point; the -0.5% level is first met at one G of about 0.011 (computed by the independent checker), it is proven to hold once both G are at least 0.0204, and no error is negative at all once both G exceed 0.053 (computed). Design practice rarely uses G = 0 (manuals recommend G = 1 for a fixed base). The independent checker would prefer 'slightly too optimistic' for so small and so local a miss; by the one rule a proven excess above a tenth of the quoted figure (0.675 against 0.5) is 'too optimistic', here on one side of the claim only. MEASURED (float grid): with both G >= 0.1, the range of Dumonteil's Table 1, the error stays between 0 and +1.376%.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "further_checks": [
+   "accuracy down to -0.5 percent, when both G are at least 0.0204 (a, b >= 0.02): for a, b >= 0.02 the error is proven never to go below -0.5% (|error - 1%| <= 1.5% is proven on that region); errors beyond -0.5% occur only next to a fully fixed end"
+  ],
+  "judged": [
+   {
+    "claim": "accuracy up to +1.5 percent (Dumonteil 1992, for the French rules)",
+    "q": 0.015,
+    "unit": 0.001,
+    "W": 0.013760001593662618,
+    "B": 0.01377,
+    "measured": false,
+    "detail": "The error is proven at most 1.377% in size over the whole chart, and at least +1.376% at G_A = G_B = 0.1700",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   },
+   {
+    "claim": "accuracy down to -0.5 percent, over the whole chart (fully fixed ends, G = 0, included)",
+    "q": 0.005,
+    "unit": 0.001,
+    "W": 0.006753402552650745,
+    "B": 0.00677,
+    "measured": false,
+    "detail": "The most negative error is proven between -0.677% and -0.6753%, at G_A = 0 (a fully fixed end) and G_B = 1.264",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim too optimistic"
+   }
+  ],
+  "category": "too optimistic (one claim or reading; another holds)",
+  "label_before": "too optimistic (one claim or reading; another holds)"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic (one claim or reading; another holds)",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

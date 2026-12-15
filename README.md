@@ -22,7 +22,8 @@ MCP (Model Context Protocol) is the standard way AI assistants call outside tool
 ## One action layer
 
 Every surface answers the same seven questions, defined once in [`spec/actions.json`](spec/actions.json): names,
-descriptions written for models, input schemas, the meaning of each accuracy status and the result envelope.
+plain descriptions (what each tool does, what it takes, what it returns), input schemas, the meaning of each accuracy
+status and the result envelope.
 
 | Action | Command line | What it answers |
 | --- | --- | --- |
@@ -30,7 +31,7 @@ descriptions written for models, input schemas, the meaning of each accuracy sta
 | `get_formula` | `stoodfast get` | The record: exact definition, forms (text, LaTeX, MathML, Python), symbols, test values |
 | `evaluate_formula` | `stoodfast eval` | The value for given inputs, checked against the record's own test values |
 | `get_accuracy` | `stoodfast accuracy` | Status, error value, range, method and evidence URL |
-| `get_claims` | `stoodfast claims` | Audits of the accuracy quoted for published everyday formulas |
+| `get_claims` | `stoodfast claims` | Audits of the accuracy quoted for published everyday formulas: label, proven worst error, verdict |
 | `cite_formula` | `stoodfast cite` | BibTeX, plain text and CSL-JSON |
 | `related_formulas` | `stoodfast related` | Neighbours in the relationship graph |
 
@@ -123,14 +124,22 @@ openapi/
 dataset/
   build_dataset.py        versioned export: JSONL + Parquet, card, Zenodo metadata, SHA-256 manifest
   example/                the card, metadata and manifest of one build
-listings/                 descriptions, example prompts, privacy statement, icons, registry manifest, server card
+listings/                 descriptions, example prompts, privacy statement, icons (SVG and PNG), registry manifest,
+                          server card, the Antigravity plugin folder
+gemini-extension.json     Gemini CLI extensions gallery manifest (must sit at the top of the repository)
+plugin.json, mcp.json     Agent Plugins manifests (Cursor's marketplace; the base of ChatGPT's package)
 site-files/               what goes onto stoodfast.com, ready to copy, with where each file goes
 scripts/
   build_snapshot.py       fetch the site into the package's offline snapshot
-  build_fixtures.py       cut the test fixtures out of the snapshot
+  build_fixtures.py       cut the test fixtures out of the live site
+  check_contract.py       check real site files against openapi.json (standard library only; exits 1 on a mismatch)
   sync_spec.py            copy the spec into the packages
   check_corpus.py         evaluate every pure form against its own test values
+  set_version.py          set the version of the `stoodfast` Python package at release time
   set_connector_url.py    write the deployed connector's address into every file that names it
+  build_plugin_files.py   write the plugin manifests from the listing texts (and ChatGPT's ZIP, given its three inputs)
+  build_icons.py          draw the PNG icons from the SVG
+  check_wheel.py          refuse a Python package that lacks the offline snapshot
   leak_scan.py            scan files and history for anything that must not be published
 PUBLISHING.md             exact commands per channel, and what needs the owner
 HOSTING.md                where to host the HTTP connector, with steps
@@ -139,8 +148,8 @@ SECURITY.md               the risks and the guard and test for each
 
 ## Offline first, citable always
 
-The Python package carries a snapshot of the whole library (about 8 MB), so `uvx stoodfast-mcp` answers with no
-network. `stoodfast update` refreshes a local cache: it reads the site's `manifest.json` (the SHA-256 of every data
+The Python package carries a snapshot of the whole library (about 10 MB), so `uvx stoodfast-mcp` answers with no
+network. `stoodfast --version` and the MCP server's `serverInfo` say which site release that snapshot is from. `stoodfast update` refreshes a local cache: it reads the site's `manifest.json` (the SHA-256 of every data
 file), fetches only the files whose hash changed, and never keeps a file that does not match its hash there. Each
 answer says where its bytes came from (`origin`: snapshot, cache or live) and when (`retrieved`). `--live` reads the
 site first and falls back to local data if it cannot be reached.
@@ -156,12 +165,29 @@ site's `manifest.json`).
 - **Audited claims** are linked to formulas only where the site says so: the record's `audited_everyday_formulas`,
   and `library_formula` in `claims/index.json` and `claims/<id>.json`. Nothing is inferred from names; where the
   site states no link, none is returned.
-- **Search without a large download** (TypeScript, and so the hosted connector and `@stoodfast/mcp`): the site's own
-  small index files are read on demand (names, words, symbols, fields, title lists; each under 15 kB or split into
-  parts), then the few lines a result shows are cut out of each record. The Python package searches its own index
-  over the snapshot and uses the site's name index, folded in at update time.
+- **The claims index is read in both of its shapes**: one file with a `claims` map, or, when that would pass the
+  site's 15 kB limit, a file that lists `parts` (`claims/index.1.json`, ...) in sorted id order. An audit is found by
+  the words of its name through the site's `claims/words.json` ("abramowitz stegun 26.2.16"), a few small fetches.
+- **An audit's own wording is passed through.** The label (`holds`, `holds only to rounding`, `too optimistic`, ...)
+  is the site's, with the address of its one labelling rule; a certified constant has no label. `error_kind` says
+  whether an error is relative (a percent) or absolute (in the quantity's own unit): an absolute error is never
+  shown as a percent, and the verdict is the site's text, unchanged.
+- **Search returns a formula only when every word of the query matches it** (the site's own rule for its word
+  index: keep the ids every word lists), or when the whole query is a name, the id or a symbol of the formula.
+  Otherwise the result is empty, with a plain "not in the library" note. Formulas that match only some of the words
+  are never results; those that match at least half are offered separately under `near_matches`.
+- **Search without a large download**: the site's own small index files are read on demand (names, words, symbols,
+  fields, title lists; each under 15 kB or split into parts), then the few lines a result shows are cut out of each
+  record. The Python package carries the same word lists in its snapshot, so an offline search gives the same
+  results in the same order as the hosted connector.
+- **Statements of mathematics and statistics** (records with a `kind`: identity, inequality, ...) keep the site's
+  wording: the referee's summary is quoted as written, and only the site's own level `proven` counts as proven.
 - **Older layouts still work**: where a site copy has no index files, claim files or `accuracy` objects, the clients
   fall back to the catalogue, `published-claims.json` and the record's older fields.
+- **The contract is checked, not assumed.** `openapi/openapi.json` describes every file the clients read, and
+  `python scripts/check_contract.py https://stoodfast.com` (or a build folder) validates the real files against it:
+  every audit, the indexes and their parts, a spread of formula records and every record with an unusual field. It
+  needs only the Python standard library, so the site's own build can run it before publishing.
 
 ## Evaluation without executing anything
 
@@ -192,6 +218,7 @@ cd js && npm install && npm test        # conformance, evaluator safety and nume
 cd worker && npm install && npm test    # the HTTP connector through its fetch handler
 cd mcp-npx && npm test                  # the npx stdio server: a real child process and a scripted MCP session
 npx @redocly/cli lint openapi/openapi.json openapi/openapi-connector.json --config openapi/redocly.yaml
+python scripts/check_contract.py https://stoodfast.com     # the live files against openapi.json
 ```
 
 The hosted connector's processor time per request is measured with `worker/scripts/measure-cpu.ts`; the figures and

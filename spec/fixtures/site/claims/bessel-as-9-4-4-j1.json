@@ -1,0 +1,155 @@
+{
+ "id": "bessel-as-9-4-4-j1",
+ "kind": "proven error bound",
+ "name": "Bessel function J1 for |x| <= 3 (Abramowitz and Stegun 9.4.4)",
+ "url": "https://stoodfast.com/claims/bessel-as-9-4-4-j1.json",
+ "page": "https://stoodfast.com/claims/bessel-as-9-4-4-j1.html",
+ "formula": "J1(x)/x = 0.5 - 0.56249985 (x/3)^2 + 0.21093573 (x/3)^4 - 0.03954289 (x/3)^6 + 0.00443319 (x/3)^8 - 0.00031761 (x/3)^10 + 0.00001109 (x/3)^12 + epsilon",
+ "exact_reference": "J1(x)/x (value 1/2 at x = 0): an entire function of x, enclosed by its power series in x^2/4 to 40 terms (bs_entire_coeffs: DLMF 10.2.2) with a proven tail below 1e-40 (bs_entire_tail); the series is checked against Arb's Bessel functions in the tests",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964); read in the tenth printing (December 1972, with corrections), as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximations 9.4.x and 9.8.x E. E. Allen, Analytical approximations, Math. Tables Aids Comp. 8 (1954) 240-241, and Polynomial approximations to some modified Bessel functions, Math. Tables Aids Comp. 10 (1956) 162-164. The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 1.207e-08,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 1.207e-8 (absolute error)",
+  "error_kind": "absolute",
+  "range": "-3 <= x <= 3",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Bessel function J1 for |x| <= 3 (Abramowitz and Stegun 9.4.4)",
+   "field": "Handbook approximations (Abramowitz and Stegun): Bessel and Kelvin functions",
+   "range": "-3 <= x <= 3",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 1.207e-08,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 1.207e-8 (absolute error)",
+    "error_kind": "absolute",
+    "range": "-3 <= x <= 3",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 1.2057073808139871e-08,
+   "error_at_least_text": "1.2057e-8",
+   "worst_point": {
+    "x": -2.902910460233688
+   },
+   "claim_quoted": "|epsilon| < 1.3e-8 (A&S 9.4.4, p. 370)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "|epsilon| < 1.3e-8 (printed under 9.4.4; epsilon is the term added to the polynomial, an absolute error), range -3 <= x <= 3",
+   "source": "Abramowitz and Stegun, Handbook of Mathematical Functions, 9.4.4, p. 370 (original source of the bound)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_370.htm",
+   "claimed_error": 1.3e-08,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|epsilon| < 1.3e-8 for -3 <= x <= 3 (handbook, 9.4.4)",
+   "verdict": "claim holds",
+   "why": "quoted 1.3e-08; proven between 1.2057e-8 and 1.207e-8: the ceiling is at or below the quoted figure. |epsilon| is proven to lie between 1.2057e-08 and 1.207e-08 at its worst (largest at x = -2.90291), below the printed 1.3e-8; the proven ceiling is at most 92.9% of the printed bound"
+  }
+ ],
+ "verdict": "holds: quoted 1.3e-08; proven between 1.2057e-8 and 1.207e-8: the ceiling is at or below the quoted figure. |epsilon| is proven to lie between 1.2057e-08 and 1.207e-08 at its worst (largest at x = -2.90291), below the printed 1.3e-8; the proven ceiling is at most 92.9% of the printed bound",
+ "original_wording": "FOUND: read from the scan of p. 370 of the handbook (tenth printing, December 1972): '|epsilon| < 1.3e-8' is printed under 9.4.4, with the range printed above the formula. The handbook states that its bounds are new ones obtained at the National Physical Laboratory (they are not Allen's), so the handbook is the original source of the figure tested. No misprint affecting these formulas turned up in the errata searched. Transcription check: the measured error of every formula sits just under its printed bound, which a wrong digit would generally break; the coefficients of 9.8.1 and 9.8.2 also agree with an independent open-source transcription (futuredsp).",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "-3 <= x <= 3",
+  "proven_range": "the closed interval -3 <= x <= 3 by the box prover in one run (the quantity is an entire function, so x = 0 needs no separate treatment); no lemma is needed",
+  "proven_upper_bound": 1.207e-08,
+  "proven_upper_bound_text": "1.207e-8",
+  "witness_lower_bound": 1.2057073808139871e-08,
+  "witness_lower_bound_text": "1.2057e-8",
+  "witness_point": {
+   "x": -2.902910460233688
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 1.207e-08,
+    "largest_enclosed_error": 1.2064568190785189e-08,
+    "boxes": 34,
+    "error_at_least": 1.2057073808139871e-08,
+    "witness": {
+     "x": -2.902910460233688
+    },
+    "box": {
+     "x": [
+      -3.0,
+      3.0
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 1.207e-08,
+      "proven": true
+     }
+    ],
+    "label": "A&S 9.4.4",
+    "wall_seconds": 0.1
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "bessel",
+  "title": "Bessel function J1 for |x| <= 3 (Abramowitz and Stegun 9.4.4)",
+  "plain": "A polynomial for J1(x)/x, the form used to compute the Bessel function J1 (Airy diffraction pattern, FM sidebands) for small arguments.",
+  "prior_error_analysis": "The printed bound is itself the outcome of a published numerical check (footnote 2 on p. 369 of the handbook: the equations 9.4.1 to 9.4.6 and 9.8.1 to 9.8.8 'were checked at the National Physical Laboratory by systematic tabulation; new bounds for the errors, epsilon, given here were obtained as a result'): a tabulation, not a proof. No later independent re-check of the bound was found; software documentation repeats the handbook's figure (for 9.8.1 and 9.8.2 for example the futuredsp library, https://docs.rs/crate/futuredsp/0.0.9/source/src/math/special_funs.rs). Ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 1.207e-08,
+  "lemma_bounds": [],
+  "claim_text": "|epsilon| < 1.3e-8 (A&S 9.4.4, p. 370)",
+  "range_text": "-3 <= x <= 3",
+  "spoiled_test": "test_bs_spoiled_small",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|epsilon| < 1.3e-8 for -3 <= x <= 3 (handbook, 9.4.4)",
+    "q": 1.3e-08,
+    "unit": 1e-09,
+    "W": 1.2057073808139871e-08,
+    "B": 1.207e-08,
+    "measured": false,
+    "detail": "|epsilon| is proven to lie between 1.2057e-08 and 1.207e-08 at its worst (largest at x = -2.90291), below the printed 1.3e-8; the proven ceiling is at most 92.9% of the printed bound",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

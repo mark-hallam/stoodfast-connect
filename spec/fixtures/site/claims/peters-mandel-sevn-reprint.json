@@ -12,7 +12,8 @@
   "value": 0.06225,
   "unit": "relative fraction",
   "percent_text": "<= 6.225%",
-  "range": "eccentricity 0–0.99999",
+  "error_kind": "relative",
+  "range": "eccentricity 0-0.99999",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
@@ -20,25 +21,27 @@
  "results": [
   {
    "name": "Mandel merger time, as reprinted with e^100",
-   "field": "gravitational waves",
-   "range": "eccentricity 0–0.99999",
+   "field": "Gravitational waves",
+   "range": "eccentricity 0-0.99999",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.06225,
     "unit": "relative fraction",
     "percent_text": "<= 6.225%",
-    "range": "eccentricity 0–0.99999",
+    "error_kind": "relative",
+    "range": "eccentricity 0-0.99999",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
    "error_at_least": 0.06221553687760096,
+   "error_at_least_text": "6.221%",
    "worst_point": {
     "e0": 0.9947948221824002,
     "1-e0": 0.005205177817599747
    },
-   "claim_quoted": "within 3%",
-   "verdict": "The reprint’s exponent breaks the claim."
+   "claim_quoted": "accurate to within 3% (Iorio et al. 2022, for the formula as they print it); met with e^1000 in place of the printed e^100",
+   "verdict": "as printed (correction case)"
   }
  ],
  "claims_quoted": [
@@ -50,17 +53,18 @@
  ],
  "verdicts": [
   {
-   "claim": "within 3% over the entire range, for the formula as reprinted with e^100",
-   "verdict": "claim too optimistic for the reprinted formula",
-   "why": "proven at least 6.222% at e0 = 0.99479 (at most 6.225%); a misprint of the exponent, not a flaw of Mandel's fit. Whether their code uses 100 or 1000 was not checked."
+   "claim": "accurate to within 3% over the entire range of initial eccentricities, for the formula as reprinted with e^100 (Iorio et al. 2022, arXiv:2211.11774, Appendix D, Eq. D4) [original]",
+   "verdict": "as printed (correction case)",
+   "why": "quoted 3%; proven between 6.2215% and 6.225% for the formula as printed: at least 2.07 times the quoted figure. With one change (e^1000 in place of the e^100 printed in the reprint, which makes the formula Mandel's own (Mandel 2021, Eq. 5); the change is ours to name, and the reprint is as read in arXiv:2211.11774, Appendix D, Eq. D4) the error is proven between 2.8032% and 2.805%, which meets the quoted figure: a probable misprint or rounded coefficient in the copy read, not an over-claim. Whether the code of Iorio et al. uses 100 or 1000 was not checked"
   }
  ],
- "verdict": "the reprint's exponent changes the error; the 3% does not hold for the formula as printed there",
+ "verdict": "as printed (correction case): quoted 3%; proven between 6.2215% and 6.225% for the formula as printed: at least 2.07 times the quoted figure. With one change (e^1000 in place of the e^100 printed in the reprint, which makes the formula Mandel's own (Mandel 2021, Eq. 5); the change is ours to name, and the reprint is as read in arXiv:2211.11774, Appendix D, Eq. D4) the error is proven between 2.8032% and 2.805%, which meets the quoted figure: a probable misprint or rounded coefficient in the copy read, not an over-claim. Whether the code of Iorio et al. uses 100 or 1000 was not checked",
  "original_wording": "FOUND in the reprint (text extracted from the arXiv PDF). Mandel's own exponent is 1000.",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "peters-eccentric-inspiral-time",
@@ -127,10 +131,42 @@
     "wall_seconds": 19.1
    }
   ],
-  "batch": "3"
+  "batch": "3",
+  "title": "Mandel merger time, as reprinted with e^100",
+  "area": "gravitational-waves",
+  "range_text": "eccentricity 0-0.99999",
+  "claim_text": "accurate to within 3% (Iorio et al. 2022, for the formula as they print it); met with e^1000 in place of the printed e^100",
+  "error_kind": "relative",
+  "library_formula": "peters-eccentric-inspiral-time",
+  "judged": [
+   {
+    "claim": "accurate to within 3% over the entire range of initial eccentricities, for the formula as reprinted with e^100 (Iorio et al. 2022, arXiv:2211.11774, Appendix D, Eq. D4)",
+    "quoted": "3%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Whether the code of Iorio et al. uses 100 or 1000 was not checked",
+    "q": 0.03,
+    "unit": 0.01,
+    "W": 0.06221553687760096,
+    "B": 0.06225,
+    "correction": {
+     "what": "e^1000 in place of the e^100 printed in the reprint, which makes the formula Mandel's own (Mandel 2021, Eq. 5); the change is ours to name, and the reprint is as read in arXiv:2211.11774, Appendix D, Eq. D4",
+     "W": 0.02803265498336663,
+     "B": 0.02805,
+     "status": "proven"
+    },
+    "label": "as printed (correction case)"
+   }
+  ],
+  "category": "as printed (correction case)"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "as printed (correction case)",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "3"
 }

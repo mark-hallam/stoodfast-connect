@@ -1,0 +1,584 @@
+{
+ "id": "normal-tail-probability",
+ "title": "Gaussian tail probability (Q function)",
+ "computes": "the probability that a standard normal random variable exceeds x, Q(x) = (1/sqrt(2*pi)) * integral from x to oo of exp(-t^2/2) dt = erfc(x/sqrt(2))/2",
+ "plain": "",
+ "fields": [
+  "mathematics"
+ ],
+ "exact_definition": {
+  "text": "Q = erfc(x/sqrt(2))/2",
+  "code": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mathematics/normal-tail-probability.json",
+  "closed_form_exists": true
+ },
+ "most_exact_formula": null,
+ "formula_in_use": {
+  "name": "Mills-ratio asymptotic (leading term)",
+  "expression": "exp(-x**2/2)/(x*sqrt(2*pi))",
+  "source": "Laplace (1805) asymptotic series; Abramowitz and Stegun (1964) eq. 26.2.12; an upper bound for x > 0 (Gordon 1941)",
+  "note": "audited by proof: see audited_everyday_formulas"
+ },
+ "times_more_accurate": null,
+ "in_range": null,
+ "every_formula_by_accuracy": [],
+ "comparison_note": "",
+ "error_unit": "relative fraction (multiply by 100 for percent)",
+ "lean": null,
+ "lineage": [
+  {
+   "stage": "the normal law and its tail integral",
+   "what": "the normal approximation to the binomial, and the tail area as an integral of exp(-t^2/2)",
+   "source": "de Moivre (1733); Laplace, Theorie analytique des probabilites (1812)"
+  },
+  {
+   "stage": "asymptotic series and continued fraction",
+   "what": "the divergent series exp(-x^2/2)/(x sqrt(2 pi)) * (1 - 1/x^2 + 3/x^4 - ...) and Laplace's continued fraction for the tail",
+   "source": "Laplace (1805, 1812)"
+  },
+  {
+   "stage": "Mills ratio tabulated",
+   "what": "tables of Q(x)/phi(x) for computing the tail",
+   "source": "J. P. Mills, Biometrika 18, 395 (1926)"
+  },
+  {
+   "stage": "two-sided bounds",
+   "what": "x/(1+x^2) phi(x) < Q(x) < phi(x)/x for x > 0",
+   "source": "R. D. Gordon, Ann. Math. Statist. 12, 364 (1941)"
+  },
+  {
+   "stage": "finite-range integral form",
+   "what": "Q(x) = (1/pi) * integral from 0 to pi/2 of exp(-x^2/(2 sin^2 theta)) d theta, used for error-rate averaging over fading",
+   "source": "J. W. Craig, IEEE MILCOM 1991 Conference Record"
+  }
+ ],
+ "checked": {
+  "author": "claude-cli (claude-opus-5-5)",
+  "reviewer": "agy-cli (gemini-4-neon-low)",
+  "review": "correct",
+  "reference": "M. Abramowitz and I. A. Stegun, Handbook of Mathematical Functions, NBS AMS 55 (1964), Chapter 26 (eqs. 26.2.12, 26.2.17; Table 26.1); NIST DLMF §§ 7.2, 7.12."
+ },
+ "published_values": [
+  {
+   "at": {
+    "x": 1
+   },
+   "value": 0.158655253931457,
+   "tolerance": 1e-09,
+   "source": "Abramowitz and Stegun, Handbook of Mathematical Functions (1964), Table 26.1: P(1) = 0.841344746068543, Q = 1 - P"
+  },
+  {
+   "at": {
+    "x": 2
+   },
+   "value": 0.0227501319481792,
+   "tolerance": 1e-09,
+   "source": "Abramowitz and Stegun, Handbook of Mathematical Functions (1964), Table 26.1: P(2) = 0.977249868051821, Q = 1 - P"
+  },
+  {
+   "at": {
+    "x": 3
+   },
+   "value": 0.00134989803163009,
+   "tolerance": 1e-08,
+   "source": "Abramowitz and Stegun, Handbook of Mathematical Functions (1964), Table 26.1: P(3) = 0.998650101968370, Q = 1 - P"
+  }
+ ],
+ "defined_for": "the probability that a standard normal random variable exceeds x, Q(x) = (1/sqrt(2*pi)) * integral from x to oo of exp(-t^2/2) dt = erfc(x/sqrt(2))/2",
+ "newness": "Not yet traced back to the original derivations: until it is, nothing here is claimed as new, only as more accurate.",
+ "links": [
+  {
+   "type": "same structure",
+   "direction": "in",
+   "to": "segregated-flow-reactor-conversion",
+   "to_title": "Mean conversion in a non-ideal reactor, segregated-flow model",
+   "kind": "formula",
+   "note": "the gamma residence time distribution tends to a narrow normal distribution as N grows, which gives the plug-flow limit"
+  },
+  {
+   "type": "uses",
+   "direction": "in",
+   "to": "clopper-pearson-binomial-interval",
+   "to_title": "Exact binomial confidence interval (Clopper-Pearson upper limit)",
+   "kind": "formula",
+   "note": "the z of the Wald, Wilson and Agresti-Coull intervals is a normal tail quantile"
+  },
+  {
+   "type": "limit of",
+   "direction": "in",
+   "to": "garwood-poisson-interval",
+   "to_title": "Exact upper confidence limit for a Poisson count",
+   "kind": "formula",
+   "note": "for large n the gamma quantile tends to the normal quantile, giving n + z*sqrt(n) with z from the normal tail"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "fick-erfc-carburization-depth",
+   "to_title": "Case depth in carburizing from the error-function profile",
+   "kind": "formula",
+   "note": "both use the complementary error function erfc"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "stokes-first-problem",
+   "to_title": "Impulsively started plate (Stokes' first problem)",
+   "kind": "formula",
+   "note": "the velocity profile is erfc of a similarity variable"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "semi-infinite-solid-surface-convection",
+   "to_title": "Semi-infinite solid suddenly exposed to a convecting fluid",
+   "kind": "formula",
+   "note": "the fixed-surface-temperature part of the solution is erfc"
+  },
+  {
+   "type": "uses",
+   "direction": "out",
+   "to": "maxwell-boltzmann-speed-fraction",
+   "to_title": "Fraction of gas molecules faster than a given speed",
+   "kind": "formula",
+   "note": "Gaussian integrals written with erf"
+  },
+  {
+   "type": "same structure",
+   "direction": "out",
+   "to": "voigt-line-profile",
+   "to_title": "Voigt spectral line profile",
+   "kind": "formula",
+   "note": "built on the Gaussian, with the Faddeeva function generalizing erfc"
+  }
+ ],
+ "page": "https://stoodfast.com/formulas/normal-tail-probability.html",
+ "json": "https://stoodfast.com/formulas/normal-tail-probability.json",
+ "pure": {
+  "exact_definition": {
+   "fingerprint": "nff1:0b45f99f872684b74a2f9747ad6297e92559e2395877675c0ada58955891d22c",
+   "format": "nullius-formula/1",
+   "text": {
+    "target": "(1/2)*erfc((1/2)*x*sqrt(2))"
+   },
+   "latex": {
+    "target": "\\frac{\\operatorname{erfc}\\left(\\frac{x \\sqrt{2}}{2}\\right)}{2}"
+   },
+   "mathml": {
+    "target": "<math display=\"block\"><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><mrow><mi mathvariant=\"normal\">erfc</mi><mrow><mo>(</mo><mrow><mfrac><mrow><mi>x</mi><mo>&#x2062;</mo><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow><mo>)</mo></mrow></mrow></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>"
+   },
+   "python": {
+    "target": "def f(x):\n    return (mp.mpf(1)/2 * mp.erfc((mp.mpf(1)/2 * x * mp.power(mp.mpf(2), mp.mpf(1)/2))))\n"
+   },
+   "symbols": {
+    "x": {
+     "unit": "1",
+     "meaning": "threshold in standard deviations above the mean",
+     "range": [
+      0,
+      10
+     ]
+    }
+   },
+   "constants": [],
+   "functions": {
+    "erfc": "erfc(x) = 1 - erf(x)"
+   },
+   "checks": [
+    {
+     "check": "text form parses back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "LaTeX form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "MathML form reads back to the same tree",
+     "passed": true
+    },
+    {
+     "check": "canonical vs as written: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "python vs tree: agree at every test point to 1e-40",
+     "passed": true,
+     "largest_difference": 1.648021285026715e-49
+    }
+   ],
+   "test_values": [
+    {
+     "at": {
+      "x": "0.0"
+     },
+     "value": "0.5"
+    },
+    {
+     "at": {
+      "x": "0.5263157894736842"
+     },
+     "value": "0.299334407128882653586023191781"
+    },
+    {
+     "at": {
+      "x": "1.0526315789473684"
+     },
+     "value": "0.14625493909194278296372229359"
+    },
+    {
+     "at": {
+      "x": "1.5789473684210527"
+     },
+     "value": "0.05717406487110030836021864726"
+    },
+    {
+     "at": {
+      "x": "2.1052631578947367"
+     },
+     "value": "0.0176342036133723151812854693386"
+    },
+    {
+     "at": {
+      "x": "2.631578947368421"
+     },
+     "value": "0.004249455934601165286259216385"
+    },
+    {
+     "at": {
+      "x": "3.1578947368421053"
+     },
+     "value": "0.000794564641050298485453145665479"
+    },
+    {
+     "at": {
+      "x": "3.6842105263157894"
+     },
+     "value": "0.000114706287465411997492062132822"
+    },
+    {
+     "at": {
+      "x": "4.2105263157894735"
+     },
+     "value": "0.0000127388221345101023162665816786"
+    },
+    {
+     "at": {
+      "x": "4.7368421052631575"
+     },
+     "value": "0.00000108537078889399871842979402031"
+    },
+    {
+     "at": {
+      "x": "5.263157894736842"
+     },
+     "value": "0.0000000708009338929979270169937949115"
+    },
+    {
+     "at": {
+      "x": "5.789473684210526"
+     },
+     "value": "0.00000000353036587947403711288888292101"
+    },
+    {
+     "at": {
+      "x": "6.315789473684211"
+     },
+     "value": "1.34392875253341089495265049285e-10"
+    },
+    {
+     "at": {
+      "x": "6.842105263157895"
+     },
+     "value": "3.90188548103178188999516350092e-12"
+    },
+    {
+     "at": {
+      "x": "7.368421052631579"
+     },
+     "value": "8.63303651924047133864556584149e-14"
+    },
+    {
+     "at": {
+      "x": "7.894736842105263"
+     },
+     "value": "1.45464215757789371749195105876e-15"
+    },
+    {
+     "at": {
+      "x": "8.421052631578947"
+     },
+     "value": "1.86558296034828482647415713683e-17"
+    },
+    {
+     "at": {
+      "x": "8.947368421052632"
+     },
+     "value": "1.82028771123055200701944053587e-19"
+    },
+    {
+     "at": {
+      "x": "9.473684210526315"
+     },
+     "value": "1.35071873496944603835017911162e-21"
+    },
+    {
+     "at": {
+      "x": "10.0"
+     },
+     "value": "7.6198530241605260659733432516e-24"
+    }
+   ]
+  },
+  "most_exact_formula": null,
+  "all_checks_passed": true,
+  "file": "https://stoodfast.com/formulas/pure/normal-tail-probability.json"
+ },
+ "accuracy": {
+  "status": "exact",
+  "value": 0,
+  "unit": "relative fraction",
+  "percent_text": "exact",
+  "range": "x from 0 to 10",
+  "method": "The exact definition itself, a closed form; checked by Nullius (units, the same value at 30 and 50 digits, limits, published values).",
+  "evidence_url": "https://github.com/mark-hallam/nullius-ledger/blob/main/library/specs/mathematics/normal-tail-probability.json",
+  "applies_to": "exact_definition",
+  "independent_review": "correct"
+ },
+ "audited_everyday_formulas": [
+  {
+   "claim_id": "as-26-2-16-normal-cdf",
+   "name": "Normal distribution function, 3-term formula in t = 1/(1 + p x) (Abramowitz and Stegun 26.2.16)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "P(x) ~ 1 - Z(x) (a1 t + ... + a3 t^3), t = 1/(1 + p x), Z(x) = exp(-x^2/2)/sqrt(2 pi); p = 0.33267; coefficients 0.4361836, -0.1201676, 0.9372980",
+   "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 26.2.16, p. 932, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook gives it as 'based on' C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955). The bound tested is the handbook's own printed bound.",
+   "range": "0 <= x < oo",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 1.154e-05,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.00001154 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x < oo",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 1.1525662191251508e-05,
+   "worst_point": {
+    "x": 0.5260948586463927
+   },
+   "claim_quoted": "|eps| < 1e-5 (A&S 26.2.16)",
+   "verdict": "too optimistic",
+   "json": "https://stoodfast.com/claims/as-26-2-16-normal-cdf.json",
+   "page": "https://stoodfast.com/claims/as-26-2-16-normal-cdf.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  },
+  {
+   "claim_id": "as-26-2-17-normal-cdf",
+   "name": "Normal distribution function, 5-term formula in t = 1/(1 + p x) (Abramowitz and Stegun 26.2.17), the Zelen-Severo formula",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "P(x) ~ 1 - Z(x) (a1 t + ... + a5 t^5), t = 1/(1 + p x), Z(x) = exp(-x^2/2)/sqrt(2 pi); p = 0.2316419; coefficients 0.319381530, -0.356563782, 1.781477937, -1.821255978, 1.330274429",
+   "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 26.2.17, p. 932, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook gives it as 'based on' C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955). The bound tested is the handbook's own printed bound.",
+   "range": "0 <= x < oo",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 7.456e-08,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 7.456e-8 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x < oo",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 7.451675641596157e-08,
+   "worst_point": {
+    "x": 0.7173473012447356
+   },
+   "claim_quoted": "|eps| < 7.5e-8 (A&S 26.2.17)",
+   "verdict": "holds",
+   "json": "https://stoodfast.com/claims/as-26-2-17-normal-cdf.json",
+   "page": "https://stoodfast.com/claims/as-26-2-17-normal-cdf.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  },
+  {
+   "claim_id": "special-polya-normal",
+   "name": "Polya's approximation of the normal distribution function (Polya 1945)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "Phi(x) ~ (1/2)(1 + sqrt(1 - exp(-2 x^2/pi))), x >= 0",
+   "citation": "G. Polya, 'Remarks on computing the probability integral in one and two dimensions', Proc. Berkeley Symp. Math. Statist. Probab. (1945, publ. 1949) 63-78",
+   "range": "all x",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.003148,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.003148 (absolute error)",
+    "error_kind": "absolute",
+    "range": "all x",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.003145829849584533,
+   "worst_point": {
+    "x": 1.6537534742559235
+   },
+   "claim_quoted": "error under 0.71 per cent of 2 Phi(x) - 1 (Polya); 0.003 at z = 1.6 (Bowling et al., Table 1)",
+   "verdict": "holds",
+   "json": "https://stoodfast.com/claims/special-polya-normal.json",
+   "page": "https://stoodfast.com/claims/special-polya-normal.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  },
+  {
+   "claim_id": "special-bowling-normal",
+   "name": "Bowling et al. logistic approximation of the normal distribution function (2009)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "Phi(x) ~ 1/(1 + exp(-(0.07056 x^3 + 1.5976 x)))",
+   "citation": "S. R. Bowling, M. T. Khasawneh, S. Kaewkuekool, B. R. Cho, 'A logistic approximation to the cumulative normal distribution', J. Ind. Eng. Manag. 2 (2009) 114-127, doi:10.3926/jiem.2009.v2n1.p114-127",
+   "range": "all x",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0001416,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.0001416 (absolute error)",
+    "error_kind": "absolute",
+    "range": "all x",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.00014144847122527556,
+   "worst_point": {
+    "x": 1.4763375568389896
+   },
+   "claim_quoted": "max error < 0.00014 for the entire range (Bowling et al. 2009)",
+   "verdict": "holds only to rounding",
+   "json": "https://stoodfast.com/claims/special-bowling-normal.json",
+   "page": "https://stoodfast.com/claims/special-bowling-normal.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  },
+  {
+   "claim_id": "special-borjesson-sundberg-q",
+   "name": "Borjesson-Sundberg approximation of the Gaussian Q function (best approximation; 1979)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "Q(x) ~ exp(-x^2/2)/(sqrt(2 pi) ((1 - a) x + a sqrt(x^2 + b))), a = 0.339, b = 5.510, x >= 0",
+   "citation": "P. O. Borjesson and C.-E. W. Sundberg, 'Simple approximations of the error function Q(x) for communications applications', IEEE Trans. Commun. 27 (1979) 639-643, doi:10.1109/TCOM.1979.1094433",
+   "range": "x >= 0",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.00274954,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.27496%",
+    "error_kind": "relative",
+    "range": "x >= 0",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0027492598067461165,
+   "worst_point": {
+    "x": 2.6147634387016296
+   },
+   "claim_quoted": "max relative error 0.27% (Borjesson-Sundberg, via Wikipedia)",
+   "verdict": "holds only to rounding",
+   "json": "https://stoodfast.com/claims/special-borjesson-sundberg-q.json",
+   "page": "https://stoodfast.com/claims/special-borjesson-sundberg-q.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  },
+  {
+   "claim_id": "special-borjesson-sundberg-q-lower",
+   "name": "Borjesson-Sundberg approximation of the Gaussian Q function (best lower bound; 1979)",
+   "kind": "proven error bound",
+   "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+   "formula": "Q(x) ~ exp(-x^2/2)/(sqrt(2 pi) ((1 - a) x + a sqrt(x^2 + b))), a = 1/pi, b = 2pi, x >= 0",
+   "citation": "P. O. Borjesson and C.-E. W. Sundberg, 'Simple approximations of the error function Q(x) for communications applications', IEEE Trans. Commun. 27 (1979) 639-643, doi:10.1109/TCOM.1979.1094433",
+   "range": "x >= 0",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0117251,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.1726%",
+    "error_kind": "relative",
+    "range": "x >= 0",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.011723898109696016,
+   "worst_point": {
+    "x": 0.5908093750476837
+   },
+   "claim_quoted": "max relative error 1.17% (Borjesson-Sundberg, via Wikipedia)",
+   "verdict": "holds only to rounding",
+   "json": "https://stoodfast.com/claims/special-borjesson-sundberg-q-lower.json",
+   "page": "https://stoodfast.com/claims/special-borjesson-sundberg-q-lower.html",
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  }
+ ],
+ "sources": [
+  "M. Abramowitz and I. A. Stegun, Handbook of Mathematical Functions, NBS AMS 55 (1964), chapter 26 (eqs. 26.2.12, 26.2.17; Table 26.1)",
+  "NIST Digital Library of Mathematical Functions, section 7.2 (erfc) and 7.12 (asymptotic expansion)",
+  "R. D. Gordon, Ann. Math. Statist. 12, 364 (1941)",
+  "J. P. Mills, Biometrika 18, 395 (1926)",
+  "P. O. Borjesson and C.-E. W. Sundberg, IEEE Trans. Commun. 27, 639 (1979)",
+  "G. K. Karagiannidis and A. S. Lioumpas, IEEE Commun. Lett. 11, 644 (2007)",
+  "J. W. Craig, Proc. IEEE MILCOM (1991)"
+ ],
+ "date_modified": "2026-12-10",
+ "identifier": {
+  "id": "normal-tail-probability",
+  "permanent_url": "https://stoodfast.com/formulas/normal-tail-probability.html",
+  "json": "https://stoodfast.com/formulas/normal-tail-probability.json",
+  "fingerprint": "nff1:0b45f99f872684b74a2f9747ad6297e92559e2395877675c0ada58955891d22c",
+  "most_exact_formula_fingerprint": null,
+  "record_version": "609d23f09b455c82",
+  "policy": "https://stoodfast.com/agents/#permanent"
+ },
+ "vocabulary": {
+  "symbols": {
+   "Q": {
+    "role": "output",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   },
+   "x": {
+    "role": "input",
+    "unit": "1",
+    "ucum": "1",
+    "qudt_unit": "http://qudt.org/vocab/unit/UNITLESS"
+   }
+  },
+  "constants": {},
+  "functions": {
+   "erfc": {
+    "dlmf": "https://dlmf.nist.gov/7",
+    "dlmf_title": "Error Functions, Dawson's and Fresnel Integrals"
+   }
+  },
+  "coverage": "https://stoodfast.com/vocab.json"
+ },
+ "cite": {
+  "text": "Mark Hallam. \"Gaussian tail probability (Q function).\" Stoodfast formula library, formula normal-tail-probability, record version 609d23f09b455c82, 2026-12-10. https://stoodfast.com/formulas/normal-tail-probability.html",
+  "bibtex": "https://stoodfast.com/formulas/normal-tail-probability.bib",
+  "csl_json": "https://stoodfast.com/formulas/normal-tail-probability.csl.json"
+ },
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "target": {
+  "name": "Q",
+  "unit": "1",
+  "meaning": "upper-tail probability of the standard normal distribution"
+ }
+}

@@ -31,9 +31,9 @@ The formulas of science and engineering in exact form, each with a stated accura
 the same expression as text, LaTeX, MathML and Python, symbols with units and ranges, test values to 30 digits,
 the accuracy with its status and evidence, Lean proof links, provenance and licence.
 
-- **Version:** 2026.12.13 (site build 2026-12-13T23:40:12+00:00; retrieved 2026-12-13)
+- **Version:** 2026.12.14 (site build 2026-12-14T20:07:37+00:00; retrieved 2026-12-15)
 - **Formulas:** 1413
-- **Audited published claims:** 33
+- **Audited published claims:** 142
 - **Relationships:** 4676
 - **Formats:** Parquet and JSON Lines
 - **Licence:** [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`)
@@ -70,7 +70,7 @@ Rows by status in this version:
 | File | Rows | What |
 | --- | --- | --- |
 | `formulas` | 1413 | one formula per row |
-| `claims` | 33 | audits of the accuracy quoted for published everyday formulas, beside the proven worst error; `library_formula` is the formula each was audited against |
+| `claims` | 142 | audits of the accuracy quoted for published everyday formulas, beside the proven worst error; `library_formula` is the formula each was audited against |
 | `graph_edges` | 4676 | how formulas relate (built on, limit of, uses, same structure, ...) |
 
 `manifest.json` and `SHA256SUMS` list every file with its SHA-256. Each formula row also carries `source_url`,
@@ -78,7 +78,11 @@ Rows by status in this version:
 
 ## Columns of `formulas`
 
-`id`, `title`, `computes`, `plain`, `fields`; `target_name`, `target_unit`, `target_meaning`;
+`id`, `title`, `computes`, `plain`, `fields`;
+`kind` (empty for a formula; `identity`, `inequality`, `closed-form`, `distribution` or `statistic` for a statement of
+mathematics or statistics, which then carries `statement_json` and `statement_status_json` in place of an exact
+definition, and has no error figure);
+`target_name`, `target_unit`, `target_meaning`;
 `exact_definition`, `closed_form_exists`, `exact_text`, `exact_latex`, `exact_mathml`, `exact_python`, `exact_fingerprint`;
 `symbols_json` (symbol to unit, meaning and range), `constants`, `test_values_json`;
 `most_exact_name`, `most_exact_expression`, `most_exact_text`, `most_exact_latex`, `most_exact_python`,
@@ -88,6 +92,22 @@ Rows by status in this version:
 `lean_kind`, `lean_repository`, `lean_commit`, `lean_proved`; `review_author`, `review_reviewer`, `review_verdict`;
 `provenance_claim_status`, `provenance_lab`, `provenance_source`, `primary_reference`; `related_count`;
 `audited_claims` (ids of the audits the site links to this formula), `record_version`, `date_modified`;
+`license`, `attribution`, `source_url`, `page_url`, `content_sha256`, `retrieved`, `dataset_version`.
+
+## Columns of `claims`
+
+`id`, `name`, `kind` (`proven error bound` or `certified constant`), `formula`, `exact_reference`, `citation`,
+`library_formula`, `area`;
+`label` (the site's label for the audit: `holds`, `holds only to rounding`, `too optimistic`, ...; empty for a
+certified constant, which quotes and bounds no error) and `label_rule` (where the one labelling rule is published);
+`error_kind`: `relative` (a fraction of the exact value, printed as a percent) or `absolute` (approximation minus
+exact value, in the quantity's own unit, **never a percent**);
+`accuracy_status`, `proven_worst_error` (the number), `proven_worst_error_unit`, `proven_worst_error_text` (as the
+site prints it, for example `<= 2.83%` or `<= 1.572e-8 (absolute error)`), `proven_upper_bound_text` and
+`witness_lower_bound_text` (the proven ceiling and the error proven to be reached, as printed), `certified_value`
+(certified constants only: the proven enclosure as text, or JSON text when the audit certifies several values), `range`, `claim_text` (the accuracy quoted for the formula);
+`results_json`, `quoted_claims_json`, `verdicts_json`, `verdict` (the site's text, unchanged), `original_wording`;
+`source_check` and `source_check_class` (whether an independent checker read the source, and its finding);
 `license`, `attribution`, `source_url`, `page_url`, `content_sha256`, `retrieved`, `dataset_version`.
 
 ## Use
@@ -117,11 +137,11 @@ Where a row's `license` column differs, that value governs that row.
 ## Citation
 
 ```bibtex
-@misc{stoodfast_formulas_2026_12_13,
+@misc{stoodfast_formulas_2026_12_14,
   title        = {Stoodfast formulas},
   author       = {Hallam, Mark},
   year         = {2026},
-  version      = {2026.12.13},
+  version      = {2026.12.14},
   howpublished = {Dataset},
   url          = {https://stoodfast.com}
 }

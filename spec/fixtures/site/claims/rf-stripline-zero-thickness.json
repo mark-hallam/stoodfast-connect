@@ -1,0 +1,221 @@
+{
+ "id": "rf-stripline-zero-thickness",
+ "kind": "proven error bound",
+ "name": "Closed-form characteristic impedance of stripline, zero strip thickness (the w_e/b + 0.441 formula)",
+ "url": "https://stoodfast.com/claims/rf-stripline-zero-thickness.json",
+ "page": "https://stoodfast.com/claims/rf-stripline-zero-thickness.html",
+ "formula": "Z0 = (30 pi/sqrt(eps_r)) / (w_e/b + 0.441); w_e/b = w/b for w/b >= 0.35, w_e/b = w/b - (0.35 - w/b)^2 for w/b < 0.35 (strip thickness t = 0)",
+ "exact_reference": "Cohn's conformal-mapping result for a zero-thickness strip: Z0 = (30 pi/sqrt(eps_r)) K(k)/K(k'), k = sech(pi w/(2b)), k' = tanh(pi w/(2b)); K through Gauss's 2F1 in Arb",
+ "citation": "S. B. Cohn, 'Characteristic impedance of the shielded-strip transmission line', IRE Trans. MTT 2(2), 52-57 (1954) (exact); the closed form as in M. Steer, 'Microwave and RF Design II: Transmission Lines', section 3.7, and Wikipedia 'Stripline' (thin-strip formulas with t = 0)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.01373,
+  "unit": "relative fraction",
+  "percent_text": "<= 1.373%",
+  "error_kind": "relative",
+  "range": "w/b >= 0.05, t = 0",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Closed-form characteristic impedance of stripline, zero strip thickness (the w_e/b + 0.441 formula)",
+   "field": "Coils, elliptic-integral ratio, stripline, skin effect, loop inductance",
+   "range": "w/b >= 0.05, t = 0",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.01373,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.373%",
+    "error_kind": "relative",
+    "range": "w/b >= 0.05, t = 0",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.013720618888356979,
+   "error_at_least_text": "1.372%",
+   "worst_point": {
+    "w": 0.2986333169937135
+   },
+   "claim_quoted": "better than 1% for w/(b - t) > 0.05, t/b < 0.025 (Steer; Wikipedia)",
+   "verdict": "too optimistic"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "The accuracy of these formulas is better than 1% for W/(b - t) > 0.05 and t/b < 0.025.",
+   "source": "M. Steer, 'Microwave and RF Design II', section 3.7 Stripline (LibreTexts; secondary, read)",
+   "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_II_-_Transmission_Lines_(Steer)/03%3A_Planar_Transmission_Lines/3.07%3A_Stripline",
+   "claimed_error": 0.01,
+   "kind": "relative"
+  },
+  {
+   "wording": "The accuracy of the formula is claimed to be at least 1% for W/(H-T) > .05 and T < 0.025.",
+   "source": "Wikipedia, 'Stripline' (secondary, read)",
+   "url": "https://en.wikipedia.org/wiki/Stripline",
+   "claimed_error": 0.01,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "the accuracy of these formulas is better than 1% for W/(b - t) > 0.05 and t/b < 0.025 (Steer, Microwave and RF Design II, section 3.7; tested at zero thickness, which is inside that range and where an exact reference exists) [later source]",
+   "verdict": "claim too optimistic",
+   "why": "quoted 1%; proven between 1.372% and 1.373%: above the quoted figure by 37% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. At zero thickness the formula reads low by up to this much at w/b = 0.2986 (below -1% for 0.2349 < w/b < 0.3658; proven within 1% for w/b >= 0.38) and reads high by up to 1.362% at w/b = 0.0930 (above +1% for 0.0699 < w/b < 0.1256; computed by the independent checker, inside the proven ceiling). This is with 0.441 as rounded by Steer; the unrounded 2 ln 2/pi = 0.441271 gives 1.408% (computed). The independent checker classed this 'too optimistic' (1.37% is not a rounding matter in size); by the one rule a ceiling that agrees with the one quoted digit is 'holds only to rounding', and the size of the excess is stated here"
+  }
+ ],
+ "verdict": "too optimistic: quoted 1%; proven between 1.372% and 1.373%: above the quoted figure by 37% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. At zero thickness the formula reads low by up to this much at w/b = 0.2986 (below -1% for 0.2349 < w/b < 0.3658; proven within 1% for w/b >= 0.38) and reads high by up to 1.362% at w/b = 0.0930 (above +1% for 0.0699 < w/b < 0.1256; computed by the independent checker, inside the proven ceiling). This is with 0.441 as rounded by Steer; the unrounded 2 ln 2/pi = 0.441271 gives 1.408% (computed). The independent checker classed this 'too optimistic' (1.37% is not a rounding matter in size); by the one rule a ceiling that agrees with the one quoted digit is 'holds only to rounding', and the size of the excess is stated here",
+ "original_wording": "NOT FOUND in a primary paper: the 1% statement is Steer's (it accompanies the thin-strip formulas, which reduce to the tested form at t = 0); Wikipedia's formula and its 1% sentence are cited to Steer, so this is one source chain, not two. Steer cites Bahl and Garg, 'A designer's guide to stripline circuits', Microwaves, 1978, pp. 90-96, and Cohn 1955 for the formulas; those were not opened. No original author is said to be wrong",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "stripline-impedance-cohn",
+  "title": "Characteristic impedance of a zero-thickness centred stripline (Cohn)",
+  "page": "https://stoodfast.com/formulas/stripline-impedance-cohn.html",
+  "json": "https://stoodfast.com/formulas/stripline-impedance-cohn.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "w/b > 0.05 (with t/b < 0.025; tested at t = 0, where an exact reference exists)",
+  "proven_range": "w/b in [0.05, 0.35] and [0.35, 6] by the box prover; w/b >= 6 by the wide-strip lemma",
+  "proven_upper_bound": 0.01373,
+  "proven_upper_bound_pct": "1.373%",
+  "witness_lower_bound": 0.013720618888356979,
+  "witness_lower_bound_pct": "1.372%",
+  "witness_point": {
+   "w": 0.2986333169937135
+  },
+  "lemmas": [
+   {
+    "range": "w/b >= 6",
+    "bound": 4.2105954235913435e-05,
+    "statement": "for w/b >= X: 1/exact = K'/K lies in [w/b + 2 ln 2/pi + lam - 8q/pi, w/b + 2 ln 2/pi + lam], lam = (2/pi) ln(1 + exp(-pi w/b)), from k = 4 sqrt(q) prod((1 + q^2n)/(1 + q^(2n-1)))^4 (rf_strip_wide_lemma); the formula's 0.441 stands for 2 ln 2/pi = 0.44127"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.01373,
+    "largest_enclosed_error": 0.01372829013523043,
+    "boxes": 73,
+    "error_at_least": 0.013720618888356979,
+    "witness": {
+     "w": 0.2986333169937135
+    },
+    "box": {
+     "w": [
+      0.05,
+      0.35
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.01373,
+      "proven": true
+     }
+    ],
+    "label": "w/b in [0.05, 0.35]",
+    "wall_seconds": 0.2
+   },
+   {
+    "proven": true,
+    "bound": 0.01136,
+    "largest_enclosed_error": 0.011355428605135902,
+    "boxes": 90,
+    "error_at_least": 0.01135249371338231,
+    "witness": {
+     "w": 0.35
+    },
+    "box": {
+     "w": [
+      0.35,
+      6
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.01136,
+      "proven": true
+     }
+    ],
+    "label": "w/b in [0.35, 6]",
+    "wall_seconds": 0.2
+   },
+   {
+    "proven": true,
+    "bound": 0.01,
+    "largest_enclosed_error": 0.009619758814937618,
+    "boxes": 88,
+    "error_at_least": 0.00854083397773555,
+    "witness": {
+     "w": 0.38548828125
+    },
+    "box": {
+     "w": [
+      0.38,
+      6
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "label": "within 1% on w/b in [0.38, 6]"
+   }
+  ],
+  "batch": "4",
+  "library_formula": "stripline-impedance-cohn",
+  "area": "rf",
+  "title": "Closed-form characteristic impedance of stripline, zero strip thickness (the w_e/b + 0.441 formula)",
+  "plain": "The formula printed in microwave textbooks and circuit-board impedance calculators for a strip centred between two ground planes.",
+  "prior_error_analysis": "none found for the zero-thickness form against Cohn's exact result",
+  "error_kind": "relative",
+  "box_bound": 0.01373,
+  "lemma_bounds": [
+   4.2105954235913435e-05
+  ],
+  "claim_text": "better than 1% for w/(b - t) > 0.05, t/b < 0.025 (Steer; Wikipedia)",
+  "range_text": "w/b >= 0.05, t = 0",
+  "spoiled_test": "test_rf_strip_spoiled",
+  "not_covered": "finite strip thickness (0 < t/b < 0.025): no closed-form exact reference; not covered here",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "the accuracy of these formulas is better than 1% for W/(b - t) > 0.05 and t/b < 0.025 (Steer, Microwave and RF Design II, section 3.7; tested at zero thickness, which is inside that range and where an exact reference exists)",
+    "quoted": "1%",
+    "origin": "later source",
+    "detail": "At zero thickness the formula reads low by up to this much at w/b = 0.2986 (below -1% for 0.2349 < w/b < 0.3658; proven within 1% for w/b >= 0.38) and reads high by up to 1.362% at w/b = 0.0930 (above +1% for 0.0699 < w/b < 0.1256; computed by the independent checker, inside the proven ceiling). This is with 0.441 as rounded by Steer; the unrounded 2 ln 2/pi = 0.441271 gives 1.408% (computed). The independent checker classed this 'too optimistic' (1.37% is not a rounding matter in size); by the one rule a ceiling that agrees with the one quoted digit is 'holds only to rounding', and the size of the excess is stated here",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.01,
+    "unit": 0.01,
+    "W": 0.013720618888356979,
+    "B": 0.01373,
+    "label": "claim too optimistic"
+   }
+  ],
+  "category": "too optimistic",
+  "label_before": "too optimistic"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

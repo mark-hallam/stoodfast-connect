@@ -1,0 +1,171 @@
+{
+ "id": "as-26-2-17-normal-cdf",
+ "kind": "proven error bound",
+ "name": "Normal distribution function, 5-term formula in t = 1/(1 + p x) (Abramowitz and Stegun 26.2.17), the Zelen-Severo formula",
+ "url": "https://stoodfast.com/claims/as-26-2-17-normal-cdf.json",
+ "page": "https://stoodfast.com/claims/as-26-2-17-normal-cdf.html",
+ "formula": "P(x) ~ 1 - Z(x) (a1 t + ... + a5 t^5), t = 1/(1 + p x), Z(x) = exp(-x^2/2)/sqrt(2 pi); p = 0.2316419; coefficients 0.319381530, -0.356563782, 1.781477937, -1.821255978, 1.330274429",
+ "exact_reference": "P(x) = 1 - Q(x), Q(x) = erfc(x/sqrt 2)/2 (Arb); the error of P is minus the error of the bracketed approximation of Q, which is what is enclosed",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 26.2.17, p. 932, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook gives it as 'based on' C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 7.456e-08,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 7.456e-8 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 <= x < oo",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Normal distribution function, 5-term formula in t = 1/(1 + p x) (Abramowitz and Stegun 26.2.17), the Zelen-Severo formula",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 <= x < oo",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 7.456e-08,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 7.456e-8 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x < oo",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 7.451675641596157e-08,
+   "error_at_least_text": "7.4516e-8",
+   "worst_point": {
+    "x": 0.7173473012447356
+   },
+   "claim_quoted": "|eps| < 7.5e-8 (A&S 26.2.17)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "P(x) = 1 - Z(x)(a1 t + ... + a5 t^5) + eps(x), t = 1/(1 + p x), |eps(x)| < 7.5 x 10^-8  [0 <= x < oo]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 26.2.17, p. 932 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_932.htm",
+   "claimed_error": 7.5e-08,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| < 7.5e-8 (handbook 26.2.17)",
+   "verdict": "claim holds",
+   "why": "quoted 7.5e-08; proven between 7.4516e-8 and 7.456e-8: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 7.4516e-08 and 7.456e-08, that is 99.5% of the printed figure at most"
+  }
+ ],
+ "verdict": "holds: quoted 7.5e-08; proven between 7.4516e-8 and 7.456e-8: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 7.4516e-08 and 7.456e-08, that is 99.5% of the printed figure at most",
+ "original_wording": "FOUND: read on the scanned page 932 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_932.htm); in plain-text transcription: \"P(x) = 1 - Z(x)(a1 t + ... + a5 t^5) + eps(x), t = 1/(1 + p x), |eps(x)| < 7.5 x 10^-8  [0 <= x < oo]\". The handbook's own source (Hastings 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "normal-tail-probability",
+  "title": "Gaussian tail probability (Q function)",
+  "page": "https://stoodfast.com/formulas/normal-tail-probability.html",
+  "json": "https://stoodfast.com/formulas/normal-tail-probability.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "0 <= x < infinity",
+  "proven_range": "0 <= x <= 8 by the box prover; x >= 8 by the tail lemma: the whole printed range",
+  "proven_upper_bound": 7.456e-08,
+  "proven_upper_bound_text": "7.456e-8",
+  "witness_lower_bound": 7.451675641596157e-08,
+  "witness_lower_bound_text": "7.4516e-8",
+  "witness_point": {
+   "x": 0.7173473012447356
+  },
+  "lemmas": [
+   {
+    "range": "x >= 8",
+    "bound": 1.9708794298799763e-15,
+    "statement": "for x >= 8: |Z(x)(a1 t + ...) - Q(x)| <= Q(8) + Z(8) sum |a_k| tmax^k, tmax = 1/(1 + 8p) (as_q_t_tail)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 7.456e-08,
+    "largest_enclosed_error": 7.455995317540607e-08,
+    "boxes": 13497,
+    "error_at_least": 7.451675641596157e-08,
+    "witness": {
+     "x": 0.7173473012447356
+    },
+    "box": {
+     "x": [
+      0,
+      8
+     ]
+    },
+    "log_scale": [],
+    "seconds": 1.5,
+    "attempts": [
+     {
+      "bound": 7.456e-08,
+      "proven": true
+     }
+    ],
+    "label": "26.2.17 on [0, 8]",
+    "wall_seconds": 1.6
+   }
+  ],
+  "batch": "4",
+  "library_formula": "normal-tail-probability",
+  "area": "hastings",
+  "title": "Normal distribution function, 5-term formula in t = 1/(1 + p x) (Abramowitz and Stegun 26.2.17), the Zelen-Severo formula",
+  "plain": "A quick formula for the area under the normal (bell) curve up to x, used in statistics, finance and engineering code and in pocket calculators; the handbook prints its largest error.",
+  "prior_error_analysis": "Wikipedia, 'Normal distribution', numerical approximations (https://en.wikipedia.org/wiki/Normal_distribution) repeats this formula (as Zelen and Severo 1964) with the same coefficients (cross-checked here) and the same figure, 'absolute error |eps(x)| < 7.5 x 10^-8', without a derivation. No published error analysis of the figure was found; ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 7.456e-08,
+  "lemma_bounds": [
+   1.9708794298799763e-15
+  ],
+  "claim_text": "|eps| < 7.5e-8 (A&S 26.2.17)",
+  "range_text": "0 <= x < oo",
+  "spoiled_test": "test_as_normal_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps).",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "|eps| < 7.5e-8 (handbook 26.2.17)",
+    "q": 7.5e-08,
+    "unit": 1e-09,
+    "W": 7.451675641596157e-08,
+    "B": 7.456e-08,
+    "measured": false,
+    "detail": "The largest |eps| over the whole range lies between 7.4516e-08 and 7.456e-08, that is 99.5% of the printed figure at most",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

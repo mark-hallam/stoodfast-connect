@@ -34,6 +34,9 @@ How it was made to fit:
 - **No index is built in the Worker and no large file is read.** Search uses the site's own small index files
   (names, words, symbols, fields, title lists: each under 15 kB or split into parts under 15 kB). The catalogue
   (940 kB), the graph and `published-claims.json` are never fetched on this path; a test asserts it.
+- **Audits are found through the site's small files too.** The claims index is split into parts under 15 kB and
+  `claims/words.json` finds an audit by the words of its name; only the parts whose range can hold a word or an
+  audit id are read.
 - **Nothing is parsed or hashed unless it is used.** A search result shows a title, what the formula computes and
   its accuracy status; those few lines are cut out of the record and parsed on their own, not the whole record.
   A file's SHA-256 is computed only when the file is cited.
@@ -50,41 +53,62 @@ not yet optimised and every cache empty, as in a new isolate. The local Workers 
 elapsed time only, not processor time, so these are Node figures for the same code; Cloudflare's processors may be
 slower, so read them with a margin.
 
-| Request | Upstream fetches (cold) | Cold: median / highest of 7 runs (ms) | Warm (ms) |
+| Request | Upstream fetches (cold) | Cold: median / highest of 14 runs (ms) | Warm (ms) |
 | --- | --- | --- | --- |
-| MCP initialize | 0 | 1.3 / 1.5 | 0.09 |
-| MCP tools/list | 0 | 1.4 / 3.1 | 0.15 |
-| search: two words, 10 results | 17 | 6.2 / 8.1 | 0.67 |
-| search: four words, 15 results (the most returned) | 25 | 7.0 / 10.4 | 0.90 |
-| search: by symbol | 4 | 4.0 / 4.8 | 0.20 |
-| search: field + status | 17 | 6.3 / 7.4 | 0.48 |
-| search: status only (reads the title lists) | 39 | 8.2 / 8.4 | 0.57 |
-| search: words + status | 19 | 6.1 / 6.9 | 0.63 |
-| get_formula, summary | 1 | 3.6 / 3.9 | 0.48 |
-| get_formula, full, the largest record (63 kB) | 1 | 4.5 / 5.1 | 1.41 |
-| get_accuracy, with linked audits | 1 | 3.1 / 3.7 | 0.24 |
-| get_claims, list | 1 | 2.9 / 4.1 | 0.46 |
-| get_claims, one audit | 2 | 3.5 / 3.8 | 0.24 |
-| cite_formula | 1 | 3.5 / 4.1 | 0.23 |
-| related_formulas | 1 | 3.1 / 3.7 | 0.26 |
-| evaluate: closed form | 1 | 7.1 / 8.4 | 0.66 |
-| evaluate: root finding | 1 | 5.9 / 8.1 | 0.37 |
-| evaluate: an integral over the step budget (refused with a message) | 1 | 7.1 / 7.4 | 1.24 |
-| GET /v1/search_formulas | 7 | 4.5 / 4.6 | 0.14 |
-| GET /.well-known/mcp.json | 0 | 0.8 / 1.1 | 0.09 |
+| MCP initialize | 0 | 2.3 / 3.4 | 0.08 |
+| MCP tools/list | 0 | 2.7 / 3.2 | 0.08 |
+| search: two words | 8 | 7.7 / 10.0 | 0.44 |
+| search: four words, up to 15 results (the most returned) | 14 | 7.8 / 9.3 | 0.64 |
+| search: by symbol | 4 | 5.7 / 8.3 | 0.14 |
+| search: field + status | 17 | 8.1 / 10.4 | 0.45 |
+| search: status only (reads the title lists) | 39 | 9.8 / 12.1 | 0.54 |
+| search: words + status | 19 | 9.7 / 11.0 | 0.72 |
+| get_formula, summary | 1 | 6.3 / 7.0 | 0.65 |
+| get_formula, full | 1 | 7.1 / 8.0 | 0.88 |
+| get_accuracy, with linked audits | 1 | 6.0 / 7.2 | 0.59 |
+| get_claims, list (all 142 audits: the index and its five parts) | 6 | 7.3 / 9.2 | 0.95 |
+| get_claims, one audit | 1 | 4.8 / 5.8 | 0.39 |
+| get_claims, one audit with an absolute error | 1 | 5.2 / 6.9 | 0.21 |
+| get_claims, search: one handbook word (30 audits found) | 4 | 7.2 / 8.4 | 0.48 |
+| get_claims, search: three words ("abramowitz stegun 26.2.16") | 5 | 6.2 / 9.2 | 0.27 |
+| get_claims, search: six words spread over every part (the most fetches) | 9 | 7.8 / 11.5 | 0.41 |
+| get_claims, search: nothing found | 3 | 6.0 / 8.0 | 0.22 |
+| get_claims, a formula with 8 audits | 5 | 7.7 / 8.0 | 0.45 |
+| get_claims, a formula with 8 audits, detail=full (164 kB answer) | 13 | 9.3 / 11.0 | 1.89 |
+| GET /v1/get_claims?query=abramowitz | 4 | 5.7 / 8.1 | 0.27 |
+| search: not in the library (four words, empty result) | 7 | 7.7 / 8.6 | 0.18 |
+| search: one word misspelt (empty result, near matches) | 14 | 7.6 / 11.0 | 0.49 |
+| search: eight words (the most looked up) | 20 | 8.6 / 11.0 | 0.63 |
+| cite_formula | 1 | 6.1 / 8.0 | 0.19 |
+| related_formulas | 1 | 5.5 / 5.9 | 0.21 |
+| evaluate: closed form | 1 | 9.0 / 10.4 | 0.69 |
+| evaluate: root finding | 1 | 8.8 / 11.0 | 0.43 |
+| evaluate: an integral over the step budget (refused with a message) | 1 | 9.4 / 10.4 | 1.32 |
+| evaluate: a heavier integral (refused with a message) | 1 | 8.7 / 12.1 | 1.29 |
+| GET /v1/search_formulas | 7 | 7.5 / 9.1 | 0.12 |
+| GET /.well-known/mcp.json | 0 | 2.3 / 2.6 | 0.08 |
 
 What this says, plainly:
 
-- **Warm requests use 0.1 to 1.4 ms: far inside the 10 ms limit**, with room for a processor several times slower.
-- **The first request a new isolate serves costs 1 to 8 ms here** (10.4 ms at the highest, for a 15-result search),
-  because its code runs unoptimised and its caches are empty. On a slower processor the heavier first requests (a
-  search, a calculation) can pass 10 ms. Cloudflare allows an isolate to run over now and then; if it does cut one
-  off, the caller gets Cloudflare's error 1102 and a retry reaches a warm isolate. This cannot be removed entirely
-  on the free plan: it is the cost of code running for the first time.
+- **Warm requests use 0.1 to 1.9 ms: far inside the 10 ms limit**, with room for a processor several times slower.
+- **Finding an audit by the words of its name costs 3 to 9 small fetches** (the word index, the parts of it that can
+  hold the words, the claims index and the parts that can hold the audits found) and 0.2 to 0.5 ms warm. Listing all
+  142 audits reads the index and its five parts: 6 fetches. No request reads `published-claims.json` (870 kB).
+- **No request makes more than 39 outgoing requests** (a search by status alone, which reads the title lists); a
+  search by words makes at most 20, with eight words. The limit is 50.
+- **The first request a new isolate serves costs 2 to 10 ms here** (12 ms at the highest), because its code runs
+  unoptimised and its caches are empty. These figures were taken on 15 December 2026 while the laptop was doing
+  other work (load average about 4): the released 0.1.0 code, measured the same day, gives 2.2 to 2.9 ms for
+  `MCP initialize`, against 1.3 ms when the same code was measured on a quiet machine, so read the cold column as
+  about 1.8 times what a quiet machine gives. On a slower processor the heavier first requests (a search, a
+  calculation, eight audits in full) can pass 10 ms. Cloudflare allows an isolate to run over now and then; if it
+  does cut one off, the caller gets Cloudflare's error 1102 and a retry reaches a warm isolate. This cannot be
+  removed entirely on the free plan: it is the cost of code running for the first time.
 - **What is given up on the free plan:** a calculation that needs more than 5,000 steps is refused with a clear
   message (1,034 of the library's 1,377 pure forms are computed within that budget; the Python package computes
-  the rest). A search returns at most 15 results per request (8 with a status filter), with `offset` for more. A
-  status filter combined with words is applied to the 12 best matches and says so.
+  the rest). A search returns at most 15 results per request (8 with a status filter, or with more than six words),
+  with `offset` for more; it looks up the first eight words of a query and names any it did not look up. A status
+  filter combined with words is applied to the 12 best matches and says so.
 
 To repeat the measurement:
 

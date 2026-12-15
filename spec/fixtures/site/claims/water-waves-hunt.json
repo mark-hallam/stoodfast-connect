@@ -1,7 +1,7 @@
 {
  "id": "water-waves-hunt",
  "kind": "proven error bound",
- "name": "(kh)^2 = y^2 + y/(1 + sum_(n=1..6) d_n y^n), y = k0h, d = 0.6666666667, 0.3555555556, 0.1…",
+ "name": "Hunt wavelength formulas (fitted fifth-order form and six-coefficient form)",
  "url": "https://stoodfast.com/claims/water-waves-hunt.json",
  "page": "https://stoodfast.com/claims/water-waves-hunt.html",
  "formula": "(kh)^2 = y^2 + y/(1 + sum_(n=1..6) d_n y^n), y = k0h, d = 0.6666666667, 0.3555555556, 0.1608465608, 0.0632098765, 0.0217540484, 0.0065407983; and the fitted '5th order' form (kh)^2 = y (y + 1/(1 + 0.6522 y + 0.4622 y^2 + 0.0864 y^4 + 0.0675 y^5))",
@@ -9,35 +9,39 @@
  "citation": "J. N. Hunt, 'Direct solution of wave dispersion equation', J. Waterway Port Coastal Ocean Div. ASCE 105(WW4), 457-459 (1979)",
  "accuracy": {
   "status": "proven",
-  "value": 0.001856,
+  "value": 0.0007848,
   "unit": "relative fraction",
-  "percent_text": "<= 0.1856%",
-  "range": "as for Fenton-McKee",
+  "percent_text": "<= 0.07848%",
+  "error_kind": "relative",
+  "range": "all depths (fitted fifth-order form, the one a figure is quoted for)",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
  },
  "results": [
   {
-   "name": "(kh)^2 = y^2 + y/(1 + sum_(n=1..6) d_n y^n), y = k0h, d = 0.6666666667, 0.3555555556, 0.1…",
-   "range": "as for Fenton-McKee",
+   "name": "Hunt wavelength formulas (fitted fifth-order form and six-coefficient form)",
+   "field": "Coastal engineering",
+   "range": "all depths (fitted fifth-order form, the one a figure is quoted for)",
    "proven_worst_error": {
     "status": "proven",
-    "value": 0.001856,
+    "value": 0.0007848,
     "unit": "relative fraction",
-    "percent_text": "<= 0.1856%",
-    "range": "as for Fenton-McKee",
+    "percent_text": "<= 0.07848%",
+    "error_kind": "relative",
+    "range": "all depths (fitted fifth-order form, the one a figure is quoted for)",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
    },
-   "error_at_least": 0.0018549084411837206,
+   "error_at_least": 0.0007843945753221488,
+   "error_at_least_text": "0.07843%",
    "worst_point": {
-    "k0h": 2.4821807635758435,
-    "h/L0": 0.3950513381707107
+    "k0h": 1.8098641384750969,
+    "h/L0": 0.28804882396306625
    },
-   "claim_quoted": "The maximum errors in the Hunt1 and Hunt2 formulae are around 0.1 % and 0.01% respectively.",
-   "verdict": "original wording not found"
+   "claim_quoted": "around 0.1% for the fitted fifth-order form (Yamaguchi and Nonaka, measured); 'remarkably accurate' for the six-coefficient form (Fenton and McKee; no figure)",
+   "verdict": "holds"
   }
  ],
  "claims_quoted": [
@@ -53,22 +57,23 @@
  ],
  "verdicts": [
   {
-   "claim": "remarkably accurate over all wave lengths (Fenton and McKee), six coefficients",
-   "verdict": "no error claimed: proven errors supplied",
-   "why": "on L between 0.1855% and 0.1856% (at k0h = 2.482); on k between 0.1858% and 0.186%"
+   "claim": "maximum error around 0.1% (Yamaguchi and Nonaka 2007, a measured figure), for the fitted fifth-order form, on the wavelength [later source]",
+   "verdict": "claim holds",
+   "why": "quoted 0.1%; proven between 0.078439% and 0.07848%: the ceiling is at or below the quoted figure. On the wavenumber k: 0.078377% to 0.07842%"
   },
   {
-   "claim": "around 0.1% (Yamaguchi and Nonaka), fitted 5th-order form",
-   "verdict": "claim holds",
-   "why": "on L between 0.07844% and 0.07848%"
+   "claim": "'a remarkably accurate approximation ... over all wave lengths' (Fenton and McKee 1990, about the six-coefficient form; no figure) [later source]",
+   "verdict": "proven error supplied",
+   "why": "On the wavelength between 0.18549% and 0.1856%; on the wavenumber k between 0.18583% and 0.186%"
   }
  ],
- "verdict": "original wording not found",
+ "verdict": "holds: quoted 0.1%; proven between 0.078439% and 0.07848%: the ceiling is at or below the quoted figure. On the wavenumber k: 0.078377% to 0.07842%",
  "original_wording": "NOT FOUND: Hunt 1979 (ASCE) could not be read; coefficients taken from the two reprints named. The 9th-order form is not tested: its reprinted 5-decimal coefficients (0.35550 for 16/45 = 0.35556) look mistyped.",
  "proof": {
-  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "water-wave-dispersion",
@@ -85,7 +90,7 @@
     "on_wavelength_L": {
      "proven_upper_bound": 0.001856,
      "proven_upper_bound_pct": "0.1856%",
-     "witness_lower_bound": 0.0018549084411837206,
+     "witness_lower_bound": 0.0018549084411837204,
      "witness_lower_bound_pct": "0.1854%",
      "witness_point": {
       "k0h": 2.4821807635758435,
@@ -144,7 +149,7 @@
     "on_wavenumber_k": {
      "proven_upper_bound": 0.0007842,
      "proven_upper_bound_pct": "0.07842%",
-     "witness_lower_bound": 0.0007837797827123421,
+     "witness_lower_bound": 0.000783779782712342,
      "witness_lower_bound_pct": "0.07837%",
      "witness_point": {
       "k0h": 1.8098641384750969,
@@ -170,13 +175,13 @@
     }
    }
   },
-  "proven_upper_bound": 0.001856,
-  "proven_upper_bound_pct": "0.1856%",
-  "witness_lower_bound": 0.0018549084411837206,
-  "witness_lower_bound_pct": "0.1854%",
+  "proven_upper_bound": 0.0007848,
+  "proven_upper_bound_pct": "0.07848%",
+  "witness_lower_bound": 0.0007843945753221488,
+  "witness_lower_bound_pct": "0.07843%",
   "witness_point": {
-   "k0h": 2.4821807635758435,
-   "h/L0": 0.3950513381707107
+   "k0h": 1.8098641384750969,
+   "h/L0": 0.28804882396306625
   },
   "box_bound": 0.001856,
   "lemma_bounds": [
@@ -199,7 +204,7 @@
     "bound": 0.001856,
     "largest_enclosed_error": 0.0018558724576882243,
     "boxes": 1356,
-    "error_at_least": 0.0018549084411837206,
+    "error_at_least": 0.0018549084411837204,
     "witness": {
      "y": 2.4821807635758435
     },
@@ -283,7 +288,7 @@
     "bound": 0.0007842,
     "largest_enclosed_error": 0.0007841665175253729,
     "boxes": 1401,
-    "error_at_least": 0.0007837797827123421,
+    "error_at_least": 0.000783779782712342,
     "witness": {
      "y": 1.8098641384750969
     },
@@ -307,10 +312,47 @@
     "wall_seconds": 0.2
    }
   ],
-  "batch": "2b"
+  "batch": "2b",
+  "title": "Hunt wavelength formulas (fitted fifth-order form and six-coefficient form)",
+  "area": "coastal",
+  "range_text": "all depths (fitted fifth-order form, the one a figure is quoted for)",
+  "claim_text": "around 0.1% for the fitted fifth-order form (Yamaguchi and Nonaka, measured); 'remarkably accurate' for the six-coefficient form (Fenton and McKee; no figure)",
+  "error_kind": "relative",
+  "library_formula": "water-wave-dispersion",
+  "headline_result": "results/fitted 5th order (Yamaguchi-Nonaka reprint)/on_wavelength_L",
+  "judged": [
+   {
+    "claim": "maximum error around 0.1% (Yamaguchi and Nonaka 2007, a measured figure), for the fitted fifth-order form, on the wavelength",
+    "quoted": "0.1%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "measured": true,
+    "detail": "On the wavenumber k: 0.078377% to 0.07842%",
+    "q": 0.001,
+    "unit": 0.001,
+    "W": 0.0007843945753221488,
+    "B": 0.0007848,
+    "label": "claim holds"
+   },
+   {
+    "claim": "'a remarkably accurate approximation ... over all wave lengths' (Fenton and McKee 1990, about the six-coefficient form; no figure)",
+    "quoted": null,
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "On the wavelength between 0.18549% and 0.1856%; on the wavenumber k between 0.18583% and 0.186%",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "holds"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "2b"
 }

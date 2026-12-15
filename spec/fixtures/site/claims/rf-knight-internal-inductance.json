@@ -1,0 +1,258 @@
+{
+ "id": "rf-knight-internal-inductance",
+ "kind": "proven error bound",
+ "name": "Knight's formula for the internal inductance of a round wire at any frequency (ACA3.74ML, Knight 2010, as corrected in the 2016 printing)",
+ "url": "https://stoodfast.com/claims/rf-knight-internal-inductance.json",
+ "page": "https://stoodfast.com/claims/rf-knight-internal-inductance.html",
+ "formula": "L_i = (mu/(2 pi)) (delta/d) [1 - exp(-(d/(4 delta))^3.74)]^(1/3.74) / (1 + y), y = 0.02369/(1 + 0.2824 (z^1.4754 - z^-2.793)^2)^0.8955, z = (0.27445/sqrt 2)(d/delta)",
+ "exact_reference": "L_i/L_i(dc) = (8/x^2) Im[(w/2) I0(w)/I1(w)], w = (1 + i) a/delta, x = sqrt(2) a/delta (internal impedance of an isolated solid round wire; L_i(dc) = mu/(8 pi)); Bessel functions of complex argument in Arb, wide balls through the Riccati equation of the ratio",
+ "citation": "D. W. Knight, 'Practical continuous functions for the internal impedance of solid cylindrical conductors', v2.08.1, 27 April 2016, DOI 10.13140/RG.2.1.3865.1284, sect. 21, formula Li-ACA3.74ML, where the formula is typeset with (1 + y); also summarised in D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), section 6",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0003404,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.03404%",
+  "error_kind": "relative",
+  "range": "all frequencies",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Knight's formula for the internal inductance of a round wire at any frequency (ACA3.74ML, Knight 2010, as corrected in the 2016 printing)",
+   "field": "Coils, elliptic-integral ratio, stripline, skin effect, loop inductance",
+   "range": "all frequencies",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0003404,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.03404%",
+    "error_kind": "relative",
+    "range": "all frequencies",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.00034022590086231903,
+   "error_at_least_text": "0.034022%",
+   "worst_point": {
+    "x": 3.7723240151705095
+   },
+   "claim_quoted": "within +/-0.034% (Knight)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "A suitable formula for solenoid modelling is the ACA3.74ML approximation, which is accurate to within +/-0.034%.",
+   "source": "D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), g3ynh.info, section 6, eq. (6.1) and (6.4) (read)",
+   "url": "https://web.archive.org/web/20131026093552/https://web.archive.org/web/20131026093552/http://www.g3ynh.info/zdocs/magnetics/Solenoids.pdf",
+   "claimed_error": 0.00034,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "accurate to within +/-0.034%",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.034%; proven between 0.034022% and 0.03404%: above the quoted figure by 0.066% of it at least, and equal to it at the digits quoted. Proven between 0.034022% and 0.03404% at x = 3.772 (a/delta = 2.667), for the form with 1/(1 + y)"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 0.034%; proven between 0.034022% and 0.03404%: above the quoted figure by 0.066% of it at least, and equal to it at the digits quoted. Proven between 0.034022% and 0.03404% at x = 3.772 (a/delta = 2.667), for the form with 1/(1 + y)",
+ "original_wording": "FOUND: the figure is in the article itself (both versions) and in the author's Solenoids v0.19 summary. The 2010 printing (v2.04) and the summary in Solenoids v0.19 (2013) typeset the correction as a division by (1 - y); the author's macro in the same documents, and the typeset formula of the 2016 version, use (1 + y). With (1 - y) the formula would be 4.88% off (see 'as_printed_reading' in this entry); (1 + y) reproduces the quoted accuracy and is the form tested",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "all frequencies (all d/delta)",
+  "proven_range": "x = sqrt(2) a/delta in [0.05, 100] by the box prover (log scale); 0 < x <= 0.05 by the small-argument lemma; x >= 100 by the large-argument lemma: all frequencies",
+  "proven_upper_bound": 0.0003404,
+  "proven_upper_bound_pct": "0.03404%",
+  "witness_lower_bound": 0.00034022590086231903,
+  "witness_lower_bound_pct": "0.034022%",
+  "witness_point": {
+   "x": 3.7723240151705095
+  },
+  "lemmas": [
+   {
+    "range": "0 < x <= 0.05",
+    "bound": 2.0550645696282288e-07,
+    "statement": "for x <= 0.05 the exact ratio is enclosed by the alternating Kelvin series and the formula by (1 - t/2)^(1/n) <= ((1 - e^-t)/t)^(1/n) <= 1 and 0 < y <= y(z0) (rf_aca_small_lemma)"
+   },
+   {
+    "range": "x >= 100",
+    "bound": 0.00012899283319711685,
+    "statement": "for x >= 100: I0/I1 by the Hankel expansion with the error bounds of DLMF 10.40(iii) (rf_skin_large), giving Theta = (2 sqrt 2/x)(1 + 2 sqrt 2 Im D/x); the formula's factors are monotone there (rf_aca_large_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0003404,
+    "largest_enclosed_error": 0.0003403984911318605,
+    "boxes": 4848,
+    "error_at_least": 0.00034022590086231903,
+    "witness": {
+     "x": 3.7723240151705095
+    },
+    "box": {
+     "x": [
+      0.05,
+      100
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 1.4,
+    "attempts": [
+     {
+      "bound": 0.0003404,
+      "proven": true
+     }
+    ],
+    "label": "sign +1: x in [0.05, 100]",
+    "wall_seconds": 1.4
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "rf",
+  "title": "Knight's formula for the internal inductance of a round wire at any frequency (ACA3.74ML, Knight 2010, as corrected in the 2016 printing)",
+  "plain": "A closed formula for how the inductance stored inside a wire falls as the skin effect sets in; used in coil and transmission-line models in place of Bessel functions.",
+  "prior_error_analysis": "the author's own figure +/-0.034% (spreadsheet comparison with the Bessel-function solution); this result is a proof of a known figure",
+  "error_kind": "relative",
+  "box_bound": 0.0003404,
+  "lemma_bounds": [
+   2.0550645696282288e-07,
+   0.00012899283319711685
+  ],
+  "claim_text": "within +/-0.034% (Knight)",
+  "range_text": "all frequencies",
+  "spoiled_test": "test_rf_aca_spoiled",
+  "as_printed_reading": {
+   "id": "rf-knight-internal-inductance-as-printed",
+   "area": "rf",
+   "title": "Knight's internal-inductance formula exactly as printed in 'Solenoid inductance calculation' (eq. 6.1, division by 1 - y)",
+   "plain": "The same formula, read literally from the 2013 solenoid document: the sign in front of the small correction y matters.",
+   "formula": "L_i = (mu/(2 pi)) (delta/d) [1 - exp(-(d/(4 delta))^3.74)]^(1/3.74) / (1 - y), y = 0.02369/(1 + 0.2824 (z^1.4754 - z^-2.793)^2)^0.8955, z = (0.27445/sqrt 2)(d/delta)",
+   "exact": "L_i/L_i(dc) = (8/x^2) Im[(w/2) I0(w)/I1(w)], w = (1 + i) a/delta, x = sqrt(2) a/delta (internal impedance of an isolated solid round wire; L_i(dc) = mu/(8 pi)); Bessel functions of complex argument in Arb, wide balls through the Riccati equation of the ratio",
+   "citation": "D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), g3ynh.info, section 6, eq. (6.1) and (6.4)",
+   "claims": [
+    {
+     "wording": "A suitable formula for solenoid modelling is the ACA3.74ML approximation, which is accurate to within +/-0.034%.",
+     "source": "D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), g3ynh.info, section 6, eq. (6.1) and (6.4) (read)",
+     "url": "https://web.archive.org/web/20131026093552/https://web.archive.org/web/20131026093552/http://www.g3ynh.info/zdocs/magnetics/Solenoids.pdf",
+     "claimed_error": 0.00034,
+     "kind": "relative"
+    }
+   ],
+   "original_wording": "FOUND: Knight 2013, eq. (6.1), read from the rendered page: the fraction's denominator is 'd (1 - y)'",
+   "prior_error_analysis": "none found for the printed form",
+   "stated_range": "all frequencies (all d/delta)",
+   "proven_range": "x = sqrt(2) a/delta in [0.05, 100] by the box prover (log scale); 0 < x <= 0.05 by the small-argument lemma; x >= 100 by the large-argument lemma: all frequencies",
+   "error_kind": "relative",
+   "proven_upper_bound": 0.04888,
+   "witness_lower_bound": 0.04884693713504771,
+   "witness_point": {
+    "x": 3.6616188916196357
+   },
+   "box_bound": 0.04888,
+   "lemma_bounds": [
+    2.0547103551926682e-07,
+    0.00013842806220054626
+   ],
+   "proven_upper_bound_pct": "4.888%",
+   "witness_lower_bound_pct": "4.8846%",
+   "lemmas": [
+    {
+     "range": "0 < x <= 0.05",
+     "bound": 2.0547103551926682e-07,
+     "statement": "for x <= 0.05 the exact ratio is enclosed by the alternating Kelvin series and the formula by (1 - t/2)^(1/n) <= ((1 - e^-t)/t)^(1/n) <= 1 and 0 < y <= y(z0) (rf_aca_small_lemma)"
+    },
+    {
+     "range": "x >= 100",
+     "bound": 0.00013842806220054626,
+     "statement": "for x >= 100: I0/I1 by the Hankel expansion with the error bounds of DLMF 10.40(iii) (rf_skin_large), giving Theta = (2 sqrt 2/x)(1 + 2 sqrt 2 Im D/x); the formula's factors are monotone there (rf_aca_large_lemma)"
+    }
+   ],
+   "runs": [
+    {
+     "proven": true,
+     "bound": 0.04888,
+     "largest_enclosed_error": 0.0488784434701188,
+     "boxes": 607,
+     "error_at_least": 0.04884693713504771,
+     "witness": {
+      "x": 3.6616188916196357
+     },
+     "box": {
+      "x": [
+       0.05,
+       100
+      ]
+     },
+     "log_scale": [
+      "x"
+     ],
+     "seconds": 0.2,
+     "attempts": [
+      {
+       "bound": 0.04888,
+       "proven": true
+      }
+     ],
+     "label": "sign -1: x in [0.05, 100]",
+     "wall_seconds": 0.2
+    }
+   ],
+   "verdicts": [
+    {
+     "claim": "accurate to within +/-0.034%, for the formula as printed",
+     "verdict": "claim too optimistic",
+     "why": "as printed the error reaches 4.884% (ceiling 4.888%) at x = 3.662; with 1/(1 + y) in place of 1/(1 - y) the same formula is within 0.03404%, so the printed sign looks like a slip in the summary, not an error in the fit"
+    }
+   ],
+   "verdict": "as printed the formula is 4.884% off; the quoted 0.034% belongs to the form with 1/(1 + y)",
+   "claim_text": "within +/-0.034% (Knight), formula as printed with 1/(1 - y)",
+   "range_text": "all frequencies",
+   "spoiled_test": "test_rf_aca_spoiled",
+   "notes": "A reading of the printed formula in one mirrored copy of the document, not a statement that the author's fit is wrong: the author's primary 2010 article was not accessible for comparison, and the sign should be checked against the author's own copy before it is relied on. Kept as a note inside the main entry, not counted as an entry."
+  },
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "accurate to within +/-0.034%",
+    "q": 0.00034,
+    "unit": 1e-05,
+    "W": 0.00034022590086231903,
+    "B": 0.0003404,
+    "measured": false,
+    "detail": "Proven between 0.034022% and 0.03404% at x = 3.772 (a/delta = 2.667), for the form with 1/(1 + y)",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

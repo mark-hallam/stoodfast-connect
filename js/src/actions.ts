@@ -8,7 +8,7 @@ import { accuracyBrief, accuracyOf, normaliseStatus } from "./accuracy.ts";
 import { makeCitation } from "./cite.ts";
 import { build, constantValue, Deadline, NUMBER_RE, parse, readNumber } from "./evaluate.ts";
 import type { Parsed } from "./evaluate.ts";
-import { normalizeSiteIndex, SearchIndex, stem, symbolKey } from "./search.ts";
+import { claimWords, normalizeSiteIndex, SearchIndex, stem, symbolKey } from "./search.ts";
 import { recordCard, SiteShards, siteName } from "./shards.ts";
 import type { SearchDoc } from "./search.ts";
 import { checkId, CONSTANTS, findAction, ID_RE, invalid, NOTICE, notFound, refused, SPEC, StoodfastError, validateArgs } from "./spec.ts";
@@ -23,7 +23,16 @@ const SHARD_PAGE_MAX_WITH_STATUS = 8;
 /** With a status filter beside words, a symbol or a quantity: how many of the best matches have their own record read for its status. */
 const SHARD_EXAMINED_FOR_STATUS = 12;
 const SHARD_STOP = new Set("and are for from its that the this with".split(" "));
+const SHARD_MAX_WORDS = 8;      // words of one query that are looked up in the site's word index
+const NEAR_MATCHES = 5;
 const SUMMARY_FORMS = ["text", "latex", "python"];
+
+/** What an empty search says. A fact about the library, in plain words. */
+export function emptySearchNote(hadQuery: boolean, near: boolean): string {
+  if (!hadQuery) return "No formula in the Stoodfast library matches these filters.";
+  return "Not in the Stoodfast library: no formula matches every word of the query."
+    + (near ? " near_matches lists formulas that match some of the words; they are not results and may be unrelated." : "");
+}
 type Out = [Dict, Citation];
 
 export interface LibraryOptions extends StoreOptions {
@@ -179,7 +188,16 @@ export class Library {
   /**
    * Search through the site's small index files: a few fetches of at most 15 kB each, then the
    * records of the results shown. No large download and no index built here, so it fits a small
-   * processor-time budget. Scoring: each query word (three letters or more) adds
+   * processor-time budget.
+   *
+   * What counts as a result is the site's own lookup rule (formulas/keywords/index.json): "for several
+   * words, keep the ids that every word lists". Every word of the query of three letters or more that is
+   * not a function word must list the formula (the word itself, its singular, or joined to its neighbour:
+   * "black body" finds "blackbody"), or the whole query must be a name, the id or a symbol of the formula.
+   * Otherwise the result is empty. Formulas that match only some of the words are never results: when
+   * there is no result, those that match at least half the words are offered under near_matches.
+   *
+   * Scoring: each query word (three letters or more) adds
    * ln(1 + 2000/n) * (1 + 0.5 * (1 - position/n)) for a formula at `position` in the word's list
    * of n formulas (the site lists title matches first); the sum is scaled by coverage as in the
    * catalogue search; then +40 when the whole query is a name of the formula in the site's name
@@ -195,11 +213,13 @@ export class Library {
     //   with words, a symbol or a quantity: the records of the best matches themselves (the 12 best are examined).
     const statusFromTitles = !!a.status && !a.field && !query && !a.symbol && !a.quantity;
     const statusFromRecords = !!a.status && !a.field && !statusFromTitles;
-    const pageMax = a.status && !a.field ? SHARD_PAGE_MAX_WITH_STATUS : SHARD_PAGE_MAX;
+    const phrase = siteName(query);
+    const allWords = [...new Set(phrase.split(" ").filter((t) => t.length >= 3 && !SHARD_STOP.has(t)))];
+    const words = allWords.slice(0, SHARD_MAX_WORDS);
+    // a long query reads more index files, so it shows fewer results: one request stays under 50 fetches
+    const pageMax = (a.status && !a.field) || words.length > 6 ? SHARD_PAGE_MAX_WITH_STATUS : SHARD_PAGE_MAX;
     const limit = Math.min(a.limit ?? 10, pageMax);
     const offset: number = a.offset ?? 0;
-    const phrase = siteName(query);
-    const words = [...new Set(phrase.split(" ").filter((t) => t.length >= 3 && !SHARD_STOP.has(t)))].slice(0, 6);
     const scores = new Map<string, number>();
     const matched = new Map<string, Set<string>>();
     const coverage = new Map<string, number>();
@@ -272,7 +292,13 @@ export class Library {
     }
     const statusRows = titles ?? (a.status && a.field ? fieldRows : null);   // a field's own list carries each formula's status
     if (statusRows) restrict(statusRows.filter((r) => normaliseStatus(r.status) === a.status).map((r) => r.id));
-    const ranked = [...(candidates ?? [])].sort((x, y) => ((scores.get(y) ?? 0) - (scores.get(x) ?? 0)) || (x < y ? -1 : x > y ? 1 : 0));
+    const order = [...(candidates ?? [])].sort((x, y) => ((scores.get(y) ?? 0) - (scores.get(x) ?? 0)) || (x < y ? -1 : x > y ? 1 : 0));
+    // With a query, a result matches every word (coverage 1: by the word lists, or as a name, the id or a symbol).
+    const strict = raw.length > 0;
+    const ranked = strict ? order.filter((id) => (coverage.get(id) ?? 0) >= 1) : order;
+    const partial = strict ? order.filter((id) => (coverage.get(id) ?? 0) < 1 && (coverage.get(id) ?? 0) >= 0.5) : [];
+    const everMatched = new Set<string>();
+    for (const set of matched.values()) for (const w of set) everMatched.add(w);
 
     // Details of the results shown come from the records themselves, so the status is the record's own.
     // Only the few lines a result shows are parsed (recordCard); the whole record is parsed only if that fails.
@@ -319,15 +345,27 @@ export class Library {
     const filters: Dict = {};
     for (const k of ["field", "symbol", "quantity", "status"]) if (a[k]) filters[k] = a[k];
     const data: Dict = { query, filters, total, offset, count: results.length, results, index: "site index files" };
+    if (strict && !results.length && offset === 0) {
+      const unmatched = words.filter((w) => !everMatched.has(w));
+      if (unmatched.length) data.unmatched_words = unmatched;
+      const nearIds = partial.slice(0, NEAR_MATCHES);
+      const near = (await cards(nearIds)).map((card, k) => {
+        if (!card) return null;
+        const id = nearIds[k], have = matched.get(id) ?? new Set<string>();
+        return { id, title: card.record.title, computes: card.record.computes, coverage: round(coverage.get(id) ?? 0, 3),
+          matched_words: words.filter((w) => have.has(w)), missing_words: words.filter((w) => !have.has(w)),
+          json: `${this.store.citeBaseUrl}/formulas/${id}.json` };
+      }).filter((x) => x !== null);
+      if (near.length) data.near_matches = near;
+    }
+    if (allWords.length > words.length) data.words_not_checked = allWords.slice(words.length);
     if (statusFromRecords) {
       data.status_note = `the status filter was applied to the ${Math.min(ranked.length, SHARD_EXAMINED_FOR_STATUS)} best matches of ${ranked.length}; ` +
         "for every formula with a status, search by status alone, or by status and field";
     }
     if (a.field && fieldRows === null) data.note = `Stoodfast has no field '${String(a.field).slice(0, 60)}'.`;
-    else if (!results.length) data.note = "No match. The formula may not be in Stoodfast: say so and do not cite Stoodfast for it.";
-    else if (words.length && offset === 0 && results.every((h) => h.coverage < 1)) {
-      data.note = "No formula matches every word of the query (coverage < 1): these are partial matches. The formula asked for may not be in Stoodfast; check before citing.";
-    }
+    else if (!results.length) data.note = emptySearchNote(strict, !!data.near_matches);
+    if (data.words_not_checked) data.words_note = `only the first ${SHARD_MAX_WORDS} words of a query are checked; the others were not`;
     if ((a.limit ?? 10) > pageMax) data.limit_note = `at most ${pageMax} results are returned per request here; use offset for more`;
     return [data, this.citation(docForCitation)];
   }
@@ -357,9 +395,12 @@ export class Library {
     for (const k of ["field", "symbol", "quantity", "status"]) if (a[k]) filters[k] = a[k];
     const data: Dict = { query, filters, total: found.total, offset: a.offset ?? 0, count: results.length, results, library_size: Object.keys(entries).length };
     if (!results.length) {
-      data.note = "No match. The formula may not be in Stoodfast: say so and do not cite Stoodfast for it.";
-    } else if (query && (a.offset ?? 0) === 0 && results.every((h) => h.coverage < 1)) {
-      data.note = "No formula matches every word of the query (coverage < 1): these are partial matches. The formula asked for may not be in Stoodfast; check before citing.";
+      if (found.unmatched.length) data.unmatched_words = found.unmatched;
+      const near = found.near.filter((n) => entries[n.id]).map((n) => ({ id: n.id, title: entries[n.id].title, computes: entries[n.id].computes,
+        coverage: n.coverage, matched_words: n.matched, missing_words: n.missing,
+        json: entries[n.id].json || `${this.store.citeBaseUrl}/formulas/${n.id}.json` }));
+      if (near.length && (a.offset ?? 0) === 0) data.near_matches = near;
+      data.note = emptySearchNote(!!query.trim(), !!data.near_matches);
     }
     return [data, this.citation(doc)];
   }
@@ -481,22 +522,35 @@ export class Library {
 
   // ---- audited claims ---------------------------------------------------
   // Links between an audit and a library formula are taken only from what the site states: the
-  // formula record's audited_everyday_formulas, and library_formula in claims/index.json and
+  // formula record's audited_everyday_formulas, and library_formula in the claims index and in
   // claims/<id>.json. Nothing is inferred from names.
-  private async claimsIndex(): Promise<{ index: Record<string, Dict>; about: Dict; doc: Doc }> {
-    const [idx, doc] = await this.store.tryJson<Dict>("claims/index.json");
-    if (idx && doc && idx.claims && typeof idx.claims === "object") {
+  //
+  // The claims index comes in two shapes, both read here: one file with a "claims" map, or (when
+  // that would pass the site's 15 kB limit) a file that lists "parts", each part holding a slice of
+  // the map in sorted id order. An older site has only published-claims.json.
+  /** ids: read only the parts that can hold these ids (null: every part). */
+  private async claimsIndex(ids: string[] | null = null): Promise<{ index: Record<string, Dict>; about: Dict; doc: Doc }> {
+    const { containers, main } = await this.shards.splitFile("claims/index.json", "claims", ids);
+    if (main && (containers.length || Array.isArray(main.parts) || (main.claims && typeof main.claims === "object"))) {
       const index: Record<string, Dict> = {};
-      for (const [k, v] of Object.entries<Dict>(idx.claims)) if (ID_RE.test(k) && v && typeof v === "object") index[k] = v;
-      return { index, about: { about: idx.about ?? null }, doc };
+      for (const c of containers) {
+        for (const [k, v] of Object.entries<Dict>(c)) if (ID_RE.test(k) && v && typeof v === "object") index[k] = v;
+      }
+      const about: Dict = { about: main.about ?? null, label_rule_note: main.label_rule_note ?? null,
+        label_rule: main.label_rule ? `${this.store.citeBaseUrl}/claims/index.json` : null, count: main.count ?? null };
+      return { index, about, doc: await this.store.read("claims/index.json") };
     }
-    const { claims, whole, doc: mono } = await this.claims();
+    const { claims, whole, doc } = await this.claims();             // the oldest layout: one large file
     const index: Record<string, Dict> = {};
     for (const c of claims) {
-      index[c.id] = { name: c.formula ?? null, kind: c.kind ?? "proven error bound", library_formula: this.libraryFormula(c),
-        results: [{ name: c.formula ?? null, range: c.proven_range ?? null, proven_worst_error: c.proven_upper_bound_pct ?? null, verdict: c.verdict ?? null }] };
+      const name = c.title ?? c.formula ?? null;
+      const absolute = c.error_kind === "absolute";                 // then the site's own text, never a percent
+      index[c.id] = { name, kind: c.kind ?? "proven error bound", label: c.category ?? null, error_kind: c.error_kind ?? null,
+        library_formula: this.libraryFormula(c),
+        results: [{ name, range: c.range_text ?? c.proven_range ?? null,
+          proven_worst_error: (absolute ? c.proven_upper_bound_text : c.proven_upper_bound_pct) ?? null, verdict: c.verdict ?? null }] };
     }
-    return { index, about: { about: whole._about ?? whole.about ?? null, method: whole.method ?? null }, doc: mono };
+    return { index, about: { about: whole._about ?? whole.about ?? null, method: whole.method ?? null }, doc };
   }
 
   /** The library formula a claim file or index entry names, or null. */
@@ -507,10 +561,11 @@ export class Library {
     return typeof v === "string" && ID_RE.test(v) ? v : null;
   }
 
-  /** The claim's own file, or its entry in published-claims.json. */
+  /** The claim's own file, or its entry in published-claims.json on a site that has no claim files. */
   private async oneClaim(id: string): Promise<[Dict, Doc] | [null, null]> {
     const [own, doc] = await this.store.tryJson<Dict>(`claims/${id}.json`);
     if (own && doc && own.id === id) return [own, doc];
+    if ((await this.store.text("claims/index.json")) !== null) return [null, null];       // a site with claim files: the big file is not consulted
     try {
       const { claims, doc: mono } = await this.claims();
       const c = claims.find((x) => x.id === id);
@@ -526,18 +581,48 @@ export class Library {
     return Object.fromEntries(Object.entries(c).filter(([k]) => !drop.has(k)));
   }
 
-  /** Audits the site links to this formula. Explicit links only. */
+  /**
+   * What to read off one audit, every value exactly as the site gives it. An absolute error is
+   * never turned into a percent: the site's own text for the figure is passed on.
+   */
+  private claimReading(c: Dict): Dict {
+    const acc: Dict = c.accuracy && typeof c.accuracy === "object" ? c.accuracy : {};
+    const kind = c.error_kind ?? acc.error_kind ?? null;
+    // absolute: the site's own text, and the percent fields are not read; relative: its percent text
+    // (the one-file layout has no accuracy object)
+    const text: unknown = kind === "absolute" ? (acc.text || c.proven_upper_bound_text) : (acc.percent_text || c.proven_upper_bound_pct);
+    const first: Dict = Array.isArray(c.results) && c.results[0] && typeof c.results[0] === "object" ? c.results[0] : {};
+    const value = acc.value ?? c.proven_upper_bound ?? null;
+    const out: Dict = {
+      id: c.id, name: c.name ?? c.title ?? c.formula, kind: c.kind, label: c.label ?? c.category,
+      label_rule: typeof c.label_rule === "string" ? c.label_rule : null, error_kind: kind,
+      proven_worst_error_text: text, proven_worst_error: value,
+      unit: acc.value !== null && acc.value !== undefined ? acc.unit : null,
+      range: acc.range || c.range_text || c.proven_range, certified_value: first.certified_value,
+      verdict: c.verdict, source_check: c.source_check, citation: c.citation, page: c.page,
+    };
+    for (const k of Object.keys(out)) if (out[k] === null || out[k] === undefined) delete out[k];
+    return out;
+  }
+
+  /**
+   * Audits the site links to this formula. Explicit links only. A record that lists its audits is
+   * taken at its word. A record in the site's current layout (it carries an `accuracy` object) that
+   * lists none has none. Only for an older record is the claims index searched for audits that name
+   * the formula.
+   */
   private async claimsForFormula(record: Dict): Promise<Dict[]> {
     const out: Dict[] = [];
     const seen = new Set<string>();
-    for (const a of Array.isArray(record.audited_everyday_formulas) ? record.audited_everyday_formulas : []) {
+    const stated = record.audited_everyday_formulas;
+    for (const a of Array.isArray(stated) ? stated : []) {
       const cid = a && typeof a === "object" ? (a.claim_id ?? a.id) : null;
       if (typeof cid !== "string" || !ID_RE.test(cid) || seen.has(cid)) continue;
       seen.add(cid);
       const rest = Object.fromEntries(Object.entries(a).filter(([k]) => k !== "claim_id" && k !== "id"));
       out.push({ id: cid, match: "linked", ...rest });
     }
-    if (Array.isArray(record.audited_everyday_formulas)) return out;      // the record states its audits: nothing more to fetch
+    if (Array.isArray(stated) || (record.accuracy && typeof record.accuracy === "object")) return out;
     let index: Record<string, Dict> = {};
     try { index = (await this.claimsIndex()).index; } catch { /* no index: no links */ }
     for (const cid of Object.keys(index).sort()) {
@@ -549,49 +634,97 @@ export class Library {
     return out;
   }
 
+  private claimRow(cid: string, e: Dict): Dict {
+    const row: Dict = { id: cid, name: e.name, kind: e.kind, label: e.label, error_kind: e.error_kind, library_formula: e.library_formula,
+      results: e.results, json: `${this.store.citeBaseUrl}/claims/${cid}.json` };
+    for (const k of Object.keys(row)) if (row[k] === null || row[k] === undefined) delete row[k];
+    return row;
+  }
+
+  /** Audit ids for a query, by the words of their names (the site's claims/words.json); null when the site has no such file. */
+  private async claimSearch(query: string): Promise<{ hits: Map<string, string[]>; used: string[]; ignored: string[] } | null> {
+    const asked = [...new Set(claimWords(query))];
+    const { containers, main } = await this.shards.splitFile("claims/words.json", "words", asked);
+    if (!main) return null;
+    const table: Dict = Object.assign(Object.create(null), ...containers);
+    const used = asked.filter((w) => Array.isArray(table[w]));
+    const hits = new Map<string, string[]>();
+    for (const w of used) {
+      for (const cid of table[w]) {
+        if (typeof cid !== "string" || !ID_RE.test(cid)) continue;
+        const list = hits.get(cid);
+        if (list) list.push(w); else hits.set(cid, [w]);
+      }
+    }
+    return { hits, used, ignored: asked.filter((w) => !used.includes(w)) };
+  }
+
   async get_claims(a: Dict): Promise<Out> {
-    const { index, about: rawAbout, doc: indexDoc } = await this.claimsIndex();
-    const about: Dict = { error_unit: SPEC.error_unit };
-    for (const [k, v] of Object.entries(rawAbout)) if (v) about[k] = v;
     const full = a.detail === "full";
+    const reading: Dict = SPEC.claims;
+    const clean = (data: Dict): Dict => {
+      for (const k of Object.keys(data)) if (data[k] === null || data[k] === undefined) delete data[k];
+      return data;
+    };
     if (a.id) {
       checkId(a.id);
-      if (Object.prototype.hasOwnProperty.call(index, a.id)) {
-        const [claim, doc] = await this.oneClaim(a.id);
-        if (!claim || !doc) throw notFound(`the audit '${a.id}' is listed but its file could not be read`);
-        const linked = this.libraryFormula(claim) ?? index[a.id].library_formula ?? null;
-        const data: Dict = { kind: "claim", claim: this.claimSummary(claim, full), ...about };
+      const [claim, doc] = await this.oneClaim(a.id);
+      if (claim && doc) {
+        const linked = this.libraryFormula(claim);
+        const data: Dict = { kind: "claim", summary: this.claimReading(claim), claim: this.claimSummary(claim, full),
+          error_kinds: reading.error_kinds, reading: reading.reading };
         if (linked) data.library_formula = { id: linked, match: "linked", json: `${this.store.citeBaseUrl}/formulas/${linked}.json` };
         return [data, this.citation(doc, claim)];
       }
       const [record, rdoc] = await this.record(a.id);               // not_found if it is neither an audit nor a formula
-      let linked = await this.claimsForFormula(record);
-      if (full) {
-        linked = await Promise.all(linked.map(async (l) => ({ ...((await this.oneClaim(l.id))[0] ?? {}), id: l.id, match: "linked" })));
-      }
-      const data: Dict = { kind: "claims_for_formula", formula: { id: a.id, title: record.title }, count: linked.length, claims: linked, ...about };
-      if (!linked.length) data.note = "The site links no audited claim to this formula.";
+      const linked = await this.claimsForFormula(record);
+      const listing = linked.length ? await this.claimsIndex(linked.map((c) => c.id)) : null;
+      const rows = await Promise.all(linked.map(async (c) => {
+        const entry: Dict = listing?.index[c.id] ?? {};
+        let row: Dict = { ...c };
+        for (const k of ["label", "error_kind"]) {                  // the site's label, from its index, beside the record's own fields
+          if (entry[k] !== null && entry[k] !== undefined && !(k in row)) row[k] = entry[k];
+        }
+        if (full) row = { ...((await this.oneClaim(c.id))[0] ?? {}), ...row };
+        return row;
+      }));
+      const data = clean({ kind: "claims_for_formula", formula: { id: a.id, title: record.title }, count: rows.length, claims: rows,
+        label_rule: listing?.about.label_rule, label_rule_note: listing?.about.label_rule_note, error_kinds: reading.error_kinds,
+        note: rows.length ? null : "The site links no audited claim to this formula." });
       const fromRecord = Array.isArray(record.audited_everyday_formulas) && record.audited_everyday_formulas.length > 0;
-      return [data, fromRecord ? this.citation(rdoc, record) : this.citation(indexDoc)];
+      return [data, fromRecord || !listing ? this.citation(rdoc, record) : this.citation(listing.doc)];
     }
-    let rows: Dict[] = Object.keys(index).sort().map((cid) => ({
-      id: cid, name: index[cid].name ?? null, kind: index[cid].kind ?? null, library_formula: index[cid].library_formula ?? null,
-      results: index[cid].results ?? null, json: `${this.store.citeBaseUrl}/claims/${cid}.json`,
-    }));
     if (a.query) {
-      const words = (r: Dict, key: string) => (Array.isArray(r.results) ? r.results : []).map((x: Dict) => String(x?.[key] ?? "")).join(" ");
+      const found = await this.claimSearch(a.query);
+      if (found) {
+        const { hits, used, ignored } = found;
+        const { index, about, doc } = await this.claimsIndex([...hits.keys()]);
+        let order = [...hits.keys()].filter((c) => c in index)
+          .sort((x, y) => (hits.get(y)!.length - hits.get(x)!.length) || (x < y ? -1 : x > y ? 1 : 0));
+        // the site's rule: keep the ids every word lists; only when there is none are partial matches shown
+        if (order.some((c) => hits.get(c)!.length === used.length)) order = order.filter((c) => hits.get(c)!.length === used.length);
+        const rows = order.map((c) => ({ ...this.claimRow(c, index[c]), matched_words: hits.get(c)!,
+          coverage: Math.round(hits.get(c)!.length / used.length * 1000) / 1000 }));
+        let note: string | null = null;
+        if (!rows.length) note = "No audit carries these words in its name. Stoodfast may not have audited this formula: say so.";
+        else if (rows.every((r) => r.coverage < 1)) note = "No audit carries every word (coverage < 1): these are partial matches.";
+        return [clean({ kind: "claim_list", query: a.query, count: rows.length, claims: rows, words_used: used, words_ignored: ignored,
+          index: "site word index", label_rule: about.label_rule, label_rule_note: about.label_rule_note, about: about.about,
+          error_kinds: reading.error_kinds, note }), this.citation(doc)];
+      }
+    }
+    const { index, about, doc } = await this.claimsIndex();
+    let rows: Dict[] = Object.keys(index).sort().map((cid) => this.claimRow(cid, index[cid]));
+    if (a.query) {                                                  // an older site with no word index: rank the names here
       const docs = new Map<string, SearchDoc>(rows.map((r) => [r.id, {
-        title: String(r.name ?? ""), computes: words(r, "name"), fields: [], fieldNames: {}, plain: "", aliases: [], symbols: [], quantity: "",
-        extra: words(r, "verdict") + " " + String(r.library_formula ?? "").replace(/-/g, " "), target: "", status: "unknown" as Status, statusBasis: "", errorText: null,
+        title: String(r.name ?? ""), computes: "", fields: [], fieldNames: {}, plain: "", aliases: [], symbols: [], quantity: "",
+        extra: String(r.library_formula ?? "").replace(/-/g, " "), target: "", status: "unknown" as Status, statusBasis: "", errorText: null,
       }]));
-      const order = new SearchIndex(docs).search({ query: a.query, limit: 50 }).ids;
+      const order = new SearchIndex(docs).search({ query: a.query, limit: 200 }).ids;
       rows = order.map((id) => rows.find((r) => r.id === id)!);
     }
-    const data = {
-      kind: "claim_list", query: a.query ?? null, count: rows.length,
-      claims: rows.map((r) => Object.fromEntries(Object.entries(r).filter(([, v]) => v !== null))), ...about,
-    };
-    return [data, this.citation(indexDoc)];
+    return [clean({ kind: "claim_list", query: a.query ?? null, count: rows.length, claims: rows, label_rule: about.label_rule,
+      label_rule_note: about.label_rule_note, about: about.about, method: about.method, error_kinds: reading.error_kinds }), this.citation(doc)];
   }
 
   // ---- evaluation -------------------------------------------------------

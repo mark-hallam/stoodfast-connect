@@ -1,0 +1,36 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "stoodfast",
+  "displayName": "Stoodfast",
+  "version": "0.1.1",
+  "description": "Verified science formulas in exact form with proven, measured or reported accuracy. Read-only.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "My textbook says the Swamee-Jain equation is accurate to 1%. Is that right?",
+    "What is the Colebrook friction factor at Re = 100000 and relative roughness 0.0001?",
+    "Give me a BibTeX entry for the Stoodfast Hall factor record."
+  ],
+  "author": {
+    "name": "Mark Hallam",
+    "url": "https://stoodfast.com"
+  },
+  "homepage": "https://stoodfast.com",
+  "repository": "https://github.com/mark-hallam/stoodfast-connect",
+  "license": "Apache-2.0",
+  "keywords": [
+    "formulas",
+    "equations",
+    "physics",
+    "engineering",
+    "chemistry",
+    "mathematics",
+    "accuracy",
+    "error-bounds",
+    "citation",
+    "latex",
+    "units",
+    "verification",
+    "lean",
+    "reference-data"
+  ]
+}

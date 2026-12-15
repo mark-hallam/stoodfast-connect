@@ -1,0 +1,187 @@
+{
+ "id": "as-4-4-45-arcsin",
+ "kind": "proven error bound",
+ "name": "Arcsine on 0 <= x <= 1, pi/2 minus sqrt(1 - x) times a polynomial of degree 3 (Abramowitz and Stegun 4.4.45)",
+ "url": "https://stoodfast.com/claims/as-4-4-45-arcsin.json",
+ "page": "https://stoodfast.com/claims/as-4-4-45-arcsin.html",
+ "formula": "arcsin x ~ pi/2 - sqrt(1 - x)(a0 + a1 x + ... + a3 x^3); a0..a3 = 1.5707288, -0.2121144, 0.0742610, -0.0187293",
+ "exact_reference": "arcsin x = pi/2 - 2 arctan(u/sqrt(2 - u^2)), u = sqrt(1 - x) (Arb's arctan); swept over u in [0, 1], where the error is smooth and pi/2 cancels exactly",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.4.45, p. 81, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 6.757e-05,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.00006757 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 <= x <= 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Arcsine on 0 <= x <= 1, pi/2 minus sqrt(1 - x) times a polynomial of degree 3 (Abramowitz and Stegun 4.4.45)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 <= x <= 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 6.757e-05,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.00006757 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x <= 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 6.752679489661922e-05,
+   "error_at_least_text": "0.000067526",
+   "worst_point": {
+    "u": 1.0
+   },
+   "claim_quoted": "|eps| <= 5e-5 (A&S 4.4.45)",
+   "verdict": "too optimistic"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "arcsin x = pi/2 - (1 - x)^(1/2) (a0 + a1 x + ... + a3 x^3) + eps(x), |eps(x)| <= 5 x 10^-5  [0 <= x <= 1]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.4.45, p. 81 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_81.htm",
+   "claimed_error": 5e-05,
+   "kind": "absolute"
+  },
+  {
+   "wording": "Absolute error <= 6.7e-5",
+   "source": "NVIDIA Cg Toolkit documentation, acos reference implementation (secondary; same coefficients, citing the handbook)",
+   "url": "https://developer.nvidia.com/w/cg/acos.html",
+   "claimed_error": 6.7e-05,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| <= 5e-5 (handbook 4.4.45)",
+   "verdict": "claim too optimistic",
+   "why": "quoted 5e-05; proven between 6.7526e-5 and 6.757e-5: above the quoted figure by 35% of it at least, and not equal to it at the digits quoted. |eps| is at least 6.7526e-05 at the witness point, at least 35.0% above the printed 5e-5, and at most 6.757e-05 anywhere in the range"
+  },
+  {
+   "claim": "|eps| <= 6.7e-5 (NVIDIA Cg acos)",
+   "verdict": "slightly too optimistic",
+   "why": "quoted 6.7e-05; proven between 6.7526e-5 and 6.757e-5: above the quoted figure by 0.78% of it at least, and not equal to it at the digits quoted. |eps| is at least 6.7526e-05 at the witness point, at least 0.7% above the printed 6.7e-5, and at most 6.757e-05 anywhere in the range"
+  }
+ ],
+ "verdict": "too optimistic: quoted 5e-05; proven between 6.7526e-5 and 6.757e-5: above the quoted figure by 35% of it at least, and not equal to it at the digits quoted. |eps| is at least 6.7526e-05 at the witness point, at least 35.0% above the printed 5e-5, and at most 6.757e-05 anywhere in the range",
+ "original_wording": "FOUND: read on the scanned page 81 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_81.htm); in plain-text transcription: \"arcsin x = pi/2 - (1 - x)^(1/2) (a0 + a1 x + ... + a3 x^3) + eps(x), |eps(x)| <= 5 x 10^-5  [0 <= x <= 1]\". The handbook's own source (Hastings 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 <= x <= 1",
+  "proven_range": "0 <= x <= 1 by the box prover: the whole printed range, both ends included",
+  "proven_upper_bound": 6.757e-05,
+  "proven_upper_bound_text": "0.00006757",
+  "witness_lower_bound": 6.752679489661922e-05,
+  "witness_lower_bound_text": "0.000067526",
+  "witness_point": {
+   "u": 1.0
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 6.757e-05,
+    "largest_enclosed_error": 6.753778657797483e-05,
+    "boxes": 222,
+    "error_at_least": 6.752679489661922e-05,
+    "witness": {
+     "u": 1.0
+    },
+    "box": {
+     "u": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 6.757e-05,
+      "proven": true
+     }
+    ],
+    "label": "4.4.45 whole range",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Arcsine on 0 <= x <= 1, pi/2 minus sqrt(1 - x) times a polynomial of degree 3 (Abramowitz and Stegun 4.4.45)",
+  "plain": "A formula for the arcsine (and so the arccosine) on 0 <= x <= 1, widely copied into graphics shaders and embedded code.",
+  "prior_error_analysis": "NVIDIA's Cg Toolkit reference implementation of acos (https://developer.nvidia.com/w/cg/acos.html) uses these four coefficients, cites the handbook, and states 'Absolute error <= 6.7e-5' in place of the handbook's 5 x 10^-5, without a derivation. The largest error proven here agrees with that figure up to truncation in its second digit; ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 6.757e-05,
+  "lemma_bounds": [],
+  "claim_text": "|eps| <= 5e-5 (A&S 4.4.45)",
+  "range_text": "0 <= x <= 1",
+  "spoiled_test": "test_as_inverse_circular_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps). Witness u = 1, that is x = 1 - u^2 = 0.",
+  "measured": {
+   "label": "MEASURED (sampled on a grid of points; each sampled value is enclosed by ball arithmetic, but the largest over the grid is not a proven maximum)",
+   "eps_over_sqrt_max": 6.758344650521256e-05,
+   "at_u": 0.4020985,
+   "text": "eps(x)/sqrt(1 - x), the error of the bracketed polynomial as an approximation of arccos(x)/sqrt(1 - x), is at most 6.758e-05 on the grid and nearly equal-ripple; at x = 0 it equals eps(0) = pi/2 - a0"
+  },
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|eps| <= 5e-5 (handbook 4.4.45)",
+    "q": 5e-05,
+    "unit": 1e-05,
+    "W": 6.752679489661922e-05,
+    "B": 6.757e-05,
+    "measured": false,
+    "detail": "|eps| is at least 6.7526e-05 at the witness point, at least 35.0% above the printed 5e-5, and at most 6.757e-05 anywhere in the range",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim too optimistic"
+   },
+   {
+    "claim": "|eps| <= 6.7e-5 (NVIDIA Cg acos)",
+    "q": 6.7e-05,
+    "unit": 1e-06,
+    "W": 6.752679489661922e-05,
+    "B": 6.757e-05,
+    "measured": false,
+    "detail": "|eps| is at least 6.7526e-05 at the witness point, at least 0.7% above the printed 6.7e-5, and at most 6.757e-05 anywhere in the range",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "slightly too optimistic"
+   }
+  ],
+  "category": "too optimistic",
+  "label_before": "too optimistic"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

@@ -32,7 +32,7 @@ from stoodfast.store import Store  # noqa: E402
 
 CUT = ("formulas/catalog.json", "formulas/graph.json", "published-claims.json")
 PURE = ("hall-factor", "kepler")                     # carry constant_values for e, k_B and G
-KEEP_CLAIMS = ("colebrook-swamee-jain", "colebrook-haaland", "voigt-olivero-longbothum", "cooper-jacob")
+KEEP_CLAIMS = ("colebrook-swamee-jain", "colebrook-haaland", "voigt-olivero-longbothum", "cooper-jacob")   # in the cut published-claims.json
 
 
 def main() -> int:
@@ -41,9 +41,24 @@ def main() -> int:
     store = Store(mode="live", cache_dir=tempfile.mkdtemp(prefix="stoodfast-fixtures-"), snapshot=None)
     manifest = store.read_json("manifest.json")[0]
     hashes = {p: v["sha256"] for p, v in manifest["files"].items()}
-    claims_index = store.read_json("claims/index.json")[0]
-    wanted = sorted(set(recorded["found"]) | {f"claims/{c}.json" for c in claims_index["claims"]}
-                    | {"claims/index.json", "formulas/aliases.json", "formulas/lookup.json", "llms.txt", "stoodfast.json"})
+    # The claims index and the audit word index, each with whatever parts it lists, and every audit
+    # the index names: the fixture site is whole as far as audits go, so a test can walk them all.
+    split = set()
+    for path in ("claims/index.json", "claims/words.json"):
+        split.add(path)
+        main = store.read_json(path)[0]
+        folder, stem = path.rsplit("/", 1)[0], path.rsplit("/", 1)[1][:-len(".json")]
+        holders = [main]
+        for part in main.get("parts") or []:
+            name = str(part.get("url", "")).rsplit("/", 1)[-1]
+            if name.startswith(stem + ".") and name.endswith(".json"):
+                split.add(f"{folder}/{name}")
+                holders.append(store.read_json(f"{folder}/{name}")[0])
+        if path == "claims/index.json":
+            for holder in holders:
+                split.update(f"claims/{c}.json" for c in (holder.get("claims") or {}))
+    wanted = sorted(set(recorded["found"]) | split
+                    | {"formulas/aliases.json", "formulas/lookup.json", "llms.txt", "stoodfast.json"})
     if OUT.exists():
         shutil.rmtree(OUT)
 
@@ -95,7 +110,8 @@ def main() -> int:
         f"`site/` is a cut of https://stoodfast.com (site release {manifest.get('release')}), served to both test suites as if it\n"
         "were the site. Built by `scripts/build_fixtures.py`; do not edit by hand.\n\n"
         f"- **Copied byte for byte** ({len(verbatim)} files, each checked against the site's `manifest.json`): formula records,\n"
-        "  the audited claims and their index, and the small index files (names, words, symbols, fields, title lists)\n"
+        "  every audited claim, the claims index and the audit word index with all their parts, and the\n"
+        "  small index files (names, words, symbols, fields, title lists)\n"
         "  that the conformance cases read.\n"
         "- **Cut down to the formulas in the fixture:** `formulas/catalog.json`, `formulas/graph.json`,\n"
         "  `published-claims.json` (four claims, without the prover runs).\n"

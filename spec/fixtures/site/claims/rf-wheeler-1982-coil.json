@@ -1,0 +1,214 @@
+{
+ "id": "rf-wheeler-1982-coil",
+ "kind": "proven error bound",
+ "name": "Wheeler's continuous formula for the inductance of a single-layer coil (Wheeler, 1982)",
+ "url": "https://stoodfast.com/claims/rf-wheeler-1982-coil.json",
+ "page": "https://stoodfast.com/claims/rf-wheeler-1982-coil.html",
+ "formula": "k_N ~ z [ln(1 + 1/z) + 1/(k0 + k1 (l/d) + k2 (l/d)^2)], z = (2/pi)(l/d); L = mu0 pi r^2 N^2 k_N/l; k0 = 2.3004, k1 = 3.2, k2 = 1.7636 (the four-decimal constants as reported by Knight and Weaver; analytically k0 = 1/(ln(8/pi) - 1/2), k2 = 24/(3 pi^2 - 16))",
+ "exact_reference": "Nagaoka's coefficient k_N of a cylindrical current sheet (Lorenz 1879): L = mu0 pi r^2 N^2 k_N/l, k_N in closed form through the complete elliptic integrals K and E (Gauss 2F1 in Arb, each enclosed by its end values; nullius.published2a.nagaoka and nagaoka_short)",
+ "citation": "H. A. Wheeler, 'Inductance formulas for circular and square coils', Proc. IEEE 70(12), 1449-1450 (1982), eq. (7)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.00087781,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.087781%",
+  "error_kind": "relative",
+  "range": "all coil shapes",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Wheeler's continuous formula for the inductance of a single-layer coil (Wheeler, 1982)",
+   "field": "Coils, elliptic-integral ratio, stripline, skin effect, loop inductance",
+   "range": "all coil shapes",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.00087781,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.087781%",
+    "error_kind": "relative",
+    "range": "all coil shapes",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0008777213188003738,
+   "error_at_least_text": "0.087772%",
+   "worst_point": {
+    "x": 0.4259287309646606
+   },
+   "claim_quoted": "no more than 0.1% (Wheeler, as reported by Weaver); 0.09% (Knight)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Maximum error is no more than 0.1% for this formula",
+   "source": "R. Weaver, 'Numerical methods for inductance calculation', part 3b (later source): as stated by Weaver (and by Knight: 'the first 0.1% empirical formula'); neither quotes Wheeler's letter",
+   "url": "https://electronbunker.ca/eb/CalcMethods3b.html",
+   "claimed_error": 0.001,
+   "kind": "relative"
+  },
+  {
+   "wording": "Wheeler gave it the value 3.2, which gives a maximum overall error of 0.09%. [table: error / ppM +879, -0]",
+   "source": "D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), g3ynh.info, section 8d (secondary)",
+   "url": "https://web.archive.org/web/20131026093552/https://web.archive.org/web/20131026093552/http://www.g3ynh.info/zdocs/magnetics/Solenoids.pdf",
+   "claimed_error": 0.0009,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "maximum error no more than 0.1% (as stated by Weaver, and by Knight: 'the first 0.1% empirical formula') [later source]",
+   "verdict": "claim holds",
+   "why": "quoted 0.1%; proven between 0.087772% and 0.087781%: the ceiling is at or below the quoted figure"
+  },
+  {
+   "claim": "maximum overall error 0.09% (Knight 2013, section 8d; his table: +879 ppM for the analytic constants) [later source]",
+   "verdict": "claim holds",
+   "why": "quoted 0.09%; proven between 0.087772% and 0.087781%: the ceiling is at or below the quoted figure"
+  }
+ ],
+ "verdict": "holds: quoted 0.1%; proven between 0.087772% and 0.087781%: the ceiling is at or below the quoted figure",
+ "original_wording": "NOT FOUND: Wheeler's 1982 letter is paywalled; tested as quoted by Weaver and Knight; no original author is said to be wrong",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "solenoid-inductance-nagaoka",
+  "title": "Inductance of a single-layer coil of finite length (Nagaoka coefficient)",
+  "page": "https://stoodfast.com/formulas/solenoid-inductance-nagaoka.html",
+  "json": "https://stoodfast.com/formulas/solenoid-inductance-nagaoka.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "all coil shapes (no restriction on l/d)",
+  "proven_range": "d/l in [0, 1] (the infinitely long coil d/l = 0 included: k_N and the formula are analytic there) and l/d in [1e-2, 1] by the box prover; 0 < l/d <= 1e-2 by the short-coil lemma",
+  "proven_upper_bound": 0.00087781,
+  "proven_upper_bound_pct": "0.087781%",
+  "witness_lower_bound": 0.0008777213188003738,
+  "witness_lower_bound_pct": "0.087772%",
+  "witness_point": {
+   "x": 0.4259287309646606
+  },
+  "lemmas": [
+   {
+    "range": "0 < l/d <= 1e-2",
+    "bound": 0.00023750528356675802,
+    "statement": "for 0 < l/d <= delta: (pi/(2y)) k_N = L A(y) + C(y) + rem, L = ln(4/y), 0 <= rem <= p1 L, from the logarithmic expansions of K and E near k = 1 (DLMF 19.12.1) with geometric tail bounds (rf_ke_tails, rf_coil_short_parts); the formula has the same form L a(y) + c(y); the quotient is bounded as a Moebius function of L (rf_log_bound) (rf_w82_short_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.00087781,
+    "largest_enclosed_error": 0.000877808478627424,
+    "boxes": 378,
+    "error_at_least": 0.0008777213188003738,
+    "witness": {
+     "x": 0.4259287309646606
+    },
+    "box": {
+     "x": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.2,
+    "attempts": [
+     {
+      "bound": 0.00087781,
+      "proven": true
+     }
+    ],
+    "label": "rf-wheeler-1982-coil: d/l in [0, 1]",
+    "wall_seconds": 0.2
+   },
+   {
+    "proven": true,
+    "bound": 0.00087781,
+    "largest_enclosed_error": 0.0008772732261741473,
+    "boxes": 626,
+    "error_at_least": 0.0004708844065183623,
+    "witness": {
+     "y": 1.0
+    },
+    "box": {
+     "y": [
+      0.01,
+      1
+     ]
+    },
+    "log_scale": [
+     "y"
+    ],
+    "seconds": 1.0,
+    "label": "rf-wheeler-1982-coil: l/d in [1e-2, 1]",
+    "wall_seconds": 1.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": "solenoid-inductance-nagaoka",
+  "area": "rf",
+  "title": "Wheeler's continuous formula for the inductance of a single-layer coil (Wheeler, 1982)",
+  "plain": "A single formula for the inductance of a single-layer coil of any length-to-diameter ratio, used in place of the elliptic-integral (Nagaoka) calculation in coil design.",
+  "prior_error_analysis": "Knight 2013, section 8d: +879 ppM, -0 against an arithmetic-geometric-mean calculation (with the analytic k0 and k2); this result is a proof of a known figure",
+  "error_kind": "relative",
+  "box_bound": 0.00087781,
+  "lemma_bounds": [
+   0.00023750528356675802
+  ],
+  "claim_text": "no more than 0.1% (Wheeler, as reported by Weaver); 0.09% (Knight)",
+  "range_text": "all coil shapes",
+  "spoiled_test": "test_rf_w82_spoiled",
+  "notes": "Knight's '+879, -0' is for the analytic constants (878.78 ppm, computed by the independent checker); with the four-decimal constants tested here the error is not strictly one-sided: it dips to -0.35 ppm for extremely short coils (D/l near 9e4; computed).",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "maximum error no more than 0.1% (as stated by Weaver, and by Knight: 'the first 0.1% empirical formula')",
+    "quoted": "0.1%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.001,
+    "unit": 0.001,
+    "W": 0.0008777213188003738,
+    "B": 0.00087781,
+    "label": "claim holds"
+   },
+   {
+    "claim": "maximum overall error 0.09% (Knight 2013, section 8d; his table: +879 ppM for the analytic constants)",
+    "quoted": "0.09%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.0009,
+    "unit": 0.0001,
+    "W": 0.0008777213188003738,
+    "B": 0.00087781,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

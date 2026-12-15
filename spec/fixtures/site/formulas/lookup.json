@@ -41,6 +41,11 @@
    "you_have": "an audited everyday formula (Swamee-Jain, Haaland, Cooper-Jacob)",
    "fetch": "https://stoodfast.com/claims/index.json",
    "read": "claims[<id>].url, then that file"
+  },
+  {
+   "you_have": "words of an audited formula's name (abramowitz stegun 26.2.16, wheeler, ramanujan ellipse)",
+   "fetch": "https://stoodfast.com/claims/words.json",
+   "read": "words[<word>] -> audit ids; keep the ids every word lists; then claims/<id>.json"
   }
  ],
  "parts": "A file with a 'parts' list is split: each part gives the first and last key it holds (from, to).",

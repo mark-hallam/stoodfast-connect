@@ -1,9 +1,69 @@
 {
- "_about": "Proven two-sided error bounds of published approximations against exact definitions, 10 December 2026. 'proven_upper_bound': |approx/exact - 1| is at most this everywhere in the stated range (a theorem: Arb ball arithmetic with the mean-value form and bisection, nullius.certify.prove_ratio, plus the named lemmas for the parts of a range that run to 0 or infinity). 'witness_lower_bound': at 'witness_point' the error is proven to be at least this. Relative error means approx/exact - 1.",
+ "_about": "Proven two-sided error bounds of published approximations against exact definitions, 10 December 2026. 'proven_upper_bound': |approx/exact - 1| is at most this everywhere in the stated range (a theorem: Arb ball arithmetic with the mean-value form and bisection, nullius.certify.prove_ratio, plus the named lemmas for the parts of a range that run to 0 or infinity). 'witness_lower_bound': at 'witness_point' the error is proven to be at least this. Relative error means approx/exact - 1. Every entry that quotes or bounds an error has 'error_kind': whether its error is relative (approx/exact - 1) or absolute (approx - exact), following the claim it tests; for an absolute error 'proven_upper_bound' bounds |approx - exact|. Its 'category' is its label, 'judged' holds the numbers behind the label of each of its claims, and both are derived by code from 'label_rule', as is every verdict sentence (a lower bound printed rounded down, a ceiling rounded up). Where an entry stores several results, 'headline_result' names the one its top-level bounds are copied from. A certified constant has a value and no error, and so no label. Later batches are described under 'batches'.",
  "method": {
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
   "exact_references": "nullius.published, nullius.published2a, nullius.published2b, nullius.published3",
   "script": "docs/findings/published-claims/prove_published.py, batch-2a/prove_published2a.py, batch-2b/prove_published2b.py, batch-3/prove_published3.py"
+ },
+ "label_rule": {
+  "applies_to": "every claim of every entry; the labels are derived by code (label_for, combine) from the quoted figure q, one unit u in its last quoted digit, and the proven interval [W, B] for the same quantity, range and formula as printed (W: error proven to be reached; B: proven ceiling)",
+  "labels": {
+   "holds": "B <= q: the proven ceiling is at or below the quoted figure.",
+   "holds only to rounding": "B > q, but B agrees with q at the digits quoted: B <= q + u/2 (B rounded to the quoted digits gives q). For a figure that its source gives as a measured or tabulated value and not as a guarantee, a difference of at most one unit in the last quoted digit counts as agreement (B <= q + u): such a figure may have been cut and not rounded, or sampled between its points. In every case the proven ceiling must also be within 10% of the quoted figure (B <= 1.10 q): a figure quoted to one digit and overshot by more than a tenth is not called rounding, whatever it rounds to.",
+   "slightly too optimistic": "not 'holds only to rounding', and the proven excess is at most a tenth of the quoted figure (W <= 1.10 q).",
+   "too optimistic": "not 'holds only to rounding', and the error is proven to pass the quoted figure by more than a tenth of it (W > 1.10 q). This includes a figure quoted to one digit that the proven error rounds to but overshoots by more than a tenth.",
+   "as printed (correction case)": "the formula as printed does not meet the quoted figure (it would be 'slightly too optimistic' or 'too optimistic'), but a single change that we name (one constant or one symbol, as in another printing or as the numbers indicate) does meet it (it would be 'holds' or 'holds only to rounding'): a probable misprint or a coefficient rounded in the copy read, not an over-claim. Both figures are given, and the corrected one is marked proven or computed.",
+   "proven error supplied": "no figure is quoted for this formula, quantity and range in a source that was opened: the proven error is supplied and nothing is judged."
+  },
+  "digits": "Where a source quotes a number n of correct digits, the tests are made on the digit count d = -log10(error): holds if d(B) >= n; holds only to rounding if d(B) >= n - 1/2; slightly too optimistic if d(W) >= n - 1; otherwise too optimistic.",
+  "exact_expression": "Where a source gives the worst error as an exact expression and not as a rounded figure, the claim holds when that value lies inside the proven interval (W <= q <= B): the proof then confirms it to the width of the interval.",
+  "entry_label": "An entry carries the least favourable label among its label-setting claims. Where the original source's own accuracy statement for the formula was read and judged, it alone sets the label; figures that later sources give for the same formula are judged and shown but do not set it. Where no original statement was read, the later sources' figures set the label, and the entry says they come from later sources. A figure quoted for a narrower range or a single point of the entry's formula is judged against the error proven on that range or at that point. If the least favourable label is 'slightly too optimistic' or 'too optimistic' and another label-setting claim, or another reading of the same claim, holds (or holds to rounding), the label says so: '(one claim or reading; another holds)', and both are stated. A computed figure never turns a label into 'holds' or 'holds only to rounding'; where the kinder reading rests on a computed figure the label says '(one reading; another holds on a computed figure, not proven)'. An entry none of whose claims carries a judged figure is 'proven error supplied'.",
+  "kindest_reading": "Each claim is judged on the kindest reading that is accurate: the quantity, range and error measure its source uses where that can be told. A claim taken from a later source (Wikipedia, a review, a textbook table) is marked 'later source' and is not attributed to the original author.",
+  "status_of_figures": "'proven': both ends by the two-sided machinery (lower bounds printed rounded down, ceilings rounded up). 'computed, not proven': a 50-digit scan by the independent checker or by us; such a figure is always labelled so and never sets a label.",
+  "undecided": "If the quoted figure, or the limit of agreement, lies strictly inside [W, B], the proof is tightened until it does not; no label is given on an undecided comparison."
+ },
+ "areas": {
+  "spectroscopy": "Spectroscopy",
+  "groundwater": "Groundwater",
+  "heat-transfer": "Heat transfer",
+  "fluids": "Fluids",
+  "structures": "Structures",
+  "field-emission": "Field emission",
+  "electronics": "Electronics",
+  "magnetism": "Magnetism",
+  "bearings": "Bearings and gears",
+  "coastal": "Coastal engineering",
+  "astronomy": "Astronomy",
+  "colloids": "Colloids",
+  "heat-exchangers": "Heat exchangers",
+  "gravitational-waves": "Gravitational waves",
+  "biophysics": "Biophysics",
+  "epidemiology": "Epidemiology",
+  "constants": "Certified constants",
+  "hastings": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+  "bessel": "Handbook approximations (Abramowitz and Stegun): Bessel and Kelvin functions",
+  "special": "Gamma function, Lambert W, error function and normal distribution: closed forms in general use",
+  "statphys": "Fermi-Dirac integrals, inverse Langevin function, Debye heat capacity",
+  "friction": "Explicit approximations of the Colebrook pipe-friction equation",
+  "flow": "Compressible flow, infiltration and open-channel hydraulics",
+  "heat": "Heat transfer: one-term series, lumped capacitance, fins, Stefan problem",
+  "mech": "Pendulum period, ellipse perimeter, column effective-length factors",
+  "rf": "Coils, elliptic-integral ratio, stripline, skin effect, loop inductance"
+ },
+ "batches": {
+  "4": {
+   "about": "Proven two-sided error bounds of published approximations against exact definitions (batch 4), 14 December 2026. 'proven_upper_bound': the error is at most this everywhere in the stated range (a theorem: Arb ball arithmetic with the mean-value form and bisection, nullius.certify.prove_ratio, plus the named lemmas for the parts of a range that run to an end). 'witness_lower_bound': at 'witness_point' the error is proven to be at least this. Printed lower bounds are rounded down and printed ceilings up. 'error_kind' says whether the error is relative (approx/exact - 1) or absolute (approx - exact), following the claim. Figures labelled MEASURED or 'computed, not proven' (from the literature, from floating-point sampling, or from the independent checker's 50-digit scans) are never used as proofs. Every label is derived by code from 'label_rule'. 'source_check' says whether an independent checker opened the sources of the entry itself (verify/verification.json); publication can be limited to those entries.",
+   "method": {
+    "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+    "exact_references": "nullius.published4",
+    "script": "prove_published4.py (stage 1 re-runs every proof; stage 2 applies the editorial data and the labelling rule; --relabel runs stage 2 alone on results_raw.json)",
+    "tests": "tests/test_published4.py"
+   },
+   "entries": 109,
+   "source_check": "independently checked",
+   "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json",
+   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+  }
  },
  "formulas": [
   {
@@ -33,7 +93,7 @@
    "proven_range": "f_L/f_G in [0, infinity): [0, 0.05] and [0.05, 1e4] by the box prover, [1e4, infinity) by a lemma",
    "proven_upper_bound": 0.0002368,
    "proven_upper_bound_pct": "0.02368%",
-   "witness_lower_bound": 0.00023666352845044935,
+   "witness_lower_bound": 0.00023666352845044933,
    "witness_lower_bound_pct": "0.02366%",
    "witness_point": {
     "f_L/f_G": 0.29012346910650266
@@ -47,22 +107,68 @@
    ],
    "verdicts": [
     {
-     "claim": "0.02% (Wikipedia, attributed to the paper)",
-     "verdict": "claim holds only to rounding",
-     "why": "the largest error is proven to lie between 0.02367% and 0.02368%: above 0.02%, but it rounds to 0.02% at one significant figure"
+     "claim": "an accuracy of 0.02% (Wikipedia, 'Voigt profile', which attributes the figure to the 1977 paper; the paper itself was not read) [later source]",
+     "verdict": "claim too optimistic",
+     "why": "quoted 0.02%; proven between 0.023666% and 0.02368%: above the quoted figure by 18% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. The figure is Wikipedia's wording, not a statement read in Olivero and Longbothum"
     },
     {
-     "claim": "less than 0.01% (Wang et al. 2022)",
+     "claim": "estimation error less than 0.01% (Wang et al. 2022) [later source]",
      "verdict": "claim too optimistic",
-     "why": "proven at least 0.02367% at f_L/f_G = 0.2901, 2.4 times the claim"
+     "why": "quoted 0.01%; proven between 0.023666% and 0.02368%: at least 2.36 times the quoted figure, and not equal to it at the digits quoted"
     },
     {
-     "claim": "about 0.01 per cent (Pereira et al. 2023)",
+     "claim": "an accuracy of about 0.01 per cent (Pereira et al. 2023) [later source]",
      "verdict": "claim too optimistic",
-     "why": "proven at least 0.02367%"
+     "why": "quoted 0.01%; proven between 0.023666% and 0.02368%: at least 2.36 times the quoted figure, and not equal to it at the digits quoted"
     }
    ],
-   "verdict": "original wording not found"
+   "verdict": "too optimistic: quoted 0.02%; proven between 0.023666% and 0.02368%: above the quoted figure by 18% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. The figure is Wikipedia's wording, not a statement read in Olivero and Longbothum",
+   "title": "Voigt line width (Olivero and Longbothum)",
+   "area": "spectroscopy",
+   "range_text": "every width ratio f_L/f_G",
+   "claim_text": "0.02% (Wikipedia, attributing it to the 1977 paper); also quoted as under 0.01%",
+   "error_kind": "relative",
+   "library_formula": "voigt-line-profile",
+   "judged": [
+    {
+     "claim": "an accuracy of 0.02% (Wikipedia, 'Voigt profile', which attributes the figure to the 1977 paper; the paper itself was not read)",
+     "quoted": "0.02%",
+     "origin": "later source",
+     "status": "proven",
+     "kind": "relative",
+     "detail": "The figure is Wikipedia's wording, not a statement read in Olivero and Longbothum",
+     "q": 0.0002,
+     "unit": 0.0001,
+     "W": 0.00023666352845044933,
+     "B": 0.0002368,
+     "label": "claim too optimistic"
+    },
+    {
+     "claim": "estimation error less than 0.01% (Wang et al. 2022)",
+     "quoted": "0.01%",
+     "origin": "later source",
+     "status": "proven",
+     "kind": "relative",
+     "q": 0.0001,
+     "unit": 0.0001,
+     "W": 0.00023666352845044933,
+     "B": 0.0002368,
+     "label": "claim too optimistic"
+    },
+    {
+     "claim": "an accuracy of about 0.01 per cent (Pereira et al. 2023)",
+     "quoted": "0.01%",
+     "origin": "later source",
+     "status": "proven",
+     "kind": "relative",
+     "q": 0.0001,
+     "unit": 0.0001,
+     "W": 0.00023666352845044933,
+     "B": 0.0002368,
+     "label": "claim too optimistic"
+    }
+   ],
+   "category": "too optimistic"
   },
   {
    "id": "cooper-jacob",
@@ -118,7 +224,7 @@
      },
      "with_exact_euler_constant": {
       "bound": 0.002472,
-      "error_at_least": 0.0024703391335782923,
+      "error_at_least": 0.002470339133578292,
       "witness": {
        "u": 0.01
       }
@@ -128,7 +234,7 @@
      "u_max": 0.02,
      "proven_upper_bound": 0.005931,
      "proven_upper_bound_pct": "0.5931%",
-     "witness_lower_bound": 0.005927424731445735,
+     "witness_lower_bound": 0.005927424731445734,
      "witness_lower_bound_pct": "0.5927%",
      "witness_point": {
       "u": 0.02
@@ -162,14 +268,14 @@
      "u_max": 0.1,
      "proven_upper_bound": 0.05354,
      "proven_upper_bound_pct": "5.354%",
-     "witness_lower_bound": 0.05350682071780897,
+     "witness_lower_bound": 0.05350682071780896,
      "witness_lower_bound_pct": "5.35%",
      "witness_point": {
       "u": 0.1
      },
      "with_exact_euler_constant": {
       "bound": 0.05355,
-      "error_at_least": 0.05351541400084774,
+      "error_at_least": 0.053515414000847736,
       "witness": {
        "u": 0.1
       }
@@ -186,22 +292,74 @@
    "monotone_note": "Every proven bound sits just above the value at the range's upper end, and every witness is that end: the error grows with u.",
    "verdicts": [
     {
-     "claim": "u < 0.05: error less than 2% (Kruseman and de Ridder)",
-     "verdict": "claim holds only to rounding",
-     "why": "the error approaches 2% as u nears 0.05 (proven between 2% and 2.002%): above 2% by a few thousandths of a percentage point"
+     "claim": "error less than 2% for u < 0.05 (Kruseman and de Ridder 1994) [later source]",
+     "verdict": "holds only to rounding",
+     "why": "quoted 2%; proven between 2.0003% and 2.002%: above the quoted figure by 0.016% of it at least, and equal to it at the digits quoted. Largest at u = 0.05, the end of the range"
     },
     {
-     "claim": "u < 0.10: error less than 5% (Kruseman and de Ridder)",
-     "verdict": "claim too optimistic",
-     "why": "proven at least 5.351% at u = 0.1 (the error exceeds 5% from about u = 0.095; measured, not proven)"
+     "claim": "error less than 5% for u < 0.10 (Kruseman and de Ridder 1994) [later source]",
+     "verdict": "holds only to rounding",
+     "why": "quoted 5%; proven between 5.3506% and 5.354%: above the quoted figure by 7% of it at least, and equal to it at the digits quoted. Largest at u = 0.1, the end of the range"
     },
     {
-     "claim": "thresholds u < 0.01 / 0.02 / 0.05 with no error stated (Lohman, Lang, USGS 95-4012, Kruseman and de Ridder)",
-     "verdict": "no error claimed: proven errors supplied",
-     "why": "u <= 0.01: 0.2466% to 0.2468%, u <= 0.02: 0.5927% to 0.5931%, u <= 0.05: 2% to 2.002%, u <= 0.1: 5.351% to 5.354%"
+     "claim": "thresholds u < 0.01, 0.02 and 0.05 with no error stated (Lohman; Lang; USGS 95-4012; Kruseman and de Ridder) [later source]",
+     "verdict": "proven error supplied",
+     "why": "For u <= 0.01: 0.24664% to 0.2468%; u <= 0.02: 0.59274% to 0.5931%; u <= 0.05: 2.0003% to 2.002%; u <= 0.1: 5.3506% to 5.354%"
     }
    ],
-   "verdict": "original wording not found"
+   "verdict": "holds only to rounding: quoted 2%; proven between 2.0003% and 2.002%: above the quoted figure by 0.016% of it at least, and equal to it at the digits quoted. Largest at u = 0.05, the end of the range",
+   "title": "Cooper-Jacob well test",
+   "area": "groundwater",
+   "range_text": "0 < u <= 0.1",
+   "claim_text": "error less than 2% for u < 0.05 and less than 5% for u < 0.10 (Kruseman and de Ridder)",
+   "error_kind": "relative",
+   "library_formula": "theis-well-drawdown",
+   "witness_lower_bound": 0.05350682071780896,
+   "proven_upper_bound": 0.05354,
+   "witness_point": {
+    "u": 0.1
+   },
+   "headline_result": "table/3",
+   "witness_lower_bound_pct": "5.35%",
+   "proven_upper_bound_pct": "5.354%",
+   "judged": [
+    {
+     "claim": "error less than 2% for u < 0.05 (Kruseman and de Ridder 1994)",
+     "quoted": "2%",
+     "origin": "later source",
+     "status": "proven",
+     "kind": "relative",
+     "detail": "Largest at u = 0.05, the end of the range",
+     "q": 0.02,
+     "unit": 0.01,
+     "W": 0.020003340974445373,
+     "B": 0.02002,
+     "label": "holds only to rounding"
+    },
+    {
+     "claim": "error less than 5% for u < 0.10 (Kruseman and de Ridder 1994)",
+     "quoted": "5%",
+     "origin": "later source",
+     "status": "proven",
+     "kind": "relative",
+     "detail": "Largest at u = 0.1, the end of the range",
+     "q": 0.05,
+     "unit": 0.01,
+     "W": 0.05350682071780896,
+     "B": 0.05354,
+     "label": "holds only to rounding"
+    },
+    {
+     "claim": "thresholds u < 0.01, 0.02 and 0.05 with no error stated (Lohman; Lang; USGS 95-4012; Kruseman and de Ridder)",
+     "quoted": null,
+     "origin": "later source",
+     "status": "proven",
+     "kind": "relative",
+     "detail": "For u <= 0.01: 0.24664% to 0.2468%; u <= 0.02: 0.59274% to 0.5931%; u <= 0.05: 2.0003% to 2.002%; u <= 0.1: 5.3506% to 5.354%",
+     "label": "proven error supplied"
+    }
+   ],
+   "category": "holds only to rounding"
   },
   {
    "id": "colebrook-swamee-jain",
@@ -230,7 +388,7 @@
     "0.25/log10^2, e/D <= 1e-2": {
      "proven_upper_bound": 0.0283,
      "proven_upper_bound_pct": "2.83%",
-     "witness_lower_bound": 0.028279295919229504,
+     "witness_lower_bound": 0.0282792959192295,
      "witness_lower_bound_pct": "2.827%",
      "witness_point": {
       "Re": 5000.0,
@@ -240,7 +398,7 @@
     "0.25/log10^2, e/D <= 0.05": {
      "proven_upper_bound": 0.02996,
      "proven_upper_bound_pct": "2.996%",
-     "witness_lower_bound": 0.0299447057220825,
+     "witness_lower_bound": 0.029944705722082497,
      "witness_lower_bound_pct": "2.994%",
      "witness_point": {
       "Re": 5000.0,
@@ -250,7 +408,7 @@
     "1.325/ln^2, e/D <= 1e-2": {
      "proven_upper_bound": 0.02793,
      "proven_upper_bound_pct": "2.793%",
-     "witness_lower_bound": 0.027911165927737097,
+     "witness_lower_bound": 0.027911165927737094,
      "witness_lower_bound_pct": "2.791%",
      "witness_point": {
       "Re": 5000.0,
@@ -260,7 +418,7 @@
     "1.325/ln^2, e/D <= 0.05": {
      "proven_upper_bound": 0.0296,
      "proven_upper_bound_pct": "2.96%",
-     "witness_lower_bound": 0.029575979504157267,
+     "witness_lower_bound": 0.029575979504157263,
      "witness_lower_bound_pct": "2.957%",
      "witness_point": {
       "Re": 5000.0,
@@ -269,24 +427,60 @@
     }
    },
    "proven_upper_bound": 0.0283,
-   "witness_lower_bound": 0.028279295919229504,
+   "witness_lower_bound": 0.0282792959192295,
    "witness_point": {
     "Re": 5000.0,
     "r": 0.01
    },
    "verdicts": [
     {
-     "claim": "within 1% (unverified attribution)",
+     "claim": "accurate to 2% compared to iterative solutions of the Colebrook equation (Cimbala, Penn State lecture notes) [later source]",
      "verdict": "claim too optimistic",
-     "why": "proven at least 2.828% at Re = 5000, e/D = 0.01 on the narrower range"
+     "why": "quoted 2%; proven between 2.8279% and 2.83%: above the quoted figure by 41% of it at least, and not equal to it at the digits quoted. On e/D up to 0.05: 2.9944% to 2.996%"
     },
     {
-     "claim": "accurate to 2% (Cimbala)",
+     "claim": "within 1% (commonly quoted; no checkable source was found for it) [later source]",
      "verdict": "claim too optimistic",
-     "why": "proven at least 2.828% (e/D <= 1e-2) and 2.994% (e/D <= 0.05)"
+     "why": "quoted 1%; proven between 2.8279% and 2.83%: at least 2.82 times the quoted figure, and not equal to it at the digits quoted"
     }
    ],
-   "verdict": "original wording not found"
+   "verdict": "too optimistic: quoted 2%; proven between 2.8279% and 2.83%: above the quoted figure by 41% of it at least, and not equal to it at the digits quoted. On e/D up to 0.05: 2.9944% to 2.996%",
+   "title": "Swamee-Jain pipe friction",
+   "area": "fluids",
+   "range_text": "Re 5,000-1e8, e/D 1e-6 to 0.01",
+   "claim_text": "accurate to 2% (Cimbala, lecture notes); 1% is also quoted, with no checkable source",
+   "error_kind": "relative",
+   "library_formula": "colebrook-friction-factor",
+   "witness_lower_bound_pct": "2.827%",
+   "proven_upper_bound_pct": "2.83%",
+   "judged": [
+    {
+     "claim": "accurate to 2% compared to iterative solutions of the Colebrook equation (Cimbala, Penn State lecture notes)",
+     "quoted": "2%",
+     "origin": "later source",
+     "status": "proven",
+     "kind": "relative",
+     "detail": "On e/D up to 0.05: 2.9944% to 2.996%",
+     "q": 0.02,
+     "unit": 0.01,
+     "W": 0.0282792959192295,
+     "B": 0.0283,
+     "label": "claim too optimistic"
+    },
+    {
+     "claim": "within 1% (commonly quoted; no checkable source was found for it)",
+     "quoted": "1%",
+     "origin": "later source",
+     "status": "proven",
+     "kind": "relative",
+     "q": 0.01,
+     "unit": 0.01,
+     "W": 0.0282792959192295,
+     "B": 0.0283,
+     "label": "claim too optimistic"
+    }
+   ],
+   "category": "too optimistic"
   },
   {
    "id": "colebrook-haaland",
@@ -312,7 +506,7 @@
    "stated_range": "Re 4e3 to 1e8, e/D 1e-6 to 0.05 (as attributed by Genic et al. 2011)",
    "proven_upper_bound": 0.01425,
    "proven_upper_bound_pct": "1.425%",
-   "witness_lower_bound": 0.014236685619184971,
+   "witness_lower_bound": 0.01423668561918497,
    "witness_lower_bound_pct": "1.423%",
    "witness_point": {
     "Re": 87424.01503375999,
@@ -320,12 +514,46 @@
    },
    "verdicts": [
     {
-     "claim": "up to 1.5% (Praks and Brkic, citing Haaland and Wood-Haaland 1983)",
+     "claim": "relative error up to 1.5% (Praks and Brkic, arXiv:1807.04655, citing Haaland 1983 and Wood and Haaland 1983) [later source]",
      "verdict": "claim holds",
-     "why": "proven at most 1.425%, and at least 1.424% at Re = 87424, e/D = 0.000246"
+     "why": "quoted 1.5%; proven between 1.4236% and 1.425%: the ceiling is at or below the quoted figure"
+    },
+    {
+     "claim": "'explicit, but accurate formulas' (Haaland 1983, abstract; no figure in it) [original]",
+     "verdict": "proven error supplied",
+     "why": "No figure is quoted; the proven error is supplied"
     }
    ],
-   "verdict": "original wording not found; the attributed 1.5% holds"
+   "verdict": "holds: quoted 1.5%; proven between 1.4236% and 1.425%: the ceiling is at or below the quoted figure",
+   "title": "Haaland pipe friction",
+   "area": "fluids",
+   "range_text": "Re 4,000-1e8, e/D 1e-6 to 0.05",
+   "claim_text": "relative error up to 1.5% (Praks and Brkic, citing Haaland 1983)",
+   "error_kind": "relative",
+   "library_formula": "colebrook-friction-factor",
+   "judged": [
+    {
+     "claim": "relative error up to 1.5% (Praks and Brkic, arXiv:1807.04655, citing Haaland 1983 and Wood and Haaland 1983)",
+     "quoted": "1.5%",
+     "origin": "later source",
+     "status": "proven",
+     "kind": "relative",
+     "q": 0.015,
+     "unit": 0.001,
+     "W": 0.01423668561918497,
+     "B": 0.01425,
+     "label": "claim holds"
+    },
+    {
+     "claim": "'explicit, but accurate formulas' (Haaland 1983, abstract; no figure in it)",
+     "quoted": null,
+     "origin": "original",
+     "status": "proven",
+     "kind": "relative",
+     "label": "proven error supplied"
+    }
+   ],
+   "category": "holds"
   }
  ]
 }

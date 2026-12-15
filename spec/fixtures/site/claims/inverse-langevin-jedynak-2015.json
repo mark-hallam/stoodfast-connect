@@ -1,0 +1,202 @@
+{
+ "id": "inverse-langevin-jedynak-2015",
+ "kind": "proven error bound",
+ "name": "Inverse Langevin function, Jedynak's approximant (2015)",
+ "url": "https://stoodfast.com/claims/inverse-langevin-jedynak-2015.json",
+ "page": "https://stoodfast.com/claims/inverse-langevin-jedynak-2015.html",
+ "formula": "L^-1(y) ~ y (3.0 - 2.6 y + 0.7 y^2)/((1 - y)(1 + 0.1 y))",
+ "exact_reference": "the inverse of L(x) = coth x - 1/x: at y = L(x) the exact value is x, so the relative error is A(L(x))/x - 1, swept over x; L on a wide ball by its end values (L increases), L' likewise (L' decreases)",
+ "citation": "R. Jedynak, Rheologica Acta 54, 29 (2015)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0151379,
+  "unit": "relative fraction",
+  "percent_text": "<= 1.5138%",
+  "error_kind": "relative",
+  "range": "0 < y < 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Inverse Langevin function, Jedynak's approximant (2015)",
+   "field": "Fermi-Dirac integrals, inverse Langevin function, Debye heat capacity",
+   "range": "0 < y < 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0151379,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.5138%",
+    "error_kind": "relative",
+    "range": "0 < y < 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.015137554953436962,
+   "error_at_least_text": "1.5137%",
+   "worst_point": {
+    "x": 6.485996508612582
+   },
+   "claim_quoted": "max relative error 1.5% (Wikipedia); less than 1.52% (Petrosyan)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "The maximal relative error for this approximation is 1.5% at the vicinity of x = 0.85.",
+   "source": "Wikipedia, 'Brillouin and Langevin functions', section 'Inverse Langevin function' (secondary)",
+   "url": "https://en.wikipedia.org/wiki/Brillouin_and_Langevin_functions",
+   "claimed_error": 0.015,
+   "kind": "relative"
+  },
+  {
+   "wording": "This expression gives less than 1.52 % of the relative error",
+   "source": "R. Petrosyan, 'Improved approximations for some polymer extension models' (arXiv:1606.02519) (secondary)",
+   "url": "https://arxiv.org/abs/1606.02519",
+   "claimed_error": 0.0152,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "The maximal relative error for this approximation is 1.5% at the vicinity of x = 0.85. (Wikipedia, 'Brillouin and Langevin functions', section 'Inverse Langevin function' (secondary))",
+   "verdict": "holds only to rounding",
+   "why": "quoted 1.5%; proven between 1.5137% and 1.5138%: above the quoted figure by 0.91% of it at least, and equal to it at the digits quoted. Proven between 1.51375% and 1.51379%; worst point y = 0.8458 (x = 6.486)"
+  },
+  {
+   "claim": "This expression gives less than 1.52 % of the relative error (R. Petrosyan, 'Improved approximations for some polymer extension models' (arXiv:1606.02519) (secondary))",
+   "verdict": "claim holds",
+   "why": "quoted 1.52%; proven between 1.5137% and 1.5138%: the ceiling is at or below the quoted figure. Proven between 1.51375% and 1.51379%; worst point y = 0.8458 (x = 6.486)"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 1.5%; proven between 1.5137% and 1.5138%: above the quoted figure by 0.91% of it at least, and equal to it at the digits quoted. Proven between 1.51375% and 1.51379%; worst point y = 0.8458 (x = 6.486)",
+ "original_wording": "NOT FOUND: Jedynak's paper was not read; tested as quoted by the secondary sources named; no original author is said to be wrong",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "freely-jointed-chain-extension",
+  "title": "Force to extend a freely jointed polymer chain",
+  "page": "https://stoodfast.com/formulas/freely-jointed-chain-extension.html",
+  "json": "https://stoodfast.com/formulas/freely-jointed-chain-extension.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "0 <= y < 1 (the whole domain)",
+  "proven_range": "box prover on 0.0001 <= x <= 100000 (y = L(x) from 3.33e-05 to 0.99999); lemma for 0 < x <= 0.0001; lemma for x >= 100000 (y -> 1)",
+  "proven_upper_bound": 0.0151379,
+  "proven_upper_bound_pct": "1.5138%",
+  "witness_lower_bound": 0.015137554953436962,
+  "witness_lower_bound_pct": "1.5137%",
+  "witness_point": {
+   "x": 6.485996508612582
+  },
+  "lemmas": [
+   {
+    "range": "0 < x <= 0.0001 (0 < y <= 3.33e-05)",
+    "bound": 3.3337623180390005e-05,
+    "statement": "1/3 - x^2/45 <= L(x)/x <= 1/3 (partial fractions of coth) and A(y)/y enclosed on [0, x0/3] (Q.sp_il_small_lemma)"
+   },
+   {
+    "range": "x >= 100000 (y >= 0.99999)",
+    "bound": 1.8196180462837223e-05,
+    "statement": "1 - 1/x < L(x) < 1 and x (1 - L(x)) in [1 - 2X/(e^(2X) - 1), 1), with (1 - y) A(y) enclosed on [1 - 1/X, 1] (Q.sp_il_large_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0151379,
+    "largest_enclosed_error": 0.015137890392325989,
+    "boxes": 608,
+    "error_at_least": 0.015137554953436962,
+    "witness": {
+     "x": 6.485996508612582
+    },
+    "box": {
+     "x": [
+      0.0001,
+      100000.0
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.0151379,
+      "proven": true
+     }
+    ],
+    "label": "jedynak-2015",
+    "wall_seconds": 0.1
+   }
+  ],
+  "batch": "4",
+  "library_formula": "freely-jointed-chain-extension",
+  "area": "statphys",
+  "title": "Inverse Langevin function, Jedynak's approximant (2015)",
+  "plain": "A closed form for the inverse Langevin function, which gives the force in a freely jointed polymer chain at a given stretch (rubber elasticity, single-molecule pulling, magnetisation of paramagnets).",
+  "prior_error_analysis": "Maximum relative errors of these approximants are tabulated from numerical sampling (MEASURED) by Benitez and Montans (arXiv:1806.08068, Table 1), and by Kroger (J. Non-Newtonian Fluid Mech. 223, 77, 2015) and Jedynak (J. Non-Newtonian Fluid Mech. 249, 8, 2017), not read here. Ours is a proof of a known figure.",
+  "error_kind": "relative",
+  "box_bound": 0.0151379,
+  "lemma_bounds": [
+   3.3337623180390005e-05,
+   1.8196180462837223e-05
+  ],
+  "claim_text": "max relative error 1.5% (Wikipedia); less than 1.52% (Petrosyan)",
+  "range_text": "0 < y < 1",
+  "spoiled_test": "test_sp_il_two_sided_and_spoiled",
+  "notes": "Witness point x = 6.486, i.e. y = L(x) = 0.845826.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "The maximal relative error for this approximation is 1.5% at the vicinity of x = 0.85. (Wikipedia, 'Brillouin and Langevin functions', section 'Inverse Langevin function' (secondary))",
+    "q": 0.015,
+    "unit": 0.001,
+    "W": 0.015137554953436962,
+    "B": 0.0151379,
+    "measured": false,
+    "detail": "Proven between 1.51375% and 1.51379%; worst point y = 0.8458 (x = 6.486)",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "holds only to rounding"
+   },
+   {
+    "claim": "This expression gives less than 1.52 % of the relative error (R. Petrosyan, 'Improved approximations for some polymer extension models' (arXiv:1606.02519) (secondary))",
+    "q": 0.0152,
+    "unit": 0.0001,
+    "W": 0.015137554953436962,
+    "B": 0.0151379,
+    "measured": false,
+    "detail": "Proven between 1.51375% and 1.51379%; worst point y = 0.8458 (x = 6.486)",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

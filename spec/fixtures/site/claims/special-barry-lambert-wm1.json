@@ -1,0 +1,224 @@
+{
+ "id": "special-barry-lambert-wm1",
+ "kind": "proven error bound",
+ "name": "Barry et al. closed form for the Lambert W function, branch W-1 (1993, quoted 2000)",
+ "url": "https://stoodfast.com/claims/special-barry-lambert-wm1.json",
+ "page": "https://stoodfast.com/claims/special-barry-lambert-wm1.html",
+ "formula": "W-1(x) ~ -1 - s - (2/M1) [1 - 1/(1 + (M1 sqrt(s/2))/(1 + M2 s exp(M3 sqrt(s))))], s = -1 - ln(-x), M1 = 0.3361, M2 = -0.0042, M3 = -0.0201",
+ "exact_reference": "W-1(x), parametrised by p = -W-1 - 1 >= 0, so that x = -(1+p) e^-(1+p) and s = p - ln(1+p): the exact value is -(1+p) with nothing to solve",
+ "citation": "D. A. Barry, J.-Y. Parlange, L. Li, H. Prommer, C. J. Cunningham, F. Stagnitti, 'Analytical approximations for real values of the Lambert W-function', Math. Comput. Simul. 53 (2000) 95-103, doi:10.1016/S0378-4754(00)00172-5 (the W-1 formula is credited there to earlier work of the same group)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0002528,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.02528%",
+  "error_kind": "relative",
+  "range": "-1/e <= x < 0",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Barry et al. closed form for the Lambert W function, branch W-1 (1993, quoted 2000)",
+   "field": "Gamma function, Lambert W, error function and normal distribution: closed forms in general use",
+   "range": "-1/e <= x < 0",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0002528,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.02528%",
+    "error_kind": "relative",
+    "range": "-1/e <= x < 0",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0002526235957299305,
+   "error_at_least_text": "0.025262%",
+   "worst_point": {
+    "p": 490.51429613986096,
+    "W": -491.51429613986096,
+    "s = -1 - ln(-x)": 484.3168051139422,
+    "x": "-exp(-1 - s), about -1.7e-211"
+   },
+   "claim_quoted": "maximum relative error 0.025% (Barry et al.)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "A simple approximation for W-1 with a maximum relative error of only 0.025% is already available [6]",
+   "source": "Barry et al. 2000, section 3.1 (original, read by the independent checker)",
+   "url": "https://infoscience.epfl.ch/record/63499",
+   "claimed_error": 0.00025,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "maximum relative error of 0.025%",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.025%; proven between 0.025262% and 0.02528%: above the quoted figure by 1% of it at least, and equal to it at the digits quoted. Proven between 0.025262% and 0.02528%, at W = -491.5 (s = 484.3, x about -1e-213): above 0.025% as a strict bound, equal to it at the precision quoted. On -1/e <= x <= -1e-98 (p <= 230) the largest error is proven between 0.022277% and 0.02229%"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 0.025%; proven between 0.025262% and 0.02528%: above the quoted figure by 1% of it at least, and equal to it at the digits quoted. Proven between 0.025262% and 0.02528%, at W = -491.5 (s = 484.3, x about -1e-213): above 0.025% as a strict bound, equal to it at the precision quoted. On -1/e <= x <= -1e-98 (p <= 230) the largest error is proven between 0.022277% and 0.02229%",
+ "original_wording": "FOUND: section 3.1, eqs (5)-(6) of the 2000 paper read in full text by the independent checker; constants confirmed; the formula is credited there to Barry, Parlange, Sander and Sivapalan, J. Hydrol. 142 (1993) 29-46 (not read). A 2002 erratum, reported to concern the W0 formula, was not opened",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "-1/e <= x < 0 (the whole branch)",
+  "proven_range": "the whole branch: p in [0, 1] and [1, 1e7] by the box prover (p = 0 is x = -1/e), p >= 1e7 by the lemma",
+  "proven_upper_bound": 0.0002528,
+  "proven_upper_bound_pct": "0.02528%",
+  "witness_lower_bound": 0.0002526235957299305,
+  "witness_lower_bound_pct": "0.025262%",
+  "witness_point": {
+   "p": 490.51429613986096,
+   "W": -491.51429613986096,
+   "s = -1 - ln(-x)": 484.3168051139422,
+   "x": "-exp(-1 - s), about -1.7e-211"
+  },
+  "lemmas": [
+   {
+    "range": "p = -W - 1 >= 1e7",
+    "bound": 1.611809415646364e-06,
+    "statement": "for s beyond (2/M3)^2 the factor s exp(M3 sqrt s) decreases, so D = 1 + M2 s exp(M3 sqrt s) stays in (0, 1] and approx - W lies in (-2/M1, ln(1 + p)); divided by 1 + p (Q.sf_barry_wm1_large_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0002528,
+    "largest_enclosed_error": 0.000252799455812404,
+    "boxes": 5793,
+    "error_at_least": 0.0002526235957299305,
+    "witness": {
+     "p": 490.51429613986096
+    },
+    "box": {
+     "p": [
+      1,
+      10000000.0
+     ]
+    },
+    "log_scale": [
+     "p"
+    ],
+    "seconds": 0.6,
+    "attempts": [
+     {
+      "bound": 0.0002528,
+      "proven": true
+     }
+    ],
+    "label": "Barry W-1, p in [1, 1e7]",
+    "wall_seconds": 0.6
+   },
+   {
+    "proven": true,
+    "bound": 0.0002528,
+    "largest_enclosed_error": 0.00025104759720253987,
+    "boxes": 103,
+    "error_at_least": 7.391974455616978e-05,
+    "witness": {
+     "p": 0.6484375
+    },
+    "box": {
+     "p": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "label": "Barry W-1, p in [0, 1]",
+    "wall_seconds": 0.0
+   },
+   {
+    "proven": true,
+    "bound": 0.0002229,
+    "largest_enclosed_error": 0.0002228993873835143,
+    "boxes": 2123,
+    "error_at_least": 0.00022277823108789258,
+    "witness": {
+     "p": 5.226742136478424
+    },
+    "box": {
+     "p": [
+      0,
+      230
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.2,
+    "attempts": [
+     {
+      "bound": 0.0002229,
+      "proven": true
+     }
+    ],
+    "label": "Barry W-1, p in [0, 230] (x <= about -1e-98)",
+    "wall_seconds": 0.2
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "special",
+  "title": "Barry et al. closed form for the Lambert W function, branch W-1 (1993, quoted 2000)",
+  "plain": "An explicit formula for the lower real branch of W on -1/e <= x < 0, used the same way as the principal-branch formula.",
+  "prior_error_analysis": "the authors' own numerical maximum (0.025%); no proof found R. M. Howard (AppliedMath 5, 66, 2025) reports a relative error bound of 2.53e-4 for this approximation, in agreement with the proven figure.",
+  "error_kind": "relative",
+  "box_bound": 0.0002528,
+  "lemma_bounds": [
+   1.611809415646364e-06
+  ],
+  "moderate_x": {
+   "range": "p in [0, 230], that is -1/e <= x <= -231 e^-231 (about -1e-98)",
+   "proven_upper_bound": 0.0002229,
+   "witness_lower_bound": 0.00022277823108789258,
+   "witness_point": {
+    "p": 5.226742136478424
+   }
+  },
+  "claim_text": "maximum relative error 0.025% (Barry et al.)",
+  "range_text": "-1/e <= x < 0",
+  "spoiled_test": "test_sf_barry_two_sided_and_spoiled",
+  "notes": "The formula is evaluated as -1 - s - sqrt(2s)/(D + M1 sqrt(s/2)), identical to the printed form wherever D = 1 + M2 s exp(M3 sqrt s) is not 0 and equal to its continuous value where D = 0 (near s = 346). The stated 0.025% is kept strictly for every x <= -1.2e-182 (largest error there 0.022277%, computed); it is passed only for x between -1e-182 and -1e-244, far below anything in ordinary use but inside double-precision range.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "maximum relative error of 0.025%",
+    "q": 0.00025,
+    "unit": 1e-05,
+    "W": 0.0002526235957299305,
+    "B": 0.0002528,
+    "measured": false,
+    "detail": "Proven between 0.025262% and 0.02528%, at W = -491.5 (s = 484.3, x about -1e-213): above 0.025% as a strict bound, equal to it at the precision quoted. On -1/e <= x <= -1e-98 (p <= 230) the largest error is proven between 0.022277% and 0.02229%",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

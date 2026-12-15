@@ -1,0 +1,217 @@
+{
+ "id": "as-4-3-101-tan",
+ "kind": "proven error bound",
+ "name": "Tangent, tan(x)/x on 0 <= x <= pi/4, even polynomial of degree 12 (Abramowitz and Stegun 4.3.101)",
+ "url": "https://stoodfast.com/claims/as-4-3-101-tan.json",
+ "page": "https://stoodfast.com/claims/as-4-3-101-tan.html",
+ "formula": "tan(x)/x ~ 1 + a2 x^2 + ... + a12 x^12; a2..a12 = 0.3333314036, 0.1333923995, 0.0533740603, 0.0245650893, 0.0029005250, 0.0095168091",
+ "exact_reference": "tan(x)/x by its power series in x^2 (31 terms and a proven remainder), subtracted from the polynomial coefficient by coefficient, so no 0/0 is formed at x = 0; swept over s in [0, 1] with x = s pi/4",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.3.101, p. 76, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation B. Carlson and M. Goldstein, Rational Approximation of Functions, Los Alamos Scientific Laboratory report LA-1943 (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 2.454e-08,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 2.454e-8 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 <= x <= pi/4",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Tangent, tan(x)/x on 0 <= x <= pi/4, even polynomial of degree 12 (Abramowitz and Stegun 4.3.101)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 <= x <= pi/4",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 2.454e-08,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 2.454e-8 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x <= pi/4",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 2.4519126547454166e-08,
+   "error_at_least_text": "2.4519e-8",
+   "worst_point": {
+    "s": 0.9811575466394425
+   },
+   "claim_quoted": "|eps| <= 2e-8 (A&S 4.3.101)",
+   "verdict": "too optimistic (one claim or reading; another holds)"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "tan x / x = 1 + a2 x^2 + ... + a12 x^12 + eps(x), |eps(x)| <= 2 x 10^-8  [0 <= x <= pi/4]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.3.101, p. 76 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_76.htm",
+   "claimed_error": 2e-08,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| <= 2e-8, eps as the handbook prints it: the error of tan x / x (handbook 4.3.101) [original]",
+   "verdict": "claim too optimistic",
+   "why": "quoted 2e-8; proven between 2.4519e-8 and 2.454e-8: above the quoted figure by 22% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. The printed figure is passed on five stretches of x between 0.32 and 0.78 (computed)"
+  },
+  {
+   "claim": "the same printed bound read on tan x itself: x times the printed polynomial against tan x [original]",
+   "verdict": "claim holds",
+   "why": "quoted 2e-8; proven between 1.8896e-8 and 1.891e-8: the ceiling is at or below the quoted figure. Carlson and Goldstein's report, the source the handbook names, was not found online, so which error they bounded is not known"
+  }
+ ],
+ "verdict": "too optimistic (one claim or reading; another holds): quoted 2e-8; proven between 2.4519e-8 and 2.454e-8: above the quoted figure by 22% of it at least. Rounded to the digits quoted it gives the quoted figure, but an overshoot of more than a tenth is not called rounding. The printed figure is passed on five stretches of x between 0.32 and 0.78 (computed)",
+ "original_wording": "FOUND: read on the scanned page 76 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_76.htm); in plain-text transcription: \"tan x / x = 1 + a2 x^2 + ... + a12 x^12 + eps(x), |eps(x)| <= 2 x 10^-8  [0 <= x <= pi/4]\". The handbook's own source (Carlson and Goldstein 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 <= x <= pi/4",
+  "proven_range": "0 <= x <= pi/4 by the box prover: the whole printed range, both ends included",
+  "proven_upper_bound": 2.454e-08,
+  "proven_upper_bound_text": "2.454e-8",
+  "witness_lower_bound": 2.4519126547454166e-08,
+  "witness_lower_bound_text": "2.4519e-8",
+  "witness_point": {
+   "s": 0.9811575466394425
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 2.454e-08,
+    "largest_enclosed_error": 2.452737801250353e-08,
+    "boxes": 82,
+    "error_at_least": 2.4519126547454166e-08,
+    "witness": {
+     "s": 0.9811575466394425
+    },
+    "box": {
+     "s": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 2.454e-08,
+      "proven": true
+     }
+    ],
+    "label": "4.3.101 whole range",
+    "wall_seconds": 0.0
+   },
+   {
+    "proven": true,
+    "bound": 1.891e-08,
+    "largest_enclosed_error": 1.890494047656918e-08,
+    "boxes": 67,
+    "error_at_least": 1.8896922320544632e-08,
+    "witness": {
+     "s": 0.981416457295418
+    },
+    "box": {
+     "s": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 1.891e-08,
+      "proven": true
+     }
+    ],
+    "label": "4.3.101 second reading (error of tan x itself)",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Tangent, tan(x)/x on 0 <= x <= pi/4, even polynomial of degree 12 (Abramowitz and Stegun 4.3.101)",
+  "plain": "A polynomial for the tangent on 0 <= x <= pi/4, from the handbook's table of approximations used in early computer libraries.",
+  "prior_error_analysis": "none found: the handbook's figure is copied widely without a derivation, and no published statement of the true largest error of the formula as printed was found.",
+  "error_kind": "absolute",
+  "box_bound": 2.454e-08,
+  "lemma_bounds": [],
+  "claim_text": "|eps| <= 2e-8 (A&S 4.3.101)",
+  "range_text": "0 <= x <= pi/4",
+  "spoiled_test": "test_as_circular_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps). Witness s = 0.981158, that is x = s pi/4 = 0.770599.",
+  "measured": {
+   "label": "MEASURED (sampled on a grid of points; each sampled value is enclosed by ball arithmetic, but the largest over the grid is not a proven maximum)",
+   "x_times_eps_max": 1.8896660198664925e-08,
+   "at_s": 0.9815,
+   "text": "x eps(x), the error of the formula read as one for tan x itself, is at most 1.89e-08 on the grid; the handbook defines eps for tan(x)/x"
+  },
+  "second_reading": {
+   "what": "error of tan x itself: x times the printed polynomial against tan x, that is x eps(x)",
+   "witness_lower_bound": 1.8896922320544632e-08,
+   "proven_upper_bound": 1.891e-08,
+   "witness_point": {
+    "s": 0.981416457295418
+   },
+   "status": "proven"
+  },
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "|eps| <= 2e-8, eps as the handbook prints it: the error of tan x / x (handbook 4.3.101)",
+    "quoted": "2e-8",
+    "origin": "original",
+    "reading_of": "the printed bound",
+    "detail": "The printed figure is passed on five stretches of x between 0.32 and 0.78 (computed)",
+    "status": "proven",
+    "kind": "absolute",
+    "q": 2e-08,
+    "unit": 1e-08,
+    "W": 2.4519126547454166e-08,
+    "B": 2.454e-08,
+    "label": "claim too optimistic"
+   },
+   {
+    "claim": "the same printed bound read on tan x itself: x times the printed polynomial against tan x",
+    "quoted": "2e-8",
+    "origin": "original",
+    "reading_of": "the printed bound",
+    "detail": "Carlson and Goldstein's report, the source the handbook names, was not found online, so which error they bounded is not known",
+    "status": "proven",
+    "kind": "absolute",
+    "q": 2e-08,
+    "unit": 1e-08,
+    "W": 1.8896922320544632e-08,
+    "B": 1.891e-08,
+    "label": "claim holds"
+   }
+  ],
+  "category": "too optimistic (one claim or reading; another holds)",
+  "label_before": "too optimistic"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic (one claim or reading; another holds)",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

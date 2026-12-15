@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 
@@ -70,3 +71,32 @@ def test_installed_entry_points():
         exe = [sys.executable, "-m", "stoodfast.cli" if cmd[0] == "stoodfast" else "stoodfast.mcp_server", cmd[1]]
         done = subprocess.run(exe, capture_output=True, text=True, timeout=60)
         assert done.returncode == 0 and __version__ in done.stdout
+        assert re.search(r"snapshot of the site release \d{4}-\d{2}-\d{2}", done.stdout), done.stdout
+
+
+def test_claims_on_the_command_line_never_show_an_absolute_error_as_a_percent(fixture_lib, capsys, monkeypatch):
+    import stoodfast
+    monkeypatch.setattr(stoodfast, "_default", fixture_lib)
+    monkeypatch.setattr("stoodfast.cli.Library", lambda *a, **k: fixture_lib)
+    assert main(["claims", "as-17-3-36-elliptic-e"]) == 0
+    out = capsys.readouterr().out
+    assert "Proven worst error: <= 1.572e-8 (absolute error) on 0 <= m < 1" in out and "Label: holds" in out
+    assert "Source check: independently checked (CONFIRMED)" in out
+    assert not any("%" in line for line in out.splitlines() if line.startswith("Proven worst error"))
+    assert main(["claims", "--query", "abramowitz stegun 26.2.16"]) == 0
+    out = capsys.readouterr().out
+    assert "as-26-2-16-normal-cdf" in out and "<= 0.00001154 (absolute error); label: too optimistic" in out
+    assert main(["claims", "randles-sevcik-peak"]) == 0
+    out = capsys.readouterr().out
+    assert "Certified value:" in out and "Label:" not in out
+
+
+def test_search_on_the_command_line_says_not_in_the_library_and_keeps_near_matches_apart(fixture_lib, capsys, monkeypatch):
+    monkeypatch.setattr("stoodfast.cli.Library", lambda *a, **k: fixture_lib)
+    assert main(["search", "Black-Scholes option price"]) == 0
+    out = capsys.readouterr().out
+    assert out.startswith("0 of 0 matches. Not in the Stoodfast library")
+    assert main(["search", "Colebrook zzqxv"]) == 0
+    out = capsys.readouterr().out
+    assert "0 of 0 matches" in out and "Words that match nothing in the library: zzqxv" in out
+    assert "near match (not a result): colebrook-friction-factor" in out and "[lacks: zzqxv]" in out

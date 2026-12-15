@@ -1,0 +1,196 @@
+{
+ "id": "mech-ellipse-ynot",
+ "kind": "proven error bound",
+ "name": "The YNOT formula for the perimeter of an ellipse (Maertens 2000)",
+ "url": "https://stoodfast.com/claims/mech-ellipse-ynot.json",
+ "page": "https://stoodfast.com/claims/mech-ellipse-ynot.html",
+ "formula": "P ~ 4 (a^y + b^y)^(1/y), y = ln 2/ln(pi/2) = 1.5349285...",
+ "exact_reference": "P = 4 a E(e^2), E the complete elliptic integral of the second kind, e^2 = 1 - (b/a)^2, enclosed in Arb as (pi/2) 2F1(-1/2, 1/2; 1; m), monotone in m (nullius.published2a.ellip_e). Error = formula/exact - 1; input x = b/a.",
+ "citation": "R. Maertens 2000 (and N. Tasdelen 1959), as presented by G. P. Michon, Numericana",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.00361917,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.36192%",
+  "error_kind": "relative",
+  "range": "all ellipses (b/a from 0 to 1)",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "The YNOT formula for the perimeter of an ellipse (Maertens 2000)",
+   "field": "Pendulum period, ellipse perimeter, column effective-length factors",
+   "range": "all ellipses (b/a from 0 to 1)",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.00361917,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.36192%",
+    "error_kind": "relative",
+    "range": "all ellipses (b/a from 0 to 1)",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0036189887348740753,
+   "error_at_least_text": "0.36189%",
+   "worst_point": {
+    "x": 0.19992449560488712,
+    "b/a": 0.19992449560488712,
+    "eccentricity": 0.9798113063529791
+   },
+   "claim_quoted": "relative error always less than 0.3619% (Numericana)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "The relative error of the YNOT formula is always less than 0.3619%",
+   "source": "G. P. Michon, Numericana, 'Perimeter of an Ellipse' (read)",
+   "url": "https://www.numericana.com/answer/ellipse.htm",
+   "claimed_error": 0.003619,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "The relative error of the YNOT formula is always less than 0.3619% (G. P. Michon)",
+   "verdict": "claim holds",
+   "why": "quoted 0.3619%; proven between 0.36189% and 0.3619%: the ceiling is at or below the quoted figure. Over all ellipses the largest error is proven between 0.361898% and 0.361917%, at b/a = 0.19992 (eccentricity 0.979811); quoted 0.3619%"
+  }
+ ],
+ "verdict": "holds: quoted 0.3619%; proven between 0.36189% and 0.3619%: the ceiling is at or below the quoted figure. Over all ellipses the largest error is proven between 0.361898% and 0.361917%, at b/a = 0.19992 (eccentricity 0.979811); quoted 0.3619%",
+ "original_wording": "NOT FOUND: no primary publication; tested as stated on the Numericana page (read).",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "ellipse-perimeter-ramanujan",
+  "title": "Perimeter of an ellipse",
+  "page": "https://stoodfast.com/formulas/ellipse-perimeter-ramanujan.html",
+  "json": "https://stoodfast.com/formulas/ellipse-perimeter-ramanujan.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "all ellipses, 0 <= b/a <= 1 (eccentricity 0 to 1)",
+  "proven_range": "0 <= b/a <= 1: [1e-09, 1] by the box prover (log scale), [0, 1e-09] by the flat-end lemma; the circle b/a = 1 is inside the box",
+  "proven_upper_bound": 0.00361917,
+  "proven_upper_bound_pct": "0.36192%",
+  "witness_lower_bound": 0.0036189887348740753,
+  "witness_lower_bound_pct": "0.36189%",
+  "witness_point": {
+   "x": 0.19992449560488712,
+   "b/a": 0.19992449560488712,
+   "eccentricity": 0.9798113063529791
+  },
+  "lemmas": [
+   {
+    "range": "0 <= b/a <= 1e-09",
+    "bound": 1.5707963243276544e-09,
+    "statement": "1 <= E(1 - x^2) <= 1 + (pi/2) x (from cos t <= sqrt(cos^2 t + x^2 sin^2 t) <= cos t + x), so the exact P/a lies in [4, 4 + 2 pi delta]; the formula is enclosed over the ball 0 <= x <= delta by ball arithmetic (Q.me_ell_flat_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.00361917,
+    "largest_enclosed_error": 0.0036191454019948947,
+    "boxes": 153,
+    "error_at_least": 0.0036189887348740753,
+    "witness": {
+     "x": 0.19992449560488712
+    },
+    "box": {
+     "x": [
+      1e-09,
+      1
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.00361917,
+      "proven": true
+     }
+    ],
+    "label": "ellipse YNOT, b/a 1e-09-1",
+    "wall_seconds": 0.2
+   },
+   {
+    "proven": true,
+    "bound": 0.003619,
+    "largest_enclosed_error": 0.003618997274846994,
+    "boxes": 180,
+    "error_at_least": 0.003618988734046496,
+    "witness": {
+     "x": 0.19992059881421004
+    },
+    "box": {
+     "x": [
+      1e-09,
+      1
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 0.1,
+    "label": "ellipse YNOT at the claimed 0.003619",
+    "wall_seconds": 0.1
+   }
+  ],
+  "batch": "4",
+  "library_formula": "ellipse-perimeter-ramanujan",
+  "area": "mech",
+  "title": "The YNOT formula for the perimeter of an ellipse (Maertens 2000)",
+  "plain": "A one-line perimeter formula with a single exponent, exact for the circle and for the flat ellipse; popular in programming forums.",
+  "prior_error_analysis": "Numericana gives the maximum and the eccentricity where it occurs (0.979811), a numerical result (MEASURED). We found no proof; ours is a proof of a known figure.",
+  "error_kind": "relative",
+  "box_bound": 0.00361917,
+  "lemma_bounds": [
+   1.5707963243276544e-09
+  ],
+  "claim_text": "relative error always less than 0.3619% (Numericana)",
+  "range_text": "all ellipses (b/a from 0 to 1)",
+  "spoiled_test": "test_me_ellipse_bounds_two_sided_and_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "The relative error of the YNOT formula is always less than 0.3619% (G. P. Michon)",
+    "q": 0.003619,
+    "unit": 1e-06,
+    "W": 0.0036189887348740753,
+    "B": 0.003619,
+    "measured": false,
+    "detail": "Over all ellipses the largest error is proven between 0.361898% and 0.361917%, at b/a = 0.19992 (eccentricity 0.979811); quoted 0.3619%",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

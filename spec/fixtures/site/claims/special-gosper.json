@@ -1,0 +1,182 @@
+{
+ "id": "special-gosper",
+ "kind": "proven error bound",
+ "name": "Gosper's factorial approximation (as given in MathWorld)",
+ "url": "https://stoodfast.com/claims/special-gosper.json",
+ "page": "https://stoodfast.com/claims/special-gosper.html",
+ "formula": "x! ~ sqrt((2x + 1/3) pi) (x/e)^x",
+ "exact_reference": "Gamma(x+1) = x! for real x (the gamma function). ln Gamma = Stirling's leading terms + Binet's function mu(x); mu is enclosed from Arb's ln Gamma for x <= 8 or 16 (monotone, so by its end values) and, beyond, by Stirling's series in t = 1/x with the first neglected term as a proven remainder bound (the series is enveloping for real x > 0), which also covers the limit x -> oo",
+ "citation": "Attributed to R. W. Gosper in MathWorld, 'Stirling's Approximation', eq. (26) (no reference given there). The PNAS paper often cited for it (R. W. Gosper, 'Decision procedure for indefinite hypergeometric summation', Proc. Natl. Acad. Sci. USA 75 (1978) 40-42) was read by the independent checker and does not contain it",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.003981,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.3981%",
+  "error_kind": "relative",
+  "range": "x >= 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Gosper's factorial approximation (as given in MathWorld)",
+   "field": "Gamma function, Lambert W, error function and normal distribution: closed forms in general use",
+   "range": "x >= 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.003981,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.3981%",
+    "error_kind": "relative",
+    "range": "x >= 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.003978192823494735,
+   "error_at_least_text": "0.39781%",
+   "worst_point": {
+    "x": 1.0
+   },
+   "claim_quoted": "'a better approximation' (MathWorld; no figure)",
+   "verdict": "proven error supplied"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Gosper has noted that a better approximation to n! ... is given by ...; yielding sqrt(pi/3) approx 1.02333 instead of 0 obtained with the conventional Stirling approximation [for 0!]",
+   "source": "MathWorld, 'Stirling's Approximation' (read)",
+   "url": "https://mathworld.wolfram.com/StirlingsApproximation.html"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "a better approximation than Stirling's (no figure)",
+   "verdict": "proven error supplied",
+   "why": "Proven between 0.3978% and 0.3981% at x = 1, the largest error on x >= 1 (Stirling's own is 7.79% there)"
+  }
+ ],
+ "verdict": "proven error supplied: Proven between 0.3978% and 0.3981% at x = 1, the largest error on x >= 1 (Stirling's own is 7.79% there)",
+ "original_wording": "NOT FOUND in a primary source: Gosper 1978 (PNAS) was read and does not contain the formula; no primary source was located. Tested as given in MathWorld, which gives no error figure; no original author is said to be wrong",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "no range given; tested on x >= 1",
+  "proven_range": "every real x >= 1: [1, 8] by the box prover with Arb's ln Gamma, x >= 8 over t = 1/x. Not covered here: 0 < x < 1 (at x = 0 the formula gives sqrt(pi/3))",
+  "proven_upper_bound": 0.003981,
+  "proven_upper_bound_pct": "0.3981%",
+  "witness_lower_bound": 0.003978192823494735,
+  "witness_lower_bound_pct": "0.39781%",
+  "witness_point": {
+   "x": 1.0
+  },
+  "lemmas": [
+   {
+    "range": "x >= 8",
+    "bound": 0.003981,
+    "statement": "mu(x) = ln Gamma(x) - (x - 1/2) ln x + x - (1/2) ln(2 pi) equals Stirling's series to 15 terms plus a remainder no larger than the 16th term, and the same for the derivative (DLMF 5.11(ii); Alzer 1997, Theorem 8: complete monotonicity of the remainders). The error is then proven over t = 1/x by the box prover, t = 0 (x -> oo) included (Q.sf_mu_t)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.003981,
+    "largest_enclosed_error": 0.0039790412315956,
+    "boxes": 18,
+    "error_at_least": 0.003978192823494735,
+    "witness": {
+     "x": 1.0
+    },
+    "box": {
+     "x": [
+      1,
+      8
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.003981,
+      "proven": true
+     }
+    ],
+    "label": "Gosper, x in [1, 8]",
+    "wall_seconds": 0.0
+   },
+   {
+    "proven": true,
+    "bound": 0.003981,
+    "largest_enclosed_error": 0.00013780658323100063,
+    "boxes": 1,
+    "error_at_least": 2.6262056982492418e-05,
+    "witness": {
+     "t": 0.0625
+    },
+    "box": {
+     "t": [
+      0,
+      0.125
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "label": "Gosper, x >= 8",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "special",
+  "title": "Gosper's factorial approximation (as given in MathWorld)",
+  "plain": "A one-symbol change to Stirling's formula that makes it several times more accurate; quoted in MathWorld and used in quick factorial estimates.",
+  "prior_error_analysis": "none found in the sources read (sharper Gosper-type inequalities are published, for example by C. Mortici, 2011; not read here)",
+  "error_kind": "relative",
+  "box_bound": 0.003981,
+  "lemma_bounds": [],
+  "point_values": {
+   "x = 0": {
+    "value_minus_1_between": [
+     0.023326707946488487,
+     0.023326707946488487
+    ],
+    "note": "sqrt(pi/3) - 1, exact arithmetic; MathWorld's 1.02333 is correct"
+   }
+  },
+  "not_covered": "0 < x < 1",
+  "claim_text": "'a better approximation' (MathWorld; no figure)",
+  "range_text": "x >= 1",
+  "spoiled_test": "test_sf_gamma_bounds_two_sided_and_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "a better approximation than Stirling's (no figure)",
+    "q": null,
+    "detail": "Proven between 0.3978% and 0.3981% at x = 1, the largest error on x >= 1 (Stirling's own is 7.79% there)",
+    "kind": "relative",
+    "status": "proven",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "proven error supplied",
+  "label_before": "proven error supplied"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "proven error supplied",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

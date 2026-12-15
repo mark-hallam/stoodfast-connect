@@ -19,13 +19,16 @@ from .accuracy import accuracy_of, brief as accuracy_brief
 from .cite import citation as make_citation
 from .derive import search_doc
 from .errors import (EvaluationTimeout, InvalidInput, NotFound, Refused, StoodfastError)
-from .index import SearchIndex, normalize_site_index, symbol_key, tokens
+from .index import SearchIndex, claim_words, empty_search_note, normalize_site_index, site_name, stem, symbol_key, tokens
 from .safe_eval import Deadline, build, constant_value, make_backend, parse, read_number, read_test_point
 from .safe_eval import _NUMBER as NUMBER_RE
 from .store import Doc, Store
 
 _NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
 SUMMARY_FORMS = ("text", "latex", "python")
+SITE_STOP = frozenset("and are for from its that the this with".split())   # function words the site's word index leaves out
+SITE_MAX_WORDS = 8          # words of one query that are looked up in the site's word index
+NEAR_MATCHES = 5
 
 
 def inputs_text(value, be) -> str:
@@ -157,11 +160,37 @@ class Library:
     def search_formulas(self, query: str = "", field: Optional[str] = None, symbol: Optional[str] = None,
                         quantity: Optional[str] = None, status: Optional[str] = None,
                         limit: int = 10, offset: int = 0):
+        """What counts as a result is the site's own lookup rule (formulas/keywords/index.json): "for several
+        words, keep the ids that every word lists". Every word of the query of three letters or more that is not
+        a function word must list the formula (the word itself, its singular, or joined to its neighbour: "black
+        body" finds "blackbody"), or the whole query must be a name, the id or a symbol of the formula. Otherwise
+        the result is empty. Formulas that match only some of the words are never results: when there is no
+        result, those that match at least half the words are offered under near_matches."""
         if not (query or field or symbol or quantity or status):
             raise InvalidInput("give a query, or at least one of field, symbol, quantity, status")
         index = self._index()
         entries, field_names, doc = self._catalog()
-        found = index.search(query or "", field, symbol, quantity, status, limit, offset)
+        query = query or ""
+        site_words = self._site_word_search(index, entries, query, symbol) if query.strip() else None
+        if site_words is not None:                    # the site's word lists are at hand: its rule, its lists
+            allowed = set(index.search("", field, symbol, quantity, status, limit=len(index.docs) + 1)["ids"])
+            scores, coverage, matched, words, not_checked = site_words
+            order = sorted((i for i in scores if i in allowed), key=lambda i: (-scores[i], i))
+            ranked = [i for i in order if coverage.get(i, 0.0) >= 1.0]
+            near = []
+            if not ranked:
+                for i in [i for i in order if coverage.get(i, 0.0) >= 0.5][:NEAR_MATCHES]:
+                    have = matched.get(i, set())
+                    near.append({"id": i, "coverage": round(coverage.get(i, 0.0), 3),
+                                 "matched": [w for w in words if w in have], "missing": [w for w in words if w not in have]})
+            ever = set().union(*matched.values()) if matched else set()
+            page = ranked[offset: offset + limit]
+            found = {"total": len(ranked), "ids": page, "scores": {i: round(scores[i], 4) for i in page},
+                     "coverage": {i: 1.0 for i in page}, "near": near,
+                     "unmatched": [] if ranked else [w for w in words if w not in ever]}
+        else:
+            not_checked = []
+            found = index.search(query, field, symbol, quantity, status, limit, offset)
         results = []
         for i in found["ids"]:
             e, d = entries[i], index.docs[i]
@@ -182,12 +211,86 @@ class Library:
                                                                ("quantity", quantity), ("status", status)) if v},
                 "total": found["total"], "offset": offset, "count": len(results), "results": results,
                 "library_size": len(entries)}
+        if site_words is not None:
+            data["index"] = "site index files"
         if not results:
-            data["note"] = "No match. The formula may not be in Stoodfast: say so and do not cite Stoodfast for it."
-        elif query and offset == 0 and all(h["coverage"] < 1.0 for h in results):
-            data["note"] = ("No formula matches every word of the query (coverage < 1): these are partial matches. "
-                            "The formula asked for may not be in Stoodfast; check before citing.")
+            if found["unmatched"]:
+                data["unmatched_words"] = found["unmatched"]
+            near = [{"id": n["id"], "title": entries[n["id"]].get("title"), "computes": entries[n["id"]].get("computes"),
+                     "coverage": n["coverage"], "matched_words": n["matched"], "missing_words": n["missing"],
+                     "json": entries[n["id"]].get("json") or f"{self.store.base_url}/formulas/{n['id']}.json"}
+                    for n in found["near"] if n["id"] in entries]
+            if near and offset == 0:
+                data["near_matches"] = near
+            data["note"] = empty_search_note(bool(query.strip()), "near_matches" in data)
+        if not_checked:
+            data["words_not_checked"] = not_checked
+            data["words_note"] = f"only the first {SITE_MAX_WORDS} words of a query are checked; the others were not"
         return data, self._citation(doc)
+
+    def _site_words(self, word: str) -> list:
+        """Formula ids the site's word index lists for one word (lower case, three letters or more), title matches first."""
+        if not re.fullmatch(r"[a-z0-9]{3,64}", word):
+            return []
+        containers, _main, _doc = self._split_file(f"formulas/keywords/{word[:2]}.json", "words", [word])
+        for c in containers:
+            if isinstance(c.get(word), list):
+                return [i for i in c[word] if isinstance(i, str) and spec.ID_RE.match(i)]
+        return []
+
+    def _site_word_search(self, index: SearchIndex, entries: dict, query: str, symbol: Optional[str]):
+        """Score a query against the site's word lists, as the hosted connector does. Returns
+        (scores, coverage, words matched per formula, the words checked, the words not checked), or None when
+        the site's word index is not at hand (an older cache): the caller then ranks with its own index.
+
+        Each word adds ln(1 + 2000/n) * (1 + 0.5 * (1 - position/n)) for a formula at `position` in the word's
+        list of n formulas; the sum is scaled by coverage; then +40 when the whole query is a name of the formula
+        (+10 more for the first formula under that name), +100 when it is the formula's id, +20 when a one-word
+        query is exactly one of its symbols (+40 when that symbol is its output)."""
+        live = self.store.mode != "offline"
+        listing, _doc = self.store.try_json("formulas/keywords/index.json", live_on_miss=live)
+        if not isinstance(listing, dict) or not isinstance(listing.get("shards"), list):
+            return None
+        phrase = site_name(query)
+        all_words = list(dict.fromkeys(w for w in phrase.split(" ") if len(w) >= 3 and w not in SITE_STOP))
+        words = all_words[:SITE_MAX_WORDS]
+        scores: dict = {}
+        matched: dict = {}
+        coverage: dict = {}
+
+        def add(ids: list, marks: tuple) -> None:
+            weight = math.log(1 + 2000 / max(1, len(ids)))
+            for pos, i in enumerate(ids):
+                if i not in entries:
+                    continue                                  # listed in an index but not in the catalogue: not shown
+                scores[i] = scores.get(i, 0.0) + weight * (1 + 0.5 * (1 - pos / len(ids)))
+                matched.setdefault(i, set()).update(marks)
+
+        for w in words:
+            add(self._site_words(w) or self._site_words(stem(w)), (w,))
+        for x, y in zip(words, words[1:]):                    # "black body" also finds "blackbody"
+            add(self._site_words(x + y), (x, y))
+        for i in list(scores):
+            coverage[i] = len(matched[i]) / len(words)
+            scores[i] *= (0.3 + 0.7 * coverage[i]) ** 2
+        # the whole query as a name; failing that, its words run together ("black body" is listed as "blackbody")
+        named = (index.names.get(phrase) or index.names.get(query.strip().lower())
+                 or (index.names.get(phrase.replace(" ", "")) if " " in phrase else None) or [])
+        for k, i in enumerate(i for i in named if i in entries):
+            scores[i] = scores.get(i, 0.0) + 40 + (10 if k == 0 else 0)
+            coverage[i] = 1.0
+        raw = query.strip()
+        if raw.lower() in entries and "-" in raw:
+            scores[raw.lower()] = scores.get(raw.lower(), 0.0) + 100
+            coverage[raw.lower()] = 1.0
+        single = bool(raw) and len(raw.split()) == 1
+        if not symbol and single and (len(raw) <= 3 or re.search(r"[_\\{]", raw)):
+            want = symbol_key(raw)
+            for i, d in index.docs.items():
+                if i in entries and any(symbol_key(sym) == want for sym in d.get("symbols") or []):
+                    scores[i] = scores.get(i, 0.0) + (40 if d.get("target") == want else 20)
+                    coverage[i] = 1.0
+        return scores, coverage, matched, words, all_words[SITE_MAX_WORDS:]
 
     def get_formula(self, id: str, detail: str = "summary", forms: Optional[list] = None):
         record, doc = self._record(id)
@@ -303,22 +406,56 @@ class Library:
 
     # ---- audited claims ---------------------------------------------------
     # Links between an audit and a library formula are taken only from what the site states:
-    # the formula record's audited_everyday_formulas, and library_formula in claims/index.json
-    # and claims/<id>.json. Nothing is inferred from names.
-    def _claims_index(self):
-        """({claim id: {name, kind, library_formula, results}}, about, Doc) from claims/index.json,
-        or the same built from published-claims.json when the site has no index."""
-        index, doc = self.store.try_json("claims/index.json", live_on_miss=self.store.mode != "offline")
-        if isinstance(index, dict) and isinstance(index.get("claims"), dict):
-            return ({k: v for k, v in index["claims"].items() if spec.ID_RE.match(k) and isinstance(v, dict)},
-                    {"about": index.get("about")}, doc)
-        claims, whole, doc = self._claims()
+    # the formula record's audited_everyday_formulas, and library_formula in the claims index
+    # and in claims/<id>.json. Nothing is inferred from names.
+    #
+    # The claims index comes in two shapes, both read here: one file with a "claims" map, or
+    # (when that would pass the site's 15 kB limit) a file that lists "parts", each part holding
+    # a slice of the map in sorted id order. An older site has only published-claims.json.
+    def _split_file(self, path: str, field: str, keys=None):
+        """The containers under ``field`` in a file and in its parts. ``keys``: read only the
+        parts whose from-to range can hold one of them (None: every part). Returns (containers, main, Doc)."""
+        live = self.store.mode != "offline"
+        main, doc = self.store.try_json(path, live_on_miss=live)
+        if not isinstance(main, dict):
+            return [], None, None
+        out = [main[field]] if isinstance(main.get(field), dict) else []
+        folder, stem = path.rsplit("/", 1)[0], path.rsplit("/", 1)[1][:-len(".json")]
+        for part in main.get("parts") or []:
+            if not isinstance(part, dict):
+                continue
+            name = str(part.get("url", "")).rsplit("/", 1)[-1]
+            if not re.fullmatch(re.escape(stem) + r"\.[0-9]{1,3}\.json", name):
+                continue
+            if keys is not None and not any(str(part.get("from")) <= k <= str(part.get("to")) for k in keys):
+                continue
+            piece, _d = self.store.try_json(f"{folder}/{name}", live_on_miss=live)
+            if isinstance(piece, dict) and isinstance(piece.get(field), dict):
+                out.append(piece[field])
+        return out, main, doc
+
+    def _claims_index(self, only_ids=None):
+        """({claim id: entry}, about, Doc). ``only_ids``: read only the parts that can hold these ids."""
+        containers, main, doc = self._split_file("claims/index.json", "claims", only_ids)
+        if main is not None and (containers or main.get("parts") or isinstance(main.get("claims"), dict)):
+            entries = {}
+            for c in containers:
+                entries.update({k: v for k, v in c.items() if spec.ID_RE.match(k) and isinstance(v, dict)})
+            about = {"about": main.get("about"), "label_rule_note": main.get("label_rule_note"),
+                     "label_rule": f"{self.store.base_url}/claims/index.json" if main.get("label_rule") else None,
+                     "count": main.get("count")}
+            return entries, about, doc
+        claims, whole, doc = self._claims()                   # the oldest layout: one large file
         built = {}
         for c in claims:
-            built[c["id"]] = {"name": c.get("formula"), "kind": c.get("kind") or "proven error bound",
+            name = c.get("title") or c.get("formula")
+            absolute = c.get("error_kind") == "absolute"      # then the site's own text, never a percent
+            built[c["id"]] = {"name": name, "kind": c.get("kind") or "proven error bound",
+                              "label": c.get("category"), "error_kind": c.get("error_kind"),
                               "library_formula": self._library_formula(c),
-                              "results": [{"name": c.get("formula"), "range": c.get("proven_range"),
-                                           "proven_worst_error": c.get("proven_upper_bound_pct"), "verdict": c.get("verdict")}]}
+                              "results": [{"name": name, "range": c.get("range_text") or c.get("proven_range"),
+                                           "proven_worst_error": c.get("proven_upper_bound_text") if absolute
+                                           else c.get("proven_upper_bound_pct"), "verdict": c.get("verdict")}]}
         return built, {"about": whole.get("_about") or whole.get("about"), "method": whole.get("method")}, doc
 
     @staticmethod
@@ -336,6 +473,8 @@ class Library:
         own, doc = self.store.try_json(f"claims/{claim_id}.json", live_on_miss=self.store.mode != "offline")
         if isinstance(own, dict) and own.get("id") == claim_id:
             return own, doc
+        if self.store.has_local("claims/index.json"):
+            return None, None                                  # a site with claim files: the big file is not consulted
         try:
             claims, _whole, doc = self._claims()
         except StoodfastError:
@@ -349,15 +488,44 @@ class Library:
         drop = {"runs", "lemmas", "lemma_details", "lemma_bounds", "box_bound", "entry", "wall_seconds", "full_file"}
         return {k: v for k, v in c.items() if k not in drop}
 
+    @staticmethod
+    def _claim_reading(c: dict) -> dict:
+        """What to read off one audit, every value exactly as the site gives it. An absolute error
+        is never turned into a percent: the site's own text for the figure is passed on."""
+        acc = c.get("accuracy") if isinstance(c.get("accuracy"), dict) else {}
+        kind = c.get("error_kind") or acc.get("error_kind")
+        if kind == "absolute":                                 # the site's own text; the percent fields are not read
+            text = acc.get("text") or c.get("proven_upper_bound_text")
+        else:                                                  # relative (the one-file layout has no accuracy object)
+            text = acc.get("percent_text") or c.get("proven_upper_bound_pct")
+        first = (c.get("results") or [{}])[0] if isinstance(c.get("results"), list) else {}
+        rule = c.get("label_rule") if isinstance(c.get("label_rule"), str) else None
+        out = {"id": c.get("id"), "name": c.get("name") or c.get("title") or c.get("formula"), "kind": c.get("kind"),
+               "label": c.get("label") or c.get("category"), "label_rule": rule, "error_kind": kind,
+               "proven_worst_error_text": text, "proven_worst_error": acc.get("value", c.get("proven_upper_bound")),
+               "unit": acc.get("unit") if acc.get("value") is not None else None,
+               "range": acc.get("range") or c.get("range_text") or c.get("proven_range"),
+               "certified_value": first.get("certified_value") if isinstance(first, dict) else None,
+               "verdict": c.get("verdict"), "source_check": c.get("source_check"),
+               "citation": c.get("citation"), "page": c.get("page")}
+        return {k: v for k, v in out.items() if v is not None}
+
     def _claims_for_formula(self, record: dict) -> list:
-        """Audits the site links to this formula. Explicit links only."""
+        """Audits the site links to this formula. Explicit links only.
+
+        A record that lists its audits is taken at its word. A record in the site's current layout
+        (it carries an ``accuracy`` object) that lists none has none. Only for an older record is
+        the claims index searched for audits that name the formula."""
         fid = record.get("id")
         out, seen = [], set()
-        for a in record.get("audited_everyday_formulas") or []:
+        stated = record.get("audited_everyday_formulas")
+        for a in stated if isinstance(stated, list) else []:
             cid = (a.get("claim_id") or a.get("id")) if isinstance(a, dict) else None
             if isinstance(cid, str) and spec.ID_RE.match(cid) and cid not in seen:
                 seen.add(cid)
                 out.append({"id": cid, "match": "linked", **{k: v for k, v in a.items() if k not in ("claim_id", "id")}})
+        if isinstance(stated, list) or isinstance(record.get("accuracy"), dict):
+            return out
         try:
             index, _about, _doc = self._claims_index()
         except StoodfastError:
@@ -369,47 +537,105 @@ class Library:
                             "results": entry.get("results"), "json": f"{self.store.base_url}/claims/{cid}.json"})
         return out
 
+    def _claim_row(self, cid: str, e: dict) -> dict:
+        row = {"id": cid, "name": e.get("name"), "kind": e.get("kind"), "label": e.get("label"),
+               "error_kind": e.get("error_kind"), "library_formula": e.get("library_formula"),
+               "results": e.get("results"), "json": f"{self.store.base_url}/claims/{cid}.json"}
+        return {k: v for k, v in row.items() if v is not None}
+
+    def _claim_search(self, query: str):
+        """Audit ids for a query, by the words of their names (the site's claims/words.json).
+        Returns ({id: [words matched]}, words used, words ignored), or None when the site has no such file."""
+        asked = list(dict.fromkeys(claim_words(query)))
+        containers, main, _doc = self._split_file("claims/words.json", "words", asked)
+        if main is None:
+            return None
+        table = {}
+        for c in containers:
+            table.update(c)
+        used = [w for w in asked if isinstance(table.get(w), list)]
+        hits: dict = {}
+        for w in used:
+            for cid in table[w]:
+                if isinstance(cid, str) and spec.ID_RE.match(cid):
+                    hits.setdefault(cid, []).append(w)
+        return hits, used, [w for w in asked if w not in used]
+
     def get_claims(self, id: Optional[str] = None, query: Optional[str] = None, detail: str = "summary"):
-        index, about, index_doc = self._claims_index()
-        about = {**{k: v for k, v in about.items() if v}, "error_unit": spec.load()["error_unit"]}
         full = detail == "full"
+        reading = spec.load()["claims"]
         if id:
             spec.check_id(id)
-            if id in index:
+            claim, doc = None, None
+            listed = None                                     # None: no local index to say whether the id is an audit
+            if self.store.has_local("claims/index.json"):
+                listed = id in self._claims_index([id])[0]
+            if listed is not False:
                 claim, doc = self._one_claim(id)
-                if claim is None:
-                    raise NotFound(f"the audit {id!r} is listed but its file could not be read")
-                linked = self._library_formula(claim) or index[id].get("library_formula")
-                data = {"kind": "claim", "claim": self._claim_summary(claim, full), **about}
+            if claim is None and listed:
+                raise NotFound(f"the audit {id!r} is listed but its file could not be read",
+                               hint="run 'stoodfast update', or use --live")
+            if claim is not None:
+                linked = self._library_formula(claim)
+                data = {"kind": "claim", "summary": self._claim_reading(claim), "claim": self._claim_summary(claim, full),
+                        "error_kinds": reading["error_kinds"], "reading": reading["reading"]}
                 if linked:
                     data["library_formula"] = {"id": linked, "match": "linked",
                                                "json": f"{self.store.base_url}/formulas/{linked}.json"}
                 return data, self._citation(doc, claim)
             record, rdoc = self._record(id)               # NotFound if it is neither an audit nor a formula
             linked = self._claims_for_formula(record)
-            if full:
-                linked = [{**(self._one_claim(c["id"])[0] or {}), "id": c["id"], "match": "linked"} for c in linked]
+            index, about, index_doc = self._claims_index([c["id"] for c in linked]) if linked else ({}, {}, None)
+            rows = []
+            for c in linked:
+                entry = index.get(c["id"]) or {}
+                row = dict(c)
+                for k in ("label", "error_kind"):             # the site's label, from its index, beside the record's own fields
+                    if entry.get(k) is not None:
+                        row.setdefault(k, entry[k])
+                if full:
+                    row = {**(self._one_claim(c["id"])[0] or {}), **row}
+                rows.append(row)
             data = {"kind": "claims_for_formula", "formula": {"id": id, "title": record.get("title")},
-                    "count": len(linked), "claims": linked, **about}
-            if not linked:
+                    "count": len(rows), "claims": rows, "label_rule": about.get("label_rule"),
+                    "label_rule_note": about.get("label_rule_note"), "error_kinds": reading["error_kinds"]}
+            if not rows:
                 data["note"] = "The site links no audited claim to this formula."
             from_record = bool(record.get("audited_everyday_formulas"))
-            return data, self._citation(rdoc if from_record else index_doc, record if from_record else None)
-        rows = [{"id": cid, "name": e.get("name"), "kind": e.get("kind"), "library_formula": e.get("library_formula"),
-                 "results": e.get("results"), "json": f"{self.store.base_url}/claims/{cid}.json"}
-                for cid, e in sorted(index.items())]
+            cite_doc = rdoc if from_record or index_doc is None else index_doc
+            return ({k: v for k, v in data.items() if v is not None},
+                    self._citation(cite_doc, record if cite_doc is rdoc else None))
         if query:
-            def words(r, key):
-                return " ".join(str(x.get(key) or "") for x in (r.get("results") or []) if isinstance(x, dict))
-            docs = {r["id"]: {"title": str(r.get("name") or ""), "computes": words(r, "name"),
-                              "extra": words(r, "verdict") + " " + str(r.get("library_formula") or "").replace("-", " ")}
-                    for r in rows}
-            order = SearchIndex(docs).search(query, limit=50)["ids"]
+            found = self._claim_search(query)
+            if found is not None:
+                hits, used, ignored = found
+                index, about, index_doc = self._claims_index(list(hits))
+                order = sorted((c for c in hits if c in index), key=lambda c: (-len(hits[c]), c))
+                if any(len(hits[c]) == len(used) for c in order):      # the site's rule: keep the ids every word lists
+                    order = [c for c in order if len(hits[c]) == len(used)]
+                rows = [{**self._claim_row(c, index[c]), "matched_words": hits[c],
+                         "coverage": round(len(hits[c]) / len(used), 3)} for c in order]
+                data = {"kind": "claim_list", "query": query, "count": len(rows), "claims": rows,
+                        "words_used": used, "words_ignored": ignored, "index": "site word index",
+                        "label_rule": about.get("label_rule"), "label_rule_note": about.get("label_rule_note"),
+                        "about": about.get("about"), "error_kinds": reading["error_kinds"]}
+                if not rows:
+                    data["note"] = "No audit carries these words in its name. Stoodfast may not have audited this formula: say so."
+                elif all(r["coverage"] < 1 for r in rows):
+                    data["note"] = "No audit carries every word (coverage < 1): these are partial matches."
+                return {k: v for k, v in data.items() if v is not None}, self._citation(index_doc)
+        index, about, index_doc = self._claims_index()
+        rows = [self._claim_row(cid, e) for cid, e in sorted(index.items())]
+        if query:                                             # an older site with no word index: rank the names here
+            docs = {r["id"]: {"title": str(r.get("name") or ""),
+                              "extra": str(r.get("library_formula") or "").replace("-", " ")} for r in rows}
+            order = SearchIndex(docs).search(query, limit=200)["ids"]
             by_id = {r["id"]: r for r in rows}
             rows = [by_id[i] for i in order]
-        data = {"kind": "claim_list", "query": query, "count": len(rows),
-                "claims": [{k: v for k, v in r.items() if v is not None} for r in rows], **about}
-        return data, self._citation(index_doc)
+        data = {"kind": "claim_list", "query": query, "count": len(rows), "claims": rows,
+                "label_rule": about.get("label_rule"), "label_rule_note": about.get("label_rule_note"),
+                "about": about.get("about"), "method": about.get("method"), "error_kinds": reading["error_kinds"]}
+        return {k: v for k, v in data.items() if v is not None}, self._citation(index_doc)
 
     # ---- evaluation -------------------------------------------------------
     eval_time_limit = 20.0          # seconds; adapters may change it (the command line's --time-limit)

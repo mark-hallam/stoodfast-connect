@@ -17,7 +17,9 @@ export function normaliseStatus(text: unknown): Status | null {
   if (!t) return null;
   if (t.startsWith("reported") || t.includes("not independently confirmed")) return "reported";
   if (t.includes("machine-checked") || t.includes("machine checked")) return "machine-checked";
-  if (t.includes("not proven") || t.includes("unproven") || t.includes("not yet")) return null;
+  if (t.startsWith("proven in part")) return "proven-in-part";      // a statement proven on a window only: never plain "proven"
+  if (t.startsWith("checked")) return "checked";                    // "checked, not a proof": evidence only
+  if (t.includes("not proven") || t.includes("unproven") || t.includes("not yet") || t.includes("not a proof")) return null;
   if (t.startsWith("proven") || t === "proved") return "proven";
   if (t.startsWith("measured") || t.startsWith("agrees with measurement")) return "measured";
   if (t.startsWith("exact")) return "exact";
@@ -106,7 +108,8 @@ export function accuracyOf(record: Dict, catalogEntry?: Dict | null): Accuracy {
     }
   }
   if (!status) { status = "unknown"; basis = "nothing on record"; }
-  if (status === "reported" || status === "machine-checked" || (status === "exact" && basis !== "record accuracy object")) {
+  if (status === "reported" || status === "machine-checked" || status === "proven-in-part" || status === "checked"
+    || (status === "exact" && basis !== "record accuracy object")) {
     value = null;                        // the record's own object may state 0 for exact; nothing else may state a figure
   }
   if (status === "exact") text = text ?? "exact";
@@ -188,12 +191,34 @@ export function accuracyOf(record: Dict, catalogEntry?: Dict | null): Accuracy {
   if (typeof out.evidence_url === "string") evidence.unshift({ kind: "evidence", url: out.evidence_url });
   out.evidence = evidence;
   out.evidence_url = evidence.length ? evidence[0].url : null;
+  // A statement of mathematics or statistics (a record with a kind): the site's own status wording and the
+  // referee's summary are passed on as written; there is no error figure.
+  if (record.status && typeof record.status === "object" && typeof record.kind === "string") {
+    const level = site?.level ?? record.status.level ?? null;
+    out.statement = { kind: record.kind, site_status: site?.status ?? null, level, summary: record.status.summary ?? null,
+      not_checked: record.status.not_checked ?? null };
+    if (level !== "proven" && out.status === "proven") {            // the site's rule: proven only if its level says proven
+      out.status = "checked";
+      const checked = statusInfo("checked");
+      out.status_label = checked.label;
+      out.status_meaning = checked.meaning;
+    }
+    out.value = null;
+    out.unit = null;
+  }
   out.quote = quoteOf(out);
   return out;
 }
 
 function quoteOf(a: Accuracy): string {
   const text = a.value_text;
+  const statement = a.statement as Dict | undefined;
+  if (statement) {                                                  // quote the referee's summary as written
+    const said = statement.site_status || a.status_label;
+    return statement.summary ? `${said}: ${statement.summary}` : String(said);
+  }
+  if (a.status === "proven-in-part") return "proven in part: proven on a stated window only, checked beyond it";
+  if (a.status === "checked") return "checked, not a proof";
   if (a.status === "proven") {
     let where = "";
     const range = a.range as Dict | null | undefined;

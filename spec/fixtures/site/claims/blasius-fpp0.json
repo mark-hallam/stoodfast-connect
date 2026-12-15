@@ -1,7 +1,7 @@
 {
  "id": "blasius-fpp0",
  "kind": "certified constant",
- "name": "f''(0) of f''' + f f''/2 = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+ "name": "Blasius wall-shear constant f''(0)",
  "url": "https://stoodfast.com/claims/blasius-fpp0.json",
  "page": "https://stoodfast.com/claims/blasius-fpp0.html",
  "formula": "f''(0) of f''' + f f''/2 = 0, f(0) = f'(0) = 0, f'(oo) = 1",
@@ -14,11 +14,11 @@
   "percent_text": null,
   "range": null,
   "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
-  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
  },
  "results": [
   {
-   "name": "f''(0) of f''' + f f''/2 = 0, f(0) = f'(0) = 0, f'(oo) = 1",
+   "name": "Blasius wall-shear constant f''(0)",
    "certified_value": "[0.3320573362151962989371800620 +/- 6.30e-29]",
    "printed_values": [
     {
@@ -55,7 +55,7 @@
     "percent_text": null,
     "range": null,
     "method": "A certified constant: its value is enclosed by proof (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls); certified_value gives the enclosure.",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    }
   }
  ],
@@ -64,7 +64,7 @@
  "verdict": "printed many-digit values confirmed; the second value on the Wikipedia page is wrong from the 5th significant digit",
  "original_wording": null,
  "proof": {
-  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
   "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
  },
@@ -118,7 +118,11 @@
    "contains_ours": true
   },
   "wall_seconds": 0.1,
-  "batch": "3"
+  "batch": "3",
+  "title": "Blasius wall-shear constant f''(0)",
+  "area": "constants",
+  "library_formula": "blasius-boundary-layer-friction",
+  "library_relation": "the constant f''(0) in this formula, certified to many digits"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",

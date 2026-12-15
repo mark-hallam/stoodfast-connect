@@ -1,0 +1,220 @@
+{
+ "id": "as-26-2-22-inverse-normal",
+ "kind": "proven error bound",
+ "name": "Inverse normal distribution (normal quantile), rational formula in t = sqrt(ln(1/p^2)) (Abramowitz and Stegun 26.2.22)",
+ "url": "https://stoodfast.com/claims/as-26-2-22-inverse-normal.json",
+ "page": "https://stoodfast.com/claims/as-26-2-22-inverse-normal.html",
+ "formula": "x_p ~ t - (c0 + c1 t + ...)/(1 + d1 t + ...), t = sqrt(ln(1/p^2)); numerator 2.30753, 0.27061; denominator 1, 0.99229, 0.04481",
+ "exact_reference": "x_p defined by Q(x_p) = p. The sweep is over x = x_p >= 0 with p = Q(x) exactly (a bijection of [0, oo) and (0, 1/2]), so no equation is solved; t^2 = -2 ln Q(x) = x^2 + ln(2 pi) - 2 ln R(x) with Mills' ratio R = Q/Z enclosed by Arb (erfc, or the confluent hypergeometric U for x >= 4), and the error is formed as M/(t + x) - g(t), free of cancellation",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 26.2.22, p. 933, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook gives it as 'based on' C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955), Sheets 67 and 68. The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.002825,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.002825 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 < p <= 0.5",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Inverse normal distribution (normal quantile), rational formula in t = sqrt(ln(1/p^2)) (Abramowitz and Stegun 26.2.22)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 < p <= 0.5",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.002825,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.002825 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 < p <= 0.5",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.002823264905539395,
+   "error_at_least_text": "0.0028232",
+   "worst_point": {
+    "x": 256.69334491060073
+   },
+   "claim_quoted": "|eps| < 3e-3 (A&S 26.2.22)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "x_p = t - (c0 + c1 t + ...)/(1 + d1 t + ...) + eps(p), t = sqrt(ln(1/p^2)), |eps(p)| < 3 x 10^-3  [Rational Approximations for x_p where Q(x_p) = p, 0 < p <= .5]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 26.2.22, p. 933 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_933.htm",
+   "claimed_error": 0.003,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| < 3e-3 (handbook 26.2.22)",
+   "verdict": "claim holds",
+   "why": "quoted 0.003; proven between 0.0028232 and 0.002825: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 0.0028232 and 0.002825, that is 94.2% of the printed figure at most"
+  }
+ ],
+ "verdict": "holds: quoted 0.003; proven between 0.0028232 and 0.002825: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 0.0028232 and 0.002825, that is 94.2% of the printed figure at most",
+ "original_wording": "FOUND: read on the scanned page 933 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_933.htm); in plain-text transcription: \"x_p = t - (c0 + c1 t + ...)/(1 + d1 t + ...) + eps(p), t = sqrt(ln(1/p^2)), |eps(p)| < 3 x 10^-3  [Rational Approximations for x_p where Q(x_p) = p, 0 < p <= .5]\". The handbook's own source (Hastings 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 < p <= 0.5",
+  "proven_range": "x_p in [0, 8], [8, 38] and [38, 1e7] by the box prover (p from 0.5 down to Q(1e7), about 10^(-2.17e13)); x_p >= 1e7 (all smaller p > 0) by the tail lemma: the whole printed range",
+  "proven_upper_bound": 0.002825,
+  "proven_upper_bound_text": "0.002825",
+  "witness_lower_bound": 0.002823264905539395,
+  "witness_lower_bound_text": "0.0028232",
+  "witness_point": {
+   "x": 256.69334491060073
+  },
+  "lemmas": [
+   {
+    "range": "x_p >= 1e+07 (0 < p <= Q(1e+07))",
+    "bound": 1.7037034184163004e-06,
+    "statement": "for x_p >= 1e7: 0 < t - x_p < [ln(2 pi) + 2 ln x - 2 ln(1 - 1/x^2)]/(2x), decreasing in x (from (1/x)(1 - 1/x^2) < R(x) < 1/x), and 0 < g(t) < (sum c_k/d_(k+1))/x; the error is the difference of these two positive numbers (as_inv_tail)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.002819,
+    "largest_enclosed_error": 0.0028189163984090977,
+    "boxes": 288,
+    "error_at_least": 0.0028175285467892277,
+    "witness": {
+     "x": 4.116328582763672
+    },
+    "box": {
+     "x": [
+      0,
+      8
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.002819,
+      "proven": true
+     }
+    ],
+    "label": "26.2.22 x_p in [0, 8]",
+    "wall_seconds": 0.1
+   },
+   {
+    "proven": true,
+    "bound": 0.002818,
+    "largest_enclosed_error": 0.0028177162111966626,
+    "boxes": 141,
+    "error_at_least": 0.002816431684255163,
+    "witness": {
+     "x": 21.549018851995825
+    },
+    "box": {
+     "x": [
+      8,
+      38
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.002818,
+      "proven": true
+     }
+    ],
+    "label": "26.2.22 x_p in [8, 38]",
+    "wall_seconds": 0.1
+   },
+   {
+    "proven": true,
+    "bound": 0.002825,
+    "largest_enclosed_error": 0.0028249411654907323,
+    "boxes": 178,
+    "error_at_least": 0.002823264905539395,
+    "witness": {
+     "x": 256.69334491060073
+    },
+    "box": {
+     "x": [
+      38,
+      10000000.0
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.002825,
+      "proven": true
+     }
+    ],
+    "label": "26.2.22 x_p in [38, 1e7]",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Inverse normal distribution (normal quantile), rational formula in t = sqrt(ln(1/p^2)) (Abramowitz and Stegun 26.2.22)",
+  "plain": "A quick formula for the point of the normal (bell) curve that leaves a given tail probability p, used to turn random numbers into normal deviates and to look up critical values without tables.",
+  "prior_error_analysis": "P. M. Voutier, arXiv:1002.0567 (2010), https://arxiv.org/abs/1002.0567, identifies 26.2.22 and 26.2.23 as Hastings' Sheets 67 and 68 and discusses the accuracy of 26.2.23 only; no error analysis of 26.2.22 was found. Ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 0.002825,
+  "lemma_bounds": [
+   1.7037034184163004e-06
+  ],
+  "claim_text": "|eps| < 3e-3 (A&S 26.2.22)",
+  "range_text": "0 < p <= 0.5",
+  "spoiled_test": "test_as_inverse_normal_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute in x_p, as the handbook defines eps(p). The witness point is given as x_p; p = Q(x_p). Witness x_p = 256.693, that is p = Q(x_p) = about 10^-14311 (far below the smallest double-precision number). On 0 <= x_p <= 38 alone, that is for every p >= Q(38) (about 2.9e-316, so for every normal double-precision p), the proven largest error lies between 0.0028175 and 0.002819.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "|eps| < 3e-3 (handbook 26.2.22)",
+    "q": 0.003,
+    "unit": 0.001,
+    "W": 0.002823264905539395,
+    "B": 0.002825,
+    "measured": false,
+    "detail": "The largest |eps| over the whole range lies between 0.0028232 and 0.002825, that is 94.2% of the printed figure at most",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

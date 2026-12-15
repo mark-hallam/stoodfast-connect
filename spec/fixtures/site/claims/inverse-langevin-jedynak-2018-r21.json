@@ -1,0 +1,177 @@
+{
+ "id": "inverse-langevin-jedynak-2018-r21",
+ "kind": "proven error bound",
+ "name": "Inverse Langevin function, optimal rational approximant R_2,1 (Jedynak, 2018)",
+ "url": "https://stoodfast.com/claims/inverse-langevin-jedynak-2018-r21.json",
+ "page": "https://stoodfast.com/claims/inverse-langevin-jedynak-2018-r21.html",
+ "formula": "L^-1(y) ~ R_2,1(y) = (-2 y^2 + 3 y)/(1 - y)",
+ "exact_reference": "the inverse of L(x) = coth x - 1/x: at y = L(x) the exact value is x, so the relative error is A(L(x))/x - 1, swept over x; L on a wide ball by its end values (L increases), L' likewise (L' decreases)",
+ "citation": "R. Jedynak, 'A comprehensive study of the mathematical methods used to approximate the inverse Langevin function', Mathematics and Mechanics of Solids 24(7), 1992-2016 (2019; online 14 November 2018); formula as printed in the table of Wikipedia, 'Brillouin and Langevin functions', section 'Inverse Langevin function' (secondary)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.130103,
+  "unit": "relative fraction",
+  "percent_text": "<= 13.011%",
+  "error_kind": "relative",
+  "range": "0 < y < 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Inverse Langevin function, optimal rational approximant R_2,1 (Jedynak, 2018)",
+   "field": "Fermi-Dirac integrals, inverse Langevin function, Debye heat capacity",
+   "range": "0 < y < 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.130103,
+    "unit": "relative fraction",
+    "percent_text": "<= 13.011%",
+    "error_kind": "relative",
+    "range": "0 < y < 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.13009957108065306,
+   "error_at_least_text": "13.009%",
+   "worst_point": {
+    "x": 3.3106952059731474
+   },
+   "claim_quoted": "maximum relative error 13% (Wikipedia table, after Jedynak 2018)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Table 'Comparison of relative errors for the different optimal rational approximations': R_2,1, maximum relative error 13 %",
+   "source": "Wikipedia, 'Brillouin and Langevin functions', section 'Inverse Langevin function' (secondary)",
+   "url": "https://en.wikipedia.org/wiki/Brillouin_and_Langevin_functions",
+   "claimed_error": 0.13,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "Table 'Comparison of relative errors for the different optimal rational approximations': R_2,1, maximum relative error 13 % (Wikipedia, 'Brillouin and Langevin functions', section 'Inverse Langevin function' (secondary))",
+   "verdict": "holds only to rounding",
+   "why": "quoted 13%; proven between 13.009% and 13.011%: above the quoted figure by 0.076% of it at least, and equal to it at the digits quoted. Proven between 13.0099% and 13.0103%; worst point y = 0.7006 (x = 3.311)"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 13%; proven between 13.009% and 13.011%: above the quoted figure by 0.076% of it at least, and equal to it at the digits quoted. Proven between 13.0099% and 13.0103%; worst point y = 0.7006 (x = 3.311)",
+ "original_wording": "NOT FOUND: Jedynak's 2018 paper was not read; coefficients and figure as printed in the Wikipedia table (which may round both); no original author is said to be wrong",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "freely-jointed-chain-extension",
+  "title": "Force to extend a freely jointed polymer chain",
+  "page": "https://stoodfast.com/formulas/freely-jointed-chain-extension.html",
+  "json": "https://stoodfast.com/formulas/freely-jointed-chain-extension.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "0 <= y < 1 (the whole domain)",
+  "proven_range": "box prover on 0.0001 <= x <= 100000 (y = L(x) from 3.33e-05 to 0.99999); lemma for 0 < x <= 0.0001; lemma for x >= 100000 (y -> 1)",
+  "proven_upper_bound": 0.130103,
+  "proven_upper_bound_pct": "13.011%",
+  "witness_lower_bound": 0.13009957108065306,
+  "witness_lower_bound_pct": "13.009%",
+  "witness_point": {
+   "x": 3.3106952059731474
+  },
+  "lemmas": [
+   {
+    "range": "0 < x <= 0.0001 (0 < y <= 3.33e-05)",
+    "bound": 3.3336381348973417e-05,
+    "statement": "1/3 - x^2/45 <= L(x)/x <= 1/3 (partial fractions of coth) and A(y)/y enclosed on [0, x0/3] (Q.sp_il_small_lemma)"
+   },
+   {
+    "range": "x >= 100000 (y >= 0.99999)",
+    "bound": 2.0006671547889713e-05,
+    "statement": "1 - 1/x < L(x) < 1 and x (1 - L(x)) in [1 - 2X/(e^(2X) - 1), 1), with (1 - y) A(y) enclosed on [1 - 1/X, 1] (Q.sp_il_large_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.130103,
+    "largest_enclosed_error": 0.1301025769812916,
+    "boxes": 265,
+    "error_at_least": 0.13009957108065306,
+    "witness": {
+     "x": 3.3106952059731474
+    },
+    "box": {
+     "x": [
+      0.0001,
+      100000.0
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.130103,
+      "proven": true
+     }
+    ],
+    "label": "jedynak-2018-r21",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": "freely-jointed-chain-extension",
+  "area": "statphys",
+  "title": "Inverse Langevin function, optimal rational approximant R_2,1 (Jedynak, 2018)",
+  "plain": "A closed form for the inverse Langevin function, which gives the force in a freely jointed polymer chain at a given stretch (rubber elasticity, single-molecule pulling, magnetisation of paramagnets).",
+  "prior_error_analysis": "Maximum relative errors of these approximants are tabulated from numerical sampling (MEASURED) by Benitez and Montans (arXiv:1806.08068, Table 1), and by Kroger (J. Non-Newtonian Fluid Mech. 223, 77, 2015) and Jedynak (J. Non-Newtonian Fluid Mech. 249, 8, 2017), not read here. Ours is a proof of a known figure.",
+  "error_kind": "relative",
+  "box_bound": 0.130103,
+  "lemma_bounds": [
+   3.3336381348973417e-05,
+   2.0006671547889713e-05
+  ],
+  "claim_text": "maximum relative error 13% (Wikipedia table, after Jedynak 2018)",
+  "range_text": "0 < y < 1",
+  "spoiled_test": "test_sp_il_two_sided_and_spoiled",
+  "notes": "Witness point x = 3.3107, i.e. y = L(x) = 0.700615.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "Table 'Comparison of relative errors for the different optimal rational approximations': R_2,1, maximum relative error 13 % (Wikipedia, 'Brillouin and Langevin functions', section 'Inverse Langevin function' (secondary))",
+    "q": 0.13,
+    "unit": 0.01,
+    "W": 0.13009957108065306,
+    "B": 0.130103,
+    "measured": true,
+    "detail": "Proven between 13.0099% and 13.0103%; worst point y = 0.7006 (x = 3.311)",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

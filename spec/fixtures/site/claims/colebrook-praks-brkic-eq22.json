@@ -1,0 +1,219 @@
+{
+ "id": "colebrook-praks-brkic-eq22",
+ "kind": "proven error bound",
+ "name": "Praks and Brkic's Wright-omega friction factor formula, eq. (22) (2020)",
+ "url": "https://stoodfast.com/claims/colebrook-praks-brkic-eq22.json",
+ "page": "https://stoodfast.com/claims/colebrook-praks-brkic-eq22.html",
+ "formula": "1/sqrt(f) = 0.8686 [B - C + C/x + 0.00056], A = Re eps/D/8.0878, B = ln Re - 0.7794, x = A + B, C = ln x",
+ "exact_reference": "Colebrook's equation 1/sqrt(f) = -2 log10(r/3.71 + 2.51/(Re sqrt f)), r = eps/D, solved exactly with the Wright omega function: 1/sqrt(f) = -(2/ln 10) ln(c omega(a/c - ln c)), a = r/3.71, c = 2 (2.51)/(Re ln 10); enclosed on a box by its corner values (monotone in Re and in r) with closed-form derivatives (Q.fr_colebrook_x); the constant 3.71 is the one in the Colebrook equation as Praks and Brkic state it (their eq. (1))",
+ "citation": "P. Praks and D. Brkic, 'Review of new flow friction equations: Constructing Colebrook's explicit correlations accurately', Rev. Int. Metodos Numer. Calc. Diseno Ing. 36(3), 41 (2020), arXiv:2005.07021; D. Brkic and P. Praks, 'Accurate and efficient explicit approximations of the Colebrook flow friction equation based on the Wright omega-function', Mathematics 7(1), 34 (2019), arXiv:1810.10273",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.001292,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.1292%",
+  "error_kind": "relative",
+  "range": "Re 4000-1e8, eps/D 0-0.05",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Praks and Brkic's Wright-omega friction factor formula, eq. (22) (2020)",
+   "field": "Explicit approximations of the Colebrook pipe-friction equation",
+   "range": "Re 4000-1e8, eps/D 0-0.05",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.001292,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.1292%",
+    "error_kind": "relative",
+    "range": "Re 4000-1e8, eps/D 0-0.05",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0012904033970150119,
+   "error_at_least_text": "0.12904%",
+   "worst_point": {
+    "Re": 4000.0,
+    "r": 0.0198918744518041,
+    "lRe": 8.294049640102028,
+    "lr": -3.9174439496414157
+   },
+   "claim_quoted": "max error of f 0.129% (Praks and Brkic 2020, eq. (22))",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Comparing Eq. (22) with the maximal relative error of 0.129% and Eq. (21) with 0.153%",
+   "source": "P. Praks and D. Brkic, 'Review of new flow friction equations: Constructing Colebrook's explicit correlations accurately', Rev. Int. Metodos Numer. Calc. Diseno Ing. 36(3), 41 (2020), arXiv:2005.07021, section 3.2.1 (read)",
+   "url": "https://arxiv.org/abs/2005.07021",
+   "claimed_error": 0.00129,
+   "kind": "relative"
+  },
+  {
+   "wording": "They are with the relative error of up to {delta%}max = 0.1266%, 0.0691% and 0.00527%, respectively",
+   "source": "P. Praks and D. Brkic, 'Review of new flow friction equations: Constructing Colebrook's explicit correlations accurately', Rev. Int. Metodos Numer. Calc. Diseno Ing. 36(3), 41 (2020), arXiv:2005.07021, section 3.2.1, on eqs. (22)-(24) (read)",
+   "url": "https://arxiv.org/abs/2005.07021",
+   "claimed_error": 0.001266,
+   "kind": "relative"
+  },
+  {
+   "wording": "Reynolds number Re is between 4000 and 10^8, while the roughness of inner pipe surface eps is from 0 to 0.05",
+   "source": "P. Praks and D. Brkic, 'Review of new flow friction equations: Constructing Colebrook's explicit correlations accurately', Rev. Int. Metodos Numer. Calc. Diseno Ing. 36(3), 41 (2020), arXiv:2005.07021, section 3.1.1 (read)",
+   "url": "https://arxiv.org/abs/2005.07021"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "maximal relative error of f 0.129% (Praks and Brkic 2020, eq. (22); against the Colebrook equation with 3.71)",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.129%; proven between 0.12904% and 0.1292%: above the quoted figure by 0.031% of it at least, and equal to it at the digits quoted. Proven between 0.12904% and 0.1292%; the witness is at Re = 4000, eps/D = 0.01989"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 0.129%; proven between 0.12904% and 0.1292%: above the quoted figure by 0.031% of it at least, and equal to it at the digits quoted. Proven between 0.12904% and 0.1292%; the witness is at Re = 4000, eps/D = 0.01989",
+ "original_wording": "FOUND (arXiv:2005.07021, read): the error is defined there as delta% = (f - f_i)/f x 100%, 'the maximal relative error of the approximated Darcy flow friction factor', against their eq. (1)/(2), the Colebrook equation written with eps/3.71, and was checked by the authors on 8 million quasi-random points.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "Re 4000 to 1e8, eps/D 0 to 0.05 (as the authors state the domain of the Colebrook equation)",
+  "proven_range": "Re in [4000, 1e8]: eps/D in [1e-6, 0.05] by the box prover in (ln Re, ln eps/D); eps/D in [0, 1e-6] (the smooth pipe included) by the box prover in (ln Re, sqrt(eps/D)). The error is given to the prover as one callable (Q.fr_pb_err_f) whose derivative enclosures rest on the lemma below.",
+  "proven_upper_bound": 0.001292,
+  "proven_upper_bound_pct": "0.1292%",
+  "witness_lower_bound": 0.0012904033970150119,
+  "witness_lower_bound_pct": "0.12904%",
+  "witness_point": {
+   "Re": 4000.0,
+   "r": 0.0198918744518041,
+   "lRe": 8.294049640102028,
+   "lr": -3.9174439496414157
+  },
+  "lemmas": [
+   {
+    "range": "every box of the proof",
+    "bound": 0.001292,
+    "statement": "x_a/x_e - 1 = al + (1 + al) N/G with G = omega(X) - P = x_e ln 10/2 and N = db + D0(X') - e/(1 + omega(xi)), D0 = Y - (omega - x); D0 and D0' are enclosed on an interval by a Taylor model of order 10 with the Lagrange remainder (Arb power series of Y; the n-th derivative of omega is omega q_n(omega)/(1 + omega)^(2n-1) with an integer polynomial q_n), and the partial derivatives follow by the chain rule (Q.fr_pb_err_f, Q.fr_d0_model, Q.fr_omega_q, Q.fr_omega_coeff_bound)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.001292,
+    "largest_enclosed_error": 0.0012919568455866534,
+    "boxes": 1178,
+    "error_at_least": 0.0012904033970150119,
+    "witness": {
+     "lRe": 8.294049640102028,
+     "lr": -3.9174439496414157
+    },
+    "box": {
+     "lRe": [
+      8.294049640102026,
+      18.420680743952367
+     ],
+     "lr": [
+      -13.815510557964275,
+      -2.9957322735539904
+     ]
+    },
+    "log_scale": [],
+    "seconds": 1.5,
+    "attempts": [
+     {
+      "bound": 0.001292,
+      "proven": true
+     }
+    ],
+    "label": "Praks and Brkic's Wright-omega friction factor formula, eq. (22) (2020) [ln-ln box]",
+    "wall_seconds": 1.7,
+    "witness_natural": {
+     "Re": 4000.0,
+     "r": 0.0198918744518041,
+     "lRe": 8.294049640102028,
+     "lr": -3.9174439496414157
+    }
+   },
+   {
+    "proven": true,
+    "bound": 0.001292,
+    "largest_enclosed_error": 0.001279642797489153,
+    "boxes": 193,
+    "error_at_least": 0.0010716778740417182,
+    "witness": {
+     "lRe": 8.452278251099688,
+     "u": 0.0005
+    },
+    "box": {
+     "lRe": [
+      8.294049640102026,
+      18.420680743952367
+     ],
+     "u": [
+      0.0,
+      0.001
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "label": "Praks and Brkic's Wright-omega friction factor formula, eq. (22) (2020) [strip r <= 1e-6]",
+    "wall_seconds": 0.1
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "friction",
+  "title": "Praks and Brkic's Wright-omega friction factor formula, eq. (22) (2020)",
+  "plain": "A two-logarithm explicit formula for the Colebrook friction factor, built on an approximation of the Wright omega function; proposed for fast pipe-network codes.",
+  "prior_error_analysis": "The authors' own MEASURED figure (8 million quasi-random points, arXiv:2005.07021); none found by anyone else; ours is a proof of a known figure.",
+  "error_kind": "relative",
+  "box_bound": 0.001292,
+  "lemma_bounds": [],
+  "claim_text": "max error of f 0.129% (Praks and Brkic 2020, eq. (22))",
+  "range_text": "Re 4000-1e8, eps/D 0-0.05",
+  "spoiled_test": "test_fr_spoiled_coefficients_are_refused",
+  "measured": {
+   "note": "MEASURED on a floating grid of 49 x 50 points (not a proof); the sign is that of f_approx/f_exact - 1, the opposite of the (f_C - f_pred)/f_C of Genic et al.",
+   "largest_positive_error_of_f": 0.0012893950804802046,
+   "largest_negative_error_of_f": -0.0012664645556130782
+  },
+  "notes": "The paper gives two figures for eq. (22), 0.129% and 0.1266%. MEASURED here: the largest overshoot of f is 0.1290% and the largest undershoot 0.1266% (see 'measured'), so the two figures are read as the two signs of the error and the verdict is given on the larger one.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "maximal relative error of f 0.129% (Praks and Brkic 2020, eq. (22); against the Colebrook equation with 3.71)",
+    "q": 0.00129,
+    "unit": 1e-05,
+    "W": 0.0012904033970150119,
+    "B": 0.001292,
+    "measured": true,
+    "detail": "Proven between 0.12904% and 0.1292%; the witness is at Re = 4000, eps/D = 0.01989",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

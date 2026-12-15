@@ -1,7 +1,7 @@
 {
  "id": "henry-ohshima",
  "kind": "proven error bound",
- "name": "Ohshima’s Henry function",
+ "name": "Ohshima's Henry function",
  "url": "https://stoodfast.com/claims/henry-ohshima.json",
  "page": "https://stoodfast.com/claims/henry-ohshima.html",
  "formula": "f(ka) ~ 1 + 1/(2 [1 + 2.5/(ka (1 + 2 exp(-ka)))]^3)  (from 1 at ka = 0 to 3/2 at ka = infinity)",
@@ -12,32 +12,35 @@
   "value": 0.009662,
   "unit": "relative fraction",
   "percent_text": "<= 0.9662%",
-  "range": "all κa",
+  "error_kind": "relative",
+  "range": "all ka",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
  },
  "results": [
   {
-   "name": "Ohshima’s Henry function",
-   "field": "colloids, zeta potential",
-   "range": "all κa",
+   "name": "Ohshima's Henry function",
+   "field": "Colloids",
+   "range": "all ka",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.009662,
     "unit": "relative fraction",
     "percent_text": "<= 0.9662%",
-    "range": "all κa",
+    "error_kind": "relative",
+    "range": "all ka",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
    },
-   "error_at_least": 0.009656830718369997,
+   "error_at_least": 0.009656830718369995,
+   "error_at_least_text": "0.9656%",
    "worst_point": {
     "x": 3.877995795634835
    },
-   "claim_quoted": "less than 1%",
-   "verdict": "Holds."
+   "claim_quoted": "relative errors of less than 1% (as quoted in an encyclopedia chapter)",
+   "verdict": "holds"
   }
  ],
  "claims_quoted": [
@@ -53,17 +56,18 @@
  ],
  "verdicts": [
   {
-   "claim": "relative errors of less than 1% (as quoted)",
+   "claim": "relative errors of less than 1% (Taylor and Francis encyclopedia chapter, seen as a search snippet; not verified in Ohshima's paper) [later source]",
    "verdict": "claim holds",
-   "why": "proven between 0.9657% and 0.9662%, worst at ka = 3.8780"
+   "why": "quoted 1%; proven between 0.96568% and 0.9662%: the ceiling is at or below the quoted figure"
   }
  ],
- "verdict": "the quoted 1% holds (original wording not found)",
+ "verdict": "holds: quoted 1%; proven between 0.96568% and 0.9662%: the ceiling is at or below the quoted figure",
  "original_wording": "NOT FOUND: the 1994 paper and its abstract could not be read.",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "henry-electrophoretic-mobility",
@@ -77,7 +81,7 @@
   "proven_range": "ka in (0, infinity): [1e-08, 10000] by the box prover, the ends by lemmas",
   "proven_upper_bound": 0.009662,
   "proven_upper_bound_pct": "0.9662%",
-  "witness_lower_bound": 0.009656830718369997,
+  "witness_lower_bound": 0.009656830718369995,
   "witness_lower_bound_pct": "0.9656%",
   "witness_point": {
    "x": 3.877995795634835
@@ -109,7 +113,7 @@
     "bound": 0.009662,
     "largest_enclosed_error": 0.009661477005471009,
     "boxes": 455,
-    "error_at_least": 0.009656830718369997,
+    "error_at_least": 0.009656830718369995,
     "witness": {
      "x": 3.877995795634835
     },
@@ -133,10 +137,35 @@
     "wall_seconds": 0.5
    }
   ],
-  "batch": "2b"
+  "batch": "2b",
+  "title": "Ohshima's Henry function",
+  "area": "colloids",
+  "range_text": "all ka",
+  "claim_text": "relative errors of less than 1% (as quoted in an encyclopedia chapter)",
+  "error_kind": "relative",
+  "library_formula": "henry-electrophoretic-mobility",
+  "judged": [
+   {
+    "claim": "relative errors of less than 1% (Taylor and Francis encyclopedia chapter, seen as a search snippet; not verified in Ohshima's paper)",
+    "quoted": "1%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.01,
+    "unit": 0.01,
+    "W": 0.009656830718369995,
+    "B": 0.009662,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "2b"
 }

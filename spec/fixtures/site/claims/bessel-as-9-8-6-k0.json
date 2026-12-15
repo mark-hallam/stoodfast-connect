@@ -1,0 +1,165 @@
+{
+ "id": "bessel-as-9-8-6-k0",
+ "kind": "proven error bound",
+ "name": "Modified Bessel function K0 for x >= 2 (Abramowitz and Stegun 9.8.6)",
+ "url": "https://stoodfast.com/claims/bessel-as-9-8-6-k0.json",
+ "page": "https://stoodfast.com/claims/bessel-as-9-8-6-k0.html",
+ "formula": "x^(1/2) e^x K0(x) = 1.25331414 - 0.07832358 (2/x) + 0.02189568 (2/x)^2 - 0.01062446 (2/x)^3 + 0.00587872 (2/x)^4 - 0.00251540 (2/x)^5 + 0.00053208 (2/x)^6 + epsilon",
+ "exact_reference": "x^(1/2) e^x K0(x): at points from Arb's Bessel functions (the working precision raised until the ball is tight); on a box by Taylor's theorem to order 16 about the midpoint with the Lagrange remainder (bs_taylor), the remainder coefficient enclosed through complete monotonicity (bs_cm_hull)",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964); read in the tenth printing (December 1972, with corrections), as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximations 9.4.x and 9.8.x E. E. Allen, Analytical approximations, Math. Tables Aids Comp. 8 (1954) 240-241, and Polynomial approximations to some modified Bessel functions, Math. Tables Aids Comp. 10 (1956) 162-164. The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 1.824e-07,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 1.824e-7 (absolute error)",
+  "error_kind": "absolute",
+  "range": "2 <= x < infinity",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Modified Bessel function K0 for x >= 2 (Abramowitz and Stegun 9.8.6)",
+   "field": "Handbook approximations (Abramowitz and Stegun): Bessel and Kelvin functions",
+   "range": "2 <= x < infinity",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 1.824e-07,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 1.824e-7 (absolute error)",
+    "error_kind": "absolute",
+    "range": "2 <= x < infinity",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 1.8230407867852327e-07,
+   "error_at_least_text": "1.823e-7",
+   "worst_point": {
+    "x": 38.80937162207847
+   },
+   "claim_quoted": "|epsilon| < 1.9e-7 (A&S 9.8.6, p. 379)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "|epsilon| < 1.9e-7 (printed under 9.8.6; epsilon is the term added to the polynomial, an absolute error), range 2 <= x < infinity",
+   "source": "Abramowitz and Stegun, Handbook of Mathematical Functions, 9.8.6, p. 379 (original source of the bound)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_379.htm",
+   "claimed_error": 1.9e-07,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|epsilon| < 1.9e-7 for 2 <= x < infinity (handbook, 9.8.6)",
+   "verdict": "claim holds",
+   "why": "quoted 1.9e-07; proven between 1.823e-7 and 1.824e-7: the ceiling is at or below the quoted figure. |epsilon| is proven to lie between 1.823e-07 and 1.824e-07 at its worst (largest at x = 38.8094), below the printed 1.9e-7; the proven ceiling is at most 96.0% of the printed bound"
+  }
+ ],
+ "verdict": "holds: quoted 1.9e-07; proven between 1.823e-7 and 1.824e-7: the ceiling is at or below the quoted figure. |epsilon| is proven to lie between 1.823e-07 and 1.824e-07 at its worst (largest at x = 38.8094), below the printed 1.9e-7; the proven ceiling is at most 96.0% of the printed bound",
+ "original_wording": "FOUND: read from the scan of p. 379 of the handbook (tenth printing, December 1972): '|epsilon| < 1.9e-7' is printed under 9.8.6, with the range printed above the formula. The handbook states that its bounds are new ones obtained at the National Physical Laboratory (they are not Allen's), so the handbook is the original source of the figure tested. No misprint affecting these formulas turned up in the errata searched. Transcription check: the measured error of every formula sits just under its printed bound, which a wrong digit would generally break; the coefficients of 9.8.1 and 9.8.2 also agree with an independent open-source transcription (futuredsp).",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "2 <= x < infinity",
+  "proven_range": "2 <= x <= 1000 by the box prover (swept on a log scale); x >= 1000 by the lemma (2.03e-08, below the box bound)",
+  "proven_upper_bound": 1.824e-07,
+  "proven_upper_bound_text": "1.824e-7",
+  "witness_lower_bound": 1.8230407867852327e-07,
+  "witness_lower_bound_text": "1.823e-7",
+  "witness_point": {
+   "x": 38.80937162207847
+  },
+  "lemmas": [
+   {
+    "range": "x >= 1000",
+    "bound": 2.0339628957220114e-08,
+    "statement": "DLMF 10.40(ii): sqrt(x) e^x K0(x) = sqrt(pi/2) (sum_{k<4} a_k(0) x^-k + R), |R| <= |a_4(0)| x^-4 (the remainder does not exceed the next term); the printed polynomial is compared with the four-term sum coefficient by coefficient on 0 < 2/x <= 0.002 (bs_tail_k)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 1.824e-07,
+    "largest_enclosed_error": 1.8235556719810643e-07,
+    "boxes": 27,
+    "error_at_least": 1.8230407867852327e-07,
+    "witness": {
+     "x": 38.80937162207847
+    },
+    "box": {
+     "x": [
+      2.0,
+      1000
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 1.824e-07,
+      "proven": true
+     }
+    ],
+    "label": "A&S 9.8.6 k0",
+    "wall_seconds": 0.6
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "bessel",
+  "title": "Modified Bessel function K0 for x >= 2 (Abramowitz and Stegun 9.8.6)",
+  "plain": "The large-argument half of the widely copied routine for K0: sqrt(x) e^x K0(x) as a polynomial in 2/x.",
+  "prior_error_analysis": "The printed bound is itself the outcome of a published numerical check (footnote 2 on p. 369 of the handbook: the equations 9.4.1 to 9.4.6 and 9.8.1 to 9.8.8 'were checked at the National Physical Laboratory by systematic tabulation; new bounds for the errors, epsilon, given here were obtained as a result'): a tabulation, not a proof. No later independent re-check of the bound was found; software documentation repeats the handbook's figure (for 9.8.1 and 9.8.2 for example the futuredsp library, https://docs.rs/crate/futuredsp/0.0.9/source/src/math/special_funs.rs). Ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 1.824e-07,
+  "lemma_bounds": [
+   2.0339628957220114e-08
+  ],
+  "claim_text": "|epsilon| < 1.9e-7 (A&S 9.8.6, p. 379)",
+  "range_text": "2 <= x < infinity",
+  "spoiled_test": "test_bs_spoiled_large",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|epsilon| < 1.9e-7 for 2 <= x < infinity (handbook, 9.8.6)",
+    "q": 1.9e-07,
+    "unit": 1e-08,
+    "W": 1.8230407867852327e-07,
+    "B": 1.824e-07,
+    "measured": false,
+    "detail": "|epsilon| is proven to lie between 1.823e-07 and 1.824e-07 at its worst (largest at x = 38.8094), below the printed 1.9e-7; the proven ceiling is at most 96.0% of the printed bound",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

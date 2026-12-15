@@ -65,13 +65,36 @@ export class SiteShards {
     return out;
   }
 
+  /**
+   * A file that may be split: the containers under `field` in the file itself and in the parts it lists
+   * (`<name>.1.json`, `<name>.2.json`, ... beside it). keys: read only the parts whose from-to range can hold
+   * one of them (null: every part). main is null when the site has no such file.
+   */
+  async splitFile(path: string, field: string, keys: string[] | null): Promise<{ containers: any[]; main: Dict | null }> {
+    const main = await this.store.json<Dict>(path);
+    if (!main || typeof main !== "object" || Array.isArray(main)) return { containers: [], main: null };
+    const containers: any[] = [];
+    if (main[field] && typeof main[field] === "object") containers.push(main[field]);
+    const slash = path.lastIndexOf("/");
+    const folder = path.slice(0, slash), stem = path.slice(slash + 1, -".json".length);
+    const wanted = (Array.isArray(main.parts) ? main.parts : []).filter((p: Dict) => {
+      if (!p || typeof p !== "object") return false;
+      const name = String(p.url ?? "").split("/").pop() ?? "";
+      if (!name.startsWith(stem + ".") || !/^\.[0-9]{1,3}\.json$/.test(name.slice(stem.length))) return false;
+      return keys === null || keys.some((k) => String(p.from) <= k && k <= String(p.to));
+    });
+    const loaded = await Promise.all(wanted.slice(0, 40).map((p: Dict) => this.store.json<Dict>(`${folder}/${String(p.url).split("/").pop()}`)));
+    for (const doc of loaded) if (doc && doc[field] && typeof doc[field] === "object") containers.push(doc[field]);
+    return { containers, main };
+  }
+
   private static ids(value: unknown): string[] {
     return Array.isArray(value) ? value.filter((x): x is string => typeof x === "string" && /^[a-z0-9][a-z0-9-]{0,127}$/.test(x)) : [];
   }
 
   /** Formula ids the site's name index gives for a name (already normalised), best first. */
   async names(name: string): Promise<string[]> {
-    const shard = name.replace(/ /g, "").slice(0, 2);
+    const shard = name.replace(/[^a-z0-9]/g, "").slice(0, 2);      // the file is named by the first two letters or digits
     if (!/^[a-z0-9]{2}$/.test(shard)) return [];
     for (const c of await this.containers("aliases", shard, name, "names")) {
       if (Object.prototype.hasOwnProperty.call(c, name)) return SiteShards.ids(c[name]);

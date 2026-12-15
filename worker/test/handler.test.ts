@@ -106,7 +106,16 @@ test("the same actions over plain HTTP + JSON", async () => {
   const found = await get("/v1/search_formulas?query=hall+factor&limit=2");
   assert.equal(found.status, 200);
   assert.equal(found.body.data.results[0].id, "hall-factor");
-  assert.equal(found.body.data.results.length, 2);
+  assert.ok(found.body.data.results.every((h: any) => h.coverage === 1));          // every word of the query matches every result
+  assert.equal((await get("/v1/search_formulas?query=friction+factor&limit=2")).body.data.results.length, 2);
+  const absent = await get("/v1/search_formulas?query=Black-Scholes+option+price");
+  assert.equal(absent.status, 200);
+  assert.deepEqual(absent.body.data.results, []);
+  assert.match(absent.body.data.note, /^Not in the Stoodfast library/);
+  const audits = await get("/v1/get_claims?query=abramowitz+stegun+26.2.16");
+  assert.equal(audits.body.data.claims[0].id, "as-26-2-16-normal-cdf");
+  assert.equal(audits.body.data.claims[0].error_kind, "absolute");
+  assert.ok(!String(audits.body.data.claims[0].results[0].proven_worst_error).includes("%"));
   assert.equal(found.headers.get("cache-control"), "public, max-age=300");
   assert.equal((await get("/v1/search?query=colebrook&limit=3")).body.data.results[0].id, "colebrook-friction-factor");  // the short name works too
   assert.equal((await get("/v1/get_formula?id=hall-factor&forms=text,latex")).body.data.exact_definition.pure.forms.latex.target.length > 10, true);

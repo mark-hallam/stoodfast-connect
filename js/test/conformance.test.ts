@@ -54,6 +54,15 @@ for (const c of cases) {
       const got = dig(result, path);
       assert.ok(Math.abs(got - want) <= tol * Math.abs(want), `${path}: ${got} vs ${want}`);
     }
-    for (const path of exp.absent ?? []) assert.equal(dig(result, path), MISSING);
+    for (const path of exp.absent ?? []) assert.equal(dig(result, path), MISSING, `${path} should be absent`);
+    for (const [a, b] of exp.same ?? []) {
+      assert.notEqual(dig(result, a), MISSING, a);
+      assert.deepEqual(dig(result, a), dig(result, b), `${a} != ${b}`);
+    }
+    for (const [path, needles] of Object.entries<string[]>(exp.lacks ?? {})) {
+      const got = dig(result, path);
+      assert.equal(typeof got, "string", `${path} is ${String(got)}`);
+      for (const n of needles) assert.ok(!got.includes(n), `${path} has ${JSON.stringify(n)}`);
+    }
   });
 }

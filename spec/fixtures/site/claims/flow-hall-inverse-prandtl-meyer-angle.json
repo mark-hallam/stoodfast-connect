@@ -1,0 +1,235 @@
+{
+ "id": "flow-hall-inverse-prandtl-meyer-angle",
+ "kind": "proven error bound",
+ "name": "Hall's formula (1975): the equivalent error in the Prandtl-Meyer angle",
+ "url": "https://stoodfast.com/claims/flow-hall-inverse-prandtl-meyer-angle.json",
+ "page": "https://stoodfast.com/claims/flow-hall-inverse-prandtl-meyer-angle.html",
+ "formula": "M = (1 + 1.3604 y + 0.0962 y^2 - 0.5127 y^3)/(1 - 0.6722 y - 0.3278 y^2), y = (nu/nu_max)^(2/3), nu_max = (pi/2)(sqrt(6) - 1) (Hall's Eq. 16, gamma = 7/5)",
+ "exact_reference": "the Prandtl-Meyer relation nu(M) = sqrt(6) atan(beta/sqrt(6)) - atan(beta), beta = sqrt(M^2 - 1), gamma = 7/5: nu increases from 0 to nu_max, so the inverse is tested as hall(nu(M)) against M with beta as the input; nu is enclosed by its end values (monotone); error = nu(M_hall) - nu(M) in degrees (absolute)",
+ "citation": "I. M. Hall, 'Inversion of the Prandtl-Meyer relation', The Aeronautical Journal 79(777), 417-418 (September 1975), doi:10.1017/S0001924000035892",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.01573,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.01573 (absolute error)",
+  "error_kind": "absolute",
+  "range": "every M > 1, gamma = 7/5",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Hall's formula (1975): the equivalent error in the Prandtl-Meyer angle",
+   "field": "Compressible flow, infiltration and open-channel hydraulics",
+   "range": "every M > 1, gamma = 7/5",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.01573,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.01573 (absolute error)",
+    "error_kind": "absolute",
+    "range": "every M > 1, gamma = 7/5",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.01571613285213377,
+   "error_at_least_text": "0.015716",
+   "worst_point": {
+    "b": 7.671436513043219
+   },
+   "claim_quoted": "uncertainty in nu less than 0.015 degrees (Hall 1975, original)",
+   "verdict": "slightly too optimistic"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "This expression gives M with an error of less than 0.05% over the whole range which corresponds to an uncertainty in nu of less than 0.015 degrees.",
+   "source": "Hall 1975, p. 418 (original; read)",
+   "url": "https://doi.org/10.1017/S0001924000035892",
+   "claimed_error": 0.015,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "uncertainty in nu of less than 0.015 degrees (Hall 1975)",
+   "verdict": "slightly too optimistic",
+   "why": "quoted 0.015; proven between 0.015716 and 0.01573: above the quoted figure by 4.7% of it at least, and not equal to it at the digits quoted. Proven between 0.015716 and 0.01573 degrees (at M = 7.74): about 5% above the figure. Proven within 0.015 degrees for M <= 6.478 and for M >= 9.453. This is for the coefficients as printed to four decimals; with the full-precision coefficients of Hall's Appendix the largest angle error is 0.0153 degrees at M = 7.82 (computed by the independent checker, not proven), which is 0.015 at the digits quoted"
+  }
+ ],
+ "verdict": "slightly too optimistic: quoted 0.015; proven between 0.015716 and 0.01573: above the quoted figure by 4.7% of it at least, and not equal to it at the digits quoted. Proven between 0.015716 and 0.01573 degrees (at M = 7.74): about 5% above the figure. Proven within 0.015 degrees for M <= 6.478 and for M >= 9.453. This is for the coefficients as printed to four decimals; with the full-precision coefficients of Hall's Appendix the largest angle error is 0.0153 degrees at M = 7.82 (computed by the independent checker, not proven), which is 0.015 at the digits quoted",
+ "original_wording": "FOUND (as above)",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "prandtl-meyer-expansion-angle",
+  "title": "Prandtl–Meyer expansion function",
+  "page": "https://stoodfast.com/formulas/prandtl-meyer-expansion-angle.html",
+  "json": "https://stoodfast.com/formulas/prandtl-meyer-expansion-angle.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "'the whole range of M from 1 to oo', gamma = 7/5",
+  "proven_range": "beta in [0.001, 1e6] by the box prover; the two ends by fl_hall_small_lemma and fl_hall_large_lemma (both angles lie within a proven small distance of 0, respectively of nu_max)",
+  "proven_upper_bound": 0.01573,
+  "proven_upper_bound_text": "0.01573",
+  "witness_lower_bound": 0.01571613285213377,
+  "witness_lower_bound_text": "0.015716",
+  "witness_point": {
+   "b": 7.671436513043219
+  },
+  "lemmas": [
+   {
+    "range": "0 < beta <= 0.001 (1 < M <= 1.0000005)",
+    "bound": 1.591548316835167e-08,
+    "statement": "nu is increasing, so y <= y0; on [0, y0] interval arithmetic gives 1 <= M_hall <= Mh, and the exact M lies in [1, sqrt(1 + b0^2)] (fl_hall_small_lemma)"
+   },
+   {
+    "range": "beta >= 1e+06 (M >= 1e+06)",
+    "bound": 0.0002864808339374543,
+    "statement": "with t = nu_max - nu: bounds of M t from x - x^3/3 <= atan x <= x, and of M_hall t from the binomial series of (1 - s)^(2/3) and the exact factorisation 1 + D y + E y^2 = (1 - y)(1 - E y) (1 + D + E = 0 for the printed coefficients) (fl_hall_large_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.01573,
+    "largest_enclosed_error": 0.015729969205092613,
+    "boxes": 1728,
+    "error_at_least": 0.01571613285213377,
+    "witness": {
+     "b": 7.671436513043219
+    },
+    "box": {
+     "b": [
+      0.001,
+      1000000.0
+     ]
+    },
+    "log_scale": [
+     "b"
+    ],
+    "seconds": 0.3,
+    "attempts": [
+     {
+      "bound": 0.01573,
+      "proven": true
+     }
+    ],
+    "label": "Hall: nu(M_hall) - nu(M) in degrees",
+    "wall_seconds": 0.3
+   },
+   {
+    "proven": true,
+    "bound": 0.015,
+    "largest_enclosed_error": 0.014990517654233577,
+    "boxes": 587,
+    "error_at_least": 0.014861492895202822,
+    "witness": {
+     "b": 6.3982884997329785
+    },
+    "box": {
+     "b": [
+      0.001,
+      6.4
+     ]
+    },
+    "log_scale": [
+     "b"
+    ],
+    "seconds": 0.1,
+    "label": "Hall: angle <= 0.015 deg for beta <= 6.4",
+    "wall_seconds": 0.1
+   },
+   {
+    "proven": true,
+    "bound": 0.015,
+    "largest_enclosed_error": 0.014992352494195723,
+    "boxes": 521,
+    "error_at_least": 0.01488008721960607,
+    "witness": {
+     "b": 9.403320994475068
+    },
+    "box": {
+     "b": [
+      9.4,
+      1000000.0
+     ]
+    },
+    "log_scale": [
+     "b"
+    ],
+    "seconds": 0.1,
+    "label": "Hall: angle <= 0.015 deg for beta >= 9.4",
+    "wall_seconds": 0.1
+   }
+  ],
+  "batch": "4",
+  "library_formula": "prandtl-meyer-expansion-angle",
+  "area": "flow",
+  "title": "Hall's formula (1975): the equivalent error in the Prandtl-Meyer angle",
+  "plain": "The same formula, judged by how far the turning angle of the returned Mach number is from the angle that was asked for (in degrees).",
+  "prior_error_analysis": "none found beyond Hall's own statement",
+  "error_kind": "absolute",
+  "box_bound": 0.01573,
+  "lemma_bounds": [
+   1.591548316835167e-08,
+   0.0002864808339374543
+  ],
+  "witness_mach": 7.736338809388632,
+  "results": {
+   "all M > 1 (degrees)": {
+    "witness_lower_bound": 0.01571613285213377,
+    "proven_upper_bound": 0.01573
+   },
+   "M <= 6.478 (beta <= 6.4)": {
+    "proven_upper_bound": 0.015
+   },
+   "M >= 9.453 (beta >= 9.4)": {
+    "proven_upper_bound": 0.015
+   }
+  },
+  "claim_text": "uncertainty in nu less than 0.015 degrees (Hall 1975, original)",
+  "range_text": "every M > 1, gamma = 7/5",
+  "spoiled_test": "test_fl_hall_angle_bound_two_sided_and_spoiled_coefficient_refused",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "uncertainty in nu of less than 0.015 degrees (Hall 1975)",
+    "q": 0.015,
+    "unit": 0.001,
+    "W": 0.01571613285213377,
+    "B": 0.01573,
+    "measured": false,
+    "detail": "Proven between 0.015716 and 0.01573 degrees (at M = 7.74): about 5% above the figure. Proven within 0.015 degrees for M <= 6.478 and for M >= 9.453. This is for the coefficients as printed to four decimals; with the full-precision coefficients of Hall's Appendix the largest angle error is 0.0153 degrees at M = 7.82 (computed by the independent checker, not proven), which is 0.015 at the digits quoted",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "slightly too optimistic"
+   }
+  ],
+  "category": "slightly too optimistic",
+  "label_before": "slightly too optimistic"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "slightly too optimistic",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

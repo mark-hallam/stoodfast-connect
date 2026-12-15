@@ -1,0 +1,212 @@
+{
+ "id": "fin-corrected-length-incropera",
+ "kind": "proven error bound",
+ "name": "Corrected fin length Lc = L + t/2 (Harper and Brown 1922), h t/k <= 0.0625",
+ "url": "https://stoodfast.com/claims/fin-corrected-length-incropera.json",
+ "page": "https://stoodfast.com/claims/fin-corrected-length-incropera.html",
+ "formula": "q = M tanh(m Lc), Lc = L + t/2 (rectangular fin, m = sqrt(2h/(kt))) or L + D/4 (pin fin, m = sqrt(4h/(kD)))",
+ "exact_reference": "q = M (sinh mL + (h/mk) cosh mL)/(cosh mL + (h/mk) sinh mL), the one-dimensional fin with a convecting tip (same h); closed form, enclosed directly; relative error of q (the same for the fin efficiency based on the same area)",
+ "citation": "D. R. Harper and W. B. Brown, Mathematical equations for heat conduction in the fins of air-cooled engines, NACA Report 158 (1922); Holman, Heat Transfer, section 2-10; Incropera et al., section 3.6.3 (Fin Performance), Eqs 3.88-3.89",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0103,
+  "unit": "relative fraction",
+  "percent_text": "<= 1.03%",
+  "error_kind": "relative",
+  "range": "h t/k <= 0.0625, any length",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Corrected fin length Lc = L + t/2 (Harper and Brown 1922), h t/k <= 0.0625",
+   "field": "Heat transfer: one-term series, lumped capacitance, fins, Stefan problem",
+   "range": "h t/k <= 0.0625, any length",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0103,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.03%",
+    "error_kind": "relative",
+    "range": "h t/k <= 0.0625, any length",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.010288084718211962,
+   "error_at_least_text": "1.0288%",
+   "worst_point": {
+    "u": 0.0,
+    "b": 0.0625
+   },
+   "claim_quoted": "\"negligible\" (Incropera), no figure",
+   "verdict": "proven error supplied"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Errors associated with the approximation are negligible if (ht/k) or (hD/2k) <= 0.0625.",
+   "source": "Incropera, DeWitt, Bergman and Lavine, Fundamentals of Heat and Mass Transfer, 6th ed., section 3.6.3 (Fin Performance), Eqs 3.88-3.89 (read in the book text by the independent checker)"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "Errors associated with the approximation are negligible if (ht/k) or (hD/2k) <= 0.0625.",
+   "verdict": "proven error supplied",
+   "why": "The heat rate from the corrected-length form is low by between 1.028% and 1.03% at worst, reached for a vanishing fin length (mL -> 0) at the largest h t/k; for mL >= 1 the error is proven at most 0.07187%"
+  }
+ ],
+ "verdict": "proven error supplied: The heat rate from the corrected-length form is low by between 1.028% and 1.03% at worst, reached for a vanishing fin length (mL -> 0) at the largest h t/k; for mL >= 1 the error is proven at most 0.07187%",
+ "original_wording": "FOUND: Incropera's sentence was read in the book text (6th ed., section 3.6.3, Fin Performance, Eqs 3.88-3.89) by the independent checker. Harper and Brown 1922 (NACA Report 158, read) compare with their two-dimensional solution and say that for likely engine fins 'the correction will be within 1 per cent'; they do not state the 0.0625 rule. Holman's sentence was found only as full-text-search snippets of the book scans",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "fin-efficiency-convective-tip",
+  "title": "Straight fin efficiency with a convective tip",
+  "page": "https://stoodfast.com/formulas/fin-efficiency-convective-tip.html",
+  "json": "https://stoodfast.com/formulas/fin-efficiency-convective-tip.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "h t/k <= 0.0625 (rectangular fin) or h D/(2k) <= 0.0625 (pin fin); any fin length",
+  "proven_range": "mL in [0, 5], h t/k in [0.0001, 0.0625] by the box prover; every mL >= 0 and every 0 < h t/k <= 0.0625 by the monotonicity lemma",
+  "proven_upper_bound": 0.0103,
+  "proven_upper_bound_pct": "1.03%",
+  "witness_lower_bound": 0.010288084718211962,
+  "witness_lower_bound_pct": "1.0288%",
+  "witness_point": {
+   "u": 0.0,
+   "b": 0.0625
+  },
+  "lemmas": [
+   {
+    "range": "all mL >= 0, 0 < b <= 0.0625",
+    "bound": 0.010288084718211963,
+    "statement": "error = sinh(a - e)/(cosh(u + e) sinh(u + a)), a = atanh e, e = sqrt(h t/(2k)): falls as u = mL rises; at u = 0 it is 1 - tanh(e)/e, which rises with e (Q.ht_tip_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0103,
+    "largest_enclosed_error": 0.010298940465858868,
+    "boxes": 3930,
+    "error_at_least": 0.010288084718211962,
+    "witness": {
+     "u": 0.0,
+     "b": 0.0625
+    },
+    "box": {
+     "u": [
+      0.0,
+      5.0
+     ],
+     "b": [
+      0.0001,
+      0.0625
+     ]
+    },
+    "log_scale": [
+     "b"
+    ],
+    "seconds": 0.4,
+    "attempts": [
+     {
+      "bound": 0.0103,
+      "proven": true
+     }
+    ],
+    "label": "corrected length, b <= 0.0625, mL 0-5",
+    "wall_seconds": 0.4
+   },
+   {
+    "proven": true,
+    "bound": 0.0007187,
+    "largest_enclosed_error": 0.0007186908024526176,
+    "boxes": 3607,
+    "error_at_least": 0.0007182625400362086,
+    "witness": {
+     "u": 1.0,
+     "b": 0.0625
+    },
+    "box": {
+     "u": [
+      1.0,
+      5.0
+     ],
+     "b": [
+      0.0001,
+      0.0625
+     ]
+    },
+    "log_scale": [
+     "b"
+    ],
+    "seconds": 0.3,
+    "attempts": [
+     {
+      "bound": 0.0007187,
+      "proven": true
+     }
+    ],
+    "label": "corrected length, b <= 0.0625, mL 1-5",
+    "wall_seconds": 0.4
+   }
+  ],
+  "batch": "4",
+  "library_formula": "fin-efficiency-convective-tip",
+  "area": "heat",
+  "title": "Corrected fin length Lc = L + t/2 (Harper and Brown 1922), h t/k <= 0.0625",
+  "plain": "A fin that loses heat from its tip is treated as a slightly longer fin with an insulated tip (half the thickness added to the length, or a quarter of the diameter for a pin). Every heat-transfer textbook uses it for fin heat rates and efficiencies.",
+  "prior_error_analysis": "Harper and Brown 1922 (one worked case: 'less than 0.6 per cent' against the two-dimensional solution, https://ntrs.nasa.gov/citations/19930091223); the closed form 1 - tanh(e)/e at zero length is elementary: a proof of a known figure",
+  "error_kind": "relative",
+  "box_bound": 0.0103,
+  "lemma_bounds": [
+   0.010288084718211963
+  ],
+  "practical_range": {
+   "range": "mL >= 1 (box mL 1-5; larger mL by the same lemma, the error falling with mL)",
+   "proven_upper_bound": 0.0007187,
+   "witness_lower_bound": 0.0007182625400362086,
+   "witness_point": {
+    "u": 1.0,
+    "b": 0.0625
+   }
+  },
+  "claim_text": "\"negligible\" (Incropera), no figure",
+  "range_text": "h t/k <= 0.0625, any length",
+  "spoiled_test": "test_ht_tip_two_sided_and_spoiled",
+  "notes": "Compared with the one-dimensional convecting-tip solution, as the textbooks do; the two-dimensional temperature field in the fin is not part of this audit.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "Errors associated with the approximation are negligible if (ht/k) or (hD/2k) <= 0.0625.",
+    "q": null,
+    "detail": "The heat rate from the corrected-length form is low by between 1.028% and 1.03% at worst, reached for a vanishing fin length (mL -> 0) at the largest h t/k; for mL >= 1 the error is proven at most 0.07187%",
+    "kind": "relative",
+    "status": "proven",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "proven error supplied",
+  "label_before": "proven error supplied"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "proven error supplied",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

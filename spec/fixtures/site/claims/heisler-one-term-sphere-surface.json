@@ -1,0 +1,359 @@
+{
+ "id": "heisler-one-term-sphere-surface",
+ "kind": "proven error bound",
+ "name": "One-term (Heisler) series for a sphere, at the surface, Fo >= 0.2",
+ "url": "https://stoodfast.com/claims/heisler-one-term-sphere-surface.json",
+ "page": "https://stoodfast.com/claims/heisler-one-term-sphere-surface.html",
+ "formula": "theta ~ C1 exp(-zeta1^2 Fo) sin(zeta1 r/r0)/(zeta1 r/r0), the first term of the series, at r = r0",
+ "exact_reference": "theta = sum_n C_n exp(-zeta_n^2 Fo) phi(zeta_n r/r0), 1 - zeta cot zeta = Bi, C_n = 4 (sin zeta_n - zeta_n cos zeta_n)/(2 zeta_n - sin 2 zeta_n); Bi = h r0/k, Fo = alpha t/r0^2. 5 eigenvalues each enclosed by interval Newton in its branch, the rest of the series bounded by a lemma",
+ "citation": "Y. A. Cengel, Heat Transfer: A Practical Approach, 2nd ed. (2003), chapter 4 'Transient heat conduction' (the sentences quoted were read there by the independent checker; the later editions by Cengel and Ghajar carry them too); Incropera et al., Fundamentals of Heat and Mass Transfer, 6th ed. (2006), section 5.6; M. P. Heisler, Trans. ASME 69 (1947) 227-236",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.006607,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.6607%",
+  "error_kind": "relative",
+  "range": "Bi 0.01-100, Fo >= 0.2",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "One-term (Heisler) series for a sphere, at the surface, Fo >= 0.2",
+   "field": "Heat transfer: one-term series, lumped capacitance, fins, Stefan problem",
+   "range": "Bi 0.01-100, Fo >= 0.2",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.006607,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.6607%",
+    "error_kind": "relative",
+    "range": "Bi 0.01-100, Fo >= 0.2",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.006603609336790553,
+   "error_at_least_text": "0.66036%",
+   "worst_point": {
+    "Bi": 5.328288560703039,
+    "Fo": 0.2
+   },
+   "claim_quoted": "\"error under 2 percent\" for Fo > 0.2 (Cengel); \"less than 0.1%\" for Fo >= 0.28 (Lienhard)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "for tau > 0.2, keeping the first term and neglecting all the remaining terms in the series results in an error under 2 percent.",
+   "source": "Y. A. Cengel, Heat Transfer: A Practical Approach, 2nd ed. (2003), sec. 4-2, p. 218 (read in the book text by the independent checker; the same sentence is in Cengel and Ghajar, 5th ed., 2015)",
+   "claimed_error": 0.02,
+   "kind": "ambiguous: relative or absolute"
+  },
+  {
+   "wording": "It can be shown (Problem 5.34) that for values of Fo > 0.2, the infinite series solution ... can be approximated by the first term of the series.",
+   "source": "Incropera, DeWitt, Bergman and Lavine, Fundamentals of Heat and Mass Transfer, 6th ed. (2006), sections 5.5.2 and 5.6.2 (as recorded in batch 1; no percentage is stated)"
+  },
+  {
+   "wording": "The one-term solution's error in Theta is less than 0.1% for a sphere with Fo >= 0.28 and for a slab with Fo >= 0.43. These errors are largest for Biot numbers near one.",
+   "source": "J. H. Lienhard IV and J. H. Lienhard V, A Heat Transfer Textbook, v6.00 (2024), section 5.5, p. 216 (as read for batch 1)",
+   "url": "https://ahtt.mit.edu/",
+   "claimed_error": 0.001,
+   "kind": "absolute (the measure that reproduces the book's own thresholds)"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "error under 2 percent for Fo > 0.2 (Cengel), sphere, at the surface, as a share of the temperature ratio theta (relative error) [original]",
+   "verdict": "claim holds",
+   "why": "quoted 2%; proven between 0.66036% and 0.6607%: the ceiling is at or below the quoted figure"
+  },
+  {
+   "claim": "the same, read as a share of the starting temperature difference (absolute error of theta) [original]",
+   "verdict": "claim holds",
+   "why": "quoted 0.02; proven between 0.0012318 and 0.001233: the ceiling is at or below the quoted figure"
+  },
+  {
+   "claim": "Fo > 0.2 with no percentage (Incropera) [original]",
+   "verdict": "proven error supplied",
+   "why": "No figure is quoted; the proven error is supplied"
+  },
+  {
+   "claim": "error in Theta less than 0.1% for a sphere with Fo >= 0.28 (Lienhard): the absolute error of Theta, the measure that reproduces the book's own thresholds [original]",
+   "verdict": "claim holds",
+   "why": "quoted 0.001; proven between 1.8987e-4 and 1.9e-4: the ceiling is at or below the quoted figure. As extra information only: as a share of the local Theta the error at the surface on Fo >= 0.28 is between 0.11583% and 0.1159%; the book does not use that measure"
+  }
+ ],
+ "verdict": "holds: quoted 2%; proven between 0.66036% and 0.6607%: the ceiling is at or below the quoted figure",
+ "original_wording": "FOUND: Cengel's sentence was read in the book text (Y. A. Cengel, Heat Transfer: A Practical Approach, 2nd ed. (2003), sec. 4-2, p. 218 (read in the book text by the independent checker; the same sentence is in Cengel and Ghajar, 5th ed., 2015)); Lienhard's in A Heat Transfer Textbook v6.00, p. 216; Incropera's in the 6th edition, sec. 5.5.2 (the quoted sentence) and sec. 5.6.2 (the sphere)",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "Fo > 0.2; Bi 0.01 to 100 (the range of the one-term tables; Bi = infinity is not covered here)",
+  "proven_range": "Bi in [0.01, 100], Fo in [0.2, 10] by the box prover; Fo >= 10 by the tail lemma",
+  "proven_upper_bound": 0.006607,
+  "proven_upper_bound_pct": "0.6607%",
+  "witness_lower_bound": 0.006603609336790553,
+  "witness_lower_bound_pct": "0.66036%",
+  "witness_point": {
+   "Bi": 5.328288560703039,
+   "Fo": 0.2
+  },
+  "lemmas": [
+   {
+    "range": "Fo >= 10, Bi in [0.01, 100]",
+    "bound": 3.5594386844791116e-44,
+    "statement": "|R/theta_1| <= T = c [exp(-(zeta_2(Bi_min)^2 - zeta_1(Bi_max)^2) Fo) + s/(1 - s)]/min(C_1 phi_1), s = exp(-3 pi^2 Fo); relative error <= T/(1 - T), absolute error <= T/(1 - T) (Q.ht_one_term_tail_lemma)"
+   },
+   {
+    "range": "every box",
+    "bound": 0.0,
+    "statement": "the terms after the first N lie in [-T, T] with their derivatives, T = 4 pi^2 K 2 N^2 q^N/(1 - q)^3, q = exp(-N pi^2 Fo_min) (Q.ht_rest, Q.ht_rest_constants); included in the box enclosures"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.006607,
+    "largest_enclosed_error": 0.0066069880482503805,
+    "boxes": 16730,
+    "error_at_least": 0.006603609336790553,
+    "witness": {
+     "Bi": 5.328288560703039,
+     "Fo": 0.2
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100.0
+     ],
+     "Fo": [
+      0.2,
+      10.0
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 9.9,
+    "attempts": [
+     {
+      "bound": 0.006607,
+      "proven": true
+     }
+    ],
+    "label": "sphere surface, relative, Bi 0.01-100, Fo 0.2-10",
+    "wall_seconds": 10.1
+   },
+   {
+    "proven": true,
+    "bound": 0.001233,
+    "largest_enclosed_error": 0.0012328530289385253,
+    "boxes": 16480,
+    "error_at_least": 0.0012318867613055507,
+    "witness": {
+     "Bi": 1.8014693650961988,
+     "Fo": 0.2
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100.0
+     ],
+     "Fo": [
+      0.2,
+      10.0
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 9.4,
+    "attempts": [
+     {
+      "bound": 0.001233,
+      "proven": true
+     }
+    ],
+    "label": "sphere surface, absolute, Bi 0.01-100, Fo 0.2-10",
+    "wall_seconds": 9.6
+   },
+   {
+    "proven": true,
+    "bound": 0.001159,
+    "largest_enclosed_error": 0.0011589925496817513,
+    "boxes": 16647,
+    "error_at_least": 0.001158392061686797,
+    "witness": {
+     "Bi": 4.1399115928687165,
+     "Fo": 0.28
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100.0
+     ],
+     "Fo": [
+      0.28,
+      10.0
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 9.9,
+    "attempts": [
+     {
+      "bound": 0.001159,
+      "proven": true
+     }
+    ],
+    "label": "Lienhard check, sphere surface, relative, Fo 0.28-10",
+    "wall_seconds": 10.1
+   },
+   {
+    "proven": true,
+    "bound": 0.00019,
+    "largest_enclosed_error": 0.00018999790917059183,
+    "boxes": 16477,
+    "error_at_least": 0.00018987186909283807,
+    "witness": {
+     "Bi": 1.4160896840398132,
+     "Fo": 0.28
+    },
+    "box": {
+     "Bi": [
+      0.01,
+      100.0
+     ],
+     "Fo": [
+      0.28,
+      10.0
+     ]
+    },
+    "log_scale": [
+     "Bi"
+    ],
+    "seconds": 9.3,
+    "attempts": [
+     {
+      "bound": 0.00019,
+      "proven": true
+     }
+    ],
+    "label": "Lienhard check, sphere surface, absolute, Fo 0.28-10",
+    "wall_seconds": 9.6
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "heat",
+  "title": "One-term (Heisler) series for a sphere, at the surface, Fo >= 0.2",
+  "plain": "Textbooks replace the infinite series for the temperature of a sphere cooled or heated by convection with its first term once the Fourier number passes 0.2; the Heisler charts and the one-term tables that every heat-transfer course uses rest on it.",
+  "prior_error_analysis": "none found for the cylinder or the sphere as a worst-case figure over Bi; Lienhard's textbook states Fo thresholds for 0.1% (sphere 0.28, slab 0.43). Batch 1 proved the plane-wall case (heisler-one-term-plane-wall)",
+  "error_kind": "relative",
+  "box_bound": 0.006607,
+  "lemma_bounds": [
+   3.5594386844791116e-44
+  ],
+  "absolute_reading": {
+   "proven_upper_bound": 0.001233,
+   "witness_lower_bound": 0.0012318867613055507,
+   "witness_point": {
+    "Bi": 1.8014693650961988,
+    "Fo": 0.2
+   }
+  },
+  "claim_text": "\"error under 2 percent\" for Fo > 0.2 (Cengel); \"less than 0.1%\" for Fo >= 0.28 (Lienhard)",
+  "range_text": "Bi 0.01-100, Fo >= 0.2",
+  "spoiled_test": "test_ht_one_term_two_sided_and_spoiled",
+  "not_covered": "positions between the centre and the surface; Bi below 0.01 and above 100",
+  "lienhard_check": {
+   "relative": {
+    "proven_upper_bound": 0.001159,
+    "witness_lower_bound": 0.001158392061686797,
+    "witness_point": {
+     "Bi": 4.1399115928687165,
+     "Fo": 0.28
+    }
+   },
+   "absolute": {
+    "proven_upper_bound": 0.00019,
+    "witness_lower_bound": 0.00018987186909283807,
+    "witness_point": {
+     "Bi": 1.4160896840398132,
+     "Fo": 0.28
+    }
+   }
+  },
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "error under 2 percent for Fo > 0.2 (Cengel), sphere, at the surface, as a share of the temperature ratio theta (relative error)",
+    "quoted": "2%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.02,
+    "unit": 0.01,
+    "W": 0.006603609336790553,
+    "B": 0.006607,
+    "label": "claim holds"
+   },
+   {
+    "claim": "the same, read as a share of the starting temperature difference (absolute error of theta)",
+    "quoted": "0.02",
+    "origin": "original",
+    "kind": "absolute",
+    "status": "proven",
+    "q": 0.02,
+    "unit": 0.01,
+    "W": 0.0012318867613055507,
+    "B": 0.001233,
+    "label": "claim holds"
+   },
+   {
+    "claim": "Fo > 0.2 with no percentage (Incropera)",
+    "quoted": null,
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "label": "proven error supplied",
+    "detail": "No figure is quoted; the proven error is supplied"
+   },
+   {
+    "claim": "error in Theta less than 0.1% for a sphere with Fo >= 0.28 (Lienhard): the absolute error of Theta, the measure that reproduces the book's own thresholds",
+    "quoted": "0.001",
+    "origin": "original",
+    "kind": "absolute",
+    "detail": "As extra information only: as a share of the local Theta the error at the surface on Fo >= 0.28 is between 0.11583% and 0.1159%; the book does not use that measure",
+    "status": "proven",
+    "q": 0.001,
+    "unit": 0.001,
+    "W": 0.00018987186909283807,
+    "B": 0.00019,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

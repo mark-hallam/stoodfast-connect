@@ -12,7 +12,8 @@
   "value": 0.02805,
   "unit": "relative fraction",
   "percent_text": "<= 2.805%",
-  "range": "eccentricity 0–0.99999",
+  "error_kind": "relative",
+  "range": "eccentricity 0-0.99999",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
@@ -20,25 +21,27 @@
  "results": [
   {
    "name": "Mandel merger time of an eccentric binary",
-   "field": "gravitational waves",
-   "range": "eccentricity 0–0.99999",
+   "field": "Gravitational waves",
+   "range": "eccentricity 0-0.99999",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.02805,
     "unit": "relative fraction",
     "percent_text": "<= 2.805%",
-    "range": "eccentricity 0–0.99999",
+    "error_kind": "relative",
+    "range": "eccentricity 0-0.99999",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
-   "error_at_least": 0.028032654983366632,
+   "error_at_least": 0.02803265498336663,
+   "error_at_least_text": "2.803%",
    "worst_point": {
     "e0": 0.9978530079937661,
     "1-e0": 0.00214699200623394
    },
-   "claim_quoted": "within 3%",
-   "verdict": "Holds."
+   "claim_quoted": "accurate to within 3% (Mandel 2021)",
+   "verdict": "holds"
   }
  ],
  "claims_quoted": [
@@ -59,17 +62,23 @@
  ],
  "verdicts": [
   {
-   "claim": "accurate to within 3% for e0 from 0 to 0.99999",
+   "claim": "accurate to within 3% over initial eccentricities from 0 to 0.99999 (Mandel 2021, abstract) [original]",
    "verdict": "claim holds",
-   "why": "proven at most 2.805%; at least 2.803% at e0 = 0.997853"
+   "why": "quoted 3%; proven between 2.8032% and 2.805%: the ceiling is at or below the quoted figure"
+  },
+  {
+   "claim": "gives the eccentric merger time with 3% errors (LEGWORK documentation) [later source]",
+   "verdict": "claim holds",
+   "why": "quoted 3%; proven between 2.8032% and 2.805%: the ceiling is at or below the quoted figure"
   }
  ],
- "verdict": "holds (original wording found)",
+ "verdict": "holds: quoted 3%; proven between 2.8032% and 2.805%: the ceiling is at or below the quoted figure",
  "original_wording": "FOUND (abstract, body and Fig. 1 caption): relative error in T, e0 from 0 to 0.99999.",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "peters-eccentric-inspiral-time",
@@ -83,7 +92,7 @@
   "proven_range": "e0 in [0, 0.01] by a lemma; [0.01, 0.99999] by the box prover (input 1 - e0 on a log scale)",
   "proven_upper_bound": 0.02805,
   "proven_upper_bound_pct": "2.805%",
-  "witness_lower_bound": 0.028032654983366632,
+  "witness_lower_bound": 0.02803265498336663,
   "witness_lower_bound_pct": "2.803%",
   "witness_point": {
    "e0": 0.9978530079937661,
@@ -112,7 +121,7 @@
     "bound": 0.02805,
     "largest_enclosed_error": 0.028048974238603655,
     "boxes": 1069,
-    "error_at_least": 0.028032654983366632,
+    "error_at_least": 0.02803265498336663,
     "witness": {
      "y": 0.00214699200623394
     },
@@ -136,10 +145,47 @@
     "wall_seconds": 20.2
    }
   ],
-  "batch": "3"
+  "batch": "3",
+  "title": "Mandel merger time of an eccentric binary",
+  "area": "gravitational-waves",
+  "range_text": "eccentricity 0-0.99999",
+  "claim_text": "accurate to within 3% (Mandel 2021)",
+  "error_kind": "relative",
+  "library_formula": "peters-eccentric-inspiral-time",
+  "judged": [
+   {
+    "claim": "accurate to within 3% over initial eccentricities from 0 to 0.99999 (Mandel 2021, abstract)",
+    "quoted": "3%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.03,
+    "unit": 0.01,
+    "W": 0.02803265498336663,
+    "B": 0.02805,
+    "label": "claim holds"
+   },
+   {
+    "claim": "gives the eccentric merger time with 3% errors (LEGWORK documentation)",
+    "quoted": "3%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.03,
+    "unit": 0.01,
+    "W": 0.02803265498336663,
+    "B": 0.02805,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "3"
 }

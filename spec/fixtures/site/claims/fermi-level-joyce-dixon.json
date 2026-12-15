@@ -1,0 +1,164 @@
+{
+ "id": "fermi-level-joyce-dixon",
+ "kind": "proven error bound",
+ "name": "Fermi level from carrier density, four-term series (Joyce and Dixon, 1977)",
+ "url": "https://stoodfast.com/claims/fermi-level-joyce-dixon.json",
+ "page": "https://stoodfast.com/claims/fermi-level-joyce-dixon.html",
+ "formula": "eta ~ ln u + A1 u + A2 u^2 + A3 u^3 + A4 u^4, u = n/Nc = F_1/2(eta), A1 = 3.53553e-1, A2 = -4.95009e-3, A3 = 1.48386e-4, A4 = -4.42563e-6",
+ "exact_reference": "eta itself: the density is computed from eta by the exact F_1/2 (Arb polylogarithm), so the error is formula(F_1/2(eta)) - eta with no root-finding",
+ "citation": "W. B. Joyce and R. W. Dixon, Appl. Phys. Lett. 31, 354 (1977). Coefficients: the reversed series of F_1/2 in e^eta (A1 = 2^(-3/2), A2 = 3/16 - sqrt(3)/9, ...) to six figures, re-derived in test_sp_joyce_dixon_coefficients_are_the_reversed_series",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.00953,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.00953 (absolute error)",
+  "error_kind": "absolute",
+  "range": "eta <= 5.5",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Fermi level from carrier density, four-term series (Joyce and Dixon, 1977)",
+   "field": "Fermi-Dirac integrals, inverse Langevin function, Debye heat capacity",
+   "range": "eta <= 5.5",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.00953,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.00953 (absolute error)",
+    "error_kind": "absolute",
+    "range": "eta <= 5.5",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.009524319431166273,
+   "error_at_least_text": "0.0095243",
+   "worst_point": {
+    "x": 5.5
+   },
+   "claim_quoted": "|error in eta| <= 0.01 up to eta about 5.5 (Kim-Lundstrom notes, after Blakemore)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Joyce and Dixon [17] examined a series approach that gives |Δη_F| ≤ 0.01 for η_Fmax ≈ 5.5 [3]",
+   "source": "Kim, Wang and Lundstrom, Notes on Fermi-Dirac Integrals (secondary; [3] is Blakemore 1982)",
+   "url": "https://arxiv.org/abs/0811.0116",
+   "claimed_error": 0.01,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "Joyce and Dixon [17] examined a series approach that gives |Δη_F| ≤ 0.01 for η_Fmax ≈ 5.5 [3] (Kim, Wang and Lundstrom, Notes on Fermi-Dirac Integrals (secondary; [3] is Blakemore 1982))",
+   "verdict": "claim holds",
+   "why": "quoted 0.01; proven between 0.0095243 and 0.00953: the ceiling is at or below the quoted figure. Proven between 0.009524 and 0.00953; worst point eta = 5.5 (the end of the range)"
+  }
+ ],
+ "verdict": "holds: quoted 0.01; proven between 0.0095243 and 0.00953: the ceiling is at or below the quoted figure. Proven between 0.009524 and 0.00953; worst point eta = 5.5 (the end of the range)",
+ "original_wording": "NOT FOUND: the 1977 letter and Blakemore's review were not read; tested as quoted by Kim, Wang and Lundstrom; no original author is said to be wrong",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "eta up to about 5.5 (no lower end)",
+  "proven_range": "box prover on -20 <= eta <= 5.5; lemma for eta <= -20",
+  "proven_upper_bound": 0.00953,
+  "proven_upper_bound_text": "0.00953",
+  "witness_lower_bound": 0.009524319431166273,
+  "witness_lower_bound_text": "0.0095243",
+  "witness_point": {
+   "x": 5.5
+  },
+  "lemmas": [
+   {
+    "range": "eta <= -20",
+    "bound": 1.457454898707332e-09,
+    "statement": "e^eta (1 - e^eta/2^(3/2)) <= F_1/2 <= e^eta (alternating series) and |sum A_m u^m| <= sum |A_m| e^(m eta) (Q.sp_joyce_dixon_left_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.00953,
+    "largest_enclosed_error": 0.009526819668041085,
+    "boxes": 239,
+    "error_at_least": 0.009524319431166273,
+    "witness": {
+     "x": 5.5
+    },
+    "box": {
+     "x": [
+      -20.0,
+      5.5
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.00953,
+      "proven": true
+     }
+    ],
+    "label": "joyce-dixon, 4 terms",
+    "wall_seconds": 0.1
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "statphys",
+  "title": "Fermi level from carrier density, four-term series (Joyce and Dixon, 1977)",
+  "plain": "Gives the Fermi level of a semiconductor directly from the carrier density; the standard formula in laser-diode and device modelling.",
+  "prior_error_analysis": "Blakemore's review (1982) gives the figure quoted (not read here). Ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 0.00953,
+  "lemma_bounds": [
+   1.457454898707332e-09
+  ],
+  "claim_text": "|error in eta| <= 0.01 up to eta about 5.5 (Kim-Lundstrom notes, after Blakemore)",
+  "range_text": "eta <= 5.5",
+  "spoiled_test": "test_sp_joyce_dixon_two_sided_and_spoiled",
+  "notes": "The error is largest at the upper end and grows quickly beyond it. MEASURED (floating-point grid, not a proof): 0.017 at eta = 6 and 0.050 at eta = 7. The notes that quote the figure neither print the series nor say how many terms are meant; the four-term series reaches 0.01 at eta = 5.54 (computed), consistent with the quoted eta_max of about 5.5. The coefficients were re-derived and checked against one later printing; the 1977 letter (Appl. Phys. Lett. 31, 354-356) and Blakemore's review were not read.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "Joyce and Dixon [17] examined a series approach that gives |Δη_F| ≤ 0.01 for η_Fmax ≈ 5.5 [3] (Kim, Wang and Lundstrom, Notes on Fermi-Dirac Integrals (secondary; [3] is Blakemore 1982))",
+    "q": 0.01,
+    "unit": 0.01,
+    "W": 0.009524319431166273,
+    "B": 0.00953,
+    "measured": false,
+    "detail": "Proven between 0.009524 and 0.00953; worst point eta = 5.5 (the end of the range)",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

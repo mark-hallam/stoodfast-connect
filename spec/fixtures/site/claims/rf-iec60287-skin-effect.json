@@ -1,0 +1,165 @@
+{
+ "id": "rf-iec60287-skin-effect",
+ "kind": "proven error bound",
+ "name": "IEC 60287 skin-effect factor of a round conductor, y_s = x_s^4/(192 + 0.8 x_s^4)",
+ "url": "https://stoodfast.com/claims/rf-iec60287-skin-effect.json",
+ "page": "https://stoodfast.com/claims/rf-iec60287-skin-effect.html",
+ "formula": "R_ac/R_dc = 1 + y_s, y_s = x_s^4/(192 + 0.8 x_s^4), x_s^2 = 8 pi f 1e-7 k_s/R' (k_s = 1: solid round conductor, for which x_s = sqrt(2) a/delta)",
+ "exact_reference": "R_ac/R_dc = Re[(w/2) I0(w)/I1(w)], w = (1 + i) a/delta = x_s e^(i pi/4) (the Kelvin-function solution for an isolated solid round wire); Bessel functions of complex argument in Arb, wide balls through the Riccati equation of the ratio",
+ "citation": "IEC 60287-1-1, 'Electric cables - Calculation of the current rating', IEC 60287-1-1:2023, 5.1.3 (skin effect factor y_s); clause 2.1 in the 2006 edition (the standard itself was not opened); formula as printed in secondary sources",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.001067,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.1067%",
+  "error_kind": "relative",
+  "range": "0 < x_s <= 2.8",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "IEC 60287 skin-effect factor of a round conductor, y_s = x_s^4/(192 + 0.8 x_s^4)",
+   "field": "Coils, elliptic-integral ratio, stripline, skin effect, loop inductance",
+   "range": "0 < x_s <= 2.8",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.001067,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.1067%",
+    "error_kind": "relative",
+    "range": "0 < x_s <= 2.8",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0010664571150297603,
+   "error_at_least_text": "0.10664%",
+   "worst_point": {
+    "x": 2.8
+   },
+   "claim_quoted": "no figure (IEC 60287-1-1 formula, valid for x_s <= 2.8)",
+   "verdict": "proven error supplied"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "For 0 < x_s <= 2.8: y_s = x_s^4/(192 + 0.8 x_s^4)",
+   "source": "ELEK, 'Skin and proximity effects on AC resistance calculations', quoting IEC 60287-1-1 (secondary, read)",
+   "url": "https://elek.com/articles/skin-and-proximity-effects-on-ac-resistance-calculations/",
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "no accuracy figure is quoted",
+   "verdict": "proven error supplied",
+   "why": "The resistance ratio 1 + y_s is within 0.1067% of the exact value (at least 0.1066% at x_s = 2.8); the formula reads low"
+  }
+ ],
+ "verdict": "proven error supplied: The resistance ratio 1 + y_s is within 0.1067% of the exact value (at least 0.1066% at x_s = 2.8); the formula reads low",
+ "original_wording": "NOT FOUND: the IEC standard is paywalled; the formula and its range x_s <= 2.8 are tested as printed by the secondary source; no accuracy figure is given there",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "round-wire-ac-resistance",
+  "title": "AC resistance of a round wire (skin effect)",
+  "page": "https://stoodfast.com/formulas/round-wire-ac-resistance.html",
+  "json": "https://stoodfast.com/formulas/round-wire-ac-resistance.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "0 < x_s <= 2.8, solid round conductor (k_s = 1)",
+  "proven_range": "x_s in [0.2, 2.8] by the box prover; 0 < x_s <= 0.2 by the small-argument lemma",
+  "proven_upper_bound": 0.001067,
+  "proven_upper_bound_pct": "0.1067%",
+  "witness_lower_bound": 0.0010664571150297603,
+  "witness_lower_bound_pct": "0.10664%",
+  "witness_point": {
+   "x": 2.8
+  },
+  "lemmas": [
+   {
+    "range": "0 < x <= 0.2",
+    "bound": 6.66789710521698e-05,
+    "statement": "for x <= 0.2 the exact ratio is enclosed by the alternating Kelvin series (ber, bei and their derivatives, six terms and a Leibniz remainder) and the formula by ball arithmetic on x^4 in [0, 0.2^4] (rf_kelvin_small, rf_iec_small_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.001067,
+    "largest_enclosed_error": 0.0010668969522620892,
+    "boxes": 84,
+    "error_at_least": 0.0010664571150297603,
+    "witness": {
+     "x": 2.8
+    },
+    "box": {
+     "x": [
+      0.2,
+      2.8
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.001067,
+      "proven": true
+     }
+    ],
+    "label": "x_s in [0.2, 2.8]",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": "round-wire-ac-resistance",
+  "area": "rf",
+  "title": "IEC 60287 skin-effect factor of a round conductor, y_s = x_s^4/(192 + 0.8 x_s^4)",
+  "plain": "The formula cable engineers use for the rise of a conductor's resistance with frequency when rating power cables (IEC 60287-1-1).",
+  "prior_error_analysis": "none found with a stated maximum for this branch",
+  "error_kind": "relative",
+  "box_bound": 0.001067,
+  "lemma_bounds": [
+   6.66789710521698e-05
+  ],
+  "claim_text": "no figure (IEC 60287-1-1 formula, valid for x_s <= 2.8)",
+  "range_text": "0 < x_s <= 2.8",
+  "spoiled_test": "test_rf_iec_spoiled",
+  "notes": "The error is that of the resistance ratio R_ac/R_dc = 1 + y_s for an isolated solid round wire; the branches for x_s > 2.8 are listed under skipped. The error of the factor y_s itself (the quantity the formula defines) is larger: y_s is 0.523% low at x_s = 2.8 (computed by the independent checker, not proven).",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "no accuracy figure is quoted",
+    "q": null,
+    "detail": "The resistance ratio 1 + y_s is within 0.1067% of the exact value (at least 0.1066% at x_s = 2.8); the formula reads low",
+    "kind": "relative",
+    "status": "proven",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "proven error supplied",
+  "label_before": "proven error supplied"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "proven error supplied",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

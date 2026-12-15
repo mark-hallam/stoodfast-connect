@@ -1,7 +1,7 @@
 {
  "id": "sersic-macarthur",
  "kind": "proven error bound",
- "name": "MacArthur Sérsic b_n",
+ "name": "MacArthur Sersic b_n (fourth-order polynomial)",
  "url": "https://stoodfast.com/claims/sersic-macarthur.json",
  "page": "https://stoodfast.com/claims/sersic-macarthur.html",
  "formula": "b ~ 0.01945 - 0.8902 n + 10.95 n^2 - 19.67 n^3 + 13.43 n^4 (n <= 0.36)",
@@ -11,33 +11,36 @@
   "status": "proven",
   "value": 0.04132,
   "unit": "relative fraction",
-  "percent_text": "<= 4.132% (0.00156 absolute)",
-  "range": "0.1 ≤ n ≤ 0.36",
+  "percent_text": "<= 4.132%",
+  "error_kind": "relative",
+  "range": "0.1 <= n <= 0.36",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
  },
  "results": [
   {
-   "name": "MacArthur Sérsic b_n",
-   "field": "astronomy",
-   "range": "0.1 ≤ n ≤ 0.36",
+   "name": "MacArthur Sersic b_n (fourth-order polynomial)",
+   "field": "Astronomy",
+   "range": "0.1 <= n <= 0.36",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.04132,
     "unit": "relative fraction",
-    "percent_text": "<= 4.132% (0.00156 absolute)",
-    "range": "0.1 ≤ n ≤ 0.36",
+    "percent_text": "<= 4.132%",
+    "error_kind": "relative",
+    "range": "0.1 <= n <= 0.36",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
    },
    "error_at_least": 0.04129214312043242,
+   "error_at_least_text": "4.129%",
    "worst_point": {
     "n": 0.1
    },
-   "claim_quoted": "better than two parts in 10^3",
-   "verdict": "Too optimistic as a relative error; holds as an absolute one."
+   "claim_quoted": "accurate to better than two parts in 10^3 (MacArthur et al. 2003)",
+   "verdict": "too optimistic (one claim or reading; another holds)"
   }
  ],
  "claims_quoted": [
@@ -59,27 +62,28 @@
  ],
  "verdicts": [
   {
-   "claim": "better than two parts in 10^3, as a relative error",
+   "claim": "accurate to better than two parts in 10^3 (MacArthur et al. 2003, appendix A), read as a relative error [original]",
    "verdict": "claim too optimistic",
-   "why": "proven at least 4.129% at n = 0.1 (at most 4.132%)"
+   "why": "quoted 0.2%; proven between 4.1292% and 4.132%: at least 20.6 times the quoted figure, and not equal to it at the digits quoted"
   },
   {
-   "claim": "better than two parts in 10^3, as an absolute error in b",
+   "claim": "the same, read as an absolute error in b [original]",
    "verdict": "claim holds",
-   "why": "|b_approx - b| proven at most 0.00156, at least 0.001559 at n = 0.207"
+   "why": "quoted 0.002; proven between 0.0015591 and 0.00156: the ceiling is at or below the quoted figure"
   },
   {
-   "claim": "one part in 10^3 (main text), as an absolute error",
+   "claim": "accurate to one part in 10^3 (MacArthur et al. 2003, section 3), read as an absolute error in b [original]",
    "verdict": "claim too optimistic",
-   "why": "|b_approx - b| proven at least 0.001559"
+   "why": "quoted 0.001; proven between 0.0015591 and 0.00156: above the quoted figure by 55% of it at least, and not equal to it at the digits quoted"
   }
  ],
- "verdict": "holds as an absolute error of 2e-3; too optimistic as a relative error",
+ "verdict": "too optimistic (one claim or reading; another holds): quoted 0.2%; proven between 4.1292% and 4.132%: at least 20.6 times the quoted figure, and not equal to it at the digits quoted",
  "original_wording": "FOUND; range n <= 0.36, used down to n = 0.1. 'Parts in 10^3' can mean a relative error or an absolute error in b; both are proven.",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "entry": {
   "stated_range": "0.1 <= n <= 0.36",
@@ -164,10 +168,62 @@
     "wall_seconds": 0.4
    }
   ],
-  "batch": "2b"
+  "batch": "2b",
+  "title": "MacArthur Sersic b_n (fourth-order polynomial)",
+  "area": "astronomy",
+  "range_text": "0.1 <= n <= 0.36",
+  "claim_text": "accurate to better than two parts in 10^3 (MacArthur et al. 2003)",
+  "error_kind": "relative",
+  "library_formula": null,
+  "judged": [
+   {
+    "claim": "accurate to better than two parts in 10^3 (MacArthur et al. 2003, appendix A), read as a relative error",
+    "quoted": "0.2%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "reading_of": "two parts in 10^3",
+    "q": 0.002,
+    "unit": 0.001,
+    "W": 0.04129214312043242,
+    "B": 0.04132,
+    "label": "claim too optimistic"
+   },
+   {
+    "claim": "the same, read as an absolute error in b",
+    "quoted": "0.002",
+    "origin": "original",
+    "status": "proven",
+    "kind": "absolute",
+    "reading_of": "two parts in 10^3",
+    "q": 0.002,
+    "unit": 0.001,
+    "W": 0.001559134179780885,
+    "B": 0.00156,
+    "label": "claim holds"
+   },
+   {
+    "claim": "accurate to one part in 10^3 (MacArthur et al. 2003, section 3), read as an absolute error in b",
+    "quoted": "0.001",
+    "origin": "original",
+    "status": "proven",
+    "kind": "absolute",
+    "reading_of": "one part in 10^3",
+    "q": 0.001,
+    "unit": 0.001,
+    "W": 0.001559134179780885,
+    "B": 0.00156,
+    "label": "claim too optimistic"
+   }
+  ],
+  "category": "too optimistic (one claim or reading; another holds)"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic (one claim or reading; another holds)",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "2b"
 }

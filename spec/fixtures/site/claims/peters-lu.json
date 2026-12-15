@@ -1,7 +1,7 @@
 {
  "id": "peters-lu",
  "kind": "proven error bound",
- "name": "T/T0 = 768/425 - p (1 - e0^2)^0.5 + (p - 343/425)(1 - e0^2)^0.8, p = 2.66, T0 = T_circ (1…",
+ "name": "Lu merger-time fit",
  "url": "https://stoodfast.com/claims/peters-lu.json",
  "page": "https://stoodfast.com/claims/peters-lu.html",
  "formula": "T/T0 = 768/425 - p (1 - e0^2)^0.5 + (p - 343/425)(1 - e0^2)^0.8, p = 2.66, T0 = T_circ (1 - e0^2)^(7/2)",
@@ -12,31 +12,35 @@
   "value": 0.009133,
   "unit": "relative fraction",
   "percent_text": "<= 0.9133%",
-  "range": "e0 in [0, 0.01] and [1 - 1e-12, 1) by lemmas, the rest by the box prover",
+  "error_kind": "relative",
+  "range": "0 <= e0 < 1",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
  },
  "results": [
   {
-   "name": "T/T0 = 768/425 - p (1 - e0^2)^0.5 + (p - 343/425)(1 - e0^2)^0.8, p = 2.66, T0 = T_circ (1…",
-   "range": "e0 in [0, 0.01] and [1 - 1e-12, 1) by lemmas, the rest by the box prover",
+   "name": "Lu merger-time fit",
+   "field": "Gravitational waves",
+   "range": "0 <= e0 < 1",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.009133,
     "unit": "relative fraction",
     "percent_text": "<= 0.9133%",
-    "range": "e0 in [0, 0.01] and [1 - 1e-12, 1) by lemmas, the rest by the box prover",
+    "error_kind": "relative",
+    "range": "0 <= e0 < 1",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
-   "error_at_least": 0.009128195243817357,
+   "error_at_least": 0.009128195243817356,
+   "error_at_least_text": "0.9128%",
    "worst_point": {
     "e0": 0.7406425362452305,
     "1-e0": 0.25935746375476953
    },
-   "claim_quoted": "fractional error < 1% for all eccentricities",
+   "claim_quoted": "fractional error < 1% for all eccentricities (Lu)",
    "verdict": "holds"
   }
  ],
@@ -49,17 +53,18 @@
  ],
  "verdicts": [
   {
-   "claim": "fractional error < 1% for all eccentricities",
+   "claim": "fractional error < 1% for all eccentricities (Lu, note) [original]",
    "verdict": "claim holds",
-   "why": "proven between 0.9128% and 0.9133% (largest at e0 = 0.7406)"
+   "why": "quoted 1%; proven between 0.91281% and 0.9133%: the ceiling is at or below the quoted figure"
   }
  ],
- "verdict": "holds",
+ "verdict": "holds: quoted 1%; proven between 0.91281% and 0.9133%: the ceiling is at or below the quoted figure",
  "original_wording": "FOUND (author's note, not a refereed paper).",
  "proof": {
-  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "peters-eccentric-inspiral-time",
@@ -73,7 +78,7 @@
   "proven_range": "e0 in [0, 0.01] and [1 - 1e-12, 1) by lemmas, the rest by the box prover",
   "proven_upper_bound": 0.009133,
   "proven_upper_bound_pct": "0.9133%",
-  "witness_lower_bound": 0.009128195243817357,
+  "witness_lower_bound": 0.009128195243817356,
   "witness_lower_bound_pct": "0.9128%",
   "witness_point": {
    "e0": 0.7406425362452305,
@@ -112,7 +117,7 @@
     "bound": 0.009133,
     "largest_enclosed_error": 0.009132937434534994,
     "boxes": 3067,
-    "error_at_least": 0.009128195243817357,
+    "error_at_least": 0.009128195243817356,
     "witness": {
      "y": 0.25935746375476953
     },
@@ -136,10 +141,35 @@
     "wall_seconds": 88.3
    }
   ],
-  "batch": "3"
+  "batch": "3",
+  "title": "Lu merger-time fit",
+  "area": "gravitational-waves",
+  "range_text": "0 <= e0 < 1",
+  "claim_text": "fractional error < 1% for all eccentricities (Lu)",
+  "error_kind": "relative",
+  "library_formula": "peters-eccentric-inspiral-time",
+  "judged": [
+   {
+    "claim": "fractional error < 1% for all eccentricities (Lu, note)",
+    "quoted": "1%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.01,
+    "unit": 0.01,
+    "W": 0.009128195243817356,
+    "B": 0.009133,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "3"
 }

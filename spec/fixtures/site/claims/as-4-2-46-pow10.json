@@ -1,0 +1,162 @@
+{
+ "id": "as-4-2-46-pow10",
+ "kind": "proven error bound",
+ "name": "Power of ten 10^x on 0 <= x <= 1, square of a polynomial of degree 4 (Abramowitz and Stegun 4.2.46)",
+ "url": "https://stoodfast.com/claims/as-4-2-46-pow10.json",
+ "page": "https://stoodfast.com/claims/as-4-2-46-pow10.html",
+ "formula": "10^x ~ (1 + a1 x + ... + a4 x^4)^2; a1..a4 = 1.1499196, 0.6774323, 0.2080030, 0.1268089",
+ "exact_reference": "10^x = exp(x ln 10) (Arb)",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.2.46, p. 71, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0007205,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.0007205 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 <= x <= 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Power of ten 10^x on 0 <= x <= 1, square of a polynomial of degree 4 (Abramowitz and Stegun 4.2.46)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 <= x <= 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0007205,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.0007205 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x <= 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0007201019695599999,
+   "error_at_least_text": "0.0007201",
+   "worst_point": {
+    "x": 1.0
+   },
+   "claim_quoted": "|eps| <= 7e-4 (A&S 4.2.46)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "10^x = (1 + a1 x + ... + a4 x^4)^2 + eps(x), |eps(x)| <= 7 x 10^-4  [0 <= x <= 1]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.2.46, p. 71 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_71.htm",
+   "claimed_error": 0.0007,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| <= 7e-4 (handbook 4.2.46)",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.0007; proven between 7.201e-4 and 7.205e-4: above the quoted figure by 2.8% of it at least, and equal to it at the digits quoted. |eps| is at least 0.0007201 at the witness point, at least 2.8% above the printed 7e-4, and at most 0.0007205 anywhere in the range"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 0.0007; proven between 7.201e-4 and 7.205e-4: above the quoted figure by 2.8% of it at least, and equal to it at the digits quoted. |eps| is at least 0.0007201 at the witness point, at least 2.8% above the printed 7e-4, and at most 0.0007205 anywhere in the range",
+ "original_wording": "FOUND: read on the scanned page 71 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_71.htm); in plain-text transcription: \"10^x = (1 + a1 x + ... + a4 x^4)^2 + eps(x), |eps(x)| <= 7 x 10^-4  [0 <= x <= 1]\". The handbook's own source (Hastings 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 <= x <= 1",
+  "proven_range": "0 <= x <= 1 by the box prover: the whole printed range, both ends included",
+  "proven_upper_bound": 0.0007205,
+  "proven_upper_bound_text": "0.0007205",
+  "witness_lower_bound": 0.0007201019695599999,
+  "witness_lower_bound_text": "0.0007201",
+  "witness_point": {
+   "x": 1.0
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0007205,
+    "largest_enclosed_error": 0.0007204942246185986,
+    "boxes": 223,
+    "error_at_least": 0.0007201019695599999,
+    "witness": {
+     "x": 1.0
+    },
+    "box": {
+     "x": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.0007205,
+      "proven": true
+     }
+    ],
+    "label": "4.2.46 whole range",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Power of ten 10^x on 0 <= x <= 1, square of a polynomial of degree 4 (Abramowitz and Stegun 4.2.46)",
+  "plain": "A formula for 10^x on 0 <= x <= 1 (the antilogarithm), from the handbook's table of approximations used in early computer libraries.",
+  "prior_error_analysis": "none found: the handbook's figure is copied widely without a derivation, and no published statement of the true largest error of the formula as printed was found.",
+  "error_kind": "absolute",
+  "box_bound": 0.0007205,
+  "lemma_bounds": [],
+  "claim_text": "|eps| <= 7e-4 (A&S 4.2.46)",
+  "range_text": "0 <= x <= 1",
+  "spoiled_test": "test_as_exponential_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps).",
+  "measured": {
+   "label": "MEASURED (sampled on a grid of points; each sampled value is enclosed by ball arithmetic, but the largest over the grid is not a proven maximum)",
+   "relative_error_max": 7.244563188260208e-05,
+   "at_x": 0.0615,
+   "text": "the relative error eps(x)/10^x is at most 7.245e-05 on the grid (largest near x = 0.0615); the handbook defines eps as the absolute error"
+  },
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|eps| <= 7e-4 (handbook 4.2.46)",
+    "q": 0.0007,
+    "unit": 0.0001,
+    "W": 0.0007201019695599999,
+    "B": 0.0007205,
+    "measured": false,
+    "detail": "|eps| is at least 0.0007201 at the witness point, at least 2.8% above the printed 7e-4, and at most 0.0007205 anywhere in the range",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "slightly too optimistic"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

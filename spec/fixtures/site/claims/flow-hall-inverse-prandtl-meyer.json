@@ -1,0 +1,243 @@
+{
+ "id": "flow-hall-inverse-prandtl-meyer",
+ "kind": "proven error bound",
+ "name": "Hall's rational formula for the Mach number from the Prandtl-Meyer angle (1975)",
+ "url": "https://stoodfast.com/claims/flow-hall-inverse-prandtl-meyer.json",
+ "page": "https://stoodfast.com/claims/flow-hall-inverse-prandtl-meyer.html",
+ "formula": "M = (1 + 1.3604 y + 0.0962 y^2 - 0.5127 y^3)/(1 - 0.6722 y - 0.3278 y^2), y = (nu/nu_max)^(2/3), nu_max = (pi/2)(sqrt(6) - 1) (Hall's Eq. 16, gamma = 7/5)",
+ "exact_reference": "the Prandtl-Meyer relation nu(M) = sqrt(6) atan(beta/sqrt(6)) - atan(beta), beta = sqrt(M^2 - 1), gamma = 7/5: nu increases from 0 to nu_max, so the inverse is tested as hall(nu(M)) against M with beta as the input; nu is enclosed by its end values (monotone)",
+ "citation": "I. M. Hall, 'Inversion of the Prandtl-Meyer relation', The Aeronautical Journal 79(777), 417-418 (September 1975), doi:10.1017/S0001924000035892",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0005438,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.05438%",
+  "error_kind": "relative",
+  "range": "every M > 1, gamma = 7/5",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Hall's rational formula for the Mach number from the Prandtl-Meyer angle (1975)",
+   "field": "Compressible flow, infiltration and open-channel hydraulics",
+   "range": "every M > 1, gamma = 7/5",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0005438,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.05438%",
+    "error_kind": "relative",
+    "range": "every M > 1, gamma = 7/5",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0005435124712510975,
+   "error_at_least_text": "0.054351%",
+   "worst_point": {
+    "b": 11.990847594878847
+   },
+   "claim_quoted": "error in M less than 0.05% over the whole range (Hall 1975, original)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "This expression gives M with an error of less than 0.05% over the whole range which corresponds to an uncertainty in nu of less than 0.015 degrees.",
+   "source": "Hall 1975, p. 418 (original; read)",
+   "url": "https://doi.org/10.1017/S0001924000035892",
+   "claimed_error": 0.0005,
+   "kind": "relative"
+  },
+  {
+   "wording": "A simple rational fraction is derived which gives the Mach number with an error of less than 0.05 per cent for a given value of the Prandtl-Meyer function.",
+   "source": "Hall 1975, Summary (original; read)",
+   "url": "https://doi.org/10.1017/S0001924000035892",
+   "claimed_error": 0.0005,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "gives M with an error of less than 0.05% over the whole range (Hall 1975, p. 418; the Summary says 'an error of less than 0.05 per cent') [original]",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.05%; proven between 0.054351% and 0.05438%: above the quoted figure by 8.7% of it at least, and equal to it at the digits quoted. Largest near M = 12. Strictly above 0.05% only for 8.6 < M < 18.0 (proven within 0.05% for M <= 8.558 and for M >= 18.03). Not an effect of the rounded coefficients: with Hall's full-precision coefficients (his Appendix and Table I) the largest error is 0.0533% at M = 12.1 (computed by the independent checker, not proven)"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 0.05%; proven between 0.054351% and 0.05438%: above the quoted figure by 8.7% of it at least, and equal to it at the digits quoted. Largest near M = 12. Strictly above 0.05% only for 8.6 < M < 18.0 (proven within 0.05% for M <= 8.558 and for M >= 18.03). Not an effect of the rounded coefficients: with Hall's full-precision coefficients (his Appendix and Table I) the largest error is 0.0533% at M = 12.1 (computed by the independent checker, not proven)",
+ "original_wording": "FOUND (the two-page note was read; coefficients from its Eq. 16; the same digits are in a MATLAB File Exchange implementation that cites it)",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "prandtl-meyer-expansion-angle",
+  "title": "Prandtl–Meyer expansion function",
+  "page": "https://stoodfast.com/formulas/prandtl-meyer-expansion-angle.html",
+  "json": "https://stoodfast.com/formulas/prandtl-meyer-expansion-angle.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "'the whole range of M from 1 to oo', gamma = 7/5",
+  "proven_range": "beta = sqrt(M^2 - 1) in [0.001, 1e6] by the box prover; 0 < beta <= 0.001 by fl_hall_small_lemma; beta >= 1e6 by fl_hall_large_lemma: every M > 1",
+  "proven_upper_bound": 0.0005438,
+  "proven_upper_bound_pct": "0.05438%",
+  "witness_lower_bound": 0.0005435124712510975,
+  "witness_lower_bound_pct": "0.054351%",
+  "witness_point": {
+   "b": 11.990847594878847
+  },
+  "lemmas": [
+   {
+    "range": "0 < beta <= 0.001 (1 < M <= 1.0000005)",
+    "bound": 4.999996250003127e-07,
+    "statement": "nu is increasing, so y <= y0; on [0, y0] interval arithmetic gives 1 <= M_hall <= Mh, and the exact M lies in [1, sqrt(1 + b0^2)] (fl_hall_small_lemma)"
+   },
+   {
+    "range": "beta >= 1e+06 (M >= 1e+06)",
+    "bound": 6.759167284192134e-06,
+    "statement": "with t = nu_max - nu: bounds of M t from x - x^3/3 <= atan x <= x, and of M_hall t from the binomial series of (1 - s)^(2/3) and the exact factorisation 1 + D y + E y^2 = (1 - y)(1 - E y) (1 + D + E = 0 for the printed coefficients) (fl_hall_large_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0005438,
+    "largest_enclosed_error": 0.0005437990665252506,
+    "boxes": 2784,
+    "error_at_least": 0.0005435124712510975,
+    "witness": {
+     "b": 11.990847594878847
+    },
+    "box": {
+     "b": [
+      0.001,
+      1000000.0
+     ]
+    },
+    "log_scale": [
+     "b"
+    ],
+    "seconds": 0.3,
+    "attempts": [
+     {
+      "bound": 0.0005438,
+      "proven": true
+     }
+    ],
+    "label": "Hall: M_hall/M - 1, beta in [1e-3, 1e6]",
+    "wall_seconds": 0.3
+   },
+   {
+    "proven": true,
+    "bound": 0.0005,
+    "largest_enclosed_error": 0.0004999789863796215,
+    "boxes": 465,
+    "error_at_least": 0.0004973414476863781,
+    "witness": {
+     "b": 8.4976533244134
+    },
+    "box": {
+     "b": [
+      0.001,
+      8.5
+     ]
+    },
+    "log_scale": [
+     "b"
+    ],
+    "seconds": 0.1,
+    "label": "Hall: <= 0.05% for beta <= 8.5",
+    "wall_seconds": 0.1
+   },
+   {
+    "proven": true,
+    "bound": 0.0005,
+    "largest_enclosed_error": 0.0004999463266174443,
+    "boxes": 1531,
+    "error_at_least": 0.000499177146466917,
+    "witness": {
+     "b": 18.003000929118794
+    },
+    "box": {
+     "b": [
+      18,
+      1000000.0
+     ]
+    },
+    "log_scale": [
+     "b"
+    ],
+    "seconds": 0.2,
+    "label": "Hall: <= 0.05% for beta >= 18",
+    "wall_seconds": 0.2
+   }
+  ],
+  "batch": "4",
+  "library_formula": "prandtl-meyer-expansion-angle",
+  "area": "flow",
+  "title": "Hall's rational formula for the Mach number from the Prandtl-Meyer angle (1975)",
+  "plain": "Supersonic nozzle and expansion-fan calculations need the Mach number that corresponds to a given turning angle; the exact relation cannot be inverted in closed form, and Hall's formula is the standard explicit substitute in method-of-characteristics codes.",
+  "prior_error_analysis": "none found beyond Hall's own statement",
+  "error_kind": "relative",
+  "box_bound": 0.0005438,
+  "lemma_bounds": [
+   4.999996250003127e-07,
+   6.759167284192134e-06
+  ],
+  "witness_mach": 12.032473812296947,
+  "results": {
+   "all M > 1": {
+    "witness_lower_bound": 0.0005435124712510975,
+    "proven_upper_bound": 0.0005438
+   },
+   "M <= 8.558 (beta <= 8.5)": {
+    "proven_upper_bound": 0.0005
+   },
+   "M >= 18.03 (beta >= 18)": {
+    "proven_upper_bound": 0.0005
+   }
+  },
+  "claim_text": "error in M less than 0.05% over the whole range (Hall 1975, original)",
+  "range_text": "every M > 1, gamma = 7/5",
+  "spoiled_test": "test_fl_hall_bound_two_sided_and_spoiled_coefficient_refused",
+  "measured": {
+   "MEASURED (floating-point root finding, not a proof)": "the error in M crosses 0.05% at M = 8.637 and M = 17.953"
+  },
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "gives M with an error of less than 0.05% over the whole range (Hall 1975, p. 418; the Summary says 'an error of less than 0.05 per cent')",
+    "quoted": "0.05%",
+    "origin": "original",
+    "detail": "Largest near M = 12. Strictly above 0.05% only for 8.6 < M < 18.0 (proven within 0.05% for M <= 8.558 and for M >= 18.03). Not an effect of the rounded coefficients: with Hall's full-precision coefficients (his Appendix and Table I) the largest error is 0.0533% at M = 12.1 (computed by the independent checker, not proven)",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.0005,
+    "unit": 0.0001,
+    "W": 0.0005435124712510975,
+    "B": 0.0005438,
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "slightly too optimistic"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

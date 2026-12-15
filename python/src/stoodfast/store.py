@@ -15,6 +15,7 @@ Modes (``STOODFAST_MODE`` or the ``mode`` argument):
 from __future__ import annotations
 
 import hashlib
+from functools import lru_cache
 import io
 import json
 import os
@@ -95,6 +96,19 @@ class _NoCrossHostRedirect(urllib.request.HTTPRedirectHandler):
         if (old.scheme, old.netloc) != (new.scheme, new.netloc):
             raise urllib.error.HTTPError(newurl, code, "redirect to another host refused", headers, fp)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+@lru_cache(maxsize=1)
+def snapshot_release() -> Optional[str]:
+    """The site release date of the snapshot bundled with the package (its manifest's site_release,
+    else the date it was retrieved), or None when the package carries no snapshot."""
+    try:
+        raw = resources.files("stoodfast").joinpath("data/snapshot.zip").read_bytes()
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            manifest = json.loads(z.read("manifest.json"))
+    except (FileNotFoundError, KeyError, zipfile.BadZipFile, OSError, ValueError):
+        return None
+    return manifest.get("site_release") or (manifest.get("retrieved") or "")[:10] or None
 
 
 class IntegrityMismatch(Unavailable):
@@ -426,14 +440,31 @@ class Store:
         with self._lock:
             self._cache_manifest()["site_indexes"] = present
 
-        # Audited claims: the index, then one small file per claim.
-        claims_index = fetch("claims/index.json")
-        claim_ids = []
-        if claims_index is not None:
+        # Audited claims: the index (one file, or a file that lists its parts), the word index that
+        # finds an audit by its name, then one small file per claim.
+        def with_parts(path: str) -> list:
+            """The file and the parts it lists, as documents that were fetched."""
+            main = fetch(path)
+            if main is None:
+                return []
+            docs = [main]
+            folder, stem = path.rsplit("/", 1)[0], path.rsplit("/", 1)[1][:-len(".json")]
             try:
-                claim_ids = [c for c in (claims_index.json().get("claims") or {}) if ID_RE.match(c)]
+                listed = main.json().get("parts") or []
             except (ValueError, AttributeError):
-                claim_ids = []
+                listed = []
+            names = [str(p.get("url", "")).rsplit("/", 1)[-1] for p in listed if isinstance(p, dict)]
+            wanted = [f"{folder}/{n}" for n in names if re.fullmatch(re.escape(stem) + r"\.[0-9]{1,3}\.json", n)]
+            fetch_all(wanted, f"parts of {path}")
+            return docs + [d for d in (self._from_cache(p) for p in wanted) if d is not None]
+
+        claim_ids = []
+        for doc in with_parts("claims/index.json"):
+            try:
+                claim_ids += [c for c in (doc.json().get("claims") or {}) if ID_RE.match(c) and c not in claim_ids]
+            except (ValueError, AttributeError):
+                continue
+        with_parts("claims/words.json")
         fetch_all([f"claims/{c}.json" for c in claim_ids], "audited claims")
 
         # Names that find formulas: two-letter shards, the long ones split into parts.
@@ -463,6 +494,32 @@ class Store:
                 continue
         fetch_all(parts, "name index parts")
         alias_paths += [p for p in parts if self._from_cache(p) is not None]
+
+        # Words that find formulas (the site's keyword index): the same lists the hosted connector searches,
+        # so a search answers the same way offline. Two-letter files, the long ones split into parts.
+        word_listing = fetch("formulas/keywords/index.json")
+        word_shards = []
+        if word_listing is not None:
+            try:
+                word_shards = [x for x in (word_listing.json().get("shards") or [])
+                               if isinstance(x, str) and re.fullmatch(r"[a-z0-9]{1,2}", x)]
+            except (ValueError, AttributeError):
+                word_shards = []
+        word_files = [f"formulas/keywords/{x}.json" for x in word_shards]
+        fetch_all(word_files, "word index files")
+        word_parts = []
+        for path in word_files:
+            doc = self._from_cache(path)
+            if doc is None:
+                continue
+            try:
+                for part in doc.json().get("parts") or []:
+                    name = str(part.get("url", "")).rsplit("/", 1)[-1]
+                    if re.fullmatch(r"[a-z0-9]{1,2}\.[0-9]{1,3}\.json", name):
+                        word_parts.append(f"formulas/keywords/{name}")
+            except (ValueError, AttributeError):
+                continue
+        fetch_all(word_parts, "word index parts")
 
         catalog = self._from_cache("formulas/catalog.json").json()
         ids = [i for i in catalog.get("formulas", {}) if ID_RE.match(i)]

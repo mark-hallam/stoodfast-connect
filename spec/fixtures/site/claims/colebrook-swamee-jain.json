@@ -1,7 +1,7 @@
 {
  "id": "colebrook-swamee-jain",
  "kind": "proven error bound",
- "name": "Swamee–Jain pipe friction",
+ "name": "Swamee-Jain pipe friction",
  "url": "https://stoodfast.com/claims/colebrook-swamee-jain.json",
  "page": "https://stoodfast.com/claims/colebrook-swamee-jain.html",
  "formula": "f = 0.25/[log10(r/3.7 + 5.74/Re^0.9)]^2 (equivalently 1.325/[ln(...)]^2 with 1.325 rounded), r = e/D",
@@ -12,33 +12,36 @@
   "value": 0.0283,
   "unit": "relative fraction",
   "percent_text": "<= 2.83%",
-  "range": "Re 5,000–10^8, ε/D ≤ 0.01",
+  "error_kind": "relative",
+  "range": "Re 5,000-1e8, e/D 1e-6 to 0.01",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
  },
  "results": [
   {
-   "name": "Swamee–Jain pipe friction",
-   "field": "fluids",
-   "range": "Re 5,000–10^8, ε/D ≤ 0.01",
+   "name": "Swamee-Jain pipe friction",
+   "field": "Fluids",
+   "range": "Re 5,000-1e8, e/D 1e-6 to 0.01",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.0283,
     "unit": "relative fraction",
     "percent_text": "<= 2.83%",
-    "range": "Re 5,000–10^8, ε/D ≤ 0.01",
+    "error_kind": "relative",
+    "range": "Re 5,000-1e8, e/D 1e-6 to 0.01",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
    },
-   "error_at_least": 0.028279295919229504,
+   "error_at_least": 0.0282792959192295,
+   "error_at_least_text": "2.827%",
    "worst_point": {
     "Re": 5000.0,
     "r": 0.01
    },
-   "claim_quoted": "1% (no checkable source)",
-   "verdict": "Too optimistic."
+   "claim_quoted": "accurate to 2% (Cimbala, lecture notes); 1% is also quoted, with no checkable source",
+   "verdict": "too optimistic"
   }
  ],
  "claims_quoted": [
@@ -59,22 +62,23 @@
  ],
  "verdicts": [
   {
-   "claim": "within 1% (unverified attribution)",
+   "claim": "accurate to 2% compared to iterative solutions of the Colebrook equation (Cimbala, Penn State lecture notes) [later source]",
    "verdict": "claim too optimistic",
-   "why": "proven at least 2.828% at Re = 5000, e/D = 0.01 on the narrower range"
+   "why": "quoted 2%; proven between 2.8279% and 2.83%: above the quoted figure by 41% of it at least, and not equal to it at the digits quoted. On e/D up to 0.05: 2.9944% to 2.996%"
   },
   {
-   "claim": "accurate to 2% (Cimbala)",
+   "claim": "within 1% (commonly quoted; no checkable source was found for it) [later source]",
    "verdict": "claim too optimistic",
-   "why": "proven at least 2.828% (e/D <= 1e-2) and 2.994% (e/D <= 0.05)"
+   "why": "quoted 1%; proven between 2.8279% and 2.83%: at least 2.82 times the quoted figure, and not equal to it at the digits quoted"
   }
  ],
- "verdict": "original wording not found",
+ "verdict": "too optimistic: quoted 2%; proven between 2.8279% and 2.83%: above the quoted figure by 41% of it at least, and not equal to it at the digits quoted. On e/D up to 0.05: 2.9944% to 2.996%",
  "original_wording": "NOT FOUND: the 1976 paper (ASCE) could not be read; neither its printed form (1.325 with ln, or 0.25 with log10), its range, nor its accuracy statement was seen. Both printed forms and both quoted roughness ranges are proven here.",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "colebrook-friction-factor",
@@ -89,7 +93,7 @@
    "0.25/log10^2, e/D <= 1e-2": {
     "proven_upper_bound": 0.0283,
     "proven_upper_bound_pct": "2.83%",
-    "witness_lower_bound": 0.028279295919229504,
+    "witness_lower_bound": 0.0282792959192295,
     "witness_lower_bound_pct": "2.827%",
     "witness_point": {
      "Re": 5000.0,
@@ -99,7 +103,7 @@
    "0.25/log10^2, e/D <= 0.05": {
     "proven_upper_bound": 0.02996,
     "proven_upper_bound_pct": "2.996%",
-    "witness_lower_bound": 0.0299447057220825,
+    "witness_lower_bound": 0.029944705722082497,
     "witness_lower_bound_pct": "2.994%",
     "witness_point": {
      "Re": 5000.0,
@@ -109,7 +113,7 @@
    "1.325/ln^2, e/D <= 1e-2": {
     "proven_upper_bound": 0.02793,
     "proven_upper_bound_pct": "2.793%",
-    "witness_lower_bound": 0.027911165927737097,
+    "witness_lower_bound": 0.027911165927737094,
     "witness_lower_bound_pct": "2.791%",
     "witness_point": {
      "Re": 5000.0,
@@ -119,7 +123,7 @@
    "1.325/ln^2, e/D <= 0.05": {
     "proven_upper_bound": 0.0296,
     "proven_upper_bound_pct": "2.96%",
-    "witness_lower_bound": 0.029575979504157267,
+    "witness_lower_bound": 0.029575979504157263,
     "witness_lower_bound_pct": "2.957%",
     "witness_point": {
      "Re": 5000.0,
@@ -128,7 +132,7 @@
    }
   },
   "proven_upper_bound": 0.0283,
-  "witness_lower_bound": 0.028279295919229504,
+  "witness_lower_bound": 0.0282792959192295,
   "witness_point": {
    "Re": 5000.0,
    "r": 0.01
@@ -139,7 +143,7 @@
     "bound": 0.0283,
     "largest_enclosed_error": 0.028299098928895233,
     "boxes": 8527,
-    "error_at_least": 0.028279295919229504,
+    "error_at_least": 0.0282792959192295,
     "witness": {
      "Re": 5000.0,
      "r": 0.01
@@ -173,7 +177,7 @@
     "bound": 0.02996,
     "largest_enclosed_error": 0.02995990988694914,
     "boxes": 14505,
-    "error_at_least": 0.0299447057220825,
+    "error_at_least": 0.029944705722082497,
     "witness": {
      "Re": 5000.0,
      "r": 0.019575596763104483
@@ -207,7 +211,7 @@
     "bound": 0.02793,
     "largest_enclosed_error": 0.02792720807532136,
     "boxes": 8537,
-    "error_at_least": 0.027911165927737097,
+    "error_at_least": 0.027911165927737094,
     "witness": {
      "Re": 5000.0,
      "r": 0.01
@@ -241,7 +245,7 @@
     "bound": 0.0296,
     "largest_enclosed_error": 0.029599507884764634,
     "boxes": 14513,
-    "error_at_least": 0.029575979504157267,
+    "error_at_least": 0.029575979504157263,
     "witness": {
      "Re": 5000.0,
      "r": 0.019575596763104483
@@ -270,10 +274,49 @@
     "label": "Swamee-Jain 1.325/ln^2 form, r 1e-6-0.05",
     "wall_seconds": 8.3
    }
-  ]
+  ],
+  "title": "Swamee-Jain pipe friction",
+  "area": "fluids",
+  "range_text": "Re 5,000-1e8, e/D 1e-6 to 0.01",
+  "claim_text": "accurate to 2% (Cimbala, lecture notes); 1% is also quoted, with no checkable source",
+  "error_kind": "relative",
+  "library_formula": "colebrook-friction-factor",
+  "witness_lower_bound_pct": "2.827%",
+  "proven_upper_bound_pct": "2.83%",
+  "judged": [
+   {
+    "claim": "accurate to 2% compared to iterative solutions of the Colebrook equation (Cimbala, Penn State lecture notes)",
+    "quoted": "2%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "On e/D up to 0.05: 2.9944% to 2.996%",
+    "q": 0.02,
+    "unit": 0.01,
+    "W": 0.0282792959192295,
+    "B": 0.0283,
+    "label": "claim too optimistic"
+   },
+   {
+    "claim": "within 1% (commonly quoted; no checkable source was found for it)",
+    "quoted": "1%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.01,
+    "unit": 0.01,
+    "W": 0.0282792959192295,
+    "B": 0.0283,
+    "label": "claim too optimistic"
+   }
+  ],
+  "category": "too optimistic"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "too optimistic",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative"
 }

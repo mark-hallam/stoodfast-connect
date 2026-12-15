@@ -1,0 +1,164 @@
+{
+ "id": "as-26-2-21-normal-density",
+ "kind": "proven error bound",
+ "name": "Normal density, reciprocal of an even polynomial of degree 10 (Abramowitz and Stegun 26.2.21)",
+ "url": "https://stoodfast.com/claims/as-26-2-21-normal-density.json",
+ "page": "https://stoodfast.com/claims/as-26-2-21-normal-density.html",
+ "formula": "Z(x) ~ 1/(c0 + c2 x^2 + ... + c10 x^10); coefficients 2.5052367, 1.2831204, 0.2264718, 0.1306469, -0.0202490, 0.0039132",
+ "exact_reference": "Z(x) = exp(-x^2/2)/sqrt(2 pi) (Arb)",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 26.2.21, p. 933, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook gives it as 'based on' C. Hastings, Jr., Approximations for Digital Computers, Princeton University Press (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0002221,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.0002221 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 <= x < oo",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Normal density, reciprocal of an even polynomial of degree 10 (Abramowitz and Stegun 26.2.21)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 <= x < oo",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0002221,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.0002221 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x < oo",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.00022198291474437786,
+   "error_at_least_text": "0.00022198",
+   "worst_point": {
+    "x": 2.6106965124607084
+   },
+   "claim_quoted": "|eps| < 2.3e-4 (A&S 26.2.21)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Z(x) = (c0 + c2 x^2 + ... + c10 x^10)^-1 + eps(x), |eps(x)| < 2.3 x 10^-4  [0 <= x < oo]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 26.2.21, p. 933 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_933.htm",
+   "claimed_error": 0.00023,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| < 2.3e-4 (handbook 26.2.21)",
+   "verdict": "claim holds",
+   "why": "quoted 0.00023; proven between 2.2198e-4 and 2.221e-4: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 0.00022198 and 0.0002221, that is 96.6% of the printed figure at most"
+  }
+ ],
+ "verdict": "holds: quoted 0.00023; proven between 2.2198e-4 and 2.221e-4: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 0.00022198 and 0.0002221, that is 96.6% of the printed figure at most",
+ "original_wording": "FOUND: read on the scanned page 933 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_933.htm); in plain-text transcription: \"Z(x) = (c0 + c2 x^2 + ... + c10 x^10)^-1 + eps(x), |eps(x)| < 2.3 x 10^-4  [0 <= x < oo]\". The handbook's own source (Hastings 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 <= x < infinity",
+  "proven_range": "0 <= x <= 10 by the box prover; x >= 10 by the tail lemma: the whole printed range",
+  "proven_upper_bound": 0.0002221,
+  "proven_upper_bound_text": "0.0002221",
+  "witness_lower_bound": 0.00022198291474437786,
+  "witness_lower_bound_text": "0.00022198",
+  "witness_point": {
+   "x": 2.6106965124607084
+  },
+  "lemmas": [
+   {
+    "range": "x >= 10",
+    "bound": 2.685274369554301e-08,
+    "statement": "for x >= 10: the denominator D(x) >= D(10) > 0 (each negative coefficient is dominated by the next one from x = 10 on) and 0 < Z(x) <= Z(10), so |1/D - Z| <= max(Z(10), 1/D(10)) (as_z_rat_tail)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0002221,
+    "largest_enclosed_error": 0.00022209758826797522,
+    "boxes": 596,
+    "error_at_least": 0.00022198291474437786,
+    "witness": {
+     "x": 2.6106965124607084
+    },
+    "box": {
+     "x": [
+      0,
+      10
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.0002221,
+      "proven": true
+     }
+    ],
+    "label": "26.2.21 on [0, 10]",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Normal density, reciprocal of an even polynomial of degree 10 (Abramowitz and Stegun 26.2.21)",
+  "plain": "A formula for the height of the normal (bell) curve that needs no exponential, from the same handbook table as the area formulas.",
+  "prior_error_analysis": "none found: the handbook's figure is copied widely without a derivation. Ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 0.0002221,
+  "lemma_bounds": [
+   2.685274369554301e-08
+  ],
+  "claim_text": "|eps| < 2.3e-4 (A&S 26.2.21)",
+  "range_text": "0 <= x < oo",
+  "spoiled_test": "test_as_normal_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps).",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "|eps| < 2.3e-4 (handbook 26.2.21)",
+    "q": 0.00023,
+    "unit": 1e-05,
+    "W": 0.00022198291474437786,
+    "B": 0.0002221,
+    "measured": false,
+    "detail": "The largest |eps| over the whole range lies between 0.00022198 and 0.0002221, that is 96.6% of the printed figure at most",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

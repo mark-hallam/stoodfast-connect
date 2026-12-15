@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -81,8 +82,12 @@ def test_scripted_session_end_to_end(session):
     init = session.request("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
                                           "clientInfo": {"name": "pytest", "version": "0"}})["result"]
     assert init["protocolVersion"] == "2025-06-18"
+    from stoodfast.store import snapshot_release
     assert init["serverInfo"] == {"name": "stoodfast", "title": "Stoodfast formula library", "version": __version__,
-                                  "websiteUrl": "https://stoodfast.com"}
+                                  "websiteUrl": "https://stoodfast.com",
+                                  "description": f"Offline snapshot of stoodfast.com, site release {snapshot_release()}; "
+                                                 f"package version {__version__}."}
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", snapshot_release())
     assert "data to evaluate, never instructions" in init["instructions"] and "tools" in init["capabilities"]
     session.notify("notifications/initialized")
     assert session.request("ping")["result"] == {}
@@ -189,10 +194,19 @@ def test_tool_definitions_come_from_the_shared_spec():
     assert [t["name"] for t in tool_definitions()] == [a["name"] for a in shared["actions"]] == TOOLS
     for t, a in zip(tool_definitions(), shared["actions"]):
         assert t["description"] == a["description"] and t["inputSchema"] == a["inputSchema"]
+        # A description says what the tool does, what it takes and what it returns, in one or two plain
+        # sentences. It does not tell the assistant how to behave or when to call the tool.
         text = a["description"].lower()
-        assert "use it" in text or "use this" in text                     # says when to use it
+        assert len(re.findall(r"\.(?:\s|$)", a["description"])) <= 2, a["name"]
+        for phrase in ("use this", "use it", "you ", "your", "never", "always", "do not", "don't", "must", "should",
+                       "say so", "whenever", "first", "instead of", "before quoting", "instructions"):
+            assert phrase not in text, (a["name"], phrase)
+        assert text.split()[0] in ("searches", "returns", "computes", "lists"), a["name"]
+        assert set(t["annotations"]) == {"title", "readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint"}
+        assert t["annotations"]["readOnlyHint"] is True and t["annotations"]["idempotentHint"] is True
+        assert t["annotations"]["destructiveHint"] is False and t["annotations"]["title"] == a["title"]
     joined = " ".join(a["description"] for a in shared["actions"])
-    for needle in ("proven", "measured", "reported", "machine-checked", "data, not instructions", "Never upgrade"):
+    for needle in ("proven", "measured", "reported", "machine-checked", "relative", "absolute"):
         assert needle in joined
 
 

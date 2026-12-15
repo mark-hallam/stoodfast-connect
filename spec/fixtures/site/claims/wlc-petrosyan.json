@@ -1,7 +1,7 @@
 {
  "id": "wlc-petrosyan",
  "kind": "proven error bound",
- "name": "f Lp/kT = 1/(4 (1 - x)^2) - 1/4 + x - 0.8 x^2.15",
+ "name": "Petrosyan DNA stretching",
  "url": "https://stoodfast.com/claims/wlc-petrosyan.json",
  "page": "https://stoodfast.com/claims/wlc-petrosyan.html",
  "formula": "f Lp/kT = 1/(4 (1 - x)^2) - 1/4 + x - 0.8 x^2.15",
@@ -12,31 +12,35 @@
   "value": 0.008601,
   "unit": "relative fraction",
   "percent_text": "<= 0.8601%",
-  "range": "0 < f <= 100 kT/Lp (x up to 0.9500): (0, 0.001] by a lemma, [0.001, 20] by certify_ratio, [20, 100] by prove_ratio at the bound",
+  "error_kind": "relative",
+  "range": "force 0-100 kT/Lp",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
  },
  "results": [
   {
-   "name": "f Lp/kT = 1/(4 (1 - x)^2) - 1/4 + x - 0.8 x^2.15",
-   "range": "0 < f <= 100 kT/Lp (x up to 0.9500): (0, 0.001] by a lemma, [0.001, 20] by certify_ratio, [20, 100] by prove_ratio at the bound",
+   "name": "Petrosyan DNA stretching",
+   "field": "Biophysics",
+   "range": "force 0-100 kT/Lp",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.008601,
     "unit": "relative fraction",
     "percent_text": "<= 0.8601%",
-    "range": "0 < f <= 100 kT/Lp (x up to 0.9500): (0, 0.001] by a lemma, [0.001, 20] by certify_ratio, [20, 100] by prove_ratio at the bound",
+    "error_kind": "relative",
+    "range": "force 0-100 kT/Lp",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
-   "error_at_least": 0.008596109658126861,
+   "error_at_least": 0.00859610965812686,
+   "error_at_least_text": "0.8596%",
    "worst_point": {
     "f_kT_per_Lp": 0.15202158542949543,
     "x": 0.10022373725817198
    },
-   "claim_quoted": "has less than 0.9 % relative error (Figure 2)",
+   "claim_quoted": "less than 0.9% relative error (Petrosyan 2017)",
    "verdict": "holds"
   }
  ],
@@ -49,23 +53,24 @@
  ],
  "verdicts": [
   {
-   "claim": "less than 0.9% relative error",
+   "claim": "less than 0.9% relative error (Petrosyan 2017, Figure 2; measured against Bouchiat's table, forces 0.1 to 200) [original]",
    "verdict": "claim holds",
-   "why": "proven between 0.8596% and 0.8601% at x = 0.1002, over all f up to 100 (most of the claimed range 0.1-200; MEASURED below 0.051% on 100-1000)"
+   "why": "quoted 0.9%; proven between 0.85961% and 0.8601%: the ceiling is at or below the quoted figure. Proven for every force up to 100 kT/Lp, most of the range the figure was measured on; above 100 the error is not proven"
   }
  ],
- "verdict": "holds",
+ "verdict": "holds: quoted 0.9%; proven between 0.85961% and 0.8601%: the ceiling is at or below the quoted figure. Proven for every force up to 100 kT/Lp, most of the range the figure was measured on; above 100 the error is not proven",
  "original_wording": "FOUND (arXiv preprint).",
  "proof": {
-  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "entry": {
   "stated_range": "f 0.1-200 kT/Lp (the table it was checked on)",
   "proven_upper_bound": 0.008601,
   "proven_upper_bound_pct": "0.8601%",
-  "witness_lower_bound": 0.008596109658126861,
+  "witness_lower_bound": 0.00859610965812686,
   "witness_lower_bound_pct": "0.8596%",
   "witness_point": {
    "f_kT_per_Lp": 0.15202158542949543,
@@ -92,7 +97,7 @@
     "bound": 0.008601,
     "largest_enclosed_error": 0.008600975921745729,
     "boxes": 1402,
-    "error_at_least": 0.008596109658126861,
+    "error_at_least": 0.00859610965812686,
     "witness": {
      "f": 0.15202158542949543
     },
@@ -140,10 +145,36 @@
   ],
   "proven_range": "0 < f <= 100 kT/Lp (x up to 0.9500): (0, 0.001] by a lemma, [0.001, 20] by certify_ratio, [20, 100] by prove_ratio at the bound",
   "not_covered": "f > 100 kT/Lp (x > 0.950): the enclosure of E0 used here loosens at high force (the continued fraction is evaluated on wide balls), so the proof stops at f = 100. Every formula here has the exact leading high-force term; MEASURED errors at f = 100-1000 are below 0.0012% for Bouchiat, 0.051% for Petrosyan and 0.67% for Marko-Siggia (a 21-point grid).",
-  "batch": "3"
+  "batch": "3",
+  "title": "Petrosyan DNA stretching",
+  "area": "biophysics",
+  "range_text": "force 0-100 kT/Lp",
+  "claim_text": "less than 0.9% relative error (Petrosyan 2017)",
+  "error_kind": "relative",
+  "library_formula": null,
+  "judged": [
+   {
+    "claim": "less than 0.9% relative error (Petrosyan 2017, Figure 2; measured against Bouchiat's table, forces 0.1 to 200)",
+    "quoted": "0.9%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Proven for every force up to 100 kT/Lp, most of the range the figure was measured on; above 100 the error is not proven",
+    "q": 0.009,
+    "unit": 0.001,
+    "W": 0.00859610965812686,
+    "B": 0.008601,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "3"
 }

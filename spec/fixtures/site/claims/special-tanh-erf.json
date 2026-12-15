@@ -1,0 +1,163 @@
+{
+ "id": "special-tanh-erf",
+ "kind": "proven error bound",
+ "name": "Hyperbolic-tangent approximation of the error function, tanh((2/sqrt pi)(x + (11/123) x^3))",
+ "url": "https://stoodfast.com/claims/special-tanh-erf.json",
+ "page": "https://stoodfast.com/claims/special-tanh-erf.html",
+ "formula": "erf x ~ tanh((2/sqrt pi)(x + (11/123) x^3))",
+ "exact_reference": "erf(x) = (2/sqrt pi) integral_0^x exp(-t^2) dt (Arb's erf, with its derivative for the jets); the difference is odd in x, so x >= 0 covers all x",
+ "citation": "as given in Wikipedia, 'Error function', section on approximation with elementary functions (a related tanh approximation is attributed to J. D. Vedder, Am. J. Phys. 55 (1987) 762-763, which was not read and may not contain this formula)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.000357986,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.00035799 (absolute error)",
+  "error_kind": "absolute",
+  "range": "all x",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Hyperbolic-tangent approximation of the error function, tanh((2/sqrt pi)(x + (11/123) x^3))",
+   "field": "Gamma function, Lambert W, error function and normal distribution: closed forms in general use",
+   "range": "all x",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.000357986,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.00035799 (absolute error)",
+    "error_kind": "absolute",
+    "range": "all x",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.00035797875092319505,
+   "error_at_least_text": "0.00035797",
+   "worst_point": {
+    "x": 1.832812464237213
+   },
+   "claim_quoted": "|erf - z| < 0.000358 for all x (Wikipedia)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "|erf(x) - z(x)| < 0.000358, for all x",
+   "source": "Wikipedia, 'Error function' (read)",
+   "url": "https://en.wikipedia.org/wiki/Error_function",
+   "claimed_error": 0.000358,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|erf(x) - z(x)| < 0.000358 for all x",
+   "verdict": "claim holds",
+   "why": "quoted 0.000358; proven between 3.5797e-4 and 3.5799e-4: the ceiling is at or below the quoted figure. Absolute error proven between 0.0003579787 and 0.000357986, at x = 1.833: below 0.000358 by six parts in 100,000 of the figure"
+  }
+ ],
+ "verdict": "holds: quoted 0.000358; proven between 3.5797e-4 and 3.5799e-4: the ceiling is at or below the quoted figure. Absolute error proven between 0.0003579787 and 0.000357986, at x = 1.833: below 0.000358 by six parts in 100,000 of the figure",
+ "original_wording": "NOT FOUND: no original source for the constant 11/123 was identified; tested as quoted by Wikipedia; no original author is said to be wrong",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "all x",
+  "proven_range": "every x >= 0: [0, 6] by the box prover, x >= 6 by the tail lemma",
+  "proven_upper_bound": 0.000357986,
+  "proven_upper_bound_text": "0.00035799",
+  "witness_lower_bound": 0.00035797875092319505,
+  "witness_lower_bound_text": "0.00035797",
+  "witness_point": {
+   "x": 1.832812464237213
+  },
+  "lemmas": [
+   {
+    "range": "x >= 6",
+    "bound": 2.1519736737284855e-17,
+    "statement": "both functions increase to 1 on x >= X, so both lie in [f(X), 1] there (Q.sf_to_one_tail_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.000357986,
+    "largest_enclosed_error": 0.0003579858633165484,
+    "boxes": 373,
+    "error_at_least": 0.00035797875092319505,
+    "witness": {
+     "x": 1.832812464237213
+    },
+    "box": {
+     "x": [
+      0,
+      6.0
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.000357986,
+      "proven": true
+     }
+    ],
+    "label": "tanh form of erf, absolute, x in [0, 6]",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "special",
+  "title": "Hyperbolic-tangent approximation of the error function, tanh((2/sqrt pi)(x + (11/123) x^3))",
+  "plain": "A one-line erf built from tanh, used where a smooth, cheap sigmoid stand-in for erf is wanted.",
+  "prior_error_analysis": "none found",
+  "error_kind": "absolute",
+  "box_bound": 0.000357986,
+  "lemma_bounds": [
+   2.1519736737284855e-17
+  ],
+  "claim_text": "|erf - z| < 0.000358 for all x (Wikipedia)",
+  "range_text": "all x",
+  "spoiled_test": "test_sf_erf_family_two_sided_and_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "|erf(x) - z(x)| < 0.000358 for all x",
+    "q": 0.000358,
+    "unit": 1e-06,
+    "W": 0.00035797875092319505,
+    "B": 0.000357986,
+    "measured": false,
+    "detail": "Absolute error proven between 0.0003579787 and 0.000357986, at x = 1.833: below 0.000358 by six parts in 100,000 of the figure",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

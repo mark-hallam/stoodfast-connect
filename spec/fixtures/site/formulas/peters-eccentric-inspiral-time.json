@@ -412,24 +412,25 @@
    "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
    "formula": "T/T_circ = (1 + 0.27 e0^10 + 0.33 e0^20 + 0.2 e0^1000)(1 - e0^2)^(7/2) (Mandel 2021, Eq. 5)",
    "citation": "I. Mandel, 'An accurate analytical fit to the gravitational-wave inspiral duration for eccentric binaries', Research Notes of the AAS 5, 223 (2021), arXiv:2110.09254",
-   "range": "eccentricity 0–0.99999",
+   "range": "eccentricity 0-0.99999",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.02805,
     "unit": "relative fraction",
     "percent_text": "<= 2.805%",
-    "range": "eccentricity 0–0.99999",
+    "error_kind": "relative",
+    "range": "eccentricity 0-0.99999",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
-   "error_at_least": 0.028032654983366632,
+   "error_at_least": 0.02803265498336663,
    "worst_point": {
     "e0": 0.9978530079937661,
     "1-e0": 0.00214699200623394
    },
-   "claim_quoted": "within 3%",
-   "verdict": "Holds.",
+   "claim_quoted": "accurate to within 3% (Mandel 2021)",
+   "verdict": "holds",
    "json": "https://stoodfast.com/claims/peters-mandel.json",
    "page": "https://stoodfast.com/claims/peters-mandel.html",
    "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
@@ -441,13 +442,14 @@
    "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
    "formula": "T/T_circ = (1 + 0.27 e^10 + 0.33 e^20 + 0.2 e^100)(1 - e^2)^(7/2) (the exponent 1000 printed as 100)",
    "citation": "G. Iorio et al., 'Compact object mergers: exploring uncertainties from stellar and binary evolution with SEVN', arXiv:2211.11774, Appendix D, Eq. D4",
-   "range": "eccentricity 0–0.99999",
+   "range": "eccentricity 0-0.99999",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.06225,
     "unit": "relative fraction",
     "percent_text": "<= 6.225%",
-    "range": "eccentricity 0–0.99999",
+    "error_kind": "relative",
+    "range": "eccentricity 0-0.99999",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
@@ -457,127 +459,131 @@
     "e0": 0.9947948221824002,
     "1-e0": 0.005205177817599747
    },
-   "claim_quoted": "within 3%",
-   "verdict": "The reprint’s exponent breaks the claim.",
+   "claim_quoted": "accurate to within 3% (Iorio et al. 2022, for the formula as they print it); met with e^1000 in place of the printed e^100",
+   "verdict": "as printed (correction case)",
    "json": "https://stoodfast.com/claims/peters-mandel-sevn-reprint.json",
    "page": "https://stoodfast.com/claims/peters-mandel-sevn-reprint.html",
    "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
   },
   {
    "claim_id": "peters-high-e",
-   "name": "T/T_circ = (768/425)(1 - e0^2)^(7/2) (Peters 1964, after Eq. 5.14; Mandel Eq. 4)",
+   "name": "Peters merger time, high-eccentricity form",
    "kind": "proven error bound",
    "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
    "formula": "T/T_circ = (768/425)(1 - e0^2)^(7/2) (Peters 1964, after Eq. 5.14; Mandel Eq. 4)",
    "citation": "P. C. Peters, 'Gravitational radiation and the motion of two point masses', Phys. Rev. 136, B1224 (1964)",
-   "range": "e0 in [0.9999, 1 - 1e-12] by the box prover, [1 - 1e-12, 1) by a lemma",
+   "range": "0.9999 <= e0 < 1",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.0206,
     "unit": "relative fraction",
     "percent_text": "<= 2.06%",
-    "range": "e0 in [0.9999, 1 - 1e-12] by the box prover, [1 - 1e-12, 1) by a lemma",
+    "error_kind": "relative",
+    "range": "0.9999 <= e0 < 1",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
    "error_at_least": 0.020584969452127136,
    "worst_point": {
     "e0": 0.9999,
     "1-e0": 0.0001
    },
-   "claim_quoted": "high-eccentricity cutoff 0.9999 'to keep relative error below approximately 2%'",
-   "verdict": "holds only to rounding ('approximately 2%')",
+   "claim_quoted": "relative error below approximately 2% (LEGWORK documentation)",
+   "verdict": "holds only to rounding",
    "json": "https://stoodfast.com/claims/peters-high-e.json",
    "page": "https://stoodfast.com/claims/peters-high-e.html",
-   "proof_script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
   },
   {
    "claim_id": "peters-low-e",
-   "name": "T/T_circ = [(1 - e0^2)/(1 + 121 e0^2/304)^(870/2299)]^4 (Peters 1964, after Eq. 5.14; Man…",
+   "name": "Peters merger time, low-eccentricity form",
    "kind": "proven error bound",
    "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
    "formula": "T/T_circ = [(1 - e0^2)/(1 + 121 e0^2/304)^(870/2299)]^4 (Peters 1964, after Eq. 5.14; Mandel Eq. 3)",
    "citation": "P. C. Peters, 'Gravitational radiation and the motion of two point masses', Phys. Rev. 136, B1224 (1964)",
-   "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.15] by the box prover",
+   "range": "0 <= e0 <= 0.15",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.02139,
     "unit": "relative fraction",
     "percent_text": "<= 2.139%",
-    "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.15] by the box prover",
+    "error_kind": "relative",
+    "range": "0 <= e0 <= 0.15",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
-   "error_at_least": 0.021370687214918922,
+   "error_at_least": 0.02137068721491892,
    "worst_point": {
     "e0": 0.15000000000000002,
     "1-e0": 0.85
    },
-   "claim_quoted": "low-eccentricity cutoff 0.15 'to keep relative error below approximately 2%'",
-   "verdict": "holds only to rounding ('approximately 2%')",
+   "claim_quoted": "relative error below approximately 2% (LEGWORK documentation)",
+   "verdict": "holds only to rounding",
    "json": "https://stoodfast.com/claims/peters-low-e.json",
    "page": "https://stoodfast.com/claims/peters-low-e.html",
-   "proof_script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
   },
   {
    "claim_id": "peters-bare-rule",
-   "name": "T/T_circ = (1 - e0^2)^(7/2)",
+   "name": "Merger time of an eccentric binary, bare (1 - e^2)^(7/2) rule",
    "kind": "proven error bound",
    "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
    "formula": "T/T_circ = (1 - e0^2)^(7/2)",
    "citation": "Iorio et al. 2022 (SEVN), Appendix D, Eq. D2",
-   "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.8] by the box prover",
+   "range": "0 <= e0 <= 0.8",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.03656,
     "unit": "relative fraction",
     "percent_text": "<= 3.656%",
-    "range": "e0 in [0, 0.01] by a lemma, [0.01, 0.8] by the box prover",
+    "error_kind": "relative",
+    "range": "0 <= e0 <= 0.8",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
    "error_at_least": 0.036537348828130346,
    "worst_point": {
     "e0": 0.8,
     "1-e0": 0.2
    },
-   "claim_quoted": null,
-   "verdict": "holds ('a few %': the proven figure is supplied)",
+   "claim_quoted": "'within a few %' up to e about 0.8 (Iorio et al. 2022; no figure)",
+   "verdict": "proven error supplied",
    "json": "https://stoodfast.com/claims/peters-bare-rule.json",
    "page": "https://stoodfast.com/claims/peters-bare-rule.html",
-   "proof_script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
   },
   {
    "claim_id": "peters-lu",
-   "name": "T/T0 = 768/425 - p (1 - e0^2)^0.5 + (p - 343/425)(1 - e0^2)^0.8, p = 2.66, T0 = T_circ (1…",
+   "name": "Lu merger-time fit",
    "kind": "proven error bound",
    "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
    "formula": "T/T0 = 768/425 - p (1 - e0^2)^0.5 + (p - 343/425)(1 - e0^2)^0.8, p = 2.66, T0 = T_circ (1 - e0^2)^(7/2)",
    "citation": "W. Lu, note 'Tgw_fit' (wenbinlu.github.io/files/Tgw_fit.pdf)",
-   "range": "e0 in [0, 0.01] and [1 - 1e-12, 1) by lemmas, the rest by the box prover",
+   "range": "0 <= e0 < 1",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.009133,
     "unit": "relative fraction",
     "percent_text": "<= 0.9133%",
-    "range": "e0 in [0, 0.01] and [1 - 1e-12, 1) by lemmas, the rest by the box prover",
+    "error_kind": "relative",
+    "range": "0 <= e0 < 1",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
-   "error_at_least": 0.009128195243817357,
+   "error_at_least": 0.009128195243817356,
    "worst_point": {
     "e0": 0.7406425362452305,
     "1-e0": 0.25935746375476953
    },
-   "claim_quoted": "fractional error < 1% for all eccentricities",
+   "claim_quoted": "fractional error < 1% for all eccentricities (Lu)",
    "verdict": "holds",
    "json": "https://stoodfast.com/claims/peters-lu.json",
    "page": "https://stoodfast.com/claims/peters-lu.html",
-   "proof_script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+   "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
   },
   {
    "claim_id": "peters-zwick",
@@ -586,24 +592,25 @@
    "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
    "formula": "T = t_peters 8^(1 - sqrt(1 - e0)), t_peters = T_circ (1 - e0^2)^(7/2)/(1 + 73/24 e0^2 + 37/96 e0^4)",
    "citation": "L. Zwick et al., MNRAS 495, 2321 (2020), arXiv:1911.06024, Sec. 3.3",
-   "range": "eccentricity 0–0.9999",
+   "range": "eccentricity 0-0.9999",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.1186,
     "unit": "relative fraction",
     "percent_text": "<= 11.86%",
-    "range": "eccentricity 0–0.9999",
+    "error_kind": "relative",
+    "range": "eccentricity 0-0.9999",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"
    },
-   "error_at_least": 0.11847481604002058,
+   "error_at_least": 0.11847481604002057,
    "worst_point": {
     "e0": 0.2371940071093035,
     "1-e0": 0.7628059928906965
    },
-   "claim_quoted": "about 10% or less",
-   "verdict": "Slightly too optimistic.",
+   "claim_quoted": "errors of fractional order, about 10 per cent or less (Zwick et al. 2020)",
+   "verdict": "too optimistic",
    "json": "https://stoodfast.com/claims/peters-zwick.json",
    "page": "https://stoodfast.com/claims/peters-zwick.html",
    "proof_script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-3/prove_published3.py"

@@ -1,0 +1,232 @@
+{
+ "id": "flow-green-ampt-stone",
+ "kind": "proven error bound",
+ "name": "Approximate form of the Green-Ampt infiltration equation (Stone, Hawkins and Shirley, 1994)",
+ "url": "https://stoodfast.com/claims/flow-green-ampt-stone.json",
+ "page": "https://stoodfast.com/claims/flow-green-ampt-stone.html",
+ "formula": "F = t + sqrt(2 t) - 0.2987 t^0.7913 (dimensionless; coefficient as printed in the WEPP documentation; 0.2978 as printed by Nie et al. 2017 is tested too)",
+ "exact_reference": "dimensionless Green-Ampt infiltration: t = F - ln(1 + F) (F = cumulative infiltration/(suction head x moisture deficit), t = K time/(same)), whose solution is F = -1 - W_-1(-exp(-1 - t)). The Green-Ampt model is taken as the definition; F -> t is an increasing bijection of (0, oo), so the approximation is tested as approx(t(F)) against F with F as the input (t enclosed by its end values)",
+ "citation": "J. J. Stone, R. H. Hawkins and E. D. Shirley, 'Approximate form of Green-Ampt infiltration equation', J. Irrig. Drain. Eng. 120(1), 128-137 (1994)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.03451,
+  "unit": "relative fraction",
+  "percent_text": "<= 3.451%",
+  "error_kind": "relative",
+  "range": "every t > 0",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Approximate form of the Green-Ampt infiltration equation (Stone, Hawkins and Shirley, 1994)",
+   "field": "Compressible flow, infiltration and open-channel hydraulics",
+   "range": "every t > 0",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.03451,
+    "unit": "relative fraction",
+    "percent_text": "<= 3.451%",
+    "error_kind": "relative",
+    "range": "every t > 0",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.03448512889559894,
+   "error_at_least_text": "3.4485%",
+   "worst_point": {
+    "F": 0.3529751497007177
+   },
+   "claim_quoted": "maximum error about 3.5% (abstract of Stone et al. 1994)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "the maximum error for the new approximation is about 3.5%",
+   "source": "Stone, Hawkins and Shirley 1994, abstract (original; the abstract was read through the OpenAlex index of the ASCE record)",
+   "url": "https://ascelibrary.org/doi/10.1061/(ASCE)0733-9437(1994)120:1(128)",
+   "claimed_error": 0.035,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "the maximum error for the new approximation is about 3.5% (Stone et al. 1994, abstract), with c = 0.2987 (the constant of the WEPP documentation) [original]",
+   "verdict": "claim holds",
+   "why": "quoted 3.5%; proven between 3.4485% and 3.451%: the ceiling is at or below the quoted figure"
+  },
+  {
+   "claim": "the same figure with c = 0.2978 (the digits printed by Nie et al. 2017) [original]",
+   "verdict": "claim holds",
+   "why": "quoted 3.5%; proven between 3.4244% and 3.427%: the ceiling is at or below the quoted figure"
+  }
+ ],
+ "verdict": "holds: quoted 3.5%; proven between 3.4485% and 3.451%: the ceiling is at or below the quoted figure",
+ "original_wording": "FOUND for the accuracy sentence (abstract: 'The maximum error for the new approximation is about 3.5%; and the maximum error for the quadratic approximation is about 8%.'). NOT FOUND for the formula in the paper itself: it is taken from the USDA WEPP technical documentation, chapter 4 (Stone, Lane, Shirley and Hernandez), which prints t* + (2 t*)^(1/2) - 0.2987 t*^0.7913 and cites Stone et al. 1994; W. Nie et al., Water 9, 609 (2017), Eq. 8-9, print 0.2978. Two sources, different digits: both are tested. No original author is said to be wrong.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "green-ampt-infiltration",
+  "title": "Water soaked up by soil under ponding",
+  "page": "https://stoodfast.com/formulas/green-ampt-infiltration.html",
+  "json": "https://stoodfast.com/formulas/green-ampt-infiltration.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "no range is attached to the 3.5%; the abstract compares the two approximations 'for a range of values of the ratio of infiltrated depth to capillary potential of 0.1 to 150' (F from 0.1 to 150)",
+  "proven_range": "F in [1e-6, 1e8] by the box prover; 0 < F <= 1e-6 by fl_ga_small_lemma; F >= 1e8 by fl_ga_large_lemma: every t > 0",
+  "proven_upper_bound": 0.03451,
+  "proven_upper_bound_pct": "3.451%",
+  "witness_lower_bound": 0.03448512889559894,
+  "witness_lower_bound_pct": "3.4485%",
+  "witness_point": {
+   "F": 0.3529751497007177
+  },
+  "lemmas": [
+   {
+    "range": "0 < F <= 1e-06",
+    "bound": 5.5468689890001116e-05,
+    "statement": "F^2 (1/2 - F/3) <= t <= F^2/2, so sqrt(1 - 2 F0/3) - c 2^-p F0^(2p-1) <= approx/F <= 1 + F0/2 (fl_ga_small_lemma)"
+   },
+   {
+    "range": "F >= 1e+08",
+    "bound": 0.006392161486453442,
+    "statement": "0 < t < F, so |approx/F - 1| <= max(ln(1 + F1)/F1 + c F1^(p-1), sqrt(2/F1)) (fl_ga_large_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.03451,
+    "largest_enclosed_error": 0.034509423590894595,
+    "boxes": 739,
+    "error_at_least": 0.03448512889559894,
+    "witness": {
+     "F": 0.3529751497007177
+    },
+    "box": {
+     "F": [
+      1e-06,
+      100000000.0
+     ]
+    },
+    "log_scale": [
+     "F"
+    ],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.03451,
+      "proven": true
+     }
+    ],
+    "label": "Stone et al. 1994 (c = 0.2987): F in [1e-6, 1e8]",
+    "wall_seconds": 0.0
+   },
+   {
+    "proven": true,
+    "bound": 0.03427,
+    "largest_enclosed_error": 0.03426951136099157,
+    "boxes": 743,
+    "error_at_least": 0.03424482668138753,
+    "witness": {
+     "F": 0.350003706511252
+    },
+    "box": {
+     "F": [
+      1e-06,
+      100000000.0
+     ]
+    },
+    "log_scale": [
+     "F"
+    ],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.03427,
+      "proven": true
+     }
+    ],
+    "label": "Stone et al. 1994 (c = 0.2978, as in Nie et al. 2017)",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": "green-ampt-infiltration",
+  "area": "flow",
+  "title": "Approximate form of the Green-Ampt infiltration equation (Stone, Hawkins and Shirley, 1994)",
+  "plain": "An explicit infiltration formula in the shape of Philip's equation with a correction term; it is the infiltration routine of the USDA WEPP erosion model.",
+  "prior_error_analysis": "S. Ali et al., J. Hydrol. 535, 340-355 (2016) compare nine explicit approximations numerically (not read). A proof of a known figure.",
+  "error_kind": "relative",
+  "box_bound": 0.03451,
+  "lemma_bounds": [
+   5.5468689890001116e-05,
+   0.006392161486453442
+  ],
+  "witness_time": 0.05066916749469458,
+  "results": {
+   "c = 0.2987 (WEPP documentation)": {
+    "witness_lower_bound": 0.03448512889559894,
+    "proven_upper_bound": 0.03451
+   },
+   "c = 0.2978 (Nie et al. 2017)": {
+    "witness_lower_bound": 0.03424482668138753,
+    "proven_upper_bound": 0.03427
+   }
+  },
+  "claim_text": "maximum error about 3.5% (abstract of Stone et al. 1994)",
+  "range_text": "every t > 0",
+  "spoiled_test": "test_fl_green_ampt_bounds_two_sided_and_spoiled_coefficients_refused",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "the maximum error for the new approximation is about 3.5% (Stone et al. 1994, abstract), with c = 0.2987 (the constant of the WEPP documentation)",
+    "quoted": "3.5%",
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.035,
+    "unit": 0.001,
+    "W": 0.03448512889559894,
+    "B": 0.03451,
+    "label": "claim holds"
+   },
+   {
+    "claim": "the same figure with c = 0.2978 (the digits printed by Nie et al. 2017)",
+    "quoted": "3.5%",
+    "origin": "original",
+    "reading_of": "the printed constant",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.035,
+    "unit": 0.001,
+    "W": 0.03424482668138753,
+    "B": 0.03427,
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

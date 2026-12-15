@@ -1,6 +1,6 @@
 {
   "name": "@stoodfast/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for the Stoodfast formula library over stdio. Run it with: npx -y @stoodfast/mcp",
   "license": "Apache-2.0",
   "author": "Mark Hallam",
@@ -37,7 +37,7 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@stoodfast/formulas": "0.1.0"
+    "@stoodfast/formulas": "^0.1.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

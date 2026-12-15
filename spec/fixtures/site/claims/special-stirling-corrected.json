@@ -1,0 +1,192 @@
+{
+ "id": "special-stirling-corrected",
+ "kind": "proven error bound",
+ "name": "Stirling's formula with the first correction term, 1 + 1/(12 n)",
+ "url": "https://stoodfast.com/claims/special-stirling-corrected.json",
+ "page": "https://stoodfast.com/claims/special-stirling-corrected.html",
+ "formula": "x! ~ sqrt(2 pi x) (x/e)^x (1 + 1/(12 x))",
+ "exact_reference": "Gamma(x+1) = x! for real x (the gamma function). ln Gamma = Stirling's leading terms + Binet's function mu(x); mu is enclosed from Arb's ln Gamma for x <= 8 or 16 (monotone, so by its end values) and, beyond, by Stirling's series in t = 1/x with the first neglected term as a proven remainder bound (the series is enveloping for real x > 0), which also covers the limit x -> oo",
+ "citation": "Stirling's series, first term (Stirling 1730; de Moivre 1730)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.001019,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.1019%",
+  "error_kind": "relative",
+  "range": "x >= 1",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Stirling's formula with the first correction term, 1 + 1/(12 n)",
+   "field": "Gamma function, Lambert W, error function and normal distribution: closed forms in general use",
+   "range": "x >= 1",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.001019,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.1019%",
+    "error_kind": "relative",
+    "range": "x >= 1",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0010182403628951234,
+   "error_at_least_text": "0.10182%",
+   "worst_point": {
+    "x": 1.0
+   },
+   "claim_quoted": "'three or four significant digits for most arguments' (Toth)",
+   "verdict": "proven error supplied"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "accurate to three or four significant digits for most arguments",
+   "source": "V. T. Toth, 'The Gamma function' (programmable calculators site; read)",
+   "url": "https://rskey.org/gamma.htm"
+  },
+  {
+   "wording": "if you multiply Stirling's formula by 1+1/(12 N) you get a formula which gets better and better even faster (with errors going as 1/N2)",
+   "source": "J. P. Sethna, 'Stirling's Formula for N!' (read)",
+   "url": "https://sethna.lassp.cornell.edu/Cracks/Stirling.html"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "three or four significant digits for most arguments",
+   "verdict": "proven error supplied",
+   "why": "Proven between 0.1018% and 0.1019% at x = 1 (three digits), the largest error on x >= 1; at x = 10 the proven error is 3.176e-05 (between four and five digits)"
+  }
+ ],
+ "verdict": "proven error supplied: Proven between 0.1018% and 0.1019% at x = 1 (three digits), the largest error on x >= 1; at x = 10 the proven error is 3.176e-05 (between four and five digits)",
+ "original_wording": "FOUND (two secondary sources read directly); neither gives a numerical bound",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "stirling-factorial",
+  "title": "Stirling's approximation to n!",
+  "page": "https://stoodfast.com/formulas/stirling-factorial.html",
+  "json": "https://stoodfast.com/formulas/stirling-factorial.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "'most arguments' (no range given); tested on x >= 1",
+  "proven_range": "every real x >= 1: [1, 8] by the box prover with Arb's ln Gamma, x >= 8 over t = 1/x",
+  "proven_upper_bound": 0.001019,
+  "proven_upper_bound_pct": "0.1019%",
+  "witness_lower_bound": 0.0010182403628951234,
+  "witness_lower_bound_pct": "0.10182%",
+  "witness_point": {
+   "x": 1.0
+  },
+  "lemmas": [
+   {
+    "range": "x >= 8",
+    "bound": 0.001019,
+    "statement": "mu(x) = ln Gamma(x) - (x - 1/2) ln x + x - (1/2) ln(2 pi) equals Stirling's series to 15 terms plus a remainder no larger than the 16th term, and the same for the derivative (DLMF 5.11(ii); Alzer 1997, Theorem 8: complete monotonicity of the remainders). The error is then proven over t = 1/x by the box prover, t = 0 (x -> oo) included (Q.sf_mu_t)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.001019,
+    "largest_enclosed_error": 0.0010184633072953273,
+    "boxes": 40,
+    "error_at_least": 0.0010182403628951234,
+    "witness": {
+     "x": 1.0
+    },
+    "box": {
+     "x": [
+      1,
+      8
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.001019,
+      "proven": true
+     }
+    ],
+    "label": "Stirling with 1/(12x), x in [1, 8]",
+    "wall_seconds": 0.0
+   },
+   {
+    "proven": true,
+    "bound": 0.001019,
+    "largest_enclosed_error": 7.124293844302929e-05,
+    "boxes": 1,
+    "error_at_least": 1.2838960085482984e-05,
+    "witness": {
+     "t": 0.0625
+    },
+    "box": {
+     "t": [
+      0,
+      0.125
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "label": "Stirling with 1/(12x), x >= 8",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": "stirling-factorial",
+  "area": "special",
+  "title": "Stirling's formula with the first correction term, 1 + 1/(12 n)",
+  "plain": "Stirling's formula multiplied by its first correction; the usual choice on pocket calculators and in quick estimates.",
+  "prior_error_analysis": "The enveloping Stirling series (DLMF 5.11(ii)) gives exp(1/(12x) - 1/(360x^3)) < x!/(sqrt(2 pi x)(x/e)^x) < exp(1/(12x)), from which the error of this form follows; ours is a proof of a known figure",
+  "error_kind": "relative",
+  "box_bound": 0.001019,
+  "lemma_bounds": [],
+  "point_values": {
+   "x = 10": {
+    "proven_error_between": [
+     3.1760114304667945e-05,
+     3.1760114304667945e-05
+    ]
+   }
+  },
+  "claim_text": "'three or four significant digits for most arguments' (Toth)",
+  "range_text": "x >= 1",
+  "spoiled_test": "test_sf_gamma_bounds_two_sided_and_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "three or four significant digits for most arguments",
+    "q": null,
+    "detail": "Proven between 0.1018% and 0.1019% at x = 1 (three digits), the largest error on x >= 1; at x = 10 the proven error is 3.176e-05 (between four and five digits)",
+    "kind": "relative",
+    "status": "proven",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "proven error supplied",
+  "label_before": "proven error supplied"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "proven error supplied",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

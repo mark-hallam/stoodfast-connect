@@ -1,0 +1,236 @@
+{
+ "id": "rf-loop-inductance",
+ "kind": "proven error bound",
+ "name": "External inductance of a circular loop of round wire, L = mu r (ln(8 r/r_w) - 2)",
+ "url": "https://stoodfast.com/claims/rf-loop-inductance.json",
+ "page": "https://stoodfast.com/claims/rf-loop-inductance.html",
+ "formula": "L = mu r [ln(8 r/r_w) - 2] (r loop radius, r_w wire radius; internal inductance not included)",
+ "exact_reference": "Maxwell's mutual inductance of two equal coaxial circular filaments of radius r a distance r_w apart (the geometric-mean-distance definition M(r, r, r_w) used by Knight): M = mu r [(2/k - k) K - (2/k) E], k^2 = 4 r^2/(4 r^2 + r_w^2); K and E through Gauss's 2F1 in Arb",
+ "citation": "J. C. Maxwell, 'A Treatise on Electricity and Magnetism', vol. 2, art. 701 and 704; the formula and the comparison in D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), g3ynh.info, section 10 (eq. 10.3)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.01466,
+  "unit": "relative fraction",
+  "percent_text": "<= 1.466%",
+  "error_kind": "relative",
+  "range": "r/r_w >= 5",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "External inductance of a circular loop of round wire, L = mu r (ln(8 r/r_w) - 2)",
+   "field": "Coils, elliptic-integral ratio, stripline, skin effect, loop inductance",
+   "range": "r/r_w >= 5",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.01466,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.466%",
+    "error_kind": "relative",
+    "range": "r/r_w >= 5",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.014646983584583417,
+   "error_at_least_text": "1.4646%",
+   "worst_point": {
+    "R": 5.0
+   },
+   "claim_quoted": "-1.5% at r/r_w = 5, -0.32% at r/r_w = 10 (Knight 2013)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "it is remarkably good, being asymptotically correct as r/rw -> infinity, and exhibiting only -0.32% deviation from the r1 = r2 elliptic integral calculation at r/rw = 10 and -1.5% at r/rw = 5",
+   "source": "D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), g3ynh.info (read)",
+   "url": "https://web.archive.org/web/20131026093552/https://web.archive.org/web/20131026093552/http://www.g3ynh.info/zdocs/magnetics/Solenoids.pdf",
+   "claimed_error": 0.015,
+   "kind": "relative"
+  },
+  {
+   "wording": "It is alleged to be accurate for r > 5 rw.",
+   "source": "D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), g3ynh.info (read)",
+   "url": "https://web.archive.org/web/20131026093552/https://web.archive.org/web/20131026093552/http://www.g3ynh.info/zdocs/magnetics/Solenoids.pdf"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "-1.5% at r/r_w = 5 (Knight 2013: the figures are Knight's, the formula Maxwell's) [original]",
+   "verdict": "claim holds",
+   "why": "quoted 1.5%; proven between 1.4646% and 1.466%: the ceiling is at or below the quoted figure. For all r/r_w >= 5; largest at r/r_w = 5 (the formula reads low)"
+  },
+  {
+   "claim": "only -0.32% deviation at r/r_w = 10 (Knight 2013) [original]",
+   "verdict": "claim holds",
+   "why": "quoted 0.32%; proven between 0.31747% and 0.3177%: the ceiling is at or below the quoted figure. For all r/r_w >= 10; largest at r/r_w = 10"
+  },
+  {
+   "claim": "'alleged to be accurate for r > 5 r_w' (Knight 2013; no figure) [original]",
+   "verdict": "proven error supplied",
+   "why": "No figure is quoted; the proven error is supplied"
+  }
+ ],
+ "verdict": "holds: quoted 1.5%; proven between 1.4646% and 1.466%: the ceiling is at or below the quoted figure. For all r/r_w >= 5; largest at r/r_w = 5 (the formula reads low)",
+ "original_wording": "FOUND: Knight 2013, section 10 (the figures are Knight's; the formula is Maxwell's)",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "r >= 5 r_w",
+  "proven_range": "r/r_w in [5, 1000] by the box prover (log scale); r/r_w >= 1000 by the large-loop lemma",
+  "proven_upper_bound": 0.01466,
+  "proven_upper_bound_pct": "1.466%",
+  "witness_lower_bound": 0.014646983584583417,
+  "witness_lower_bound_pct": "1.4646%",
+  "witness_point": {
+   "R": 5.0
+  },
+  "lemmas": [
+   {
+    "range": "r/r_w >= 1000",
+    "bound": 2.7695098997726176e-07,
+    "statement": "for r/r_w >= 1000: exact = s L + [s ln s - 2s + rho^2/(2s)] + rem, L = ln(8 r/r_w), rho = r_w/(2r), s = sqrt(1 + rho^2), |rem| <= (rho^2/2) L, from the logarithmic expansions of K and E (DLMF 19.12.1) with geometric tail bounds (rf_loop_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.01466,
+    "largest_enclosed_error": 0.01465028753588497,
+    "boxes": 79,
+    "error_at_least": 0.014646983584583417,
+    "witness": {
+     "R": 5.0
+    },
+    "box": {
+     "R": [
+      5,
+      1000
+     ]
+    },
+    "log_scale": [
+     "R"
+    ],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.01466,
+      "proven": true
+     }
+    ],
+    "label": "r/r_w in [5, 1000]",
+    "wall_seconds": 0.2
+   },
+   {
+    "proven": true,
+    "bound": 0.003177,
+    "largest_enclosed_error": 0.0031763321645279815,
+    "boxes": 119,
+    "error_at_least": 0.0031747405749173664,
+    "witness": {
+     "R": 10.0
+    },
+    "box": {
+     "R": [
+      10,
+      1000
+     ]
+    },
+    "log_scale": [
+     "R"
+    ],
+    "seconds": 0.1,
+    "attempts": [
+     {
+      "bound": 0.003177,
+      "proven": true
+     }
+    ],
+    "label": "r/r_w in [10, 1000]",
+    "wall_seconds": 0.3
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "rf",
+  "title": "External inductance of a circular loop of round wire, L = mu r (ln(8 r/r_w) - 2)",
+  "plain": "The standard formula for the inductance of a single circular turn of wire (loop antennas, one-turn coils), against Maxwell's exact elliptic-integral value.",
+  "prior_error_analysis": "Knight's two point values (spreadsheet comparison with the elliptic-integral calculation); this result is a proof of known figures, extended to the whole range",
+  "error_kind": "relative",
+  "box_bound": 0.01466,
+  "lemma_bounds": [
+   2.7695098997726176e-07
+  ],
+  "from_10": {
+   "range": "r/r_w >= 10",
+   "proven_upper_bound": 0.003177,
+   "witness_lower_bound": 0.0031747405749173664,
+   "witness_point": {
+    "R": 10.0
+   }
+  },
+  "claim_text": "-1.5% at r/r_w = 5, -0.32% at r/r_w = 10 (Knight 2013)",
+  "range_text": "r/r_w >= 5",
+  "spoiled_test": "test_rf_loop_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "-1.5% at r/r_w = 5 (Knight 2013: the figures are Knight's, the formula Maxwell's)",
+    "quoted": "1.5%",
+    "origin": "original",
+    "detail": "For all r/r_w >= 5; largest at r/r_w = 5 (the formula reads low)",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.015,
+    "unit": 0.001,
+    "W": 0.014646983584583417,
+    "B": 0.01466,
+    "label": "claim holds"
+   },
+   {
+    "claim": "only -0.32% deviation at r/r_w = 10 (Knight 2013)",
+    "quoted": "0.32%",
+    "origin": "original",
+    "detail": "For all r/r_w >= 10; largest at r/r_w = 10",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.0032,
+    "unit": 0.0001,
+    "W": 0.0031747405749173664,
+    "B": 0.003177,
+    "label": "claim holds"
+   },
+   {
+    "claim": "'alleged to be accurate for r > 5 r_w' (Knight 2013; no figure)",
+    "quoted": null,
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "label": "proven error supplied",
+    "detail": "No figure is quoted; the proven error is supplied"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

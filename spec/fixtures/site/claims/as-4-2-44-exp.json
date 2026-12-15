@@ -1,0 +1,156 @@
+{
+ "id": "as-4-2-44-exp",
+ "kind": "proven error bound",
+ "name": "Exponential exp(-x) on 0 <= x <= ln 2, polynomial of degree 4 (Abramowitz and Stegun 4.2.44)",
+ "url": "https://stoodfast.com/claims/as-4-2-44-exp.json",
+ "page": "https://stoodfast.com/claims/as-4-2-44-exp.html",
+ "formula": "exp(-x) ~ 1 + a1 x + ... + a4 x^4; a1..a4 = -0.9998684, 0.4982926, -0.1595332, 0.0293641",
+ "exact_reference": "exp(-x) by its power series (31 terms and a proven remainder), subtracted from the polynomial coefficient by coefficient; swept over s in [0, 1] with x = s ln 2",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.2.44, p. 71, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation B. Carlson and M. Goldstein, Rational Approximation of Functions, Los Alamos Scientific Laboratory report LA-1943 (1955). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 3.154e-06,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 0.000003154 (absolute error)",
+  "error_kind": "absolute",
+  "range": "0 <= x <= ln 2",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Exponential exp(-x) on 0 <= x <= ln 2, polynomial of degree 4 (Abramowitz and Stegun 4.2.44)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "0 <= x <= ln 2",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 3.154e-06,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 0.000003154 (absolute error)",
+    "error_kind": "absolute",
+    "range": "0 <= x <= ln 2",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 3.1516970100431138e-06,
+   "error_at_least_text": "0.0000031516",
+   "worst_point": {
+    "s": 0.08004544734954835
+   },
+   "claim_quoted": "|eps| <= 3e-5 (A&S 4.2.44)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "e^(-x) = 1 + a1 x + ... + a4 x^4 + eps(x), |eps(x)| <= 3 x 10^-5  [0 <= x <= ln 2]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 4.2.44, p. 71 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_71.htm",
+   "claimed_error": 3e-05,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| <= 3e-5 (handbook 4.2.44)",
+   "verdict": "claim holds",
+   "why": "quoted 3e-05; proven between 3.1516e-6 and 3.154e-6: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 3.1516e-06 and 3.154e-06, that is 10.6% of the printed figure at most"
+  }
+ ],
+ "verdict": "holds: quoted 3e-05; proven between 3.1516e-6 and 3.154e-6: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 3.1516e-06 and 3.154e-06, that is 10.6% of the printed figure at most",
+ "original_wording": "FOUND: read on the scanned page 71 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_71.htm); in plain-text transcription: \"e^(-x) = 1 + a1 x + ... + a4 x^4 + eps(x), |eps(x)| <= 3 x 10^-5  [0 <= x <= ln 2]\". The handbook's own source (Carlson and Goldstein 1955) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "0 <= x <= ln 2",
+  "proven_range": "0 <= x <= ln 2 by the box prover: the whole printed range, both ends included",
+  "proven_upper_bound": 3.154e-06,
+  "proven_upper_bound_text": "0.000003154",
+  "witness_lower_bound": 3.1516970100431138e-06,
+  "witness_lower_bound_text": "0.0000031516",
+  "witness_point": {
+   "s": 0.08004544734954835
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 3.154e-06,
+    "largest_enclosed_error": 3.1527291311514946e-06,
+    "boxes": 37,
+    "error_at_least": 3.1516970100431138e-06,
+    "witness": {
+     "s": 0.08004544734954835
+    },
+    "box": {
+     "s": [
+      0,
+      1
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 3.154e-06,
+      "proven": true
+     }
+    ],
+    "label": "4.2.44 whole range",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Exponential exp(-x) on 0 <= x <= ln 2, polynomial of degree 4 (Abramowitz and Stegun 4.2.44)",
+  "plain": "A polynomial for exp(-x) on 0 <= x <= ln 2 (other arguments by halving and doubling), from the handbook's table of approximations used in early computer libraries.",
+  "prior_error_analysis": "none found: the handbook's figure is copied widely without a derivation. Ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 3.154e-06,
+  "lemma_bounds": [],
+  "claim_text": "|eps| <= 3e-5 (A&S 4.2.44)",
+  "range_text": "0 <= x <= ln 2",
+  "spoiled_test": "test_as_exponential_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute, exactly as the handbook defines eps(x) (function = formula + eps). Witness s = 0.0800454, that is x = s ln 2 = 0.0554833.",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|eps| <= 3e-5 (handbook 4.2.44)",
+    "q": 3e-05,
+    "unit": 1e-05,
+    "W": 3.1516970100431138e-06,
+    "B": 3.154e-06,
+    "measured": false,
+    "detail": "The largest |eps| over the whole range lies between 3.1516e-06 and 3.154e-06, that is 10.6% of the printed figure at most",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

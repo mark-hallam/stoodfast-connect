@@ -1,0 +1,168 @@
+{
+ "id": "special-borjesson-sundberg-q-lower",
+ "kind": "proven error bound",
+ "name": "Borjesson-Sundberg approximation of the Gaussian Q function (best lower bound; 1979)",
+ "url": "https://stoodfast.com/claims/special-borjesson-sundberg-q-lower.json",
+ "page": "https://stoodfast.com/claims/special-borjesson-sundberg-q-lower.html",
+ "formula": "Q(x) ~ exp(-x^2/2)/(sqrt(2 pi) ((1 - a) x + a sqrt(x^2 + b))), a = 1/pi, b = 2pi, x >= 0",
+ "exact_reference": "Q(x) = 1 - Phi(x) = erfc(x/sqrt 2)/2, through Mills' ratio m(x) = Q(x)/phi(x) (decreasing and convex, so enclosed with its derivative by end values; Arb's erfc at points)",
+ "citation": "P. O. Borjesson and C.-E. W. Sundberg, 'Simple approximations of the error function Q(x) for communications applications', IEEE Trans. Commun. 27 (1979) 639-643, doi:10.1109/TCOM.1979.1094433",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.0117251,
+  "unit": "relative fraction",
+  "percent_text": "<= 1.1726%",
+  "error_kind": "relative",
+  "range": "x >= 0",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Borjesson-Sundberg approximation of the Gaussian Q function (best lower bound; 1979)",
+   "field": "Gamma function, Lambert W, error function and normal distribution: closed forms in general use",
+   "range": "x >= 0",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.0117251,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.1726%",
+    "error_kind": "relative",
+    "range": "x >= 0",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.011723898109696016,
+   "error_at_least_text": "1.1723%",
+   "worst_point": {
+    "x": 0.5908093750476837
+   },
+   "claim_quoted": "max relative error 1.17% (Borjesson-Sundberg, via Wikipedia)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "the best lower bound is given by a = 1/pi and b = 2 pi with maximum absolute relative error of 1.17%",
+   "source": "Wikipedia, 'Q-function', quoting Borjesson and Sundberg 1979 (read)",
+   "url": "https://en.wikipedia.org/wiki/Q-function",
+   "claimed_error": 0.0117,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "maximum absolute relative error of 1.17%",
+   "verdict": "holds only to rounding",
+   "why": "quoted 1.17%; proven between 1.1723% and 1.1726%: above the quoted figure by 0.2% of it at least, and equal to it at the digits quoted. Relative error on Q proven between 1.1723% and 1.1726%, at x = 0.5908: above the figure as a strict bound, equal to it at the digits quoted"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 1.17%; proven between 1.1723% and 1.1726%: above the quoted figure by 0.2% of it at least, and equal to it at the digits quoted. Relative error on Q proven between 1.1723% and 1.1726%, at x = 0.5908: above the figure as a strict bound, equal to it at the digits quoted",
+ "original_wording": "NOT FOUND: the IEEE paper was not read; tested as quoted by Wikipedia; no original author is said to be wrong",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "normal-tail-probability",
+  "title": "Gaussian tail probability (Q function)",
+  "page": "https://stoodfast.com/formulas/normal-tail-probability.html",
+  "json": "https://stoodfast.com/formulas/normal-tail-probability.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "x >= 0 (relative error on Q)",
+  "proven_range": "every x >= 0: [0, 100] by the box prover, x >= 100 by the tail lemma",
+  "proven_upper_bound": 0.0117251,
+  "proven_upper_bound_pct": "1.1726%",
+  "witness_lower_bound": 0.011723898109696016,
+  "witness_lower_bound_pct": "1.1723%",
+  "witness_point": {
+   "x": 0.5908093750476837
+  },
+  "lemmas": [
+   {
+    "range": "x >= 100",
+    "bound": 0.00010000000000000003,
+    "statement": "x/(x^2+1) < m(x) < 1/x (Gordon 1941) and x <= (1-a) x + a sqrt(x^2+b) <= x + a b/(2x) give |approx/Q - 1| <= max(1, a b/2)/x^2 (Q.sf_bs_tail_lemma)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.0117251,
+    "largest_enclosed_error": 0.011724773450660315,
+    "boxes": 144,
+    "error_at_least": 0.011723898109696016,
+    "witness": {
+     "x": 0.5908093750476837
+    },
+    "box": {
+     "x": [
+      0,
+      100
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.0117251,
+      "proven": true
+     }
+    ],
+    "label": "Borjesson-Sundberg a = 1/pi, b = 2pi, x in [0, 100]",
+    "wall_seconds": 0.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": "normal-tail-probability",
+  "area": "special",
+  "title": "Borjesson-Sundberg approximation of the Gaussian Q function (best lower bound; 1979)",
+  "plain": "The standard pocket formula for the tail probability Q(x) of a normal variable in communications engineering (bit-error-rate calculations).",
+  "prior_error_analysis": "the authors' own numerical maxima as quoted; no proof found",
+  "error_kind": "relative",
+  "box_bound": 0.0117251,
+  "lemma_bounds": [
+   0.00010000000000000003
+  ],
+  "claim_text": "max relative error 1.17% (Borjesson-Sundberg, via Wikipedia)",
+  "range_text": "x >= 0",
+  "spoiled_test": "test_sf_q_function_two_sided_and_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "maximum absolute relative error of 1.17%",
+    "q": 0.0117,
+    "unit": 0.0001,
+    "W": 0.011723898109696016,
+    "B": 0.0117251,
+    "measured": false,
+    "detail": "Relative error on Q proven between 1.1723% and 1.1726%, at x = 0.5908: above the figure as a strict bound, equal to it at the digits quoted",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

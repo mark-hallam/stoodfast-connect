@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { accuracyOf, normaliseStatus } from "../src/accuracy.ts";
 import { normalizeSiteIndex, symbolKey, tokens } from "../src/search.ts";
-import { fixtureLibrary, fixtureRecord, OVERLAY } from "./helpers.ts";
+import { fixtureLibrary, fixtureRecord, OVERLAY, SITE } from "./helpers.ts";
 
 const ids = (r: any): string[] => r.data.results.map((h: any) => h.id);
 
@@ -48,7 +48,14 @@ test("without any index files, search still works from the catalogue, and says w
   assert.equal(r.data.results[0].coverage, 1);
   assert.deepEqual((await lib.run("search_formulas", { symbol: "ZT" }) as any).data.results, []);
   const partial: any = await lib.run("search_formulas", { query: "hall zzqx" });
-  assert.match(partial.data.note, /partial matches/);
+  assert.deepEqual(partial.data.results, []);                      // one word of two is never a result
+  assert.match(partial.data.note, /Not in the Stoodfast library/);
+  assert.deepEqual(partial.data.unmatched_words, ["zzqx"]);
+  assert.ok(partial.data.near_matches.some((n: any) => n.id === "hall-factor" && n.missing_words[0] === "zzqx"));
+  const prefix: any = await lib.run("search_formulas", { query: "colebr" });       // the start of a word is not the word
+  assert.deepEqual(prefix.data.results, []);
+  assert.ok(prefix.data.near_matches.some((n: any) => n.id === "colebrook-friction-factor"));
+  assert.deepEqual((await lib.run("search_formulas", { query: "of the" }) as any).data.results, []);
   await lib.run("search_formulas", { query: "kepler" });
   assert.equal(site.requests.filter((p) => p === "formulas/catalog.json").length, 1);        // the index is built once
   const status: any = await lib.run("search_formulas", { status: "proven", limit: 50 });
@@ -92,7 +99,8 @@ test("the record's own accuracy object and license field win when present", asyn
 test("claims are linked to formulas only where the site says so", async () => {
   const { lib, site } = fixtureLibrary();
   const acc: any = await lib.run("get_accuracy", { id: "colebrook-friction-factor" });
-  assert.deepEqual(acc.data.audited_claims.map((c: any) => c.id), ["colebrook-swamee-jain", "colebrook-haaland"]);
+  assert.deepEqual(acc.data.audited_claims.map((c: any) => c.id).slice(0, 2), ["colebrook-swamee-jain", "colebrook-haaland"]);
+  assert.equal(acc.data.audited_claims.length, 8);
   assert.ok(!("possibly_related_claims" in acc.data));
   // two formulas carry the name Peters; the audits belong to one of them, and the site says which
   const wrong: any = await lib.run("get_claims", { id: "bradt-peters-reaction-cross-section" });
@@ -117,7 +125,7 @@ test("claims are linked to formulas only where the site says so", async () => {
 test("an older site without claim files: links come from explicit fields only, and there are no guesses", async () => {
   const { lib, site } = fixtureLibrary({ shards: false });
   const plain: any = await lib.run("get_claims", { id: "colebrook-friction-factor" });
-  assert.equal(plain.data.count, 2);                                 // the record's own audited_everyday_formulas
+  assert.equal(plain.data.count, 8);                                 // the record's own audited_everyday_formulas
   const stripped = await fixtureRecord("colebrook-friction-factor");
   delete stripped.audited_everyday_formulas;
   site.overrides.set("formulas/colebrook-friction-factor.json", JSON.stringify(stripped));
@@ -169,4 +177,87 @@ test("search through the site's index files: small fetches only, the record's ow
   }
   const large = site.requests.filter((p) => /catalog\.json|published-claims\.json|graph\.json|all\.json|compact\.json|manifest\.json/.test(p));
   assert.deepEqual(large, []);
+});
+
+test("the claims index is read in both shapes: one file with a claims map, or a file that lists its parts", async () => {
+  // the live shape: parts
+  const { lib, site } = fixtureLibrary();
+  const split: any = await lib.run("get_claims", {});
+  assert.equal(split.data.count, 142);
+  assert.ok(site.requests.includes("claims/index.1.json") && site.requests.includes("claims/index.5.json"));
+  // the earlier shape: everything in claims/index.json, and no word index
+  const old = fixtureLibrary();
+  const whole: Record<string, any> = {};
+  for (const n of [1, 2, 3, 4, 5]) Object.assign(whole, JSON.parse(readFileSync(`${SITE}claims/index.${n}.json`, "utf8")).claims);
+  old.site.overrides.set("claims/index.json", JSON.stringify({ about: "old shape", count: 142, claims: whole }));
+  old.site.overrides.set("claims/words.json", null);
+  const unsplit: any = await old.lib.run("get_claims", {});
+  assert.equal(unsplit.data.count, 142);
+  assert.deepEqual(unsplit.data.claims.map((c: any) => c.id), split.data.claims.map((c: any) => c.id));
+  assert.ok(!old.site.requests.some((p) => /claims\/index\.\d/.test(p)));
+  const ranked: any = await old.lib.run("get_claims", { query: "Swamee Jain" });      // no word index: names are ranked here
+  assert.equal(ranked.data.claims[0].id, "colebrook-swamee-jain");
+  assert.ok(!("index" in ranked.data));
+  assert.equal(((await old.lib.run("get_claims", { id: "colebrook-swamee-jain" })) as any).data.summary.label, "too optimistic");
+});
+
+test("claim search costs a handful of small fetches, and absolute errors keep the site's own wording", async () => {
+  for (const [query, most] of [["abramowitz", 5], ["abramowitz stegun 26.2.16", 6], ["wheeler coil", 6], ["qqzzx", 3]] as const) {
+    const { lib, site } = fixtureLibrary();
+    const r: any = await lib.run("get_claims", { query });
+    assert.equal(r.ok, true);
+    assert.ok(site.requests.length <= most, `${query}: ${site.requests.length} fetches (${site.requests.join(" ")})`);
+    assert.ok(!site.requests.includes("published-claims.json"));
+    for (const c of r.data.claims) {
+      const text = String(c.results[0].proven_worst_error);
+      if (c.error_kind === "absolute") assert.ok(text.includes("(absolute error)") && !text.includes("%"), `${c.id}: ${text}`);
+      if (c.error_kind === "relative") assert.ok(text.includes("%"), `${c.id}: ${text}`);
+      assert.equal("label" in c, c.kind !== "certified constant", c.id);
+    }
+  }
+  const { lib } = fixtureLibrary();
+  const constant: any = await lib.run("get_claims", { id: "randles-sevcik-peak" });
+  assert.ok(!("label" in constant.data.summary) && !("error_kind" in constant.data.summary));
+  assert.equal(constant.data.summary.kind, "certified constant");
+});
+
+test("statements of mathematics: the site's wording is kept, and only its 'proven' level counts as proven", async () => {
+  const base = await fixtureRecord("kepler");
+  const make = (status: string, level: string) => ({ ...base, kind: "identity", statement: { parts: {}, domain: {}, constraints: [], source: "x" },
+    status: { level, summary: "Both sides agree on the stated domain.", not_checked: ["behaviour at the boundary"] },
+    accuracy: { status, value: null, level, unit: "relative fraction", percent_text: null, range: null } });
+  const proven = accuracyOf(make("proven identity", "proven"), null);
+  assert.equal(proven.status, "proven");
+  assert.equal(proven.value, null);
+  assert.equal(proven.quote, "proven identity: Both sides agree on the stated domain.");
+  assert.deepEqual((proven.statement as any).not_checked, ["behaviour at the boundary"]);
+  assert.equal(accuracyOf(make("proven in part", "proven in part"), null).status, "proven-in-part");
+  assert.equal(accuracyOf(make("checked, not a proof", "checked"), null).status, "checked");
+  assert.equal(accuracyOf(make("proven identity", "checked"), null).status, "checked");       // the level decides, not the wording
+  for (const [text, want] of [["proven identity", "proven"], ["proven inequality", "proven"], ["proven in part", "proven-in-part"], ["checked, not a proof", "checked"]] as const) {
+    assert.equal(normaliseStatus(text), want);
+  }
+});
+
+test("search with the site's word lists: every word must be listed, and near matches are never results", async () => {
+  for (const query of ["Black-Scholes option price", "zzqxv nonexistent formula", "Colebrook zzqxv", "Colbrook friction factor", "of the"]) {
+    const { lib, site } = fixtureLibrary();
+    const r: any = await lib.run("search_formulas", { query });
+    assert.equal(r.ok, true);
+    assert.deepEqual(r.data.results, [], query);
+    assert.equal(r.data.total, 0);
+    assert.match(r.data.note, /^Not in the Stoodfast library/);
+    assert.ok(site.requests.length <= 20, `${query}: ${site.requests.length} fetches`);
+    for (const n of r.data.near_matches ?? []) {
+      assert.ok(n.coverage >= 0.5 && n.coverage < 1 && n.missing_words.length > 0, `${query}: ${JSON.stringify(n)}`);
+    }
+  }
+  const { lib } = fixtureLibrary();
+  const found: any = await lib.run("search_formulas", { query: "Colebrook friction factor" });
+  assert.ok(found.data.results.length >= 1 && found.data.results.every((h: any) => h.coverage === 1));
+  assert.ok(!("near_matches" in found.data) && !("note" in found.data));
+  const filtered: any = await lib.run("search_formulas", { query: "Colebrook zzqxv", field: "fluids" });
+  assert.deepEqual(filtered.data.results, []);
+  const long: any = await lib.run("search_formulas", { query: "colebrook friction factor turbulent pipe flow rough smooth transition reynolds" });
+  assert.equal(long.data.words_not_checked.length, 2);
 });

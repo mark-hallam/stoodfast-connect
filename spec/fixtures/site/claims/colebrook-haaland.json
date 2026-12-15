@@ -12,7 +12,8 @@
   "value": 0.01425,
   "unit": "relative fraction",
   "percent_text": "<= 1.425%",
-  "range": "Re 4,000–10^8, ε/D ≤ 0.05",
+  "error_kind": "relative",
+  "range": "Re 4,000-1e8, e/D 1e-6 to 0.05",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
   "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
@@ -20,25 +21,27 @@
  "results": [
   {
    "name": "Haaland pipe friction",
-   "field": "fluids",
-   "range": "Re 4,000–10^8, ε/D ≤ 0.05",
+   "field": "Fluids",
+   "range": "Re 4,000-1e8, e/D 1e-6 to 0.05",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.01425,
     "unit": "relative fraction",
     "percent_text": "<= 1.425%",
-    "range": "Re 4,000–10^8, ε/D ≤ 0.05",
+    "error_kind": "relative",
+    "range": "Re 4,000-1e8, e/D 1e-6 to 0.05",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
     "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py"
    },
-   "error_at_least": 0.014236685619184971,
+   "error_at_least": 0.01423668561918497,
+   "error_at_least_text": "1.423%",
    "worst_point": {
     "Re": 87424.01503375999,
     "r": 0.0002464818758652844
    },
-   "claim_quoted": "up to 1.5%",
-   "verdict": "Holds."
+   "claim_quoted": "relative error up to 1.5% (Praks and Brkic, citing Haaland 1983)",
+   "verdict": "holds"
   }
  ],
  "claims_quoted": [
@@ -58,17 +61,23 @@
  ],
  "verdicts": [
   {
-   "claim": "up to 1.5% (Praks and Brkic, citing Haaland and Wood-Haaland 1983)",
+   "claim": "relative error up to 1.5% (Praks and Brkic, arXiv:1807.04655, citing Haaland 1983 and Wood and Haaland 1983) [later source]",
    "verdict": "claim holds",
-   "why": "proven at most 1.425%, and at least 1.424% at Re = 87424, e/D = 0.000246"
+   "why": "quoted 1.5%; proven between 1.4236% and 1.425%: the ceiling is at or below the quoted figure"
+  },
+  {
+   "claim": "'explicit, but accurate formulas' (Haaland 1983, abstract; no figure in it) [original]",
+   "verdict": "proven error supplied",
+   "why": "No figure is quoted; the proven error is supplied"
   }
  ],
- "verdict": "original wording not found; the attributed 1.5% holds",
+ "verdict": "holds: quoted 1.5%; proven between 1.4236% and 1.425%: the ceiling is at or below the quoted figure",
  "original_wording": "NOT FOUND in the body of the paper (the abstract, seen, gives no figure).",
  "proof": {
   "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/prove_published.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "library_formula": {
   "id": "colebrook-friction-factor",
@@ -81,7 +90,7 @@
   "stated_range": "Re 4e3 to 1e8, e/D 1e-6 to 0.05 (as attributed by Genic et al. 2011)",
   "proven_upper_bound": 0.01425,
   "proven_upper_bound_pct": "1.425%",
-  "witness_lower_bound": 0.014236685619184971,
+  "witness_lower_bound": 0.01423668561918497,
   "witness_lower_bound_pct": "1.423%",
   "witness_point": {
    "Re": 87424.01503375999,
@@ -93,7 +102,7 @@
     "bound": 0.01425,
     "largest_enclosed_error": 0.014249996684895362,
     "boxes": 37424,
-    "error_at_least": 0.014236685619184971,
+    "error_at_least": 0.01423668561918497,
     "witness": {
      "Re": 87424.01503375999,
      "r": 0.0002464818758652844
@@ -122,10 +131,42 @@
     "label": "Haaland, Re 4e3-1e8, r 1e-6-0.05",
     "wall_seconds": 25.3
    }
-  ]
+  ],
+  "title": "Haaland pipe friction",
+  "area": "fluids",
+  "range_text": "Re 4,000-1e8, e/D 1e-6 to 0.05",
+  "claim_text": "relative error up to 1.5% (Praks and Brkic, citing Haaland 1983)",
+  "error_kind": "relative",
+  "library_formula": "colebrook-friction-factor",
+  "judged": [
+   {
+    "claim": "relative error up to 1.5% (Praks and Brkic, arXiv:1807.04655, citing Haaland 1983 and Wood and Haaland 1983)",
+    "quoted": "1.5%",
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "q": 0.015,
+    "unit": 0.001,
+    "W": 0.01423668561918497,
+    "B": 0.01425,
+    "label": "claim holds"
+   },
+   {
+    "claim": "'explicit, but accurate formulas' (Haaland 1983, abstract; no figure in it)",
+    "quoted": null,
+    "origin": "original",
+    "status": "proven",
+    "kind": "relative",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "holds"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative"
 }

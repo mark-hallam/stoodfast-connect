@@ -1,0 +1,166 @@
+{
+ "id": "as-5-1-55-exponential-integral",
+ "kind": "proven error bound",
+ "name": "Exponential integral E1 for x >= 10, ratio of two polynomials of degree 2 for x exp(x) E1(x) (Abramowitz and Stegun 5.1.55)",
+ "url": "https://stoodfast.com/claims/as-5-1-55-exponential-integral.json",
+ "page": "https://stoodfast.com/claims/as-5-1-55-exponential-integral.html",
+ "formula": "x exp(x) E1(x) ~ (x^2 + a1 x^1 + ... + a2)/(x^2 + b1 x^1 + ... + b2); a1..a2 = 4.03640, 1.15198; b1..b2 = 5.03637, 4.19160",
+ "exact_reference": "x exp(x) E1(x) with Arb's E1; increasing and concave (integral representation), so it and its derivative are enclosed on a box by their end values",
+ "citation": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 5.1.55, p. 231, as printed in the handbook (the first printing, June 1964, and the tenth, December 1972, agree); the handbook names as the source of the approximation C. Hastings, Jr., Note 143, Mathematical Tables and Other Aids to Computation 7, 68 (1953). The bound tested is the handbook's own printed bound.",
+ "accuracy": {
+  "status": "proven",
+  "value": 9.598e-08,
+  "unit": "absolute error (approximation minus exact value)",
+  "percent_text": null,
+  "text": "<= 9.598e-8 (absolute error)",
+  "error_kind": "absolute",
+  "range": "10 <= x < oo",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Exponential integral E1 for x >= 10, ratio of two polynomials of degree 2 for x exp(x) E1(x) (Abramowitz and Stegun 5.1.55)",
+   "field": "Handbook approximations (Abramowitz and Stegun): error function, normal distribution, exponential integral, elliptic integrals, gamma, elementary functions",
+   "range": "10 <= x < oo",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 9.598e-08,
+    "unit": "absolute error (approximation minus exact value)",
+    "percent_text": null,
+    "text": "<= 9.598e-8 (absolute error)",
+    "error_kind": "absolute",
+    "range": "10 <= x < oo",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 9.592880118869081e-08,
+   "error_at_least_text": "9.5928e-8",
+   "worst_point": {
+    "x": 29.24513553768975
+   },
+   "claim_quoted": "|eps| < 1e-7 (A&S 5.1.55)",
+   "verdict": "holds"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "x e^x E1(x) = (x^2 + a1 x^1 + ... + a2)/(x^2 + b1 x^1 + ... + b2) + eps(x), |eps(x)| < 10^-7  [10 <= x < oo]",
+   "source": "M. Abramowitz and I. A. Stegun (eds.), Handbook of Mathematical Functions, National Bureau of Standards Applied Mathematics Series 55 (1964), formula 5.1.55, p. 231 (original)",
+   "url": "https://personal.math.ubc.ca/~cbm/aands/page_231.htm",
+   "claimed_error": 1e-07,
+   "kind": "absolute"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "|eps| < 1e-7 (handbook 5.1.55)",
+   "verdict": "claim holds",
+   "why": "quoted 1e-07; proven between 9.5928e-8 and 9.598e-8: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 9.5928e-08 and 9.598e-08, that is 96.0% of the printed figure at most"
+  }
+ ],
+ "verdict": "holds: quoted 1e-07; proven between 9.5928e-8 and 9.598e-8: the ceiling is at or below the quoted figure. The largest |eps| over the whole range lies between 9.5928e-08 and 9.598e-08, that is 96.0% of the printed figure at most",
+ "original_wording": "FOUND: read on the scanned page 231 of the handbook (https://personal.math.ubc.ca/~cbm/aands/page_231.htm); in plain-text transcription: \"x e^x E1(x) = (x^2 + a1 x^1 + ... + a2)/(x^2 + b1 x^1 + ... + b2) + eps(x), |eps(x)| < 10^-7  [10 <= x < oo]\". The handbook's own source (Hastings 1953) was not read; the handbook's printed bound is the claim tested, with the coefficients exactly as printed there.",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "entry": {
+  "stated_range": "10 <= x < infinity",
+  "proven_range": "10 <= x <= 100000 by the box prover; x >= 100000 by the tail lemma: the whole printed range",
+  "proven_upper_bound": 9.598e-08,
+  "proven_upper_bound_text": "9.598e-8",
+  "witness_lower_bound": 9.592880118869081e-08,
+  "witness_lower_bound_text": "9.5928e-8",
+  "witness_point": {
+   "x": 29.24513553768975
+  },
+  "lemmas": [
+   {
+    "range": "x >= 100000",
+    "bound": 6.996791916000001e-10,
+    "statement": "for x >= 100000, u = 1/x: x exp(x) E1(x) = 1 - u + 2 theta u^2 with 0 < theta < 1 (two integrations by parts), so |approx - exact| <= sum_k |a_k - b_k + b_(k-1)| u^k + b_n u^(n+1) + 2 u^2 (as_e1_rat_tail)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 9.598e-08,
+    "largest_enclosed_error": 9.597991106703117e-08,
+    "boxes": 8813,
+    "error_at_least": 9.592880118869081e-08,
+    "witness": {
+     "x": 29.24513553768975
+    },
+    "box": {
+     "x": [
+      10,
+      100000.0
+     ]
+    },
+    "log_scale": [
+     "x"
+    ],
+    "seconds": 8.9,
+    "attempts": [
+     {
+      "bound": 9.598e-08,
+      "proven": true
+     }
+    ],
+    "label": "5.1.55 on [10, 100000]",
+    "wall_seconds": 9.0
+   }
+  ],
+  "batch": "4",
+  "library_formula": null,
+  "area": "hastings",
+  "title": "Exponential integral E1 for x >= 10, ratio of two polynomials of degree 2 for x exp(x) E1(x) (Abramowitz and Stegun 5.1.55)",
+  "plain": "A ratio of two polynomials for the exponential integral E1(x) at larger x, used for the Theis well function in groundwater work and in heat-transfer and radiation codes.",
+  "prior_error_analysis": "none found: the handbook's figure is copied widely without a derivation. Ours is a proof of a known figure.",
+  "error_kind": "absolute",
+  "box_bound": 9.598e-08,
+  "lemma_bounds": [
+   6.996791916000001e-10
+  ],
+  "claim_text": "|eps| < 1e-7 (A&S 5.1.55)",
+  "range_text": "10 <= x < oo",
+  "spoiled_test": "test_as_e1_bounds_two_sided_and_spoiled_coefficient_refused",
+  "notes": "The error is absolute in x exp(x) E1(x), exactly as the handbook defines eps(x).",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "|eps| < 1e-7 (handbook 5.1.55)",
+    "q": 1e-07,
+    "unit": 1e-07,
+    "W": 9.592880118869081e-08,
+    "B": 9.598e-08,
+    "measured": false,
+    "detail": "The largest |eps| over the whole range lies between 9.5928e-08 and 9.598e-08, that is 96.0% of the printed figure at most",
+    "kind": "absolute",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "claim holds"
+   }
+  ],
+  "category": "holds",
+  "label_before": "holds"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "absolute",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}

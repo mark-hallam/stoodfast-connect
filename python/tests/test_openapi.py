@@ -106,7 +106,106 @@ def test_the_sites_small_index_files_and_claims_match_their_schemas(lib):
         claim, _ = lib._one_claim(cid)
         errors = list(validator(STATIC, "Claim").iter_errors(claim))
         assert not errors, (cid, [e.message[:160] for e in errors[:3]])
-    assert len(index) == 33
+    assert len(index) == 142
+    for n in range(1, 6):
+        validator(STATIC, "ClaimsIndexPart").validate(json.loads((site / f"claims/index.{n}.json").read_text()))
+    validator(STATIC, "ClaimWords").validate(json.loads((site / "claims/words.json").read_text()))
+    for path in sorted((site / "claims").glob("words.*.json")):
+        validator(STATIC, "ClaimWordsPart").validate(json.loads(path.read_text()))
+    for name in ("formulas/aliases.json", "formulas/keywords/index.json"):
+        validator(STATIC, "ShardListing").validate(json.loads((site / name).read_text()))
+
+
+def _contract_check():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("check_contract", ROOT / "scripts" / "check_contract.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_contract_check_passes_on_the_fixture_site_and_names_what_is_wrong_when_a_file_drifts(tmp_path, capsys):
+    import shutil
+    check = _contract_check()
+    assert check.main([str(FIXTURES / "site"), "--partial"]) == 0
+    assert "PASS" in capsys.readouterr().out
+    site = tmp_path / "site"
+
+    def broken(change) -> str:
+        shutil.rmtree(site, ignore_errors=True)
+        shutil.copytree(FIXTURES / "site", site)
+        change()
+        assert check.main([str(site), "--partial"]) == 1
+        return capsys.readouterr().out
+
+    def edit(path, how):
+        data = json.loads((site / path).read_text())
+        how(data)
+        (site / path).write_text(json.dumps(data))
+
+    # the change that broke the connector: the index loses its shape
+    out = broken(lambda: edit("claims/index.json", lambda d: (d.pop("parts"), d.pop("split"))))
+    assert "FAIL claims/index.json" in out and "matches 0 of the 2 shapes" in out
+    # an absolute error written as a percent
+    out = broken(lambda: edit("claims/as-17-3-36-elliptic-e.json", lambda d: d["accuracy"].update(percent_text="<= 0.0000016%")))
+    assert "FAIL claims/as-17-3-36-elliptic-e.json" in out and "percent" in out
+    # a certified constant given a label
+    out = broken(lambda: edit("claims/blasius-fpp0.json", lambda d: d.update(label="holds")))
+    assert "FAIL claims/blasius-fpp0.json" in out
+    # a label the rule does not define; a file and the index that disagree
+    out = broken(lambda: edit("claims/colebrook-haaland.json", lambda d: d.update(label="fine")))
+    assert "does not match" in out and "in the claims index" in out
+    # a part that does not hold what the index says; an audit with no file; a word that names no audit
+    out = broken(lambda: edit("claims/index.2.json", lambda d: d["claims"].pop(sorted(d["claims"])[0])))
+    assert "FAIL claims/index.2.json" in out and "count" in out
+    out = broken(lambda: (site / "claims/cooper-jacob.json").unlink())
+    assert "FAIL claims/cooper-jacob.json: the file is missing" in out
+    out = broken(lambda: edit("claims/words.1.json", lambda d: d["words"][sorted(d["words"])[3]].append("no-such-audit")))
+    assert "names the audit 'no-such-audit'" in out
+    # a formula record: a statement without its status; a record that is not valid JSON
+    out = broken(lambda: edit("formulas/kepler.json", lambda d: d.update(kind="identity")))
+    assert "FAIL formulas/kepler.json" in out and "'statement' is missing" in out
+    out = broken(lambda: (site / "formulas/kepler.json").write_text('{"id": "kepler", "x": Infinity}'))
+    assert "not valid JSON" in out
+    # an undeclared field is a note, and a failure only when asked
+    shutil.rmtree(site)
+    shutil.copytree(FIXTURES / "site", site)
+    edit("formulas/kepler.json", lambda d: d.update(brand_new_field=1))
+    assert check.main([str(site), "--partial"]) == 0 and "brand_new_field (1 records)" in capsys.readouterr().out
+    assert check.main([str(site), "--partial", "--strict"]) == 1
+    capsys.readouterr()
+    assert check.main([str(site), "--partial", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["ok"] is True
+
+
+def test_the_contract_checks_own_validator_agrees_with_the_jsonschema_library():
+    """The check uses a small validator of its own so that the site's build needs nothing installed. It must reach
+    the same verdict as the reference implementation on real files and on files with something wrong."""
+    check = _contract_check()
+    site = FIXTURES / "site"
+    cases = [("Claim", p) for p in sorted((site / "claims").glob("*.json")) if not p.name.startswith(("index", "words"))]
+    cases += [("Formula", p) for p in sorted((site / "formulas").glob("*.json"))
+              if p.name not in ("catalog.json", "graph.json", "aliases.json", "lookup.json")]
+    cases += [("ClaimsIndex", site / "claims/index.json"), ("ClaimsIndexPart", site / "claims/index.1.json"),
+              ("ClaimWords", site / "claims/words.json"), ("Catalog", site / "formulas/catalog.json"), ("SiteSummary", site / "stoodfast.json")]
+    spoil = [lambda d: d.pop(sorted(d)[0]), lambda d: d.update(id=5), lambda d: d.update(kind="identity"), lambda d: d.update(error_kind="absolute"),
+             lambda d: d.update(label=None), lambda d: d.update(accuracy="good"), lambda d: d.update(claims={"Bad Key": {}}),
+             lambda d: d.update(fields="x"), lambda d: d.update(results=[]), lambda d: d.update(parts=[]), lambda d: d.update(count="3")]
+    agreed = bad = 0
+    for name, path in cases:
+        value = json.loads(path.read_text())
+        variants = [value]
+        for change in spoil:
+            copy = json.loads(json.dumps(value))
+            change(copy)
+            variants.append(copy)
+        for v in variants:
+            reference = not list(validator(STATIC, name).iter_errors(v))
+            mine = not check.validate(v, {"$ref": f"#/components/schemas/{name}"}, STATIC)
+            assert mine == reference, (name, path.name, check.validate(v, {"$ref": f"#/components/schemas/{name}"}, STATIC)[:3])
+            agreed += 1
+            bad += not reference
+    assert agreed > 2000 and bad > 800
 
 
 def test_connector_document_is_generated_from_the_action_spec():

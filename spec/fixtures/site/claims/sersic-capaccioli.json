@@ -1,7 +1,7 @@
 {
  "id": "sersic-capaccioli",
  "kind": "proven error bound",
- "name": "b ~ 1.9992 n - 0.3271",
+ "name": "Capaccioli Sersic b_n (linear fit)",
  "url": "https://stoodfast.com/claims/sersic-capaccioli.json",
  "page": "https://stoodfast.com/claims/sersic-capaccioli.html",
  "formula": "b ~ 1.9992 n - 0.3271",
@@ -12,31 +12,35 @@
   "value": 0.02981,
   "unit": "relative fraction",
   "percent_text": "<= 2.981%",
-  "range": "[0.5, 10] by the box prover",
+  "error_kind": "relative",
+  "range": "0.5 <= n <= 10",
   "bound_kind": "upper bound",
   "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-  "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
  },
  "results": [
   {
-   "name": "b ~ 1.9992 n - 0.3271",
-   "range": "[0.5, 10] by the box prover",
+   "name": "Capaccioli Sersic b_n (linear fit)",
+   "field": "Astronomy",
+   "range": "0.5 <= n <= 10",
    "proven_worst_error": {
     "status": "proven",
     "value": 0.02981,
     "unit": "relative fraction",
     "percent_text": "<= 2.981%",
-    "range": "[0.5, 10] by the box prover",
+    "error_kind": "relative",
+    "range": "0.5 <= n <= 10",
     "bound_kind": "upper bound",
     "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls).",
-    "evidence_url": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py"
    },
    "error_at_least": 0.029787585002172108,
+   "error_at_least_text": "2.978%",
    "worst_point": {
     "n": 0.5
    },
-   "claim_quoted": "",
-   "verdict": "no figure claimed"
+   "claim_quoted": "'an accurate fit' for 0.5 < n < 10 (no figure)",
+   "verdict": "proven error supplied"
   }
  ],
  "claims_quoted": [
@@ -51,17 +55,18 @@
  ],
  "verdicts": [
   {
-   "claim": "an accurate fit for 0.5 < n < 10 (no figure)",
-   "verdict": "no error claimed: proven errors supplied",
-   "why": "between 2.979% and 2.981%, worst at n = 0.5 (where b = ln 2 exactly); about 0.4% at n = 1"
+   "claim": "an accurate fit for 0.5 < n < 10 (Graham and Driver 2005; Ciotti and Bertin 1999; no figure) [later source]",
+   "verdict": "proven error supplied",
+   "why": "Between 2.9787% and 2.981%, largest at n = 0.5"
   }
  ],
- "verdict": "no figure claimed",
+ "verdict": "proven error supplied: Between 2.9787% and 2.981%, largest at n = 0.5",
  "original_wording": "NOT FOUND: the 1989 conference volume could not be read.",
  "proof": {
-  "script": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-2b/prove_published2b.py",
   "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls",
-  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims"
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": null
  },
  "entry": {
   "stated_range": "0.5 < n < 10",
@@ -111,10 +116,32 @@
     "wall_seconds": 0.3
    }
   ],
-  "batch": "2b"
+  "batch": "2b",
+  "title": "Capaccioli Sersic b_n (linear fit)",
+  "area": "astronomy",
+  "range_text": "0.5 <= n <= 10",
+  "claim_text": "'an accurate fit' for 0.5 < n < 10 (no figure)",
+  "error_kind": "relative",
+  "library_formula": null,
+  "judged": [
+   {
+    "claim": "an accurate fit for 0.5 < n < 10 (Graham and Driver 2005; Ciotti and Bertin 1999; no figure)",
+    "quoted": null,
+    "origin": "later source",
+    "status": "proven",
+    "kind": "relative",
+    "detail": "Between 2.9787% and 2.981%, largest at n = 0.5",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "proven error supplied"
  },
  "full_file": "https://stoodfast.com/published-claims.json",
  "license": "CC-BY-4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
- "attribution": "Stoodfast (stoodfast.com), by Mark Hallam"
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "proven error supplied",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "batch": "2b"
 }

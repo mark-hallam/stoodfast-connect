@@ -1,0 +1,160 @@
+{
+ "id": "rf-wheeler-asymptotic-coil",
+ "kind": "proven error bound",
+ "name": "Long-coil inductance formula k = 1/(1 + 0.45 d/l) (Wheeler's 1925 formula in asymptotic form; Ramo, Whinnery and Van Duzer 1965; Knight 2013)",
+ "url": "https://stoodfast.com/claims/rf-wheeler-asymptotic-coil.json",
+ "page": "https://stoodfast.com/claims/rf-wheeler-asymptotic-coil.html",
+ "formula": "L = mu pi r^2 N^2/(l (1 + 0.45 D/l)), that is k_N ~ 1/(1 + 0.45 D/l)",
+ "exact_reference": "Nagaoka's coefficient k_N of a cylindrical current sheet (Lorenz 1879): L = mu0 pi r^2 N^2 k_N/l, k_N in closed form through the complete elliptic integrals K and E (Gauss 2F1 in Arb, each enclosed by its end values; nullius.published2a.nagaoka and nagaoka_short)",
+ "citation": "D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), g3ynh.info, section 8c, the 0.45 form (k_W25); Knight's label (W25a) belongs to the optimised 0.4502 form (the 0.45 form is in Ramo, Whinnery and Van Duzer, 'Fields and Waves in Communication Electronics', 1965, attributed to Wheeler 1928)",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.003319,
+  "unit": "relative fraction",
+  "percent_text": "<= 0.3319%",
+  "error_kind": "relative",
+  "range": "l/d >= 0.4",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Long-coil inductance formula k = 1/(1 + 0.45 d/l) (Wheeler's 1925 formula in asymptotic form; Ramo, Whinnery and Van Duzer 1965; Knight 2013)",
+   "field": "Coils, elliptic-integral ratio, stripline, skin effect, loop inductance",
+   "range": "l/d >= 0.4",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.003319,
+    "unit": "relative fraction",
+    "percent_text": "<= 0.3319%",
+    "error_kind": "relative",
+    "range": "l/d >= 0.4",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.0033166073626764306,
+   "error_at_least_text": "0.33166%",
+   "worst_point": {
+    "x": 1.4667558431625365
+   },
+   "claim_quoted": "+/- 0.33% for l >= 0.4 D (Knight 2013)",
+   "verdict": "holds only to rounding"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "Ls = mu N^2 (pi r^2/l) [1/(1 + 0.45 D/l)] [Henrys] with an accuracy of +/- 0.33 % for l >= 0.4D.",
+   "source": "D. W. Knight, 'Solenoid inductance calculation', version 0.19 (2013), g3ynh.info (read)",
+   "url": "https://web.archive.org/web/20131026093552/https://web.archive.org/web/20131026093552/http://www.g3ynh.info/zdocs/magnetics/Solenoids.pdf",
+   "claimed_error": 0.0033,
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "+/- 0.33% for l >= 0.4 D",
+   "verdict": "holds only to rounding",
+   "why": "quoted 0.33%; proven between 0.33166% and 0.3319%: above the quoted figure by 0.5% of it at least, and equal to it at the digits quoted. Proven between 0.3316% and 0.3319%, the largest error at d/l = 1.467"
+  }
+ ],
+ "verdict": "holds only to rounding: quoted 0.33%; proven between 0.33166% and 0.3319%: above the quoted figure by 0.5% of it at least, and equal to it at the digits quoted. Proven between 0.3316% and 0.3319%, the largest error at d/l = 1.467",
+ "original_wording": "FOUND: Knight 2013, section 8c",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "solenoid-inductance-nagaoka",
+  "title": "Inductance of a single-layer coil of finite length (Nagaoka coefficient)",
+  "page": "https://stoodfast.com/formulas/solenoid-inductance-nagaoka.html",
+  "json": "https://stoodfast.com/formulas/solenoid-inductance-nagaoka.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "l >= 0.4 D (d/l <= 2.5)",
+  "proven_range": "d/l in [0, 2.5] by the box prover, the infinitely long coil d/l = 0 included (k_N is analytic there)",
+  "proven_upper_bound": 0.003319,
+  "proven_upper_bound_pct": "0.3319%",
+  "witness_lower_bound": 0.0033166073626764306,
+  "witness_lower_bound_pct": "0.33166%",
+  "witness_point": {
+   "x": 1.4667558431625365
+  },
+  "lemmas": [],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.003319,
+    "largest_enclosed_error": 0.0033189280167116547,
+    "boxes": 293,
+    "error_at_least": 0.0033166073626764306,
+    "witness": {
+     "x": 1.4667558431625365
+    },
+    "box": {
+     "x": [
+      0,
+      2.5
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.4,
+    "attempts": [
+     {
+      "bound": 0.003319,
+      "proven": true
+     }
+    ],
+    "label": "1/(1 + 0.45 d/l), d/l in [0, 2.5]",
+    "wall_seconds": 0.6
+   }
+  ],
+  "batch": "4",
+  "library_formula": "solenoid-inductance-nagaoka",
+  "area": "rf",
+  "title": "Long-coil inductance formula k = 1/(1 + 0.45 d/l) (Wheeler's 1925 formula in asymptotic form; Ramo, Whinnery and Van Duzer 1965; Knight 2013)",
+  "plain": "The textbook one-line formula for the inductance of a single-layer coil, in SI form: the long-solenoid value divided by 1 + 0.45 d/l.",
+  "prior_error_analysis": "Knight's own figure (error curve against an arithmetic-geometric-mean calculation); this result is a proof of a known figure. Wheeler's inch formula itself was audited in batch 2 (wheeler-single-layer-coil)",
+  "error_kind": "relative",
+  "box_bound": 0.003319,
+  "lemma_bounds": [],
+  "claim_text": "+/- 0.33% for l >= 0.4 D (Knight 2013)",
+  "range_text": "l/d >= 0.4",
+  "spoiled_test": "test_rf_w25a_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED-WITH-CHANGE",
+  "judged": [
+   {
+    "claim": "+/- 0.33% for l >= 0.4 D",
+    "q": 0.0033,
+    "unit": 0.0001,
+    "W": 0.0033166073626764306,
+    "B": 0.003319,
+    "measured": false,
+    "detail": "Proven between 0.3316% and 0.3319%, the largest error at d/l = 1.467",
+    "kind": "relative",
+    "status": "proven",
+    "origin": "as named in the claim",
+    "label": "holds only to rounding"
+   }
+  ],
+  "category": "holds only to rounding",
+  "label_before": "holds only to rounding"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "holds only to rounding",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED-WITH-CHANGE"
+ },
+ "batch": "4"
+}

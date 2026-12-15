@@ -1,0 +1,162 @@
+{
+ "id": "fermi-dirac-half-boltzmann-form",
+ "kind": "proven error bound",
+ "name": "Boltzmann (non-degenerate) form of the Fermi-Dirac integral of order 1/2, for eta <= -3",
+ "url": "https://stoodfast.com/claims/fermi-dirac-half-boltzmann-form.json",
+ "page": "https://stoodfast.com/claims/fermi-dirac-half-boltzmann-form.html",
+ "formula": "F_1/2(eta) ~ e^eta",
+ "exact_reference": "F_j(eta) = (1/Gamma(j+1)) integral_0^oo x^j/(exp(x - eta) + 1) dx = -Li_(j+1)(-e^eta), by Arb's polylogarithm; on a wide ball by its two end values (F_j increases with eta), derivative F_(j-1) the same way (j = 1/2)",
+ "citation": "R. F. Pierret, Advanced Semiconductor Fundamentals (Modular Series on Solid State Devices, vol. VI), eqs. (4.54), Fig. 4.15, pp. 118-119, as scanned in a university course handout",
+ "accuracy": {
+  "status": "proven",
+  "value": 0.01745,
+  "unit": "relative fraction",
+  "percent_text": "<= 1.745%",
+  "error_kind": "relative",
+  "range": "eta <= -3",
+  "bound_kind": "upper bound",
+  "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+  "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+ },
+ "results": [
+  {
+   "name": "Boltzmann (non-degenerate) form of the Fermi-Dirac integral of order 1/2, for eta <= -3",
+   "field": "Fermi-Dirac integrals, inverse Langevin function, Debye heat capacity",
+   "range": "eta <= -3",
+   "proven_worst_error": {
+    "status": "proven",
+    "value": 0.01745,
+    "unit": "relative fraction",
+    "percent_text": "<= 1.745%",
+    "error_kind": "relative",
+    "range": "eta <= -3",
+    "bound_kind": "upper bound",
+    "method": "Proven: the error never exceeds this anywhere in the range (nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more).",
+    "evidence_url": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py"
+   },
+   "error_at_least": 0.017439158944164628,
+   "error_at_least_text": "1.7439%",
+   "worst_point": {
+    "x": -3.0
+   },
+   "claim_quoted": "closely approximated when eta <= -3 (Pierret's textbook; no figure)",
+   "verdict": "proven error supplied"
+  }
+ ],
+ "claims_quoted": [
+  {
+   "wording": "As is evident from Fig. 4.15, F_1/2(η) is closely approximated by exp(η) when η ≤ -3.",
+   "source": "R. F. Pierret, Advanced Semiconductor Fundamentals (Modular Series on Solid State Devices, vol. VI), p. 118, as scanned in a university course handout (textbook)",
+   "url": "https://www.eecis.udel.edu/~kolodzey/courses/ELEG667F06/667F06HW/Pierret_6_FermiDirac.pdf",
+   "kind": "relative"
+  }
+ ],
+ "verdicts": [
+  {
+   "claim": "closely approximated by exp(eta) when eta <= -3 (Pierret; no figure)",
+   "verdict": "proven error supplied",
+   "why": "Proven between 1.743% and 1.745%; worst point eta = -3 (the end of the range)"
+  }
+ ],
+ "verdict": "proven error supplied: Proven between 1.743% and 1.745%; worst point eta = -3 (the end of the range)",
+ "original_wording": "FOUND (scan of the textbook page): 'As is evident from Fig. 4.15, F_1/2(η) is closely approximated by exp(η) when η ≤ -3.' No figure is given; the table in Fig. 4.15 lists F_1/2(-3) = 4.893e-2 against e^-3 = 4.979e-2",
+ "proof": {
+  "script": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/prove_published4.py",
+  "prover": "nullius.certify.prove_ratio / certify_ratio (python-flint 0.9.0, Arb), 128-bit balls or more",
+  "all_proofs": "https://github.com/mark-hallam/nullius/tree/main/docs/findings/published-claims",
+  "results": "https://github.com/mark-hallam/nullius/blob/main/docs/findings/published-claims/batch-4/results.json"
+ },
+ "library_formula": {
+  "id": "semiconductor-fermi-dirac-carrier-density",
+  "title": "Electron density in a semiconductor from the Fermi-Dirac integral",
+  "page": "https://stoodfast.com/formulas/semiconductor-fermi-dirac-carrier-density.html",
+  "json": "https://stoodfast.com/formulas/semiconductor-fermi-dirac-carrier-density.json"
+ },
+ "relation": "an everyday formula for this quantity, audited against this entry's exact definition",
+ "entry": {
+  "stated_range": "eta <= -3",
+  "proven_range": "box prover on -30 <= eta <= -3; lemma for eta <= -30",
+  "proven_upper_bound": 0.01745,
+  "proven_upper_bound_pct": "1.745%",
+  "witness_lower_bound": 0.017439158944164628,
+  "witness_lower_bound_pct": "1.7439%",
+  "witness_point": {
+   "x": -3.0
+  },
+  "lemmas": [
+   {
+    "range": "eta <= -30",
+    "bound": 3.3084193285270505e-14,
+    "statement": "alternating series e^eta (1 - e^eta/2^(3/2)) <= F_1/2 <= e^eta (Q.sp_fd_left_ratio)"
+   }
+  ],
+  "runs": [
+   {
+    "proven": true,
+    "bound": 0.01745,
+    "largest_enclosed_error": 0.017443196588829517,
+    "boxes": 525,
+    "error_at_least": 0.017439158944164628,
+    "witness": {
+     "x": -3.0
+    },
+    "box": {
+     "x": [
+      -30.0,
+      -3.0
+     ]
+    },
+    "log_scale": [],
+    "seconds": 0.0,
+    "attempts": [
+     {
+      "bound": 0.01745,
+      "proven": true
+     }
+    ],
+    "label": "boltzmann, eta <= -3",
+    "wall_seconds": 0.1
+   }
+  ],
+  "batch": "4",
+  "library_formula": "semiconductor-fermi-dirac-carrier-density",
+  "area": "statphys",
+  "title": "Boltzmann (non-degenerate) form of the Fermi-Dirac integral of order 1/2, for eta <= -3",
+  "plain": "The everyday formula n = Nc exp((E_F - E_c)/kT) for the carrier density of a non-degenerate semiconductor, with the usual rule that the Fermi level stays at least 3kT from the band edge.",
+  "prior_error_analysis": "The table in Pierret's Fig. 4.15 lists both functions at integer eta (about 1.8% apart at eta = -3 from its four-figure values). Ours is a proof of a known figure.",
+  "error_kind": "relative",
+  "box_bound": 0.01745,
+  "lemma_bounds": [
+   3.3084193285270505e-14
+  ],
+  "claim_text": "closely approximated when eta <= -3 (Pierret's textbook; no figure)",
+  "range_text": "eta <= -3",
+  "spoiled_test": "test_sp_boltzmann_two_sided_and_spoiled",
+  "source_check": "independently checked",
+  "source_check_class": "CONFIRMED",
+  "judged": [
+   {
+    "claim": "closely approximated by exp(eta) when eta <= -3 (Pierret; no figure)",
+    "q": null,
+    "detail": "Proven between 1.743% and 1.745%; worst point eta = -3 (the end of the range)",
+    "kind": "relative",
+    "status": "proven",
+    "label": "proven error supplied"
+   }
+  ],
+  "category": "proven error supplied",
+  "label_before": "proven error supplied"
+ },
+ "full_file": "https://stoodfast.com/published-claims.json",
+ "license": "CC-BY-4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Stoodfast (stoodfast.com), by Mark Hallam",
+ "label": "proven error supplied",
+ "label_rule": "https://stoodfast.com/claims/index.json",
+ "error_kind": "relative",
+ "source_check": {
+  "status": "independently checked",
+  "class": "CONFIRMED"
+ },
+ "batch": "4"
+}
