@@ -60,7 +60,10 @@ jobs:
           if [ "$code" = "200" ]; then echo "fresh=false" >> "$GITHUB_OUTPUT"; else echo "fresh=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Install
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
+          python scripts/set_version.py "$VERSION"      # first: stoodfast-mcp needs a stoodfast of this series
           python -m pip install --quiet --upgrade pip
           python -m pip install --quiet -e "python[test]" -e python/stoodfast-mcp pyarrow twine
           (cd js && npm ci --no-audit --no-fund)
@@ -73,7 +76,6 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          python scripts/set_version.py "$VERSION"
           # the builder refuses a partial copy (a download that failed, or a file that does not match the site's
           # manifest while a site release is still spreading): wait and try again, three times at most
           for i in 1 2 3; do
