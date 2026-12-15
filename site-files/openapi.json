@@ -1141,7 +1141,7 @@
           },
           "formulas": {
             "type": "object",
-            "description": "Formula id to [title, fields, error summary text].",
+            "description": "Formula id to [title, fields, error summary text]. An entry that is not a formula (a statement of mathematics or statistics) has a fourth item, its kind, and its third item is its status in words, not an error.",
             "additionalProperties": {
               "type": "array",
               "prefixItems": [
@@ -1156,10 +1156,13 @@
                 },
                 {
                   "type": "string"
+                },
+                {
+                  "type": "string"
                 }
               ],
               "minItems": 3,
-              "maxItems": 3
+              "maxItems": 4
             }
           }
         },
@@ -3109,7 +3112,11 @@
             "format": "uri"
           },
           "release": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The date of the site release; null only in a build made outside the site's repository history."
           },
           "algorithm": {
             "type": "string"

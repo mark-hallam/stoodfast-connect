@@ -71,8 +71,10 @@ def schemas() -> dict:
     s["CompactIndex"] = obj({
         "about": STR, "count": {"type": "integer"}, "formula_url": STR, "catalog": URL,
         "fields": {"type": "object", "additionalProperties": obj({"name": STR, "json": URL}, ["name", "json"])},
-        "formulas": {"type": "object", "description": "Formula id to [title, fields, error summary text].",
-                     "additionalProperties": {"type": "array", "prefixItems": [STR, {"type": "array", "items": STR}, STR], "minItems": 3, "maxItems": 3}},
+        "formulas": {"type": "object", "description": "Formula id to [title, fields, error summary text]. An entry that is not a "
+                                                      "formula (a statement of mathematics or statistics) has a fourth item, its kind, "
+                                                      "and its third item is its status in words, not an error.",
+                     "additionalProperties": {"type": "array", "prefixItems": [STR, {"type": "array", "items": STR}, STR, STR], "minItems": 3, "maxItems": 4}},
     }, ["count", "formulas"])
     s["Symbol"] = obj({"unit": {"type": "string", "description": "SI unit as an expression in base units; '1' for a pure number."},
                        "meaning": STR, "range": RANGE}, ["unit", "meaning"])
@@ -284,7 +286,7 @@ def schemas() -> dict:
     s["Lookup"] = obj({"about": STR, "normalise": STR, "questions": {"type": "array", "items": {"type": "object"}},
                        "indexes": {"type": "object", "additionalProperties": STR}}, ["questions"],
                       "The recipe: which small file to fetch for what you have (an id, a title, a name, a symbol, a unit, words, a field).")
-    s["Manifest"] = obj({"base": URL, "release": STR, "algorithm": STR, "license": STR, "count": {"type": "integer"},
+    s["Manifest"] = obj({"base": URL, "release": {"type": ["string", "null"], "description": "The date of the site release; null only in a build made outside the site's repository history."}, "algorithm": STR, "license": STR, "count": {"type": "integer"},
                          "files": {"type": "object", "additionalProperties": obj({"bytes": {"type": "integer"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}, ["sha256"])}},
                         ["files"], "Every data file with its size and SHA-256.")
     statement_kinds = ["identity", "inequality", "closed-form", "distribution", "statistic"]
